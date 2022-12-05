@@ -3,7 +3,7 @@ import Medusa from "@medusajs/medusa-js";
 import {AppState} from "./store";
 import {Cart} from "@medusajs/medusa";
 
-const medusa = new Medusa({baseUrl: "http://localhost:9000", maxRetries: 3});
+const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
 export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any) => {
     const cartId = localStorage.getItem("cartId") as string;
