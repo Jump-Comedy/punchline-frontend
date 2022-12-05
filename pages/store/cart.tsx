@@ -22,17 +22,21 @@ export default function Cart() {
         await medusa.carts.update(cart.id as string, {
             email: 'zarars@gmail.com'
         })
+        console.log("cart updated...")
 
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
-            console.log("exists")
+            console.log("payment session exists")
             //select stripe payment session
             medusa.carts.setPaymentSession(cart.id as string, {
                 provider_id: 'stripe'
             }).then(async ({cart}) => {
+                console.log(" successfully set payent session, setting client secret ", cart.payment_session)
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 console.log("cart after setting payment session", cart)
                 await dispatch(replaceCart(cart))
                 setShowStripeForm(true)
+            }).catch((e) => {
+                console.log("didn't work ", e)
             })
             return;
         }
@@ -40,18 +44,23 @@ export default function Cart() {
         medusa.carts.createPaymentSessions(cart.id as string)
             .then(({cart}) => {
                 //check if stripe is selected
+                console.log("in create payment sessions not exists..is stripe available")
                 const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'stripe');
                 if (!isStripeAvailable) {
                     return;
                 }
+                console.log("strip is available")
 
                 //select stripe payment session
                 medusa.carts.setPaymentSession(cart.id, {
                     provider_id: 'stripe'
                 }).then(({cart}) => {
+                    console.log("set payment session")
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
                     setShowStripeForm(true)
+                }).catch(e => {
+                    console.log("nope ", e)
                 })
             })
     }
