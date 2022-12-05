@@ -1,6 +1,6 @@
 import {CardElement, useElements, useStripe} from '@stripe/react-stripe-js';
-import {completeCart} from "../../store/cart-slice";
-import {useAppDispatch} from "../../store/store";
+import {completeCart} from "../store/cart-slice";
+import {useAppDispatch} from "../store/store";
 import {StripeCardElement} from "@stripe/stripe-js";
 
 type FormProps = {

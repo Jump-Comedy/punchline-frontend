@@ -4,7 +4,7 @@ import Paper, {Button, Table, TableBody, TableCell, TableContainer, TableHead, T
 import StoreLayout from "../../components/layout/store-layout";
 import {Elements} from '@stripe/react-stripe-js';
 import {loadStripe} from '@stripe/stripe-js';
-import Form from "./Form";
+import Form from "../../components/Form";
 import {useState} from "react";
 import Medusa from "@medusajs/medusa-js";
 import {useAppDispatch} from "../../store/store";
