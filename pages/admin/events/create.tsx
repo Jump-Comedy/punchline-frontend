@@ -5,7 +5,7 @@ import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs, {Dayjs} from 'dayjs';
 import AdminLayout from "../../../components/layout/admin-layout";
-import {useEffect, useState} from "react";
+import {FormEvent, useEffect, useState} from "react";
 import {
     useAddEventMutation,
     useAddVenueMutation,
@@ -38,7 +38,7 @@ export default function CreateEvent() {
 
     useEffect(() => {
         if (venueArrangements.length !== 0) {
-            setVenueArrangementId(venueArrangements[0].id)
+            setVenueArrangementId(venueArrangements[0]?.id)
         }
         if (currencies.length !== 0) {
             setCurrencyCode(currencies[0].code)
@@ -51,7 +51,7 @@ export default function CreateEvent() {
         setDateTime(newValue)
     };
 
-    const handleFormSubmit = async (e) => {
+    const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const payload = {
             venueArrangementId, name, price, dateTime, description, currencyCode
@@ -77,7 +77,7 @@ export default function CreateEvent() {
                             label="Venue"
                             onChange={(e) => setVenueArrangementId(e.target.value)}
                         >
-                            {venueArrangements.map((v: any) => <MenuItem value={v.id}>{`${v.name}`}</MenuItem>)}
+                            {venueArrangements.map((v: any) => <MenuItem key={v.id} value={v.id}>{`${v.name}`}</MenuItem>)}
                         </Select>
                     </FormControl>
                 </div>

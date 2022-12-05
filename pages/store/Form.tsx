@@ -1,18 +1,22 @@
 import {CardElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {completeCart} from "../../store/cart-slice";
 import {useAppDispatch} from "../../store/store";
+import {StripeCardElement} from "@stripe/stripe-js";
 
-export default function Form({clientSecret}) {
+type FormProps = {
+    clientSecret: string;
+}
+export default function Form({clientSecret}: FormProps) {
     const stripe = useStripe();
     const elements = useElements();
     const dispatch = useAppDispatch();
 
 
-    async function handlePayment(e) {
+    async function handlePayment(e: any) {
         e.preventDefault()
-        return stripe.confirmCardPayment(clientSecret, {
+        stripe?.confirmCardPayment(clientSecret, {
             payment_method: {
-                card: elements.getElement(CardElement),
+                card: elements?.getElement(CardElement) as StripeCardElement,
                 billing_details: {
                     email: "zarars@gmail.com",
                     address: {

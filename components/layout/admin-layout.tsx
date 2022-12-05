@@ -18,6 +18,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { mainListItems, secondaryListItems } from '../../pages/admin/listItems';
+import {ReactNode} from "react";
 
 
 
@@ -72,8 +73,10 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 );
 
 const mdTheme = createTheme();
-
-export default function AdminLayout({ children }) {
+interface AdminProps {
+    children: ReactNode
+}
+export default function AdminLayout({ children }: AdminProps) {
     const [open, setOpen] = React.useState(true);
     const toggleDrawer = () => {
         setOpen(!open);

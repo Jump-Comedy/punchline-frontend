@@ -1,20 +1,27 @@
 import {Button, List, MenuItem, Select, TextField} from "@mui/material";
-import {useProducts} from "../../../swr-hooks";
 import {useEffect, useState} from "react";
 import {addLineItemToCart} from "../../../store/cart-slice";
 import StoreLayout from "../../../components/layout/store-layout";
 import {useAppDispatch} from "../../../store/store";
+import {useGetProductsQuery} from "../../../store/apiSlice";
 
 
+type ProductRow = {
+    productId: string;
+    variantId: string;
+    quantitySelected: number
+}
 export default function ProductList() {
-    const { products } = useProducts()
-    const [selectedTracker, setSelectedTracker] = useState([])
+    const {
+        data: products = [],
+        isError: isGetProductsError,
+        isSuccess: isGetProductsSuccess
+    }  = useGetProductsQuery()
+    const [selectedTracker, setSelectedTracker] = useState<ProductRow[]>([])
     const dispatch = useAppDispatch();
 
     useEffect(() => {
-        if (!products) return;
-        const t = []
-        products.map(p => t.push({productId: p.id, variantId: p.variants[0].id, quantitySelected: 2}))
+        const t = products.map(p => { return {productId: p.id, variantId: p.variants[0].id, quantitySelected: 2} })
         setSelectedTracker(t);
 
     }, [products])

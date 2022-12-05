@@ -1,5 +1,7 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import {Currency, VenueArrangement} from "../models/models";
+import {Product} from "@medusajs/medusa";
 
 // Define our single API slice object
 export const apiSlice = createApi({
@@ -17,14 +19,18 @@ export const apiSlice = createApi({
     }),
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
-        getCurrencies: builder.query<[], void>({
+        getCurrencies: builder.query<Currency[], void>({
             query: () => '/admin/currencies',
             transformResponse: (response: { currencies: any }) => response.currencies,
 
         }),
-        getVenueArrangements: builder.query<[], void>({
+        getVenueArrangements: builder.query<VenueArrangement[], void>({
             query: () => '/venue-arrangement',
             providesTags: ['Venue']
+        }),
+        getProducts: builder.query<Product[], void>({
+            query: () => '/store/products',
+            transformResponse: (response: { products: any }) => response.products,
         }),
         addVenue: builder.mutation({
             query: venueInfo => ({
@@ -46,4 +52,4 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useAddEventMutation } = apiSlice
+export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useAddEventMutation, useGetProductsQuery } = apiSlice

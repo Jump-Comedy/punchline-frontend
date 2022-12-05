@@ -16,20 +16,20 @@ export default function Cart() {
     const [showStripeForm, setShowStripeForm] = useState(false);
     const cart = useSelector(selectCartState);
     const dispatch = useAppDispatch();
-    const [clientSecret, setClientSecret] = useState()
+    const [clientSecret, setClientSecret] = useState<string>()
 
     const pay = async () => {
-        await medusa.carts.update(cart.id, {
+        await medusa.carts.update(cart.id as string, {
             email: 'zarars@gmail.com'
         })
 
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
             console.log("exists")
             //select stripe payment session
-            medusa.carts.setPaymentSession(cart.id, {
+            medusa.carts.setPaymentSession(cart.id as string, {
                 provider_id: 'stripe'
             }).then(async ({cart}) => {
-                setClientSecret(cart.payment_session.data.client_secret);
+                setClientSecret(cart.payment_session?.data.client_secret as string);
                 console.log("cart after setting payment session", cart)
                 await dispatch(replaceCart(cart))
                 setShowStripeForm(true)
@@ -37,7 +37,7 @@ export default function Cart() {
             return;
         }
         console.log("not exists")
-        medusa.carts.createPaymentSessions(cart.id)
+        medusa.carts.createPaymentSessions(cart.id as string)
             .then(({cart}) => {
                 //check if stripe is selected
                 const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'stripe');
@@ -49,7 +49,7 @@ export default function Cart() {
                 medusa.carts.setPaymentSession(cart.id, {
                     provider_id: 'stripe'
                 }).then(({cart}) => {
-                    setClientSecret(cart.payment_session.data.client_secret);
+                    setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
                     setShowStripeForm(true)
                 })

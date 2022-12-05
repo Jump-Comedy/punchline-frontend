@@ -1,6 +1,7 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import Medusa from "@medusajs/medusa-js";
 import {AppState} from "./store";
+import {Cart} from "@medusajs/medusa";
 
 const medusa = new Medusa({baseUrl: "http://localhost:9000", maxRetries: 3});
 
@@ -11,7 +12,7 @@ export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', 
     return response.cart;
 })
 
-export const completeCart = createAsyncThunk('medusa/carts/complete', async () => {
+export const completeCart = createAsyncThunk('medusa/carts/complete', async (): Promise<Cart> => {
     const cartId = localStorage.getItem("cartId") as string;
     try {
         console.log("completing cart")
@@ -27,11 +28,11 @@ export const completeCart = createAsyncThunk('medusa/carts/complete', async () =
     return await createOrFetchCart();
 })
 
-export const fetchCart = createAsyncThunk('medusa/carts/fetch', async () => {
+export const fetchCart = createAsyncThunk('medusa/carts/fetch', async (): Promise<Cart>  => {
     return await createOrFetchCart();
 })
 
-const createOrFetchCart = async () => {
+const createOrFetchCart = async (): Promise<Cart>  => {
     const cartId = localStorage.getItem("cartId");
     if (!cartId) {
         try {
@@ -39,23 +40,25 @@ const createOrFetchCart = async () => {
             localStorage.setItem("cartId", response.cart.id)
             console.log("new cart created", response.cart.id)
             console.log("returning 0", response.cart)
-            return response.cart;
+            return response.cart as Cart;
         } catch (e) {
             console.log("not able to create cart when no card id found in local storage")
+            throw e;
         }
     } else {
         try {
             const response = await medusa.carts.retrieve(cartId)
-            return response.cart
+            return response.cart as Cart;
         } catch (e) {
             console.log("not able to retrieve cart when cart id found, creating new one")
             try {
                 const response = await medusa.carts.create()
                 localStorage.setItem("cartId", response.cart.id)
 
-                return response.cart;
+                return response.cart as Cart;
             } catch (e) {
                 console.log("could not create cart after trying retrieval first")
+                throw e;
             }
         }
     }
@@ -122,8 +125,7 @@ const cartSlice = createSlice({
     }
 });
 
-export const selectCartState = (state: AppState) => state.cart.cart;
-export const selectCartStatus = (state: AppState) => state.cart.status;
+export const selectCartState = (state: AppState): Partial<Cart> => state.cart.cart;
 
 export default cartSlice.reducer
 

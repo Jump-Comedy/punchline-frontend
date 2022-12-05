@@ -8,12 +8,16 @@ type AddVenueValidationError = {
     capacity?: string;
     name?: string
 }
+type AddVenueFormValues = {
+    name: string;
+    capacity: number
+}
 export default function Create(props: any) {
 
     const [addVenue, { isLoading }] = useAddVenueMutation();
 
 
-    const validate = values => {
+    const validate = (values: AddVenueFormValues) => {
         const errors: AddVenueValidationError = {};
         if (values.capacity === 0) {
             errors.capacity = "Capacity must be non-zero"
