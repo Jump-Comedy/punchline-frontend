@@ -6,6 +6,10 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
+import Link from "next/link";
+import {useSelector} from "react-redux";
+import {selectCartState} from "../store/cart-slice";
+import StoreNav from "./store-nav";
 
 export default function StoreAppBar() {
     return (
@@ -22,9 +26,9 @@ export default function StoreAppBar() {
                         <MenuIcon />
                     </IconButton>
                     <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-                        News
+                        Punchline
                     </Typography>
-                    <Button color="inherit">Login</Button>
+                    <StoreNav/>
                 </Toolbar>
             </AppBar>
         </Box>
