@@ -2,6 +2,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import {Currency, VenueArrangement} from "../models/models";
 import {Product} from "@medusajs/medusa";
+import {baseQueryWithReauth} from "./customBaseQuery";
 
 // Define our single API slice object
 export const apiSlice = createApi({
@@ -9,14 +10,7 @@ export const apiSlice = createApi({
     reducerPath: 'api',
     tagTypes: ['Venue'],
     // All of our requests will have URLs starting with '/fakeApi'
-    baseQuery: fetchBaseQuery({
-        baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
-        prepareHeaders: (headers, { getState, endpoint }) => {
-            headers.set('Authorization', `Bearer mytoken`) // TODO
-            return headers
-        },
-        credentials: 'include', // This allows server to set cookies
-    }),
+    baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
         getCurrencies: builder.query<Currency[], void>({

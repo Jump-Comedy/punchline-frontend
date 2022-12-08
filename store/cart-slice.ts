@@ -38,11 +38,8 @@ const createOrFetchCart = async (): Promise<Cart>  => {
         try {
             const response = await medusa.carts.create()
             localStorage.setItem("cartId", response.cart.id)
-            console.log("new cart created", response.cart.id)
-            console.log("returning 0", response.cart)
             return response.cart as Cart;
         } catch (e) {
-            console.log("not able to create cart when no card id found in local storage")
             throw e;
         }
     } else {
@@ -50,14 +47,12 @@ const createOrFetchCart = async (): Promise<Cart>  => {
             const response = await medusa.carts.retrieve(cartId)
             return response.cart as Cart;
         } catch (e) {
-            console.log("not able to retrieve cart when cart id found, creating new one")
             try {
                 const response = await medusa.carts.create()
                 localStorage.setItem("cartId", response.cart.id)
 
                 return response.cart as Cart;
             } catch (e) {
-                console.log("could not create cart after trying retrieval first")
                 throw e;
             }
         }
