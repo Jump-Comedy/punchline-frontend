@@ -56,7 +56,7 @@ export default function CreateEvent() {
     }, [venueArrangements, currencies])
 
     return <AdminLayout>
-        {<form onSubmit={formik.handleSubmit}>
+        <form onSubmit={formik.handleSubmit}>
             <div className="grid grid-cols-1 gap-4">
                 <div>
                     <FormControl fullWidth>
@@ -117,7 +117,7 @@ export default function CreateEvent() {
                     <Button type={"submit"} variant="contained">Create Event</Button>
                 </div>
             </div>
-        </form>}
+        </form>
     </AdminLayout>
 }
 
