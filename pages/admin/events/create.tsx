@@ -1,19 +1,16 @@
 import * as React from 'react';
+import {useEffect} from 'react';
 import {Button, FormControl, InputLabel, MenuItem, Select, TextField} from "@mui/material";
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs, {Dayjs} from 'dayjs';
 import AdminLayout from "../../../components/layout/admin-layout";
-import {FormEvent, useEffect, useState} from "react";
-import {
-    useAddEventMutation,
-    useGetCurrenciesQuery,
-    useGetVenueArrangementsQuery
-} from "../../../store/apiSlice";
+import {useAddEventMutation, useGetCurrenciesQuery, useGetVenueArrangementsQuery} from "../../../store/apiSlice";
 import {useFormik} from "formik";
 import {useAppDispatch} from "../../../store/store";
 import {addMessages} from "../../../store/messages-slice";
+
 interface CreateEventValues {
     venueArrangementId?: string;
     name?: string;
@@ -22,13 +19,13 @@ interface CreateEventValues {
     currencyCode?: string;
     dateTime?: Dayjs
 }
+
 export default function CreateEvent() {
 
-    const [addEvent, { isLoading }] = useAddEventMutation();
+    const [addEvent] = useAddEventMutation();
     const dispatch = useAppDispatch();
-
-    const [venueArrangementId, setVenueArrangementId] = useState<string | undefined>();
-    const [currencyCode, setCurrencyCode] = useState<string | undefined>();
+    const {data: currencies = []} = useGetCurrenciesQuery()
+    const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const formik = useFormik<CreateEventValues>({
         initialValues: {
             venueArrangementId: '',
@@ -43,15 +40,11 @@ export default function CreateEvent() {
                 await addEvent(values).unwrap()
                 dispatch(addMessages(["Event successfully created"]))
                 formik.resetForm()
-                console.log("success")
             } catch (e) {
-                console.log("fail", e)
+                dispatch(addMessages(["Problem creating event"]))
             }
         },
     });
-    const { data: currencies = [] } = useGetCurrenciesQuery()
-
-    const { data: venueArrangements = [] } = useGetVenueArrangementsQuery()
 
     useEffect(() => {
         if (venueArrangements.length !== 0) {
@@ -61,7 +54,6 @@ export default function CreateEvent() {
             formik.values.currencyCode = currencies[0]?.code
         }
     }, [venueArrangements, currencies])
-
 
     return <AdminLayout>
         {<form onSubmit={formik.handleSubmit}>
@@ -75,7 +67,8 @@ export default function CreateEvent() {
                             value={formik.values.venueArrangementId}
                             onChange={formik.handleChange}
                         >
-                            {venueArrangements.map((v: any) => <MenuItem key={v.id} value={v.id}>{`${v.name}`}</MenuItem>)}
+                            {venueArrangements.map((v: any) => <MenuItem key={v.id}
+                                                                         value={v.id}>{`${v.name}`}</MenuItem>)}
                         </Select>
                     </FormControl>
                 </div>
@@ -94,13 +87,12 @@ export default function CreateEvent() {
                 </div>
                 <div>
                     <TextField onChange={formik.handleChange}
-                                        value={formik.values.price} name="price" label="Price" variant="outlined"/>
+                               value={formik.values.price} name="price" label="Price" variant="outlined"/>
                 </div>
                 <div>
                     <FormControl fullWidth>
                         <InputLabel>Currency</InputLabel>
                         <Select
-                            defaultValue={currencyCode}
                             name="currencyCode"
                             onChange={formik.handleChange}
                             value={formik.values.currencyCode}
@@ -113,13 +105,11 @@ export default function CreateEvent() {
                 <div>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <DateTimePicker
-
                             value={formik.values.dateTime}
                             onChange={(value) => formik.setFieldValue('dateTime', value)}
                             label="Date&Time picker"
-                            renderInput={(params) => <TextField {...params}  type={"text"} name="dateTime"
-
-                                                                />}
+                            renderInput={(params) => <TextField {...params} type={"text"} name="dateTime"
+                            />}
                         />
                     </LocalizationProvider>
                 </div>
