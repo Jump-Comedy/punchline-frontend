@@ -5,105 +5,14 @@ import StoreNav from "../store-nav";
 
 const currencies = ['CAD', 'USD', 'AUD', 'EUR', 'GBP']
 const navigation = {
-    categories: [
-        {
-            name: 'Women',
-            featured: [
-                { name: 'Sleep', href: '#' },
-                { name: 'Swimwear', href: '#' },
-                { name: 'Underwear', href: '#' },
-            ],
-            collection: [
-                { name: 'Everything', href: '#' },
-                { name: 'Core', href: '#' },
-                { name: 'New Arrivals', href: '#' },
-                { name: 'Sale', href: '#' },
-            ],
-            categories: [
-                { name: 'Basic Tees', href: '#' },
-                { name: 'Artwork Tees', href: '#' },
-                { name: 'Bottoms', href: '#' },
-                { name: 'Underwear', href: '#' },
-                { name: 'Accessories', href: '#' },
-            ],
-            brands: [
-                { name: 'Full Nelson', href: '#' },
-                { name: 'My Way', href: '#' },
-                { name: 'Re-Arranged', href: '#' },
-                { name: 'Counterfeit', href: '#' },
-                { name: 'Significant Other', href: '#' },
-            ],
-        },
-        {
-            name: 'Men',
-            featured: [
-                { name: 'Casual', href: '#' },
-                { name: 'Boxers', href: '#' },
-                { name: 'Outdoor', href: '#' },
-            ],
-            collection: [
-                { name: 'Everything', href: '#' },
-                { name: 'Core', href: '#' },
-                { name: 'New Arrivals', href: '#' },
-                { name: 'Sale', href: '#' },
-            ],
-            categories: [
-                { name: 'Artwork Tees', href: '#' },
-                { name: 'Pants', href: '#' },
-                { name: 'Accessories', href: '#' },
-                { name: 'Boxers', href: '#' },
-                { name: 'Basic Tees', href: '#' },
-            ],
-            brands: [
-                { name: 'Significant Other', href: '#' },
-                { name: 'My Way', href: '#' },
-                { name: 'Counterfeit', href: '#' },
-                { name: 'Re-Arranged', href: '#' },
-                { name: 'Full Nelson', href: '#' },
-            ],
-        },
-    ],
     pages: [
-        { name: 'Company', href: '#' },
-        { name: 'Stores', href: '#' },
+        { name: 'Events', href: '/store/events/list' },
     ],
 }
 
 const footerNavigation = {
     products: [
-        { name: 'Bags', href: '#' },
-        { name: 'Tees', href: '#' },
-        { name: 'Objects', href: '#' },
-        { name: 'Home Goods', href: '#' },
-        { name: 'Accessories', href: '#' },
-    ],
-    customerService: [
-        { name: 'Contact', href: '#' },
-        { name: 'Shipping', href: '#' },
-        { name: 'Returns', href: '#' },
-        { name: 'Warranty', href: '#' },
-        { name: 'Secure Payments', href: '#' },
-        { name: 'FAQ', href: '#' },
-        { name: 'Find a store', href: '#' },
-    ],
-    company: [
-        { name: 'Who we are', href: '#' },
-        { name: 'Sustainability', href: '#' },
-        { name: 'Press', href: '#' },
-        { name: 'Careers', href: '#' },
-        { name: 'Terms & Conditions', href: '#' },
-        { name: 'Privacy', href: '#' },
-    ],
-    legal: [
-        { name: 'Terms of Service', href: '#' },
-        { name: 'Return Policy', href: '#' },
-        { name: 'Privacy Policy', href: '#' },
-        { name: 'Shipping Policy', href: '#' },
-    ],
-    bottomLinks: [
-        { name: 'Accessibility', href: '#' },
-        { name: 'Privacy', href: '#' },
-        { name: 'Terms', href: '#' },
+        { name: 'Events', href: '/store/events/list' },
     ],
 }
 
@@ -151,100 +60,6 @@ export default function StoreLayout({children}: any) {
                                     <XIcon className="h-6 w-6" aria-hidden="true" />
                                 </button>
                             </div>
-
-                            {/* Links */}
-                            <Tab.Group as="div" className="mt-2">
-                                <div className="border-b border-gray-200">
-                                    <Tab.List className="-mb-px flex px-4 space-x-8">
-                                        {navigation.categories.map((category) => (
-                                            <Tab
-                                                key={category.name}
-                                                className={({ selected }) =>
-                                                    classNames(
-                                                        selected ? 'text-indigo-600 border-indigo-600' : 'text-gray-900 border-transparent',
-                                                        'flex-1 whitespace-nowrap py-4 px-1 border-b-2 text-base font-medium'
-                                                    )
-                                                }
-                                            >
-                                                {category.name}
-                                            </Tab>
-                                        ))}
-                                    </Tab.List>
-                                </div>
-                                <Tab.Panels as={Fragment}>
-                                    {navigation.categories.map((category, categoryIdx) => (
-                                        <Tab.Panel key={category.name} className="px-4 pt-10 pb-6 space-y-12">
-                                            <div className="grid grid-cols-1 items-start gap-y-10 gap-x-6">
-                                                <div className="grid grid-cols-1 gap-y-10 gap-x-6">
-                                                    <div>
-                                                        <p id={`mobile-featured-heading-${categoryIdx}`} className="font-medium text-gray-900">
-                                                            Featured
-                                                        </p>
-                                                        <ul
-                                                            role="list"
-                                                            aria-labelledby={`mobile-featured-heading-${categoryIdx}`}
-                                                            className="mt-6 space-y-6"
-                                                        >
-                                                            {category.featured.map((item) => (
-                                                                <li key={item.name} className="flex">
-                                                                    <a href={item.href} className="text-gray-500">
-                                                                        {item.name}
-                                                                    </a>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                    <div>
-                                                        <p id="mobile-categories-heading" className="font-medium text-gray-900">
-                                                            Categories
-                                                        </p>
-                                                        <ul role="list" aria-labelledby="mobile-categories-heading" className="mt-6 space-y-6">
-                                                            {category.categories.map((item) => (
-                                                                <li key={item.name} className="flex">
-                                                                    <a href={item.href} className="text-gray-500">
-                                                                        {item.name}
-                                                                    </a>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                                <div className="grid grid-cols-1 gap-y-10 gap-x-6">
-                                                    <div>
-                                                        <p id="mobile-collection-heading" className="font-medium text-gray-900">
-                                                            Collection
-                                                        </p>
-                                                        <ul role="list" aria-labelledby="mobile-collection-heading" className="mt-6 space-y-6">
-                                                            {category.collection.map((item) => (
-                                                                <li key={item.name} className="flex">
-                                                                    <a href={item.href} className="text-gray-500">
-                                                                        {item.name}
-                                                                    </a>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-
-                                                    <div>
-                                                        <p id="mobile-brand-heading" className="font-medium text-gray-900">
-                                                            Brands
-                                                        </p>
-                                                        <ul role="list" aria-labelledby="mobile-brand-heading" className="mt-6 space-y-6">
-                                                            {category.brands.map((item) => (
-                                                                <li key={item.name} className="flex">
-                                                                    <a href={item.href} className="text-gray-500">
-                                                                        {item.name}
-                                                                    </a>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </Tab.Panel>
-                                    ))}
-                                </Tab.Panels>
-                            </Tab.Group>
 
                             <div className="border-t border-gray-200 py-6 px-4 space-y-6">
                                 {navigation.pages.map((page) => (
@@ -388,132 +203,6 @@ export default function StoreLayout({children}: any) {
                                     </div>
 
                                     <div className="hidden h-full lg:flex">
-                                        {/* Mega menus */}
-                                        <Popover.Group className="ml-8">
-                                            <div className="h-full flex justify-center space-x-8">
-                                                {navigation.categories.map((category, categoryIdx) => (
-                                                    <Popover key={category.name} className="flex">
-                                                        {({ open }) => (
-                                                            <>
-                                                                <div className="relative flex">
-                                                                    <Popover.Button
-                                                                        className={classNames(
-                                                                            open
-                                                                                ? 'border-indigo-600 text-indigo-600'
-                                                                                : 'border-transparent text-gray-700 hover:text-gray-800',
-                                                                            'relative z-10 flex items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px'
-                                                                        )}
-                                                                    >
-                                                                        {category.name}
-                                                                    </Popover.Button>
-                                                                </div>
-
-                                                                <Transition
-                                                                    as={Fragment}
-                                                                    enter="transition ease-out duration-200"
-                                                                    enterFrom="opacity-0"
-                                                                    enterTo="opacity-100"
-                                                                    leave="transition ease-in duration-150"
-                                                                    leaveFrom="opacity-100"
-                                                                    leaveTo="opacity-0"
-                                                                >
-                                                                    <Popover.Panel className="absolute top-full inset-x-0 text-gray-500 sm:text-sm">
-                                                                        {/* Presentational element used to render the bottom shadow, if we put the shadow on the actual panel it pokes out the top, so we use this shorter element to hide the top of the shadow */}
-                                                                        <div className="absolute inset-0 top-1/2 bg-white shadow" aria-hidden="true" />
-
-                                                                        <div className="relative bg-white">
-                                                                            <div className="max-w-7xl mx-auto px-8">
-                                                                                <div className="grid grid-cols-2 items-start gap-y-10 gap-x-8 pt-10 pb-12">
-                                                                                    <div className="grid grid-cols-2 gap-y-10 gap-x-8">
-                                                                                        <div>
-                                                                                            <p
-                                                                                                id={`desktop-featured-heading-${categoryIdx}`}
-                                                                                                className="font-medium text-gray-900"
-                                                                                            >
-                                                                                                Featured
-                                                                                            </p>
-                                                                                            <ul
-                                                                                                role="list"
-                                                                                                aria-labelledby={`desktop-featured-heading-${categoryIdx}`}
-                                                                                                className="mt-6 space-y-6 sm:mt-4 sm:space-y-4"
-                                                                                            >
-                                                                                                {category.featured.map((item) => (
-                                                                                                    <li key={item.name} className="flex">
-                                                                                                        <a href={item.href} className="hover:text-gray-800">
-                                                                                                            {item.name}
-                                                                                                        </a>
-                                                                                                    </li>
-                                                                                                ))}
-                                                                                            </ul>
-                                                                                        </div>
-                                                                                        <div>
-                                                                                            <p id="desktop-categories-heading" className="font-medium text-gray-900">
-                                                                                                Categories
-                                                                                            </p>
-                                                                                            <ul
-                                                                                                role="list"
-                                                                                                aria-labelledby="desktop-categories-heading"
-                                                                                                className="mt-6 space-y-6 sm:mt-4 sm:space-y-4"
-                                                                                            >
-                                                                                                {category.categories.map((item) => (
-                                                                                                    <li key={item.name} className="flex">
-                                                                                                        <a href={item.href} className="hover:text-gray-800">
-                                                                                                            {item.name}
-                                                                                                        </a>
-                                                                                                    </li>
-                                                                                                ))}
-                                                                                            </ul>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div className="grid grid-cols-2 gap-y-10 gap-x-8">
-                                                                                        <div>
-                                                                                            <p id="desktop-collection-heading" className="font-medium text-gray-900">
-                                                                                                Collection
-                                                                                            </p>
-                                                                                            <ul
-                                                                                                role="list"
-                                                                                                aria-labelledby="desktop-collection-heading"
-                                                                                                className="mt-6 space-y-6 sm:mt-4 sm:space-y-4"
-                                                                                            >
-                                                                                                {category.collection.map((item) => (
-                                                                                                    <li key={item.name} className="flex">
-                                                                                                        <a href={item.href} className="hover:text-gray-800">
-                                                                                                            {item.name}
-                                                                                                        </a>
-                                                                                                    </li>
-                                                                                                ))}
-                                                                                            </ul>
-                                                                                        </div>
-
-                                                                                        <div>
-                                                                                            <p id="desktop-brand-heading" className="font-medium text-gray-900">
-                                                                                                Brands
-                                                                                            </p>
-                                                                                            <ul
-                                                                                                role="list"
-                                                                                                aria-labelledby="desktop-brand-heading"
-                                                                                                className="mt-6 space-y-6 sm:mt-4 sm:space-y-4"
-                                                                                            >
-                                                                                                {category.brands.map((item) => (
-                                                                                                    <li key={item.name} className="flex">
-                                                                                                        <a href={item.href} className="hover:text-gray-800">
-                                                                                                            {item.name}
-                                                                                                        </a>
-                                                                                                    </li>
-                                                                                                ))}
-                                                                                            </ul>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </Popover.Panel>
-                                                                </Transition>
-                                                            </>
-                                                        )}
-                                                    </Popover>
-                                                ))}
-
                                                 {navigation.pages.map((page) => (
                                                     <a
                                                         key={page.name}
@@ -523,8 +212,6 @@ export default function StoreLayout({children}: any) {
                                                         {page.name}
                                                     </a>
                                                 ))}
-                                            </div>
-                                        </Popover.Group>
                                     </div>
 
                                     {/* Mobile menu and search (lg-) */}
@@ -621,44 +308,6 @@ export default function StoreLayout({children}: any) {
                                                 ))}
                                             </ul>
                                         </div>
-                                        <div>
-                                            <h3 className="text-sm font-medium text-gray-900">Customer Service</h3>
-                                            <ul role="list" className="mt-6 space-y-6">
-                                                {footerNavigation.customerService.map((item) => (
-                                                    <li key={item.name} className="text-sm">
-                                                        <a href={item.href} className="text-gray-500 hover:text-gray-600">
-                                                            {item.name}
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div className="space-y-12 md:space-y-0 md:grid md:grid-cols-2 md:gap-8">
-                                        <div>
-                                            <h3 className="text-sm font-medium text-gray-900">Company</h3>
-                                            <ul role="list" className="mt-6 space-y-6">
-                                                {footerNavigation.company.map((item) => (
-                                                    <li key={item.name} className="text-sm">
-                                                        <a href={item.href} className="text-gray-500 hover:text-gray-600">
-                                                            {item.name}
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                        <div>
-                                            <h3 className="text-sm font-medium text-gray-900">Legal</h3>
-                                            <ul role="list" className="mt-6 space-y-6">
-                                                {footerNavigation.legal.map((item) => (
-                                                    <li key={item.name} className="text-sm">
-                                                        <a href={item.href} className="text-gray-500 hover:text-gray-600">
-                                                            {item.name}
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -722,14 +371,6 @@ export default function StoreLayout({children}: any) {
                         </div>
 
                         <div className="mt-4 flex items-center justify-center md:mt-0">
-                            <div className="flex space-x-8">
-                                {footerNavigation.bottomLinks.map((item) => (
-                                    <a key={item.name} href={item.href} className="text-sm text-gray-500 hover:text-gray-600">
-                                        {item.name}
-                                    </a>
-                                ))}
-                            </div>
-
                             <div className="ml-6 border-l border-gray-200 pl-6">
                                 <a href="#" className="flex items-center text-gray-500 hover:text-gray-600">
                                     <img
