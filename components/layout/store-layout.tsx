@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react'
 import { Dialog, Popover, Tab, Transition } from '@headlessui/react'
 import { MenuIcon, SearchIcon, ShoppingCartIcon, UserIcon, XIcon } from '@heroicons/react/outline'
 import StoreNav from "../store-nav";
+import Messages from "../messages";
 
 const currencies = ['CAD', 'USD', 'AUD', 'EUR', 'GBP']
 const navigation = {
@@ -275,6 +276,8 @@ export default function StoreLayout({children}: any) {
             </header>
 
             <main>
+                <Messages/>
+
                 {children}
 
             </main>

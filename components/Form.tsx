@@ -5,6 +5,7 @@ import {useEffect} from "react";
 import {useRouter} from "next/router";
 import {useSelector} from "react-redux";
 import {StripeCardElement} from "@stripe/stripe-js";
+import {addMessages} from "../store/messages-slice";
 
 type FormProps = {
     clientSecret: string;
@@ -23,15 +24,16 @@ export default function Form({clientSecret, total, email}: FormProps) {
 
     async function handlePayment(e: any) {
         e.preventDefault()
+        if (!email || email.trim() === "") {
+            dispatch(addMessages(["Email address is required."]))
+            return;
+        }
         try {
             await stripe?.confirmCardPayment(clientSecret, {
                 payment_method: {
                     card: elements?.getElement(CardElement) as StripeCardElement,
                     billing_details: {
-                        email: "zarars@gmail.com",
-                        address: {
-                            postal_code: "L6S2S3"
-                        }
+                        email: email
                     }
                 }
             })

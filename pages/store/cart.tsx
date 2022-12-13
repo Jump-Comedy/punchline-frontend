@@ -10,6 +10,7 @@ import {Elements} from "@stripe/react-stripe-js";
 import Form from "../../components/Form";
 import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
+import {addMessages} from "../../store/messages-slice";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -29,11 +30,14 @@ export default function Cart3() {
     }
 
     const pay = async () => {
+        if (!email || email.trim() === "") {
+            dispatch(addMessages(["Email address is required."]))
+            return;
+        }
         await medusa.carts.update(cart.id as string, {
-            email: 'zarars@gmail.com'
+            email: email
         })
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
-            //select stripe payment session
             medusa.carts.setPaymentSession(cart.id as string, {
                 provider_id: 'stripe'
             }).then(async ({cart}) => {
