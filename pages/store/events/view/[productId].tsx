@@ -9,6 +9,7 @@ import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
 import Image from "next/image";
 import {ProductVariant} from "@medusajs/medusa";
+import {toShowtime} from "../../../../utils/date";
 
 
 
@@ -114,7 +115,7 @@ export default function ViewEvent() {
                                                 {({ active, checked }) => (
                                                     <>
                                                         <RadioGroup.Label as="p" className="text-base font-medium text-gray-900">
-                                                            {v.metadata?.startDateTime as any as string}
+                                                            {toShowtime(v.metadata?.startDateTime as any as string)}
                                                         </RadioGroup.Label>
                                                         <RadioGroup.Description as="p" className="mt-1 text-sm text-gray-500">
                                                             desc
