@@ -10,6 +10,7 @@ import {useAppDispatch} from "../../../../store/store";
 import Image from "next/image";
 import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
+import {formatMoneyAmount} from "../../../../utils/price";
 
 
 
@@ -65,7 +66,7 @@ export default function ViewEvent() {
                         </h2>
 
                         <div className="flex items-center">
-                            <p className="text-lg text-gray-900 sm:text-xl">{product.variants[0].prices[0].amount}</p>
+                            <p className="text-lg text-gray-900 sm:text-xl">{formatMoneyAmount(product.variants[0].prices[0])}</p>
                         </div>
 
                         <div className="mt-4 space-y-6">

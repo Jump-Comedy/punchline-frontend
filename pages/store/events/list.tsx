@@ -1,8 +1,9 @@
 import StoreLayout from "../../../components/layout/store-layout";
 import {useGetProductsQuery} from "../../../store/apiSlice";
 import Image from "next/image";
-import {Product, ProductVariant} from "@medusajs/medusa";
+import {MoneyAmount, Product, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../utils/date";
+import {formatMoneyAmount} from "../../../utils/price";
 
 export default function ProductList() {
     const {
@@ -38,7 +39,7 @@ export default function ProductList() {
                                     </h3>
                                     <p className="mt-1 text-sm text-gray-500">{toShowtime(firstVariant(product)?.metadata?.startDateTime as any as string)}</p>
                                 </div>
-                                <p className="text-sm font-medium text-gray-900">{firstVariant(product)?.prices[0].amount as any as number}</p>
+                                <p className="text-sm font-medium text-gray-900">{formatMoneyAmount(firstVariant(product)?.prices[0] as MoneyAmount)}</p>
                             </div>
                         </div>
                     ))}

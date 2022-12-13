@@ -5,6 +5,7 @@ import StoreLayout from "../../../../components/layout/store-layout";
 import {useLazyGetOrderByCartIdQuery, useLazyGetProductQuery} from "../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import Image from "next/image";
+import {formatRegionAmount} from "../../../../utils/price";
 
 
 export default function OrderComplete() {
@@ -68,7 +69,7 @@ export default function OrderComplete() {
                                             </div>
                                             <div className="pl-4 flex sm:pl-6">
                                                 <dt className="font-medium text-gray-900">Price</dt>
-                                                <dd className="ml-2 text-gray-700">{item.unit_price}</dd>
+                                                <dd className="ml-2 text-gray-700">{formatRegionAmount(order?.region, item.unit_price)}</dd>
                                             </div>
                                         </dl>
                                     </div>
@@ -82,15 +83,15 @@ export default function OrderComplete() {
                             <dl className="space-y-6 border-t border-gray-200 text-sm pt-10">
                                 <div className="flex justify-between">
                                     <dt className="font-medium text-gray-900">Subtotal</dt>
-                                    <dd className="text-gray-700">${order.subtotal}</dd>
+                                    <dd className="text-gray-700">{formatRegionAmount(order.region, order.subtotal)}</dd>
                                 </div>
                                 <div className="flex justify-between">
                                     <dt className="font-medium text-gray-900">Tax</dt>
-                                    <dd className="text-gray-700">${order.tax_total} (${order.tax_rate}%)</dd>
+                                    <dd className="text-gray-700">{formatRegionAmount(order.region, order.tax_total)}</dd>
                                 </div>
                                 <div className="flex justify-between">
                                     <dt className="font-medium text-gray-900">Total</dt>
-                                    <dd className="text-gray-900">${order.total}</dd>
+                                    <dd className="text-gray-900">{formatRegionAmount(order.region, order.total)}</dd>
                                 </div>
                             </dl>
                         </div>

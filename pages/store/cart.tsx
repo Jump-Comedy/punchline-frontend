@@ -9,6 +9,7 @@ import StoreLayout from "../../components/layout/store-layout";
 import {Elements} from "@stripe/react-stripe-js";
 import Form from "../../components/Form";
 import Image from "next/image";
+import {formatRegionAmount} from "../../utils/price";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -115,7 +116,7 @@ export default function Cart3() {
                                             </div>
 
                                             <div className="flex-1 pt-2 flex items-end justify-between">
-                                                <p className="mt-1 text-sm font-medium text-gray-900">{item.unit_price}</p>
+                                                <p className="mt-1 text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, item.unit_price)}</p>
 
                                                 <div className="ml-4">
                                                     <label htmlFor="quantity" className="sr-only">
@@ -146,15 +147,15 @@ export default function Cart3() {
                             <dl className="border-t border-gray-200 py-6 px-4 space-y-6 sm:px-6">
                                 <div className="flex items-center justify-between">
                                     <dt className="text-sm">Subtotal</dt>
-                                    <dd className="text-sm font-medium text-gray-900">${cart.subtotal}</dd>
+                                    <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.subtotal)}</dd>
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <dt className="text-sm">Taxes</dt>
-                                    <dd className="text-sm font-medium text-gray-900">$5.52</dd>
+                                    <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.tax_total)}</dd>
                                 </div>
                                 <div className="flex items-center justify-between border-t border-gray-200 pt-6">
                                     <dt className="text-base font-medium">Total</dt>
-                                    <dd className="text-base font-medium text-gray-900">${cart.total}</dd>
+                                    <dd className="text-base font-medium text-gray-900">{formatRegionAmount(cart.region, cart.total)}</dd>
                                 </div>
                             </dl>
                         </div>
@@ -219,7 +220,7 @@ export default function Cart3() {
                             <div className="mt-6 grid gap-y-6 gap-x-4">
                                 {showStripeForm && clientSecret && <Elements stripe={stripePromise} options={{
                                     clientSecret
-                                }}><Form email={email} total={cart.total} clientSecret={clientSecret}/></Elements>}
+                                }}><Form email={email} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
                             </div>
                         </div>
                     </div>
