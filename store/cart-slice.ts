@@ -12,18 +12,26 @@ export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', 
     return response.cart;
 })
 
+export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: any, thunkAPI) => {
+    const cartId = localStorage.getItem("cartId") as string;
+    await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
+    return await thunkAPI.dispatch(fetchCart())
+})
+
+export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (lineItemId: string, thunkAPI) => {
+    const cartId = localStorage.getItem("cartId") as string;
+    await medusa.carts.lineItems.delete(cartId, lineItemId)
+    return await thunkAPI.dispatch(fetchCart())
+})
+
 export const completeCart = createAsyncThunk('medusa/carts/complete', async (): Promise<Cart> => {
     const cartId = localStorage.getItem("cartId") as string;
     try {
-        console.log("completing cart")
         await medusa.carts.complete(cartId)
-        console.log("cart completed")
     } catch (e) {
         console.log("e is ", e)
     }
-    console.log("removing cartId ", localStorage.getItem("cartId"))
     localStorage.removeItem("cartId")
-    console.log("removed cartId ", localStorage.getItem("cartId"))
 
     return await createOrFetchCart();
 })
@@ -61,12 +69,14 @@ const createOrFetchCart = async (): Promise<Cart>  => {
 
 export interface CartState {
     cart: {};
+    stripeSecretKey: string | undefined
     status: 'idle' | 'loading' | 'succeeded' | 'failed',
     error: string | null | undefined
 }
 
 const initialState: CartState = {
     cart: {items: [], total: 0, subtotal: 0},
+    stripeSecretKey: undefined,
     status: 'idle',
     error: null
 };
@@ -121,6 +131,7 @@ const cartSlice = createSlice({
 });
 
 export const selectCartState = (state: AppState): Partial<Cart> => state.cart.cart;
+export const selectStripeSecretKey = (state: AppState): string | undefined => state.cart.stripeSecretKey;
 
 export default cartSlice.reducer
 

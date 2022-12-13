@@ -4,12 +4,14 @@ import {Button, FormControl, InputLabel, MenuItem, Select, TextField} from "@mui
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
+// @ts-ignore
 import dayjs, {Dayjs} from 'dayjs';
 import AdminLayout from "../../../components/layout/admin-layout";
 import {useAddEventMutation, useGetCurrenciesQuery, useGetVenueArrangementsQuery} from "../../../store/apiSlice";
 import {useFormik} from "formik";
 import {useAppDispatch} from "../../../store/store";
 import {addMessages} from "../../../store/messages-slice";
+import Medusa from "@medusajs/medusa-js";
 
 interface CreateEventValues {
     venueArrangementId?: string;
@@ -17,7 +19,8 @@ interface CreateEventValues {
     description?: string;
     price?: number;
     currencyCode?: string;
-    dateTime?: Dayjs
+    dateTime?: Dayjs;
+    thumbnail: any
 }
 
 export default function CreateEvent() {
@@ -33,10 +36,17 @@ export default function CreateEvent() {
             name: '',
             description: '',
             price: 20,
-            dateTime: dayjs()
+            dateTime: dayjs(),
+            thumbnail: {},
         },
         onSubmit: async (values) => {
             try {
+                const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3, apiKey: "mytoken"});
+                console.log("th is ", values.thumbnail)
+                const imageResult = await medusa.admin.uploads.create(values.thumbnail)
+                if (imageResult.uploads && imageResult.uploads.length !== 0) {
+                    values.thumbnail = imageResult.uploads[0].url;
+                }
                 await addEvent(values).unwrap()
                 dispatch(addMessages(["Event successfully created"]))
                 formik.resetForm()
@@ -53,11 +63,28 @@ export default function CreateEvent() {
         if (currencies.length !== 0) {
             formik.values.currencyCode = currencies[0]?.code
         }
-    }, [venueArrangements, currencies])
+    }, [venueArrangements, currencies, formik.values])
 
     return <AdminLayout>
         <form onSubmit={formik.handleSubmit}>
             <div className="grid grid-cols-1 gap-4">
+                <div>
+                    <Button
+                        variant="contained"
+                        component="label"
+                    >
+                        Upload File
+                        <input
+                            id={"thumbnail"}
+                            type="file"
+                            onChange={(event) => {
+                                // @ts-ignore
+                                formik.setFieldValue("thumbnail", event.currentTarget.files[0]);
+                            }}
+                            name={"thumbnail"}
+                        />
+                    </Button>
+                </div>
                 <div>
                     <FormControl fullWidth>
                         <InputLabel>Venue</InputLabel>

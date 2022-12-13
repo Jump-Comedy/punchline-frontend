@@ -1,41 +1,60 @@
 import {CardElement, useElements, useStripe} from '@stripe/react-stripe-js';
-import {completeCart} from "../store/cart-slice";
+import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
+import {useEffect} from "react";
+import {useRouter} from "next/router";
+import {useSelector} from "react-redux";
 import {StripeCardElement} from "@stripe/stripe-js";
 
 type FormProps = {
     clientSecret: string;
+    total: number | undefined;
+    email: string | undefined;
 }
-export default function Form({clientSecret}: FormProps) {
+export default function Form({clientSecret, total, email}: FormProps) {
     const stripe = useStripe();
     const elements = useElements();
     const dispatch = useAppDispatch();
-
+    const cart = useSelector(selectCartState)
+    const router = useRouter()
+    useEffect(() => {
+        elements?.update({appearance: {theme: "flat"}})
+    }, [elements])
 
     async function handlePayment(e: any) {
         e.preventDefault()
-        stripe?.confirmCardPayment(clientSecret, {
-            payment_method: {
-                card: elements?.getElement(CardElement) as StripeCardElement,
-                billing_details: {
-                    email: "zarars@gmail.com",
-                    address: {
-                        postal_code: "L6S2S3"
+        try {
+            await stripe?.confirmCardPayment(clientSecret, {
+                payment_method: {
+                    card: elements?.getElement(CardElement) as StripeCardElement,
+                    billing_details: {
+                        email: "zarars@gmail.com",
+                        address: {
+                            postal_code: "L6S2S3"
+                        }
                     }
                 }
-            }
-        }).then(({ error, paymentIntent }) => {
-            if (!error) {
-                dispatch(completeCart())
-            }
-
-        })
+            })
+            const cartId = cart.id;
+            await dispatch(completeCart())
+            router.push(`/store/order/complete/${cartId}`)
+        } catch(e) {
+            console.log("problem with confirm payment ", e)
+        }
     }
-
+    if (!elements) return <></>
     return (
-        <form>
-            <CardElement />
-            <button onClick={handlePayment}>Submit</button>
-        </form>
+        <>
+            <CardElement id={"paymentElement"} />
+            <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
+                <button
+                    form={"payment-form"}
+                    onClick={handlePayment}
+                    className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
+                >
+                    Pay ${total}
+                </button>
+            </div>
+        </>
     );
 };

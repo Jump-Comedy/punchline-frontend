@@ -1,89 +1,48 @@
-import {Button, List, MenuItem, Select, TextField} from "@mui/material";
-import {useEffect, useState} from "react";
-import {addLineItemToCart} from "../../../store/cart-slice";
 import StoreLayout from "../../../components/layout/store-layout";
-import {useAppDispatch} from "../../../store/store";
 import {useGetProductsQuery} from "../../../store/apiSlice";
+import Image from "next/image";
+import {Product, ProductVariant} from "@medusajs/medusa";
 
-
-type ProductRow = {
-    productId: string;
-    variantId: string;
-    quantitySelected: number
-}
 export default function ProductList() {
     const {
         data: products = [],
-        isError: isGetProductsError,
-        isSuccess: isGetProductsSuccess
     }  = useGetProductsQuery()
-    const [selectedTracker, setSelectedTracker] = useState<ProductRow[]>([])
-    const dispatch = useAppDispatch();
 
-    useEffect(() => {
-        const t = products.map(p => { return {productId: p.id, variantId: p.variants[0].id, quantitySelected: 2} })
-        setSelectedTracker(t);
-
-    }, [products])
-
-    const updateSelected = (p: string, v: string) => {
-        setSelectedTracker(s => {
-            const newValue = s.map(m => {
-                if (m.productId === p) {
-                    m.variantId = v
-                }
-                return m;
-            })
-            return newValue
-        })
+    const firstVariant = (product: Product): ProductVariant | undefined => {
+        return product.variants && product.variants.length !== 0 ? product.variants[0] : undefined
     }
 
-    const updateQuantitySelected = (p: string, q: number) => {
-        setSelectedTracker(s => {
-            const newValue = s.map(m => {
-                if (m.productId === p) {
-                    m.quantitySelected = q
-                }
-                return m;
-            })
-            return newValue
-        })
-    }
+    return <StoreLayout>
 
-    const addToCart = async (productId: string) => {
-        const found = selectedTracker.find(s => s.productId === productId)
-        if (found !== undefined) {
-            const lineItem = {
-                variant_id: found.variantId,
-                quantity: found.quantitySelected
-            };
-                await dispatch(addLineItemToCart(lineItem));
-
-
-        }
-    }
-    return <StoreLayout>  <List>
-            {products && products.map((p, pidx) => (
-                <div className="grid grid-cols-4 gap-4" key={p.id}>
-                    <div>
-                     {p.title}
-                    </div>
-                    <div>
-                        <Select defaultValue={p.variants[0].id} onChange={(e) => updateSelected(p.id, e.target.value)}>
-                            {p.variants.map((v, i) =>
-                                <MenuItem key={v.id} value={v.id}>
-                                  <>{v.metadata?.startDateTime} - {v.prices[0].currency_code} ${v.prices[0].amount/100}</>
-                                </MenuItem>)}
-                        </Select>
-                    </div>
-                    <div>
-                        <TextField defaultValue={2} onChange={(e) => updateQuantitySelected(p.id, parseInt(e.target.value))} name={"quantity"} />
-                    </div>
-                    <div>
-                        <Button onClick={() => addToCart(p.id)}>Add to Cart</Button>
-                    </div>
+        <div className="bg-white">
+            <div className="mx-auto max-w-2xl py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
+                <div className="mt-6 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+                    {products && products.map((product) => (
+                        <div key={product.id} className="group relative">
+                            <div className="min-h-80 aspect-w-1 aspect-h-1 w-full overflow-hidden rounded-md bg-gray-200 group-hover:opacity-75 lg:aspect-none lg:h-80">
+                                {product.thumbnail && <Image
+                                    alt={"Product Image"}
+                                    fill={true}
+                                    src={product.thumbnail as string}
+                                    className="h-full w-full object-cover object-center lg:h-full lg:w-full"
+                                />}
+                            </div>
+                            <div className="mt-4 flex justify-between">
+                                <div>
+                                    <h3 className="text-sm text-gray-700">
+                                        <a href={`/store/events/view/${product.id}`}>
+                                            <span aria-hidden="true" className="absolute inset-0" />
+                                            {product.title}
+                                        </a>
+                                    </h3>
+                                    <p className="mt-1 text-sm text-gray-500">{firstVariant(product)?.metadata?.startDateTime as any as string}</p>
+                                </div>
+                                <p className="text-sm font-medium text-gray-900">{firstVariant(product)?.prices[0].amount as any as number}</p>
+                            </div>
+                        </div>
+                    ))}
                 </div>
-            ))}
-        </List>
+            </div>
+        </div>
     </StoreLayout>
 }

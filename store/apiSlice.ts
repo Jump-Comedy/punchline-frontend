@@ -1,7 +1,7 @@
 // Import the RTK Query methods from the React-specific entry point
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { createApi } from '@reduxjs/toolkit/query/react'
 import {Currency, VenueArrangement} from "../models/models";
-import {Product} from "@medusajs/medusa";
+import {Order, Product} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 
 // Define our single API slice object
@@ -26,6 +26,14 @@ export const apiSlice = createApi({
             query: () => '/store/products',
             transformResponse: (response: { products: any }) => response.products,
         }),
+        getProduct: builder.query<Product, string>({
+            query: (productId) => `/store/products/${productId}`,
+            transformResponse: (response: { product: any }) => response.product,
+        }),
+        getOrderByCartId: builder.query<Order, string>({
+            query: (cartId) => `/store/orders/cart/${cartId}`,
+            transformResponse: (response: { order: Order }) => response.order,
+        }),
         addVenue: builder.mutation({
             query: venueInfo => ({
                 url: '/create-venue',
@@ -46,4 +54,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useAddEventMutation, useGetProductsQuery } = apiSlice
+export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation,
+    useAddEventMutation, useGetProductsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice

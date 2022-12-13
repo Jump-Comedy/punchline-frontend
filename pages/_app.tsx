@@ -14,13 +14,13 @@ function App({ Component, pageProps }: AppProps) {
     const router = useRouter()
     const dispatch = useAppDispatch();
     dispatch(fetchCart())
-    const handleRouteChange = (url, { shallow }) => {
-        dispatch(clearMessages())
-    }
 
     useEffect(() => {
+        const handleRouteChange = () => {
+            dispatch(clearMessages())
+        }
         router.events.on('routeChangeStart', handleRouteChange)
-    }, []);
+    }, [router.events, dispatch]);
 
     return <Component {...pageProps} />
 }
