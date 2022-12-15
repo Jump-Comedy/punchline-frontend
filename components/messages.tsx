@@ -14,7 +14,7 @@ export default function Messages() {
                 <h3 className="text-sm font-medium text-red-800">There were errors with your submission</h3>
                 <div className="mt-2 text-sm text-red-700">
                     <ul role="list" className="list-disc pl-5 space-y-1">
-                        {messages.map(m => <li>{m}</li>)}
+                        {messages.map( (m, i) => <li key={i}>{m}</li>)}
                     </ul>
                 </div>
             </div>
