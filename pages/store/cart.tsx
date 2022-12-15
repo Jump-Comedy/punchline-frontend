@@ -3,7 +3,12 @@ import Medusa from "@medusajs/medusa-js";
 import {loadStripe} from "@stripe/stripe-js";
 import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
-import {deleteLineItemFromCart, replaceCart, selectCartState, updateLineItemQuantity} from "../../store/cart-slice";
+import {
+    deleteLineItemFromCart,
+    replaceCart, selectCartId,
+    selectCartState,
+    updateLineItemQuantity
+} from "../../store/cart-slice";
 import {useAppDispatch} from "../../store/store";
 import StoreLayout from "../../components/layout/store-layout";
 import {Elements} from "@stripe/react-stripe-js";
@@ -21,6 +26,8 @@ export default function Cart3() {
     const [email, setEmail] = useState<string>()
 
     const cart = useSelector(selectCartState);
+    const cartId = useSelector(selectCartId);
+
     const dispatch = useAppDispatch();
     const updateQuantity = (lineItemId: string, quantity: number) => {
         dispatch(updateLineItemQuantity({lineItemId, quantity}))
@@ -28,6 +35,22 @@ export default function Cart3() {
     const deleteLineItem = (lineItemId: string) => {
         dispatch(deleteLineItemFromCart(lineItemId))
     }
+
+    useEffect(() => {
+        if (!cartId) return;
+        const addServiceChargeShippingMethod = async () => {
+            const shippingOptions = (await medusa.shippingOptions.listCartOptions(cartId as string)).shipping_options
+            const serviceFeesOption = shippingOptions.find((so) => so.provider_id === "service-fees")
+            if (serviceFeesOption) {
+                const exists = cart.shipping_methods?.find(sm => sm.shipping_option.provider_id === "service-fees")
+                if (!exists) {
+                    const response = await medusa.carts.addShippingMethod(cartId as string, {option_id: serviceFeesOption.id as string})
+                    dispatch(replaceCart(response.cart))
+                }
+            }
+        }
+        addServiceChargeShippingMethod();
+    }, [cartId])
 
     const pay = async () => {
         if (!email || email.trim() === "") {
@@ -57,7 +80,6 @@ export default function Cart3() {
                 if (!isStripeAvailable) {
                     return;
                 }
-
                 //select stripe payment session
                 medusa.carts.setPaymentSession(cart.id, {
                     provider_id: 'stripe'
@@ -71,12 +93,6 @@ export default function Cart3() {
             })
     }
 
-    useEffect(() => {
-        const p = async () => {
-            await pay();
-        }
-        //  p();
-    }, [])
 
     return (
         <StoreLayout><div className="bg-gray-50">
@@ -153,6 +169,13 @@ export default function Cart3() {
                                     <dt className="text-sm">Subtotal</dt>
                                     <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.subtotal)}</dd>
                                 </div>
+                                {cart.shipping_methods?.map(sm => (
+                                    <>{sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
+                                        <dt className="text-sm">{sm.shipping_option.name}</dt>
+                                        <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, sm.subtotal)}</dd>
+                                    </div>}</>
+                                ))
+                                }
                                 <div className="flex items-center justify-between">
                                     <dt className="text-sm">Taxes</dt>
                                     <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.tax_total)}</dd>

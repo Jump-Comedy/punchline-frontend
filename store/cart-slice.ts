@@ -58,7 +58,6 @@ const createOrFetchCart = async (): Promise<Cart>  => {
             try {
                 const response = await medusa.carts.create()
                 localStorage.setItem("cartId", response.cart.id)
-
                 return response.cart as Cart;
             } catch (e) {
                 throw e;
@@ -68,7 +67,7 @@ const createOrFetchCart = async (): Promise<Cart>  => {
 }
 
 export interface CartState {
-    cart: {};
+    cart: Partial<Cart>;
     stripeSecretKey: string | undefined
     status: 'idle' | 'loading' | 'succeeded' | 'failed',
     error: string | null | undefined
@@ -131,7 +130,7 @@ const cartSlice = createSlice({
 });
 
 export const selectCartState = (state: AppState): Partial<Cart> => state.cart.cart;
-export const selectStripeSecretKey = (state: AppState): string | undefined => state.cart.stripeSecretKey;
+export const selectCartId = (state: AppState): string | undefined => state.cart.cart.id;
 
 export default cartSlice.reducer
 
