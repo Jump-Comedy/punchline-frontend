@@ -22,5 +22,5 @@ const formatCurrencyAndAmount = (currency_code: string, amount: number): string 
     }
     const moneyInSingleUnitsOfCurrency = amount / 100;
     const rounded = Math.round((moneyInSingleUnitsOfCurrency + Number.EPSILON) * 100) / 100
-    return `${prefix}${rounded}`;
+    return `${prefix}${rounded.toFixed(2)}`;
 }
