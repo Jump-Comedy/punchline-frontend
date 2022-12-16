@@ -1,11 +1,13 @@
 import {CardElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {useRouter} from "next/router";
 import {useSelector} from "react-redux";
 import {StripeCardElement} from "@stripe/stripe-js";
 import {addMessages} from "../store/messages-slice";
+import {BeatLoader} from "react-spinners";
+import { ToastContainer, toast } from 'react-toastify';
 
 type FormProps = {
     clientSecret: string;
@@ -18,6 +20,8 @@ export default function Form({clientSecret, total, email}: FormProps) {
     const dispatch = useAppDispatch();
     const cart = useSelector(selectCartState)
     const router = useRouter()
+    const [submittingPayment, setSubmittingPayment] = useState(false);
+
     useEffect(() => {
         elements?.update({appearance: {theme: "flat"}})
     }, [elements])
@@ -29,6 +33,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
             return;
         }
         try {
+            setSubmittingPayment(true)
             await stripe?.confirmCardPayment(clientSecret, {
                 payment_method: {
                     card: elements?.getElement(CardElement) as StripeCardElement,
@@ -41,21 +46,25 @@ export default function Form({clientSecret, total, email}: FormProps) {
             await dispatch(completeCart())
             router.push(`/store/order/complete/${cartId}`)
         } catch(e) {
-            console.log("problem with confirm payment ", e)
+            toast.error("There was a problem with your payment " + e, {position: "bottom-center", })
         }
+        setSubmittingPayment(false)
+
     }
     if (!elements) return <></>
     return (
         <>
+            <ToastContainer />
             <CardElement id={"paymentElement"} />
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
-                <button
+                {!submittingPayment && <button
                     form={"payment-form"}
                     onClick={handlePayment}
                     className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
                 >
                     Pay {total}
-                </button>
+                </button>}
+                {submittingPayment && <BeatLoader color="#c41141" />}
             </div>
         </>
     );
