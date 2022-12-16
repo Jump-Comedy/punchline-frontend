@@ -11,6 +11,7 @@ import Image from "next/image";
 import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
 import {formatMoneyAmount} from "../../../../utils/price";
+import {toast, ToastContainer} from "react-toastify";
 
 
 
@@ -36,6 +37,7 @@ export default function ViewEvent() {
                 quantity: selectedQuantity
             };
             await dispatch(addLineItemToCart(lineItem));
+        toast.success('Added to cart!', {position: "bottom-center"});
     }
 
     useEffect( () => {
@@ -54,7 +56,7 @@ export default function ViewEvent() {
         <StoreLayout>
             {product && <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
-                {/* Product details */}
+                <ToastContainer/>
                 <div className="lg:max-w-lg lg:self-end">
                     <div className="mt-4">
                         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>

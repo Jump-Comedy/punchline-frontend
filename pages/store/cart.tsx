@@ -16,6 +16,7 @@ import Form from "../../components/Form";
 import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
 import {addMessages} from "../../store/messages-slice";
+import { ToastContainer, toast } from 'react-toastify';
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -29,11 +30,16 @@ export default function Cart3() {
     const cartId = useSelector(selectCartId);
 
     const dispatch = useAppDispatch();
-    const updateQuantity = (lineItemId: string, quantity: number) => {
-        dispatch(updateLineItemQuantity({lineItemId, quantity}))
+    const updateQuantity = async (lineItemId: string, quantity: number) => {
+        await dispatch(updateLineItemQuantity({lineItemId, quantity}))
+        toast.success('Quantity updated', {position: "bottom-center"});
+
     }
-    const deleteLineItem = (lineItemId: string) => {
-        dispatch(deleteLineItemFromCart(lineItemId))
+    const deleteLineItem = async (e, lineItemId: string) => {
+        e.preventDefault();
+        await dispatch(deleteLineItemFromCart(lineItemId))
+        toast.success('Item removed from cart', {position: "bottom-center"});
+
     }
 
     useEffect(() => {
@@ -72,7 +78,6 @@ export default function Cart3() {
             })
             return;
         }
-        console.log("not exists")
         medusa.carts.createPaymentSessions(cart.id as string)
             .then(({cart}) => {
                 //check if stripe is selected
@@ -96,9 +101,9 @@ export default function Cart3() {
 
     return (
         <StoreLayout><div className="bg-gray-50">
+            <ToastContainer />
             <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
                 <h2 className="sr-only">Checkout</h2>
-
                 <form id={"payment-form"} className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
                     <div className="mt-10 lg:mt-0">
                         <h2 className="text-lg font-medium text-gray-900">Order summary</h2>
@@ -125,7 +130,7 @@ export default function Cart3() {
 
                                                 <div className="ml-4 flex-shrink-0 flow-root">
                                                     <button
-                                                        onClick={() => deleteLineItem(item.id)}
+                                                        onClick={(e) => deleteLineItem(e, item.id)}
                                                         type="button"
                                                         className="-m-2.5 bg-white p-2.5 flex items-center justify-center text-gray-400 hover:text-gray-500"
                                                     >
