@@ -25,7 +25,8 @@ interface CreateEventValues {
     price?: number;
     currencyCode?: string;
     dateTime?: Dayjs;
-    thumbnail: any
+    thumbnail: any;
+    serviceFeeValue: number
 }
 
 export default function CreateEvent() {
@@ -56,6 +57,7 @@ export default function CreateEvent() {
             price: 20,
             dateTime: dayjs(),
             thumbnail: {},
+            serviceFeeValue: 0
         }}
                 onSubmit={async (values: CreateEventValues) => {
                 try {
@@ -108,7 +110,7 @@ export default function CreateEvent() {
                     <input onChange={props.handleChange}
                            onBlur={props.handleBlur}
                            value={props.values.name}
-                           type="text" name="name" placeholder="Type here"
+                           type="text" name="name" placeholder=""
                            className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
@@ -159,6 +161,18 @@ export default function CreateEvent() {
                             </select>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <label className="label">
+                        <span className="label-text">Service Fee per Ticket</span>
+                    </label>
+                    <input onChange={props.handleChange}
+                           onBlur={props.handleBlur}
+                           value={props.values.serviceFeeValue}
+                           type="text" name="serviceFeeValue" placeholder=""
+                           className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
             <div className="mb-6">
