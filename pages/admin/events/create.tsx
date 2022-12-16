@@ -1,6 +1,6 @@
 import * as React from 'react';
-import {useEffect} from 'react';
-import {Button, FormControl, InputLabel, MenuItem, Select, TextField} from "@mui/material";
+import {useEffect, useState} from 'react';
+import {TextField} from "@mui/material";
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
@@ -8,11 +8,16 @@ import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs, {Dayjs} from 'dayjs';
 import AdminLayout from "../../../components/layout/admin-layout";
 import {useAddEventMutation, useGetCurrenciesQuery, useGetVenueArrangementsQuery} from "../../../store/apiSlice";
-import {useFormik} from "formik";
+import {Form, Formik} from "formik";
 import {useAppDispatch} from "../../../store/store";
 import {addMessages} from "../../../store/messages-slice";
 import Medusa from "@medusajs/medusa-js";
 
+const medusa = new Medusa({
+    baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
+    maxRetries: 3,
+    apiKey: "mytoken"
+});
 interface CreateEventValues {
     venueArrangementId?: string;
     name?: string;
@@ -29,122 +34,156 @@ export default function CreateEvent() {
     const dispatch = useAppDispatch();
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
-    const formik = useFormik<CreateEventValues>({
-        initialValues: {
-            venueArrangementId: '',
-            currencyCode: '',
+    const [ venueArrangementId, setVenueArrangementId ] = useState<string>();
+    const [ currencyCode, setCurrencyCode ] = useState<string>();
+
+
+    useEffect(() => {
+        if (venueArrangements.length !== 0) {
+            setVenueArrangementId(venueArrangements[0]?.id)
+        }
+        if (currencies.length !== 0) {
+            setCurrencyCode(currencies[0]?.code)
+        }
+    }, [venueArrangements, currencies, venueArrangementId, currencyCode])
+
+    return <AdminLayout>
+        <Formik initialValues={{
+            venueArrangementId,
+            currencyCode: 'cad',
             name: '',
             description: '',
             price: 20,
             dateTime: dayjs(),
             thumbnail: {},
-        },
-        onSubmit: async (values) => {
-            try {
-                const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3, apiKey: "mytoken"});
-                console.log("th is ", values.thumbnail)
-                const imageResult = await medusa.admin.uploads.create(values.thumbnail)
-                if (imageResult.uploads && imageResult.uploads.length !== 0) {
-                    values.thumbnail = imageResult.uploads[0].url;
+        }}
+                onSubmit={async (values: CreateEventValues) => {
+                try {
+                    const imageResult = await medusa.admin.uploads.create(values.thumbnail)
+                    if (imageResult.uploads && imageResult.uploads.length !== 0) {
+                        values.thumbnail = imageResult.uploads[0].url;
+                    }
+                    await addEvent(values).unwrap()
+                    dispatch(addMessages(["Event successfully created"]))
+                } catch (e) {
+                    dispatch(addMessages(["Problem creating event"]))
                 }
-                await addEvent(values).unwrap()
-                dispatch(addMessages(["Event successfully created"]))
-                formik.resetForm()
-            } catch (e) {
-                dispatch(addMessages(["Problem creating event"]))
             }
-        },
-    });
-
-    useEffect(() => {
-        if (venueArrangements.length !== 0) {
-            formik.values.venueArrangementId = venueArrangements[0]?.id
-        }
-        if (currencies.length !== 0) {
-            formik.values.currencyCode = currencies[0]?.code
-        }
-    }, [venueArrangements, currencies, formik.values])
-
-    return <AdminLayout>
-        <form onSubmit={formik.handleSubmit}>
-            <div className="grid grid-cols-1 gap-4">
-                <div>
-                    <Button
-                        variant="contained"
-                        component="label"
-                    >
-                        Upload File
-                        <input
-                            id={"thumbnail"}
-                            type="file"
-                            onChange={(event) => {
-                                // @ts-ignore
-                                formik.setFieldValue("thumbnail", event.currentTarget.files[0]);
-                            }}
-                            name={"thumbnail"}
-                        />
-                    </Button>
-                </div>
-                <div>
-                    <FormControl fullWidth>
-                        <InputLabel>Venue</InputLabel>
-                        <Select
-                            id="venueArrangement"
-                            label="Venue"
-                            value={formik.values.venueArrangementId}
-                            onChange={formik.handleChange}
-                        >
-                            {venueArrangements.map((v: any) => <MenuItem key={v.id}
-                                                                         value={v.id}>{`${v.name}`}</MenuItem>)}
-                        </Select>
-                    </FormControl>
-                </div>
-                <div>
-                    <TextField name="name"
-                               onChange={formik.handleChange}
-                               value={formik.values.name}
-                               label="Name" variant="outlined"/>
-                </div>
-                <div>
-                    <TextField multiline={true}
-                               onChange={formik.handleChange}
-                               value={formik.values.description}
-                               name="description"
-                               label="Description" variant="outlined"/>
-                </div>
-                <div>
-                    <TextField onChange={formik.handleChange}
-                               value={formik.values.price} name="price" label="Price" variant="outlined"/>
-                </div>
-                <div>
-                    <FormControl fullWidth>
-                        <InputLabel>Currency</InputLabel>
-                        <Select
-                            name="currencyCode"
-                            onChange={formik.handleChange}
-                            value={formik.values.currencyCode}
-                            label="Currency"
-                        >
-                            {currencies.map((v: any) => <MenuItem key={v.code} value={v.code}>{`${v.name}`}</MenuItem>)}
-                        </Select>
-                    </FormControl>
-                </div>
-                <div>
-                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <DateTimePicker
-                            value={formik.values.dateTime}
-                            onChange={(value) => formik.setFieldValue('dateTime', value)}
-                            label="Date&Time picker"
-                            renderInput={(params) => <TextField {...params} type={"text"} name="dateTime"
-                            />}
-                        />
-                    </LocalizationProvider>
-                </div>
-                <div>
-                    <Button type={"submit"} variant="contained">Create Event</Button>
+        }>{props =>
+        <Form>
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <label className="label">
+                        <span className="label-text">Featured Image</span>
+                    </label>
+                    <input type="file" className="file-input file-input-bordered w-full max-w-xs" id="thumbnail"
+                           name={"thumbnail"} onChange={(event) => {
+                        // @ts-ignore
+                        props.setFieldValue("thumbnail", event.currentTarget.files[0]);
+                    }}/>
                 </div>
             </div>
-        </form>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <label className="label">
+                        <span className="label-text">Select a Venue</span>
+                    </label>
+                    <select name="venueArrangementId" className="select select-bordered"
+                            value={props.values.venueArrangementId}
+                            onBlur={props.handleBlur}
+                            onChange={props.handleChange}>
+                        <option>Choose a venue</option>
+                        {venueArrangements.map((v: any) => <option key={v.id}
+                                                                   value={v.id}>{`${v.name}`}</option>)}
+                    </select>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <label className="label">
+                        <span className="label-text">Event Title</span>
+                    </label>
+                    <input onChange={props.handleChange}
+                           onBlur={props.handleBlur}
+                           value={props.values.name}
+                           type="text" name="name" placeholder="Type here"
+                           className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+
+            <div className="mb-6">
+                <div className="form-control">
+                    <label className="label">
+                        <span className="label-text">Description</span>
+                    </label>
+                    <textarea name="description" className="textarea textarea-bordered h-24" placeholder=""
+                              onChange={props.handleChange}
+                              onBlur={props.handleBlur}
+                              value={props.values.description}></textarea>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div>
+                    <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+                        Price
+                    </label>
+                    <div className="mt-1 relative rounded-md shadow-sm">
+                        <input
+                            type="text"
+                            name="price"
+                            id="price"
+                            onChange={props.handleChange}
+                            onBlur={props.handleBlur}
+                            value={props.values.price}
+                            className="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
+                            placeholder="0.00"
+                        />
+                        <div className="absolute inset-y-0 right-0 flex items-center">
+                            <label htmlFor="currencyCode" className="sr-only">
+                                Currency
+                            </label>
+                            <select
+                                onChange={props.handleChange}
+                                onBlur={props.handleBlur}
+                                value={props.values.currencyCode}
+                                id="currencyCode"
+                                name="currencyCode"
+                                className="focus:ring-indigo-500 focus:border-indigo-500 h-full py-0 pl-2 pr-7 border-transparent bg-transparent text-gray-500 sm:text-sm rounded-md"
+                            >
+                                <option>Choose currency</option>
+                                {currencies.map((v: any) => <option key={v.code} value={v.code}>{`${v.name}`}</option>)}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className="mb-6">
+                <label htmlFor="dateTime" className="block text-sm font-medium text-gray-700">
+                    Event Date
+                </label>
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <DateTimePicker
+                        value={props.values.dateTime}
+                        onChange={(value) => props.setFieldValue('dateTime', value)}
+                        renderInput={(params) => <TextField {...params} type={"text"} name="dateTime"
+                        />}
+                    />
+                </LocalizationProvider>
+            </div>
+            <div className="mb-6">
+                <button
+                    type="submit"
+                    className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                >
+                    Create Event
+                </button>
+            </div>
+        </Form>}
+    </Formik>
     </AdminLayout>
 }
 
