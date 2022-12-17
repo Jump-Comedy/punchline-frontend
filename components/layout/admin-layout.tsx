@@ -13,10 +13,11 @@ import {
 } from '@heroicons/react/outline'
 import { SearchIcon } from '@heroicons/react/solid'
 import Messages from "../messages";
+import Link from "next/link";
 
 const navigation = [
-    { name: 'Dashboard', href: '#', icon: HomeIcon, current: true },
-    { name: 'Team', href: '#', icon: UsersIcon, current: false },
+    { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
+    { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
     { name: 'Projects', href: '#', icon: FolderIcon, current: false },
     { name: 'Calendar', href: '#', icon: CalendarIcon, current: false },
     { name: 'Documents', href: '#', icon: InboxIcon, current: false },
@@ -99,7 +100,7 @@ export default function AdminLayout({children}: any) {
                                 <div className="mt-5 flex-1 h-0 overflow-y-auto">
                                     <nav className="px-2 space-y-1">
                                         {navigation.map((item) => (
-                                            <a
+                                            <Link
                                                 key={item.name}
                                                 href={item.href}
                                                 className={classNames(
@@ -115,7 +116,7 @@ export default function AdminLayout({children}: any) {
                                                     aria-hidden="true"
                                                 />
                                                 {item.name}
-                                            </a>
+                                            </Link>
                                         ))}
                                     </nav>
                                 </div>
@@ -253,13 +254,12 @@ export default function AdminLayout({children}: any) {
                             </div>
                             <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
 
-                                <div className="py-4">
+                                 <div className="py-4">
                                     <Messages/>
                                     <div className="h-96">
                                         {children}
                                     </div>
                                 </div>
-                                {/* /End replace */}
                             </div>
                         </div>
                     </main>

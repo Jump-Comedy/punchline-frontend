@@ -56,7 +56,7 @@ export default function CreateEvent() {
             description: '',
             price: 20,
             dateTime: dayjs(),
-            thumbnail: {},
+            thumbnail: '',
             serviceFeeValue: 0
         }}
                 onSubmit={async (values: CreateEventValues) => {
@@ -68,7 +68,7 @@ export default function CreateEvent() {
                     await addEvent(values).unwrap()
                     dispatch(addMessages(["Event successfully created"]))
                 } catch (e) {
-                    dispatch(addMessages(["Problem creating event"]))
+                    dispatch(addMessages(e.data.error.errors))
                 }
             }
         }>{props =>
