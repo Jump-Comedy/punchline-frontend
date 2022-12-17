@@ -17,6 +17,7 @@ import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
 import {addMessages} from "../../store/messages-slice";
 import { ToastContainer, toast } from 'react-toastify';
+import Link from "next/link";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -98,7 +99,10 @@ export default function Cart3() {
             })
     }
 
-
+    if (cart && cart.items?.length === 0) {
+        return <StoreLayout><div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+            The cart is empty. <Link href={"/store/events/list"}>View events.</Link></div></StoreLayout>
+    }
     return (
         <StoreLayout><div className="bg-gray-50">
             <ToastContainer />
