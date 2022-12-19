@@ -17,6 +17,9 @@ import {useAppDispatch} from "../../../store/store";
 import {addMessages} from "../../../store/messages-slice";
 import Medusa from "@medusajs/medusa-js";
 import {TrashIcon} from "@heroicons/react/solid";
+import {TextInput} from "../../../components/forms/text-input";
+import {SelectInput} from "../../../components/forms/select-input";
+import {FileInput} from "../../../components/forms/file-input";
 
 const medusa = new Medusa({
     baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
@@ -80,56 +83,29 @@ export default function CreateEvent() {
             <Form>
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
-                        <label className="label">
-                            <span className="label-text">Featured Image</span>
-                        </label>
-                        <input type="file" className="file-input file-input-bordered w-full max-w-xs" id="thumbnail"
-                               name={"thumbnail"} onChange={(event) => {
-                            // @ts-ignore
-                            props.setFieldValue("thumbnail", event.currentTarget.files[0]);
-                        }}/>
+                        <FileInput label="Featured Image" name="thumbnail" className="file-input file-input-bordered w-full max-w-xs"/>
                     </div>
                 </div>
 
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
-                        <label className="label">
-                            <span className="label-text">Select a Venue</span>
-                        </label>
-                        <select name="venueArrangementId" className="select select-bordered"
-                                value={props.values.venueArrangementId}
-                                onBlur={props.handleBlur}
-                                onChange={props.handleChange}>
-                            <option>Choose a venue</option>
-                            {venueArrangements.map((v: any) => <option key={v.id}
-                                                                       value={v.id}>{`${v.name}`}</option>)}
-                        </select>
+                        <SelectInput label="Select a Venue" className="select select-bordered"
+                                     name="venueArrangementId" optionDisplayField="name"
+                                     optionValueField="id" defaultDisplay="Choose a venue"
+                                     options={venueArrangements}/>
                     </div>
                 </div>
 
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
-                        <label className="label">
-                            <span className="label-text">Event Title</span>
-                        </label>
-                        <input onChange={props.handleChange}
-                               onBlur={props.handleBlur}
-                               value={props.values.name}
-                               type="text" name="name" placeholder=""
-                               className="input input-bordered w-full max-w-xs"/>
+                        <TextInput label="Event Title" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
                     </div>
                 </div>
 
 
                 <div className="mb-6">
                     <div className="form-control">
-                        <label className="label">
-                            <span className="label-text">Description</span>
-                        </label>
-                        <textarea name="description" className="textarea textarea-bordered h-24" placeholder=""
-                                  onChange={props.handleChange}
-                                  onBlur={props.handleBlur}
-                                  value={props.values.description}></textarea>
+                        <TextInput label="Description" name="description" textarea className="textarea textarea-bordered h-24"/>
                     </div>
                 </div>
 
@@ -139,45 +115,20 @@ export default function CreateEvent() {
                             Price
                         </label>
                         <div className="mt-1 relative rounded-md shadow-sm">
-                            <input
-                                type="text"
-                                name="price"
-                                id="price"
-                                onChange={props.handleChange}
-                                onBlur={props.handleBlur}
-                                value={props.values.price}
-                                className="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
-                                placeholder="0.00"
+                            <TextInput name="price" type="text"  className="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
                             />
                             <div className="absolute inset-y-0 right-0 flex items-center">
-                                <label htmlFor="currencyCode" className="sr-only">
-                                    Currency
-                                </label>
-                                <select
-                                    onChange={props.handleChange}
-                                    onBlur={props.handleBlur}
-                                    value={props.values.currencyCode}
-                                    id="currencyCode"
-                                    name="currencyCode"
-                                    className="focus:ring-indigo-500 focus:border-indigo-500 h-full py-0 pl-2 pr-7 border-transparent bg-transparent text-gray-500 sm:text-sm rounded-md"
-                                >
-                                    <option>Choose currency</option>
-                                    {currencies.map((v: any) => <option key={v.code} value={v.code}>{`${v.name}`}</option>)}
-                                </select>
+                                <SelectInput
+                                             className="focus:ring-indigo-500 focus:border-indigo-500 h-full py-0 pl-2 pr-7 border-transparent bg-transparent text-gray-500 sm:text-sm rounded-md"
+                                             name="currencyCode" optionDisplayField="name" optionValueField="code"
+                                             defaultDisplay="Choose currency" options={currencies}/>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
-                        <label className="label">
-                            <span className="label-text">Service Fee per Ticket</span>
-                        </label>
-                        <input onChange={props.handleChange}
-                               onBlur={props.handleBlur}
-                               value={props.values.serviceFeeValue}
-                               type="text" name="serviceFeeValue" placeholder=""
-                               className="input input-bordered w-full max-w-xs"/>
+                        <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text" className="input input-bordered w-full max-w-xs"/>
                     </div>
                 </div>
                 {[...Array(numVariants)].map((elem, i) => (
@@ -201,15 +152,10 @@ export default function CreateEvent() {
                     </div>
                 ))}
                 <div className={"mb-6"}>
-                    <a href={"#"} onClick={(e) => {e.preventDefault(); props.values.dateTime.push(dayjs()); setNumVariants(e => e+1)}}>Add Row</a>
+                    <a href={"#"} onClick={(e) => {e.preventDefault(); props.values.dateTime.push(dayjs()); setNumVariants(e => e+1)}}>Add Showtime</a>
                 </div>
                 <div className="mb-6">
-                    <button
-                        type="submit"
-                        className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                    >
-                        Create Event
-                    </button>
+                    <button className="btn btn-active" type="submit">Create Event</button>
                 </div>
             </Form>}
         </Formik>
