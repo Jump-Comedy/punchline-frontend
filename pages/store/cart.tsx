@@ -19,6 +19,7 @@ import {addMessages} from "../../store/messages-slice";
 import { ToastContainer, toast } from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
+import {Cart} from "@medusajs/medusa";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -34,30 +35,37 @@ export default function Cart3() {
     const dispatch = useAppDispatch();
     const updateQuantity = async (lineItemId: string, quantity: number) => {
         await dispatch(updateLineItemQuantity({lineItemId, quantity}))
-        toast.success('Quantity updated', {position: "bottom-center"});
-
+        const cart = await addServiceChargeShippingMethod();
+        if (cart) {
+            dispatch(replaceCart(cart))
+            toast.success('Quantity updated', {position: "bottom-center"});
+        }
     }
     const deleteLineItem = async (e, lineItemId: string) => {
         e.preventDefault();
         await dispatch(deleteLineItemFromCart(lineItemId))
-        toast.success('Item removed from cart', {position: "bottom-center"});
-
+        const cart = await addServiceChargeShippingMethod();
+        if (cart) {
+            dispatch(replaceCart(cart))
+            toast.success('Item removed from cart', {position: "bottom-center"});
+        }
+    }
+    const addServiceChargeShippingMethod = async (): Promise<Partial<Cart> | void> => {
+        const shippingOptions = (await medusa.shippingOptions.listCartOptions(cartId as string)).shipping_options
+        const serviceFeesOption = shippingOptions.find((so) => so.provider_id === "service-fees")
+        if (serviceFeesOption) {
+            const response = await medusa.carts.addShippingMethod(cartId as string, {option_id: serviceFeesOption.id as string})
+            return response.cart;
+        }
     }
 
     useEffect(() => {
         if (!cartId) return;
-        const addServiceChargeShippingMethod = async () => {
-            const shippingOptions = (await medusa.shippingOptions.listCartOptions(cartId as string)).shipping_options
-            const serviceFeesOption = shippingOptions.find((so) => so.provider_id === "service-fees")
-            if (serviceFeesOption) {
-                const exists = cart.shipping_methods?.find(sm => sm.shipping_option.provider_id === "service-fees")
-                if (!exists) {
-                    const response = await medusa.carts.addShippingMethod(cartId as string, {option_id: serviceFeesOption.id as string})
-                    dispatch(replaceCart(response.cart))
-                }
+        addServiceChargeShippingMethod().then(cart => {
+            if (cart) {
+                dispatch(replaceCart(cart))
             }
-        }
-        addServiceChargeShippingMethod();
+        });
     }, [cartId])
 
     const pay = async () => {
