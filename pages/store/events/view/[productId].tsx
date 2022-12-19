@@ -36,7 +36,6 @@ export default function ViewEvent() {
                 variant_id: selectedVariantId,
                 quantity: selectedQuantity
             };
-            console.log("line item is ", lineItem)
             await dispatch(addLineItemToCart(lineItem));
         toast.success('Added to cart!', {position: "bottom-center"});
     }
