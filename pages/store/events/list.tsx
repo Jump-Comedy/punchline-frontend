@@ -37,7 +37,10 @@ export default function ProductList() {
                                             {product.title}
                                         </a>
                                     </h3>
-                                    <p className="mt-1 text-sm text-gray-500">{toShowtime(firstVariant(product)?.metadata?.startDateTime as any as string)}</p>
+                                    {product.variants.map(v => (
+                                        <p className="mt-1 text-sm text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
+                                    ))}
+
                                 </div>
                                 <p className="text-sm font-medium text-gray-900">{formatMoneyAmount(firstVariant(product)?.prices[0] as MoneyAmount)}</p>
                             </div>

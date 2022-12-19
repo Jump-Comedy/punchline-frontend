@@ -18,6 +18,7 @@ import {formatRegionAmount} from "../../utils/price";
 import {addMessages} from "../../store/messages-slice";
 import { ToastContainer, toast } from 'react-toastify';
 import Link from "next/link";
+import {toShowtime} from "../../utils/date";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -129,7 +130,7 @@ export default function Cart3() {
                                                             {item.variant.product.title}
                                                         </a>
                                                     </h4>
-                                                    <p className="mt-1 text-sm text-gray-500">{item.variant.title}</p>
+                                                    <p className="mt-1 text-sm text-gray-500">{toShowtime(item.variant.title)}</p>
                                                 </div>
 
                                                 <div className="ml-4 flex-shrink-0 flow-root">
@@ -179,7 +180,7 @@ export default function Cart3() {
                                     <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.subtotal)}</dd>
                                 </div>
                                 {cart.shipping_methods?.map(sm => (
-                                    <>{sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
+                                    <> {sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
                                         <dt className="text-sm">{sm.shipping_option.name}</dt>
                                         <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, sm.subtotal)}</dd>
                                     </div>}</>

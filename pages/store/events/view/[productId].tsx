@@ -8,7 +8,7 @@ import {useLazyGetProductQuery} from "../../../../store/apiSlice";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
 import Image from "next/image";
-import {ProductVariant} from "@medusajs/medusa";
+import {ProductOption, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
@@ -36,6 +36,7 @@ export default function ViewEvent() {
                 variant_id: selectedVariantId,
                 quantity: selectedQuantity
             };
+            console.log("line item is ", lineItem)
             await dispatch(addLineItemToCart(lineItem));
         toast.success('Added to cart!', {position: "bottom-center"});
     }
@@ -99,13 +100,15 @@ export default function ViewEvent() {
                         <form onSubmit={addToCart}>
                             <div className="sm:flex sm:justify-between">
                                 {/* Size selector */}
+                                {product.options.map( (o: ProductOption) => (
                                 <RadioGroup defaultValue={product.variants[0].id}>
-                                    <RadioGroup.Label className="block text-sm font-medium text-gray-700">Showtimes</RadioGroup.Label>
+                                    <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
                                     <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                         {product.variants.map((v: ProductVariant) => (
+                                            v.options.map(o => (
                                             <RadioGroup.Option
                                                 as="div"
-                                                onChange={() => setSelectedVariantId(v.id)}
+                                                onClick={() => setSelectedVariantId(v.id)}
                                                 key={v.id}
                                                 value={v.id}
                                                 className={({ active }) =>
@@ -118,10 +121,10 @@ export default function ViewEvent() {
                                                 {({ active, checked }) => (
                                                     <>
                                                         <RadioGroup.Label as="p" className="text-base font-medium text-gray-900">
-                                                            {toShowtime(v.metadata?.startDateTime as any as string)}
+                                                            {toShowtime(o.value)}
                                                         </RadioGroup.Label>
                                                         <RadioGroup.Description as="p" className="mt-1 text-sm text-gray-500">
-                                                            desc
+
                                                         </RadioGroup.Description>
                                                         <div
                                                             className={classNames(
@@ -133,10 +136,11 @@ export default function ViewEvent() {
                                                         />
                                                     </>
                                                 )}
-                                            </RadioGroup.Option>
-                                        ))}
+                                            </RadioGroup.Option>)
+                                            )))}
                                     </div>
                                 </RadioGroup>
+                                    ))}
                             </div>
                             <div className={"mt-4"}>
                                 <label htmlFor="quantity" className="block text-sm font-medium text-gray-700">
