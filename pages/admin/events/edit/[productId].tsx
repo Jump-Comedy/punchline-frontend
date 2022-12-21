@@ -1,0 +1,200 @@
+import * as React from 'react';
+import {useEffect, useState} from 'react';
+import {TextField} from "@mui/material";
+import {DateTimePicker} from "@mui/x-date-pickers";
+import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
+import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
+import dayjs, {Dayjs} from 'dayjs';
+import AdminLayout from "../../../../components/layout/admin-layout";
+import {
+    useGetCurrenciesQuery,
+    useGetVenueArrangementsQuery, useLazyGetProductQuery, useUpdateEventMutation
+} from "../../../../store/apiSlice";
+import {Form, Formik} from "formik";
+import {useAppDispatch} from "../../../../store/store";
+import {addError, addSuccess} from "../../../../store/messages-slice";
+import {TrashIcon} from "@heroicons/react/solid";
+import {TextInput} from "../../../../components/forms/text-input";
+import {SelectInput} from "../../../../components/forms/select-input";
+import {FileInput} from "../../../../components/forms/file-input";
+import {useRouter} from "next/router";
+import {ProductVariant} from "@medusajs/medusa";
+import Medusa from "@medusajs/medusa-js";
+const medusa = new Medusa({
+    baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
+    maxRetries: 3,
+    apiKey: "mytoken"
+});
+interface EditEventValues {
+    id?: string;
+    venueArrangementId?: string;
+    name?: string;
+    description?: string;
+    price?: number;
+    currencyCode?: string;
+    dateTime?: Dayjs[];
+    thumbnail?: any;
+    serviceFeeValue?: number;
+    variants: ProductVariant[]
+}
+
+export default function CreateEvent() {
+    const router = useRouter()
+    const {productId} = router.query
+    const [updateEvent] = useUpdateEventMutation();
+    const dispatch = useAppDispatch();
+    const {data: currencies = []} = useGetCurrenciesQuery()
+    const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
+    const [ variants, setVariants ] = useState<ProductVariant[] | undefined>([]);
+
+    const [product, setProduct] = useState<any>(undefined);
+    const [getProduct] = useLazyGetProductQuery()
+
+
+
+    useEffect(() => {
+        if (!productId) return;
+        const load = async () => {
+            const x = await getProduct(productId as string)
+            setProduct(x.data)
+            setVariants(x.data?.variants)
+        }
+        load()
+    }, [productId])
+
+    if (product === undefined || variants === undefined) return <></>
+    return <AdminLayout>
+        <Formik initialValues={{
+            venueArrangementId: product.metadata.venueArrangementId,
+            thumbnail: product.thumbnail,
+            name: product.title,
+            description: product.description,
+            price: product.variants[0].prices[0].amount/100,
+            currencyCode: product.variants[0].prices[0].currency_code,
+            serviceFeeValue: product.metadata.serviceFeeValue,
+            variants
+        }}
+                onSubmit={async (values: EditEventValues) => {
+                    try {
+                        const imageResult = await medusa.admin.uploads.create(values.thumbnail)
+                        if (imageResult.uploads && imageResult.uploads.length !== 0) {
+                            values.thumbnail = imageResult.uploads[0].url;
+                        }
+                        values.id = productId as string;
+                        values.variants = variants;
+                        const event = await updateEvent(values).unwrap()
+                        setProduct(event)
+                        dispatch(addSuccess("Event updated created"))
+                    } catch (e: any) {
+                        dispatch(addError(e.data.error.errors))
+                    }
+                }
+                }>{props =>
+            <Form>
+                <div className="mb-6">
+                    <div className="avatar">
+                        <div className="w-24 rounded">
+                            <img src={product.thumbnail} />
+                        </div>
+                    </div>
+
+                    <div className="form-control w-full max-w-xs">
+                        <FileInput label="Featured Image" name="thumbnail" className="file-input file-input-bordered w-full max-w-xs"/>
+                    </div>
+                </div>
+
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                        <SelectInput label="Select a Venue" className="select select-bordered"
+                                     name="venueArrangementId" optionDisplayField="name"
+                                     optionValueField="id" defaultDisplay="Choose a venue"
+                                     options={venueArrangements}/>
+                    </div>
+                </div>
+
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                        <TextInput label="Event Title" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
+                    </div>
+                </div>
+
+
+                <div className="mb-6">
+                    <div className="form-control">
+                        <TextInput label="Description" name="description" textarea className="textarea textarea-bordered h-24"/>
+                    </div>
+                </div>
+
+                <div className="mb-6">
+                    <div>
+                        <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+                            Price
+                        </label>
+                        <div className="mt-1 relative rounded-md shadow-sm">
+                            <TextInput name="price" type="text"  className="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
+                            />
+                            <div className="absolute inset-y-0 right-0 flex items-center">
+
+                                <SelectInput
+                                    className="focus:ring-indigo-500 focus:border-indigo-500 h-full py-0 pl-2 pr-7 border-transparent bg-transparent text-gray-500 sm:text-sm rounded-md"
+                                    name="currencyCode" optionDisplayField="name" optionValueField="code"
+                                    defaultDisplay="Choose currency" options={currencies}/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                        <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text" className="input input-bordered w-full max-w-xs"/>
+                    </div>
+                </div>
+                {variants.map((v: ProductVariant, i: number) => (
+                    <div key={v.id} className="mb-6">
+
+                        <label htmlFor={`dateTime[${i}]`} className="block text-sm font-medium text-gray-700">
+                            Event Date
+                        </label>
+                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                            <DateTimePicker
+                                value={variants[i].title}
+                                onChange={(value) => {
+                                    setVariants(variants => {
+                                        const newVariants = JSON.parse(JSON.stringify(variants))
+                                        newVariants[i].title = value
+                                        return newVariants
+                                    })
+                                }}
+                                renderInput={(params) => <TextField {...params} type={"text"}  />}
+                            />
+                        </LocalizationProvider>
+
+                        {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {
+                            e.preventDefault();
+                            setVariants(variants => {
+                                const newVariants = JSON.parse(JSON.stringify(variants))
+                                return newVariants.splice(i, 1);
+                            })
+
+                        }}>
+                            <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                        </a>}
+                    </div>
+                ))}
+                <div className={"mb-6"}>
+                    <a href={"#"} onClick={(e) => {
+                        e.preventDefault();
+                        setVariants(variants => {
+                            const newVariants = JSON.parse(JSON.stringify(variants))
+                            newVariants.push({title: dayjs()});
+                            return newVariants ;
+                        })
+                    }}>Add Showtime</a>
+                </div>
+                <div className="mb-6">
+                    <button className="btn btn-active" type="submit">Save Event</button>
+                </div>
+            </Form>}
+        </Formik>
+    </AdminLayout>
+}
+

@@ -3,11 +3,14 @@ import {AppState} from "./store";
 
 
 export interface MessagesState {
-    messages: string[];
+    errors: string[];
+    success: string[]
+
 }
 
 const initialState: MessagesState = {
-    messages: []
+    errors: [],
+    success: []
 };
 
 // @ts-ignore TODO
@@ -15,16 +18,30 @@ const messagesSlice = createSlice({
     name: 'messages',
     initialState,
     reducers: {
-        addMessages(state, action) {
-            action.payload.map( (m: string) => state.messages.push(m))
+        addError(state, action) {
+            if (Array.isArray(action.payload)) {
+                action.payload.map( (m: string) => state.errors.push(m))
+            } else {
+                state.errors.push(action.payload)
+            }
+        },
+        addSuccess(state, action) {
+            if (Array.isArray(action.payload)) {
+                action.payload.map( (m: string) => state.success.push(m))
+            } else {
+                state.success.push(action.payload)
+            }
         },
         clearMessages(state) {
-            state.messages = []
+            state.errors = []
+            state.success = []
         }
     }
 });
 
-export const selectMessages = (state: AppState): string[] => state.messages.messages;
-export const {addMessages, clearMessages} = messagesSlice.actions;
+export const selectErrors = (state: AppState): string[] => state.messages.errors;
+export const selectSuccess = (state: AppState): string[] => state.messages.success;
+
+export const {addError, addSuccess, clearMessages} = messagesSlice.actions;
 
 export default messagesSlice.reducer

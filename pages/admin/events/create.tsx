@@ -14,7 +14,7 @@ import {
 } from "../../../store/apiSlice";
 import {Form, Formik} from "formik";
 import {useAppDispatch} from "../../../store/store";
-import {addMessages} from "../../../store/messages-slice";
+import {addError, addSuccess} from "../../../store/messages-slice";
 import Medusa from "@medusajs/medusa-js";
 import {TrashIcon} from "@heroicons/react/solid";
 import {TextInput} from "../../../components/forms/text-input";
@@ -74,9 +74,9 @@ export default function CreateEvent() {
                             values.thumbnail = imageResult.uploads[0].url;
                         }
                         await addEvent(values).unwrap()
-                        dispatch(addMessages(["Event successfully created"]))
+                        dispatch(addSuccess("Event successfully created"))
                     } catch (e: any) {
-                        dispatch(addMessages(e.data.error.errors))
+                        dispatch(addError(e.data.error.errors))
                     }
                 }
                 }>{props =>

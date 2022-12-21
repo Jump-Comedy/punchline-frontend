@@ -1,6 +1,6 @@
 import type {BaseQueryFn, FetchArgs, FetchBaseQueryError,} from '@reduxjs/toolkit/query'
 import {fetchBaseQuery} from '@reduxjs/toolkit/query'
-import {addMessages, clearMessages} from "./messages-slice";
+import {addError, clearMessages} from "./messages-slice";
 import {store} from "./store";
 
 const baseQuery = fetchBaseQuery({
@@ -21,7 +21,7 @@ export const baseQueryWithReauth: BaseQueryFn<
     // @ts-ignore
     if (result.data?.error) {
         // @ts-ignore
-        store.dispatch(addMessages(result.data?.error.errors))
+        store.dispatch(addError(result.data?.error.errors))
     }
     return result
 }

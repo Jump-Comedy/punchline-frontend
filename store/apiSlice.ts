@@ -49,10 +49,17 @@ export const apiSlice = createApi({
                 body: eventInfo
             }),
         }),
+        updateEvent: builder.mutation({
+            query: ( eventInfo) => ({
+                url: `/update-event/${eventInfo.id}`,
+                method: 'POST',
+                body: eventInfo
+            }),
+        }),
 
     })
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation,
-    useAddEventMutation, useGetProductsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice
+    useAddEventMutation, useGetProductsQuery, useUpdateEventMutation, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice

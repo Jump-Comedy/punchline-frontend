@@ -15,7 +15,7 @@ import {Elements} from "@stripe/react-stripe-js";
 import Form from "../../components/Form";
 import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
-import {addMessages} from "../../store/messages-slice";
+import {addError} from "../../store/messages-slice";
 import { ToastContainer, toast } from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
@@ -41,7 +41,7 @@ export default function Cart3() {
             toast.success('Quantity updated', {position: "bottom-center"});
         }
     }
-    const deleteLineItem = async (e, lineItemId: string) => {
+    const deleteLineItem = async (e: any, lineItemId: string) => {
         e.preventDefault();
         await dispatch(deleteLineItemFromCart(lineItemId))
         const cart = await addServiceChargeShippingMethod();
@@ -70,7 +70,7 @@ export default function Cart3() {
 
     const pay = async () => {
         if (!email || email.trim() === "") {
-            dispatch(addMessages(["Email address is required."]))
+            dispatch(addError("Email address is required."))
             return;
         }
         await medusa.carts.update(cart.id as string, {

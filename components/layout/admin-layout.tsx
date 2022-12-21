@@ -18,7 +18,7 @@ import Link from "next/link";
 const navigation = [
     { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
     { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
-    { name: 'Projects', href: '#', icon: FolderIcon, current: false },
+    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
     { name: 'Calendar', href: '#', icon: CalendarIcon, current: false },
     { name: 'Documents', href: '#', icon: InboxIcon, current: false },
     { name: 'Reports', href: '#', icon: ChartBarIcon, current: false },

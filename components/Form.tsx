@@ -5,7 +5,7 @@ import {useEffect, useState} from "react";
 import {useRouter} from "next/router";
 import {useSelector} from "react-redux";
 import {StripeCardElement} from "@stripe/stripe-js";
-import {addMessages} from "../store/messages-slice";
+import {addError} from "../store/messages-slice";
 import {BeatLoader} from "react-spinners";
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -29,7 +29,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
     async function handlePayment(e: any) {
         e.preventDefault()
         if (!email || email.trim() === "") {
-            dispatch(addMessages(["Email address is required."]))
+            dispatch(addError("Email address is required."))
             return;
         }
         try {

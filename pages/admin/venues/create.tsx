@@ -1,10 +1,9 @@
 import * as React from 'react';
-import {Button, TextField} from "@mui/material";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {Form, Formik, useFormik} from "formik";
 import {useAddVenueMutation} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
-import {addMessages} from "../../../store/messages-slice";
+import {addError, addSuccess} from "../../../store/messages-slice";
 
 type AddVenueValues = {
     name: string;
@@ -23,10 +22,10 @@ export default function Create(props: any) {
         } onSubmit={async (values) => {
             try {
                 await addVenue(values).unwrap()
-                dispatch(addMessages(["Venue successfully created"]))
-            } catch (e) {
+                dispatch(addSuccess("Venue successfully created"))
+            } catch (e: any) {
                 console.log("e is ", e)
-                dispatch(addMessages(e.data.error.errors))
+                dispatch(addError(e.data.error.errors))
             }
         }}>{props =>
         <Form>
