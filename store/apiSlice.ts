@@ -19,7 +19,7 @@ export const apiSlice = createApi({
 
         }),
         getVenueArrangements: builder.query<VenueArrangement[], void>({
-            query: () => '/venue-arrangement',
+            query: () => '/store/venue/arrangements',
             providesTags: ['Venue']
         }),
         getProducts: builder.query<Product[], void>({
@@ -36,7 +36,7 @@ export const apiSlice = createApi({
         }),
         addVenue: builder.mutation({
             query: venueInfo => ({
-                url: '/create-venue',
+                url: '/store/venue',
                 method: 'POST',
                 body: venueInfo
             }),
@@ -44,15 +44,15 @@ export const apiSlice = createApi({
         }),
         addEvent: builder.mutation({
             query: eventInfo => ({
-                url: '/create-event',
+                url: '/store/event',
                 method: 'POST',
                 body: eventInfo
             }),
         }),
         updateEvent: builder.mutation({
             query: ( eventInfo) => ({
-                url: `/update-event/${eventInfo.id}`,
-                method: 'POST',
+                url: `/store/event/${eventInfo.id}`,
+                method: 'PUT',
                 body: eventInfo
             }),
         }),

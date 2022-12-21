@@ -84,7 +84,7 @@ export default function CreateEvent() {
                         values.variants = variants;
                         const event = await updateEvent(values).unwrap()
                         setProduct(event)
-                        dispatch(addSuccess("Event updated created"))
+                        dispatch(addSuccess("Event updated"))
                     } catch (e: any) {
                         dispatch(addError(e.data.error.errors))
                     }
