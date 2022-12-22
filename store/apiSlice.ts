@@ -19,7 +19,7 @@ export const apiSlice = createApi({
 
         }),
         getVenueArrangements: builder.query<VenueArrangement[], void>({
-            query: () => '/store/venue/arrangements',
+            query: () => '/store/venue/arrangement',
             providesTags: ['Venue']
         }),
         getProducts: builder.query<Product[], void>({
@@ -36,7 +36,7 @@ export const apiSlice = createApi({
         }),
         addVenue: builder.mutation({
             query: venueInfo => ({
-                url: '/store/venue',
+                url: '/store/venue/arrangement',
                 method: 'POST',
                 body: venueInfo
             }),
