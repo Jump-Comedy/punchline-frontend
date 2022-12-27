@@ -4,7 +4,6 @@ import {TextField} from "@mui/material";
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
-// @ts-ignore
 import dayjs, {Dayjs} from 'dayjs';
 import AdminLayout from "../../../components/layout/admin-layout";
 import {
