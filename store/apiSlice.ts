@@ -8,7 +8,7 @@ import {baseQueryWithReauth} from "./customBaseQuery";
 export const apiSlice = createApi({
     // The cache reducer expects to be added at `state.api` (already default - this is optional)
     reducerPath: 'api',
-    tagTypes: ['Venue'],
+    tagTypes: ['Venue', 'Products', 'Product'],
     // All of our requests will have URLs starting with '/fakeApi'
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
@@ -24,10 +24,12 @@ export const apiSlice = createApi({
         }),
         getProducts: builder.query<Product[], void>({
             query: () => '/store/products',
+            providesTags: ['Products'],
             transformResponse: (response: { products: any }) => response.products,
         }),
         getProduct: builder.query<Product, string>({
             query: (productId) => `/store/products/${productId}`,
+            providesTags: ['Product'],
             transformResponse: (response: { product: any }) => response.product,
         }),
         getOrderByCartId: builder.query<Order, string>({
@@ -48,6 +50,7 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: eventInfo
             }),
+            invalidatesTags: ['Product', 'Products']
         }),
         updateEvent: builder.mutation({
             query: ( eventInfo) => ({
@@ -55,6 +58,7 @@ export const apiSlice = createApi({
                 method: 'PUT',
                 body: eventInfo
             }),
+            invalidatesTags: ['Product', 'Products']
         }),
 
     })
