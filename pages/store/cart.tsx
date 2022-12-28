@@ -20,6 +20,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
 import {Cart} from "@medusajs/medusa";
+import {string} from 'yup';
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -71,15 +72,18 @@ export default function Cart3() {
 
     const continueToPayment = async (e: any) => {
         e.preventDefault()
-        if (!email || email.trim() === "") {
+        let emailSchema = string().email().required()
+        try {
+            emailSchema.validateSync(email)
+        } catch (e) {
             dispatch(addError("Email address is required."))
-        } else {
-            await medusa.carts.update(cart.id as string, {
-                email: email
-            })
-            setEmailReadOnly(true)
-            setShowPaymentSection(true)
+            return
         }
+        await medusa.carts.update(cart.id as string, {
+            email: email
+        })
+        setEmailReadOnly(true)
+        setShowPaymentSection(true)
     }
 
     const showStripeForm = async () => {
