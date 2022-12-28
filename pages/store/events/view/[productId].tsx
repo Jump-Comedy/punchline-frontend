@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import { CheckIcon } from '@heroicons/react/solid'
+import {CheckIcon, XCircleIcon} from '@heroicons/react/solid'
 import { RadioGroup } from '@headlessui/react'
 import { useRouter } from 'next/router'
 
@@ -8,10 +8,12 @@ import {useLazyGetProductQuery} from "../../../../store/apiSlice";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
 import Image from "next/image";
-import {ProductOption, ProductVariant} from "@medusajs/medusa";
+import {Product, ProductOption, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
+import {isVariantInStock} from "../../../../utils/cart";
+import StockIndicator from "../../../../components/stock-indicator";
 
 
 
@@ -26,27 +28,36 @@ export default function ViewEvent() {
     const [product, setProduct] = useState<any>(undefined);
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
+    const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
 
     const dispatch = useAppDispatch();
 
 
     const addToCart = async (e: any) => {
         e.preventDefault();
-            const lineItem = {
-                variant_id: selectedVariantId,
-                quantity: selectedQuantity
-            };
-            await dispatch(addLineItemToCart(lineItem));
-        toast.success('Added to cart!', {position: "bottom-center"});
+        const lineItem = {
+            variant_id: selectedVariantId,
+            quantity: selectedQuantity
+        };
+        const result = await dispatch(addLineItemToCart(lineItem));
+        if (!result.payload) {
+            toast.warning('Could not add to cart.', {position: "bottom-center"});
+        } else {
+            toast.success('Added to cart!', {position: "bottom-center"});
+        }
     }
 
     useEffect( () => {
         if (productId) {
             const load = async () => {
                 const x = await getProduct(productId as string)
-                setProduct(x.data)
-                setSelectedVariantId(x.data?.variants[0].id as string)
-
+                const p = x.data as Product;
+                setProduct(p)
+                setSelectedVariantId(p.variants[0].id as string)
+                function firstVariantCanBeAddedToCart() {
+                    return !p.variants[0].manage_inventory || (p.variants[0].manage_inventory && p.variants[0].inventory_quantity !== 0);
+                }
+                setShowAddToBag(firstVariantCanBeAddedToCart())
             }
             load()
         }
@@ -74,11 +85,6 @@ export default function ViewEvent() {
                         <div className="mt-4 space-y-6">
                             <p className="text-base text-gray-500">{product.description}</p>
                         </div>
-
-                        <div className="mt-6 flex items-center">
-                            <CheckIcon className="flex-shrink-0 w-5 h-5 text-green-500" aria-hidden="true" />
-                            <p className="ml-2 text-sm text-gray-500">In stock and ready to ship</p>
-                        </div>
                     </section>
                 </div>
 
@@ -100,7 +106,7 @@ export default function ViewEvent() {
                             <div className="sm:flex sm:justify-between">
                                 {/* Size selector */}
                                 {product.options.map( (o: ProductOption) => (
-                                <RadioGroup defaultValue={product.variants[0].id}>
+                                <RadioGroup defaultValue={product.variants[0].id} key={o.id}>
                                     <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
                                     <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                         {product.variants.map((v: ProductVariant) => (
@@ -123,7 +129,7 @@ export default function ViewEvent() {
                                                             {toShowtime(o.value)}
                                                         </RadioGroup.Label>
                                                         <RadioGroup.Description as="p" className="mt-1 text-sm text-gray-500">
-
+                                                            <StockIndicator inStock={isVariantInStock(v)}/>
                                                         </RadioGroup.Description>
                                                         <div
                                                             className={classNames(
@@ -162,12 +168,8 @@ export default function ViewEvent() {
                                 </select>
                             </div>
                             <div className="mt-10">
-                                <button
-                                    type="submit"
-                                    className="w-full bg-indigo-600 border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
-                                >
-                                    Add to bag
-                                </button>
+                                {showAddToBag && <button className="btn btn-primary btn-block" type={"submit"}>Add to Bag</button>}
+                                {!showAddToBag && <button disabled={true} className="btn ghost btn-block">Add to Bag</button>}
                             </div>
                         </form>
                     </section>

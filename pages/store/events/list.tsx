@@ -1,9 +1,10 @@
 import StoreLayout from "../../../components/layout/store-layout";
 import {useGetProductsQuery} from "../../../store/apiSlice";
-import Image from "next/image";
 import {MoneyAmount, Product, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../utils/date";
 import {formatMoneyAmount} from "../../../utils/price";
+import StockIndicator from "../../../components/stock-indicator";
+import {isProductInStock} from "../../../utils/cart";
 
 export default function ProductList() {
     const {
@@ -41,10 +42,11 @@ export default function ProductList() {
                                 <p className="text-sm text-gray-500">{product.description}</p>
                                 <div className="flex-1 flex flex-col justify-end">
                                     {product.variants.map(v => (
-                                        <p className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
+                                        <p key={v.id} className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
                                     ))}
                                     <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product)?.prices[0] as MoneyAmount)}</p>
                                 </div>
+                                <StockIndicator inStock={isProductInStock(product)}/>
                             </div>
                         </div>
                     ))}
