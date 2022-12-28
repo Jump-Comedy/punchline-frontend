@@ -25,9 +25,10 @@ const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as s
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
 export default function Cart3() {
-    const [showStripeForm, setShowStripeForm] = useState(false);
+    const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
     const [email, setEmail] = useState<string>()
+    const [emailReadOnly, setEmailReadOnly] = useState(false)
 
     const cart = useSelector(selectCartState);
     const cartId = useSelector(selectCartId);
@@ -68,21 +69,26 @@ export default function Cart3() {
         });
     }, [cartId])
 
-    const pay = async () => {
+    const continueToPayment = async (e: any) => {
+        e.preventDefault()
         if (!email || email.trim() === "") {
             dispatch(addError("Email address is required."))
-            return;
+        } else {
+            await medusa.carts.update(cart.id as string, {
+                email: email
+            })
+            setEmailReadOnly(true)
+            setShowPaymentSection(true)
         }
-        await medusa.carts.update(cart.id as string, {
-            email: email
-        })
+    }
+
+    const showStripeForm = async () => {
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
             medusa.carts.setPaymentSession(cart.id as string, {
                 provider_id: 'stripe'
             }).then(async ({cart}) => {
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 await dispatch(replaceCart(cart))
-                setShowStripeForm(true)
             }).catch((e) => {
                 console.log("didn't work ", e)
             })
@@ -101,7 +107,6 @@ export default function Cart3() {
                 }).then(({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
-                    setShowStripeForm(true)
                 }).catch(e => {
                     console.log("nope ", e)
                 })
@@ -216,6 +221,7 @@ export default function Cart3() {
                                 <div className="mt-1">
                                     <input
                                         type="email"
+                                        readOnly={emailReadOnly}
                                         onChange={(e) => setEmail(e.target.value)}
                                         id="email-address"
                                         value={email}
@@ -225,10 +231,19 @@ export default function Cart3() {
                                     />
                                 </div>
                             </div>
+                            <div className="mt-4">
+                                {!showPaymentSection && <button
+                                    form={"payment-form"}
+                                    onClick={continueToPayment}
+                                    className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
+                                >
+                                    Continue to Payment
+                                </button>}
+                            </div>
                         </div>
 
                         {/* Payment */}
-                        <div className="mt-10 border-t border-gray-200 pt-10">
+                        {showPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
                             <h2 className="text-lg font-medium text-gray-900">Payment</h2>
 
                             <fieldset className="mt-4">
@@ -236,24 +251,13 @@ export default function Cart3() {
                                 <div className="space-y-4 sm:flex sm:items-center sm:space-y-0 sm:space-x-10">
                                     {[{id: 'stripe', title: 'Credit Card'}].map((paymentMethod, paymentMethodIdx) => (
                                         <div key={paymentMethod.id} className="flex items-center">
-                                            {paymentMethodIdx === 0 ? (
                                                 <input
                                                     id={paymentMethod.id}
                                                     name="payment-type"
                                                     type="radio"
-                                                    onClick={pay}
-                                                    defaultChecked
+                                                    onClick={showStripeForm}
                                                     className="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300"
                                                 />
-                                            ) : (
-                                                <input
-                                                    id={paymentMethod.id}
-                                                    name="payment-type"
-                                                    type="radio"
-                                                    className="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300"
-                                                />
-                                            )}
-
                                             <label htmlFor={paymentMethod.id} className="ml-3 block text-sm font-medium text-gray-700">
                                                 {paymentMethod.title}
                                             </label>
@@ -263,11 +267,11 @@ export default function Cart3() {
                             </fieldset>
 
                             <div className="mt-6 grid gap-y-6 gap-x-4">
-                                {showStripeForm && clientSecret && <Elements stripe={stripePromise} options={{
+                                {clientSecret && <Elements stripe={stripePromise} options={{
                                     clientSecret
                                 }}><Form email={email} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
                             </div>
-                        </div>
+                        </div>}
                     </div>
 
 
