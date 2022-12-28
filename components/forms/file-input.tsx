@@ -7,7 +7,9 @@ export const FileInput = ({label, ...props}: any) => {
         <span className="label-text">{label}</span>
     </label>}<input type="file"
         {...props} onChange={(event) => {
-            formik.setFieldValue(props.name, event.currentTarget.files[0])
+            if (event.currentTarget.files !== null && event.currentTarget.files.length !== 0) {
+                formik.setFieldValue(props.name, (event.currentTarget.files as FileList)[0])
+            }
     }}/>
 
     </>

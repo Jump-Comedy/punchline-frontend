@@ -24,7 +24,7 @@ export default function ProductListAdmin() {
                 </thead>
                 <tbody>
                 {products && products.map(p => (
-                <tr>
+                <tr key={p.id}>
                     <th>
                         <label>
                             <input type="checkbox" className="checkbox" />

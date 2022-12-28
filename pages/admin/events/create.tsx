@@ -131,7 +131,7 @@ export default function CreateEvent() {
                     </div>
                 </div>
                 {[...Array(numVariants)].map((elem, i) => (
-                    <div className="mb-6">
+                    <div key={i} className="mb-6">
 
                         <label htmlFor={`dateTime[${i}]`} className="block text-sm font-medium text-gray-700">
                             Event Date
