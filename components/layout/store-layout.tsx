@@ -17,10 +17,6 @@ const footerNavigation = {
     ],
 }
 
-function classNames(...classes: any[]) {
-    return classes.filter(Boolean).join(' ')
-}
-
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -84,45 +80,6 @@ export default function StoreLayout({children}: any) {
                                     </a>
                                 </div>
                             </div>
-
-                            <div className="border-t border-gray-200 py-6 px-4 space-y-6">
-                                {/* Currency selector */}
-                                <form>
-                                    <div className="inline-block">
-                                        <label htmlFor="mobile-currency" className="sr-only">
-                                            Currency
-                                        </label>
-                                        <div className="-ml-2 group relative border-transparent rounded-md focus-within:ring-2 focus-within:ring-white">
-                                            <select
-                                                id="mobile-currency"
-                                                name="currency"
-                                                className="bg-none border-transparent rounded-md py-0.5 pl-2 pr-5 flex items-center text-sm font-medium text-gray-700 group-hover:text-gray-800 focus:outline-none focus:ring-0 focus:border-transparent"
-                                            >
-                                                {currencies.map((currency) => (
-                                                    <option key={currency}>{currency}</option>
-                                                ))}
-                                            </select>
-                                            <div className="absolute right-0 inset-y-0 flex items-center pointer-events-none">
-                                                <svg
-                                                    aria-hidden="true"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    fill="none"
-                                                    viewBox="0 0 20 20"
-                                                    className="w-5 h-5 text-gray-500"
-                                                >
-                                                    <path
-                                                        stroke="currentColor"
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        strokeWidth="1.5"
-                                                        d="M6 8l4 4 4-4"
-                                                    />
-                                                </svg>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
                         </div>
                     </Transition.Child>
                 </Dialog>
@@ -131,60 +88,6 @@ export default function StoreLayout({children}: any) {
             <header className="relative z-10">
                 <nav aria-label="Top">
                     {/* Top navigation */}
-                    <div className="bg-gray-900">
-                        <div className="max-w-7xl mx-auto h-10 px-4 flex items-center justify-between sm:px-6 lg:px-8">
-                            {/* Currency selector */}
-                            <form className="hidden lg:block lg:flex-1">
-                                <div className="flex">
-                                    <label htmlFor="desktop-currency" className="sr-only">
-                                        Currency
-                                    </label>
-                                    <div className="-ml-2 group relative bg-gray-900 border-transparent rounded-md focus-within:ring-2 focus-within:ring-white">
-                                        <select
-                                            id="desktop-currency"
-                                            name="currency"
-                                            className="bg-none bg-gray-900 border-transparent rounded-md py-0.5 pl-2 pr-5 flex items-center text-sm font-medium text-white group-hover:text-gray-100 focus:outline-none focus:ring-0 focus:border-transparent"
-                                        >
-                                            {currencies.map((currency) => (
-                                                <option key={currency}>{currency}</option>
-                                            ))}
-                                        </select>
-                                        <div className="absolute right-0 inset-y-0 flex items-center pointer-events-none">
-                                            <svg
-                                                aria-hidden="true"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                viewBox="0 0 20 20"
-                                                className="w-5 h-5 text-gray-300"
-                                            >
-                                                <path
-                                                    stroke="currentColor"
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth="1.5"
-                                                    d="M6 8l4 4 4-4"
-                                                />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-
-                            <p className="flex-1 text-center text-sm font-medium text-white lg:flex-none">
-                                Get free delivery on orders over $100
-                            </p>
-
-                            <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:space-x-6">
-                                <a href="#" className="text-sm font-medium text-white hover:text-gray-100">
-                                    Create an account
-                                </a>
-                                <span className="h-6 w-px bg-gray-600" aria-hidden="true" />
-                                <a href="#" className="text-sm font-medium text-white hover:text-gray-100">
-                                    Sign in
-                                </a>
-                            </div>
-                        </div>
-                    </div>
 
                     {/* Secondary navigation */}
                     <div className="bg-white">
@@ -225,12 +128,6 @@ export default function StoreLayout({children}: any) {
                                             <span className="sr-only">Open menu</span>
                                             <MenuIcon className="h-6 w-6" aria-hidden="true" />
                                         </button>
-
-                                        {/* Search */}
-                                        <a href="#" className="ml-2 p-2 text-gray-400 hover:text-gray-500">
-                                            <span className="sr-only">Search</span>
-                                            <SearchIcon className="w-6 h-6" aria-hidden="true" />
-                                        </a>
                                     </div>
 
                                     {/* Logo (lg-) */}
@@ -245,24 +142,6 @@ export default function StoreLayout({children}: any) {
 
                                     <div className="flex-1 flex items-center justify-end">
                                         <div className="flex items-center lg:ml-8">
-                                            <div className="flex space-x-8">
-                                                <div className="hidden lg:flex">
-                                                    <a href="#" className="-m-2 p-2 text-gray-400 hover:text-gray-500">
-                                                        <span className="sr-only">Search</span>
-                                                        <SearchIcon className="w-6 h-6" aria-hidden="true" />
-                                                    </a>
-                                                </div>
-
-                                                <div className="flex">
-                                                    <a href="#" className="-m-2 p-2 text-gray-400 hover:text-gray-500">
-                                                        <span className="sr-only">Account</span>
-                                                        <UserIcon className="w-6 h-6" aria-hidden="true" />
-                                                    </a>
-                                                </div>
-                                            </div>
-
-                                            <span className="mx-4 h-6 w-px bg-gray-200 lg:mx-6" aria-hidden="true" />
-
                                             <div className="flow-root">
                                                 <StoreNav/>
                                             </div>
@@ -296,95 +175,12 @@ export default function StoreLayout({children}: any) {
                                     className="h-8 w-auto"
                                 />
                             </div>
-                            <div className="mt-16 max-w-5xl mx-auto xl:grid xl:grid-cols-2 xl:gap-8">
-                                <div className="grid grid-cols-2 gap-8 xl:col-span-2">
-                                    <div className="space-y-12 md:space-y-0 md:grid md:grid-cols-2 md:gap-8">
-                                        <div>
-                                            <h3 className="text-sm font-medium text-gray-900">Products</h3>
-                                            <ul role="list" className="mt-6 space-y-6">
-                                                {footerNavigation.products.map((item) => (
-                                                    <li key={item.name} className="text-sm">
-                                                        <a href={item.href} className="text-gray-500 hover:text-gray-600">
-                                                            {item.name}
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="lg:grid lg:grid-cols-2 lg:gap-x-6 xl:gap-x-8">
-                            <div className="bg-gray-100 rounded-lg p-6 flex items-center sm:p-10">
-                                <div className="max-w-sm mx-auto">
-                                    <h3 className="font-semibold text-gray-900">Sign up for our newsletter</h3>
-                                    <p className="mt-2 text-sm text-gray-500">
-                                        The latest news, articles, and resources, sent to your inbox weekly.
-                                    </p>
-                                    <form className="mt-4 sm:mt-6 sm:flex">
-                                        <label htmlFor="email-address" className="sr-only">
-                                            Email address
-                                        </label>
-                                        <input
-                                            id="email-address"
-                                            type="text"
-                                            autoComplete="email"
-                                            required
-                                            className="appearance-none min-w-0 w-full bg-white border border-gray-300 rounded-md shadow-sm py-2 px-4 text-base text-gray-900 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
-                                        />
-                                        <div className="mt-3 sm:flex-shrink-0 sm:mt-0 sm:ml-4">
-                                            <button
-                                                type="submit"
-                                                className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-2 px-4 flex items-center justify-center text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-indigo-500"
-                                            >
-                                                Sign up
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-
-                            <div className="mt-6 relative py-12 px-6 flex items-center sm:py-16 sm:px-10 lg:mt-0">
-                                <div className="absolute inset-0 rounded-lg overflow-hidden">
-                                    <img
-                                        src="https://tailwindui.com/img/ecommerce-images/footer-02-exclusive-sale.jpg"
-                                        alt=""
-                                        className="w-full h-full filter saturate-0 object-center object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-indigo-600 bg-opacity-90" />
-                                </div>
-                                <div className="relative max-w-sm mx-auto text-center">
-                                    <h3 className="text-2xl font-extrabold tracking-tight text-white">Get early access</h3>
-                                    <p className="mt-2 text-gray-200">
-                                        Did you sign up to the newsletter? If so, use the keyword we sent you to get access.{' '}
-                                        <a href="#" className="font-bold text-white whitespace-nowrap hover:text-gray-200">
-                                            Go now<span aria-hidden="true"> &rarr;</span>
-                                        </a>
-                                    </p>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
                     <div className="py-10 md:flex md:items-center md:justify-between">
                         <div className="text-center md:text-left">
-                            <p className="text-sm text-gray-500">&copy; 2021 All Rights Reserved</p>
-                        </div>
-
-                        <div className="mt-4 flex items-center justify-center md:mt-0">
-                            <div className="ml-6 border-l border-gray-200 pl-6">
-                                <a href="#" className="flex items-center text-gray-500 hover:text-gray-600">
-                                    <img
-                                        src="https://tailwindui.com/img/flags/flag-canada.svg"
-                                        alt=""
-                                        className="w-5 h-auto flex-shrink-0"
-                                    />
-                                    <span className="ml-3 text-sm">Change</span>
-                                    <span className="sr-only">location and currency</span>
-                                </a>
-                            </div>
+                            <p className="text-sm text-gray-500">&copy; 2022 All Rights Reserved</p>
                         </div>
                     </div>
                 </div>
