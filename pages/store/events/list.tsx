@@ -17,32 +17,34 @@ export default function ProductList() {
     return <StoreLayout>
 
         <div className="bg-white">
-            <div className="mx-auto max-w-2xl py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
-                <div className="mt-6 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
+                <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
                     {products && products.map((product) => (
-                        <div key={product.id} className="group relative">
-                            <div className="min-h-80 aspect-w-1 aspect-h-1 w-full overflow-hidden rounded-md bg-gray-200 group-hover:opacity-75 lg:aspect-none lg:h-80">
-                                {product.thumbnail && <Image
-                                    alt={"Product Image"}
-                                    fill={true}
-                                    src={product.thumbnail as string}
-                                    className="h-full w-full object-cover object-center lg:h-full lg:w-full"
+                        <div
+                            key={product.id}
+                            className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
+                        >
+                            <div className="aspect-w-3 aspect-h-4 bg-gray-200 group-hover:opacity-75 sm:aspect-none sm:h-96">
+                                {product.thumbnail && <img
+                                    src={product.thumbnail}
+                                    alt={product.title}
+                                    className="w-full h-full object-center object-cover sm:w-full sm:h-full"
                                 />}
                             </div>
-                            <div className="mt-4 flex justify-between">
-                                <div>
-                                    <h3 className="text-sm text-gray-700">
-                                        <a href={`/store/events/view/${product.id}`}>
-                                            <span aria-hidden="true" className="absolute inset-0" />
-                                            {product.title}
-                                        </a>
-                                    </h3>
+                            <div className="flex-1 p-4 space-y-2 flex flex-col">
+                                <h3 className="text-sm font-medium text-gray-900">
+                                    <a href={`/store/events/view/${product.id}`}>
+                                        <span aria-hidden="true" className="absolute inset-0" />
+                                        {product.title}
+                                    </a>
+                                </h3>
+                                <p className="text-sm text-gray-500">{product.description}</p>
+                                <div className="flex-1 flex flex-col justify-end">
                                     {product.variants.map(v => (
-                                        <p className="mt-1 text-sm text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
+                                        <p className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
                                     ))}
-
+                                    <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product)?.prices[0] as MoneyAmount)}</p>
                                 </div>
-                                <p className="text-sm font-medium text-gray-900">{formatMoneyAmount(firstVariant(product)?.prices[0] as MoneyAmount)}</p>
                             </div>
                         </div>
                     ))}
