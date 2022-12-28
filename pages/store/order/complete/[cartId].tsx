@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react'
-import { useRouter } from 'next/router'
+import {useRouter} from 'next/router'
 
 import StoreLayout from "../../../../components/layout/store-layout";
-import {useLazyGetOrderByCartIdQuery, useLazyGetProductQuery} from "../../../../store/apiSlice";
+import {useLazyGetOrderByCartIdQuery, useLazyGetOrderNumberByOrderIdQuery} from "../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import Image from "next/image";
 import {formatRegionAmount} from "../../../../utils/price";
@@ -12,19 +12,24 @@ export default function OrderComplete() {
     const router = useRouter()
     const {cartId} = router.query
     const [getOrderByCartId] = useLazyGetOrderByCartIdQuery()
-    const [order, setOrder] = useState<Order>();
+    const [getOrderNumberByOrderId] = useLazyGetOrderNumberByOrderIdQuery();
+    const [order, setOrder] = useState<Order | undefined>();
+    const [orderNumber, setOrderNumber] = useState<string | undefined>();
+
 
 
     useEffect(() => {
         if (cartId) {
             const load = async () => {
-                const result = await getOrderByCartId(cartId as string)
-                setOrder(result.data)
+                const orderByCardIdResult = await getOrderByCartId(cartId as string)
+                setOrder(orderByCardIdResult.data)
+                const orderNumberByOrderIdResult = await getOrderNumberByOrderId(orderByCardIdResult.data?.id as string);
+                setOrderNumber(orderNumberByOrderIdResult.data)
             }
             load()
         }
-    }, [cartId, getOrderByCartId])
-    if (order === undefined) return;
+    }, [cartId, getOrderByCartId, getOrderNumberByOrderId])
+    if (order === undefined || orderNumber === undefined) return;
     return <StoreLayout>
             <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
                 <div className="max-w-3xl mx-auto">
@@ -35,7 +40,7 @@ export default function OrderComplete() {
 
                         <dl className="mt-12 text-sm font-medium">
                             <dt className="text-gray-900">Order Number</dt>
-                            <dd className="text-indigo-600 mt-2">{order.id}</dd>
+                            <dd className="text-indigo-600 mt-2">{orderNumber}</dd>
                         </dl>
                     </div>
 
