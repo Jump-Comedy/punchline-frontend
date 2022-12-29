@@ -15,7 +15,7 @@ import {Elements} from "@stripe/react-stripe-js";
 import Form from "../../components/Form";
 import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
-import {addError} from "../../store/messages-slice";
+import {addError, clearMessages} from "../../store/messages-slice";
 import { ToastContainer, toast } from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
@@ -71,6 +71,7 @@ export default function Cart3() {
     }, [cartId])
 
     const continueToPayment = async (e: any) => {
+        dispatch(clearMessages())
         e.preventDefault()
         let emailSchema = string().email().required()
         try {
@@ -82,6 +83,7 @@ export default function Cart3() {
         await medusa.carts.update(cart.id as string, {
             email: email
         })
+        await showStripeForm()
         setEmailReadOnly(true)
         setShowPaymentSection(true)
     }
@@ -249,27 +251,6 @@ export default function Cart3() {
                         {/* Payment */}
                         {showPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
                             <h2 className="text-lg font-medium text-gray-900">Payment</h2>
-
-                            <fieldset className="mt-4">
-                                <legend className="sr-only">Payment type</legend>
-                                <div className="space-y-4 sm:flex sm:items-center sm:space-y-0 sm:space-x-10">
-                                    {[{id: 'stripe', title: 'Credit Card'}].map((paymentMethod, paymentMethodIdx) => (
-                                        <div key={paymentMethod.id} className="flex items-center">
-                                                <input
-                                                    id={paymentMethod.id}
-                                                    name="payment-type"
-                                                    type="radio"
-                                                    onClick={showStripeForm}
-                                                    className="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300"
-                                                />
-                                            <label htmlFor={paymentMethod.id} className="ml-3 block text-sm font-medium text-gray-700">
-                                                {paymentMethod.title}
-                                            </label>
-                                        </div>
-                                    ))}
-                                </div>
-                            </fieldset>
-
                             <div className="mt-6 grid gap-y-6 gap-x-4">
                                 {clientSecret && <Elements stripe={stripePromise} options={{
                                     clientSecret
