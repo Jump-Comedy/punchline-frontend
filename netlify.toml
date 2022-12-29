@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "/"
+  to = "/store/events/list"
+  status = 302
+  force = false
