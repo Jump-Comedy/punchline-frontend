@@ -21,6 +21,7 @@ import Link from "next/link";
 import {toShowtime} from "../../utils/date";
 import {Cart} from "@medusajs/medusa";
 import {string} from 'yup';
+import CartTotals from "../../components/cart-totals";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -193,27 +194,7 @@ export default function Cart3() {
                                     </li>
                                 ))}
                             </ul>
-                            <dl className="border-t border-gray-200 py-6 px-4 space-y-6 sm:px-6">
-                                <div className="flex items-center justify-between">
-                                    <dt className="text-sm">Subtotal</dt>
-                                    <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.subtotal)}</dd>
-                                </div>
-                                {cart.shipping_methods?.map(sm => (
-                                    <> {sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
-                                        <dt className="text-sm">{sm.shipping_option.name}</dt>
-                                        <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, sm.subtotal)}</dd>
-                                    </div>}</>
-                                ))
-                                }
-                                <div className="flex items-center justify-between">
-                                    <dt className="text-sm">Taxes</dt>
-                                    <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.tax_total)}</dd>
-                                </div>
-                                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
-                                    <dt className="text-base font-medium">Total</dt>
-                                    <dd className="text-base font-medium text-gray-900">{formatRegionAmount(cart.region, cart.total)}</dd>
-                                </div>
-                            </dl>
+                            <CartTotals cart={cart}/>
                         </div>
                     </div>
                     <div>

@@ -6,6 +6,7 @@ import {useLazyGetOrderByCartIdQuery, useLazyGetOrderNumberByOrderIdQuery} from 
 import {Order} from "@medusajs/medusa";
 import Image from "next/image";
 import {formatRegionAmount} from "../../../../utils/price";
+import OrderTotals from "../../../../components/order-totals";
 
 
 export default function OrderComplete() {
@@ -84,21 +85,7 @@ export default function OrderComplete() {
 
                         <div className="sm:ml-40 sm:pl-6">
                             <h3 className="sr-only">Summary</h3>
-
-                            <dl className="space-y-6 border-t border-gray-200 text-sm pt-10">
-                                <div className="flex justify-between">
-                                    <dt className="font-medium text-gray-900">Subtotal</dt>
-                                    <dd className="text-gray-700">{formatRegionAmount(order.region, order.subtotal)}</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="font-medium text-gray-900">Tax</dt>
-                                    <dd className="text-gray-700">{formatRegionAmount(order.region, order.tax_total)}</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="font-medium text-gray-900">Total</dt>
-                                    <dd className="text-gray-900">{formatRegionAmount(order.region, order.total)}</dd>
-                                </div>
-                            </dl>
+                            <OrderTotals order={order}/>
                         </div>
                     </section>
                 </div>
