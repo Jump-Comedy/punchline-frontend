@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react'
-import {CheckIcon, XCircleIcon} from '@heroicons/react/solid'
 import { RadioGroup } from '@headlessui/react'
 import { useRouter } from 'next/router'
 
@@ -31,7 +30,10 @@ export default function ViewEvent() {
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
 
     const dispatch = useAppDispatch();
-
+    const AddToCartMessage = () => {
+        const router = useRouter();
+        return <div>Tickets Added to Cart. <a className={"link link-primary"} href="#" onClick={e => router.push("/store/cart")}>Checkout</a></div>
+    }
 
     const addToCart = async (e: any) => {
         e.preventDefault();
@@ -43,7 +45,7 @@ export default function ViewEvent() {
         if (!result.payload) {
             toast.warning('Could not add to cart.', {position: "bottom-center"});
         } else {
-            toast.success('Added to cart!', {position: "bottom-center"});
+            toast(<AddToCartMessage/>, {type: "success", position: "bottom-center"});
         }
     }
 
