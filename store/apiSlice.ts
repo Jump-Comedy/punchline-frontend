@@ -1,6 +1,6 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi } from '@reduxjs/toolkit/query/react'
-import {Currency, VenueArrangement} from "../models/models";
+import {Currency, Ticket, VenueArrangement} from "../models/models";
 import {Order, Product} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 
@@ -21,6 +21,10 @@ export const apiSlice = createApi({
         getVenueArrangements: builder.query<VenueArrangement[], void>({
             query: () => '/store/venue/arrangement',
             providesTags: ['Venue']
+        }),
+        getTickets: builder.query<Ticket[], string>({
+            query: (productVariantId) => `/admin/tickets/${productVariantId}`,
+            transformResponse: (response: any) => response,
         }),
         getProducts: builder.query<Product[], void>({
             query: () => '/store/products',
@@ -66,4 +70,4 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation,
-    useAddEventMutation, useGetProductsQuery, useUpdateEventMutation, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice
+    useAddEventMutation, useGetProductsQuery, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice
