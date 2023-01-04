@@ -31,7 +31,7 @@ interface CreateEventValues {
     description?: string;
     price?: number;
     currencyCode?: string;
-    dateTime?: Dayjs[];
+    startDateTime?: Dayjs[];
     thumbnail: any;
     serviceFeeValue: number
 }
@@ -59,10 +59,10 @@ export default function CreateEvent() {
         <Formik initialValues={{
             venueArrangementId,
             currencyCode: 'cad',
-            name: '',
+            title: '',
             description: '',
             price: 20,
-            dateTime: [dayjs()],
+            startDateTime: [dayjs()],
             thumbnail: '',
             serviceFeeValue: 0
         }}
@@ -72,7 +72,8 @@ export default function CreateEvent() {
                         if (imageResult.uploads && imageResult.uploads.length !== 0) {
                             values.thumbnail = imageResult.uploads[0].url;
                         }
-                        await addEvent(values).unwrap()
+                        // @ts-ignore
+                        await addEvent({...values, price: values.price * 100, serviceFeeValue: values.serviceFeeValue * 100}).unwrap()
                         dispatch(addSuccess("Event successfully created"))
                     } catch (e: any) {
                         dispatch(addError(e.data.error.errors))
@@ -97,7 +98,7 @@ export default function CreateEvent() {
 
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
-                        <TextInput label="Event Title" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
+                        <TextInput label="Event Title" name="title" type="text" className="input input-bordered w-full max-w-xs"/>
                     </div>
                 </div>
 
@@ -138,7 +139,7 @@ export default function CreateEvent() {
                         </label>
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DateTimePicker
-                                value={props.values.dateTime[i]}
+                                value={props.values.startDateTime[i]}
                                 onChange={(value) => props.setFieldValue(`dateTime[${i}]`, value)}
                                 renderInput={(params) => <TextField {...params} type={"text"} name={`dateTime[${i}]`}
                                 />}

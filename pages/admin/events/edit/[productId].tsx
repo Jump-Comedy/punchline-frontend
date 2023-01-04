@@ -28,7 +28,7 @@ const medusa = new Medusa({
 interface EditEventValues {
     id?: string;
     venueArrangementId?: string;
-    name?: string;
+    title?: string;
     description?: string;
     price?: number;
     currencyCode?: string;
@@ -67,11 +67,11 @@ export default function CreateEvent() {
         <Formik initialValues={{
             venueArrangementId: product.metadata.venueArrangementId,
             thumbnail: product.thumbnail,
-            name: product.title,
+            title: product.title,
             description: product.description,
             price: product.variants[0].prices[0].amount/100,
             currencyCode: product.variants[0].prices[0].currency_code,
-            serviceFeeValue: product.metadata.serviceFeeValue,
+            serviceFeeValue: product.metadata.serviceFeeValue/100,
             variants
         }}
                 onSubmit={async (values: EditEventValues) => {
@@ -86,7 +86,9 @@ export default function CreateEvent() {
                         }
                         values.id = productId as string;
                         values.variants = variants;
-                        const event = await updateEvent(values).unwrap()
+                        const event = await updateEvent({
+                            ...values, price: values.price * 100, serviceFeeValue: values.serviceFeeValue * 100
+                        }).unwrap()
                         setProduct(event)
                         dispatch(addSuccess("Event updated"))
                     } catch (e: any) {
@@ -118,7 +120,7 @@ export default function CreateEvent() {
 
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
-                        <TextInput label="Event Title" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
+                        <TextInput label="Event Title" name="title" type="text" className="input input-bordered w-full max-w-xs"/>
                     </div>
                 </div>
 
