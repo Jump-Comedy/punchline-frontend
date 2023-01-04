@@ -31,7 +31,7 @@ interface CreateEventValues {
     description?: string;
     price?: number;
     currencyCode?: string;
-    startDateTime?: Dayjs[];
+    startDateTime: Dayjs[];
     thumbnail: any;
     serviceFeeValue: number
 }
@@ -134,25 +134,25 @@ export default function CreateEvent() {
                 {[...Array(numVariants)].map((elem, i) => (
                     <div key={i} className="mb-6">
 
-                        <label htmlFor={`dateTime[${i}]`} className="block text-sm font-medium text-gray-700">
+                        <label htmlFor={`startDateTime[${i}]`} className="block text-sm font-medium text-gray-700">
                             Event Date
                         </label>
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DateTimePicker
                                 value={props.values.startDateTime[i]}
-                                onChange={(value) => props.setFieldValue(`dateTime[${i}]`, value)}
-                                renderInput={(params) => <TextField {...params} type={"text"} name={`dateTime[${i}]`}
+                                onChange={(value) => props.setFieldValue(`startDateTime[${i}]`, value)}
+                                renderInput={(params) => <TextField {...params} type={"text"} name={`startDateTime[${i}]`}
                                 />}
                             />
                         </LocalizationProvider>
 
-                        {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {e.preventDefault(); props.values.dateTime.splice(i, 1); setNumVariants((e)=> e-1)}}>
+                        {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {e.preventDefault(); props.values.startDateTime.splice(i, 1); setNumVariants((e)=> e-1)}}>
                         <TrashIcon className="h-5 w-5" aria-hidden="true" />
                         </a>}
                     </div>
                 ))}
                 <div className={"mb-6"}>
-                    <a href={"#"} onClick={(e) => {e.preventDefault(); props.values.dateTime.push(dayjs()); setNumVariants(e => e+1)}}>Add Showtime</a>
+                    <a href={"#"} onClick={(e) => {e.preventDefault(); props.values.startDateTime.push(dayjs()); setNumVariants(e => e+1)}}>Add Showtime</a>
                 </div>
                 <div className="mb-6">
                     <button className="btn btn-active" type="submit">Create Event</button>

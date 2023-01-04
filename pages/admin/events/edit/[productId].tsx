@@ -26,15 +26,14 @@ const medusa = new Medusa({
     apiKey: "mytoken"
 });
 interface EditEventValues {
-    id?: string;
-    venueArrangementId?: string;
-    title?: string;
+    id: string;
+    venueArrangementId: string;
+    title: string;
     description?: string;
-    price?: number;
-    currencyCode?: string;
-    dateTime?: Dayjs[];
-    thumbnail?: any;
-    serviceFeeValue?: number;
+    price: number;
+    currencyCode: string;
+    thumbnail: any;
+    serviceFeeValue: number;
     variants: ProductVariant[]
 }
 
@@ -65,6 +64,7 @@ export default function CreateEvent() {
     if (product === undefined || variants === undefined) return <></>
     return <AdminLayout>
         <Formik initialValues={{
+            id: product.id,
             venueArrangementId: product.metadata.venueArrangementId,
             thumbnail: product.thumbnail,
             title: product.title,
@@ -157,7 +157,7 @@ export default function CreateEvent() {
                 {variants.map((v: ProductVariant, i: number) => (
                     <div key={v.id} className="mb-6">
 
-                        <label htmlFor={`dateTime[${i}]`} className="block text-sm font-medium text-gray-700">
+                        <label className="block text-sm font-medium text-gray-700">
                             Event Date
                         </label>
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
