@@ -26,6 +26,13 @@ export const apiSlice = createApi({
             query: (productVariantId) => `/admin/tickets/${productVariantId}`,
             transformResponse: (response: any) => response,
         }),
+        checkInTicket: builder.mutation<Ticket, string>({
+            query: ( ticketId) => ({
+                url: `/admin/tickets/${ticketId}/check-in`,
+                method: 'POST'
+            }),
+            invalidatesTags: ['Product', 'Products']
+        }),
         getProducts: builder.query<Product[], void>({
             query: () => '/store/products',
             providesTags: ['Products'],
@@ -70,4 +77,4 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation,
-    useAddEventMutation, useGetProductsQuery, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice
+    useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice
