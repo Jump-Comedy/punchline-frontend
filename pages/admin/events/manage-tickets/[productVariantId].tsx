@@ -1,5 +1,5 @@
 import {useCheckInTicketMutation, useLazyGetTicketsQuery, useUpdateEventMutation} from "../../../../store/apiSlice";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {useRouter} from "next/router";
 import {Ticket} from "../../../../models/models";
 import AdminLayout from "../../../../components/layout/admin-layout";
@@ -12,6 +12,9 @@ export default function ManageTickets() {
     const {productVariantId} = router.query
     const [getTickets]  = useLazyGetTicketsQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
+    const [originalTickets, setOriginalTickets] = useState<Ticket[]>([])
+    const searchTermRef = useRef(null)
+
     const [checkIn] = useCheckInTicketMutation();
     const [scannedTicketIds, setScannedTicketIds] = useState<Map<string, string>>(new Map())
 
@@ -20,11 +23,20 @@ export default function ManageTickets() {
         if (!productVariantId) return;
         const load = async () => {
             const result = await getTickets(productVariantId as string)
-            setTickets(result.data as Ticket[])
+            const tickets = result.data as Ticket[]
+            setTickets(tickets)
+            setOriginalTickets(tickets)
         }
         load()
 
     }, [productVariantId])
+
+    function replaceIndexOfTicketIdWithTicket(tickets: Ticket[], ticketId: string, ticket: Ticket) {
+        const newTickets = structuredClone(tickets)
+        const index = newTickets.findIndex((t: Ticket) => t.id === ticketId)
+        newTickets[index] = ticket
+        return newTickets
+    }
 
     const checkInByTicketId = async (ticketId: string) => {
         if (!scannedTicketIds.has(ticketId)) {
@@ -34,12 +46,8 @@ export default function ManageTickets() {
             })
             try {
                 const ticket = await checkIn(ticketId).unwrap()
-                setTickets(tickets => {
-                    const newTickets = structuredClone(tickets)
-                    const index = newTickets.findIndex((t: Ticket) => t.id === ticketId)
-                    newTickets[index] = ticket
-                    return newTickets
-                })
+                setTickets(tickets => replaceIndexOfTicketIdWithTicket(tickets, ticketId, ticket))
+                setOriginalTickets(tickets => replaceIndexOfTicketIdWithTicket(tickets, ticketId, ticket))
                 toast.success('Ticket checked in successfully', {position: "top-center"});
             } catch (e) {
                 toast.error('Ticket not checked in!!!', {position: "top-center"});
@@ -52,10 +60,32 @@ export default function ManageTickets() {
         checkInByTicketId(ticketId)
     }
 
-    if (!tickets || tickets.length === 0) return <></>
+    const searchTickets = (e: any) => {
+        const term = e.target.value.trim()
+        if (term === "") {
+            setTickets(originalTickets)
+            return
+        }
+        const searchTermLower = term.toLowerCase()
+        const newTickets = originalTickets.filter(t =>
+            t.order.display_id.toString().toLowerCase().includes(searchTermLower) ||
+            t.order.email.toLowerCase().includes(searchTermLower) ||
+            t.id.slice(-4).toLowerCase().includes(searchTermLower))
+        setTickets(newTickets)
+    }
+
+    const clearSearchTerm = () => {
+        setTickets(originalTickets)
+        // @ts-ignore
+        searchTermRef.current.value = ""
+    }
+
+    if (!tickets) return <></>
     return <AdminLayout>
             <ToastContainer/>
             <QRCodeScanner onSuccess={onScanSuccess}/>
+            <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket Number or Email" className="input input-bordered w-full max-w-xs" />
+        <button onClick={clearSearchTerm} className="btn btn-accent btn-info">Clear Search</button>
             <div className="overflow-x-auto">
                 <table className="table table-compact w-full">
                     <thead>
