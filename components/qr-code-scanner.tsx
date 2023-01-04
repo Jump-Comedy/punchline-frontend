@@ -9,15 +9,11 @@ export default function QRCodeScanner({onSuccess}: QRCodeScannerProps) {
     const [show, setShow] = useState(false)
     const readerRef = useRef(null);
 
-    useEffect(() => {
-        if (!readerRef) return;
+    const showQrCode = () => {
+        setShow(true)
         // @ts-ignore
         html5QrcodeScanner = new Html5QrcodeScanner(readerRef.current.id,
             { fps: 10, qrbox: {width: 250, height: 250} }, false);
-    }, [readerRef])
-
-    const showQrCode = () => {
-        setShow(true)
         html5QrcodeScanner.render(onScanSuccess, onScanFailure);
     }
 
