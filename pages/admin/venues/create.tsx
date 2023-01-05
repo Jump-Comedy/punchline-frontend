@@ -14,7 +14,9 @@ export default function Create(props: any) {
     return <AdminLayout>
         <Formik initialValues={{
             name: '',
-            capacity: 0
+            capacity: 0,
+            address: '',
+            phone: ''
         }
         } onSubmit={async (values) => {
             try {
@@ -28,6 +30,18 @@ export default function Create(props: any) {
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Venue Name" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Address" name="address" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Phone" name="phone" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
 
