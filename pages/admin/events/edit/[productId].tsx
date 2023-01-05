@@ -65,13 +65,13 @@ export default function CreateEvent() {
     return <AdminLayout>
         <Formik initialValues={{
             id: product.id,
-            venueArrangementId: product.metadata.venueArrangementId,
+            venueArrangementId: product.venueArrangement.id,
             thumbnail: product.thumbnail,
             title: product.title,
             description: product.description,
             price: product.variants[0].prices[0].amount/100,
             currencyCode: product.variants[0].prices[0].currency_code,
-            serviceFeeValue: product.metadata.serviceFeeValue/100,
+            serviceFeeValue: product.serviceFeeValue/100,
             variants
         }}
                 onSubmit={async (values: EditEventValues) => {

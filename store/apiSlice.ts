@@ -39,9 +39,9 @@ export const apiSlice = createApi({
             transformResponse: (response: { products: any }) => response.products,
         }),
         getProduct: builder.query<Product, string>({
-            query: (productId) => `/store/products/${productId}`,
+            query: (productId) => `/store/event/${productId}`,
             providesTags: ['Product'],
-            transformResponse: (response: { product: any }) => response.product,
+            transformResponse: (response: any) => response,
         }),
         getOrderByCartId: builder.query<Order, string>({
             query: (cartId) => `/store/orders/cart/${cartId}`,

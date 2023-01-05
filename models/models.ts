@@ -1,4 +1,4 @@
-import {Order, ProductVariant} from "@medusajs/medusa";
+import {Order, Product as MedusaProduct, ProductVariant} from "@medusajs/medusa";
 
 export interface VenueArrangement {
     id: string
