@@ -13,6 +13,9 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
+        getProductSalesSummary: builder.query<Currency[], void>({
+            query: () => '/admin/analytics/product/sales/summary',
+        }),
         getCurrencies: builder.query<Currency[], void>({
             query: () => '/admin/currencies',
             transformResponse: (response: { currencies: any }) => response.currencies,
@@ -77,4 +80,4 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation,
-    useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery } = apiSlice
+    useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useGetProductSalesSummaryQuery } = apiSlice

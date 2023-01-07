@@ -4,6 +4,10 @@ export const formatMoneyAmount = (moneyAmount: MoneyAmount): string => {
     return formatCurrencyAndAmount(moneyAmount.currency_code, moneyAmount.amount)
 }
 
+export const formatAmount = (currencyCode: string, amount: number): string => {
+    return formatCurrencyAndAmount(currencyCode, amount)
+}
+
 export const formatRegionAmount = (region: Region | undefined, amount: number | string | undefined | null): string => {
     if (!region || !amount) {
         return "";
