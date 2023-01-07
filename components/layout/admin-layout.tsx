@@ -1,17 +1,6 @@
-import { Fragment, useState } from 'react'
-import { Dialog, Menu, Transition } from '@headlessui/react'
-import {
-    BellIcon,
-    CalendarIcon,
-    ChartBarIcon,
-    FolderIcon,
-    HomeIcon,
-    InboxIcon,
-    MenuAlt2Icon,
-    UsersIcon,
-    XIcon,
-} from '@heroicons/react/outline'
-import { SearchIcon } from '@heroicons/react/solid'
+import {Fragment, useState} from 'react'
+import {Dialog, Menu, Transition} from '@headlessui/react'
+import {BellIcon, CalendarIcon, FolderIcon, HomeIcon, MenuAlt2Icon, UsersIcon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
 
@@ -20,6 +9,7 @@ const navigation = [
     { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
     { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales/summary', icon: CalendarIcon, current: false },
+    { name: 'Orders', href: '/admin/analytics/orders/summary', icon: CalendarIcon, current: false },
 ]
 const userNavigation = [
     { name: 'Your Profile', href: '#' },
