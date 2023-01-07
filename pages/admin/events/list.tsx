@@ -1,11 +1,15 @@
 import {useGetProductsQuery} from "../../../store/apiSlice";
 import AdminLayout from "../../../components/layout/admin-layout";
 import Link from "next/link";
+import {useRouter} from "next/router";
+import {toShowtime} from "../../../utils/date";
 
 export default function ProductListAdmin() {
     const {
         data: products = [],
     }  = useGetProductsQuery()
+    const router = useRouter()
+
 
 
     return <AdminLayout>
@@ -19,6 +23,7 @@ export default function ProductListAdmin() {
                         </label>
                     </th>
                     <th>Name</th>
+                    <th>Manage Tickets</th>
                     <th></th>
                 </tr>
                 </thead>
@@ -40,6 +45,17 @@ export default function ProductListAdmin() {
                             <div>
                                 <div className="font-bold">{p.title}</div>
                             </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div className="dropdown">
+                            {p.variants.length === 1 && <button className="btn" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Manage Tickets</button>}
+                            {p.variants.length >1 && <>
+                                <label tabIndex={0} className="btn m-1">Manage Tickets</label>
+                            <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
+                                {p.variants.map(v => <li><Link href={`/admin/events/manage-tickets/${v.id}`}>{toShowtime(v.title)}</Link></li>)}
+
+                            </ul></>}
                         </div>
                     </td>
                     <th>
