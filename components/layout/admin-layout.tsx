@@ -8,8 +8,8 @@ const navigation = [
     { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
     { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
     { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
-    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales/summary', icon: CalendarIcon, current: false },
-    { name: 'Orders', href: '/admin/analytics/orders/summary', icon: CalendarIcon, current: false },
+    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
+    { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: CalendarIcon, current: false },
 ]
 const userNavigation = [

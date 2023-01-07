@@ -1,7 +1,7 @@
-import {useGetProductSalesSummaryQuery} from "../../../../../../store/apiSlice";
-import AdminLayout from "../../../../../../components/layout/admin-layout";
-import {formatAmount} from "../../../../../../utils/price";
-import {toShowtime} from "../../../../../../utils/date";
+import {useGetProductSalesSummaryQuery} from "../../../../../store/apiSlice";
+import AdminLayout from "../../../../../components/layout/admin-layout";
+import {formatAmount} from "../../../../../utils/price";
+import {toShowtime} from "../../../../../utils/date";
 
 export default function ProductSalesSummary() {
     const {

@@ -20,6 +20,13 @@ export const apiSlice = createApi({
                 items: response.orders
                 }),
         }),
+        getOrdersByCustomerId: builder.query<PaginatedList<Order>, string>({
+            query: (customerId) => `/admin/orders?customer_id=${customerId}`,
+            transformResponse: (response: { orders: [] } & PaginationContext ) => ({
+                ...response,
+                items: response.orders
+            }),
+        }),
         getCustomers: builder.query<PaginatedList<Customer>, void>({
             query: () => '/admin/customers?expand=orders',
             transformResponse: (response: { customers: [] } & PaginationContext ) => ({
@@ -97,5 +104,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useGetOrdersQuery, useLazyGetOrderQuery, useGetCustomersQuery,
+export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useGetOrdersQuery, useLazyGetOrderQuery, useGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery,
     useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useGetProductSalesSummaryQuery } = apiSlice

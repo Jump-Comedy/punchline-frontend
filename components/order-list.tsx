@@ -1,18 +1,14 @@
-import AdminLayout from "../../../../../components/layout/admin-layout";
-import {toShowtime} from "../../../../../utils/date";
-import {formatAmount} from "../../../../../utils/price";
-import {useGetOrdersQuery} from "../../../../../store/apiSlice";
+import {formatAmount, formatRegionAmount} from "../utils/price";
+import {Order} from "@medusajs/medusa";
 import Link from "next/link";
+import {toShowtime} from "../utils/date";
 
-export default function OrderSummary() {
-    const {
-        data: paginatedList = {
-            items: []
-        },
-    }  = useGetOrdersQuery()
+type OrderListProps = {
+    orders: Partial<Order>[]
+}
 
-    if (!paginatedList.items || paginatedList.items.length === 0) return <></>
-    return <AdminLayout><div className="overflow-x-auto">
+export default function OrderList({orders}: OrderListProps) {
+    return <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
@@ -23,7 +19,7 @@ export default function OrderSummary() {
             </tr>
             </thead>
             <tbody>
-            {paginatedList.items.map((item: any) => <tr>
+            {orders.map((item: any) => <tr>
                 <td><Link href={`/admin/analytics/orders/${item.id}`}>{item.display_id}</Link></td>
                 <td>{toShowtime(item.created_at)}</td>
                 <td>{item.email}</td>
@@ -31,5 +27,5 @@ export default function OrderSummary() {
             </tr>)}
             </tbody>
         </table>
-    </div></AdminLayout>
+    </div>
 }

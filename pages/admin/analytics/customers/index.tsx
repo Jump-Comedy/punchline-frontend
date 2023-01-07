@@ -1,5 +1,6 @@
 import {useGetCustomersQuery} from "../../../../store/apiSlice";
 import AdminLayout from "../../../../components/layout/admin-layout";
+import Link from "next/link";
 
 export default function CustomerList() {
     const {
@@ -20,7 +21,7 @@ export default function CustomerList() {
             <tbody>
             {paginatedList.items.map((item: any) => <tr>
                 <td>{item.email}</td>
-                <td>{item.orders.length}</td>
+                <td><Link href={`/admin/analytics/customers/orders/${item.id}`}>{item.orders.length}</Link></td>
             </tr>)}
             </tbody>
         </table>
