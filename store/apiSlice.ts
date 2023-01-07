@@ -1,6 +1,6 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi } from '@reduxjs/toolkit/query/react'
-import {Currency, Ticket, VenueArrangement} from "../models/models";
+import {Currency, PaginatedList, PaginationContext, Ticket, VenueArrangement} from "../models/models";
 import {Order, Product} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 
@@ -13,8 +13,12 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
-        getOrders: builder.query<any, void>({
+        getOrders: builder.query<PaginatedList<Order>, void>({
             query: () => '/admin/orders',
+            transformResponse: (response: { orders: [] } & PaginationContext ) => ({
+                ...response,
+                items: response.orders
+                }),
         }),
         getProductSalesSummary: builder.query<Currency[], void>({
             query: () => '/admin/analytics/product/sales/summary',

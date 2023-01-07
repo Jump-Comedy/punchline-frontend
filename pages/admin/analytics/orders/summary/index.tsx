@@ -5,15 +5,12 @@ import {useGetOrdersQuery} from "../../../../../store/apiSlice";
 
 export default function OrderSummary() {
     const {
-        data: records = {
-            orders: [],
-            limit: 0,
-            offset: 0,
-            count: 0
+        data: paginatedList = {
+            items: []
         },
     }  = useGetOrdersQuery()
 
-    if (!records || !records.orders || records.orders.length === 0) return <></>
+    if (!paginatedList.items || paginatedList.items.length === 0) return <></>
     return <AdminLayout><div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
@@ -25,7 +22,7 @@ export default function OrderSummary() {
             </tr>
             </thead>
             <tbody>
-            {records.orders.map((item: any) => <tr>
+            {paginatedList.items.map((item: any) => <tr>
                 <td>{item.display_id}</td>
                 <td>{toShowtime(item.created_at)}</td>
                 <td>{item.email}</td>

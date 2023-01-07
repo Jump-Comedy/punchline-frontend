@@ -1,4 +1,4 @@
-import {Order, Product as MedusaProduct, ProductVariant} from "@medusajs/medusa";
+import {Order, ProductVariant} from "@medusajs/medusa";
 
 export interface VenueArrangement {
     id: string
@@ -15,3 +15,14 @@ export interface Ticket {
     order: Order
     status: string;
 }
+
+export type PaginationContext = {
+    limit: number
+    offset: number
+    count: number
+}
+
+export type PaginatedList<T> = PaginationContext & {
+    items: T[]
+}
+
