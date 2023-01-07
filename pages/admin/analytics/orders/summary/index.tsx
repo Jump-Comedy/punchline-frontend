@@ -2,6 +2,7 @@ import AdminLayout from "../../../../../components/layout/admin-layout";
 import {toShowtime} from "../../../../../utils/date";
 import {formatAmount} from "../../../../../utils/price";
 import {useGetOrdersQuery} from "../../../../../store/apiSlice";
+import Link from "next/link";
 
 export default function OrderSummary() {
     const {
@@ -23,7 +24,7 @@ export default function OrderSummary() {
             </thead>
             <tbody>
             {paginatedList.items.map((item: any) => <tr>
-                <td>{item.display_id}</td>
+                <td><Link href={`/admin/analytics/orders/${item.id}`}>{item.display_id}</Link></td>
                 <td>{toShowtime(item.created_at)}</td>
                 <td>{item.email}</td>
                 <td>{formatAmount(item.currency_code, item.total)}</td>

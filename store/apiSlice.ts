@@ -57,6 +57,10 @@ export const apiSlice = createApi({
             query: (cartId) => `/store/orders/cart/${cartId}`,
             transformResponse: (response: { order: Order }) => response.order,
         }),
+        getOrder: builder.query<Order, string>({
+            query: (orderId) => `/store/orders/${orderId}`,
+            transformResponse: (response: { order: Order }) => response.order,
+        }),
         addVenue: builder.mutation({
             query: venueInfo => ({
                 url: '/store/venue/arrangement',
@@ -86,5 +90,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useGetOrdersQuery,
+export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useGetOrdersQuery, useLazyGetOrderQuery,
     useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useGetProductSalesSummaryQuery } = apiSlice
