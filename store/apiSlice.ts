@@ -3,13 +3,13 @@ import { createApi } from '@reduxjs/toolkit/query/react'
 import {
     Currency,
     PaginatedList,
-    PaginationCallInput,
     PaginationContext,
     Ticket,
     VenueArrangement
 } from "../models/models";
 import {Customer, Order, Product, ProductVariant} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
+import {PaginationInput} from "../hooks/pagination";
 
 // Define our single API slice object
 export const apiSlice = createApi({
@@ -20,7 +20,7 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
-        getOrders: builder.query<PaginatedList<Order>, PaginationCallInput>({
+        getOrders: builder.query<PaginatedList<Order>, PaginationInput>({
             query: (input) => `/admin/orders?limit=${input.limit}&offset=${input.offset}`,
             transformResponse: (response: { orders: [] } & PaginationContext ) => ({
                 ...response,

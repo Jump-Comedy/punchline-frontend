@@ -1,4 +1,5 @@
 import {Order, ProductVariant} from "@medusajs/medusa";
+import {PaginationInput} from "../hooks/pagination";
 
 export interface VenueArrangement {
     id: string
@@ -16,17 +17,7 @@ export interface Ticket {
     status: string;
 }
 
-export type PaginationCallInput = {
-    limit: number
-    offset: number
-}
-
-export const defaultPaginationCallInput: PaginationCallInput = {
-    limit: 10,
-    offset: 0
-}
-
-export type PaginationContext = PaginationCallInput & {
+export type PaginationContext = PaginationInput & {
     count: number
 }
 
