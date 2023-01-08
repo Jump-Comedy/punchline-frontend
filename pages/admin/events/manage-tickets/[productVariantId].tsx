@@ -1,4 +1,8 @@
-import {useCheckInTicketMutation, useLazyGetTicketsQuery, useUpdateEventMutation} from "../../../../store/apiSlice";
+import {
+    useCheckInTicketMutation,
+    useLazyGetProductVariantQuery,
+    useLazyGetTicketsQuery
+} from "../../../../store/apiSlice";
 import {useEffect, useRef, useState} from "react";
 import {useRouter} from "next/router";
 import {Ticket} from "../../../../models/models";
@@ -6,12 +10,17 @@ import AdminLayout from "../../../../components/layout/admin-layout";
 import QRCodeScanner from "../../../../components/qr-code-scanner";
 import {toast, ToastContainer} from "react-toastify";
 import structuredClone from '@ungap/structured-clone';
+import {ProductVariant} from "@medusajs/medusa";
+import {toShowtime} from "../../../../utils/date";
+
 export default function ManageTickets() {
 
     const router = useRouter()
     const {productVariantId} = router.query
-    const [getTickets]  = useLazyGetTicketsQuery()
+    const [getTickets] = useLazyGetTicketsQuery()
+    const [getProductVariant] = useLazyGetProductVariantQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
+    const [variant, setVariant] = useState<ProductVariant>()
     const [originalTickets, setOriginalTickets] = useState<Ticket[]>([])
     const searchTermRef = useRef(null)
 
@@ -21,13 +30,17 @@ export default function ManageTickets() {
 
     useEffect(() => {
         if (!productVariantId) return;
-        const load = async () => {
+        const loadTickets = async () => {
             const result = await getTickets(productVariantId as string)
             const tickets = result.data as Ticket[]
             setTickets(tickets)
             setOriginalTickets(tickets)
         }
-        load()
+        const loadVariant = async () => {
+            setVariant((await getProductVariant(productVariantId as string)).data)
+        }
+        loadTickets()
+        loadVariant()
 
     }, [productVariantId])
 
@@ -80,9 +93,12 @@ export default function ManageTickets() {
         searchTermRef.current.value = ""
     }
 
-    if (!tickets) return <></>
+    if (!tickets || !variant) return <></>
     return <AdminLayout>
             <ToastContainer/>
+            <h3>Event: {variant.product.title}<br/>
+                Showtime: {toShowtime(variant.title)}</h3>
+
             <QRCodeScanner onSuccess={onScanSuccess}/>
             <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket Number or Email" className="input input-bordered w-full max-w-xs" />
         <button onClick={clearSearchTerm} className="btn btn-accent btn-info">Clear Search</button>
