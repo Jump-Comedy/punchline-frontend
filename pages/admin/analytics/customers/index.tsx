@@ -1,15 +1,26 @@
-import {useGetCustomersQuery} from "../../../../store/apiSlice";
+import {useLazyGetCustomersQuery} from "../../../../store/apiSlice";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import Link from "next/link";
+import {PaginationInput, usePagination} from "../../../../hooks/pagination";
+import {useState} from "react";
+import {Customer} from "@medusajs/medusa";
+import ReactPaginate from "react-paginate";
 
 export default function CustomerList() {
-    const {
-        data: paginatedList = {
-            items: []
-        },
-    }  = useGetCustomersQuery()
 
-    if (!paginatedList.items || paginatedList.items.length === 0) return <></>
+    const [getCustomers] = useLazyGetCustomersQuery()
+    const [customers, setCustomers] = useState<Customer[]>()
+
+    const loadItems = async (input: PaginationInput) => {
+        const data = (await getCustomers(input)).data
+        setCustomers(data?.items)
+        initialize(data?.count as number)
+    }
+
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
+
+
+    if (!pageCount || !customers || customers.length === 0) return <></>
     return <AdminLayout><div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
@@ -19,11 +30,16 @@ export default function CustomerList() {
             </tr>
             </thead>
             <tbody>
-            {paginatedList.items.map((item: any) => <tr>
+            {customers.map((item: any) => <tr>
                 <td>{item.email}</td>
                 <td><Link href={`/admin/analytics/customers/orders/${item.id}`}>{item.orders.length}</Link></td>
             </tr>)}
             </tbody>
         </table>
+        <ReactPaginate
+            onPageChange={handlePageChange}
+            pageRangeDisplayed={5}
+            pageCount={pageCount}
+        />
     </div></AdminLayout>
 }
