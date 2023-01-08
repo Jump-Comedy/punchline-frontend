@@ -16,9 +16,17 @@ export interface Ticket {
     status: string;
 }
 
-export type PaginationContext = {
+export type PaginationCallInput = {
     limit: number
     offset: number
+}
+
+export const defaultPaginationCallInput: PaginationCallInput = {
+    limit: 10,
+    offset: 0
+}
+
+export type PaginationContext = PaginationCallInput & {
     count: number
 }
 

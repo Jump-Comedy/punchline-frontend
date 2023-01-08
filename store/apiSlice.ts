@@ -1,6 +1,13 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi } from '@reduxjs/toolkit/query/react'
-import {Currency, PaginatedList, PaginationContext, Ticket, VenueArrangement} from "../models/models";
+import {
+    Currency,
+    PaginatedList,
+    PaginationCallInput,
+    PaginationContext,
+    Ticket,
+    VenueArrangement
+} from "../models/models";
 import {Customer, Order, Product, ProductVariant} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 
@@ -13,8 +20,8 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
-        getOrders: builder.query<PaginatedList<Order>, void>({
-            query: () => '/admin/orders',
+        getOrders: builder.query<PaginatedList<Order>, PaginationCallInput>({
+            query: (input) => `/admin/orders?limit=${input.limit}&offset=${input.offset}`,
             transformResponse: (response: { orders: [] } & PaginationContext ) => ({
                 ...response,
                 items: response.orders
@@ -108,5 +115,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useGetOrdersQuery, useLazyGetOrderQuery, useGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useGetProductSalesSummaryQuery } = apiSlice

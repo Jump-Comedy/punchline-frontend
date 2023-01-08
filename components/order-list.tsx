@@ -19,7 +19,7 @@ export default function OrderList({orders}: OrderListProps) {
             </tr>
             </thead>
             <tbody>
-            {orders.map((item: any) => <tr>
+            {orders.map((item: any) => <tr key={item.id}>
                 <td><Link href={`/admin/analytics/orders/${item.id}`}>{item.display_id}</Link></td>
                 <td>{toShowtime(item.created_at)}</td>
                 <td>{item.email}</td>
