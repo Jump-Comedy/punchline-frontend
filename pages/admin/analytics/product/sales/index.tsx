@@ -1,12 +1,24 @@
-import {useGetProductSalesSummaryQuery} from "../../../../../store/apiSlice";
+import {useLazyGetCustomersQuery, useLazyGetProductSalesSummaryQuery} from "../../../../../store/apiSlice";
 import AdminLayout from "../../../../../components/layout/admin-layout";
 import {formatAmount} from "../../../../../utils/price";
 import {toShowtime} from "../../../../../utils/date";
+import {PaginationInput, usePagination} from "../../../../../hooks/pagination";
+import {useState} from "react";
+import ReactPaginate from "react-paginate";
 
 export default function ProductSalesSummary() {
-    const {
-        data: records = [],
-    }  = useGetProductSalesSummaryQuery()
+
+    const [getSalesSummary] = useLazyGetProductSalesSummaryQuery()
+    const [records, setRecords] = useState<any[]>([])
+
+
+    const loadItems = async (input: PaginationInput) => {
+        const data = (await getSalesSummary(input)).data
+        setRecords(data?.items!)
+        initialize(data?.count as number)
+    }
+
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
     if (!records || records.length === 0) return <></>
     return <AdminLayout><div className="overflow-x-auto">
@@ -28,5 +40,10 @@ export default function ProductSalesSummary() {
             </tr>)}
             </tbody>
         </table>
+        <ReactPaginate
+            onPageChange={handlePageChange}
+            pageRangeDisplayed={5}
+            pageCount={pageCount}
+        />
     </div></AdminLayout>
 }

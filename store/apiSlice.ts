@@ -41,8 +41,8 @@ export const apiSlice = createApi({
                 items: response.customers
             }),
         }),
-        getProductSalesSummary: builder.query<Currency[], void>({
-            query: () => '/admin/analytics/product/sales/summary',
+        getProductSalesSummary: builder.query<PaginatedList<any>, PaginationInput>({
+            query: (input) => `/admin/analytics/product/sales/summary?limit=${input.limit}&offset=${input.offset}`,
         }),
         getCurrencies: builder.query<Currency[], void>({
             query: () => '/admin/currencies',
@@ -116,4 +116,4 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
-    useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useGetProductSalesSummaryQuery } = apiSlice
+    useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
