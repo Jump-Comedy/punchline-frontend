@@ -1,8 +1,14 @@
-import {Fragment, useState} from 'react'
+import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
 import {BellIcon, CalendarIcon, FolderIcon, HomeIcon, MenuAlt2Icon, UsersIcon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
+import {useAppDispatch} from "../../store/store";
+import {useLazyGetAdminUserQuery, useLogoutAdminUserMutation} from "../../store/apiSlice";
+import {useSelector} from "react-redux";
+import {selectAdmin, setAdmin} from "../../store/user-slice";
+import NotLoggedIn from "../../pages/admin/not-logged-in";
+import {useRouter} from "next/router";
 
 const navigation = [
     { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
@@ -12,11 +18,6 @@ const navigation = [
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: CalendarIcon, current: false },
 ]
-const userNavigation = [
-    { name: 'Your Profile', href: '#' },
-    { name: 'Settings', href: '#' },
-    { name: 'Sign out', href: '#' },
-]
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -24,7 +25,36 @@ function classNames(...classes: any) {
 
 export default function AdminLayout({children}: any) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
+    const router = useRouter()
+    const dispatch = useAppDispatch();
+    const [getAdminUser] = useLazyGetAdminUserQuery()
+    const adminUser = useSelector(selectAdmin);
+    const [isLoading, setIsLoading] = useState(true)
+    const [isError, setIsError] = useState(false)
+    const [logoutAdminUser] = useLogoutAdminUserMutation()
 
+
+    useEffect(() => {
+        if (!dispatch || !getAdminUser) return;
+        const load = async () => {
+            const { data, isLoading, isError, error } = await getAdminUser()
+            setIsLoading(isLoading)
+            setIsError(isError)
+            await dispatch(setAdmin(data))
+            console.log("admin user is ", data)
+        }
+        load()
+    }, [dispatch, getAdminUser])
+
+    const logout = async () => {
+        await logoutAdminUser()
+        router.push("/")
+
+    }
+
+    if (isError || (!isLoading && !adminUser)) {
+        return <NotLoggedIn/>
+    }
     return (
         <>
             {/*
@@ -183,7 +213,7 @@ export default function AdminLayout({children}: any) {
                                             <span className="sr-only">Open user menu</span>
                                             <img
                                                 className="h-8 w-8 rounded-full"
-                                                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                                src={(adminUser?.metadata?.profile as any).picture}
                                                 alt=""
                                             />
                                         </Menu.Button>
@@ -198,21 +228,20 @@ export default function AdminLayout({children}: any) {
                                         leaveTo="transform opacity-0 scale-95"
                                     >
                                         <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
-                                            {userNavigation.map((item) => (
-                                                <Menu.Item key={item.name}>
+                                                <Menu.Item key="logout">
                                                     {({ active }) => (
                                                         <a
-                                                            href={item.href}
+                                                            onClick={logout}
+                                                            href="#"
                                                             className={classNames(
                                                                 active ? 'bg-gray-100' : '',
                                                                 'block px-4 py-2 text-sm text-gray-700'
                                                             )}
                                                         >
-                                                            {item.name}
+                                                            Logout
                                                         </a>
                                                     )}
                                                 </Menu.Item>
-                                            ))}
                                         </Menu.Items>
                                     </Transition>
                                 </Menu>

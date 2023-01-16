@@ -25,3 +25,8 @@ export type PaginatedList<T> = PaginationContext & {
     items: T[]
 }
 
+export type AuthError = {
+    code: string
+    message: string
+    type: string
+}

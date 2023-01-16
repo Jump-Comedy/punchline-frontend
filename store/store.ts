@@ -5,12 +5,14 @@ import messagesReducer from "./messages-slice";
 import { createWrapper } from "next-redux-wrapper";
 import {useDispatch} from "react-redux";
 import {apiSlice} from "./apiSlice";
+import userReducer from "./user-slice";
 
 export const store = configureStore({
     reducer: {
         'cart': cartReducer,
         [apiSlice.reducerPath]: apiSlice.reducer,
-        'messages': messagesReducer
+        'messages': messagesReducer,
+        'user': userReducer
     },
     middleware: getDefaultMiddleware =>
     getDefaultMiddleware().concat(apiSlice.middleware),

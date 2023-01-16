@@ -1,13 +1,14 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi } from '@reduxjs/toolkit/query/react'
 import {
+    AuthError,
     Currency,
     PaginatedList,
     PaginationContext,
     Ticket,
     VenueArrangement
 } from "../models/models";
-import {Customer, Order, Product, ProductVariant} from "@medusajs/medusa";
+import {Customer, Order, Product, ProductVariant, User} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
 
@@ -20,6 +21,16 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
+        getAdminUser: builder.query<User | undefined | AuthError, void>({
+            query: () => `/admin/auth`,
+            transformResponse: (response: { user: User | undefined | AuthError}) => (response.user),
+        }),
+        logoutAdminUser: builder.mutation<void, void>({
+            query: () => ({
+                url: `/admin/auth`,
+                method: 'DELETE'
+            })
+        }),
         getOrders: builder.query<PaginatedList<Order>, PaginationInput>({
             query: (input) => `/admin/orders?limit=${input.limit}&offset=${input.offset}`,
             transformResponse: (response: { orders: [] } & PaginationContext ) => ({
@@ -115,5 +126,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
