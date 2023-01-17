@@ -34,7 +34,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
         }
         try {
             setSubmittingPayment(true)
-            await stripe?.confirmCardPayment(clientSecret, {
+            const result = await stripe?.confirmCardPayment(clientSecret, {
                 payment_method: {
                     card: elements?.getElement(CardElement) as StripeCardElement,
                     billing_details: {
@@ -42,6 +42,11 @@ export default function Form({clientSecret, total, email}: FormProps) {
                     }
                 }
             })
+            if (result?.error) {
+                dispatch(addError(result.error.message))
+                setSubmittingPayment(false)
+                return;
+            }
             const cartId = cart.id;
             await dispatch(completeCart())
             router.push(`/store/order/complete/${cartId}`)
