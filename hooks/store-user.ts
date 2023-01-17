@@ -10,10 +10,10 @@ export function useStoreUser() {
     const [email, setEmail] = useState<string>()
     useEffect(() => {
         if (storeUser === undefined) return
-        setLoggedIn(storeUser.isLoggedIn())
-        if (storeUser.isLoggedIn()) {
-            setCustomer(storeUser.getCustomer())
-            setEmail(storeUser.getEmail())
+        setLoggedIn(storeUser.isLoggedIn)
+        if (storeUser.isLoggedIn) {
+            setCustomer(storeUser.customer)
+            setEmail(storeUser.email)
         }
     }, [storeUser])
 

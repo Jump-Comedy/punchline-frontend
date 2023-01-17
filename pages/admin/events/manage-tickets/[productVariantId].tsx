@@ -64,7 +64,6 @@ export default function ManageTickets() {
                 toast.success('Ticket checked in successfully', {position: "top-center"});
             } catch (e) {
                 toast.error('Ticket not checked in!!!', {position: "top-center"});
-                console.log("ticket not checked in ", e)
             }
         }
     }

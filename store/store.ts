@@ -15,9 +15,7 @@ export const store = configureStore({
         'user': userReducer
     },
     middleware: getDefaultMiddleware =>
-    getDefaultMiddleware({
-        serializableCheck: false
-    }).concat(apiSlice.middleware),
+    getDefaultMiddleware().concat(apiSlice.middleware),
     devTools: true,
 })
 const makeStore = () => store;

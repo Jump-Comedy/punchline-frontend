@@ -4,11 +4,11 @@ import Link from "next/link";
 import {toShowtime} from "../utils/date";
 
 type OrderListProps = {
-    orders: Partial<Order>[]
+    orders: Partial<Order>[] | undefined
 }
 
 export default function OrderList({orders}: OrderListProps) {
-    return <div className="overflow-x-auto">
+    return <>{orders && orders?.length !== 0 && <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
@@ -27,5 +27,5 @@ export default function OrderList({orders}: OrderListProps) {
             </tr>)}
             </tbody>
         </table>
-    </div>
+    </div>}</>
 }

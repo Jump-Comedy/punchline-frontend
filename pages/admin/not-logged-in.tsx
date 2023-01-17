@@ -1,17 +1,22 @@
 import StoreLayout from "../../components/layout/store-layout";
+import {useRouter} from "next/router";
 
 export default function NotLoggedIn() {
-    return <StoreLayout>
-        <div className="bg-white">
+    const router = useRouter()
+    const navigateToAdminLogin = () => {
+        router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/auth/auth0`)
+    }
+    return <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
-                <p>You must be logged in.</p>
-            <p>
-                <a type="button" href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/auth/auth0`} className="text-white bg-[#4285F4] hover:bg-[#4285F4]/90 focus:ring-4 focus:outline-none focus:ring-[#4285F4]/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:focus:ring-[#4285F4]/55 mr-2 mb-2">
-                    <svg className="mr-2 -ml-1 w-4 h-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512"><path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path></svg>
-                    Sign In
-                </a>
-            </p>
+                <div className="alert shadow-lg">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="stroke-info flex-shrink-0 w-6 h-6"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>You must be logged in to view the admin section.</span>
+                    </div>
+                    <div className="flex-none">
+                        <button onClick={navigateToAdminLogin} className="btn btn-sm btn-primary">Login</button>
+                    </div>
+                </div>
             </div>
         </div>
-    </StoreLayout>
 }

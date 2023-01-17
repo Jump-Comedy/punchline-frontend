@@ -31,29 +31,10 @@ export type AuthError = {
     type: string
 }
 
-export class StoreUser {
+export type StoreUser = {
     customer: Customer | undefined
-
-    isLoggedIn(): boolean {
-        return this.customer !== undefined
-    }
-
-    setCustomer(customer: Customer) {
-        this.customer = customer
-    }
-
-    getCustomer(): Customer | undefined {
-        return this.customer
-    }
-
-    getEmail(): string {
-        if (this.customer) {
-            return this.customer.email
-        } else {
-            return ""
-        }
-    }
-
+    isLoggedIn: boolean
+    email: string | undefined
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";

@@ -7,7 +7,6 @@ import {useAppDispatch} from "../../store/store";
 import {useLazyGetAdminUserQuery, useLogoutAdminUserMutation} from "../../store/apiSlice";
 import {useSelector} from "react-redux";
 import {selectAdmin, setAdmin} from "../../store/user-slice";
-import NotLoggedIn from "../../pages/admin/not-logged-in";
 import {useRouter} from "next/router";
 
 const navigation = [
@@ -29,19 +28,19 @@ export default function AdminLayout({children}: any) {
     const dispatch = useAppDispatch();
     const [getAdminUser] = useLazyGetAdminUserQuery()
     const adminUser = useSelector(selectAdmin);
-    const [isLoading, setIsLoading] = useState(true)
-    const [isError, setIsError] = useState(false)
     const [logoutAdminUser] = useLogoutAdminUserMutation()
 
 
     useEffect(() => {
         if (!dispatch || !getAdminUser) return;
         const load = async () => {
-            const { data, isLoading, isError, error } = await getAdminUser()
-            setIsLoading(isLoading)
-            setIsError(isError)
-            await dispatch(setAdmin(data))
-            console.log("admin user is ", data)
+            const { data, isError } = await getAdminUser()
+            if (data && !isError) {
+                await dispatch(setAdmin(data))
+            } else {
+                router.push("/admin/not-logged-in")
+            }
+
         }
         load()
     }, [dispatch, getAdminUser])
@@ -49,11 +48,6 @@ export default function AdminLayout({children}: any) {
     const logout = async () => {
         await logoutAdminUser()
         router.push("/")
-
-    }
-
-    if (isError || (!isLoading && !adminUser)) {
-        return <NotLoggedIn/>
     }
     return (
         <>
@@ -65,7 +59,7 @@ export default function AdminLayout({children}: any) {
         <body class="h-full">
         ```
       */}
-            <div>
+            {adminUser && <div>
                 <Transition.Root show={sidebarOpen} as={Fragment}>
                     <Dialog as="div" className="fixed inset-0 flex z-40 md:hidden" onClose={setSidebarOpen}>
                         <Transition.Child
@@ -266,7 +260,7 @@ export default function AdminLayout({children}: any) {
                         </div>
                     </main>
                 </div>
-            </div>
+            </div>}
         </>
     )
 }

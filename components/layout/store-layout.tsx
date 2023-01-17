@@ -22,13 +22,14 @@ export default function StoreLayout({children}: any) {
     const dispatch = useAppDispatch()
     useEffect(() => {
         const load = async () => {
-            const result = (await getCustomerUser()).data
-            const storeUser = new StoreUser()
-            storeUser.setCustomer(result as Customer)
-            await dispatch(setCustomer(storeUser))
+            const result: Customer = (await getCustomerUser()).data as Customer
+            if (result) {
+                const storeUser: StoreUser = { isLoggedIn: true, customer: result, email: result.email}
+                await dispatch(setCustomer(storeUser))
+            }
         }
         load()
-    }, [])
+    }, [getCustomerUser, dispatch])
 
     return (
         <div className="bg-white">

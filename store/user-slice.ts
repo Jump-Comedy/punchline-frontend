@@ -12,7 +12,7 @@ export interface UserState {
 
 const initialState: UserState = {
     admin: undefined,
-    customer: new StoreUser()
+    customer: {isLoggedIn: false, email: undefined, customer: undefined}
 };
 
 // @ts-ignore TODO
