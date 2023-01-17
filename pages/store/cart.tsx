@@ -5,7 +5,8 @@ import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {
     deleteLineItemFromCart,
-    replaceCart, selectCartId,
+    replaceCart,
+    selectCartId,
     selectCartState,
     updateLineItemQuantity
 } from "../../store/cart-slice";
@@ -16,7 +17,7 @@ import Form from "../../components/Form";
 import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
 import {addError, clearMessages} from "../../store/messages-slice";
-import { ToastContainer, toast } from 'react-toastify';
+import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
 import {Cart} from "@medusajs/medusa";
@@ -24,6 +25,7 @@ import {string} from 'yup';
 import CartTotals from "../../components/cart-totals";
 import {useRouter} from "next/router";
 import {useStoreUser} from "../../hooks/store-user";
+import {INITIATED_AUTH_FROM_PATH} from "../../models/models";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -74,8 +76,8 @@ export default function Cart3() {
     }
 
     const signIn = () => {
-        localStorage.setItem("initiatedAuthFromPath", router.asPath)
-        router.push(("http://localhost:9000/store/auth/auth0"))
+        localStorage.setItem(INITIATED_AUTH_FROM_PATH, router.asPath)
+        router.push((`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`))
     }
 
     useEffect(() => {

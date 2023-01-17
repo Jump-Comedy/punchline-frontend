@@ -3,7 +3,7 @@ import {useRouter} from "next/router";
 import {useLazyGetCustomerUserQuery} from "../../../store/apiSlice";
 import {setCustomer} from "../../../store/user-slice";
 import {useAppDispatch} from "../../../store/store";
-import {StoreUser} from "../../../models/models";
+import {INITIATED_AUTH_FROM_PATH, StoreUser} from "../../../models/models";
 import {Customer} from "@medusajs/medusa";
 
 export default function AuthSuccess() {
@@ -16,8 +16,8 @@ export default function AuthSuccess() {
             const storeUser = new StoreUser()
             storeUser.setCustomer(result as Customer)
             await dispatch(setCustomer(storeUser))
-            const initiatedAuthFromPath = localStorage.getItem("initiatedAuthFromPath")
-            localStorage.removeItem("initiatedAuthFromPath")
+            const initiatedAuthFromPath = localStorage.getItem(INITIATED_AUTH_FROM_PATH)
+            localStorage.removeItem(INITIATED_AUTH_FROM_PATH)
             router.push(initiatedAuthFromPath ? initiatedAuthFromPath : "/")
         }
         load()

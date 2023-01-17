@@ -55,3 +55,5 @@ export class StoreUser {
     }
 
 }
+
+export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";
