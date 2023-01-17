@@ -1,4 +1,4 @@
-import {Order, ProductVariant} from "@medusajs/medusa";
+import {Customer, Order, ProductVariant} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
 export interface VenueArrangement {
@@ -26,7 +26,32 @@ export type PaginatedList<T> = PaginationContext & {
 }
 
 export type AuthError = {
-    code: string
+    code?: string
     message: string
     type: string
+}
+
+export class StoreUser {
+    customer: Customer | undefined
+
+    isLoggedIn(): boolean {
+        return this.customer !== undefined
+    }
+
+    setCustomer(customer: Customer) {
+        this.customer = customer
+    }
+
+    getCustomer(): Customer | undefined {
+        return this.customer
+    }
+
+    getEmail(): string {
+        if (this.customer) {
+            return this.customer.email
+        } else {
+            return ""
+        }
+    }
+
 }

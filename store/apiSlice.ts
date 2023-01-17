@@ -12,6 +12,7 @@ import {Customer, Order, Product, ProductVariant, User} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
 
+
 // Define our single API slice object
 export const apiSlice = createApi({
     // The cache reducer expects to be added at `state.api` (already default - this is optional)
@@ -21,6 +22,10 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
+        getCustomerUser: builder.query<Customer | AuthError, void>({
+            query: () => `/store/auth`,
+            transformResponse: (response: any) => (response.customer ? response.customer as Customer : response as AuthError),
+        }),
         getAdminUser: builder.query<User | undefined | AuthError, void>({
             query: () => `/admin/auth`,
             transformResponse: (response: { user: User | undefined | AuthError}) => (response.user),
@@ -28,6 +33,12 @@ export const apiSlice = createApi({
         logoutAdminUser: builder.mutation<void, void>({
             query: () => ({
                 url: `/admin/auth`,
+                method: 'DELETE'
+            })
+        }),
+        logoutCustomer: builder.mutation<void, void>({
+            query: () => ({
+                url: `/store/auth`,
                 method: 'DELETE'
             })
         }),
@@ -126,5 +137,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

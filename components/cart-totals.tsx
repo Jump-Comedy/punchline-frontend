@@ -12,10 +12,10 @@ export default function CartTotals({cart}: CartTotalsProps) {
             <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.subtotal)}</dd>
         </div>
         {cart.shipping_methods?.map(sm => (
-            <> {sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
+            <div key={sm.id}> {sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
                 <dt className="text-sm">{sm.shipping_option.name}</dt>
                 <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, sm.subtotal)}</dd>
-            </div>}</>
+            </div>}</div>
         ))}
         <div className="flex items-center justify-between">
             <dt className="text-sm">Taxes</dt>

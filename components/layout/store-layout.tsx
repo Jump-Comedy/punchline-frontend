@@ -1,24 +1,34 @@
-import { Fragment, useState } from 'react'
+import {Fragment, useEffect, useState} from 'react'
 import { Dialog, Popover, Tab, Transition } from '@headlessui/react'
 import { MenuIcon, SearchIcon, ShoppingCartIcon, UserIcon, XIcon } from '@heroicons/react/outline'
 import StoreNav from "../store-nav";
 import Messages from "../messages";
+import {useLazyGetCustomerUserQuery} from "../../store/apiSlice";
+import {useAppDispatch} from "../../store/store";
+import {StoreUser} from "../../models/models";
+import {Customer} from "@medusajs/medusa";
+import {setCustomer} from "../../store/user-slice";
 
-const currencies = ['CAD', 'USD', 'AUD', 'EUR', 'GBP']
 const navigation = {
     pages: [
         { name: 'Events', href: '/store/events/list' },
     ],
 }
 
-const footerNavigation = {
-    products: [
-        { name: 'Events', href: '/store/events/list' },
-    ],
-}
-
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+    const [getCustomerUser] = useLazyGetCustomerUserQuery()
+    const dispatch = useAppDispatch()
+    useEffect(() => {
+        const load = async () => {
+            const result = (await getCustomerUser()).data
+            const storeUser = new StoreUser()
+            storeUser.setCustomer(result as Customer)
+            await dispatch(setCustomer(storeUser))
+        }
+        load()
+    }, [])
 
     return (
         <div className="bg-white">
@@ -180,7 +190,7 @@ export default function StoreLayout({children}: any) {
 
                     <div className="py-10 md:flex md:items-center md:justify-between">
                         <div className="text-center md:text-left">
-                            <p className="text-sm text-gray-500">&copy; 2022 All Rights Reserved</p>
+                            <p className="text-sm text-gray-500">&copy; 2023 All Rights Reserved</p>
                         </div>
                     </div>
                 </div>
