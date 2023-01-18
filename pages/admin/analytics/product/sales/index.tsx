@@ -32,7 +32,7 @@ export default function ProductSalesSummary() {
             </tr>
             </thead>
             <tbody>
-            {records.map((item: any) => <tr>
+            {records.map((item: any) => <tr key={item.id}>
                 <td>{item.product_title}</td>
                 <td>{toShowtime(item.variant_title)}</td>
                 <td>{item.variants_quantity_sold}</td>

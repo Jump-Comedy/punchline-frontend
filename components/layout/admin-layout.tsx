@@ -43,7 +43,7 @@ export default function AdminLayout({children}: any) {
 
         }
         load()
-    }, [dispatch, getAdminUser])
+    }, [dispatch, getAdminUser, router])
 
     const logout = async () => {
         await logoutAdminUser()

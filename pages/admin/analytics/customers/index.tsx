@@ -30,7 +30,7 @@ export default function CustomerList() {
             </tr>
             </thead>
             <tbody>
-            {customers.map((item: any) => <tr>
+            {customers.map((item: any) => <tr key={item.id}>
                 <td>{item.email}</td>
                 <td><Link href={`/admin/analytics/customers/orders/${item.id}`}>{item.orders.length}</Link></td>
             </tr>)}
