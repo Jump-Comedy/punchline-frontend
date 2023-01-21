@@ -4,7 +4,7 @@ import {useRouter} from "next/router";
 export default function NotLoggedIn() {
     const router = useRouter()
     const navigateToAdminLogin = () => {
-        router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/auth/auth0`)
+        router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/auth/google`)
     }
     return <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">

@@ -5,7 +5,6 @@ import {setCustomer} from "../../../store/user-slice";
 import {useAppDispatch} from "../../../store/store";
 import {INITIATED_AUTH_FROM_PATH, StoreUser} from "../../../models/models";
 import {Customer} from "@medusajs/medusa";
-
 export default function AuthSuccess() {
     const [getCustomerUser] = useLazyGetCustomerUserQuery()
     const dispatch = useAppDispatch()
