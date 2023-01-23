@@ -24,7 +24,7 @@ export const apiSlice = createApi({
     endpoints: builder => ({
         addAdminUser: builder.mutation<User, {email: string}>({
             query: (payload) => ({
-                url: `/v1/admin/users`,
+                url: `/admin/c/users`,
                 method: 'POST',
                 body: payload
             })
