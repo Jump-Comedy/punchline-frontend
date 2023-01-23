@@ -8,6 +8,7 @@ import {useLazyGetAdminUserQuery, useLogoutAdminUserMutation} from "../../store/
 import {useSelector} from "react-redux";
 import {selectAdmin, setAdmin} from "../../store/user-slice";
 import {useRouter} from "next/router";
+import AdminUserMenu from "../admin-menu-icon";
 
 const navigation = [
     { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
@@ -210,14 +211,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                 {/* Profile dropdown */}
                                 <Menu as="div" className="ml-3 relative">
                                     <div>
-                                        <Menu.Button className="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                            <span className="sr-only">Open user menu</span>
-                                            <img
-                                                className="h-8 w-8 rounded-full"
-                                                src={(adminUser?.metadata?.profile as any).picture}
-                                                alt=""
-                                            />
-                                        </Menu.Button>
+                                       <AdminUserMenu adminUser={adminUser}/>
                                     </div>
                                     <Transition
                                         as={Fragment}
