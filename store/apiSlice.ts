@@ -22,6 +22,13 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
+        addAdminUser: builder.mutation<User, {email: string}>({
+            query: (payload) => ({
+                url: `/v1/admin/users`,
+                method: 'POST',
+                body: payload
+            })
+        }),
         getCustomerUser: builder.query<Customer | AuthError, void>({
             query: () => `/store/auth`,
             transformResponse: (response: any) => (response.customer ? response.customer as Customer : response as AuthError),
@@ -41,6 +48,10 @@ export const apiSlice = createApi({
                 url: `/store/auth`,
                 method: 'DELETE'
             })
+        }),
+        getAdminUsers: builder.query<User[], void>({
+            query: () => `/admin/users`,
+            transformResponse: (response: { users: [] } ) => (response.users),
         }),
         getOrders: builder.query<PaginatedList<Order>, PaginationInput>({
             query: (input) => `/admin/orders?limit=${input.limit}&offset=${input.offset}`,
@@ -137,5 +148,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

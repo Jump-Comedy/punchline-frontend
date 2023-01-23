@@ -16,6 +16,8 @@ const navigation = [
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: CalendarIcon, current: false },
+    { name: 'Admin Users', href: '/admin/users/', icon: CalendarIcon, current: false },
+
 ]
 
 function classNames(...classes: any) {
