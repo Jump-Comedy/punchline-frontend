@@ -93,14 +93,21 @@ export default function ManageTickets() {
     }
 
     if (!tickets || !variant) return <></>
-    return <AdminLayout>
+    return <AdminLayout pageName={`Scan Tickets for ${variant.product.title} / ${toShowtime(variant.title)}`}>
             <ToastContainer/>
-            <h3>Event: {variant.product.title}<br/>
-                Showtime: {toShowtime(variant.title)}</h3>
-
+        <div className="mb-6">
             <QRCodeScanner onSuccess={onScanSuccess}/>
-            <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket Number or Email" className="input input-bordered w-full max-w-xs" />
-        <button onClick={clearSearchTerm} className="btn btn-accent btn-info">Clear Search</button>
+        </div>
+        <div className="mb-6">
+            <div className="flex flex-wrap">
+                <div>
+                    <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket Number or Email" className="input input-bordered w-full max-w-xs" />
+                </div>
+                <div className={"pl-6"}><button onClick={clearSearchTerm} className="btn btn-accent btn-info">Clear Search</button></div>
+            </div>
+
+        </div>
+
             <div className="overflow-x-auto">
                 <table className="table table-compact w-full">
                     <thead>
