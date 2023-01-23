@@ -21,7 +21,7 @@ export default function CustomerList() {
 
 
     if (!pageCount || !customers || customers.length === 0) return <></>
-    return <AdminLayout><div className="overflow-x-auto">
+    return <AdminLayout pageName={"Customer List"}><div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>

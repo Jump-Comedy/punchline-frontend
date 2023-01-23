@@ -23,7 +23,7 @@ export default function OrderDetails() {
         }
     }, [orderId, getOrder])
     if (order === undefined) return;
-    return <AdminLayout>
+    return <AdminLayout pageName={"Order Details"}>
             <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
                 <div className="max-w-3xl mx-auto">
 

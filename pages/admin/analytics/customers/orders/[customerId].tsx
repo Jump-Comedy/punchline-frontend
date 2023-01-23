@@ -22,5 +22,5 @@ export default function CustomerOrders() {
         }
     }, [customerId, getOrdersByCustomerId])
     if (!orders || orders.length === 0) return;
-    return <AdminLayout><OrderList orders={orders}/></AdminLayout>
+    return <AdminLayout pageName={"Customer Orders"}><OrderList orders={orders}/></AdminLayout>
 }

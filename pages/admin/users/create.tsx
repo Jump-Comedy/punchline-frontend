@@ -10,7 +10,7 @@ export default function CreateUser() {
     const dispatch = useAppDispatch()
     const [addAdminUser] = useAddAdminUserMutation();
 
-    return <AdminLayout>
+    return <AdminLayout pageName={"Create User"}>
         <Formik initialValues={{
             email: '',
         }

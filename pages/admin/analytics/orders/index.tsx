@@ -24,7 +24,7 @@ export default function OrderSummary() {
 
 
     if (!pageCount || !orders || orders.length === 0) return <></>
-    return <AdminLayout>
+    return <AdminLayout pageName={"Orders"}>
         <OrderList orders={orders}/>
         <ReactPaginate
             onPageChange={handlePageChange}

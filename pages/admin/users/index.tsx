@@ -1,6 +1,7 @@
 import {useGetAdminUsersQuery} from "../../../store/apiSlice";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {User} from "@medusajs/medusa";
+import Link from "next/link";
 
 export default function UserList() {
     const {
@@ -9,7 +10,10 @@ export default function UserList() {
     }  = useGetAdminUsersQuery()
 
 
-    return <AdminLayout>
+    return <AdminLayout pageName={"Admin User List"}>
+        <div className="mb-6">
+            <Link href={"/admin/users/create"}><button className="btn btn-active btn-primary">Create User</button></Link>
+        </div>
         {!isLoading && <table className="table w-full">
             <thead>
             <tr>

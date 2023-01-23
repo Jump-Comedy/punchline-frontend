@@ -11,7 +11,7 @@ export default function Create(props: any) {
     const [addVenue ] = useAddVenueMutation();
     const dispatch = useAppDispatch();
 
-    return <AdminLayout>
+    return <AdminLayout pageName={"Create Venue"}>
         <Formik initialValues={{
             name: '',
             capacity: 0,

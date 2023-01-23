@@ -12,7 +12,7 @@ export default function ProductListAdmin() {
 
 
 
-    return <AdminLayout>
+    return <AdminLayout pageName={"Event List"}>
         <div className="overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>

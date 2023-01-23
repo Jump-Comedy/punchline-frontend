@@ -21,7 +21,7 @@ export default function ProductSalesSummary() {
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
     if (!records || records.length === 0) return <></>
-    return <AdminLayout><div className="overflow-x-auto">
+    return <AdminLayout pageName={"Event Sales Summary"}><div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>

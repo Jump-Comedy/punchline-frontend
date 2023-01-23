@@ -62,7 +62,7 @@ export default function CreateEvent() {
     }, [productId])
 
     if (product === undefined || variants === undefined) return <></>
-    return <AdminLayout>
+    return <AdminLayout pageName={"Edit Event"}>
         <Formik initialValues={{
             id: product.id,
             venueArrangementId: product.venueArrangement.id,

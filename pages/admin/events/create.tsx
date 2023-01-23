@@ -55,7 +55,7 @@ export default function CreateEvent() {
         }
     }, [venueArrangements, currencies, venueArrangementId, currencyCode])
 
-    return <AdminLayout>
+    return <AdminLayout pageName={"Create Event"}>
         <Formik initialValues={{
             venueArrangementId,
             currencyCode: 'cad',
