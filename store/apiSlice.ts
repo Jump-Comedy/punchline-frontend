@@ -109,9 +109,10 @@ export const apiSlice = createApi({
         }),
         deleteProduct: builder.mutation({
             query: productId => ({
-                url: `/admin/product/${productId}`,
+                url: `/admin/products/${productId}`,
                 method: 'DELETE'
-            })
+            }),
+            invalidatesTags: ['Products']
         }),
         getProductVariant: builder.query<ProductVariant, string>({
             query: (productVariantId) => `/store/variants/${productVariantId}`,
