@@ -1,14 +1,12 @@
-import {Fragment, useEffect, useState} from 'react'
+import {Fragment, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
 import {BellIcon, CalendarIcon, FolderIcon, HomeIcon, MenuAlt2Icon, UsersIcon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
-import {useAppDispatch} from "../../store/store";
-import {useLazyGetAdminUserQuery, useLogoutAdminUserMutation} from "../../store/apiSlice";
-import {useSelector} from "react-redux";
-import {selectAdmin, setAdmin} from "../../store/user-slice";
+import {useLogoutAdminUserMutation} from "../../store/apiSlice";
 import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
+import {useAdminUser} from "../../hooks/admin-user";
 
 const navigation = [
     { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
@@ -33,25 +31,8 @@ function classNames(...classes: any) {
 export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
-    const dispatch = useAppDispatch();
-    const [getAdminUser] = useLazyGetAdminUserQuery()
-    const adminUser = useSelector(selectAdmin);
+    const {loggedIn} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
-
-
-    useEffect(() => {
-        if (!dispatch || !getAdminUser) return;
-        const load = async () => {
-            const { data, isError } = await getAdminUser()
-            if (data && !isError) {
-                await dispatch(setAdmin(data))
-            } else {
-                router.push("/admin/not-logged-in")
-            }
-
-        }
-        load()
-    }, [dispatch, getAdminUser, router])
 
     const logout = async () => {
         await logoutAdminUser()
@@ -67,7 +48,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
         <body class="h-full">
         ```
       */}
-            {adminUser && <div>
+            {loggedIn && <div>
                 <Transition.Root show={sidebarOpen} as={Fragment}>
                     <Dialog as="div" className="fixed inset-0 flex z-40 md:hidden" onClose={setSidebarOpen}>
                         <Transition.Child
@@ -211,7 +192,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                 {/* Profile dropdown */}
                                 <Menu as="div" className="ml-3 relative">
                                     <div>
-                                       <AdminUserMenu adminUser={adminUser}/>
+                                       <AdminUserMenu />
                                     </div>
                                     <Transition
                                         as={Fragment}

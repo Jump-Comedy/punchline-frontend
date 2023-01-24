@@ -1,0 +1,57 @@
+import {useSelector} from "react-redux";
+import {selectAdmin, setAdmin} from "../store/user-slice";
+import {useEffect, useState} from "react";
+import {useLazyGetAdminUserQuery} from "../store/apiSlice";
+import {useAppDispatch} from "../store/store";
+import {useRouter} from "next/router";
+import {User} from "@medusajs/medusa";
+import {AuthError} from "../models/models";
+
+
+function isAdminUser(obj: User | AuthError | undefined): obj is User {
+    return obj !== undefined && (obj as User).api_token !== undefined;
+}
+
+export function useAdminUser() {
+    const adminUser = useSelector(selectAdmin)
+    const [loggedIn, setLoggedIn] = useState(false)
+    const [apiToken, setApiToken] = useState<string | undefined>()
+    const [picture, setPicture] = useState<string | undefined>()
+    const [email, setEmail] = useState<string>()
+    const [getAdminUser] = useLazyGetAdminUserQuery()
+    const dispatch = useAppDispatch();
+    const router = useRouter()
+
+    useEffect(() => {
+        const load = async () => {
+            const { data, isError } = await getAdminUser()
+            if (!isError && isAdminUser(data)) {
+                await dispatch(setAdmin(data))
+                setLoggedInFields(data)
+            } else {
+                router.push("/admin/not-logged-in")
+            }
+        }
+        if (!loggedIn) {
+            load()
+        } else if (isAdminUser(adminUser)) {
+            setLoggedInFields(adminUser)
+        } else {
+            console.log("Not logged in and not admin")
+        }
+    }, [loggedIn])
+
+    const setLoggedInFields = (adminUser: User) => {
+        setLoggedIn(true)
+        setApiToken(adminUser.api_token)
+        setEmail(adminUser.email)
+        let picture = 'https://images.unsplash.com/photo-1586374579358-9d19d632b6df?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&q=80'
+        const profile = adminUser.metadata?.profile as any
+        if (profile && profile.picture) {
+            picture = profile.picture;
+        }
+        setPicture(picture)
+    }
+
+    return {loggedIn, apiToken, email, picture}
+}

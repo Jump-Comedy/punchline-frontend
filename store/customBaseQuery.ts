@@ -1,12 +1,15 @@
 import type {BaseQueryFn, FetchArgs, FetchBaseQueryError,} from '@reduxjs/toolkit/query'
 import {fetchBaseQuery} from '@reduxjs/toolkit/query'
 import {addError, clearMessages} from "./messages-slice";
-import {store} from "./store";
+import {AppState, store} from "./store";
 
 const baseQuery = fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
     prepareHeaders: (headers, { getState, endpoint }) => {
-        headers.set('Authorization', `Bearer mytoken`) // TODO
+        const adminUser = (getState() as AppState).user.admin
+        if (adminUser) {
+            headers.set('Authorization', `Bearer ${adminUser.api_token}`)
+        }
         return headers
     },
     credentials: 'include', // This allows server to set cookies

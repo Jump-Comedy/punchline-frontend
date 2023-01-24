@@ -14,17 +14,12 @@ import {
 import {Form, Formik} from "formik";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
-import Medusa from "@medusajs/medusa-js";
 import {TrashIcon} from "@heroicons/react/solid";
 import {TextInput} from "../../../components/forms/text-input";
 import {SelectInput} from "../../../components/forms/select-input";
 import {FileInput} from "../../../components/forms/file-input";
+import {useMedusa} from "../../../hooks/medusa";
 
-const medusa = new Medusa({
-    baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
-    maxRetries: 3,
-    apiKey: "mytoken"
-});
 interface CreateEventValues {
     venueArrangementId?: string;
     name?: string;
@@ -45,6 +40,7 @@ export default function CreateEvent() {
     const [ venueArrangementId, setVenueArrangementId ] = useState<string>();
     const [ currencyCode, setCurrencyCode ] = useState<string>();
     const [numVariants, setNumVariants] = useState(1);
+    const {medusa} = useMedusa();
 
     useEffect(() => {
         if (venueArrangements.length !== 0) {

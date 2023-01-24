@@ -16,7 +16,6 @@ export default function CreateUser() {
         }
         } onSubmit={async (values) => {
             try {
-                console.log("values are ", values)
                 await addAdminUser(values).unwrap()
                 dispatch(addSuccess("User successfully created"))
             } catch (e: any) {

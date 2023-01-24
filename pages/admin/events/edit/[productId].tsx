@@ -19,12 +19,8 @@ import {SelectInput} from "../../../../components/forms/select-input";
 import {FileInput} from "../../../../components/forms/file-input";
 import {useRouter} from "next/router";
 import {ProductVariant} from "@medusajs/medusa";
-import Medusa from "@medusajs/medusa-js";
-const medusa = new Medusa({
-    baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
-    maxRetries: 3,
-    apiKey: "mytoken"
-});
+import {useMedusa} from "../../../../hooks/medusa";
+
 interface EditEventValues {
     id: string;
     venueArrangementId: string;
@@ -45,6 +41,7 @@ export default function CreateEvent() {
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const [ variants, setVariants ] = useState<ProductVariant[] | undefined>([]);
+    const {medusa} = useMedusa()
 
     const [product, setProduct] = useState<any>(undefined);
     const [getProduct] = useLazyGetProductQuery()
