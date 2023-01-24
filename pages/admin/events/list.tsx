@@ -1,40 +1,39 @@
-import {useGetProductsQuery} from "../../../store/apiSlice";
+import {useDeleteProductMutation, useGetProductsQuery} from "../../../store/apiSlice";
 import AdminLayout from "../../../components/layout/admin-layout";
 import Link from "next/link";
 import {useRouter} from "next/router";
 import {toShowtime} from "../../../utils/date";
+import {useAppDispatch} from "../../../store/store";
+import {addSuccess} from "../../../store/messages-slice";
 
 export default function ProductListAdmin() {
     const {
         data: products = [],
     }  = useGetProductsQuery()
+    const [deleteProduct] = useDeleteProductMutation();
     const router = useRouter()
+    const dispatch = useAppDispatch()
 
-
+    const deleteProductHandler = async (e: any, id: string) => {
+        e.preventDefault()
+        await deleteProduct(id)
+        dispatch(addSuccess("Product deleted"))
+    }
 
     return <AdminLayout pageName={"Event List"}>
         <div className="overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
                 <tr>
-                    <th>
-                        <label>
-                            <input type="checkbox" className="checkbox" />
-                        </label>
-                    </th>
                     <th>Name</th>
                     <th>Manage Tickets</th>
+                    <th></th>
                     <th></th>
                 </tr>
                 </thead>
                 <tbody>
                 {products && products.map(p => (
                 <tr key={p.id}>
-                    <th>
-                        <label>
-                            <input type="checkbox" className="checkbox" />
-                        </label>
-                    </th>
                     <td>
                         <div className="flex items-center space-x-3">
                             <div className="avatar">
@@ -58,9 +57,12 @@ export default function ProductListAdmin() {
                             </ul></>}
                         </div>
                     </td>
-                    <th>
+                    <td>
                         <Link href={`/admin/events/edit/${p.id}`}>Edit</Link>
-                    </th>
+                    </td>
+                    <td>
+                        <Link href={"#"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link>
+                    </td>
                 </tr>
                 ))}
                 </tbody>
