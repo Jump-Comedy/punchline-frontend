@@ -7,6 +7,7 @@ import {useLogoutAdminUserMutation} from "../../store/apiSlice";
 import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
 import {useAdminUser} from "../../hooks/admin-user";
+import {classNames} from "../../models/models";
 
 const navigation = [
     { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
@@ -22,10 +23,6 @@ const navigation = [
 type AdminLayoutProps = {
     children: any;
     pageName?: string
-}
-
-function classNames(...classes: any) {
-    return classes.filter(Boolean).join(' ')
 }
 
 export default function AdminLayout({children, pageName}: AdminLayoutProps) {

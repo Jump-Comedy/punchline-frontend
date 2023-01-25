@@ -144,7 +144,7 @@ export default function StoreLayout({children}: any) {
 
                                     {/* Logo (lg-) */}
                                     <a href="#" className="lg:hidden">
-                                        <span className="sr-only">Workflow</span>
+                                        <span className="sr-only">MyComedyTickets.com</span>
                                         <img
                                             src="https://tailwindui.com/img/logos/workflow-mark.svg?color=indigo&shade=600"
                                             alt=""

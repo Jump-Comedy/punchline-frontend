@@ -2,7 +2,8 @@ import Link from "next/link";
 import React from "react";
 import {useLogoutCustomerMutation} from "../store/apiSlice";
 import {useRouter} from "next/router";
-
+import {Menu} from "@headlessui/react";
+import {classNames} from "../models/models";
 export default function LogoutButton() {
     const [logoutCustomer] = useLogoutCustomerMutation()
     const router = useRouter()
@@ -13,7 +14,16 @@ export default function LogoutButton() {
         })
     }
 
-    return <Link href="#" className="group -m-2 p-2 flex items-center" onClick={logout}>
-        Logout
-    </Link>
+    return <Menu.Item>{({ active }) => (
+        <Link
+            href="#"
+            onClick={logout}
+            className={classNames(
+                active ? 'bg-gray-100' : '',
+                'block px-4 py-2 text-sm text-gray-700'
+            )}
+        >
+            Logout
+        </Link>
+    )}</Menu.Item>
 }

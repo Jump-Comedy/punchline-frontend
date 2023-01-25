@@ -4,16 +4,8 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'tailwindui.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'medusa-public-images.s3.eu-west-1.amazonaws.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'punchlineassets.comedyrecords.ca',
-      },
+        hostname: '*',
+      }
     ],
   },
   reactStrictMode: true,

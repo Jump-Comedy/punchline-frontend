@@ -38,3 +38,7 @@ export type StoreUser = {
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";
+
+export function classNames(...classes: any) {
+    return classes.filter(Boolean).join(' ')
+}
