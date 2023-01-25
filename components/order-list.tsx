@@ -8,6 +8,9 @@ type OrderListProps = {
 }
 
 export default function OrderList({orders}: OrderListProps) {
+    if (!orders || orders.length === 0) {
+        return <p>No orders found.</p>
+    }
     return <>{orders && orders?.length !== 0 && <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
