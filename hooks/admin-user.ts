@@ -12,7 +12,10 @@ function isAdminUser(obj: User | AuthError | undefined): obj is User {
     return obj !== undefined && (obj as User).api_token !== undefined;
 }
 
-export function useAdminUser() {
+type UseAdminUserProps = {
+    redirectIfLoggedOut: boolean
+}
+export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirectIfLoggedOut: true}) {
     const adminUser = useSelector(selectAdmin)
     const [loggedIn, setLoggedIn] = useState(false)
     const [apiToken, setApiToken] = useState<string | undefined>()
@@ -28,7 +31,7 @@ export function useAdminUser() {
             if (!isError && isAdminUser(data)) {
                 await dispatch(setAdmin(data))
                 setLoggedInFields(data)
-            } else {
+            } else if (redirectIfLoggedOut) {
                 router.push("/admin/not-logged-in")
             }
         }

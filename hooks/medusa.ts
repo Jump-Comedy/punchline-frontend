@@ -8,7 +8,7 @@ export function useMedusa() {
         baseUrl:process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
         maxRetries:8
     }))
-    const {loggedIn, apiToken} = useAdminUser()
+    const {loggedIn, apiToken} = useAdminUser({redirectIfLoggedOut: false})
 
     useEffect(() =>  {
         if (loggedIn) {
