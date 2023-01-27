@@ -41,6 +41,30 @@ export default function Create(props: any) {
 
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
+                    <TextInput label="City" name="city" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Province/State" name="province" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Postal Code/Zip" name="postalCode" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Country" name="country" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
                     <TextInput label="Phone" name="phone" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
