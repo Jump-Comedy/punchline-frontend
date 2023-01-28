@@ -93,7 +93,7 @@ export default function ViewEvent() {
                 {/* Product image */}
                 <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2 lg:self-center">
                     <div className="aspect-w-1 aspect-h-1 rounded-lg overflow-hidden">
-                        {product.thumbnail && <Image alt="Product Image" src={product.thumbnail} fill={true} className="w-full h-full object-center object-cover" />}
+                        {product.thumbnail && <img alt="Product Image" src={product.thumbnail} className="w-full h-full object-center object-cover" />}
                     </div>
                 </div>
 
