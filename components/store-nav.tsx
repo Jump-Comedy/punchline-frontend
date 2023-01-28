@@ -9,11 +9,11 @@ import StoreUserMenu from "./store-menu-icon";
 
 export default function StoreNav() {
     const {loggedIn} = useStoreUser()
-    return <div className="grid grid-cols-4 gap-4">
-            <div><CartButton/></div>
-        {!loggedIn && <div><LoginButton/></div>}
+    return <div className="grid grid-cols-3">
+            <CartButton/>
+        {!loggedIn && <LoginButton/>}
         {/* Profile dropdown */}
-        <Menu as="div" className="ml-3 relative">
+        {loggedIn && <Menu as="div" className="ml-3">
             <div>
                 <StoreUserMenu />
             </div>
@@ -31,6 +31,6 @@ export default function StoreNav() {
                     <LogoutButton/>
                 </Menu.Items>
             </Transition>
-        </Menu>
+        </Menu>}
         </div>
 }
