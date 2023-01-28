@@ -3,8 +3,8 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: '*',
-        hostname: '*',
+        protocol: 'https',
+        hostname: '**',
       }
     ],
   },
