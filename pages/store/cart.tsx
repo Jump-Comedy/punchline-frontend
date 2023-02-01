@@ -138,7 +138,7 @@ export default function Cart3() {
             })
     }
 
-    if (cart && cart.items?.length === 0) {
+    if (!cart || cart.items?.length === 0) {
         return <StoreLayout><div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
             The cart is empty. <Link href={"/store/events/list"}>View events.</Link></div></StoreLayout>
     }
@@ -154,7 +154,7 @@ export default function Cart3() {
                         <div className="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm">
                             <h3 className="sr-only">Items in your cart</h3>
                             <ul role="list" className="divide-y divide-gray-200">
-                                {cart && cart.items?.map((item) => (
+                                {cart.items?.map((item) => (
                                     <li key={item.id} className="flex py-6 px-4 sm:px-6">
                                         <div className="flex-shrink-0">
                                             {item.variant.product.thumbnail && <Image alt="Product Image" src={item.variant.product.thumbnail as string} width={300} height={300} className="w-20 rounded-md" />}
