@@ -163,7 +163,7 @@ export default function CreateEvent() {
                                 onChange={(value) => {
                                     setVariants(variants => {
                                         const newVariants = JSON.parse(JSON.stringify(variants))
-                                        newVariants[i].title = value
+                                        newVariants[i].title = dayjs(value).format("MMM D, h:mm A")
                                         return newVariants
                                     })
                                 }}

@@ -26,7 +26,7 @@ interface CreateEventValues {
     description?: string;
     price?: number;
     currencyCode?: string;
-    startDateTime: Dayjs[];
+    startDateTime: Dayjs[] | string[];
     thumbnail: any;
     serviceFeeValue: number
 }
@@ -60,7 +60,8 @@ export default function CreateEvent() {
             price: 20,
             startDateTime: [dayjs()],
             thumbnail: '',
-            serviceFeeValue: 0
+            serviceFeeValue: 0,
+            startDateTimeString: []
         }}
                 onSubmit={async (values: CreateEventValues) => {
                     try {
@@ -68,6 +69,7 @@ export default function CreateEvent() {
                         if (imageResult.uploads && imageResult.uploads.length !== 0) {
                             values.thumbnail = imageResult.uploads[0].url;
                         }
+                        values.startDateTime = values.startDateTime.map(sdt => dayjs(sdt).format("MMM D, h:mm A"))
                         // @ts-ignore
                         await addEvent({...values, price: values.price * 100, serviceFeeValue: values.serviceFeeValue * 100}).unwrap()
                         dispatch(addSuccess("Event successfully created"))
@@ -148,7 +150,7 @@ export default function CreateEvent() {
                     </div>
                 ))}
                 <div className={"mb-6"}>
-                    <a href={"#"} onClick={(e) => {e.preventDefault(); props.values.startDateTime.push(dayjs()); setNumVariants(e => e+1)}}>Add Showtime</a>
+                    <a href={"#"} onClick={(e) => {e.preventDefault(); (props.values.startDateTime as Dayjs[]).push(dayjs()); setNumVariants(e => e+1)}}>Add Showtime</a>
                 </div>
                 <div className="mb-6">
                     <button className="btn btn-active" type="submit">Create Event</button>
