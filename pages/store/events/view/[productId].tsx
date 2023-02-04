@@ -6,14 +6,15 @@ import StoreLayout from "../../../../components/layout/store-layout";
 import {useLazyGetProductQuery} from "../../../../store/apiSlice";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
-import Image from "next/image";
 import {Product, ProductOption, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
 import {isVariantInStock} from "../../../../utils/cart";
 import StockIndicator from "../../../../components/stock-indicator";
-
+import dayjs from "dayjs";
+dayjs.extend(require('dayjs/plugin/customParseFormat'))
+dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 
 
 function classNames(...classes: any) {
@@ -25,6 +26,7 @@ export default function ViewEvent() {
     const { productId } = router.query
     const [getProduct] = useLazyGetProductQuery()
     const [product, setProduct] = useState<any>(undefined);
+    const [variants, setVariants] = useState<ProductVariant[]>([])
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
@@ -54,10 +56,26 @@ export default function ViewEvent() {
             const load = async () => {
                 const x = await getProduct(productId as string)
                 const p = x.data as Product;
+                const variants = p.variants.filter((v) => {
+                    const eventDate = dayjs(v.title, 'MMM D, h:mm A')
+                    const today = dayjs()
+                    // @ts-ignore
+                    return eventDate.isSameOrAfter(today)
+                });
+                setVariants(variants)
                 setProduct(p)
-                setSelectedVariantId(p.variants[0].id as string)
+
+                if (variants.length !== 0) {
+                    setSelectedVariantId(p.variants[0].id as string)
+                }
+
                 function firstVariantCanBeAddedToCart() {
-                    return !p.variants[0].manage_inventory || (p.variants[0].manage_inventory && p.variants[0].inventory_quantity !== 0);
+                    if (variants.length === 0) {
+                        return false
+                    } else {
+                        const first = variants[0];
+                        return first.manage_inventory && first.inventory_quantity !== 0
+                    }
                 }
                 setShowAddToBag(firstVariantCanBeAddedToCart())
             }
@@ -81,7 +99,7 @@ export default function ViewEvent() {
                         </h2>
 
                         <div className="flex items-center">
-                            <p className="text-lg text-gray-900 sm:text-xl">{formatMoneyAmount(product.variants[0].prices[0])}</p>
+                            <p className="text-lg text-gray-900 sm:text-xl">{formatMoneyAmount(variants[0].prices[0])}</p>
                         </div>
 
                         <div className="mt-4 space-y-6">
@@ -108,10 +126,10 @@ export default function ViewEvent() {
                             <div className="sm:flex sm:justify-between">
                                 {/* Size selector */}
                                 {product.options.map( (o: ProductOption) => (
-                                <RadioGroup defaultValue={product.variants[0].id} key={o.id}>
+                                <RadioGroup defaultValue={variants[0].id} key={o.id}>
                                     <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
                                     <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                        {product.variants.map((v: ProductVariant) => (
+                                        {variants.map((v: ProductVariant) => (
                                             v.options.map(o => (
                                             <RadioGroup.Option
                                                 as="div"
