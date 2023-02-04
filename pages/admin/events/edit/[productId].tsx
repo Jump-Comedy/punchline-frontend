@@ -188,7 +188,7 @@ export default function CreateEvent() {
                         e.preventDefault();
                         setVariants(variants => {
                             const newVariants = JSON.parse(JSON.stringify(variants))
-                            newVariants.push({title: dayjs()});
+                            newVariants.push({title: dayjs().format("MMM D, h:mm A")});
                             return newVariants ;
                         })
                     }}>Add Showtime</a>
