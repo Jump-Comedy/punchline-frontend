@@ -21,6 +21,7 @@ import {useRouter} from "next/router";
 import {ProductVariant} from "@medusajs/medusa";
 import {useMedusa} from "../../../../hooks/medusa";
 import {isProductWrapper} from "../../../../guards/isProductWrapper";
+import {SHOWTIME_FORMAT} from "../../../../utils/date";
 
 interface EditEventValues {
     id: string;
@@ -166,7 +167,7 @@ export default function CreateEvent() {
                                 onChange={(value) => {
                                     setVariants(variants => {
                                         const newVariants = JSON.parse(JSON.stringify(variants))
-                                        newVariants[i].title = dayjs(value).format("MMM D, h:mm A")
+                                        newVariants[i].title = dayjs(value).format(SHOWTIME_FORMAT)
                                         return newVariants
                                     })
                                 }}
@@ -174,11 +175,12 @@ export default function CreateEvent() {
                             />
                         </LocalizationProvider>
 
-                        {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {
+                        {variants.length > 1  && <a className="align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
                             setVariants(variants => {
                                 const newVariants = JSON.parse(JSON.stringify(variants))
-                                return newVariants.splice(i, 1);
+                                newVariants.splice(i, 1);
+                                return newVariants
                             })
 
                         }}>
@@ -191,7 +193,7 @@ export default function CreateEvent() {
                         e.preventDefault();
                         setVariants(variants => {
                             const newVariants = JSON.parse(JSON.stringify(variants))
-                            newVariants.push({title: dayjs().format("MMM D, h:mm A")});
+                            newVariants.push({title: dayjs().format(SHOWTIME_FORMAT)});
                             return newVariants ;
                         })
                     }}>Add Showtime</a>

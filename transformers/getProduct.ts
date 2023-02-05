@@ -1,11 +1,12 @@
 import {Product, ProductVariant} from "@medusajs/medusa";
 import dayjs from "dayjs";
+import {SHOWTIME_FORMAT} from "../utils/date";
 dayjs.extend(require('dayjs/plugin/customParseFormat'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 
 export function productTransformer(product: Product): ProductWrapper {
     const variants = product.variants.filter((v) => {
-        const eventDate = dayjs(v.title, 'MMM D, h:mm A')
+        const eventDate = dayjs(v.title, SHOWTIME_FORMAT)
         const today = dayjs()
         // @ts-ignore
         return eventDate.isSameOrAfter(today, 'date')
