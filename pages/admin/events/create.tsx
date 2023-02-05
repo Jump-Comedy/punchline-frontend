@@ -9,7 +9,7 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import {
     useAddEventMutation,
     useGetCurrenciesQuery,
-    useGetVenueArrangementsQuery, useLazyGetProductQuery
+    useGetVenueArrangementsQuery
 } from "../../../store/apiSlice";
 import {Form, Formik} from "formik";
 import {useAppDispatch} from "../../../store/store";

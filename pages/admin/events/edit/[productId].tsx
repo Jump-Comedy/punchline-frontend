@@ -4,7 +4,7 @@ import {TextField} from "@mui/material";
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
-import dayjs, {Dayjs} from 'dayjs';
+import dayjs from 'dayjs';
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {
     useGetCurrenciesQuery,
@@ -20,6 +20,7 @@ import {FileInput} from "../../../../components/forms/file-input";
 import {useRouter} from "next/router";
 import {ProductVariant} from "@medusajs/medusa";
 import {useMedusa} from "../../../../hooks/medusa";
+import {isProductWrapper} from "../../../../guards/isProductWrapper";
 
 interface EditEventValues {
     id: string;
@@ -51,9 +52,11 @@ export default function CreateEvent() {
     useEffect(() => {
         if (!productId) return;
         const load = async () => {
-            const x = await getProduct(productId as string)
-            setProduct(x.data)
-            setVariants(x.data?.variants)
+            const result = (await getProduct(productId as string)).data
+            if (isProductWrapper(result)) {
+                setProduct(result.original)
+                setVariants(result.original.variants)
+            }
         }
         load()
     }, [productId])

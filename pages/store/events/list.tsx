@@ -1,18 +1,29 @@
 import StoreLayout from "../../../components/layout/store-layout";
-import {useGetProductsQuery} from "../../../store/apiSlice";
-import {MoneyAmount, Product, ProductVariant} from "@medusajs/medusa";
+import {useLazyGetProductsQuery} from "../../../store/apiSlice";
+import {MoneyAmount, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../utils/date";
 import {formatMoneyAmount} from "../../../utils/price";
 import StockIndicator from "../../../components/stock-indicator";
 import {isProductInStock} from "../../../utils/cart";
+import {useEffect, useState} from "react";
+import {ProductWrapper} from "../../../transformers/getProduct";
+import React from "react";
 
 export default function ProductList() {
-    const {
-        data: products = [],
-    }  = useGetProductsQuery()
 
-    const firstVariant = (product: Product): ProductVariant | undefined => {
-        return product.variants && product.variants.length !== 0 ? product.variants[0] : undefined
+    const [getProducts] = useLazyGetProductsQuery()
+    const [products, setProducts] = useState<ProductWrapper[]>()
+
+    useEffect(() => {
+        const load = async () => {
+            const products = await getProducts()
+            setProducts(products.data)
+        }
+        load()
+    }, [getProducts])
+
+    const firstVariant = (variants: ProductVariant[]): ProductVariant | undefined => {
+        return variants && variants.length !== 0 ? variants[0] : undefined
     }
 
     return <StoreLayout>
@@ -20,9 +31,8 @@ export default function ProductList() {
         <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
                 <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
-                    {products && products.map((product) => (
-                        <div
-                            key={product.id}
+                    {products && products.map(({original: product, variants}) => (
+                        <React.Fragment key={product.id}>{variants.length !== 0 && <div
                             className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
                         >
                             <div className="aspect-w-3 aspect-h-4 bg-gray-200 group-hover:opacity-75 sm:aspect-none sm:h-96">
@@ -41,14 +51,14 @@ export default function ProductList() {
                                 </h3>
                                 <p className="text-sm text-gray-500">{product.description}</p>
                                 <div className="flex-1 flex flex-col justify-end">
-                                    {product.variants.map(v => (
+                                    {variants.map(v => (
                                         <p key={v.id} className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
                                     ))}
-                                    <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product)?.prices[0] as MoneyAmount)}</p>
+                                    <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(variants)?.prices[0] as MoneyAmount)}</p>
                                 </div>
                                 <StockIndicator inStock={isProductInStock(product)}/>
                             </div>
-                        </div>
+                        </div>}</React.Fragment>
                     ))}
                 </div>
             </div>

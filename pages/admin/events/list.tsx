@@ -1,15 +1,26 @@
-import {useDeleteProductMutation, useGetProductsQuery} from "../../../store/apiSlice";
+import {useDeleteProductMutation, useLazyGetProductsQuery} from "../../../store/apiSlice";
 import AdminLayout from "../../../components/layout/admin-layout";
 import Link from "next/link";
 import {useRouter} from "next/router";
 import {toShowtime} from "../../../utils/date";
 import {useAppDispatch} from "../../../store/store";
 import {addSuccess} from "../../../store/messages-slice";
+import {useEffect, useState} from "react";
+import {ProductWrapper} from "../../../transformers/getProduct";
 
 export default function ProductListAdmin() {
-    const {
-        data: products = [],
-    }  = useGetProductsQuery()
+
+    const [getProducts] = useLazyGetProductsQuery()
+    const [products, setProducts] = useState<ProductWrapper[]>()
+
+    useEffect(() => {
+        const load = async () => {
+            const products = await getProducts()
+            setProducts(products.data)
+        }
+        load()
+    }, [getProducts])
+
     const [deleteProduct] = useDeleteProductMutation();
     const router = useRouter()
     const dispatch = useAppDispatch()
@@ -32,7 +43,7 @@ export default function ProductListAdmin() {
                 </tr>
                 </thead>
                 <tbody>
-                {products && products.map(p => (
+                {products && products.map( ({original: p}) => (
                 <tr key={p.id}>
                     <td>
                         <div className="flex items-center space-x-3">

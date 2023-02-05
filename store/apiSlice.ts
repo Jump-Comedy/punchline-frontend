@@ -11,6 +11,8 @@ import {
 import {Customer, Order, Product, ProductVariant, User} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
+import {productTransformer, ProductWrapper} from "../transformers/getProduct";
+import {productsTransformer} from "../transformers/getProducts";
 
 
 // Define our single API slice object
@@ -97,15 +99,15 @@ export const apiSlice = createApi({
             }),
             invalidatesTags: ['Product', 'Products']
         }),
-        getProducts: builder.query<Product[], void>({
+        getProducts: builder.query<ProductWrapper[], void>({
             query: () => '/store/products',
             providesTags: ['Products'],
-            transformResponse: (response: { products: any }) => response.products,
+            transformResponse: productsTransformer,
         }),
-        getProduct: builder.query<Product, string>({
+        getProduct: builder.query<ProductWrapper, string>({
             query: (productId) => `/store/event/${productId}`,
             providesTags: ['Product'],
-            transformResponse: (response: any) => response,
+            transformResponse: productTransformer,
         }),
         deleteProduct: builder.mutation({
             query: productId => ({
@@ -156,4 +158,4 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const { useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
-    useAddEventMutation, useGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
+    useAddEventMutation, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

@@ -6,19 +6,25 @@ import StoreLayout from "../../../../components/layout/store-layout";
 import {useLazyGetProductQuery} from "../../../../store/apiSlice";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
-import {Product, ProductOption, ProductVariant} from "@medusajs/medusa";
+import {ProductOption, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
 import {isVariantInStock} from "../../../../utils/cart";
 import StockIndicator from "../../../../components/stock-indicator";
-import dayjs from "dayjs";
-dayjs.extend(require('dayjs/plugin/customParseFormat'))
-dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
-
+import {isProductWrapper} from "../../../../guards/isProductWrapper";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
+}
+
+function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
+    if (variants.length === 0) {
+        return false
+    } else {
+        const first = variants[0];
+        return first.manage_inventory && first.inventory_quantity !== 0
+    }
 }
 
 export default function ViewEvent() {
@@ -54,30 +60,15 @@ export default function ViewEvent() {
     useEffect( () => {
         if (productId) {
             const load = async () => {
-                const x = await getProduct(productId as string)
-                const p = x.data as Product;
-                const variants = p.variants.filter((v) => {
-                    const eventDate = dayjs(v.title, 'MMM D, h:mm A')
-                    const today = dayjs()
-                    // @ts-ignore
-                    return eventDate.isSameOrAfter(today)
-                });
-                setVariants(variants)
-                setProduct(p)
-
-                if (variants.length !== 0) {
-                    setSelectedVariantId(p.variants[0].id as string)
-                }
-
-                function firstVariantCanBeAddedToCart() {
-                    if (variants.length === 0) {
-                        return false
-                    } else {
-                        const first = variants[0];
-                        return first.manage_inventory && first.inventory_quantity !== 0
+                const result = (await getProduct(productId as string)).data
+                if (isProductWrapper(result)) {
+                    setProduct(result.original)
+                    setVariants(result.variants)
+                    if (result.variants.length !== 0) {
+                        setSelectedVariantId(result.variants[0].id as string)
                     }
+                    setShowAddToBag(firstVariantCanBeAddedToCart(result.variants))
                 }
-                setShowAddToBag(firstVariantCanBeAddedToCart())
             }
             load()
         }
@@ -85,7 +76,7 @@ export default function ViewEvent() {
     if (product === undefined) return;
     return (
         <StoreLayout>
-            {product && <div className="bg-white">
+            {product && variants && variants.length !== 0 && <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
                 <ToastContainer/>
                 <div className="lg:max-w-lg lg:self-end">
