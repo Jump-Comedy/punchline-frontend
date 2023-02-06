@@ -45,6 +45,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
             if (result?.error) {
                 dispatch(addError(result.error.message))
                 setSubmittingPayment(false)
+                window.scrollTo(0, 0)
                 return;
             }
             const cartId = cart.id;
