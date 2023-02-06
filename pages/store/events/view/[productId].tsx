@@ -53,7 +53,7 @@ export default function ViewEvent() {
         if (!result.payload) {
             toast.warning('Could not add to cart.', {position: "bottom-center"});
         } else {
-            toast(<AddToCartMessage/>, {type: "success", position: "bottom-center"});
+            toast(<AddToCartMessage/>, {type: "success", position: "top-center"});
         }
     }
 

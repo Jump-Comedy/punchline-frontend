@@ -26,12 +26,12 @@ import CartTotals from "../../components/cart-totals";
 import {useRouter} from "next/router";
 import {useStoreUser} from "../../hooks/store-user";
 import {INITIATED_AUTH_FROM_PATH} from "../../models/models";
-
-const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
+import {useMedusa} from "../../hooks/medusa";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
 export default function Cart3() {
     const router  = useRouter()
+    const {medusa} = useMedusa()
 
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
@@ -54,7 +54,7 @@ export default function Cart3() {
         const cart = await addServiceChargeShippingMethod();
         if (cart) {
             dispatch(replaceCart(cart))
-            toast.success('Quantity updated', {position: "bottom-center"});
+            toast.success('Quantity updated', {position: "top-center"});
         }
     }
     const deleteLineItem = async (e: any, lineItemId: string) => {
@@ -63,7 +63,7 @@ export default function Cart3() {
         const cart = await addServiceChargeShippingMethod();
         if (cart) {
             dispatch(replaceCart(cart))
-            toast.success('Item removed from cart', {position: "bottom-center"});
+            toast.success('Item removed from cart', {position: "top-center"});
         }
     }
     const addServiceChargeShippingMethod = async (): Promise<Partial<Cart> | void> => {
@@ -97,6 +97,7 @@ export default function Cart3() {
             emailSchema.validateSync(email)
         } catch (e) {
             dispatch(addError("Email address is required."))
+            window.scrollTo(0, 0)
             return
         }
         await medusa.carts.update(cart.id as string, {

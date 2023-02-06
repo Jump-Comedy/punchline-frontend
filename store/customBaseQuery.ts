@@ -27,6 +27,7 @@ export const baseQueryWithReauth: BaseQueryFn<
     if (result.data?.error) {
         // @ts-ignore
         store.dispatch(addError(result.data?.error.errors))
+        window.scrollTo(0, 0)
     }
     return result
 }
