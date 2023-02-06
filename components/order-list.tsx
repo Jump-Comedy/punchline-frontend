@@ -1,13 +1,14 @@
 import {formatAmount, formatRegionAmount} from "../utils/price";
 import {Order} from "@medusajs/medusa";
-import Link from "next/link";
 import {formatDate} from "../utils/date";
+import {useRouter} from "next/router";
 
 type OrderListProps = {
     orders: Partial<Order>[] | undefined
 }
 
 export default function OrderList({orders}: OrderListProps) {
+    const router = useRouter()
     if (!orders || orders.length === 0) {
         return <p>No orders found.</p>
     }
@@ -19,14 +20,17 @@ export default function OrderList({orders}: OrderListProps) {
                 <th>Date Added</th>
                 <th>Customer</th>
                 <th>Total</th>
+                <th>View</th>
             </tr>
             </thead>
             <tbody>
             {orders.map((item: any) => <tr key={item.id}>
-                <td><Link href={`/admin/analytics/orders/${item.id}`}>{item.display_id}</Link></td>
+                <td>{item.display_id}</td>
                 <td>{formatDate(item.created_at)}</td>
                 <td>{item.email}</td>
                 <td>{formatAmount(item.currency_code, item.total)}</td>
+                <td><button onClick={e => router.push(`/admin/analytics/orders/${item.id}`)} className="btn">View Order</button></td>
+
             </tr>)}
             </tbody>
         </table>
