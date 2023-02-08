@@ -1,4 +1,3 @@
-import AdminLayout from "../../../../components/layout/admin-layout";
 import {useLazyGetOrdersQuery} from "../../../../store/apiSlice";
 import OrderList from "../../../../components/order-list";
 import ReactPaginate from "react-paginate";
