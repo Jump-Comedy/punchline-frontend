@@ -1,4 +1,3 @@
-import StoreLayout from "../../components/layout/store-layout";
 import {useRouter} from "next/router";
 
 export default function NotLoggedIn() {

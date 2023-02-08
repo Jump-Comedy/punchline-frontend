@@ -1,7 +1,12 @@
-import {Customer, Order, ProductVariant} from "@medusajs/medusa";
+import {Customer, Order, ProductVariant, User} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
 export interface VenueArrangement {
+    id: string
+    name: string
+}
+
+export interface Venue {
     id: string
     name: string
 }
@@ -35,6 +40,13 @@ export type StoreUser = {
     customer: Customer | undefined
     isLoggedIn: boolean
     email: string | undefined
+}
+
+export type AdminUser = {
+    id: string;
+    user?: User
+    productIds: string[]
+    venueIds: string[]
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";

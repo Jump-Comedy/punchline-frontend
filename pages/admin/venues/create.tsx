@@ -1,18 +1,19 @@
 import * as React from 'react';
-import AdminLayout from "../../../components/layout/admin-layout";
-import {Form, Formik, useFormik} from "formik";
+import {ReactElement} from 'react';
+import {Form, Formik} from "formik";
 import {useAddVenueMutation} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {TextInput} from "../../../components/forms/text-input";
+import AdminLayout2 from "../../../components/layout/admin-layout2";
+import {NextPageWithLayout} from "../../_app";
 
-export default function Create(props: any) {
+const Page: NextPageWithLayout = () => {
 
     const [addVenue ] = useAddVenueMutation();
     const dispatch = useAppDispatch();
 
-    return <AdminLayout pageName={"Create Venue"}>
-        <Formik initialValues={{
+    return <Formik initialValues={{
             name: '',
             capacity: 0,
             address: '',
@@ -82,5 +83,14 @@ export default function Create(props: any) {
             </div>
         </Form>}
         </Formik>
-    </AdminLayout>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Create Venue"}>
+            {page}
+        </AdminLayout2>
+    )
 }

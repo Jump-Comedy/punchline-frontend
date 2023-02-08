@@ -1,17 +1,21 @@
-import {useDeleteProductMutation, useLazyGetProductsQuery} from "../../../store/apiSlice";
-import AdminLayout from "../../../components/layout/admin-layout";
+import {
+    useDeleteProductMutation,
+    useLazyGetProductsToManageQuery
+} from "../../../store/apiSlice";
 import Link from "next/link";
 import {useRouter} from "next/router";
 import {toShowtime} from "../../../utils/date";
 import {useAppDispatch} from "../../../store/store";
 import {addSuccess} from "../../../store/messages-slice";
-import {useEffect, useState} from "react";
-import {ProductWrapper} from "../../../transformers/getProduct";
+import {ReactElement, useEffect, useState} from "react";
+import {Product} from "@medusajs/medusa";
+import {NextPageWithLayout} from "../../_app";
+import AdminLayout2 from "../../../components/layout/admin-layout2";
 
-export default function ProductListAdmin() {
+const Page: NextPageWithLayout = () => {
 
-    const [getProducts] = useLazyGetProductsQuery()
-    const [products, setProducts] = useState<ProductWrapper[]>()
+    const [getProducts] = useLazyGetProductsToManageQuery()
+    const [products, setProducts] = useState<Product[]>()
 
     useEffect(() => {
         const load = async () => {
@@ -31,8 +35,7 @@ export default function ProductListAdmin() {
         dispatch(addSuccess("Product deleted"))
     }
 
-    return <AdminLayout pageName={"Event List"}>
-        <div className="overflow-x-auto w-full">
+    return <div className="overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
                 <tr>
@@ -43,7 +46,7 @@ export default function ProductListAdmin() {
                 </tr>
                 </thead>
                 <tbody>
-                {products && products.map( ({original: p}) => (
+                {products && products.map( (p) => (
                 <tr key={p.id}>
                     <td>
                         <div className="flex items-center space-x-3">
@@ -79,6 +82,14 @@ export default function ProductListAdmin() {
                 </tbody>
             </table>
         </div>
-    </AdminLayout>
+}
 
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Manage Users"}>
+           {page}
+        </AdminLayout2>
+    )
 }

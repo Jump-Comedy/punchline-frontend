@@ -1,11 +1,12 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi } from '@reduxjs/toolkit/query/react'
 import {
+    AdminUser,
     AuthError,
     Currency,
     PaginatedList,
     PaginationContext,
-    Ticket,
+    Ticket, Venue,
     VenueArrangement
 } from "../models/models";
 import {Customer, Order, Product, ProductVariant, User} from "@medusajs/medusa";
@@ -30,6 +31,16 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: payload
             })
+        }),
+        updateAdminUser: builder.mutation<User, AdminUser>({
+            query: (payload) => ({
+                url: `/admin/c/users`,
+                method: 'PUT',
+                body: payload
+            })
+        }),
+        getAdminUserWithPermissions: builder.query<AdminUser, string>({
+            query: (id) => `/admin/c/users/${id}`,
         }),
         getCustomerUser: builder.query<Customer | AuthError, void>({
             query: () => `/store/auth`,
@@ -88,6 +99,9 @@ export const apiSlice = createApi({
             query: () => '/store/venue/arrangement',
             providesTags: ['Venue']
         }),
+        getVenues: builder.query<Venue[], void>({
+            query: () => '/admin/c/venues',
+        }),
         getTickets: builder.query<Ticket[], string>({
             query: (productVariantId) => `/admin/tickets/${productVariantId}`,
             transformResponse: (response: any) => response,
@@ -103,6 +117,9 @@ export const apiSlice = createApi({
             query: () => '/store/products',
             providesTags: ['Products'],
             transformResponse: productsTransformer,
+        }),
+        getProductsToManage: builder.query<Product[], void>({
+            query: () => '/admin/events'
         }),
         getProduct: builder.query<ProductWrapper, string>({
             query: (productId) => `/store/event/${productId}`,
@@ -157,5 +174,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
-    useAddEventMutation, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
+export const { useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+    useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

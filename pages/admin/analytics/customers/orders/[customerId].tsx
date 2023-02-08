@@ -1,12 +1,13 @@
-import {useEffect, useState} from 'react'
+import {ReactElement, useEffect, useState} from 'react'
 import {useRouter} from 'next/router'
 import {Order} from "@medusajs/medusa";
 import {useLazyGetOrdersByCustomerIdQuery} from "../../../../../store/apiSlice";
 import OrderList from "../../../../../components/order-list";
-import AdminLayout from "../../../../../components/layout/admin-layout";
+import AdminLayout2 from "../../../../../components/layout/admin-layout2";
+import {NextPageWithLayout} from "../../../../_app";
 
 
-export default function CustomerOrders() {
+const Page: NextPageWithLayout = () => {
     const router = useRouter()
     const {customerId} = router.query
     const [getOrdersByCustomerId] = useLazyGetOrdersByCustomerIdQuery()
@@ -21,6 +22,16 @@ export default function CustomerOrders() {
             load()
         }
     }, [customerId, getOrdersByCustomerId])
-    if (!orders || orders.length === 0) return;
-    return <AdminLayout pageName={"Customer Orders"}><OrderList orders={orders}/></AdminLayout>
+    if (!orders || orders.length === 0) return <></>;
+    return <OrderList orders={orders}/>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Customer Orders"}>
+            {page}
+        </AdminLayout2>
+    )
 }

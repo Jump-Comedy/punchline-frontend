@@ -1,12 +1,13 @@
-import {useLazyGetCustomersQuery, useLazyGetProductSalesSummaryQuery} from "../../../../../store/apiSlice";
-import AdminLayout from "../../../../../components/layout/admin-layout";
+import {useLazyGetProductSalesSummaryQuery} from "../../../../../store/apiSlice";
 import {formatAmount} from "../../../../../utils/price";
 import {toShowtime} from "../../../../../utils/date";
 import {PaginationInput, usePagination} from "../../../../../hooks/pagination";
-import {useState} from "react";
+import {ReactElement, useState} from "react";
 import ReactPaginate from "react-paginate";
+import AdminLayout2 from "../../../../../components/layout/admin-layout2";
+import {NextPageWithLayout} from "../../../../_app";
 
-export default function ProductSalesSummary() {
+const Page: NextPageWithLayout = () => {
 
     const [getSalesSummary] = useLazyGetProductSalesSummaryQuery()
     const [records, setRecords] = useState<any[]>([])
@@ -21,7 +22,7 @@ export default function ProductSalesSummary() {
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
     if (!records || records.length === 0) return <></>
-    return <AdminLayout pageName={"Event Sales Summary"}><div className="overflow-x-auto">
+    return <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
@@ -45,5 +46,14 @@ export default function ProductSalesSummary() {
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-    </div></AdminLayout>
+    </div>
+}
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Event Sales Summary"}>
+            {page}
+        </AdminLayout2>
+    )
 }

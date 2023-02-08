@@ -1,12 +1,13 @@
 import {useLazyGetCustomersQuery} from "../../../../store/apiSlice";
-import AdminLayout from "../../../../components/layout/admin-layout";
 import Link from "next/link";
 import {PaginationInput, usePagination} from "../../../../hooks/pagination";
-import {useState} from "react";
+import {ReactElement, useState} from "react";
 import {Customer} from "@medusajs/medusa";
 import ReactPaginate from "react-paginate";
+import {NextPageWithLayout} from "../../../_app";
+import AdminLayout2 from "../../../../components/layout/admin-layout2";
 
-export default function CustomerList() {
+const Page: NextPageWithLayout = () => {
 
     const [getCustomers] = useLazyGetCustomersQuery()
     const [customers, setCustomers] = useState<Customer[]>()
@@ -21,7 +22,7 @@ export default function CustomerList() {
 
 
     if (!pageCount || !customers || customers.length === 0) return <></>
-    return <AdminLayout pageName={"Customer List"}><div className="overflow-x-auto">
+    return <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
@@ -41,5 +42,15 @@ export default function CustomerList() {
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-    </div></AdminLayout>
+    </div>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Customer List"}>
+            {page}
+        </AdminLayout2>
+    )
 }

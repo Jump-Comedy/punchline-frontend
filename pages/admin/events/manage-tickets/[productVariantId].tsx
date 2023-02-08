@@ -3,18 +3,18 @@ import {
     useLazyGetProductVariantQuery,
     useLazyGetTicketsQuery
 } from "../../../../store/apiSlice";
-import {useEffect, useRef, useState} from "react";
+import {ReactElement, useEffect, useRef, useState} from "react";
 import {useRouter} from "next/router";
 import {Ticket} from "../../../../models/models";
-import AdminLayout from "../../../../components/layout/admin-layout";
 import QRCodeScanner from "../../../../components/qr-code-scanner";
 import {toast, ToastContainer} from "react-toastify";
 import structuredClone from '@ungap/structured-clone';
 import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
+import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import {NextPageWithLayout} from "../../../_app";
 
-export default function ManageTickets() {
-
+const Page: NextPageWithLayout = () => {
     const router = useRouter()
     const {productVariantId} = router.query
     const [getTickets] = useLazyGetTicketsQuery()
@@ -93,8 +93,11 @@ export default function ManageTickets() {
     }
 
     if (!tickets || !variant) return <></>
-    return <AdminLayout pageName={`Scan Tickets for ${variant.product.title} / ${toShowtime(variant.title)}`}>
+    return <>
             <ToastContainer/>
+        <p>
+            Scan Tickets for {variant.product.title} / {toShowtime(variant.title)}
+        </p>
         <div className="mb-6">
             <QRCodeScanner onSuccess={onScanSuccess}/>
         </div>
@@ -132,5 +135,15 @@ export default function ManageTickets() {
                     </tbody>
                 </table>
             </div>
-            </AdminLayout>
+            </>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Scan Tickets"}>
+            {page}
+        </AdminLayout2>
+    )
 }

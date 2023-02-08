@@ -1,11 +1,10 @@
 import * as React from 'react';
-import {useEffect, useState} from 'react';
+import {ReactElement, useEffect, useState} from 'react';
 import {TextField} from "@mui/material";
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs, {Dayjs} from 'dayjs';
-import AdminLayout from "../../../components/layout/admin-layout";
 import {
     useAddEventMutation,
     useGetCurrenciesQuery,
@@ -19,6 +18,8 @@ import {TextInput} from "../../../components/forms/text-input";
 import {SelectInput} from "../../../components/forms/select-input";
 import {FileInput} from "../../../components/forms/file-input";
 import {useMedusa} from "../../../hooks/medusa";
+import {NextPageWithLayout} from "../../_app";
+import AdminLayout2 from "../../../components/layout/admin-layout2";
 
 interface CreateEventValues {
     venueArrangementId?: string;
@@ -31,7 +32,7 @@ interface CreateEventValues {
     serviceFeeValue: number
 }
 
-export default function CreateEvent() {
+const Page: NextPageWithLayout = () => {
 
     const [addEvent] = useAddEventMutation();
     const dispatch = useAppDispatch();
@@ -51,8 +52,7 @@ export default function CreateEvent() {
         }
     }, [venueArrangements, currencies, venueArrangementId, currencyCode])
 
-    return <AdminLayout pageName={"Create Event"}>
-        <Formik initialValues={{
+    return <Formik initialValues={{
             venueArrangementId,
             currencyCode: 'cad',
             title: '',
@@ -157,6 +157,14 @@ export default function CreateEvent() {
                 </div>
             </Form>}
         </Formik>
-    </AdminLayout>
 }
 
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Create Event"}>
+            {page}
+        </AdminLayout2>
+    )
+}

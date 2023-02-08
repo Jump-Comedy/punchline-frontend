@@ -1,11 +1,10 @@
 import * as React from 'react';
-import {useEffect, useState} from 'react';
+import {ReactElement, useEffect, useState} from 'react';
 import {TextField} from "@mui/material";
 import {DateTimePicker} from "@mui/x-date-pickers";
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
-import AdminLayout from "../../../../components/layout/admin-layout";
 import {
     useGetCurrenciesQuery,
     useGetVenueArrangementsQuery, useLazyGetProductQuery, useUpdateEventMutation
@@ -22,6 +21,8 @@ import {ProductVariant} from "@medusajs/medusa";
 import {useMedusa} from "../../../../hooks/medusa";
 import {isProductWrapper} from "../../../../guards/isProductWrapper";
 import {SHOWTIME_FORMAT} from "../../../../utils/date";
+import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import {NextPageWithLayout} from "../../../_app";
 
 interface EditEventValues {
     id: string;
@@ -35,7 +36,7 @@ interface EditEventValues {
     variants: ProductVariant[]
 }
 
-export default function CreateEvent() {
+const Page: NextPageWithLayout = () => {
     const router = useRouter()
     const {productId} = router.query
     const [updateEvent] = useUpdateEventMutation();
@@ -63,8 +64,7 @@ export default function CreateEvent() {
     }, [productId])
 
     if (product === undefined || variants === undefined) return <></>
-    return <AdminLayout pageName={"Edit Event"}>
-        <Formik initialValues={{
+    return <Formik initialValues={{
             id: product.id,
             venueArrangementId: product.venueArrangement.id,
             thumbnail: product.thumbnail,
@@ -203,6 +203,14 @@ export default function CreateEvent() {
                 </div>
             </Form>}
         </Formik>
-    </AdminLayout>
 }
 
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Edit Event"}>
+            {page}
+        </AdminLayout2>
+    )
+}

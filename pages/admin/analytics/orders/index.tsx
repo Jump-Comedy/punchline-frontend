@@ -2,11 +2,13 @@ import AdminLayout from "../../../../components/layout/admin-layout";
 import {useLazyGetOrdersQuery} from "../../../../store/apiSlice";
 import OrderList from "../../../../components/order-list";
 import ReactPaginate from "react-paginate";
-import {useEffect, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
 import {Order} from "@medusajs/medusa";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
+import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import {NextPageWithLayout} from "../../../_app";
 
-export default function OrderSummary() {
+const Page: NextPageWithLayout = () => {
     const [getOrders]  = useLazyGetOrdersQuery()
     const [orders, setOrders] = useState<Order[]>()
 
@@ -24,12 +26,22 @@ export default function OrderSummary() {
 
 
     if (!pageCount || !orders || orders.length === 0) return <></>
-    return <AdminLayout pageName={"Orders"}>
+    return <>
         <OrderList orders={orders}/>
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-    </AdminLayout>
+    </>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout2 pageName={"Orders"}>
+            {page}
+        </AdminLayout2>
+    )
 }
