@@ -4,7 +4,7 @@ import {toShowtime} from "../../../../../utils/date";
 import {PaginationInput, usePagination} from "../../../../../hooks/pagination";
 import {ReactElement, useState} from "react";
 import ReactPaginate from "react-paginate";
-import AdminLayout2 from "../../../../../components/layout/admin-layout2";
+import AdminLayout from "../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -52,8 +52,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Event Sales Summary"}>
+        <AdminLayout pageName={"Event Sales Summary"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

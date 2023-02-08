@@ -19,7 +19,7 @@ import {SelectInput} from "../../../components/forms/select-input";
 import {FileInput} from "../../../components/forms/file-input";
 import {useMedusa} from "../../../hooks/medusa";
 import {NextPageWithLayout} from "../../_app";
-import AdminLayout2 from "../../../components/layout/admin-layout2";
+import AdminLayout from "../../../components/layout/admin-layout";
 
 interface CreateEventValues {
     venueArrangementId?: string;
@@ -163,8 +163,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Create Event"}>
+        <AdminLayout pageName={"Create Event"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

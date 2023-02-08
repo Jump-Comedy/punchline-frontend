@@ -12,7 +12,7 @@ import {ReactElement, useEffect, useState} from "react";
 import {useRouter} from "next/router";
 import {AdminUser} from "../../../models/models";
 import {NextPageWithLayout} from "../../_app";
-import AdminLayout2 from "../../../components/layout/admin-layout2";
+import AdminLayout from "../../../components/layout/admin-layout";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -84,8 +84,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Edit User"}>
+        <AdminLayout pageName={"Edit User"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

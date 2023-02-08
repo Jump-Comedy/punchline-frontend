@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {ReactElement, useEffect, useState} from 'react'
 import { RadioGroup } from '@headlessui/react'
 import { useRouter } from 'next/router'
 
@@ -13,6 +13,7 @@ import {toast, ToastContainer} from "react-toastify";
 import {isVariantInStock} from "../../../../utils/cart";
 import StockIndicator from "../../../../components/stock-indicator";
 import {isProductWrapper} from "../../../../guards/isProductWrapper";
+import {NextPageWithLayout} from "../../../_app";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -27,7 +28,8 @@ function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
     }
 }
 
-export default function ViewEvent() {
+const Page: NextPageWithLayout = () => {
+
     const router = useRouter()
     const { productId } = router.query
     const [getProduct] = useLazyGetProductQuery()
@@ -73,9 +75,9 @@ export default function ViewEvent() {
             load()
         }
     }, [productId, getProduct])
-    if (product === undefined) return;
+    if (product === undefined) return <></>;
     return (
-        <StoreLayout>
+        <>
             {product && variants && variants.length !== 0 && <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
                 <ToastContainer/>
@@ -187,6 +189,12 @@ export default function ViewEvent() {
                 </div>
             </div>
         </div>}
-        </StoreLayout>
+        </>
     )
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return <StoreLayout>{page}</StoreLayout>
 }

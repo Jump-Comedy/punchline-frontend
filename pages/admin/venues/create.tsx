@@ -5,7 +5,7 @@ import {useAddVenueMutation} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {TextInput} from "../../../components/forms/text-input";
-import AdminLayout2 from "../../../components/layout/admin-layout2";
+import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -89,8 +89,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Create Venue"}>
+        <AdminLayout pageName={"Create Venue"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

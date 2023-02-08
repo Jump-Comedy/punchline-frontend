@@ -4,7 +4,7 @@ import ReactPaginate from "react-paginate";
 import {ReactElement, useEffect, useState} from "react";
 import {Order} from "@medusajs/medusa";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
-import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -39,8 +39,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Orders"}>
+        <AdminLayout pageName={"Orders"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

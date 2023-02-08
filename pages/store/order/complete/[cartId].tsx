@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {ReactElement, useEffect, useState} from 'react'
 import {useRouter} from 'next/router'
 
 import StoreLayout from "../../../../components/layout/store-layout";
@@ -6,9 +6,11 @@ import {useLazyGetOrderByCartIdQuery} from "../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import OrderTotals from "../../../../components/order-totals";
 import OrderItems from "../../../../components/order-items";
+import {NextPageWithLayout} from "../../../_app";
 
 
-export default function OrderComplete() {
+const Page: NextPageWithLayout = () => {
+
     const router = useRouter()
     const {cartId} = router.query
     const [getOrderByCartId] = useLazyGetOrderByCartIdQuery()
@@ -25,9 +27,8 @@ export default function OrderComplete() {
             load()
         }
     }, [cartId, getOrderByCartId])
-    if (order === undefined) return;
-    return <StoreLayout>
-            <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
+    if (order === undefined) return <></>;
+    return <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
                 <div className="max-w-3xl mx-auto">
                     <div className="max-w-xl">
                         <h1 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Thank you!</h1>
@@ -55,5 +56,10 @@ export default function OrderComplete() {
                     </section>
                 </div>
             </main>
-    </StoreLayout>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return <StoreLayout>{page}</StoreLayout>
 }

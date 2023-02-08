@@ -1,7 +1,6 @@
 import {TrashIcon} from '@heroicons/react/solid'
-import Medusa from "@medusajs/medusa-js";
 import {loadStripe} from "@stripe/stripe-js";
-import {useEffect, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {
     deleteLineItemFromCart,
@@ -27,9 +26,11 @@ import {useRouter} from "next/router";
 import {useStoreUser} from "../../hooks/store-user";
 import {INITIATED_AUTH_FROM_PATH} from "../../models/models";
 import {useMedusa} from "../../hooks/medusa";
+import {NextPageWithLayout} from "../_app";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
-export default function Cart3() {
+const Page: NextPageWithLayout = () => {
+
     const router  = useRouter()
     const {medusa} = useMedusa()
 
@@ -140,11 +141,10 @@ export default function Cart3() {
     }
 
     if (!cart || cart.items?.length === 0) {
-        return <StoreLayout><div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-            The cart is empty. <Link href={"/store/events/list"}>View events.</Link></div></StoreLayout>
+        return <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+            The cart is empty. <Link href={"/store/events/list"}>View events.</Link></div>
     }
-    return (
-        <StoreLayout><div className="bg-gray-50">
+    return <div className="bg-gray-50">
             <ToastContainer />
             <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
                 <h2 className="sr-only">Checkout</h2>
@@ -274,6 +274,11 @@ export default function Cart3() {
 
                 </form>
             </div>
-        </div></StoreLayout>
-    )
+        </div>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return <StoreLayout>{page}</StoreLayout>
 }

@@ -33,7 +33,7 @@ type AdminLayoutProps = {
     pageName?: string
 }
 
-export default function AdminLayout2({children, pageName}: AdminLayoutProps) {
+export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
     const [navigation, setNavigation] = useState<NavItem[]>([])

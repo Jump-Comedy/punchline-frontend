@@ -11,7 +11,7 @@ import {toast, ToastContainer} from "react-toastify";
 import structuredClone from '@ungap/structured-clone';
 import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
-import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -142,8 +142,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Scan Tickets"}>
+        <AdminLayout pageName={"Scan Tickets"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

@@ -5,11 +5,12 @@ import {toShowtime} from "../../../utils/date";
 import {formatMoneyAmount} from "../../../utils/price";
 import StockIndicator from "../../../components/stock-indicator";
 import {isProductInStock} from "../../../utils/cart";
-import {useEffect, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
 import {ProductWrapper} from "../../../transformers/getProduct";
 import React from "react";
+import {NextPageWithLayout} from "../../_app";
 
-export default function ProductList() {
+const Page: NextPageWithLayout = () => {
 
     const [getProducts] = useLazyGetProductsQuery()
     const [products, setProducts] = useState<ProductWrapper[]>()
@@ -26,11 +27,7 @@ export default function ProductList() {
         return variants && variants.length !== 0 ? variants[0] : undefined
     }
 
-    return <StoreLayout>
-
-        <div className="bg-white">
-            <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
-                <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+    return <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
                     {products && products.map(({original: product, variants}) => (
                         <React.Fragment key={product.id}>{variants.length !== 0 && <div
                             className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
@@ -61,7 +58,11 @@ export default function ProductList() {
                         </div>}</React.Fragment>
                     ))}
                 </div>
-            </div>
-        </div>
-    </StoreLayout>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return <StoreLayout><div className="bg-white">
+        <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">{page}</div></div></StoreLayout>
 }

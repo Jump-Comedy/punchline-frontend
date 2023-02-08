@@ -1,5 +1,5 @@
 import {ReactElement} from "react";
-import AdminLayout2 from "../../components/layout/admin-layout2";
+import AdminLayout from "../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -10,8 +10,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Welcome"}>
+        <AdminLayout pageName={"Welcome"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

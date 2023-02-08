@@ -21,7 +21,7 @@ import {ProductVariant} from "@medusajs/medusa";
 import {useMedusa} from "../../../../hooks/medusa";
 import {isProductWrapper} from "../../../../guards/isProductWrapper";
 import {SHOWTIME_FORMAT} from "../../../../utils/date";
-import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 
 interface EditEventValues {
@@ -209,8 +209,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Edit Event"}>
+        <AdminLayout pageName={"Edit Event"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

@@ -3,7 +3,7 @@ import {User} from "@medusajs/medusa";
 import Link from "next/link";
 import {useRouter} from "next/router";
 import {ReactElement} from "react";
-import AdminLayout2 from "../../../components/layout/admin-layout2";
+import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -40,8 +40,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Admin User List"}>
+        <AdminLayout pageName={"Admin User List"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

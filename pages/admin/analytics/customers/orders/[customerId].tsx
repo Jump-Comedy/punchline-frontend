@@ -3,7 +3,7 @@ import {useRouter} from 'next/router'
 import {Order} from "@medusajs/medusa";
 import {useLazyGetOrdersByCustomerIdQuery} from "../../../../../store/apiSlice";
 import OrderList from "../../../../../components/order-list";
-import AdminLayout2 from "../../../../../components/layout/admin-layout2";
+import AdminLayout from "../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../_app";
 
 
@@ -30,8 +30,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Customer Orders"}>
+        <AdminLayout pageName={"Customer Orders"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }

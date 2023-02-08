@@ -4,7 +4,7 @@ import {useLazyGetOrderQuery} from "../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import OrderTotals from "../../../../components/order-totals";
 import OrderItems from "../../../../components/order-items";
-import AdminLayout2 from "../../../../components/layout/admin-layout2";
+import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 
 
@@ -64,8 +64,8 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout2 pageName={"Order Details"}>
+        <AdminLayout pageName={"Order Details"}>
             {page}
-        </AdminLayout2>
+        </AdminLayout>
     )
 }
