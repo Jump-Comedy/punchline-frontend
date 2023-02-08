@@ -1,4 +1,4 @@
-import {Fragment, useState} from 'react'
+import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
 import {BellIcon, CalendarIcon, FolderIcon, HomeIcon, MenuAlt2Icon, UsersIcon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
@@ -9,15 +9,23 @@ import AdminUserMenu from "../admin-menu-icon";
 import {useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 
-const navigation = [
-    { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
-    { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
-    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
+type NavItem = {
+    name: string
+    href: string
+    icon: any
+    current: boolean
+}
+const commonNav: NavItem[] = [
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: CalendarIcon, current: false },
-    { name: 'Admin Users', href: '/admin/users/', icon: CalendarIcon, current: false },
+]
 
+const adminNav: NavItem[] = [
+    { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
+    { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
+    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
+    { name: 'Admin Users', href: '/admin/users/', icon: CalendarIcon, current: false },
 ]
 
 type AdminLayoutProps = {
@@ -28,8 +36,21 @@ type AdminLayoutProps = {
 export default function AdminLayout2({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
-    const {loggedIn} = useAdminUser()
+    const [navigation, setNavigation] = useState<NavItem[]>([])
+    const {loggedIn, hasAdminRole} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
+
+    useEffect(() => {
+        if (!loggedIn) return;
+        setNavigation(() => {
+            let nav = commonNav;
+            if (hasAdminRole()) {
+                nav = nav.concat(adminNav)
+            }
+            return nav
+        })
+
+    }, [loggedIn, hasAdminRole])
 
     const logout = async () => {
         await logoutAdminUser()

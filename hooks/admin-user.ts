@@ -21,6 +21,7 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
     const [apiToken, setApiToken] = useState<string | undefined>()
     const [picture, setPicture] = useState<string | undefined>()
     const [email, setEmail] = useState<string>()
+    const [roles, setRoles] = useState<string[]>([])
     const [getAdminUser] = useLazyGetAdminUserQuery()
     const dispatch = useAppDispatch();
     const router = useRouter()
@@ -53,8 +54,17 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         if (profile && profile.picture) {
             picture = profile.picture;
         }
+        const json = profile?._json as any;
+        const rolesNamespace = 'https://mycomedytickets.com/roles';
+        if (json && json[rolesNamespace]) {
+            setRoles(json[rolesNamespace])
+        }
         setPicture(picture)
     }
 
-    return {loggedIn, apiToken, email, picture}
+    const hasAdminRole = () => {
+        return roles.includes('admin')
+    }
+
+    return {loggedIn, apiToken, email, picture, hasAdminRole}
 }
