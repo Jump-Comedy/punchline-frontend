@@ -50,7 +50,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
             return nav
         })
 
-    }, [loggedIn, hasAdminRole])
+    }, [loggedIn])
 
     const logout = async () => {
         await logoutAdminUser()
