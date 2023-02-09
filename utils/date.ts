@@ -8,5 +8,5 @@ export const toShowtime = (fullDateString: string): string => {
 }
 
 export const formatDate = (fullDateString: string): string => {
-    return dayjs(fullDateString).format('MMM D, YYYY h:mm A')
+    return dayjs(fullDateString).format(SHOWTIME_FORMAT)
 }

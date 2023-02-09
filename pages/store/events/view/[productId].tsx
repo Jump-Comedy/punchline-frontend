@@ -45,6 +45,11 @@ const Page: NextPageWithLayout = () => {
         return <div>Tickets Added to Cart. <a className={"link link-primary"} href="#" onClick={e => router.push("/store/cart")}>Checkout</a></div>
     }
 
+    const setVariantId = (variantId: string) => {
+        setSelectedVariantId(variantId)
+        const hasInventory = variants.find(v => v.id === variantId && v.inventory_quantity != 0)
+        setShowAddToBag(hasInventory !== undefined)
+    }
     const addToCart = async (e: any) => {
         e.preventDefault();
         const lineItem = {
@@ -126,7 +131,7 @@ const Page: NextPageWithLayout = () => {
                                             v.options.map(o => (
                                             <RadioGroup.Option
                                                 as="div"
-                                                onClick={() => setSelectedVariantId(v.id)}
+                                                onClick={() => setVariantId(v.id)}
                                                 key={v.id}
                                                 value={v.id}
                                                 className={({ active }) =>
