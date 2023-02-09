@@ -1,11 +1,12 @@
 // Import the RTK Query methods from the React-specific entry point
 import { createApi } from '@reduxjs/toolkit/query/react'
 import {
+    AccountLink,
     AdminUser,
     AuthError,
     Currency,
     PaginatedList,
-    PaginationContext,
+    PaginationContext, PaymentAccount,
     Ticket, Venue,
     VenueArrangement
 } from "../models/models";
@@ -169,10 +170,26 @@ export const apiSlice = createApi({
             }),
             invalidatesTags: ['Product', 'Products']
         }),
+        getPaymentAccount: builder.query<PaymentAccount, void>({
+            query: () => `/admin/c/stripe/payment-account`,
+        }),
+        getAccountLinks: builder.query<AccountLink, void>({
+            query: () => `/admin/c/stripe/account-links`,
+        }),
+        getPaymentAccountStatus: builder.query<PaymentAccount, void>({
+            query: () => `/admin/c/stripe/payment-account/status`,
+        }),
+        savePaymentAccount: builder.mutation({
+            query: ( paymentAccount: PaymentAccount) => ({
+                url: `/admin/c/stripe/payment-account`,
+                method: 'POST',
+                body: paymentAccount
+            }),
+        }),
 
     })
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useSavePaymentAccountMutation, useGetPaymentAccountStatusQuery, useLazyGetAccountLinksQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

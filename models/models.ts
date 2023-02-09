@@ -54,3 +54,14 @@ export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";
 export function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
 }
+
+export interface PaymentAccount {
+    id: string
+    charges_enabled: boolean
+}
+
+export interface AccountLink {
+    url: string
+    created: number
+    expires_at: number
+}
