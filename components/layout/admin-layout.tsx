@@ -26,7 +26,8 @@ const adminNav: NavItem[] = [
     { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
     { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
     { name: 'Admin Users', href: '/admin/users/', icon: CalendarIcon, current: false },
-    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CalendarIcon, current: false }
+    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CalendarIcon, current: false },
+    { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CalendarIcon, current: false }
 ]
 
 type AdminLayoutProps = {

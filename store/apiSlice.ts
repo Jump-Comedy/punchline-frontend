@@ -67,6 +67,10 @@ export const apiSlice = createApi({
             query: () => `/admin/users`,
             transformResponse: (response: { users: [] } ) => (response.users),
         }),
+        getPayableUsers: builder.query<User[], void>({
+            query: () => `/admin/c/payable-users`,
+            transformResponse: (response: { users: [] } ) => (response.users),
+        }),
         getOrders: builder.query<PaginatedList<Order>, PaginationInput>({
             query: (input) => `/admin/orders?limit=${input.limit}&offset=${input.offset}`,
             transformResponse: (response: { orders: [] } & PaginationContext ) => ({
@@ -191,5 +195,5 @@ export const apiSlice = createApi({
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useSavePaymentAccountMutation, useGetPaymentAccountStatusQuery, useLazyGetAccountLinksQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useGetPayableUsersQuery, useSavePaymentAccountMutation, useGetPaymentAccountStatusQuery, useLazyGetAccountLinksQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
