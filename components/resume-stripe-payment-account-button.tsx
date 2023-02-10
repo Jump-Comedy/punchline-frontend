@@ -17,5 +17,5 @@ export default function StripeCreateAccountLinks({text = "Your Stripe account is
         router.push(accountLink.url)
     }
 
-    return <><p>{text}</p><Button onClick={resume} href={"btn btn-primary"}>{label}</Button></>
+    return <><p>{text}</p><Button onClick={resume} className={"btn btn-primary"}>{label}</Button></>
 }
