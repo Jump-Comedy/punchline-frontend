@@ -55,9 +55,14 @@ export function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
 }
 
+export function isPaymentAccount(obj: any): obj is PaymentAccount {
+    return obj !== undefined && (obj as PaymentAccount).default_currency !== undefined;
+}
 export interface PaymentAccount {
     id: string
     charges_enabled: boolean
+    default_currency: string
+    details_submitted: boolean
 }
 
 export interface AccountLink {

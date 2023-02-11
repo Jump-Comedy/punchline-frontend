@@ -19,8 +19,8 @@ const Page: NextPageWithLayout = () => {
 
     if (!paymentAccount) return <>Loading...</>
     return <>
-        {paymentAccount.id && paymentAccount.charges_enabled && <div>Your Stripe account with ID <strong>{paymentAccount.id}</strong> is active. </div>}
-        {(!paymentAccount.id || !paymentAccount.charges_enabled) && <StripeCreateAccountLinks/>}
+        {paymentAccount.id && paymentAccount.details_submitted && paymentAccount.charges_enabled && <div>Your Stripe account with ID <strong>{paymentAccount.id}</strong> is active. </div>}
+        {(!paymentAccount.id || !paymentAccount.details_submitted || !paymentAccount.charges_enabled) && <StripeCreateAccountLinks/>}
     </>
 }
 

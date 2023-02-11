@@ -34,7 +34,7 @@ const Page: NextPageWithLayout = () => {
         load()
     }, [userId] )
 
-    return <>{adminUser &&  <Formik initialValues={{
+    return <>{adminUser && <><h3 className={"mb-6"}>Editing {adminUser.user?.email}</h3>  <Formik initialValues={{
             id: adminUser.user?.id as string,
             productIds: adminUser.productIds,
             venueIds: adminUser.venueIds
@@ -75,7 +75,7 @@ const Page: NextPageWithLayout = () => {
                     </div>
                 </div>
             </Form>}
-        </Formik>}</>
+        </Formik></>}</>
 
 
 }

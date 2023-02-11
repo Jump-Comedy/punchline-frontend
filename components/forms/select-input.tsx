@@ -8,8 +8,8 @@ export const SelectInput = ({ label, textarea, options, defaultDisplay, optionDi
     </label>}
         <select  {...field} {...props}>
         {defaultDisplay && <option>{defaultDisplay}</option>}
-            {options.map((o: any) => <option key={o[optionValueField]}
-                                                       value={o[optionValueField]}>{`${o[optionDisplayField]}`}</option>)}
+            {options.map((o: any) => <option key={optionValueField ? o[optionValueField] : o}
+                                                       value={optionValueField ? o[optionValueField] : o}>{optionDisplayField ? o[optionDisplayField] : o}</option>)}
         </select>
     </>
 };

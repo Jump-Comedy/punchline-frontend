@@ -15,6 +15,7 @@ import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
 import {productTransformer, ProductWrapper} from "../transformers/getProduct";
 import {productsTransformer} from "../transformers/getProducts";
+import {CreateAccountValues} from "../components/resume-stripe-payment-account-button";
 
 
 // Define our single API slice object
@@ -177,8 +178,12 @@ export const apiSlice = createApi({
         getPaymentAccount: builder.query<PaymentAccount, void>({
             query: () => `/admin/c/stripe/payment-account`,
         }),
-        getAccountLinks: builder.query<AccountLink, void>({
-            query: () => `/admin/c/stripe/account-links`,
+        getAccountLinks: builder.query<AccountLink, CreateAccountValues>({
+            query: ( payload ) => ({
+                url: `/admin/c/stripe/account-links`,
+                method: 'POST',
+                body: payload
+            }),
         }),
         getPaymentAccountStatus: builder.query<PaymentAccount, void>({
             query: () => `/admin/c/stripe/payment-account/status`,
@@ -190,10 +195,16 @@ export const apiSlice = createApi({
                 body: paymentAccount
             }),
         }),
-
+        createTransfer: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/stripe/transfer`,
+                method: 'POST',
+                body: payload
+            }),
+        }),
     })
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useGetPayableUsersQuery, useSavePaymentAccountMutation, useGetPaymentAccountStatusQuery, useLazyGetAccountLinksQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useGetPaymentAccountStatusQuery, useLazyGetAccountLinksQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

@@ -2,25 +2,55 @@ import * as React from "react";
 import {ReactElement} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
-import {useGetPayableUsersQuery} from "../../../store/apiSlice";
+import {useCreateTransferMutation, useGetPayableUsersQuery} from "../../../store/apiSlice";
 import {User} from "@medusajs/medusa";
 import {TextInput} from "../../../components/forms/text-input";
-import {Formik} from "formik";
+import {Form, Formik} from "formik";
+import {isPaymentAccount, PaymentAccount} from "../../../models/models";
+import {toast, ToastContainer} from 'react-toastify';
 
 const Page: NextPageWithLayout = () => {
     const {data: users = [], isLoading} = useGetPayableUsersQuery()
+    const [createTransfer] = useCreateTransferMutation()
+
+    const currency = (user: User): string | undefined => {
+        if (isPaymentAccount(user.metadata.paymentAccount)) {
+            return user.metadata.paymentAccount.default_currency
+        }
+        return undefined
+    }
+
+    const pay = async (idx: number, values: any) => {
+        const amount = parseInt(values.amount[idx]) * 100
+        const user = users[idx]
+        let accountId = undefined
+        const paymentAccount = user.metadata.paymentAccount;
+        if (isPaymentAccount(paymentAccount)) {
+            accountId = paymentAccount.id
+        }
+        const payload = {amount, userId: user.id, accountId}
+        try {
+            const result = await createTransfer(payload)
+            toast.success(`Successfully paid ${user.email}`, {position: "top-center"});
+        } catch(e) {
+            toast.warning(`Problem paying ${user.email}:  ${e}`, {position: "top-center", closeButton: true, autoClose: false})
+        }
+    }
 
     if (isLoading) return <>Loading...</>
     return <Formik initialValues={{
-        amount: 0
+        amount: []
     }} onSubmit={() => {
     }
-    }>{users && users.length !== 0 && <div className="overflow-x-auto">
+    }>{props => (
+        <Form><div className="overflow-x-auto">
+            <ToastContainer/>
         <table className="table w-full">
             <thead>
             <tr>
                 <th>Email</th>
                 <th>Amount</th>
+                <th>Currency</th>
                 <th>Pay</th>
             </tr>
             </thead>
@@ -30,11 +60,14 @@ const Page: NextPageWithLayout = () => {
                 <td>
                     <TextInput name={`amount.${idx}`} type="text" className="input input-bordered w-full max-w-xs"/>
                 </td>
-                <td><button className="btn">Pay</button></td>
+                <td>
+                    {currency(item)}
+                </td>
+                <td><button type={"button"} onClick={() => pay(idx, props.values)} disabled={currency(item) === undefined} className="btn">Pay</button></td>
             </tr>)}
             </tbody>
         </table>
-    </div>}</Formik>
+    </div></Form>)}</Formik>
 }
 
 export default Page
