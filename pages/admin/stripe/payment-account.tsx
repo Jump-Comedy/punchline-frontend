@@ -4,23 +4,30 @@ import {NextPageWithLayout} from "../../_app";
 import {useLazyGetPaymentAccountQuery} from "../../../store/apiSlice";
 import {PaymentAccount} from "../../../models/models";
 import StripeCreateAccountLinks from "../../../components/resume-stripe-payment-account-button";
+import {addError} from "../../../store/messages-slice";
+import {useAppDispatch} from "../../../store/store";
 
 const Page: NextPageWithLayout = () => {
-    const [getPaymentAccount] = useLazyGetPaymentAccountQuery()
+    const [getPaymentAccount, getPaymentAccountResult] = useLazyGetPaymentAccountQuery()
     const [paymentAccount, setPaymentAccount] = useState<PaymentAccount>()
+    const dispatch = useAppDispatch()
 
     useEffect(() => {
         const load = async () => {
             const result = await getPaymentAccount()
-            setPaymentAccount(result.data)
+            if (result.error) {
+                dispatch(addError(result.error))
+            } else {
+                setPaymentAccount(result.data)
+            }
         }
         load();
     }, [])
 
-    if (!paymentAccount) return <>Loading...</>
+    if (getPaymentAccountResult.isLoading) return <>Loading...</>
     return <>
-        {paymentAccount.id && paymentAccount.details_submitted && paymentAccount.charges_enabled && <div>Your Stripe account with ID <strong>{paymentAccount.id}</strong> is active. </div>}
-        {(!paymentAccount.id || !paymentAccount.details_submitted || !paymentAccount.charges_enabled) && <StripeCreateAccountLinks/>}
+        {(!paymentAccount || !paymentAccount.id || !paymentAccount.details_submitted || !paymentAccount.charges_enabled) && <StripeCreateAccountLinks/>}
+        {paymentAccount && paymentAccount.id && paymentAccount.details_submitted && paymentAccount.charges_enabled && <div>Your Stripe account with ID <strong>{paymentAccount.id}</strong> is active. </div>}
     </>
 }
 

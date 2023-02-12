@@ -74,7 +74,7 @@ const Page: NextPageWithLayout = () => {
                         await addEvent({...values, price: values.price * 100, serviceFeeValue: values.serviceFeeValue * 100}).unwrap()
                         dispatch(addSuccess("Event successfully created"))
                     } catch (e: any) {
-                        dispatch(addError(e.data.error.errors))
+                        dispatch(addError(e.data.error))
                     }
                 }
                 }>{props =>

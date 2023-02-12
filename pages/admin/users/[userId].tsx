@@ -44,7 +44,7 @@ const Page: NextPageWithLayout = () => {
                await updateAdminUser(values).unwrap()
                 dispatch(addSuccess("User successfully updated"))
             } catch (e: any) {
-                dispatch(addError(e.data.error.errors))
+                dispatch(addError(e.data.error))
             }
         }}>{props =>
             <Form>

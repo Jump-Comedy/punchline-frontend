@@ -25,7 +25,7 @@ const Page: NextPageWithLayout = () => {
                 await addAdminUser(values).unwrap()
                 dispatch(addSuccess("User successfully created"))
             } catch (e: any) {
-                dispatch(addError(e.data.error.errors))
+                dispatch(addError(e.data.error))
             }
         }}>{props =>
             <Form>

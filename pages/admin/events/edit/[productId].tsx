@@ -93,7 +93,7 @@ const Page: NextPageWithLayout = () => {
                         setProduct(event)
                         dispatch(addSuccess("Event updated"))
                     } catch (e: any) {
-                        dispatch(addError(e.data.error.errors))
+                        dispatch(addError(e.data.error))
                     }
                 }
                 }>{props =>

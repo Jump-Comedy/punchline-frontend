@@ -10,7 +10,7 @@ import {NextPageWithLayout} from "../../_app";
 
 const Page: NextPageWithLayout = () => {
 
-    const [addVenue ] = useAddVenueMutation();
+    const [addVenue] = useAddVenueMutation();
     const dispatch = useAppDispatch();
 
     return <Formik initialValues={{
@@ -24,7 +24,7 @@ const Page: NextPageWithLayout = () => {
                 await addVenue(values).unwrap()
                 dispatch(addSuccess("Venue successfully created"))
             } catch (e: any) {
-                dispatch(addError(e.data.error.errors))
+                dispatch(addError(e.data.error))
             }
         }}>{props =>
         <Form>

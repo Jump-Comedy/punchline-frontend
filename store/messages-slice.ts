@@ -1,7 +1,6 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {AppState} from "./store";
 
-
 export interface MessagesState {
     errors: string[];
     success: string[]
@@ -13,15 +12,24 @@ const initialState: MessagesState = {
     success: []
 };
 
+interface ErrorResponse {
+    data: {error: string}
+}
+export function isErrorResponse(obj: any): obj is ErrorResponse {
+    return obj !== undefined && (obj as ErrorResponse).data?.error !== undefined;
+}
+
 // @ts-ignore TODO
 const messagesSlice = createSlice({
     name: 'messages',
     initialState,
     reducers: {
         addError(state, action) {
-            if (Array.isArray(action.payload)) {
+            if (isErrorResponse(action.payload)) {
+                state.errors.push(action.payload.data.error)
+            } else if (Array.isArray(action.payload)) {
                 action.payload.map( (m: string) => state.errors.push(m))
-            } else {
+            } else if (typeof action.payload === 'string') {
                 state.errors.push(action.payload)
             }
         },
