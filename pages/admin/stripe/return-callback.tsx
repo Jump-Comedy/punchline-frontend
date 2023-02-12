@@ -1,11 +1,12 @@
 import {NextPageWithLayout} from "../../_app";
 import {ReactElement, useEffect, useState} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
-import {useGetPaymentAccountStatusQuery, useSavePaymentAccountMutation} from "../../../store/apiSlice";
+import {useSavePaymentAccountMutation} from "../../../store/apiSlice";
 import StripeCreateAccountLinks from "../../../components/resume-stripe-payment-account-button";
+import {useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery} from "../../../store/apiSlice";
 
 const Page: NextPageWithLayout = () => {
-    const {isLoading, data: paymentAccount} = useGetPaymentAccountStatusQuery()
+    const {isLoading, data: paymentAccount} = useGetPaymentAccountQuery()
     const [savePaymentAccount, result] = useSavePaymentAccountMutation()
     const [accountNotComplete, setAccountNotComplete] = useState(false)
     useEffect(() => {
