@@ -15,7 +15,7 @@ const Page: NextPageWithLayout = () => {
         }
         const load = async () => {
             // @ts-ignore
-            if (paymentAccount?.charges_enabled) {
+            if (paymentAccount?.charges_enabled && paymentAccount?.details_submitted) {
                 await savePaymentAccount(paymentAccount)
             } else {
                 setAccountNotComplete(true)
