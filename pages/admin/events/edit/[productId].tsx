@@ -33,7 +33,8 @@ interface EditEventValues {
     currencyCode: string;
     thumbnail: any;
     serviceFeeValue: number;
-    variants: ProductVariant[]
+    variants: ProductVariant[];
+    status: string
 }
 
 const Page: NextPageWithLayout = () => {
@@ -73,6 +74,7 @@ const Page: NextPageWithLayout = () => {
             price: product.variants[0].prices[0].amount/100,
             currencyCode: product.variants[0].prices[0].currency_code,
             serviceFeeValue: product.serviceFeeValue/100,
+            status: product.status,
             variants
         }}
                 onSubmit={async (values: EditEventValues) => {
@@ -107,6 +109,12 @@ const Page: NextPageWithLayout = () => {
 
                     <div className="form-control w-full max-w-xs">
                         <FileInput label="Featured Image" name="thumbnail" className="file-input file-input-bordered w-full max-w-xs"/>
+                    </div>
+                </div>
+
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                        <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
                     </div>
                 </div>
 

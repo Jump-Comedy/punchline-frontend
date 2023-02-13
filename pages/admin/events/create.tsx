@@ -30,6 +30,7 @@ interface CreateEventValues {
     startDateTime: Dayjs[] | string[];
     thumbnail: any;
     serviceFeeValue: number
+    status: string
 }
 
 const Page: NextPageWithLayout = () => {
@@ -61,7 +62,8 @@ const Page: NextPageWithLayout = () => {
             startDateTime: [dayjs()],
             thumbnail: '',
             serviceFeeValue: 0,
-            startDateTimeString: []
+            startDateTimeString: [],
+            status: "draft"
         }}
                 onSubmit={async (values: CreateEventValues) => {
                     try {
@@ -84,6 +86,12 @@ const Page: NextPageWithLayout = () => {
                         <FileInput label="Featured Image" name="thumbnail" className="file-input file-input-bordered w-full max-w-xs"/>
                     </div>
                 </div>
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                           <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
+                    </div>
+                </div>
+
 
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
