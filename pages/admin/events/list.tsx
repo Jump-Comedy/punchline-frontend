@@ -65,7 +65,7 @@ const Page: NextPageWithLayout = () => {
                             {p.variants.length === 1 && <button className="btn" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Manage Tickets</button>}
                             {p.variants.length >1 && <>
                                 <label tabIndex={0} className="btn m-1">Manage Tickets</label>
-                            <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
+                            <ul tabIndex={1} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
                                 {p.variants.map(v => <li key={v.id}><Link href={`/admin/events/manage-tickets/${v.id}`}>{toShowtime(v.title)}</Link></li>)}
 
                             </ul></>}
@@ -88,7 +88,7 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"Manage Users"}>
+        <AdminLayout pageName={"Manage Events"}>
            {page}
         </AdminLayout>
     )
