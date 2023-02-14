@@ -7,7 +7,7 @@ import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs, {Dayjs} from 'dayjs';
 import {
     useAddEventMutation,
-    useGetCurrenciesQuery,
+    useGetCurrenciesQuery, useGetStoresQuery,
     useGetVenueArrangementsQuery
 } from "../../../store/apiSlice";
 import {Form, Formik} from "formik";
@@ -31,6 +31,7 @@ interface CreateEventValues {
     thumbnail: any;
     serviceFeeValue: number
     status: string
+    storeId: string
 }
 
 const Page: NextPageWithLayout = () => {
@@ -39,7 +40,9 @@ const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch();
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
+    const {data: stores = []} = useGetStoresQuery()
     const [ venueArrangementId, setVenueArrangementId ] = useState<string>();
+    const [ storeId, setStoreId ] = useState<string>("");
     const [ currencyCode, setCurrencyCode ] = useState<string>();
     const [numVariants, setNumVariants] = useState(1);
     const {medusa} = useMedusa();
@@ -51,10 +54,15 @@ const Page: NextPageWithLayout = () => {
         if (currencies.length !== 0) {
             setCurrencyCode(currencies[0]?.code)
         }
-    }, [venueArrangements, currencies, venueArrangementId, currencyCode])
+        if (stores.length !== 0) {
+            setStoreId(stores[0]?.id)
+        }
+
+    }, [venueArrangements, currencies, stores, venueArrangementId, currencyCode, storeId])
 
     return <Formik initialValues={{
             venueArrangementId,
+            storeId,
             currencyCode: 'cad',
             title: '',
             description: '',
@@ -92,6 +100,14 @@ const Page: NextPageWithLayout = () => {
                     </div>
                 </div>
 
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                        <SelectInput label="Select a Store" className="select select-bordered"
+                                     name="storeId" optionDisplayField="name"
+                                     optionValueField="id" defaultDisplay="Choose a Store"
+                                     options={stores}/>
+                    </div>
+                </div>
 
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">

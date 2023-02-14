@@ -6,7 +6,7 @@ import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import {
-    useGetCurrenciesQuery,
+    useGetCurrenciesQuery, useGetStoresQuery,
     useGetVenueArrangementsQuery, useLazyGetProductQuery, useUpdateEventMutation
 } from "../../../../store/apiSlice";
 import {Form, Formik} from "formik";
@@ -34,7 +34,8 @@ interface EditEventValues {
     thumbnail: any;
     serviceFeeValue: number;
     variants: ProductVariant[];
-    status: string
+    status: string;
+    storeId: string
 }
 
 const Page: NextPageWithLayout = () => {
@@ -44,6 +45,8 @@ const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch();
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
+    const {data: stores = []} = useGetStoresQuery()
+
     const [ variants, setVariants ] = useState<ProductVariant[] | undefined>([]);
     const {medusa} = useMedusa()
 
@@ -75,6 +78,7 @@ const Page: NextPageWithLayout = () => {
             currencyCode: product.variants[0].prices[0].currency_code,
             serviceFeeValue: product.serviceFeeValue/100,
             status: product.status,
+            storeId: product.store.id,
             variants
         }}
                 onSubmit={async (values: EditEventValues) => {
@@ -115,6 +119,15 @@ const Page: NextPageWithLayout = () => {
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
                         <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
+                    </div>
+                </div>
+
+                <div className="mb-6">
+                    <div className="form-control w-full max-w-xs">
+                        <SelectInput label="Select a Store" className="select select-bordered"
+                                     name="storeId" optionDisplayField="name"
+                                     optionValueField="id" defaultDisplay="Choose a store"
+                                     options={stores}/>
                     </div>
                 </div>
 

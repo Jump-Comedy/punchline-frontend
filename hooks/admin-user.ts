@@ -8,7 +8,7 @@ import {User} from "@medusajs/medusa";
 import {AuthError} from "../models/models";
 
 
-function isAdminUser(obj: User | AuthError | undefined): obj is User {
+export function isAdminUser(obj: User | AuthError | undefined): obj is User {
     return obj !== undefined && (obj as User).api_token !== undefined;
 }
 

@@ -2,15 +2,14 @@
 import { createApi } from '@reduxjs/toolkit/query/react'
 import {
     AccountLink,
-    AdminUser,
     AuthError,
     Currency,
     PaginatedList,
     PaginationContext, PaymentAccount,
-    Ticket, Venue,
+    Ticket, User, Venue,
     VenueArrangement
 } from "../models/models";
-import {Customer, Order, Product, ProductVariant, User} from "@medusajs/medusa";
+import {Customer, Order, Product, ProductVariant, Store} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
 import {productTransformer, ProductWrapper} from "../transformers/getProduct";
@@ -34,14 +33,14 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        updateAdminUser: builder.mutation<User, AdminUser>({
+        updateAdminUser: builder.mutation<User, {id: string, storeIds: string[]}>({
             query: (payload) => ({
                 url: `/admin/c/users`,
                 method: 'PUT',
                 body: payload
             })
         }),
-        getAdminUserWithPermissions: builder.query<AdminUser, string>({
+        getUser: builder.query<User, string>({
             query: (id) => `/admin/c/users/${id}`,
         }),
         getCustomerUser: builder.query<Customer | AuthError, void>({
@@ -199,9 +198,12 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
+        getStores: builder.query<Store[], void>({
+            query: () => `/admin/c/stores`,
+        }),
     })
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useLazyGetAdminUserWithPermissionsQuery, useGetVenuesQuery, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

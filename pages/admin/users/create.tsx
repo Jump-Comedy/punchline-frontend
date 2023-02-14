@@ -2,23 +2,21 @@ import {Form, Formik} from "formik";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {TextInput} from "../../../components/forms/text-input";
 import * as React from "react";
-import {useAddAdminUserMutation, useGetProductsQuery, useGetVenuesQuery} from "../../../store/apiSlice";
+import {ReactElement} from "react";
+import {useAddAdminUserMutation, useGetStoresQuery} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {CheckboxInput} from "../../../components/forms/checkbox-input";
-import {ReactElement} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
 
 const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch()
     const [addAdminUser] = useAddAdminUserMutation();
-    const {data: venues = []} = useGetVenuesQuery();
-    const {data: products = []} = useGetProductsQuery();
+    const {data: stores = []} = useGetStoresQuery();
 
     return  <Formik initialValues={{
             email: '',
-            productIds: [],
-            venueIds: []
+            storeIds: []
         }
         } onSubmit={async (values) => {
             try {
@@ -35,23 +33,13 @@ const Page: NextPageWithLayout = () => {
                     </div>
                 </div>
                 <div className="mb-6">
-                    <div className="grid grid-cols-2 gap-8">
-                        <div>
-                            <h3>Venues</h3>
-                            {venues.map(v => (
-                                <div key={v.id} className="form-control">
-                                    <CheckboxInput label={v.name} name={"venueIds"} value={v.id}/>
-                                </div>
-                            ))}
-                        </div>
-                        <div>
-                            <h3>Events</h3>
-                            {products.map(p => (
-                                <div key={p.original.id} className="form-control">
-                                    <CheckboxInput label={p.original.title} name={"productIds"} value={p.original.id}/>
-                                </div>
-                            ))}
-                        </div>
+                    <div>
+                        <h3>Stores</h3>
+                        {stores.map(v => (
+                            <div key={v.id} className="form-control">
+                                <CheckboxInput label={v.name} name={"storeIds"} value={v.id}/>
+                            </div>
+                        ))}
                     </div>
 
                 </div>
