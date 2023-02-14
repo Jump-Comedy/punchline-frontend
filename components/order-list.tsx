@@ -20,17 +20,14 @@ export default function OrderList({orders}: OrderListProps) {
                 <th>Date Added</th>
                 <th>Customer</th>
                 <th>Total</th>
-                <th>View</th>
             </tr>
             </thead>
             <tbody>
             {orders.map((item: any) => <tr key={item.id}>
-                <td>{item.display_id}</td>
+                <td><button onClick={e => router.push(`/admin/analytics/orders/${item.id}`)} className="btn btn-link">{item.display_id}</button></td>
                 <td>{formatDate(item.created_at)}</td>
-                <td>{item.email}</td>
+                <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.customer.id}`)} className="btn btn-link">{item.customer.email}</button></td>
                 <td>{formatAmount(item.currency_code, item.total)}</td>
-                <td><button onClick={e => router.push(`/admin/analytics/orders/${item.id}`)} className="btn">View Order</button></td>
-
             </tr>)}
             </tbody>
         </table>

@@ -6,11 +6,13 @@ import {Customer} from "@medusajs/medusa";
 import ReactPaginate from "react-paginate";
 import {NextPageWithLayout} from "../../../_app";
 import AdminLayout from "../../../../components/layout/admin-layout";
+import {useRouter} from "next/router";
 
 const Page: NextPageWithLayout = () => {
 
     const [getCustomers] = useLazyGetCustomersQuery()
     const [customers, setCustomers] = useState<Customer[]>()
+    const router = useRouter()
 
     const loadItems = async (input: PaginationInput) => {
         const data = (await getCustomers(input)).data
@@ -33,7 +35,7 @@ const Page: NextPageWithLayout = () => {
             <tbody>
             {customers.map((item: any) => <tr key={item.id}>
                 <td>{item.email}</td>
-                <td><Link href={`/admin/analytics/customers/orders/${item.id}`}>{item.orders.length}</Link></td>
+                <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.id}`)} className="btn btn-link">{item.orders.length}</button></td>
             </tr>)}
             </tbody>
         </table>

@@ -15,7 +15,7 @@ export default function OrderTotals({order}: OrderTotalsProps) {
             <dt className="font-medium text-gray-900">Tax</dt>
             <dd className="text-gray-700">{formatRegionAmount(order.region, order.tax_total)}</dd>
         </div>
-        {order.shipping_total && <div className="flex justify-between">
+        {order.shipping_total !== 0 && <div className="flex justify-between">
             <dt className="font-medium text-gray-900">Service Fee</dt>
             <dd className="text-gray-700">{formatRegionAmount(order.region, order.shipping_total)}</dd>
         </div>}
