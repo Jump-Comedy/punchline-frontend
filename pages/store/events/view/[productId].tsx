@@ -143,10 +143,10 @@ const Page: NextPageWithLayout = () => {
                                             >
                                                 {({ active, checked }) => (
                                                     <>
-                                                        <RadioGroup.Label as="p" className="text-base font-medium text-gray-900">
+                                                        <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
                                                             {toShowtime(o.value)}
                                                         </RadioGroup.Label>
-                                                        <RadioGroup.Description as="p" className="mt-1 text-sm text-gray-500">
+                                                        <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
                                                             <StockIndicator inStock={isVariantInStock(v)}/>
                                                         </RadioGroup.Description>
                                                         <div
