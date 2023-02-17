@@ -1,12 +1,15 @@
 // Import the RTK Query methods from the React-specific entry point
-import { createApi } from '@reduxjs/toolkit/query/react'
+import {createApi} from '@reduxjs/toolkit/query/react'
 import {
     AccountLink,
     AuthError,
     Currency,
     PaginatedList,
-    PaginationContext, PaymentAccount,
-    Ticket, User, Venue,
+    PaginationContext,
+    PaymentAccount,
+    Ticket,
+    User,
+    Venue,
     VenueArrangement
 } from "../models/models";
 import {Customer, Order, Product, ProductVariant, Store} from "@medusajs/medusa";
@@ -167,10 +170,10 @@ export const apiSlice = createApi({
             invalidatesTags: ['Product', 'Products']
         }),
         updateEvent: builder.mutation({
-            query: ( eventInfo) => ({
-                url: `/store/event/${eventInfo.id}`,
+            query: ( {productId, product}) => ({
+                url: `/store/event/${productId}`,
                 method: 'PUT',
-                body: eventInfo
+                body: product
             }),
             invalidatesTags: ['Product', 'Products']
         }),

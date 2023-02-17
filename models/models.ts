@@ -48,7 +48,8 @@ export type User = MedusaUser &  {
 
 export type Product = MedusaProduct & {
     serviceFeeValue: number
-    stores: Store[]
+    store: Store
+    venueArrangement: VenueArrangement
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";

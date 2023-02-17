@@ -14,6 +14,7 @@ import {isVariantInStock} from "../../../../utils/cart";
 import StockIndicator from "../../../../components/stock-indicator";
 import {isProductWrapper} from "../../../../guards/isProductWrapper";
 import {NextPageWithLayout} from "../../../_app";
+import {VariantInfo} from "../../../../components/variant-info";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -95,11 +96,6 @@ const Page: NextPageWithLayout = () => {
                         <h2 id="information-heading" className="sr-only">
                             {product.description}
                         </h2>
-
-                        <div className="flex items-center">
-                            <p className="text-lg text-gray-900 sm:text-xl">{formatMoneyAmount(variants[0].prices[0])}</p>
-                        </div>
-
                         <div className="mt-4 space-y-6">
                             <p className="text-base text-gray-500">{product.description}</p>
                         </div>
@@ -144,7 +140,8 @@ const Page: NextPageWithLayout = () => {
                                                 {({ active, checked }) => (
                                                     <>
                                                         <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
-                                                            {toShowtime(o.value)}
+                                                            <VariantInfo variant={v}/>
+                                                            <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
                                                         </RadioGroup.Label>
                                                         <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
                                                             <StockIndicator inStock={isVariantInStock(v)}/>
