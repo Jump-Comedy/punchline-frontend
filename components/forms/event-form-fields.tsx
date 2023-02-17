@@ -118,7 +118,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
             {[...Array(numVariants)].map((elem, i) => (
-                <div className={"bg-amber-200 mb-6 p-6"}>
+                <div key={i} className={"bg-amber-200 mb-6 p-6"}>
                     <div key={i} className="mb-6">
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
