@@ -40,9 +40,9 @@ const Page: NextPageWithLayout = () => {
                 <thead>
                 <tr>
                     <th>Name</th>
-                    <th>Manage Tickets</th>
-                    <th></th>
-                    <th></th>
+                    <th>Edit</th>
+                    <th>Scan Tickets</th>
+                    <th>Delete</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -61,16 +61,16 @@ const Page: NextPageWithLayout = () => {
                         </div>
                     </td>
                     <td>
+                        <Link href={`/admin/events/edit/${p.id}`}>Edit</Link>
+                    </td>
+                    <td>
 
-                            {p.variants.length === 1 && <button className="btn" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Manage Tickets</button>}
-                            {p.variants.length >1 && <div className="dropdown">
-                                <label tabIndex={0} className="btn m-1">Manage Tickets</label>
+                        {p.variants.length === 1 && <button className="btn btn-link" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Scan Tickets</button>}
+                        {p.variants.length >1 && <div className="dropdown">
+                            <label tabIndex={0} className="btn btn-link">Scan Tickets</label>
                             <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
                                 {p.variants.map(v => <li key={v.id}><Link href={`/admin/events/manage-tickets/${v.id}`}>{toShowtime(v.title)}</Link></li>)}
                             </ul></div>}
-                    </td>
-                    <td>
-                        <Link href={`/admin/events/edit/${p.id}`}>Edit</Link>
                     </td>
                     <td>
                         <Link href={"#"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link>

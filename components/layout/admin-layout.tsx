@@ -8,6 +8,7 @@ import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
 import {useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
+import {CreditCardIcon, CurrencyDollarIcon, MapIcon, UserIcon} from "@heroicons/react/solid";
 
 type NavItem = {
     name: string
@@ -16,19 +17,19 @@ type NavItem = {
     current: boolean
 }
 const commonNav: NavItem[] = [
+    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
-    { name: 'Customers', href: '/admin/analytics/customers', icon: CalendarIcon, current: false },
-    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CalendarIcon, current: false },
+    { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false },
+    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false },
 
 ]
 
 const adminNav: NavItem[] = [
-    { name: 'Create Event', href: '/admin/events/create', icon: HomeIcon, current: false },
-    { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
-    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
-    { name: 'Admin Users', href: '/admin/users/', icon: CalendarIcon, current: false },
-    { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CalendarIcon, current: false }
+    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false },
+    { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false },
+    { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false },
+    { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false }
 ]
 
 type AdminLayoutProps = {
