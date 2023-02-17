@@ -110,7 +110,7 @@ export default function StoreLayout({children}: any) {
                                 <div className="h-16 flex items-center justify-between">
                                     {/* Logo (lg+) */}
                                     <div className="hidden lg:flex lg:items-center">
-                                        <a href="#">
+                                        <a href="/">
                                             <span className="sr-only">Workflow</span>
                                             <img
                                                 className="h-8 w-auto"
