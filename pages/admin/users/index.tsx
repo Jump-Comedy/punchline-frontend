@@ -1,10 +1,12 @@
-import {useGetAdminUsersQuery} from "../../../store/apiSlice";
+import {useGetAdminUsersQuery, useResetConnectedAccountMutation} from "../../../store/apiSlice";
 import {User} from "@medusajs/medusa";
 import Link from "next/link";
 import {useRouter} from "next/router";
 import {ReactElement} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
+import {addError, addSuccess} from "../../../store/messages-slice";
+import {useAppDispatch} from "../../../store/store";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -12,6 +14,18 @@ const Page: NextPageWithLayout = () => {
         data: users = [],
         isLoading
     }  = useGetAdminUsersQuery()
+    const dispatch = useAppDispatch()
+
+    const [resetConnectedAccount] = useResetConnectedAccountMutation();
+
+    const resetConnectedAccountHandler = async (id: string) => {
+        try {
+            await resetConnectedAccount({userId: id}).unwrap()
+            dispatch(addSuccess("Account reset"))
+        } catch (e: any) {
+            dispatch(addError(e.data.error))
+        }
+    }
 
 
     return <>
@@ -23,13 +37,16 @@ const Page: NextPageWithLayout = () => {
             <tr>
                 <th></th>
                 <th>Email</th>
+                <th>Reset Stripe</th>
                 <th>Metadata</th>
             </tr>
             </thead>
             <tbody>
             {users.map((item: User) => <tr key={item.id}>
-                <td><button onClick={e => router.push(`/admin/users/${item.id}`)} className="btn">Edit</button></td>
+                <td><button onClick={e => router.push(`/admin/users/${item.id}`)} className="btn btn-link">Edit</button></td>
                 <td>{item.email}</td>
+                <td><button onClick={e => resetConnectedAccountHandler(item.id)} className="btn btn-link">Reset Stripe</button></td>
+
                 <td>{JSON.stringify(item.metadata)}</td>
             </tr>)}
             </tbody>

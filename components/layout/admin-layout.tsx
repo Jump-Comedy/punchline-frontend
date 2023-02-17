@@ -19,6 +19,8 @@ const commonNav: NavItem[] = [
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: CalendarIcon, current: false },
+    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CalendarIcon, current: false },
+
 ]
 
 const adminNav: NavItem[] = [
@@ -26,7 +28,6 @@ const adminNav: NavItem[] = [
     { name: 'Create Venue', href: '/admin/venues/create', icon: UsersIcon, current: false },
     { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
     { name: 'Admin Users', href: '/admin/users/', icon: CalendarIcon, current: false },
-    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CalendarIcon, current: false },
     { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CalendarIcon, current: false }
 ]
 
