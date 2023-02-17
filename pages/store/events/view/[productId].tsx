@@ -91,7 +91,6 @@ const Page: NextPageWithLayout = () => {
             </Head>
             {product && variants && variants.length !== 0 && <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
-                <ToastContainer/>
                 <div className="lg:max-w-lg lg:self-end">
                     <div className="mt-4">
                         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>
@@ -196,6 +195,7 @@ const Page: NextPageWithLayout = () => {
                 </div>
             </div>
         </div>}
+            <ToastContainer/>
         </>
     )
 }
