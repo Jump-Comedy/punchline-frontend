@@ -117,7 +117,7 @@ const Page: NextPageWithLayout = () => {
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 await dispatch(replaceCart(cart))
             }).catch((e) => {
-                console.log("didn't work ", e)
+                dispatch(addError("Could not set payment session after one was found. " + e))
             })
             return;
         }
@@ -126,6 +126,7 @@ const Page: NextPageWithLayout = () => {
                 //check if stripe is selected
                 const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'stripe');
                 if (!isStripeAvailable) {
+                    dispatch(addError("Payment provider not available."))
                     return;
                 }
                 //select stripe payment session
@@ -134,10 +135,12 @@ const Page: NextPageWithLayout = () => {
                 }).then(({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
-                }).catch(e => {
-                    console.log("nope ", e)
+                }).catch((e: any) => {
+                    dispatch(addError("Could not set payment session after one was created. " + e.toString()))
                 })
-            })
+            }).catch((e: any) => {
+                dispatch(addError("Could not create a payment session. " + e.toString()))
+        })
     }
 
     if (!cart || cart.items?.length === 0) {
