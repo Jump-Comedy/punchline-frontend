@@ -15,6 +15,7 @@ import StockIndicator from "../../../../components/stock-indicator";
 import {isProductWrapper} from "../../../../guards/isProductWrapper";
 import {NextPageWithLayout} from "../../../_app";
 import {VariantInfo} from "../../../../components/variant-info";
+import Head from "next/head";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -84,6 +85,10 @@ const Page: NextPageWithLayout = () => {
     if (product === undefined) return <></>;
     return (
         <>
+            <Head>
+                <title>{product.title}: {product.description}</title>
+                <meta name="description" content={product.description}/>
+            </Head>
             {product && variants && variants.length !== 0 && <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
                 <ToastContainer/>
@@ -97,7 +102,7 @@ const Page: NextPageWithLayout = () => {
                             {product.description}
                         </h2>
                         <div className="mt-4 space-y-6">
-                            <p className="text-base text-gray-500">{product.description}</p>
+                            <p className="text-base text-gray-500" style={{whiteSpace: "pre-wrap"}}>{product.description}</p>
                         </div>
                     </section>
                 </div>

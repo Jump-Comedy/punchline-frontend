@@ -9,6 +9,7 @@ import {ReactElement, useEffect, useState} from "react";
 import {ProductWrapper} from "../../../transformers/getProduct";
 import React from "react";
 import {NextPageWithLayout} from "../../_app";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
 
@@ -27,7 +28,12 @@ const Page: NextPageWithLayout = () => {
         return variants && variants.length !== 0 ? variants[0] : undefined
     }
 
-    return <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+    return <>
+        <Head>
+            <title>My Comedy Tickets: Made by Comedians for Comedy Lovers</title>
+            <meta name="description" content="Comedy tickets at low prices with profits going directly to the performers. "/>
+        </Head>
+        <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
                     {products && products.map(({original: product, variants}) => (
                         <React.Fragment key={product.id}>{variants.length !== 0 && <div
                             className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
@@ -57,7 +63,7 @@ const Page: NextPageWithLayout = () => {
                             </div>
                         </div>}</React.Fragment>
                     ))}
-                </div>
+                </div></>
 }
 
 export default Page

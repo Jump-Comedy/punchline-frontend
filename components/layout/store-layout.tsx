@@ -13,6 +13,8 @@ import {useStoreUser} from "../../hooks/store-user";
 const navigation = {
     pages: [
         { name: 'Events', href: '/store/events/list' },
+        { name: 'About', href: '/store/about' },
+        { name: 'Support', href: '/store/support' }
     ],
 }
 
@@ -112,7 +114,7 @@ export default function StoreLayout({children}: any) {
                                             <span className="sr-only">Workflow</span>
                                             <img
                                                 className="h-8 w-auto"
-                                                src="https://tailwindui.com/img/logos/workflow-mark.svg?color=indigo&shade=600"
+                                                src="https://i.imgur.com/VuRvaoH.png"
                                                 alt=""
                                             />
                                         </a>
@@ -123,7 +125,7 @@ export default function StoreLayout({children}: any) {
                                                     <a
                                                         key={page.name}
                                                         href={page.href}
-                                                        className="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800"
+                                                        className="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
                                                     >
                                                         {page.name}
                                                     </a>
@@ -143,10 +145,10 @@ export default function StoreLayout({children}: any) {
                                     </div>
 
                                     {/* Logo (lg-) */}
-                                    <a href="#" className="lg:hidden">
+                                    <a href="/" className="lg:hidden">
                                         <span className="sr-only">MyComedyTickets.com</span>
                                         <img
-                                            src="https://tailwindui.com/img/logos/workflow-mark.svg?color=indigo&shade=600"
+                                            src="https://i.imgur.com/VuRvaoH.png"
                                             alt=""
                                             className="h-8 w-auto"
                                         />
@@ -182,7 +184,7 @@ export default function StoreLayout({children}: any) {
                         <div className="pt-16 pb-20">
                             <div className="md:flex md:justify-center">
                                 <img
-                                    src="https://tailwindui.com/img/logos/workflow-mark.svg?color=indigo&shade=600"
+                                    src="https://i.imgur.com/VuRvaoH.png"
                                     alt=""
                                     className="h-8 w-auto"
                                 />
