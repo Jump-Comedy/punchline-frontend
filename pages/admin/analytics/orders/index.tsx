@@ -1,4 +1,4 @@
-import {useLazyGetOrdersForLoggedInAdminUserQuery } from "../../../../store/apiSlice";
+import {useLazyGetOrdersQuery} from "../../../../store/apiSlice";
 import OrderList from "../../../../components/order-list";
 import ReactPaginate from "react-paginate";
 import {ReactElement, useEffect, useState} from "react";
@@ -8,7 +8,7 @@ import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 
 const Page: NextPageWithLayout = () => {
-    const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
+    const [getOrders]  = useLazyGetOrdersQuery()
     const [orders, setOrders] = useState<Order[]>()
 
     const loadItems = async (input: PaginationInput) => {
@@ -23,6 +23,8 @@ const Page: NextPageWithLayout = () => {
         loadItems(defaultPaginationInput)
     }, [getOrders])
 
+
+    if (!pageCount || !orders || orders.length === 0) return <></>
     return <>
         <OrderList orders={orders}/>
         <ReactPaginate
