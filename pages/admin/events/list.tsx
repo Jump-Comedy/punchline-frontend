@@ -11,6 +11,8 @@ import {ReactElement, useEffect, useState} from "react";
 import {Product} from "@medusajs/medusa";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
+import Head from "next/head";
+import * as React from "react";
 
 const Page: NextPageWithLayout = () => {
 
@@ -35,7 +37,11 @@ const Page: NextPageWithLayout = () => {
         dispatch(addSuccess("Product deleted"))
     }
 
-    return <div className="overflow-x-auto w-full">
+    return <>
+        <Head>
+            <title>Manage Events</title>
+        </Head>
+        <div className="overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
                 <tr>
@@ -79,7 +85,7 @@ const Page: NextPageWithLayout = () => {
                 ))}
                 </tbody>
             </table>
-        </div>
+        </div></>
 }
 
 export default Page

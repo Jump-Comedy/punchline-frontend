@@ -6,6 +6,7 @@ import {Order} from "@medusajs/medusa";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
@@ -24,6 +25,9 @@ const Page: NextPageWithLayout = () => {
     }, [getOrders])
 
     return <>
+        <Head>
+            <title>Order List</title>
+        </Head>
         <OrderList orders={orders}/>
         <ReactPaginate
             onPageChange={handlePageChange}

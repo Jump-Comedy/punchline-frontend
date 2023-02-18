@@ -9,6 +9,7 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import {EventValues, EventFormFields, multiplyAmountsBy100} from "../../../components/forms/event-form-fields";
 import {router} from "next/client";
 import {useRouter} from "next/router";
+import Head from "next/head";
 
 
 const initialValues: EventValues = {
@@ -45,7 +46,10 @@ const Page: NextPageWithLayout = () => {
         }
     }
 
-    return <EventFormFields submitButtonText={"Create Event"} initialValues={initialValues} onSubmit={createEvent}/>
+    return <>
+        <Head>
+            <title>Create Event</title>
+        </Head><EventFormFields submitButtonText={"Create Event"} initialValues={initialValues} onSubmit={createEvent}/></>
 }
 
 export default Page

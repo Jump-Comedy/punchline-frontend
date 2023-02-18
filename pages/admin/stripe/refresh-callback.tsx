@@ -6,6 +6,8 @@ import {
     useGetPaymentAccountQuery,
 } from "../../../store/apiSlice";
 import {useRouter} from "next/router";
+import Head from "next/head";
+import * as React from "react";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -28,7 +30,11 @@ const Page: NextPageWithLayout = () => {
         load()
     }, [isLoading])
 
-    return  <>{accountNotComplete && <StripeCreateAccountLinks/>}</>
+    return  <>
+        <Head>
+            <title>Pay Me</title>
+        </Head>
+        {accountNotComplete && <StripeCreateAccountLinks/>}</>
 }
 export default Page
 

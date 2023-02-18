@@ -4,6 +4,8 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import {useSavePaymentAccountMutation} from "../../../store/apiSlice";
 import StripeCreateAccountLinks from "../../../components/resume-stripe-payment-account-button";
 import {useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery} from "../../../store/apiSlice";
+import Head from "next/head";
+import * as React from "react";
 
 const Page: NextPageWithLayout = () => {
     const {isLoading, data: paymentAccount} = useGetPaymentAccountQuery()
@@ -26,6 +28,9 @@ const Page: NextPageWithLayout = () => {
     }, [isLoading])
 
     return <>
+        <Head>
+            <title>Pay Me</title>
+        </Head>
         {result && !result.isLoading && result.isSuccess && <p>Your payments account has been successfully setup.</p>}
         {!result || result.isLoading || isLoading && <p>Processing...</p>}
         {accountNotComplete && <StripeCreateAccountLinks/> }

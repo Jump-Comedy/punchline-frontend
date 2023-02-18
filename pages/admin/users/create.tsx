@@ -8,13 +8,18 @@ import {useAppDispatch} from "../../../store/store";
 import {CheckboxInput} from "../../../components/forms/checkbox-input";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch()
     const [addAdminUser] = useAddAdminUserMutation();
     const {data: stores = []} = useGetStoresQuery();
 
-    return  <Formik initialValues={{
+    return  <>
+        <Head>
+            <title>Create User</title>
+        </Head>
+        <Formik initialValues={{
             email: '',
             storeIds: []
         }
@@ -49,7 +54,7 @@ const Page: NextPageWithLayout = () => {
                     </div>
                 </div>
             </Form>}
-        </Formik>
+        </Formik></>
 
 
 }

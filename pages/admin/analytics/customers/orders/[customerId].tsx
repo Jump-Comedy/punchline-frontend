@@ -5,6 +5,7 @@ import {useLazyGetOrdersByCustomerIdQuery} from "../../../../../store/apiSlice";
 import OrderList from "../../../../../components/order-list";
 import AdminLayout from "../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../_app";
+import Head from "next/head";
 
 
 const Page: NextPageWithLayout = () => {
@@ -23,7 +24,11 @@ const Page: NextPageWithLayout = () => {
         }
     }, [customerId, getOrdersByCustomerId])
     if (!orders || orders.length === 0) return <></>;
-    return <OrderList orders={orders}/>
+    return <>
+        <Head>
+            <title>Orders for Customer</title>
+        </Head>
+        <OrderList orders={orders}/></>
 }
 
 export default Page

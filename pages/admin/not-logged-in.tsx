@@ -1,11 +1,17 @@
 import {useRouter} from "next/router";
+import Head from "next/head";
+import * as React from "react";
 
 export default function NotLoggedIn() {
     const router = useRouter()
     const navigateToAdminLogin = () => {
         router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/auth/auth0`)
     }
-    return <div className="bg-white">
+    return <>
+        <Head>
+            <title>Not Logged In</title>
+        </Head>
+        <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
                 <div className="alert shadow-lg">
                     <div>
@@ -17,5 +23,5 @@ export default function NotLoggedIn() {
                     </div>
                 </div>
             </div>
-        </div>
+        </div></>
 }

@@ -9,6 +9,7 @@ import AdminUserMenu from "../admin-menu-icon";
 import {useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 import {CreditCardIcon, CurrencyDollarIcon, MapIcon, UserIcon} from "@heroicons/react/solid";
+import Head from "next/head";
 
 type NavItem = {
     name: string
@@ -62,6 +63,9 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     }
     return (
         <>
+            <Head>
+                <title>My Comedy Tickets</title>
+            </Head>
             {/*
         This example requires updating your template:
 

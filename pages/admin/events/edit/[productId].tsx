@@ -11,6 +11,7 @@ import {NextPageWithLayout} from "../../../_app";
 import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../transformers/getProduct";
 import {Product} from "../../../../models/models";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -70,7 +71,11 @@ const Page: NextPageWithLayout = () => {
     }, [productId])
 
     if (!initialValues) return <>Loading...</>
-    return <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/>
+    return <>
+        <Head>
+            <title>Edit Event</title>
+        </Head>
+        <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></>
 }
 
 export default Page

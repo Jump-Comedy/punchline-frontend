@@ -13,6 +13,8 @@ import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../../utils/date";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
+import Head from "next/head";
+import * as React from "react";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -94,6 +96,9 @@ const Page: NextPageWithLayout = () => {
 
     if (!tickets || !variant) return <></>
     return <>
+        <Head>
+            <title>Scan Tickets</title>
+        </Head>
             <ToastContainer/>
         <p>
             Scan Tickets for {variant.product.title} / {toShowtime(variant.title)}

@@ -7,6 +7,8 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {useAppDispatch} from "../../../store/store";
+import Head from "next/head";
+import * as React from "react";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -29,6 +31,9 @@ const Page: NextPageWithLayout = () => {
 
 
     return <>
+        <Head>
+            <title>Manage Users</title>
+        </Head>
         <div className="mb-6">
             <Link href={"/admin/users/create"}><button className="btn btn-active btn-primary">Create User</button></Link>
         </div>

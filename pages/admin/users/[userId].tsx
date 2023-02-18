@@ -13,6 +13,7 @@ import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {User} from "../../../models/models";
 import {isAdminUser} from "../../../hooks/admin-user";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -38,7 +39,11 @@ const Page: NextPageWithLayout = () => {
         load()
     }, [userId] )
 
-    return <>{adminUser && <><h3 className={"mb-6"}>Editing {adminUser.email}</h3>  <Formik initialValues={{
+    return <>
+        <Head>
+            <title>Edit User</title>
+        </Head>
+        {adminUser && <><h3 className={"mb-6"}>Editing {adminUser.email}</h3>  <Formik initialValues={{
             id: adminUser.id,
             storeIds: adminUser.stores.map(s => s.id)
         }

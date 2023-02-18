@@ -8,6 +8,7 @@ import {TextInput} from "../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import {isPaymentAccount, PaymentAccount} from "../../../models/models";
 import {toast, ToastContainer} from 'react-toastify';
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
     const {data: users = [], isLoading} = useGetPayableUsersQuery()
@@ -38,12 +39,16 @@ const Page: NextPageWithLayout = () => {
     }
 
     if (isLoading) return <>Loading...</>
-    return <Formik initialValues={{
+    return <><Formik initialValues={{
         amount: []
     }} onSubmit={() => {
     }
     }>{props => (
-        <Form><div className="overflow-x-auto">
+        <Form>
+            <Head>
+                <title>Pay Users</title>
+            </Head>
+            <div className="overflow-x-auto">
             <ToastContainer/>
         <table className="table w-full">
             <thead>
@@ -67,7 +72,7 @@ const Page: NextPageWithLayout = () => {
             </tr>)}
             </tbody>
         </table>
-    </div></Form>)}</Formik>
+    </div></Form>)}</Formik></>
 }
 
 export default Page

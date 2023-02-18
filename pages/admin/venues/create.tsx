@@ -7,13 +7,18 @@ import {addError, addSuccess} from "../../../store/messages-slice";
 import {TextInput} from "../../../components/forms/text-input";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
 
     const [addVenue] = useAddVenueMutation();
     const dispatch = useAppDispatch();
 
-    return <Formik initialValues={{
+    return <>
+        <Head>
+            <title>Create User</title>
+        </Head>
+        <Formik initialValues={{
             name: '',
             capacity: 0,
             address: '',
@@ -82,7 +87,7 @@ const Page: NextPageWithLayout = () => {
                 </div>
             </div>
         </Form>}
-        </Formik>
+        </Formik></>
 }
 
 export default Page

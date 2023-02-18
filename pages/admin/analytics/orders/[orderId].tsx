@@ -6,6 +6,7 @@ import OrderTotals from "../../../../components/order-totals";
 import OrderItems from "../../../../components/order-items";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
+import Head from "next/head";
 
 
 const Page: NextPageWithLayout = () => {
@@ -25,7 +26,12 @@ const Page: NextPageWithLayout = () => {
         }
     }, [orderId, getOrder])
     if (order === undefined) return <></>;
-    return <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
+    return <>
+        <Head>
+            <title>Order #{order.id}</title>
+        </Head>
+
+        <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
                 <div className="max-w-3xl mx-auto">
 
                     <div className="overflow-x-auto">
@@ -57,7 +63,7 @@ const Page: NextPageWithLayout = () => {
                         </div>
                     </section>
                 </div>
-            </main>
+            </main></>
 }
 
 export default Page

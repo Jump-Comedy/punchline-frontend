@@ -7,6 +7,7 @@ import ReactPaginate from "react-paginate";
 import {NextPageWithLayout} from "../../../_app";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {useRouter} from "next/router";
+import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
 
@@ -24,7 +25,11 @@ const Page: NextPageWithLayout = () => {
 
 
     if (!pageCount || !customers || customers.length === 0) return <></>
-    return <div className="overflow-x-auto">
+    return <>
+        <Head>
+            <title>Customer List</title>
+        </Head>
+        <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
@@ -44,7 +49,7 @@ const Page: NextPageWithLayout = () => {
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-    </div>
+    </div></>
 }
 
 export default Page
