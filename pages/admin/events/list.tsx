@@ -61,7 +61,7 @@ const Page: NextPageWithLayout = () => {
                         </div>
                     </td>
                     <td>
-                        <Link href={`/admin/events/edit/${p.id}`}>Edit</Link>
+                        <Link className={"btn-link btn"} href={`/admin/events/edit/${p.id}`}>Edit</Link>
                     </td>
                     <td>
 
@@ -73,7 +73,7 @@ const Page: NextPageWithLayout = () => {
                             </ul></div>}
                     </td>
                     <td>
-                        <Link href={"#"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link>
+                        <Link href={"#"} className={"btn btn-error"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link>
                     </td>
                 </tr>
                 ))}
