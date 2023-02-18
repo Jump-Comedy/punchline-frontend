@@ -7,6 +7,8 @@ import {useMedusa} from "../../../hooks/medusa";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {EventValues, EventFormFields, multiplyAmountsBy100} from "../../../components/forms/event-form-fields";
+import {router} from "next/client";
+import {useRouter} from "next/router";
 
 
 const initialValues: EventValues = {
@@ -25,6 +27,7 @@ const Page: NextPageWithLayout = () => {
     const [addEvent] = useAddEventMutation();
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa();
+    const router = useRouter()
 
     const createEvent = async (values: EventValues) => {
         try {
@@ -32,8 +35,11 @@ const Page: NextPageWithLayout = () => {
             if (imageResult.uploads && imageResult.uploads.length !== 0) {
                 values.thumbnail = imageResult.uploads[0].url;
             }
-            await addEvent(multiplyAmountsBy100(values)).unwrap()
-            dispatch(addSuccess("Event successfully created"))
+            const event = await addEvent(multiplyAmountsBy100(values)).unwrap()
+            router.push(`/admin/events/edit/${event.id}`).then(() => {
+                dispatch(addSuccess("Event successfully created"))
+            })
+
         } catch (e: any) {
             dispatch(addError(e.data.error))
         }

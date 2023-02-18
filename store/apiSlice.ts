@@ -18,6 +18,7 @@ import {PaginationInput} from "../hooks/pagination";
 import {productTransformer, ProductWrapper} from "../transformers/getProduct";
 import {productsTransformer} from "../transformers/getProducts";
 import {CreateAccountValues} from "../components/resume-stripe-payment-account-button";
+import {EventValues} from "../components/forms/event-form-fields";
 
 
 // Define our single API slice object
@@ -161,7 +162,7 @@ export const apiSlice = createApi({
             }),
             invalidatesTags: ['Venue']
         }),
-        addEvent: builder.mutation({
+        addEvent: builder.mutation<Product, EventValues>({
             query: eventInfo => ({
                 url: '/store/event',
                 method: 'POST',
