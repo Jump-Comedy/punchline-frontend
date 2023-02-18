@@ -89,10 +89,10 @@ export const apiSlice = createApi({
             }),
         }),
         getCustomers: builder.query<PaginatedList<Customer>, PaginationInput>({
-            query: (input) => `/admin/customers?expand=orders&limit=${input.limit}&offset=${input.offset}`,
-            transformResponse: (response: { customers: [] } & PaginationContext ) => ({
+            query: (input) => `/admin/c/customers/current-user?limit=${input.limit}&offset=${input.offset}`,
+            transformResponse: (response: { items: [] } & PaginationContext ) => ({
                 ...response,
-                items: response.customers
+                items: response.items
             }),
         }),
         getProductSalesSummary: builder.query<PaginatedList<any>, PaginationInput>({
