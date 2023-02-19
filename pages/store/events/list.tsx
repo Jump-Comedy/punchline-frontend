@@ -1,36 +1,30 @@
 import StoreLayout from "../../../components/layout/store-layout";
-import {useLazyGetProductsQuery} from "../../../store/apiSlice";
 import {MoneyAmount, ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../../../utils/date";
 import {formatMoneyAmount} from "../../../utils/price";
 import StockIndicator from "../../../components/stock-indicator";
 import {isProductInStock} from "../../../utils/cart";
-import {ReactElement, useEffect, useState} from "react";
+import React, {ReactElement, useEffect, useState} from "react";
 import {ProductWrapper} from "../../../transformers/getProduct";
-import React from "react";
 import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
+import {productsTransformer} from "../../../transformers/getProducts";
 
-const Page: NextPageWithLayout = () => {
+const Page: NextPageWithLayout<{productWrappers: ProductWrapper[]}> = (props) => {
 
-    const [getProducts] = useLazyGetProductsQuery()
     const [products, setProducts] = useState<ProductWrapper[]>()
 
     useEffect(() => {
-        const load = async () => {
-            const products = await getProducts()
-            setProducts(products.data)
-        }
-        load()
-    }, [getProducts])
+        setProducts(props.productWrappers)
+    }, [])
 
     const firstVariant = (variants: ProductVariant[]): ProductVariant | undefined => {
         return variants && variants.length !== 0 ? variants[0] : undefined
     }
-
     return <>
         <Head>
             <title>My Comedy Tickets: Made by Comedians for Comedy Lovers</title>
+            <meta name="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Comedy tickets at low prices with profits going directly to the performers. "/>
         </Head>
         <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
@@ -71,4 +65,15 @@ export default Page
 Page.getLayout = function getLayout(page: ReactElement) {
     return <StoreLayout><div className="bg-white">
         <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">{page}</div></div></StoreLayout>
+}
+
+export async function getStaticProps() {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/products`, {
+        credentials: 'include',
+        headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
+    })
+    const productWrappers: ProductWrapper[] = productsTransformer(await res.json())
+    return {
+        props: { productWrappers },
+    }
 }
