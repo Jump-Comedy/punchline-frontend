@@ -7,7 +7,6 @@ import {useMedusa} from "../../../hooks/medusa";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {EventValues, EventFormFields, multiplyAmountsBy100} from "../../../components/forms/event-form-fields";
-import {router} from "next/client";
 import {useRouter} from "next/router";
 import Head from "next/head";
 

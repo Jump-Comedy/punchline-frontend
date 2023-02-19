@@ -6,6 +6,7 @@ import {useGetCurrenciesQuery, useGetStoresQuery, useGetVenueArrangementsQuery} 
 import {useEffect, useState} from "react";
 import {FileInput} from "./file-input";
 import {Form, Formik} from "formik";
+import {isDisplayShowtime, toShowtime} from "../../utils/date";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -51,7 +52,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
     const [storeId, setStoreId] = useState<string>("");
-    const [currencyCode, setCurrencyCode] = useState<string>();
     const [numVariants, setNumVariants] = useState(initialValues.shows.length);
 
     useEffect(() => {
@@ -62,7 +62,15 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             setStoreId(stores[0]?.id)
         }
 
-    }, [venueArrangements, currencies, stores, venueArrangementId, currencyCode, storeId])
+    }, [venueArrangements, currencies, stores, venueArrangementId, storeId])
+
+    const dateTimeChanged = (value: string, index: number) => {
+        const v = initialValues.shows[index].title.trim()
+        if (v === "" || isDisplayShowtime(v)) {
+            initialValues.shows[index].title = toShowtime(value)
+        }
+        initialValues.shows[index].startDateTime = value
+    }
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
@@ -122,13 +130,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     <div key={i} className="mb-6">
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
-                                <TextInput label={`Show ${i + 1} Time`} name={`shows[${i}].startDateTime`} type="text"
+                                <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, i)} label={`Show ${i + 1} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
                                            className="input input-bordered w-full max-w-xs"/>
                             </div>
                         </div>
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
-                                <TextInput label={`Show ${i + 1} Title`} name={`shows[${i}].title`} type="text"
+                                <TextInput label={`Show ${i + 1} Title (for additional info about each show, default to showtime)`} name={`shows[${i}].title`} type="text"
                                            className="input input-bordered w-full max-w-xs"/>
                             </div>
                         </div>
