@@ -24,7 +24,7 @@ const Page: NextPageWithLayout<{productWrappers: ProductWrapper[]}> = (props) =>
     return <>
         <Head>
             <title>My Comedy Tickets: Made by Comedians for Comedy Lovers</title>
-            <meta name="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
+            <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Comedy tickets at low prices with profits going directly to the performers. "/>
         </Head>
         <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">

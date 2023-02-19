@@ -75,7 +75,7 @@ const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
         <>
             <Head>
                 <title>{product.title}: {product.description}</title>
-                <meta name="og:image" content={product.thumbnail}/>
+                <meta property="og:image" content={product.thumbnail}/>
                 <meta name="description" content={product.description}/>
             </Head>
             {product && variants && variants.length !== 0 && <div className="bg-white">
