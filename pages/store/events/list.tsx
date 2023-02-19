@@ -32,7 +32,7 @@ const Page: NextPageWithLayout<{productWrappers: ProductWrapper[]}> = (props) =>
                         <React.Fragment key={product.id}>{variants.length !== 0 && <div
                             className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
                         >
-                            <div className="aspect-w-3 aspect-h-4 bg-gray-200 group-hover:opacity-75 sm:aspect-none">
+                            <div className="aspect-w-3 aspect-h-4 bg-gray-200 sm:aspect-none">
                                 {product.thumbnail && <img
                                     src={product.thumbnail}
                                     alt={product.title}
