@@ -1,21 +1,19 @@
-import {ReactElement, useEffect, useState} from 'react'
-import { RadioGroup } from '@headlessui/react'
-import { useRouter } from 'next/router'
+import React, {ReactElement, useEffect, useState} from 'react'
+import {RadioGroup} from '@headlessui/react'
+import {useRouter} from 'next/router'
 
 import StoreLayout from "../../../../components/layout/store-layout";
-import {useLazyGetProductQuery} from "../../../../store/apiSlice";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
 import {ProductOption, ProductVariant} from "@medusajs/medusa";
-import {toShowtime} from "../../../../utils/date";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
 import {isVariantInStock} from "../../../../utils/cart";
 import StockIndicator from "../../../../components/stock-indicator";
-import {isProductWrapper} from "../../../../guards/isProductWrapper";
 import {NextPageWithLayout} from "../../../_app";
 import {VariantInfo} from "../../../../components/variant-info";
 import Head from "next/head";
+import {productTransformer, ProductWrapper} from "../../../../transformers/getProduct";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -30,11 +28,9 @@ function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
     }
 }
 
-const Page: NextPageWithLayout = () => {
+const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
 
     const router = useRouter()
-    const { productId } = router.query
-    const [getProduct] = useLazyGetProductQuery()
     const [product, setProduct] = useState<any>(undefined);
     const [variants, setVariants] = useState<ProductVariant[]>([])
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
@@ -67,26 +63,19 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect( () => {
-        if (productId) {
-            const load = async () => {
-                const result = (await getProduct(productId as string)).data
-                if (isProductWrapper(result)) {
-                    setProduct(result.original)
-                    setVariants(result.variants)
-                    if (result.variants.length !== 0) {
-                        setSelectedVariantId(result.variants[0].id as string)
-                    }
-                    setShowAddToBag(firstVariantCanBeAddedToCart(result.variants))
-                }
-            }
-            load()
+        setProduct(wrapper.original)
+        setVariants(wrapper.variants)
+        if (wrapper.variants.length !== 0) {
+            setSelectedVariantId(wrapper.variants[0].id as string)
         }
-    }, [productId, getProduct])
+        setShowAddToBag(firstVariantCanBeAddedToCart(wrapper.variants))
+    }, [])
     if (product === undefined) return <></>;
     return (
         <>
             <Head>
                 <title>{product.title}: {product.description}</title>
+                <meta name="og:image" content={product.thumbnail}/>
                 <meta name="description" content={product.description}/>
             </Head>
             {product && variants && variants.length !== 0 && <div className="bg-white">
@@ -204,4 +193,30 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return <StoreLayout>{page}</StoreLayout>
+}
+
+export async function getStaticPaths() {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/latest-event-ids`, {
+        credentials: 'include',
+        headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}` }
+    })
+    const ids = await res.json()
+    const shape = ids.map( (s: string) => { return {params: {productId: s} }})
+    return {
+        paths: shape,
+        fallback: false, // can also be true or 'blocking'
+    }
+}
+
+
+export async function getStaticProps(context: any) {
+    const url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events/${context.params.productId}`;
+    const res = await fetch(url, {
+        credentials: 'include',
+        headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
+    })
+    const wrapper = productTransformer(await res.json())
+    return {
+        props: { ...wrapper },
+    }
 }
