@@ -208,9 +208,16 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
+        resetCustomerStripe: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/customers/reset-stripe`,
+                method: 'POST',
+                body: payload
+            }),
+        }),
     })
 })
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
