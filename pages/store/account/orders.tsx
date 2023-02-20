@@ -12,7 +12,7 @@ import {formatAmount} from "../../../utils/price";
 const Page: NextPageWithLayout = () => {
 
     const {customer} = useStoreUser()
-    const [getOrdersByCustomerId] = useLazyGetOrdersByCustomerIdQuery()
+    const [getOrdersByCustomerId, result] = useLazyGetOrdersByCustomerIdQuery()
     const [orders, setOrders] = useState<Partial<Order>[]>();
 
     const loadItems = async (input: PaginationInput) => {
@@ -24,9 +24,12 @@ const Page: NextPageWithLayout = () => {
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems, dependencies: [customer]})
 
-    if (!pageCount || !orders || orders.length === 0) return <></>
+    if (!orders || result.isLoading) return <></>
 
-    return <><div className="overflow-x-auto">
+    return <>
+        {!result.isLoading && orders.length === 0 && <p>No orders yet.</p>}
+        {!result.isLoading && orders.length !== 0 && <>
+        <div className="overflow-x-auto">
             <table className="table w-full">
                 <thead>
                 <tr>
@@ -51,7 +54,9 @@ const Page: NextPageWithLayout = () => {
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-    </div> </>
+    </div>
+    </>}
+    </>
 }
 
 export default Page

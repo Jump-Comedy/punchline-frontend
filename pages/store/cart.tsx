@@ -226,7 +226,7 @@ const Page: NextPageWithLayout = () => {
 
                         <div className="mt-4">
                             <label htmlFor="email-address" className="block text-sm font-medium text-gray-700">
-                                Email address
+                                Guest Checkout with Email Address
                             </label>
                             <div className="mt-1">
                                 <input
