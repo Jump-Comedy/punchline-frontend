@@ -6,6 +6,7 @@ import OrderList from "../../../../../components/order-list";
 import AdminLayout from "../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../_app";
 import Head from "next/head";
+import {PaginationInput, usePagination} from "../../../../../hooks/pagination";
 
 
 const Page: NextPageWithLayout = () => {
@@ -14,21 +15,21 @@ const Page: NextPageWithLayout = () => {
     const [getOrdersByCustomerId] = useLazyGetOrdersByCustomerIdQuery()
     const [orders, setOrders] = useState<Order[]>();
 
-    useEffect(() => {
-        if (customerId) {
-            const load = async () => {
-                const result = await getOrdersByCustomerId(customerId as string)
-                setOrders(result.data?.items)
-            }
-            load()
-        }
-    }, [customerId, getOrdersByCustomerId])
-    if (!orders || orders.length === 0) return <></>;
+    const loadItems = async (input: PaginationInput) => {
+        if (!customerId) return;
+        const result = await getOrdersByCustomerId( {input, customerId: customerId as string} )
+        setOrders(result.data?.items)
+        initialize(result.data?.count as number)
+    }
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems, dependencies: [customerId]})
+
+    if (!pageCount || !orders || orders.length === 0) return <></>
     return <>
         <Head>
             <title>Orders for Customer</title>
         </Head>
-        <OrderList orders={orders}/></>
+        <OrderList orders={orders}/>
+    </>
 }
 
 export default Page

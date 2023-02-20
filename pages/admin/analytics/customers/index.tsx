@@ -1,5 +1,4 @@
 import {useLazyGetCustomersQuery} from "../../../../store/apiSlice";
-import Link from "next/link";
 import {PaginationInput, usePagination} from "../../../../hooks/pagination";
 import {ReactElement, useState} from "react";
 import {Customer} from "@medusajs/medusa";

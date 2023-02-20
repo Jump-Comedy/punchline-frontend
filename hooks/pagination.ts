@@ -13,7 +13,7 @@ export const defaultPaginationInput: PaginationInput = {
 type UsePaginationProps = {
     itemsPerPage?: number
     loadItems: Function
-    dependencies: any[]
+    dependencies?: any[]
 }
 export function usePagination({itemsPerPage = defaultPaginationInput.limit, loadItems, dependencies = []}: UsePaginationProps) {
     const [pageCount, setPageCount] = useState(0)
