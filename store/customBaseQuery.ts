@@ -9,8 +9,6 @@ const baseQuery = fetchBaseQuery({
         const adminUser = (getState() as AppState).user.admin
         if (adminUser) {
             headers.set('Authorization', `Bearer ${adminUser.api_token}`)
-        } else if (endpoint === "getOrdersByCustomerId") {
-            headers.set('Authorization', `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`)
         }
         return headers
     },

@@ -1,10 +1,13 @@
-import {ReactElement, useEffect, useState} from 'react'
+import {ReactElement, useState} from 'react'
 import {Order} from "@medusajs/medusa";
 import {useLazyGetOrdersByCustomerIdQuery} from "../../../store/apiSlice";
-import OrderList from "../../../components/order-list";
 import {useStoreUser} from "../../../hooks/store-user";
 import {NextPageWithLayout} from "../../_app";
 import StoreLayout from "../../../components/layout/store-layout";
+import {PaginationInput, usePagination} from "../../../hooks/pagination";
+import ReactPaginate from "react-paginate";
+import {formatDate} from "../../../utils/date";
+import {formatAmount} from "../../../utils/price";
 
 const Page: NextPageWithLayout = () => {
 
@@ -12,16 +15,43 @@ const Page: NextPageWithLayout = () => {
     const [getOrdersByCustomerId] = useLazyGetOrdersByCustomerIdQuery()
     const [orders, setOrders] = useState<Partial<Order>[]>();
 
-    useEffect(() => {
-        if (customer) {
-            const load = async () => {
-                const result = await getOrdersByCustomerId(customer.id)
-                setOrders(result.data?.items)
-            }
-            load()
-        }
-    }, [customer, getOrdersByCustomerId])
-    return <OrderList orders={orders}/>
+    const loadItems = async (input: PaginationInput) => {
+        if (!customer) return;
+        const result = await getOrdersByCustomerId( {input, customerId: customer?.id as string} )
+        setOrders(result.data?.items)
+        initialize(result.data?.count as number)
+    }
+
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems, dependencies: [customer]})
+
+    if (!pageCount || !orders || orders.length === 0) return <></>
+
+    return <><div className="overflow-x-auto">
+            <table className="table w-full">
+                <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Date Ordered</th>
+                    <th>Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                {orders.map((item: any) => <tr key={item.id}>
+                    <td>{item.display_id}</td>
+                    <td>{formatDate(item.created_at)}</td>
+                    <td>{formatAmount(item.currency_code, item.total)}</td>
+                </tr>)}
+                </tbody>
+            </table>
+    </div>
+        <br/>
+    <div>
+        <ReactPaginate
+            onPageChange={handlePageChange}
+            pageRangeDisplayed={5}
+            pageCount={pageCount}
+        />
+    </div> </>
 }
 
 export default Page

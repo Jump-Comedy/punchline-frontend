@@ -13,8 +13,9 @@ export const defaultPaginationInput: PaginationInput = {
 type UsePaginationProps = {
     itemsPerPage?: number
     loadItems: Function
+    dependencies: any[]
 }
-export function usePagination({itemsPerPage = defaultPaginationInput.limit, loadItems}: UsePaginationProps) {
+export function usePagination({itemsPerPage = defaultPaginationInput.limit, loadItems, dependencies = []}: UsePaginationProps) {
     const [pageCount, setPageCount] = useState(0)
     const [totalItemCount, setTotalItemCount] = useState(0)
     const [paginationParams, setPaginationParams] = useState(defaultPaginationInput)
@@ -25,7 +26,7 @@ export function usePagination({itemsPerPage = defaultPaginationInput.limit, load
 
     useEffect(() => {
         loadItems(paginationParams)
-    }, [paginationParams])
+    }, [paginationParams].concat(dependencies))
 
     const initialize = (totalItemCount: number) => {
         setTotalItemCount(totalItemCount)
