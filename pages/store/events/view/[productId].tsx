@@ -14,6 +14,7 @@ import {NextPageWithLayout} from "../../../_app";
 import {VariantInfo} from "../../../../components/variant-info";
 import Head from "next/head";
 import {productTransformer, ProductWrapper} from "../../../../transformers/getProduct";
+import {toastOptions} from "../../../../utils/toast-options";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -56,9 +57,9 @@ const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
         };
         const result = await dispatch(addLineItemToCart(lineItem));
         if (!result.payload) {
-            toast.warning('Could not add to cart.', {position: "bottom-center"});
+            toast.warning('Could not add to cart.', toastOptions);
         } else {
-            toast(<AddToCartMessage/>, {type: "success", position: "top-center"});
+            toast(<AddToCartMessage/>, toastOptions);
         }
     }
 
