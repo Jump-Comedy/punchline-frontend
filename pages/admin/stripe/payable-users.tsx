@@ -9,6 +9,7 @@ import {Form, Formik} from "formik";
 import {isPaymentAccount, PaymentAccount} from "../../../models/models";
 import {toast, ToastContainer} from 'react-toastify';
 import Head from "next/head";
+import {toastOptions} from "../../../utils/toast-options";
 
 const Page: NextPageWithLayout = () => {
     const {data: users = [], isLoading} = useGetPayableUsersQuery()
@@ -32,9 +33,9 @@ const Page: NextPageWithLayout = () => {
         const payload = {amount, userId: user.id, accountId}
         try {
             const result = await createTransfer(payload)
-            toast.success(`Successfully paid ${user.email}`, {position: "top-center"});
+            toast.success(`Successfully paid ${user.email}`, toastOptions);
         } catch(e) {
-            toast.warning(`Problem paying ${user.email}:  ${e}`, {position: "top-center", closeButton: true, autoClose: false})
+            toast.warning(`Problem paying ${user.email}:  ${e}`, toastOptions)
         }
     }
 
