@@ -28,6 +28,7 @@ import {INITIATED_AUTH_FROM_PATH} from "../../models/models";
 import {useMedusa} from "../../hooks/medusa";
 import {NextPageWithLayout} from "../_app";
 import {toastOptions} from "../../utils/toast-options";
+import {BeatLoader} from "react-spinners";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
 const Page: NextPageWithLayout = () => {
@@ -39,6 +40,7 @@ const Page: NextPageWithLayout = () => {
     const [clientSecret, setClientSecret] = useState<string>()
     const [email, setEmail] = useState<string>()
     const [emailReadOnly, setEmailReadOnly] = useState(false)
+    const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
     const cart = useSelector(selectCartState);
     const cartId = useSelector(selectCartId);
     const {loggedIn, email: customerEmail} = useStoreUser()
@@ -111,14 +113,17 @@ const Page: NextPageWithLayout = () => {
     }
 
     const showStripeForm = async () => {
+        setLoadingPaymentSection(true)
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
             medusa.carts.setPaymentSession(cart.id as string, {
                 provider_id: 'stripe'
             }).then(async ({cart}) => {
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 await dispatch(replaceCart(cart))
+                setLoadingPaymentSection(false)
             }).catch((e) => {
                 dispatch(addError("Could not set payment session after one was found. " + e))
+                setLoadingPaymentSection(false)
             })
             return;
         }
@@ -128,6 +133,7 @@ const Page: NextPageWithLayout = () => {
                 const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'stripe');
                 if (!isStripeAvailable) {
                     dispatch(addError("Payment provider not available."))
+                    setLoadingPaymentSection(false)
                     return;
                 }
                 //select stripe payment session
@@ -136,11 +142,14 @@ const Page: NextPageWithLayout = () => {
                 }).then(({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
+                    setLoadingPaymentSection(false)
                 }).catch((e: any) => {
                     dispatch(addError("Could not set payment session after one was created. " + e.toString()))
+                    setLoadingPaymentSection(false)
                 })
             }).catch((e: any) => {
             dispatch(addError("Could not create a payment session. " + e.toString()))
+            setLoadingPaymentSection(false)
         })
     }
 
@@ -222,7 +231,7 @@ const Page: NextPageWithLayout = () => {
                 </div>
                 <div>
                     <div>
-                        <h2 className="text-lg font-medium text-gray-900">Contact information</h2>
+                        <h2 className="text-lg font-medium text-gray-900">Checkout</h2>
 
                         <div className="mt-4">
                             <label htmlFor="email-address" className="block text-sm font-medium text-gray-700">
@@ -262,6 +271,9 @@ const Page: NextPageWithLayout = () => {
                             </button>}
                         </div>
                     </div>
+                    {loadingPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
+                        <BeatLoader color="#c41141"/>
+                    </div>}
 
                     {/* Payment */}
                     {showPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
