@@ -1,13 +1,14 @@
-import {CardElement, useElements, useStripe} from '@stripe/react-stripe-js';
+import {CardElement, PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {useEffect, useState} from "react";
 import {useRouter} from "next/router";
 import {useSelector} from "react-redux";
-import {StripeCardElement} from "@stripe/stripe-js";
+import {StripeCardElement, StripeElements} from "@stripe/stripe-js";
 import {addError} from "../store/messages-slice";
 import {BeatLoader} from "react-spinners";
-import { ToastContainer, toast } from 'react-toastify';
+import {ToastContainer, toast} from 'react-toastify';
+import {useFeatureFlag} from "../hooks/feature-flag";
 
 type FormProps = {
     clientSecret: string;
@@ -20,6 +21,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
     const dispatch = useAppDispatch();
     const cart = useSelector(selectCartState)
     const router = useRouter()
+    const {flagValue: enableThirdPartyPayments} = useFeatureFlag("third_party_payments")
     const [submittingPayment, setSubmittingPayment] = useState(false);
 
     useEffect(() => {
@@ -34,14 +36,28 @@ export default function Form({clientSecret, total, email}: FormProps) {
         }
         try {
             setSubmittingPayment(true)
-            const result = await stripe?.confirmCardPayment(clientSecret, {
-                payment_method: {
-                    card: elements?.getElement(CardElement) as StripeCardElement,
-                    billing_details: {
-                        email: email
+            let result
+            if (enableThirdPartyPayments) {
+                result = await stripe?.confirmPayment({
+                    elements: elements as StripeElements, confirmParams: {
+                        payment_method_data: {
+                            billing_details: {
+                                email: email
+                            }
+                        }
+                    }, redirect: 'if_required'
+                })
+            } else {
+                result = await stripe?.confirmCardPayment(clientSecret, {
+                    payment_method: {
+                        card: elements?.getElement(CardElement) as StripeCardElement,
+                        billing_details: {
+                            email: email
+                        }
                     }
-                }
-            })
+                })
+            }
+
             if (result?.error) {
                 dispatch(addError(result.error.message))
                 setSubmittingPayment(false)
@@ -51,17 +67,18 @@ export default function Form({clientSecret, total, email}: FormProps) {
             const cartId = cart.id;
             await dispatch(completeCart())
             router.push(`/store/order/complete/${cartId}`)
-        } catch(e) {
-            toast.error("There was a problem with your payment " + e, {position: "bottom-center", })
+        } catch (e) {
+            toast.error("There was a problem with your payment " + e, {position: "bottom-center",})
         }
         setSubmittingPayment(false)
-
     }
-    if (!elements) return <></>
+
+    if (!elements || enableThirdPartyPayments === undefined) return <></>
     return (
         <>
-            <ToastContainer />
-            <CardElement id={"paymentElement"} />
+            <ToastContainer/>
+            {enableThirdPartyPayments && <PaymentElement id={"paymentElement"}/>}
+            {!enableThirdPartyPayments && <CardElement id={"paymentElement"} />}
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
                 {!submittingPayment && <button
                     form={"payment-form"}
@@ -70,7 +87,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
                 >
                     Pay {total}
                 </button>}
-                {submittingPayment && <BeatLoader color="#c41141" />}
+                {submittingPayment && <BeatLoader color="#c41141"/>}
             </div>
         </>
     );
