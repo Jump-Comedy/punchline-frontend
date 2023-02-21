@@ -9,6 +9,7 @@ import {useRouter} from "next/router";
 import Head from "next/head";
 import {useAppDispatch} from "../../../../store/store";
 import {addSuccess} from "../../../../store/messages-slice";
+import {useAdminUser} from "../../../../hooks/admin-user";
 
 const Page: NextPageWithLayout = () => {
 
@@ -17,6 +18,7 @@ const Page: NextPageWithLayout = () => {
     const [resetCustomerStripe] = useResetCustomerStripeMutation()
     const router = useRouter()
     const dispatch = useAppDispatch()
+    const {hasAdminRole} = useAdminUser()
 
     const loadItems = async (input: PaginationInput) => {
         const data = (await getCustomers(input)).data
@@ -43,14 +45,14 @@ const Page: NextPageWithLayout = () => {
             <thead>
             <tr>
                 <th>Email</th>
-                <th>Reset Stripe</th>
+                {hasAdminRole() && <th>Reset Stripe</th>}
                 <th># of Orders</th>
             </tr>
             </thead>
             <tbody>
             {customers.map((item: any) => <tr key={item.id}>
                 <td>{item.email}</td>
-                <td><button onClick={e => resetCustomerStripeHandler(item.id)} className="btn btn-link">Reset</button></td>
+                {hasAdminRole() && <td><button onClick={e => resetCustomerStripeHandler(item.id)} className="btn btn-link">Reset</button></td>}
                 <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.id}`)} className="btn btn-link">{item.orders.length}</button></td>
             </tr>)}
             </tbody>
