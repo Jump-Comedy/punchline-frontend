@@ -23,6 +23,7 @@ const commonNav: NavItem[] = [
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false },
     { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false },
+    { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false },
 
 ]
 

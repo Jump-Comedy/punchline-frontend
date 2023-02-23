@@ -73,3 +73,14 @@ export interface AccountLink {
     created: number
     expires_at: number
 }
+
+export type ProductPaymentInfo = {
+    transferAmount: number
+    salesAmount: number
+}
+
+export function isProductPaymentInfo(obj: any): obj is ProductPaymentInfo {
+    return obj !== undefined &&
+        (obj as ProductPaymentInfo).salesAmount !== undefined &&
+        (obj as ProductPaymentInfo).transferAmount !== undefined;
+}
