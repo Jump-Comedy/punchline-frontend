@@ -125,12 +125,19 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
+            <div className={"mb-6"}>
+                <a href={"#"} onClick={(e) => {
+                    e.preventDefault();
+                    props.values.shows.unshift(emptyShow);
+                    setNumVariants(e => e + 1)
+                }}>Add Showtime</a>
+            </div>
             {[...Array(numVariants)].map((elem, i) => (
                 <div key={i} className={"bg-amber-200 mb-6 p-6"}>
                     <div key={i} className="mb-6">
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
-                                <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, i)} label={`Show ${i + 1} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
+                                <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, i)} label={`Show ${numVariants - i} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
                                            className="input input-bordered w-full max-w-xs"/>
                             </div>
                         </div>
@@ -169,13 +176,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     </div>
                 </div>
             ))}
-            <div className={"mb-6"}>
-                <a href={"#"} onClick={(e) => {
-                    e.preventDefault();
-                    props.values.shows.push(emptyShow);
-                    setNumVariants(e => e + 1)
-                }}>Add Showtime</a>
-            </div>
             <div className="mb-6">
                 <button className="btn btn-active" type="submit">{submitButtonText}</button>
             </div>
