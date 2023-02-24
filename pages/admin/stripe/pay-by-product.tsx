@@ -13,6 +13,7 @@ import {isProductPaymentInfo, ProductPaymentInfo} from "../../../models/models";
 import {Form, Formik} from "formik";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
+import {BeatLoader} from "react-spinners";
 
 type CashOutValues = {
     productId: string
@@ -22,9 +23,12 @@ const Page: NextPageWithLayout = () => {
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
     const [productPaymentInfo, setProductPaymentInfo] = useState<ProductPaymentInfo>()
-    const [getPaymentInfoByProductId, getPaymentInfoByProductIdStatus] = useLazyGetPaymentInfoByProductIdQuery()
+    const [getPaymentInfoByProductId] = useLazyGetPaymentInfoByProductIdQuery()
     const [cashOutAmount, setCashOutAmount] = useState(0)
     const [cashOut] = useCashOutMutation()
+    const [retrieveLoading, setRetrieveLoading] = useState(false)
+    const [cashOutLoading, setCashOutLoading] = useState(false)
+
     const dispatch = useAppDispatch()
     useEffect(() => {
         const load = async () => {
@@ -35,7 +39,10 @@ const Page: NextPageWithLayout = () => {
     }, [getProducts])
 
     const retrievePaymentInfo = async (values: CashOutValues) => {
+        if (values.productId === 'Select an Event') return;
+        setRetrieveLoading(true)
         const info = await getPaymentInfoByProductId(values.productId)
+        setRetrieveLoading(false)
         if (info.isSuccess && isProductPaymentInfo(info.data)) {
             setProductPaymentInfo(info.data)
             setCashOutAmount(info.data.salesAmount - info.data.transferAmount)
@@ -48,9 +55,13 @@ const Page: NextPageWithLayout = () => {
         if (!productPaymentInfo) return
         values.amount = cashOutAmount
         try {
+            setCashOutLoading(true)
             await cashOut(values).unwrap()
+            setCashOutLoading(false)
+            setProductPaymentInfo(undefined)
             dispatch(addSuccess("Successfully cashed out"))
         } catch(e: any) {
+            setCashOutLoading(false)
             dispatch(addError(e.data.error))
         }
 
@@ -75,9 +86,9 @@ const Page: NextPageWithLayout = () => {
             </div>
         </div>
 
-        {getPaymentInfoByProductIdStatus.isLoading && <div>Loading...</div>}
+        <div className="mb-6">{retrieveLoading && <BeatLoader color="#c41141"/>}</div>
 
-        {productPaymentInfo &&
+        {!retrieveLoading && productPaymentInfo &&
             <><div className="mb-6">
                 <div className="stats shadow">
                     <div className="stat">
@@ -91,9 +102,8 @@ const Page: NextPageWithLayout = () => {
                 </div>
             </div>
             <div className="mb-6">
-
-                {cashOutAmount !== 0 && <button className="btn" onClick={() => cashOutHandler(props.values)} type={"button"}>Cash Out ${cashOutAmount/100}</button>}
-
+                {!cashOutLoading && cashOutAmount !== 0 && <button className="btn" onClick={() => cashOutHandler(props.values)} type={"button"}>Cash Out ${cashOutAmount/100}</button>}
+                {cashOutLoading && <button className="btn btn-disabled" type={"button"}>Cash Out ${cashOutAmount/100}</button>}
                 {cashOutAmount == 0 && <p>There is nothing to cash out.</p>}
             </div></>}</Form>}
     </Formik>
