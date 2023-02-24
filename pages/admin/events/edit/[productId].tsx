@@ -71,11 +71,11 @@ const Page: NextPageWithLayout = () => {
     }, [productId])
 
     if (!initialValues) return <>Loading...</>
-    return <>
+    return <div className={"prose"}>
         <Head>
             <title>Edit Event</title>
         </Head>
-        <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></>
+        <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></div>
 }
 
 export default Page
