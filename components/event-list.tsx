@@ -1,0 +1,49 @@
+import React from "react";
+import {toShowtime} from "../utils/date";
+import {formatMoneyAmount} from "../utils/price";
+import {MoneyAmount, ProductVariant} from "@medusajs/medusa";
+import StockIndicator from "./stock-indicator";
+import {isProductInStock} from "../utils/cart";
+import {ProductWrapper} from "../transformers/getProduct";
+
+type EventListProps = {
+    products: ProductWrapper[]
+}
+export function EventList({products}: EventListProps) {
+
+    const firstVariant = (variants: ProductVariant[]): ProductVariant | undefined => {
+        return variants && variants.length !== 0 ? variants[0] : undefined
+    }
+
+    return <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+        {products && products.map(({original: product, variants}) => (
+            <React.Fragment key={product.id}>{variants.length !== 0 && <div
+                className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
+            >
+                <div className="aspect-w-3 aspect-h-4 bg-gray-200 sm:aspect-none">
+                    {product.thumbnail && <img
+                        src={product.thumbnail}
+                        alt={product.title}
+                        className="w-full h-full object-center object-cover sm:w-full sm:h-full"
+                    />}
+                </div>
+                <div className="flex-1 p-4 space-y-2 flex flex-col">
+                    <h3 className="text-sm font-medium text-gray-900">
+                        <a href={`/store/events/view/${product.id}`}>
+                            <span aria-hidden="true" className="absolute inset-0" />
+                            {product.title}
+                        </a>
+                    </h3>
+                    <p className="text-sm text-gray-500">{product.description}</p>
+                    <div className="flex-1 flex flex-col justify-end">
+                        {variants.map(v => (
+                            <p key={v.id} className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
+                        ))}
+                        <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(variants)?.prices[0] as MoneyAmount)}</p>
+                    </div>
+                    <StockIndicator inStock={isProductInStock(product)}/>
+                </div>
+            </div>}</React.Fragment>
+        ))}
+    </div>
+}
