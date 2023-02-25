@@ -8,6 +8,7 @@ import {PaginationInput, usePagination} from "../../../hooks/pagination";
 import ReactPaginate from "react-paginate";
 import {formatDate} from "../../../utils/date";
 import {formatAmount} from "../../../utils/price";
+import Link from "next/link";
 
 const Page: NextPageWithLayout = () => {
 
@@ -40,7 +41,7 @@ const Page: NextPageWithLayout = () => {
                 </thead>
                 <tbody>
                 {orders.map((item: any) => <tr key={item.id}>
-                    <td>{item.display_id}</td>
+                    <td><Link className={"btn btn-link"} href={`/store/account/orders/${item.id}`}>{item.display_id}</Link></td>
                     <td>{formatDate(item.created_at)}</td>
                     <td>{formatAmount(item.currency_code, item.total)}</td>
                 </tr>)}
