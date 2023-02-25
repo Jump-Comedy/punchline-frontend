@@ -1,4 +1,4 @@
-import {Customer, Order, ProductVariant, Product as MedusaProduct, Store, User as MedusaUser} from "@medusajs/medusa";
+import {Customer, Order, ProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
 export interface VenueArrangement {
@@ -83,4 +83,8 @@ export function isProductPaymentInfo(obj: any): obj is ProductPaymentInfo {
     return obj !== undefined &&
         (obj as ProductPaymentInfo).salesAmount !== undefined &&
         (obj as ProductPaymentInfo).transferAmount !== undefined;
+}
+
+export type Store = MedusaStore & {
+    slug: string
 }
