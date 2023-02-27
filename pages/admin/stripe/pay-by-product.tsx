@@ -56,15 +56,12 @@ const Page: NextPageWithLayout = () => {
         values.amount = cashOutAmount
         try {
             setCashOutLoading(true)
-            setRetrieveLoading(true)
             await cashOut(values).unwrap()
             setCashOutLoading(false)
-            setRetrieveLoading(false)
             setProductPaymentInfo(undefined)
             dispatch(addSuccess("Successfully cashed out"))
         } catch(e: any) {
             setCashOutLoading(false)
-            setRetrieveLoading(false)
             dispatch(addError(e.data.error))
         }
 

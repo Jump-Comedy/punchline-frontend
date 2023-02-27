@@ -29,7 +29,6 @@ import {useMedusa} from "../../hooks/medusa";
 import {NextPageWithLayout} from "../_app";
 import {toastOptions} from "../../utils/toast-options";
 import {BeatLoader} from "react-spinners";
-import {useFeatureFlag} from "../../hooks/feature-flag";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
 const Page: NextPageWithLayout = () => {
@@ -45,7 +44,6 @@ const Page: NextPageWithLayout = () => {
     const cart = useSelector(selectCartState);
     const cartId = useSelector(selectCartId);
     const {loggedIn, email: customerEmail} = useStoreUser()
-    const {flagValue: enableDestinationCharges} = useFeatureFlag("destination_charges")
 
     useEffect(() => {
         if (loggedIn) {
@@ -54,21 +52,23 @@ const Page: NextPageWithLayout = () => {
         }
     }, [loggedIn])
 
-    const getPaymentProviderId = () => {
-        return enableDestinationCharges ? 'custom-stripe-provider' : 'stripe';
-    }
-
     const dispatch = useAppDispatch();
     const updateQuantity = async (lineItemId: string, quantity: number) => {
-        const cart = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
-        dispatch(replaceCart(cart.payload))
-        toast.success('Quantity updated', toastOptions);
+        await dispatch(updateLineItemQuantity({lineItemId, quantity}))
+        const cart = await addServiceChargeShippingMethod();
+        if (cart) {
+            dispatch(replaceCart(cart))
+            toast.success('Quantity updated', toastOptions);
+        }
     }
     const deleteLineItem = async (e: any, lineItemId: string) => {
         e.preventDefault();
-        const cart = await dispatch(deleteLineItemFromCart(lineItemId))
-        dispatch(replaceCart(cart.payload))
-        toast.success('Item removed from cart', {...toastOptions});
+        await dispatch(deleteLineItemFromCart(lineItemId))
+        const cart = await addServiceChargeShippingMethod();
+        if (cart) {
+            dispatch(replaceCart(cart))
+            toast.success('Item removed from cart', {...toastOptions});
+        }
     }
     const addServiceChargeShippingMethod = async (): Promise<Partial<Cart> | void> => {
         const shippingOptions = (await medusa.shippingOptions.listCartOptions(cartId as string)).shipping_options
@@ -109,21 +109,36 @@ const Page: NextPageWithLayout = () => {
         })
         await showStripeForm()
         setEmailReadOnly(true)
+        setShowPaymentSection(true)
     }
 
     const showStripeForm = async () => {
-        setShowPaymentSection(true)
         setLoadingPaymentSection(true)
+        if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
+            medusa.carts.setPaymentSession(cart.id as string, {
+                provider_id: 'stripe'
+            }).then(async ({cart}) => {
+                setClientSecret(cart.payment_session?.data.client_secret as string);
+                await dispatch(replaceCart(cart))
+                setLoadingPaymentSection(false)
+            }).catch((e) => {
+                dispatch(addError("Could not set payment session after one was found. " + e))
+                setLoadingPaymentSection(false)
+            })
+            return;
+        }
         medusa.carts.createPaymentSessions(cart.id as string)
             .then(({cart}) => {
-                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === getPaymentProviderId());
+                //check if stripe is selected
+                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'stripe');
                 if (!isStripeAvailable) {
                     dispatch(addError("Payment provider not available."))
                     setLoadingPaymentSection(false)
                     return;
                 }
-                medusa.carts.setPaymentSession(cart.id as string, {
-                    provider_id: getPaymentProviderId()
+                //select stripe payment session
+                medusa.carts.setPaymentSession(cart.id, {
+                    provider_id: 'stripe'
                 }).then(({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
@@ -133,9 +148,9 @@ const Page: NextPageWithLayout = () => {
                     setLoadingPaymentSection(false)
                 })
             }).catch((e: any) => {
-                dispatch(addError("Could not create a payment session. " + e.toString()))
-                setLoadingPaymentSection(false)
-            })
+            dispatch(addError("Could not create a payment session. " + e.toString()))
+            setLoadingPaymentSection(false)
+        })
     }
 
     if (!cart || cart.items?.length === 0) {
