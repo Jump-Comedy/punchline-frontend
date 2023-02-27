@@ -21,6 +21,7 @@
     "@mui/material": "^5.10.16",
     "@mui/x-date-pickers": "^5.0.9",
     "@reduxjs/toolkit": "^1.9.1",
+    "@sentry/nextjs": "^7.39.0",
     "@stripe/react-stripe-js": "^1.16.4",
     "@stripe/stripe-js": "^1.46.0",
     "@tailwindcss/aspect-ratio": "^0.4.2",
