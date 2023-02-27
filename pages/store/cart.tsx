@@ -130,7 +130,7 @@ const Page: NextPageWithLayout = () => {
         medusa.carts.createPaymentSessions(cart.id as string)
             .then(({cart}) => {
                 //check if stripe is selected
-                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'stripe');
+                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'custom-stripe-provider');
                 if (!isStripeAvailable) {
                     dispatch(addError("Payment provider not available."))
                     setLoadingPaymentSection(false)
@@ -138,7 +138,7 @@ const Page: NextPageWithLayout = () => {
                 }
                 //select stripe payment session
                 medusa.carts.setPaymentSession(cart.id, {
-                    provider_id: 'stripe'
+                    provider_id: 'custom-stripe-provider'
                 }).then(({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
