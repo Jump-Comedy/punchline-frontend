@@ -7,17 +7,21 @@ const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as s
 
 export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any) => {
     const cartId = localStorage.getItem("cartId") as string;
-    return (await medusa.carts.lineItems.create(cartId, lineItem)).cart;
+    await medusa.carts.lineItems.create(cartId, lineItem);
+    const response = await medusa.carts.retrieve(cartId);
+    return response.cart;
 })
 
 export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: any, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
-    return (await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})).cart
+    await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
+    return await thunkAPI.dispatch(fetchCart())
 })
 
 export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (lineItemId: string, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
-    return (await medusa.carts.lineItems.delete(cartId, lineItemId)).cart
+    await medusa.carts.lineItems.delete(cartId, lineItemId)
+    return await thunkAPI.dispatch(fetchCart())
 })
 
 export const completeCart = createAsyncThunk('medusa/carts/complete', async (): Promise<Cart> => {
@@ -25,9 +29,10 @@ export const completeCart = createAsyncThunk('medusa/carts/complete', async (): 
     try {
         await medusa.carts.complete(cartId)
     } catch (e) {
-        console.log("error when completing cart", e)
+        console.log("e is ", e)
     }
     localStorage.removeItem("cartId")
+
     return await createOrFetchCart();
 })
 
@@ -125,7 +130,7 @@ const cartSlice = createSlice({
 });
 
 export const selectCartState = (state: AppState): Partial<Cart> => state.cart.cart;
-export const selectCartId = (state: AppState): string | undefined => state.cart.cart?.id;
+export const selectCartId = (state: AppState): string | undefined => state.cart.cart.id;
 
 export default cartSlice.reducer
 
