@@ -10,7 +10,8 @@ import {ReactElement, ReactNode, useEffect} from "react";
 import {useRouter} from "next/router";
 import {clearMessages} from "../store/messages-slice";
 import {NextPage} from "next";
-
+import { Provider } from "react-redux";
+import { GoogleAnalytics } from "nextjs-google-analytics";
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
     getLayout?: (page: ReactElement) => ReactNode
 }
@@ -21,8 +22,10 @@ type AppPropsWithLayout = AppProps & {
 
 function App({ Component, pageProps }: AppPropsWithLayout) {
     const router = useRouter()
+
     const dispatch = useAppDispatch();
     dispatch(fetchCart())
+    const { store, props } = wrapper.useWrappedStore(pageProps);
 
     useEffect(() => {
         const handleRouteChange = () => {
@@ -32,6 +35,9 @@ function App({ Component, pageProps }: AppPropsWithLayout) {
     }, [router.events, dispatch]);
 
     const getLayout = Component.getLayout ?? ((page) => page)
-    return getLayout(<Component {...pageProps} />)
+    return <>
+        <GoogleAnalytics trackPageViews/>
+        <Provider store={store}>{getLayout(<Component {...props} />)}</Provider>
+    </>
 }
 export default wrapper.withRedux(App);
