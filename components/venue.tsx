@@ -10,7 +10,8 @@ export function Venue({venue}: VenueProps) {
             <h2 className="card-title">Venue: {venue.name}</h2>
             <p className={"whitespace-pre-line"}>{venue.address}<br/>
                 {venue.city} {venue.province}<br/>
-                {venue.postalCode}</p>
+                {venue.postalCode}<br/>
+                {venue.phone}</p>
             <div className="card-actions justify-end">
                 <a  rel="noreferrer" target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city} ${venue.province} ${venue.postalCode}`} className="btn btn-accent">Google Maps</a>
             </div>
