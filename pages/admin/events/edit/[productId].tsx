@@ -12,6 +12,7 @@ import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../co
 import {getShowtime} from "../../../../transformers/getProduct";
 import {Product} from "../../../../models/models";
 import Head from "next/head";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -35,6 +36,7 @@ const Page: NextPageWithLayout = () => {
             }
             await updateEvent({productId, product: multiplyAmountsBy100(values)}).unwrap()
             dispatch(addSuccess("Event updated"))
+            scrollToTop()
         } catch (e: any) {
             dispatch(addError(e.data.error))
         }
