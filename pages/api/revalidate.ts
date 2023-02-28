@@ -1,14 +1,23 @@
 const handler = async (req: any, res: any) => {
-    const {path, token} = req.body
+    let {paths, token} = req.body
     if (token !== process.env.ISR_REVALIDATE_TOKEN) {
         return res.status(401).json({ message: 'Invalid token' });
     }
-    try {
-        await res.revalidate(path);
-        return res.json({ revalidated: true });
-    } catch (err) {
-        return res.status(500).send(`Error revalidating ${err}`);
+    if (typeof paths === 'string') {
+        paths = [paths]
     }
+    let atLeastOneRevalidated = false
+    if (paths && paths.length !== 0) {
+        for (const p of paths) {
+            try {
+                await res.revalidate(p);
+                atLeastOneRevalidated = true
+            } catch (e) {
+                console.log(`Could not revalidate path ${p}`)
+            }
+        }
+    }
+    return res.json({ revalidated: atLeastOneRevalidated });
 }
 
 export default handler
