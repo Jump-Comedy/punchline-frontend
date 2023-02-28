@@ -4,11 +4,19 @@ import {PaginationInput} from "../hooks/pagination";
 export interface VenueArrangement {
     id: string
     name: string
+    venue?: Venue
 }
 
 export interface Venue {
     id: string
     name: string
+    address: string
+    city: string
+    province: string
+    postalCode: string
+    country: string
+    phone: string
+
 }
 
 export interface Currency {

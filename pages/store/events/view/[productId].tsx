@@ -15,6 +15,7 @@ import {VariantInfo} from "../../../../components/variant-info";
 import Head from "next/head";
 import {productTransformer, ProductWrapper} from "../../../../transformers/getProduct";
 import {toastOptions} from "../../../../utils/toast-options";
+import {Venue} from "../../../../components/venue";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -181,6 +182,9 @@ const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
                                 {!showAddToBag && <button disabled={true} className="btn ghost btn-block">Add to Bag</button>}
                             </div>
                         </form>
+                        <div className="mt-10">
+                            <Venue venue={product.venueArrangement.venue}/>
+                        </div>
                     </section>
                 </div>
             </div>
