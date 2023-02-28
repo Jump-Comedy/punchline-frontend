@@ -12,7 +12,7 @@ export function Venue({venue}: VenueProps) {
                 {venue.city} {venue.province}<br/>
                 {venue.postalCode}</p>
             <div className="card-actions justify-end">
-                <a target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city} ${venue.province} ${venue.postalCode}`} className="btn btn-accent">Google Maps</a>
+                <a  rel="noreferrer" target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city} ${venue.province} ${venue.postalCode}`} className="btn btn-accent">Google Maps</a>
             </div>
         </div>
     </div>
