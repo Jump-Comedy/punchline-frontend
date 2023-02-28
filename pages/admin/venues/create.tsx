@@ -8,6 +8,7 @@ import {TextInput} from "../../../components/forms/text-input";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
+import {scrollToTop} from "../../../utils/scroll-to-top";
 
 const Page: NextPageWithLayout = () => {
 
@@ -28,6 +29,7 @@ const Page: NextPageWithLayout = () => {
             try {
                 await addVenue(values).unwrap()
                 dispatch(addSuccess("Venue successfully created"))
+                scrollToTop()
             } catch (e: any) {
                 dispatch(addError(e.data.error))
             }
