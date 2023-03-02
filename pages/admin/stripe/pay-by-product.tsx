@@ -90,6 +90,7 @@ const Page: NextPageWithLayout = () => {
 
         {!retrieveLoading && productPaymentInfo &&
             <><div className="mb-6">
+                <p className={"mt-10"}>Amounts reflect transactions starting from Feb 17, 2023.</p>
                 <div className="stats shadow">
                     <div className="stat">
                         <div className="stat-title">Total Sales</div>
@@ -103,7 +104,8 @@ const Page: NextPageWithLayout = () => {
             </div>
             <div className="mb-6">
                 {!cashOutLoading && cashOutAmount !== 0 && <button className="btn" onClick={() => cashOutHandler(props.values)} type={"button"}>Cash Out ${cashOutAmount/100}</button>}
-                {cashOutLoading && <button className="btn btn-disabled" type={"button"}>Cash Out ${cashOutAmount/100}</button>}
+                {cashOutLoading &&  <div className="mb-6"><BeatLoader color="#c41141"/></div>}
+
                 {cashOutAmount == 0 && <p>There is nothing to cash out.</p>}
             </div></>}</Form>}
     </Formik>
