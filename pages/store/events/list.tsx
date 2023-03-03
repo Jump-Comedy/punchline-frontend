@@ -1,17 +1,17 @@
 import StoreLayout from "../../../components/layout/store-layout";
 import React, {ReactElement, useEffect, useState} from "react";
-import {ProductWrapper} from "../../../transformers/getProduct";
 import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
 import {productsTransformer} from "../../../transformers/getProducts";
 import {EventList} from "../../../components/event-list";
+import {Product} from "../../../models/models";
 
-const Page: NextPageWithLayout<{productWrappers: ProductWrapper[]}> = (props) => {
+const Page: NextPageWithLayout<{products: Product[]}> = (props) => {
 
-    const [products, setProducts] = useState<ProductWrapper[]>([])
+    const [products, setProducts] = useState<Product[]>([])
 
     useEffect(() => {
-        setProducts(props.productWrappers)
+        setProducts(props.products)
     }, [])
 
     return <>
@@ -36,8 +36,8 @@ export async function getStaticProps() {
         credentials: 'include',
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
     })
-    const productWrappers: ProductWrapper[] = productsTransformer(await res.json())
+    const products: Product[] = productsTransformer(await res.json())
     return {
-        props: { productWrappers },
+        props: { products },
     }
 }

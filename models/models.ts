@@ -4,7 +4,7 @@ import {PaginationInput} from "../hooks/pagination";
 export interface VenueArrangement {
     id: string
     name: string
-    venue?: Venue
+    venue: Venue
 }
 
 export interface Venue {
@@ -58,6 +58,7 @@ export type Product = MedusaProduct & {
     serviceFeeValue: number
     store: Store
     venueArrangement: VenueArrangement
+    activeVariants: ProductVariant[]
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";

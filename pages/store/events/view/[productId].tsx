@@ -13,9 +13,10 @@ import StockIndicator from "../../../../components/stock-indicator";
 import {NextPageWithLayout} from "../../../_app";
 import {VariantInfo} from "../../../../components/variant-info";
 import Head from "next/head";
-import {productTransformer, ProductWrapper} from "../../../../transformers/getProduct";
+import {productTransformer} from "../../../../transformers/getProduct";
 import {toastOptions} from "../../../../utils/toast-options";
 import {Venue} from "../../../../components/venue";
+import {Product} from "../../../../models/models";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -29,12 +30,12 @@ function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
         return first.manage_inventory && first.inventory_quantity !== 0
     }
 }
-
-const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
+type ProductPageProps = {
+    product: Product
+}
+const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps) => {
 
     const router = useRouter()
-    const [product, setProduct] = useState<any>(undefined);
-    const [variants, setVariants] = useState<ProductVariant[]>([])
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
@@ -47,7 +48,7 @@ const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
 
     const setVariantId = (variantId: string) => {
         setSelectedVariantId(variantId)
-        const hasInventory = variants.find(v => v.id === variantId && v.inventory_quantity != 0)
+        const hasInventory = product.activeVariants.find(v => v.id === variantId && v.inventory_quantity != 0)
         setShowAddToBag(hasInventory !== undefined)
     }
     const addToCart = async (e: any) => {
@@ -65,22 +66,21 @@ const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
     }
 
     useEffect( () => {
-        setProduct(wrapper.original)
-        setVariants(wrapper.variants)
-        if (wrapper.variants.length !== 0) {
-            setSelectedVariantId(wrapper.variants[0].id as string)
+        console.log("product is ", product)
+        if (product.activeVariants.length !== 0) {
+            setSelectedVariantId(product.activeVariants[0].id as string)
         }
-        setShowAddToBag(firstVariantCanBeAddedToCart(wrapper.variants))
+        setShowAddToBag(firstVariantCanBeAddedToCart(product.activeVariants))
     }, [])
     if (product === undefined) return <></>;
     return (
         <>
             <Head>
                 <title>{product.title}: {product.description}</title>
-                <meta property="og:image" content={product.thumbnail}/>
-                <meta name="description" content={product.description}/>
+                <meta property="og:image" content={product.thumbnail as string}/>
+                <meta name="description" content={product.description as string}/>
             </Head>
-            {product && variants && variants.length !== 0 && <div className="bg-white">
+            {product && product.activeVariants && product.activeVariants.length !== 0 && <div className="bg-white">
             <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
                 <div className="lg:max-w-lg lg:self-end">
                     <div className="mt-4">
@@ -115,10 +115,10 @@ const Page: NextPageWithLayout<ProductWrapper> = ( wrapper: ProductWrapper) => {
                             <div className="sm:flex sm:justify-between">
                                 {/* Size selector */}
                                 {product.options.map( (o: ProductOption) => (
-                                <RadioGroup defaultValue={variants[0].id} key={o.id}>
+                                <RadioGroup defaultValue={product.activeVariants[0].id} key={o.id}>
                                     <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
                                     <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                        {variants.map((v: ProductVariant) => (
+                                        {product.activeVariants.map((v: ProductVariant) => (
                                             v.options.map(o => (
                                             <RadioGroup.Option
                                                 as="div"
@@ -221,7 +221,8 @@ export async function getStaticProps(context: any) {
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
     })
     const wrapper = productTransformer(await res.json())
+    console.log("wrap ", wrapper.activeVariants)
     return {
-        props: { ...wrapper },
+        props: { product: wrapper },
     }
 }

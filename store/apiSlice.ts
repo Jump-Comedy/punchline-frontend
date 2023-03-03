@@ -15,7 +15,7 @@ import {
 import {Customer, Order, Product, ProductVariant, Store} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
-import {productTransformer, ProductWrapper} from "../transformers/getProduct";
+import {productTransformer} from "../transformers/getProduct";
 import {productsTransformer} from "../transformers/getProducts";
 import {CreateAccountValues} from "../components/resume-stripe-payment-account-button";
 import {EventValues} from "../components/forms/event-form-fields";
@@ -118,7 +118,7 @@ export const apiSlice = createApi({
             }),
             invalidatesTags: ['Product', 'Products']
         }),
-        getProducts: builder.query<ProductWrapper[], void>({
+        getProducts: builder.query<Product[], void>({
             query: () => '/store/products',
             providesTags: ['Products'],
             transformResponse: productsTransformer,
@@ -126,7 +126,7 @@ export const apiSlice = createApi({
         getProductsToManage: builder.query<Product[], void>({
             query: () => '/admin/events'
         }),
-        getProduct: builder.query<ProductWrapper, string>({
+        getProduct: builder.query<Product, string>({
             query: (productId) => `/store/event/${productId}`,
             providesTags: ['Product'],
             transformResponse: productTransformer,

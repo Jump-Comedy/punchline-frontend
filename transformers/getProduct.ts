@@ -5,9 +5,9 @@ import {Product} from "../models/models";
 dayjs.extend(require('dayjs/plugin/customParseFormat'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 
-export function productTransformer(product: Product): ProductWrapper {
+export function productTransformer(product: Product): Product {
     const today = dayjs()
-    const variants = product.variants.filter((v) => {
+    const activeVariants = product.variants.filter((v) => {
         const showtime = getShowtime(product, v)
         const eventDate = dayjs(showtime, SHOWTIME_FORMAT_DISPLAY)
         if (eventDate.isValid()) {
@@ -22,7 +22,7 @@ export function productTransformer(product: Product): ProductWrapper {
         }
         return false;
     });
-    return {original: product, variants}
+    return {...product, activeVariants} as Product
 }
 
 export function getShowtime(product: Product, variant: ProductVariant): string {
@@ -38,10 +38,4 @@ export function getShowtime(product: Product, variant: ProductVariant): string {
         }
     }
     return variant.title
-}
-
-
-export interface ProductWrapper {
-    original: Product
-    variants: ProductVariant[]
 }

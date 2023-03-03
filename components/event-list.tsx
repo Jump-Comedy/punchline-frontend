@@ -4,10 +4,10 @@ import {formatMoneyAmount} from "../utils/price";
 import {MoneyAmount, ProductVariant} from "@medusajs/medusa";
 import StockIndicator from "./stock-indicator";
 import {isProductInStock} from "../utils/cart";
-import {ProductWrapper} from "../transformers/getProduct";
+import {Product} from "../models/models";
 
 type EventListProps = {
-    products: ProductWrapper[]
+    products: Product[]
 }
 export function EventList({products}: EventListProps) {
 
@@ -16,8 +16,8 @@ export function EventList({products}: EventListProps) {
     }
 
     return <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
-        {products && products.map(({original: product, variants}) => (
-            <React.Fragment key={product.id}>{variants.length !== 0 && <div
+        {products && products.map((product) => (
+            <React.Fragment key={product.id}>{product.activeVariants.length !== 0 && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >
                 <div className="aspect-w-3 aspect-h-4 bg-gray-200 sm:aspect-none">
@@ -36,10 +36,10 @@ export function EventList({products}: EventListProps) {
                     </h3>
                     <p className="text-sm text-gray-500">{product.description}</p>
                     <div className="flex-1 flex flex-col justify-end">
-                        {variants.map(v => (
+                        {product.activeVariants.map(v => (
                             <p key={v.id} className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
                         ))}
-                        <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(variants)?.prices[0] as MoneyAmount)}</p>
+                        <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product.activeVariants)?.prices[0] as MoneyAmount)}</p>
                     </div>
                     <StockIndicator inStock={isProductInStock(product)}/>
                 </div>

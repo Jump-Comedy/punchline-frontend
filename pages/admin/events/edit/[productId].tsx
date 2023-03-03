@@ -5,7 +5,7 @@ import {useAppDispatch} from "../../../../store/store";
 import {addError, addSuccess} from "../../../../store/messages-slice";
 import {useRouter} from "next/router";
 import {useMedusa} from "../../../../hooks/medusa";
-import {isProductWrapper} from "../../../../guards/isProductWrapper";
+import {isProduct} from "../../../../guards/isProduct";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../components/forms/event-form-fields";
@@ -65,8 +65,8 @@ const Page: NextPageWithLayout = () => {
         if (!productId) return;
         const load = async () => {
             const result = (await getProduct(productId as string)).data
-            if (isProductWrapper(result)) {
-                setInitialValues(productToInitialValues(result.original))
+            if (isProduct(result)) {
+                setInitialValues(productToInitialValues(result))
             }
         }
         load()
