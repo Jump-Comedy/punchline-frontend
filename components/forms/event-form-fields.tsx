@@ -7,6 +7,8 @@ import {useEffect, useState} from "react";
 import {FileInput} from "./file-input";
 import {Form, Formik} from "formik";
 import {isDisplayShowtime, toShowtime} from "../../utils/date";
+import {DropdownMultipleCombobox} from "../participant-picker";
+import {Participant} from "../../models/models";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -20,6 +22,7 @@ export type Show = {
     price: number
     currencyCode: string
     variantId: string
+    participants: Participant[]
 }
 export type EventValues = {
     venueArrangementId?: string;
@@ -35,7 +38,8 @@ const emptyShow: Show = {
     startDateTime: '', title: '',
     price: 0,
     currencyCode: "",
-    variantId: ""
+    variantId: "",
+    participants: []
 };
 
 export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
@@ -166,6 +170,9 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div className={"mb-6"}>
+                            <DropdownMultipleCombobox onChange={(val: any) => { props.values.shows[i].participants = val}} defaultValues={props.values.shows[i].participants}/>
                         </div>
                         {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();

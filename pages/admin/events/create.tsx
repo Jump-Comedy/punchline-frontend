@@ -16,7 +16,7 @@ const initialValues: EventValues = {
     storeId: '',
     title: '',
     description: '',
-    shows: [{startDateTime: '', title: '', price: 10, currencyCode: "cad", variantId: ""}],
+    shows: [{startDateTime: '', title: '', price: 10, currencyCode: "cad", variantId: "", participants: []}],
     thumbnail: '',
     serviceFeeValue: 0,
     status: "draft"

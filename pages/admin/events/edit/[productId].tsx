@@ -56,7 +56,8 @@ const Page: NextPageWithLayout = () => {
                 currencyCode: v.prices[0].currency_code,
                 title: v.title,
                 startDateTime: getShowtime(product, v),
-                variantId: v.id
+                variantId: v.id,
+                participants: v.participants
             }}),
         }
     }

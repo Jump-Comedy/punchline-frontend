@@ -1,4 +1,4 @@
-import {Customer, Order, ProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
+import {Customer, Order, ProductVariant as MedusaProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
 export interface VenueArrangement {
@@ -59,6 +59,18 @@ export type Product = MedusaProduct & {
     store: Store
     venueArrangement: VenueArrangement
     activeVariants: ProductVariant[]
+}
+
+export type ProductVariant = MedusaProductVariant & {
+    participants: Participant[]
+}
+
+export type Participant = {
+    id: string
+    name: string
+    picture: string
+    instagramProfile: string
+    profile: string
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";

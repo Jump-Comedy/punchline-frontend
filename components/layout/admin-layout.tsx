@@ -8,7 +8,7 @@ import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
 import {useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
-import {CreditCardIcon, CurrencyDollarIcon, MapIcon, UserIcon} from "@heroicons/react/solid";
+import {CreditCardIcon, CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
 
 type NavItem = {
@@ -24,6 +24,7 @@ const commonNav: NavItem[] = [
     { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false },
     { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false },
     { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false },
+    { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false },
 
 ]
 

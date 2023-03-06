@@ -1,0 +1,6 @@
+import {Participant} from "../models/models";
+
+export function isParticipant(obj: any): obj is Participant {
+    const p = obj as Participant
+    return p !== undefined && p.id !== undefined && p.name !== undefined
+}
