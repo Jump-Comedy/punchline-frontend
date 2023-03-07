@@ -1,6 +1,8 @@
 import {Participant} from "../models/models";
 import Image from "next/image";
 import React from "react";
+import {FaInstagram, FaTiktok, FaTwitter} from "react-icons/fa";
+import Link from "next/link";
 
 type ParticipantsProps = {
     participants: Participant[] | undefined
@@ -16,6 +18,11 @@ export function Participants({participants}: ParticipantsProps) {
                 <div className="flex-grow">
                     <h2 className="text-gray-900 title-font font-medium">{p.name}</h2>
                     <p className="text-gray-500">{p.profile}</p>
+                    <div className="flex flex-row pt-4">
+                        {p.instagramProfile && <div className={"pr-4 text-2xl"}><Link target="_blank" href={p.instagramProfile}><FaInstagram/></Link></div>}
+                        {p.twitterProfile && <div className={"pr-4 text-2xl"}><Link target="_blank" href={p.twitterProfile}><FaTwitter/></Link></div>}
+                        {p.tiktokProfile && <div className={"pr-4 text-2xl"}><Link target="_blank" href={p.tiktokProfile}><FaTiktok/></Link></div>}
+                    </div>
                 </div>
             </div>
         </div>))}</>
