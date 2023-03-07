@@ -139,7 +139,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             {props.values.shows.map((show, i) => (
                 <div key={i} className={"bg-blue-400 mb-6 p-6"}>
                     <div key={i} className="mb-6">
-                        <h2>Show {props.values.shows.length - 1}</h2>
+                        <h2>Show {props.values.shows.length - i}</h2>
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
                                 <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, show)} label={`Show ${props.values.shows.length - i} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
