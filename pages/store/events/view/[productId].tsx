@@ -5,7 +5,7 @@ import {useRouter} from 'next/router'
 import StoreLayout from "../../../../components/layout/store-layout";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
-import {ProductOption, ProductVariant} from "@medusajs/medusa";
+import {ProductOption} from "@medusajs/medusa";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
 import {isVariantInStock} from "../../../../utils/cart";
@@ -16,7 +16,8 @@ import Head from "next/head";
 import {productTransformer} from "../../../../transformers/getProduct";
 import {toastOptions} from "../../../../utils/toast-options";
 import {Venue} from "../../../../components/venue";
-import {Product} from "../../../../models/models";
+import {Product, ProductVariant} from "../../../../models/models";
+import {Participants} from "../../../../components/participants";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -37,17 +38,18 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
 
     const router = useRouter()
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
+    const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
 
     const dispatch = useAppDispatch();
     const AddToCartMessage = () => {
-        const router = useRouter();
         return <div>Tickets Added to Cart. <a className={"link link-primary"} href="#" onClick={e => router.push("/store/cart")}>Checkout</a></div>
     }
 
     const setVariantId = (variantId: string) => {
         setSelectedVariantId(variantId)
+        setSelectedVariant(product.activeVariants.find(v => v.id === variantId))
         const hasInventory = product.activeVariants.find(v => v.id === variantId && v.inventory_quantity != 0)
         setShowAddToBag(hasInventory !== undefined)
     }
@@ -66,9 +68,8 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
     }
 
     useEffect( () => {
-        console.log("product is ", product)
         if (product.activeVariants.length !== 0) {
-            setSelectedVariantId(product.activeVariants[0].id as string)
+            setVariantId(product.activeVariants[0].id as string)
         }
         setShowAddToBag(firstVariantCanBeAddedToCart(product.activeVariants))
     }, [])
@@ -98,7 +99,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
                 </div>
 
                 {/* Product image */}
-                <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2 lg:self-center">
+                <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
                     <div className="aspect-h-1 rounded-lg overflow-hidden">
                         {product.thumbnail && <img alt="Product Image" src={product.thumbnail} className="w-full h-full object-center object-cover" />}
                     </div>
@@ -184,6 +185,9 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
                         </form>
                         <div className="mt-10">
                             <Venue venue={product.venueArrangement.venue}/>
+                        </div>
+                        <div className="mt-10">
+                            <Participants participants={selectedVariant?.participants}/>
                         </div>
                     </section>
                 </div>
