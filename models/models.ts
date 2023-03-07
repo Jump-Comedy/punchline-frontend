@@ -70,6 +70,8 @@ export type Participant = {
     name: string
     picture: string
     instagramProfile: string
+    twitterProfile: string
+    tiktokProfile: string
     profile: string
 }
 

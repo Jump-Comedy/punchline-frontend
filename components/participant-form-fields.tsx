@@ -10,6 +10,8 @@ export type ParticipantValues = {
     name: string
     profile: string
     instagramProfile: string
+    twitterProfile: string
+    tiktokProfile: string
 }
 type ParticipantFormFieldsProps = {
     onSubmit: (a: ParticipantValues) => void
@@ -48,6 +50,18 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Instagram" name="instagramProfile" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Twitter" name="twitterProfile" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="TikTok" name="tiktokProfile" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
 
