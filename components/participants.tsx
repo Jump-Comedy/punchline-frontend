@@ -7,7 +7,7 @@ type ParticipantsProps = {
 }
 export function Participants({participants}: ParticipantsProps) {
     return <>{participants && participants.map(p => (
-        <div className="p-2 w-full">
+        <div key={p.id} className="p-2 w-full">
             <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                 <Image alt="team" height={24} width={24}
                        className="w-24 h-24 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4"
