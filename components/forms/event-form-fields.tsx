@@ -172,6 +172,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             </div>
                         </div>
                         <div className={"mb-6"}>
+                            <div className={"block text-sm font-medium text-gray-700 mb-1"}>Comics</div>
                             <DropdownMultipleCombobox onChange={(val: any) => { props.values.shows[i].participants = val}} defaultValues={props.values.shows[i].participants}/>
                         </div>
                         {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {
