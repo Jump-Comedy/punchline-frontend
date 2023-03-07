@@ -1,14 +1,14 @@
-import {Participant} from "../models/models";
+import {Participant, VariantParticipant} from "../models/models";
 import Image from "next/image";
 import React from "react";
 import {FaInstagram, FaTiktok, FaTwitter} from "react-icons/fa";
 import Link from "next/link";
 
 type ParticipantsProps = {
-    participants: Participant[] | undefined
+    variantParticipants: VariantParticipant[] | undefined
 }
-export function Participants({participants}: ParticipantsProps) {
-    return <>{participants && participants.map(p => (
+export function Participants({variantParticipants}: ParticipantsProps) {
+    return <>{variantParticipants && variantParticipants.map( ({participant: p}) => (
         <div key={p.id} className="p-2 w-full">
             <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                 <Image alt="team" height={24} width={24}

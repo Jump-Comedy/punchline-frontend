@@ -187,7 +187,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
                             <Venue venue={product.venueArrangement.venue}/>
                         </div>
                         <div className="mt-10">
-                            <Participants participants={selectedVariant?.participants}/>
+                            <Participants variantParticipants={selectedVariant?.variantParticipants}/>
                         </div>
                     </section>
                 </div>

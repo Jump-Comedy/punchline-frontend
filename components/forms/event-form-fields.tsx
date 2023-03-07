@@ -53,10 +53,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const {data: stores = []} = useGetStoresQuery()
+    const [render, setRender] = useState(0)
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
     const [storeId, setStoreId] = useState<string>("");
-    const [numVariants, setNumVariants] = useState(initialValues.shows.length);
 
     useEffect(() => {
         if (venueArrangements.length !== 0 && !initialValues.venueArrangementId) {
@@ -68,12 +68,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     }, [venueArrangements, currencies, stores, venueArrangementId, storeId])
 
-    const dateTimeChanged = (value: string, index: number) => {
-        const v = initialValues.shows[index].title.trim()
+    const dateTimeChanged = (value: string, show: Show) => {
+        const v = show.title.trim()
         if (v === "" || isDisplayShowtime(v)) {
-            initialValues.shows[index].title = toShowtime(value)
+            show.title = toShowtime(value)
         }
-        initialValues.shows[index].startDateTime = value
+        show.startDateTime = value
     }
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
@@ -133,16 +133,16 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 <a className={"btn btn-primary"} href={"#"} onClick={(e) => {
                     e.preventDefault();
                     props.values.shows.unshift(emptyShow);
-                    setNumVariants(e => e + 1)
+                    setRender(r => r+1)
                 }}>Add Showtime</a>
             </div>
-            {[...Array(numVariants)].map((elem, i) => (
+            {props.values.shows.map((show, i) => (
                 <div key={i} className={"bg-blue-400 mb-6 p-6"}>
                     <div key={i} className="mb-6">
-                        <h2>Show {numVariants - i}</h2>
+                        <h2>Show {props.values.shows.length - 1}</h2>
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
-                                <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, i)} label={`Show ${numVariants - i} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
+                                <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, show)} label={`Show ${props.values.shows.length - i} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
                                            className="input input-bordered w-full max-w-xs"/>
                             </div>
                         </div>
@@ -173,12 +173,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         <div className={"mb-6"}>
                             <div className={"block text-sm font-medium text-gray-700 mb-1"}>Comics</div>
-                            <DropdownMultipleCombobox onChange={(val: any) => { props.values.shows[i].participants = val}} defaultValues={props.values.shows[i].participants}/>
+                            <DropdownMultipleCombobox onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
                         </div>
                         {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
                             props.values.shows.splice(i, 1);
-                            setNumVariants((e) => e - 1)
+                            setRender(r => r+1)
+
                         }}>
                             <TrashIcon className="h-5 w-5" aria-hidden="true"/>
                         </a>}

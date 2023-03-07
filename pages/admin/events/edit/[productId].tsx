@@ -34,7 +34,8 @@ const Page: NextPageWithLayout = () => {
                     values.thumbnail = imageResult.uploads[0].url;
                 }
             }
-            await updateEvent({productId, product: multiplyAmountsBy100(values)}).unwrap()
+            const event = await updateEvent({productId, product: multiplyAmountsBy100(values)}).unwrap()
+            setInitialValues(event)
             dispatch(addSuccess("Event updated"))
             scrollToTop()
         } catch (e: any) {
@@ -57,7 +58,7 @@ const Page: NextPageWithLayout = () => {
                 title: v.title,
                 startDateTime: getShowtime(product, v),
                 variantId: v.id,
-                participants: v.participants
+                participants: v.variantParticipants.map( ({participant}) => participant)
             }}),
         }
     }
