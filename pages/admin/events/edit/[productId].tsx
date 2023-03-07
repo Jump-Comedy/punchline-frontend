@@ -28,7 +28,7 @@ const Page: NextPageWithLayout = () => {
         try {
             // only if new image uploaded which is when the value is an object
             // representing the file input
-            if ( !(typeof values.thumbnail === 'string')) {
+            if ( !(typeof values.thumbnail === 'string') && values.thumbnail !== null) {
                 const imageResult = await medusa.admin.uploads.create(values.thumbnail)
                 if (imageResult.uploads && imageResult.uploads.length !== 0) {
                     values.thumbnail = imageResult.uploads[0].url;
