@@ -34,9 +34,11 @@ const Page: NextPageWithLayout = () => {
 
     const submit = async (values: any) => {
         try {
-            const imageResult = await medusa.admin.uploads.create(values.picture)
-            if (imageResult.uploads && imageResult.uploads.length !== 0) {
-                values.picture = imageResult.uploads[0].url;
+            if ( !(typeof values.picture === 'string') && values.picture !== null ) {
+                const imageResult = await medusa.admin.uploads.create(values.picture)
+                if (imageResult.uploads && imageResult.uploads.length !== 0) {
+                    values.picture = imageResult.uploads[0].url;
+                }
             }
             await updateParticipant(values).unwrap()
             dispatch(addSuccess("Comic successfully updated"))
