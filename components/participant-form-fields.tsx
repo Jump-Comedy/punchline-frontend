@@ -12,6 +12,7 @@ export type ParticipantValues = {
     instagramProfile: string
     twitterProfile: string
     tiktokProfile: string
+    slug: string
 }
 type ParticipantFormFieldsProps = {
     onSubmit: (a: ParticipantValues) => void
@@ -40,7 +41,11 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
                     <TextInput label="Name" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
-
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="URL Suffix" name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput textarea label="Profile" name="profile" type="text" className="textarea textarea-bordered h-36"/>

@@ -77,6 +77,7 @@ export type Participant = {
     twitterProfile: string
     tiktokProfile: string
     profile: string
+    slug: string
 }
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";
