@@ -17,6 +17,7 @@ export const defaultInitialValues: ParticipantValues = {
     instagramProfile: '',
     twitterProfile: '',
     tiktokProfile: '',
+    slug: ''
 }
 
 const Page: NextPageWithLayout = () => {
