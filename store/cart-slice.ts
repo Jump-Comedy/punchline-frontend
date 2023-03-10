@@ -7,21 +7,20 @@ const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as s
 
 export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any) => {
     const cartId = localStorage.getItem("cartId") as string;
-    await medusa.carts.lineItems.create(cartId, lineItem);
-    const response = await medusa.carts.retrieve(cartId);
+    const response = await medusa.carts.lineItems.create(cartId, lineItem);
     return response.cart;
 })
 
 export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: any, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
-    await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
-    return await thunkAPI.dispatch(fetchCart())
+    const response = await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
+    return response.cart
 })
 
 export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (lineItemId: string, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
-    await medusa.carts.lineItems.delete(cartId, lineItemId)
-    return await thunkAPI.dispatch(fetchCart())
+    const response = await medusa.carts.lineItems.delete(cartId, lineItemId)
+    return response.cart
 })
 
 export const completeCart = createAsyncThunk('medusa/carts/complete', async (): Promise<Cart> => {
