@@ -48,7 +48,5 @@ export async function get(url: string) {
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_JWT_TOKEN}`}
     }))
 
-    const x = await res.json()
-    console.log("x is ", x)
-    return x
+    return await res.json()
 }
