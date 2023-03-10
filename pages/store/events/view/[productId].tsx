@@ -43,9 +43,6 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
 
     const dispatch = useAppDispatch();
-    const AddToCartMessage = () => {
-        return <div>Tickets Added to Cart. <a className={"link link-primary"} href="#" onClick={e => router.push("/store/cart")}>Checkout</a></div>
-    }
 
     const setVariantId = (variantId: string) => {
         setSelectedVariantId(variantId)
@@ -53,8 +50,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
         const hasInventory = product.activeVariants.find(v => v.id === variantId && v.inventory_quantity != 0)
         setShowAddToBag(hasInventory !== undefined)
     }
-    const addToCart = async (e: any) => {
-        e.preventDefault();
+    const addToCart = async (action: string) => {
         const lineItem = {
             variant_id: selectedVariantId,
             quantity: selectedQuantity
@@ -63,7 +59,11 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
         if (!result.payload) {
             toast.warning('Could not add to cart.', toastOptions);
         } else {
-            toast(<AddToCartMessage/>, toastOptions);
+            if (action === 'checkout') {
+                router.push("/store/cart").then(() => toast.success('Tickets added to cart!', toastOptions))
+            } else {
+                toast.success('Tickets added to cart!', toastOptions)
+            }
         }
     }
 
@@ -112,7 +112,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
                             Product options
                         </h2>
 
-                        <form onSubmit={addToCart}>
+                        <form>
                             <div className="sm:flex sm:justify-between">
                                 {/* Size selector */}
                                 {product.options.map( (o: ProductOption) => (
@@ -179,8 +179,11 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
                                 </select>
                             </div>
                             <div className="mt-10">
-                                {showAddToBag && <button className="btn btn-primary btn-block" type={"submit"}>Add to Bag</button>}
-                                {!showAddToBag && <button disabled={true} className="btn ghost btn-block">Add to Bag</button>}
+                                {showAddToBag && <button onClick={() => addToCart('checkout')} className="mb-3 btn btn-primary btn-block" type={"button"}>Add to Cart & Checkout</button>}
+                                {showAddToBag && <button onClick={() => addToCart('shop')} className="btn bg-gray-400 btn-block" type={"button"}>Add to Cart & Continue Shopping</button>}
+
+                                {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
+
                             </div>
                         </form>
                         <div className="mt-10">
