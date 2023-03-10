@@ -115,4 +115,5 @@ export function isProductPaymentInfo(obj: any): obj is ProductPaymentInfo {
 
 export type Store = MedusaStore & {
     slug: string
+    default_currency: string
 }
