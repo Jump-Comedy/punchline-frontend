@@ -2,10 +2,12 @@ import Head from "next/head";
 import * as React from "react";
 import {ReactElement} from "react";
 import StoreLayout from "../components/layout/store-layout";
+import {ParticipantInfo} from "../components/participant-info"
 import {NextPageWithLayout} from "./_app";
 import {productsTransformer} from "../transformers/getProducts";
 import {EventList} from "../components/event-list";
 import {Participant, Product, Store} from "../models/models";
+import {isParticipant} from "../guards/isParticipant";
 
 const Page: NextPageWithLayout<{storeOrParticipant: Store | Participant, products: Product[]}> = (props) => {
 
@@ -13,6 +15,8 @@ const Page: NextPageWithLayout<{storeOrParticipant: Store | Participant, product
         <Head>
             <title>{props.storeOrParticipant && props.storeOrParticipant.name}</title>
         </Head>
+        {isParticipant(props.storeOrParticipant) && <div className={"mb-10"}><ParticipantInfo participant={props.storeOrParticipant} /></div>}
+        {isParticipant(props.storeOrParticipant) && props.products.length !== 0 && <div className="mb-10">{props.storeOrParticipant.name} is performing at the below shows.</div>}
         <EventList products={props.products}/>
     </>
 }

@@ -3,6 +3,7 @@ import Image from "next/image";
 import React from "react";
 import {FaInstagram, FaTiktok, FaTwitter} from "react-icons/fa";
 import Link from "next/link";
+import {ParticipantSocial} from "./participant-social";
 
 type ParticipantsProps = {
     variantParticipants: VariantParticipant[] | undefined
@@ -17,12 +18,7 @@ export function Participants({variantParticipants}: ParticipantsProps) {
                 /></Link>
                 <div className="flex-grow">
                     <Link href={`/${p.slug}`}><h2 className="text-gray-900 title-font font-medium">{p.name}</h2></Link>
-                    <p className="text-gray-500">{p.profile}</p>
-                    <div className="flex flex-row pt-4">
-                        {p.instagramProfile && <div className={"pr-4 text-2xl"}><Link target="_blank" href={p.instagramProfile}><FaInstagram/></Link></div>}
-                        {p.twitterProfile && <div className={"pr-4 text-2xl"}><Link target="_blank" href={p.twitterProfile}><FaTwitter/></Link></div>}
-                        {p.tiktokProfile && <div className={"pr-4 text-2xl"}><Link target="_blank" href={p.tiktokProfile}><FaTiktok/></Link></div>}
-                    </div>
+                    <ParticipantSocial participant={p}/>
                 </div>
             </div>
         </div>))}</>

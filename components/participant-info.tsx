@@ -1,0 +1,18 @@
+import {Participant} from "../models/models";
+import {ParticipantSocial} from "./participant-social";
+
+type ParticipantProps = {
+    participant: Participant
+}
+export function ParticipantInfo({participant}: ParticipantProps) {
+    return <div className="hero bg-base-200">
+            <div className="hero-content flex-col lg:flex-row">
+                <img src={participant.picture} className="max-w-sm rounded-lg shadow-2xl" />
+                <div>
+                    <h1 className="text-5xl font-bold">{participant.name}</h1>
+                    <p className="py-6">{participant.profile}</p>
+                    <ParticipantSocial participant={participant}/>
+                </div>
+            </div>
+        </div>
+}
