@@ -19,6 +19,7 @@ import {productTransformer} from "../transformers/getProduct";
 import {productsTransformer} from "../transformers/getProducts";
 import {CreateAccountValues} from "../components/resume-stripe-payment-account-button";
 import {EventValues} from "../components/forms/event-form-fields";
+import {VenueValues} from "../components/forms/venue-form-fields";
 
 
 // Define our single API slice object
@@ -101,7 +102,7 @@ export const apiSlice = createApi({
 
         }),
         getVenueArrangements: builder.query<VenueArrangement[], void>({
-            query: () => '/store/venue/arrangement',
+            query: () => '/store/venue-arrangement',
             providesTags: ['Venue']
         }),
         getVenues: builder.query<Venue[], void>({
@@ -150,11 +151,22 @@ export const apiSlice = createApi({
             query: (orderId) => `/store/orders/${orderId}`,
             transformResponse: (response: { order: Order }) => response.order,
         }),
+        getVenue: builder.query<Venue, string>({
+            query: (venueId) => `/store/venue/${venueId}`,
+        }),
         addVenue: builder.mutation({
             query: venueInfo => ({
-                url: '/store/venue/arrangement',
+                url: '/store/venue',
                 method: 'POST',
                 body: venueInfo
+            }),
+            invalidatesTags: ['Venue']
+        }),
+        updateVenue: builder.mutation<Venue, VenueValues>({
+            query: venueValues => ({
+                url: `/store/venue/${venueValues.id}`,
+                method: 'POST',
+                body: venueValues
             }),
             invalidatesTags: ['Venue']
         }),
@@ -250,5 +262,5 @@ export const apiSlice = createApi({
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useGetProductsQuery, useLazyGetProductsQuery, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

@@ -31,6 +31,7 @@ const commonNav: NavItem[] = [
 const adminNav: NavItem[] = [
     { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false },
     { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false },
+    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false },
     { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false },
     { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false }
 ]

@@ -1,10 +1,19 @@
 import {Customer, Order, ProductVariant as MedusaProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
+
+export interface SeatingGroup {
+    capacity: number
+}
+export interface VenueSection {
+    seatingGroups: SeatingGroup[]
+}
+
 export interface VenueArrangement {
     id: string
     name: string
     venue: Venue
+    sections: VenueSection[]
 }
 
 export interface Venue {
@@ -16,6 +25,8 @@ export interface Venue {
     postalCode: string
     country: string
     phone: string
+    slug: string
+    arrangements: VenueArrangement[]
 
 }
 

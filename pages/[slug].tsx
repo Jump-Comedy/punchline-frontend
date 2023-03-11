@@ -6,17 +6,21 @@ import {ParticipantInfo} from "../components/participant-info"
 import {NextPageWithLayout} from "./_app";
 import {productsTransformer} from "../transformers/getProducts";
 import {EventList} from "../components/event-list";
-import {Participant, Product, Store} from "../models/models";
+import {Participant, Product, Store, Venue} from "../models/models";
 import {isParticipant} from "../guards/isParticipant";
+import {isVenue} from "../guards/isVenue";
+import {VenueInfo} from "../components/venue-info";
 
-const Page: NextPageWithLayout<{storeOrParticipant: Store | Participant, products: Product[]}> = (props) => {
+const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, products: Product[]}> = (props) => {
 
     return <>
         <Head>
-            <title>{props.storeOrParticipant && props.storeOrParticipant.name}</title>
+            <title>{props.slugEntity && props.slugEntity.name}</title>
         </Head>
-        {isParticipant(props.storeOrParticipant) && <div className={"mb-10"}><ParticipantInfo participant={props.storeOrParticipant} /></div>}
-        {isParticipant(props.storeOrParticipant) && props.products.length !== 0 && <div className="mb-10">{props.storeOrParticipant.name} is performing at the below shows.</div>}
+        {isParticipant(props.slugEntity) && <div className={"mb-10"}><ParticipantInfo participant={props.slugEntity} /></div>}
+        {isVenue(props.slugEntity) && <div className={"mb-10"}><VenueInfo venue={props.slugEntity} /></div>}
+        {isParticipant(props.slugEntity) && props.products.length !== 0 && <div className="mb-10">{props.slugEntity.name} is performing at the below shows.</div>}
+
         <EventList products={props.products}/>
     </>
 }
@@ -41,7 +45,7 @@ export async function getStaticProps(context: any) {
     const slugEntity = await get(`/seo/slugs/${context.params.slug}`);
     products = productsTransformer({products: products.items})
     return {
-        props: { products, storeOrParticipant: slugEntity },
+        props: { products, slugEntity },
     }
 }
 
