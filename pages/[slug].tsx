@@ -36,7 +36,7 @@ export async function getStaticPaths() {
     const shape = stores.map( (s: any) => ({params: {slug: s.name}} ))
     return {
         paths: shape,
-        fallback: false, // can also be true or 'blocking'
+        fallback: "blocking"
     }
 }
 

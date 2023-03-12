@@ -216,7 +216,7 @@ export async function getStaticPaths() {
     const shape = ids.map( (s: string) => { return {params: {productId: s} }})
     return {
         paths: shape,
-        fallback: false, // can also be true or 'blocking'
+        fallback: "blocking"
     }
 }
 
