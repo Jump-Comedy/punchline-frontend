@@ -175,14 +175,14 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <div className={"block text-sm font-medium text-gray-700 mb-1"}>Comics</div>
                             <DropdownMultipleCombobox key={Math.random()} onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
                         </div>
-                        {i !== 0 && <a className="align-middle inline-block" href="#" onClick={(e) => {
+                        <a className="align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
                             props.values.shows.splice(i, 1);
                             setRender(r => r+1)
 
                         }}>
                             <TrashIcon className="h-5 w-5" aria-hidden="true"/>
-                        </a>}
+                        </a>
                     </div>
                 </div>
             ))}
