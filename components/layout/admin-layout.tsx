@@ -19,6 +19,7 @@ type NavItem = {
 }
 const commonNav: NavItem[] = [
     { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
+    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false },
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
     { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false },
@@ -29,7 +30,6 @@ const commonNav: NavItem[] = [
 ]
 
 const adminNav: NavItem[] = [
-    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false },
     { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false },
     { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false },
     { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false },
