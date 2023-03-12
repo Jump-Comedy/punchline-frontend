@@ -20,11 +20,11 @@ export function EventList({products}: EventListProps) {
             <React.Fragment key={product.id}>{product.activeVariants.length !== 0 && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >
-                <div className="aspect-w-3 aspect-h-4 bg-gray-200 sm:aspect-none">
+                <div className="bg-gray-200 sm:aspect-none">
                     {product.thumbnail && <img
                         src={product.thumbnail}
                         alt={product.title}
-                        className="w-full h-full object-center object-cover sm:w-full sm:h-full"
+                        className="w-auto h-auto"
                     />}
                 </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">
