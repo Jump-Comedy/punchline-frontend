@@ -8,6 +8,10 @@ import {User} from "@medusajs/medusa";
 import {AuthError} from "../models/models";
 
 
+export const ROLE_ADMIN = "admin"
+export const ROLE_ORGANIZER = "organizer"
+export const ROLE_COMIC = "comic"
+
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
     return obj !== undefined && (obj as User).api_token !== undefined;
 }
@@ -62,9 +66,13 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         setPicture(picture)
     }
 
-    const hasAdminRole = () => {
-        return roles.includes('admin')
+    const hasRole = (role: string | string[]) => {
+        if (Array.isArray(role)) {
+            return role.some(r => roles.includes(r))
+        } else {
+            return roles.includes(role)
+        }
     }
 
-    return {loggedIn, apiToken, email, picture, hasAdminRole}
+    return {loggedIn, apiToken, email, picture, hasRole}
 }

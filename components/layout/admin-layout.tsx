@@ -1,12 +1,12 @@
 import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
-import {BellIcon, CalendarIcon, FolderIcon, HomeIcon, MenuAlt2Icon, UsersIcon, XIcon,} from '@heroicons/react/outline'
+import {BellIcon, CalendarIcon, FolderIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
 import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
-import {useAdminUser} from "../../hooks/admin-user";
+import {ROLE_ADMIN, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 import {CreditCardIcon, CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
@@ -16,48 +16,42 @@ type NavItem = {
     href: string
     icon: any
     current: boolean
+    roles: string[]
 }
-const commonNav: NavItem[] = [
-    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false },
-    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false },
-    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false },
-    { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false },
-    { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false },
-    { name: 'Pay Me', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false },
-    { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false },
-    { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false },
-
-]
-
-const adminNav: NavItem[] = [
-    { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false },
-    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false },
-    { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false },
-    { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false }
-]
 
 type AdminLayoutProps = {
     children: any;
     pageName?: string
 }
 
+const nav: NavItem[] = [
+    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
+    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN] },
+    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
+    { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
+    { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
+    { name: 'Setup Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_ADMIN] },
+    { name: 'Comic Profile', href: '/admin/comic/profile', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
+    { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN] },
+    { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN] },
+    { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false, roles: [ROLE_ADMIN] }
+]
+
 export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
     const [navigation, setNavigation] = useState<NavItem[]>([])
-    const {loggedIn, hasAdminRole} = useAdminUser()
+    const {loggedIn, hasRole} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
 
     useEffect(() => {
         if (!loggedIn) return;
         setNavigation(() => {
-            let nav = commonNav;
-            if (hasAdminRole()) {
-                nav = nav.concat(adminNav)
-            }
-            return nav
+            return nav.filter(item => hasRole(item.roles))
         })
-
     }, [loggedIn])
 
     const logout = async () => {
