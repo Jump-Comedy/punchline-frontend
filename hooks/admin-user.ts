@@ -11,6 +11,7 @@ import {AuthError} from "../models/models";
 export const ROLE_ADMIN = "admin"
 export const ROLE_ORGANIZER = "organizer"
 export const ROLE_COMIC = "comic"
+export const ROLE_CLUB_MANAGER = "club-manager"
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
     return obj !== undefined && (obj as User).api_token !== undefined;

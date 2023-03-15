@@ -6,7 +6,7 @@ import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
 import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
-import {ROLE_ADMIN, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
+import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 import {CreditCardIcon, CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
@@ -25,17 +25,17 @@ type AdminLayoutProps = {
 }
 
 const nav: NavItem[] = [
-    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
-    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN] },
-    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
-    { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
-    { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN]},
-    { name: 'Setup Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_ADMIN] },
+    { name: 'Manage Events', href: '/admin/events/list', icon: FolderIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Create Event', href: '/admin/events/create', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Setup Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
-    { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN] },
-    { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_ADMIN] },
-    { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] },
     { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false, roles: [ROLE_ADMIN] }
 ]
