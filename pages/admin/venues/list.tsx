@@ -15,7 +15,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>List Venues</title>
         </Head>
-        <>{venues && venues?.length !== 0 && <div className="overflow-x-auto">
+        <>{venues && venues?.length !== 0 ? <div className="overflow-x-auto">
             <table className="table table-compact w-full">
                 <thead>
                 <tr>
@@ -32,7 +32,7 @@ const Page: NextPageWithLayout = () => {
                 </tr>)}
                 </tbody>
             </table>
-        </div>}</>
+        </div> : 'No venues to manage.'}</>
     </>
 }
 
@@ -40,7 +40,7 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"List Venues"}>
+        <AdminLayout pageName={"Manage Venues"}>
             {page}
         </AdminLayout>
     )
