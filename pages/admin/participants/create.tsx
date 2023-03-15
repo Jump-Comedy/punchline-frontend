@@ -10,7 +10,7 @@ import {scrollToTop} from "../../../utils/scroll-to-top";
 import {useMedusa} from "../../../hooks/medusa";
 import {ParticipantFormFields, ParticipantValues} from "../../../components/participant-form-fields";
 
-export const defaultInitialValues: ParticipantValues = {
+export const defaultParticipantInitialValues: ParticipantValues = {
     name: '',
     profile: '',
     picture: '',
@@ -44,7 +44,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Create Comic</title>
         </Head>
-        <ParticipantFormFields onSubmit={submit} initialValues={defaultInitialValues} submitButtonText={"Create Comic"}/>
+        <ParticipantFormFields onSubmit={submit} initialValues={defaultParticipantInitialValues} submitButtonText={"Create Comic"}/>
         </>
 }
 

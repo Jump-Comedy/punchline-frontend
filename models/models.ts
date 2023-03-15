@@ -91,6 +91,10 @@ export type Participant = {
     slug: string
 }
 
+export type ParticipantUser = Participant & {
+    user: User
+}
+
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";
 
 export function classNames(...classes: any) {
