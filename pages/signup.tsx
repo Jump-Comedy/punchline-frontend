@@ -1,17 +1,49 @@
-import React, {useEffect} from "react";
-import {useGetComicRedirectUrlQuery} from "../store/apiSlice";
+import React, {ReactElement} from "react";
+import Link from "next/link";
+import StoreLayout from "../components/layout/store-layout";
+import {NextPageWithLayout} from "./_app";
 
-export default function Signup() {
-    const {data: urlObject, isLoading, isSuccess} = useGetComicRedirectUrlQuery()
-    useEffect(() => {
-        if (isLoading) {
-            return
-        }
-        if (isSuccess) {
-            window.location.href = urlObject.url;
-        } else {
-            console.log("Issue with comic redirect")
-        }
-    }, [isLoading, isSuccess])
-    return <></>
+
+const Page: NextPageWithLayout = () => {
+    return <>
+        <div className="flex flex-wrap gap-4">
+        <div className="card w-96 bg-base-100 shadow-xl">
+            <div className="card-body">
+                <h2 className="card-title">Comics!</h2>
+                <p>Have your fans support you by collecting tips and get paid immediately.</p>
+                <div className="card-actions justify-end">
+                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/mct/signup/comic`} className={"btn btn-primary"}>Comic Signup</Link>
+                </div>
+            </div>
+        </div>
+        <div className="card w-96 bg-base-100 shadow-xl">
+            <div className="card-body">
+                <h2 className="card-title">Promoters!</h2>
+                <p>Create your store, sell tickets and get paid immediately.</p>
+                <div className="card-actions justify-end">
+                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/mct/signup/organizer`} className={"btn btn-primary"}>Promoter Signup</Link>
+                </div>
+            </div>
+        </div>
+
+        <div className="card w-96 bg-base-100 shadow-xl">
+            <div className="card-body">
+                <h2 className="card-title">Club Managers!</h2>
+                <p>Manage your venue, sell tickets, and get paid immediately.</p>
+                <div className="card-actions justify-end">
+                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/mct/signup/club-manager`} className={"btn btn-primary"}>Club Manager Signup</Link>
+                </div>
+            </div>
+        </div>
+        </div>
+        <p className={"mt-10"}>
+            Have questions? Email mycomedytickets@gmail.com
+        </p>
+    </>
+}
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return <StoreLayout><div className="bg-white">
+        <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">{page}</div></div></StoreLayout>
 }
