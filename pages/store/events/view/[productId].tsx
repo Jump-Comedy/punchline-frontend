@@ -8,7 +8,6 @@ import {useAppDispatch} from "../../../../store/store";
 import {ProductOption} from "@medusajs/medusa";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
-import {isVariantInStock} from "../../../../utils/cart";
 import StockIndicator from "../../../../components/stock-indicator";
 import {NextPageWithLayout} from "../../../_app";
 import {VariantInfo} from "../../../../components/variant-info";
