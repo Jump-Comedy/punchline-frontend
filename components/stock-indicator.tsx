@@ -1,4 +1,4 @@
-import {CheckIcon, XCircleIcon} from "@heroicons/react/solid";
+import {CheckIcon, ExclamationCircleIcon, XCircleIcon,} from "@heroicons/react/solid";
 type StockIndicatorProps = {
     inventory_quantity?: number
     inStock?: boolean
@@ -19,7 +19,7 @@ export default function StockIndicator(props: StockIndicatorProps) {
             <p className="ml-2 text-sm text-gray-500">In stock</p>
         </div>}
         {isLowInStock(props) && <div className="mt-6 flex items-center">
-            <XCircleIcon className="flex-shrink-0 w-5 h-5 text-yellow-500" aria-hidden="true" />
+            <ExclamationCircleIcon className="flex-shrink-0 w-5 h-5 text-yellow-500" aria-hidden="true" />
             <p className="ml-2 text-sm text-gray-500">Only {props.inventory_quantity} left</p>
         </div>}
         {isOutOfStock(props) && <div className="mt-6 flex items-center">
