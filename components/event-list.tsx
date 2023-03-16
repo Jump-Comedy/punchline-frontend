@@ -11,6 +11,12 @@ type EventListProps = {
 }
 export function EventList({products}: EventListProps) {
 
+    const consolidatedShowtimes = (product: Product) => {
+        const showtimes = product.activeVariants.map(v => (
+            v.options.map(o => toShowtime(o.value))
+        )).flat()
+        return [...new Set(showtimes)];
+    }
     const firstVariant = (variants: ProductVariant[]): ProductVariant | undefined => {
         return variants && variants.length !== 0 ? variants[0] : undefined
     }
@@ -36,8 +42,8 @@ export function EventList({products}: EventListProps) {
                     </h3>
                     <p className="text-sm text-gray-500">{product.description}</p>
                     <div className="flex-1 flex flex-col justify-end">
-                        {product.activeVariants.map(v => (
-                            <p key={v.id} className="text-sm italic text-gray-500">{v.options.map(o => `${toShowtime(o.value)}`)}</p>
+                        {consolidatedShowtimes(product).map(v => (
+                            <p key={v} className="text-sm italic text-gray-500">{v}</p>
                         ))}
                         <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product.activeVariants)?.prices[0] as MoneyAmount)}</p>
                     </div>
