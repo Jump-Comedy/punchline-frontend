@@ -227,7 +227,6 @@ export async function getStaticProps(context: any) {
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
     })
     const wrapper = productTransformer(await res.json())
-    console.log("wrap ", wrapper.activeVariants)
     return {
         props: { product: wrapper },
     }
