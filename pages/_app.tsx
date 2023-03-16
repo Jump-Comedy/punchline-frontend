@@ -1,4 +1,5 @@
 import '../styles/globals.css'
+import { FC } from "react";
 import type {AppProps} from 'next/app'
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
@@ -20,12 +21,19 @@ type AppPropsWithLayout = AppProps & {
     Component: NextPageWithLayout
 }
 
-function App({ Component, pageProps }: AppPropsWithLayout) {
-    const router = useRouter()
+const AppWrapper: FC<AppPropsWithLayout> = ({ Component, pageProps }: AppPropsWithLayout) => {
+    const { store, props } = wrapper.useWrappedStore(pageProps);
+    const getLayout = Component.getLayout ?? ((page) => page)
+    return <>
+        <GoogleAnalytics trackPageViews/>
+        <Provider store={store}><App>{getLayout(<Component {...props} />)}</App></Provider>
+    </>
+}
 
+const App = ({children}: any) => {
+    const router = useRouter()
     const dispatch = useAppDispatch();
     dispatch(fetchCart())
-    const { store, props } = wrapper.useWrappedStore(pageProps);
 
     useEffect(() => {
         const handleRouteChange = () => {
@@ -33,11 +41,6 @@ function App({ Component, pageProps }: AppPropsWithLayout) {
         }
         router.events.on('routeChangeStart', handleRouteChange)
     }, [router.events, dispatch]);
-
-    const getLayout = Component.getLayout ?? ((page) => page)
-    return <>
-        <GoogleAnalytics trackPageViews/>
-        <Provider store={store}>{getLayout(<Component {...props} />)}</Provider>
-    </>
+    return <>{children}</>
 }
-export default wrapper.withRedux(App);
+export default AppWrapper
