@@ -22,6 +22,17 @@ export function productTransformer(product: Product): Product {
         }
         return false;
     });
+    activeVariants.sort((a, b) => {
+        const priceA = a.prices[0].amount
+        const priceB = b.prices[0].amount
+        if (priceA < priceB) {
+            return -1
+        } else if (priceA > priceB) {
+            return 1
+        } else {
+            return 0
+        }
+    })
     return {...product, activeVariants} as Product
 }
 
