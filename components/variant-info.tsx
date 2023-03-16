@@ -26,5 +26,7 @@ const getVariantDisplayTitle = (variant: ProductVariant) => {
     } else if (showtime && title) {
         return <><div className={"text-lg text-accent"}>{toShowtime(showtime)}</div>
             <div className={"text-sm"}>{title}</div></>
+    } else {
+        return <div/>
     }
 }
