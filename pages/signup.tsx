@@ -2,10 +2,14 @@ import React, {ReactElement} from "react";
 import Link from "next/link";
 import StoreLayout from "../components/layout/store-layout";
 import {NextPageWithLayout} from "./_app";
+import Head from "next/head";
 
 
 const Page: NextPageWithLayout = () => {
     return <>
+        <Head>
+            <title>Sign Up - Comics, Promoters, Club Owners</title>
+        </Head>
         <div className="flex flex-wrap gap-4">
         <div className="card w-96 bg-base-100 shadow-xl">
             <div className="card-body">
