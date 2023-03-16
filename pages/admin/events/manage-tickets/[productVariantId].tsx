@@ -44,7 +44,7 @@ const Page: NextPageWithLayout = () => {
         loadTickets()
         loadVariant()
 
-    }, [productVariantId])
+    }, [productVariantId, getProductVariant, getTickets])
 
     function replaceIndexOfTicketIdWithTicket(tickets: Ticket[], ticketId: string, ticket: Ticket) {
         const newTickets = structuredClone(tickets)

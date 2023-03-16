@@ -31,7 +31,7 @@ const Page: NextPageWithLayout = () => {
             }
         }
         load()
-    }, [])
+    }, [getParticipantUser])
 
     const submit = async (values: any) => {
         try {

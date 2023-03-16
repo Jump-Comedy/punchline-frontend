@@ -85,14 +85,14 @@ export default function StoreLayout({children}: any) {
 
                             {!loggedIn && <div className="border-t border-gray-200 py-6 px-4 space-y-6">
                                 <div className="flow-root">
-                                    <a href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`} className="-m-2 p-2 block font-medium text-gray-900">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`} className="-m-2 p-2 block font-medium text-gray-900">
                                         Create an account
-                                    </a>
+                                    </Link>
                                 </div>
                                 <div className="flow-root">
-                                    <a href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`} className="-m-2 p-2 block font-medium text-gray-900">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`} className="-m-2 p-2 block font-medium text-gray-900">
                                         Sign in
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>}
                         </div>
@@ -111,25 +111,25 @@ export default function StoreLayout({children}: any) {
                                 <div className="h-16 flex items-center justify-between">
                                     {/* Logo (lg+) */}
                                     <div className="hidden lg:flex lg:items-center">
-                                        <a href="/">
+                                        <Link href="/">
                                             <span className="sr-only">Workflow</span>
                                             <img
                                                 className="h-8 w-auto"
                                                 src="https://i.imgur.com/VuRvaoH.png"
                                                 alt=""
                                             />
-                                        </a>
+                                        </Link>
                                     </div>
 
                                     <div className="hidden h-full lg:flex">
                                                 {navigation.pages.map((page) => (
-                                                    <a
+                                                    <Link
                                                         key={page.name}
                                                         href={page.href}
                                                         className="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
                                                     >
                                                         {page.name}
-                                                    </a>
+                                                    </Link>
                                                 ))}
                                     </div>
 
@@ -146,14 +146,14 @@ export default function StoreLayout({children}: any) {
                                     </div>
 
                                     {/* Logo (lg-) */}
-                                    <a href="/" className="lg:hidden">
+                                    <Link href="/" className="lg:hidden">
                                         <span className="sr-only">MyComedyTickets.com</span>
                                         <img
                                             src="https://i.imgur.com/VuRvaoH.png"
                                             alt=""
                                             className="h-8 w-auto"
                                         />
-                                    </a>
+                                    </Link>
 
                                     <div className="flex-1 flex items-center justify-end">
                                         <div className="flex items-center lg:ml-8">

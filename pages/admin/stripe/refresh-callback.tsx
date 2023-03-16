@@ -28,7 +28,7 @@ const Page: NextPageWithLayout = () => {
         }
 
         load()
-    }, [isLoading])
+    }, [isLoading, paymentAccount])
 
     return  <>
         <Head>

@@ -73,7 +73,7 @@ const Page: NextPageWithLayout = () => {
             }
         }
         load()
-    }, [productId])
+    }, [productId, getProduct])
 
     if (!initialValues) return <>Loading...</>
     return <div className={"prose"}>

@@ -22,7 +22,7 @@ const Page: NextPageWithLayout = () => {
 
     useEffect(() => {
         loadItems(defaultPaginationInput)
-    }, [getOrders])
+    }, [getOrders, loadItems])
 
     return <>
         <Head>

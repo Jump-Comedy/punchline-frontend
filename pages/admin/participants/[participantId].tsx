@@ -30,7 +30,7 @@ const Page: NextPageWithLayout = () => {
             }
         }
         load()
-    }, [participantId, router])
+    }, [participantId, router, getParticipant])
 
     const submit = async (values: any) => {
         try {
