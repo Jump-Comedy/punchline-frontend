@@ -13,10 +13,11 @@ import Head from "next/head";
 
 const initialValues: EventValues = {
     venueArrangementId: '',
+    currencyCode: 'cad',
     storeId: '',
     title: '',
     description: '',
-    shows: [{startDateTime: '', title: '', price: 10, currencyCode: "cad", variantId: "", participants: []}],
+    shows: [{startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
     thumbnail: '',
     serviceFeeValue: 0,
     status: "draft"
@@ -42,6 +43,7 @@ const Page: NextPageWithLayout = () => {
 
         } catch (e: any) {
             dispatch(addError(e.data.error))
+            window.scrollTo(0, 0)
         }
     }
 

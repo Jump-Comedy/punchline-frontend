@@ -9,6 +9,7 @@ import {Form, Formik} from "formik";
 import {isDisplayShowtime, toShowtime} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
 import {Participant} from "../../models/models";
+import Image from "next/image";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -20,11 +21,11 @@ export type Show = {
     startDateTime: string
     title: string
     price: number
-    currencyCode: string
     variantId: string
     participants: Participant[]
 }
 export type EventValues = {
+    currencyCode: string
     venueArrangementId?: string;
     title: string;
     description?: string;
@@ -37,7 +38,6 @@ export type EventValues = {
 const emptyShow: Show = {
     startDateTime: '', title: '',
     price: 0,
-    currencyCode: "",
     variantId: "",
     participants: []
 };
@@ -79,6 +79,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
 
+            {initialValues.thumbnail && <div className={"mb-6"}>
+                <div className="mb-6">
+                    <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>
+                </div>
+            </div>}
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <FileInput label="Featured Image" name="thumbnail"
@@ -123,6 +128,17 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                className="textarea textarea-bordered h-24"/>
                 </div>
             </div>
+
+            <div className={"mb-6"}>
+                <div className="form-control w-full max-w-xs">
+                    <SelectInput
+                        label={"Select Currency"}
+                        className="select select-bordered"
+                        name={`currencyCode`} optionDisplayField="name"
+                        optionValueField="code"
+                        defaultDisplay="Choose currency" options={currencies}/>
+                </div>
+            </div>
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text"
@@ -153,22 +169,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             </div>
                         </div>
                         <div className="mb-6">
-                            <div>
-                                <label htmlFor="price" className="block text-sm font-medium text-gray-700">
-                                    Price
-                                </label>
-                                <div className="mt-1 relative rounded-md shadow-sm">
-                                    <TextInput name={`shows[${i}].price`} type="text"
-                                               className="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
-                                    />
-                                    <div className="absolute inset-y-0 right-0 flex items-center">
-                                        <SelectInput
-                                            className="focus:ring-indigo-500 focus:border-indigo-500 h-full py-0 pl-2 pr-7 border-transparent bg-transparent text-gray-500 sm:text-sm rounded-md"
-                                            name={`shows[${i}].currencyCode`} optionDisplayField="name"
-                                            optionValueField="code"
-                                            defaultDisplay="Choose currency" options={currencies}/>
-                                    </div>
-                                </div>
+                            <div className="form-control w-full max-w-xs">
+                                <TextInput label="Price" name={`shows[${i}].price`} type="text"
+                                           className="input input-bordered w-full max-w-xs"
+                                />
                             </div>
                         </div>
                         <div className={"mb-6"}>
