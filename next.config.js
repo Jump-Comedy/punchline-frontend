@@ -20,8 +20,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/',
-        destination: '/store/events/list',
+        source: '/store/events/list',
+        destination: '/',
         permanent: true,
       },
     ]

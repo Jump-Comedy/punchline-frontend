@@ -1,10 +1,10 @@
-import StoreLayout from "../../../components/layout/store-layout";
+import StoreLayout from "../components/layout/store-layout";
 import React, {ReactElement, useEffect, useState} from "react";
-import {NextPageWithLayout} from "../../_app";
+import {NextPageWithLayout} from "./_app";
 import Head from "next/head";
-import {productsTransformer} from "../../../transformers/getProducts";
-import {EventList} from "../../../components/event-list";
-import {Product} from "../../../models/models";
+import {productsTransformer} from "../transformers/getProducts";
+import {EventList} from "../components/event-list";
+import {Product} from "../models/models";
 
 const Page: NextPageWithLayout<{products: Product[]}> = (props) => {
 
