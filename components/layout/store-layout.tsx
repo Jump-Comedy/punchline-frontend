@@ -9,6 +9,7 @@ import {StoreUser} from "../../models/models";
 import {Customer} from "@medusajs/medusa";
 import {setCustomer} from "../../store/user-slice";
 import {useStoreUser} from "../../hooks/store-user";
+import Link from "next/link";
 
 const navigation = {
     pages: [
@@ -75,9 +76,9 @@ export default function StoreLayout({children}: any) {
                             <div className="border-t border-gray-200 py-6 px-4 space-y-6">
                                 {navigation.pages.map((page) => (
                                     <div key={page.name} className="flow-root">
-                                        <a href={page.href} className="-m-2 p-2 block font-medium text-gray-900">
+                                        <Link href={page.href} className="-m-2 p-2 block font-medium text-gray-900">
                                             {page.name}
-                                        </a>
+                                        </Link>
                                     </div>
                                 ))}
                             </div>
