@@ -11,14 +11,14 @@ export default function OrderTotals({order}: OrderTotalsProps) {
             <dt className="font-medium text-gray-900">Subtotal</dt>
             <dd className="text-gray-700">{formatRegionAmount(order.region, order.subtotal)}</dd>
         </div>
-        <div className="flex justify-between">
-            <dt className="font-medium text-gray-900">Tax</dt>
-            <dd className="text-gray-700">{formatRegionAmount(order.region, order.tax_total)}</dd>
-        </div>
         {order.shipping_total !== 0 && <div className="flex justify-between">
             <dt className="font-medium text-gray-900">Service Fee</dt>
             <dd className="text-gray-700">{formatRegionAmount(order.region, order.shipping_total)}</dd>
         </div>}
+        <div className="flex justify-between">
+            <dt className="font-medium text-gray-900">Tax</dt>
+            <dd className="text-gray-700">{formatRegionAmount(order.region, order.tax_total)}</dd>
+        </div>
         <div className="flex justify-between">
             <dt className="font-medium text-gray-900">Total</dt>
             <dd className="text-gray-900">{formatRegionAmount(order.region, order.total)}</dd>
