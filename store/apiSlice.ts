@@ -264,10 +264,24 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
+        createTipPaymentIntent: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/stripe/tip/create-payment-intent`,
+                method: 'POST',
+                body: payload
+            }),
+        }),
+        cancelTipPaymentIntent: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/stripe/tip/cancel-payment-intent`,
+                method: 'POST',
+                body: payload
+            }),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useUpdateParticipantUserMutation, useLazyGetParticipantUserQuery, useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useCancelTipPaymentIntentMutation, useCreateTipPaymentIntentMutation, useUpdateParticipantUserMutation, useLazyGetParticipantUserQuery, useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

@@ -2,7 +2,6 @@ import Head from "next/head";
 import * as React from "react";
 import {ReactElement} from "react";
 import StoreLayout from "../components/layout/store-layout";
-import {ParticipantInfo} from "../components/participant-info"
 import {NextPageWithLayout} from "./_app";
 import {productsTransformer} from "../transformers/getProducts";
 import {EventList} from "../components/event-list";
@@ -10,6 +9,7 @@ import {Participant, Product, Store, Venue} from "../models/models";
 import {isParticipant} from "../guards/isParticipant";
 import {isVenue} from "../guards/isVenue";
 import {VenueInfo} from "../components/venue-info";
+import ParticipantSlugEntity from "../components/participant-slug-entity";
 
 const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, products: Product[]}> = (props) => {
 
@@ -17,10 +17,8 @@ const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, product
         <Head>
             <title>{props.slugEntity && props.slugEntity.name}</title>
         </Head>
-        {isParticipant(props.slugEntity) && <div className={"mb-10"}><ParticipantInfo participant={props.slugEntity} /></div>}
+        {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
         {isVenue(props.slugEntity) && <div className={"mb-10"}><VenueInfo venue={props.slugEntity} /></div>}
-        {isParticipant(props.slugEntity) && props.products.length !== 0 && <div className="mb-10">{props.slugEntity.name} is performing at the below shows.</div>}
-
         <EventList products={props.products}/>
     </>
 }

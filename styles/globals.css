@@ -47,3 +47,7 @@ ul[role='navigation'] li.disabled a {
 ul[role='navigation'] li.selected {
   text-decoration: underline;
 }
+
+.StripeElement {
+  width: 100%
+}
