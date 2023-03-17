@@ -18,6 +18,6 @@ export default function ParticipantSlugEntity({participant, products}: Participa
         {isParticipantUser(participant) && <div className={"grow bg-gray-100 p-4"}><Tip participantUser={participant} /></div>}
         {isParticipant(participant) && <div className={"grow"}><ParticipantInfo participant={participant} /></div>}
     </div>
-        {products && products.length !== 0 && <div className="mt-10">{participant.name} is performing at the below shows.</div>}
+        {products && products.length !== 0 && <div className="mt-10 mb-10">{participant.name} is performing at the below shows.</div>}
     </>
 }
