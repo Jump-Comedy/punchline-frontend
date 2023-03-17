@@ -13,6 +13,7 @@ import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import Head from "next/head";
 import * as React from "react";
+import Image from "next/image";
 
 const Page: NextPageWithLayout = () => {
 
@@ -45,8 +46,8 @@ const Page: NextPageWithLayout = () => {
             <table className="table w-full">
                 <thead>
                 <tr>
+                    <th></th>
                     <th>Name</th>
-                    <th>Edit</th>
                     <th>Scan Tickets</th>
                     <th>Delete</th>
                 </tr>
@@ -58,18 +59,15 @@ const Page: NextPageWithLayout = () => {
                         <div className="flex items-center space-x-3">
                             <div className="avatar">
                                 <div className="mask mask-squircle w-12 h-12">
-                                    {p.thumbnail && <img src={p.thumbnail} alt="Avatar Tailwind CSS Component" />}
+                                    {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={75} height={75}/>}
                                 </div>
-                            </div>
-                            <div>
-                                <div className="font-bold">{p.title}</div>
                             </div>
                         </div>
                     </td>
                     <td>
-                        <Link className={"btn-link btn"} href={`/admin/events/edit/${p.id}`}>Edit</Link>
+                        <Link className={"btn-link btn"} href={`/admin/events/edit/${p.id}`}><div className="font-bold">{p.title}</div></Link>
                     </td>
-                    <td>
+                        <td>
 
                         {p.variants.length === 1 && <button className="btn btn-link" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Scan Tickets</button>}
                         {p.variants.length >1 && <div className="dropdown">
