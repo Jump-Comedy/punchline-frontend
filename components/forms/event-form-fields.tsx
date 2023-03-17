@@ -66,7 +66,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             setStoreId(stores[0]?.id)
         }
 
-    }, [venueArrangements, currencies, stores, venueArrangementId, storeId])
+    }, [venueArrangements, currencies, stores, venueArrangementId, storeId, initialValues])
 
     const dateTimeChanged = (value: string, show: Show) => {
         const v = show.title.trim()

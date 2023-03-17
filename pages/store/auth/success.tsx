@@ -21,6 +21,6 @@ export default function AuthSuccess() {
             }
         }
         load()
-    }, [])
-    return <>hi</>
+    }, [dispatch, getCustomerUser, router])
+    return <></>
 }

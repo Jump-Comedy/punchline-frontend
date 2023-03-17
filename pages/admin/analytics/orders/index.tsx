@@ -1,7 +1,7 @@
 import {useLazyGetOrdersForLoggedInAdminUserQuery } from "../../../../store/apiSlice";
 import OrderList from "../../../../components/order-list";
 import ReactPaginate from "react-paginate";
-import {ReactElement, useEffect, useState} from "react";
+import {ReactElement, useCallback, useEffect, useState} from "react";
 import {Order} from "@medusajs/medusa";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
 import AdminLayout from "../../../../components/layout/admin-layout";
@@ -12,11 +12,11 @@ const Page: NextPageWithLayout = () => {
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
     const [orders, setOrders] = useState<Order[]>()
 
-    const loadItems = async (input: PaginationInput) => {
+    const loadItems = useCallback(async (input: PaginationInput) => {
         const data = (await getOrders(input)).data
         setOrders(data?.items)
         initialize(data?.count as number)
-    }
+    }, [getOrders])
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 

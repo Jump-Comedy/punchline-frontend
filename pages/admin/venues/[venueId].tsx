@@ -41,7 +41,7 @@ const Page: NextPageWithLayout = () => {
             }
         }
         load()
-    }, [venueId])
+    }, [venueId, getVenue])
 
     const venueToInitialValues = (venue: Venue): VenueValues => {
         return {

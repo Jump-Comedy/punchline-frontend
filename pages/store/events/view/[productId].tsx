@@ -1,4 +1,4 @@
-import React, {ReactElement, useEffect, useState} from 'react'
+import React, {ReactElement, useCallback, useEffect, useState} from 'react'
 import {RadioGroup} from '@headlessui/react'
 import {useRouter} from 'next/router'
 
@@ -43,12 +43,12 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
 
     const dispatch = useAppDispatch();
 
-    const setVariantId = (variantId: string) => {
+    const setVariantId = useCallback((variantId: string) => {
         setSelectedVariantId(variantId)
         setSelectedVariant(product.activeVariants.find(v => v.id === variantId))
         const hasInventory = product.activeVariants.find(v => v.id === variantId && v.inventory_quantity != 0)
         setShowAddToBag(hasInventory !== undefined)
-    }
+    }, [])
     const addToCart = async (action: string) => {
         const lineItem = {
             variant_id: selectedVariantId,
@@ -71,7 +71,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
             setVariantId(product.activeVariants[0].id as string)
         }
         setShowAddToBag(firstVariantCanBeAddedToCart(product.activeVariants))
-    }, [])
+    }, [product, setVariantId])
     if (product === undefined) return <></>;
     return (
         <>

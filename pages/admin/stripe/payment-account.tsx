@@ -24,7 +24,7 @@ const Page: NextPageWithLayout = () => {
             }
         }
         load();
-    }, [])
+    }, [getPaymentAccount, dispatch])
 
     if (getPaymentAccountResult.isLoading) return <>Loading...</>
     return <>

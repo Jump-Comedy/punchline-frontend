@@ -50,7 +50,7 @@ const Page: NextPageWithLayout = () => {
             setEmailReadOnly(true)
             setEmail(customerEmail)
         }
-    }, [loggedIn])
+    }, [loggedIn, setEmailReadOnly, setEmail, customerEmail])
 
     const dispatch = useAppDispatch();
     const updateQuantity = async (lineItemId: string, quantity: number) => {

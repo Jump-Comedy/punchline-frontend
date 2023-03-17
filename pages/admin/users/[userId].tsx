@@ -37,7 +37,7 @@ const Page: NextPageWithLayout = () => {
 
         }
         load()
-    }, [userId] )
+    }, [userId, getUser] )
 
     return <>
         <Head>
