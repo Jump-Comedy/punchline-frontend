@@ -7,6 +7,7 @@ import {
 import {useCancelTipPaymentIntentMutation} from "../store/apiSlice";
 import {PaymentIntent, StripeCardElement} from "@stripe/stripe-js";
 import {BeatLoader} from "react-spinners";
+import {ParticipantUser} from "../models/models";
 
 type TipCheckoutForm = {
     amount: number
@@ -14,8 +15,9 @@ type TipCheckoutForm = {
     clientSecret: string,
     resetClientSecret: () => void
     showSuccess: (paymentIntent: PaymentIntent) => void
+    participant: ParticipantUser
 }
-export default function TipCheckoutForm({clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
+export default function TipCheckoutForm({participant, clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
     const stripe = useStripe();
     const elements = useElements();
     const [cancelTipPaymentIntent] = useCancelTipPaymentIntentMutation()
@@ -67,7 +69,7 @@ export default function TipCheckoutForm({clientSecret, paymentIntentId, amount, 
                                 <img src="https://icons.veryicon.com/png/o/object/hand-painted-icons-of-daily-necessities/beer-53.png" />
                             </div>
                         </div>
-                        <h3 className="font-bold text-lg">You're supporting Nick Reynoldson</h3>
+                        <h3 className="font-bold text-lg">You are supporting {participant.name}</h3>
                         <div className={"mb-6 mt-6 max-w-full w-full"}>
                             <CardElement/>
                         </div>

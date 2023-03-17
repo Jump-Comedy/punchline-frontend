@@ -98,7 +98,7 @@ export default function Tip({participantUser}: TipProps) {
             <button onClick={createPaymentIntent} className="btn btn-primary max-w-full w-full">Support ${amount}</button>
         </div>}
         {!showSuccessMessage && clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
-            <TipCheckoutForm showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
+            <TipCheckoutForm participant={participantUser} showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
         </Elements>}
     </>
 }
