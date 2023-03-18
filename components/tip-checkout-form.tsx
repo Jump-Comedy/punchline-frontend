@@ -1,9 +1,5 @@
-import React, {useEffect, useRef, useState} from "react";
-import {
-    PaymentElement,
-    useStripe,
-    useElements, CardElement
-} from "@stripe/react-stripe-js";
+import React, {useState} from "react";
+import {CardElement, useElements, useStripe} from "@stripe/react-stripe-js";
 import {useCancelTipPaymentIntentMutation} from "../store/apiSlice";
 import {PaymentIntent, StripeCardElement} from "@stripe/stripe-js";
 import {BeatLoader} from "react-spinners";
@@ -38,7 +34,7 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
         if (!stripe || !elements) {
             return;
         }
-
+        setMessage("")
         setIsLoading(true);
         const {error, paymentIntent} = await stripe?.confirmCardPayment(clientSecret, {
             payment_method: {
@@ -60,9 +56,9 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
     };
 
 
-    return ( <div className={`modal w-full max-w-full modal-bottom sm:modal-middle  ${showModal ? 'modal-open' : ''}`} id="my-modal-2">
+    return ( <div className={`modal w-full max-w-full  ${showModal ? 'modal-open' : ''}`} id="my-modal-2">
             <form id="payment-form" onSubmit={handleSubmit}>
-                <div className={`modal-box`}>
+                <div className={`modal-box w-full max-w-full`}>
                     <div className="flex items-center gap-4 flex-col">
                         <div className="avatar placeholder bg-white">
                             <div className="bg-white rounded-full w-16">
@@ -76,7 +72,12 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
                         {isLoading ? <BeatLoader color="#c41141"/> :
                             <><button disabled={isLoading || !stripe || !elements}  type={"submit"} className="btn btn-primary max-w-full w-full">Pay ${amount}</button>
                             <button onClick={cancel} type={"button"}  disabled={isLoading || !stripe || !elements}  className="btn btn-ghost max-w-full w-full">Cancel</button></>}
-                        {message && <div id="payment-message">{message}</div>}
+                        {message && <div className="alert alert-error shadow-lg">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                <span>{message}</span>
+                            </div>
+                        </div>}
 
                     </div>
                 </div>

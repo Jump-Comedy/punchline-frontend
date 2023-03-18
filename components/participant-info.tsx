@@ -1,5 +1,4 @@
 import {Participant} from "../models/models";
-import {ParticipantSocial} from "./participant-social";
 
 type ParticipantProps = {
     participant: Participant
@@ -12,7 +11,7 @@ export function ParticipantInfo({participant}: ParticipantProps) {
         </div>
         <div className="avatar">
             <div className="w-full rounded">
-                <img alt={participant.name} src={participant.picture} className="max-w-xl rounded-lg shadow-2xl"/>
+                <img alt={participant.name} src={participant.picture} className="max-w-xl xs:max-w-full rounded-lg shadow-2xl"/>
             </div>
         </div>
 

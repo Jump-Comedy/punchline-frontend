@@ -4,11 +4,20 @@ import {useState} from "react";
 import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
 import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
-import {FaCheckCircle} from "react-icons/fa";
 
 type TipProps = {
     participantUser: ParticipantUser
 }
+
+type TipOption = {
+    count: number
+    selected: boolean
+}
+const tipOptions: TipOption[] = [
+    {count: 1, selected: false},
+    {count: 2, selected: true},
+    {count: 3, selected: false}
+]
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
 const unitCost = 5
 export default function Tip({participantUser}: TipProps) {
@@ -16,8 +25,8 @@ export default function Tip({participantUser}: TipProps) {
     const [paymentIntentId, setPaymentIntentId] = useState("")
     const [name, setName] = useState("");
     const [note, setNote] = useState("");
-    const [tipItemCount, setTipItemCount] = useState(1)
-    const [amount, setAmount] = useState(1)
+    const [tipItemCount, setTipItemCount] = useState(2)
+    const [amount, setAmount] = useState(tipItemCount * unitCost)
     const [showSuccessMessage, setShowSuccessMessage] = useState(false)
 
     const [createTipPaymentIntent] = useCreateTipPaymentIntentMutation()
@@ -38,6 +47,11 @@ export default function Tip({participantUser}: TipProps) {
     }
 
     const update = (tipItemCount: number) => {
+        if (!tipItemCount) return
+        for (const t of tipOptions) {
+            if (t.count === tipItemCount) t.selected = true
+            else t.selected = false
+        }
         setTipItemCount(tipItemCount)
         setAmount(tipItemCount * unitCost)
     }
@@ -48,56 +62,48 @@ export default function Tip({participantUser}: TipProps) {
     }
 
     return <>
-        {showSuccessMessage && <div>
-            <div className="flex justify-center">
-                <div>
-                    <div className={"text-9xl"}><FaCheckCircle className={"text-green-700"}/></div>
-                </div>
+        <div className="flex items-center gap-4 flex-col">
+            <div className="flex items-center gap-4">
+                {!showSuccessMessage && <div className={"text-black text-3xl"}>Buy {participantUser.name} a beer</div>}
+                {showSuccessMessage && <div className="alert alert-success shadow-lg">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span>Thank you for supporting {participantUser.name}.</span>
+                    </div>
+                </div>}
             </div>
-            <div className="flex justify-center">
-                <div>
-                    <div className={"text-3xl"}>Thank you for supporting {participantUser.name}.</div>
-                </div>
-            </div>
-
-        </div>}
-        {!showSuccessMessage && <div className="flex items-center gap-4 flex-col">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center bg-gray-50 gap-4 border-gray-200 max-w-full w-full border border-solid p-6">
             <div>
-            <div className="avatar placeholder bg-white">
-                <div className="bg-white rounded-full w-16">
-                    <img src="https://icons.veryicon.com/png/o/object/hand-painted-icons-of-daily-necessities/beer-53.png" />
+                <div className="avatar placeholder">
+                    <div className="rounded-full w-16">
+                        <img src="https://i.imgur.com/2GWthJ6.png" />
+                    </div>
                 </div>
             </div>
-            </div>
-                <div className="avatar placeholder bg-white">
+                <div className="avatar placeholder">
                     <div className="rounded-full w-12">
                         <span className="text-xl">X</span>
                     </div>
                 </div>
-            <div className="avatar placeholder" onClick={() => update(1)}>
-                <div className="bg-neutral-focus text-neutral-content rounded-full w-16 bg-accent">
-                    <span className="text-xl">1</span>
-                </div>
-            </div>
-            <div className="avatar placeholder" onClick={() => update(3)}>
-                <div className="bg-neutral-focus text-neutral-content rounded-full w-16 bg-accent">
-                    <span className="text-xl">3</span>
-                </div>
-            </div>
-            <div className="avatar placeholder" onClick={() => update(5)}>
-                <div className="bg-neutral-focus text-neutral-content rounded-full w-16 bg-accent">
-                    <span className="text-xl">5</span>
-                </div>
-            </div>
-            <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={tipItemCount} className="input input-bordered w-28 h-16 max-w-xs" />
-        </div>
+            {tipOptions.map(t => <div className="avatar placeholder" onClick={() => update(t.count)}>
+                    <div className={`${t.selected ? ' ring ring-primary ring-offset-base-100 ring-offset-2' : ''} bg-accent text-neutral-content rounded-full w-16 bg-accent`}>
+                        <span className="text-xl">{t.count}</span>
+                    </div>
+                </div>)}
 
-            <input type="text" onChange={e => setName(e.target.value)} placeholder={"Name or @yourtwitter (optional)"} className="input input-bordered max-w-full w-full h-16" />
-            <textarea  onChange={e => setNote(e.target.value)}  placeholder={"Say something nice (optional)"} className="textarea-md input-bordered max-w-full w-full h-32" />
+            <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={tipItemCount} className="input input-bordered w-20 h-16" />
+        </div>
+            <div className="flex items-center gap-4 w-full">
+                <input type="text" onChange={e => setName(e.target.value)} placeholder={"Name or URL of social profile (optional)"} className="input input-bordered grow h-16" />
+            </div>
+            <div className="flex items-center gap-4 w-full">
+                <textarea  onChange={e => setNote(e.target.value)}  placeholder={"Say something nice (optional)"} className="textarea-md input input-bordered grow h-32" />
+            </div>
+            <div className="flex items-center gap-4 w-full">
             <button onClick={createPaymentIntent} className="btn btn-primary max-w-full w-full">Support ${amount}</button>
-        </div>}
-        {!showSuccessMessage && clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
+            </div>
+        </div>
+        {clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
             <TipCheckoutForm participant={participantUser} showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
         </Elements>}
     </>
