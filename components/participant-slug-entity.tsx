@@ -14,7 +14,7 @@ type ParticipantSlugEntityProps = {
 export default function ParticipantSlugEntity({participant, products}: ParticipantSlugEntityProps) {
     return <><h1 className="text-5xl font-bold">{participant.name}</h1>
     <ParticipantSocial participant={participant}/>
-    <div className={"flex flex-wrap gap-4 sm:flex-row-reverse items-center justify-center"}>
+    <div className={"flex flex-wrap sm:flex-row-reverse gap-4"}>
         {isParticipantUser(participant) && <div className={"grow border-gray-500 border border-solid p-4"}><Tip participantUser={participant} /></div>}
         {isParticipant(participant) && <div className={"grow"}><ParticipantInfo participant={participant} /></div>}
     </div>

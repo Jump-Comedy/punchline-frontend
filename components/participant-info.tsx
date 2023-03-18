@@ -10,10 +10,9 @@ export function ParticipantInfo({participant}: ParticipantProps) {
             {participant.profile && <p className="py-6">{participant.profile}</p>}
         </div>
         <div className="avatar">
-            <div className="w-full rounded">
-                <img alt={participant.name} src={participant.picture} className="max-w-xl xs:max-w-full rounded-lg shadow-2xl"/>
+            <div className="rounded">
+                <img alt={participant.name} src={participant.picture} className="max-w-xl xs:w-full rounded-lg shadow-2xl"/>
             </div>
         </div>
-
     </div>
 }
