@@ -47,13 +47,15 @@ export default function Tip({participantUser}: TipProps) {
     }
 
     const update = (tipItemCount: number) => {
-        if (!tipItemCount) return
         for (const t of tipOptions) {
             if (t.count === tipItemCount) t.selected = true
             else t.selected = false
         }
         setTipItemCount(tipItemCount)
-        setAmount(tipItemCount * unitCost)
+        if (!tipItemCount) {
+
+        }
+        setAmount(tipItemCount ? tipItemCount * unitCost : 0)
     }
 
     const resetClientSecret = () => {
@@ -62,8 +64,8 @@ export default function Tip({participantUser}: TipProps) {
     }
 
     return <>
-        <div className="flex items-center gap-4 flex-col">
-            <div className="flex items-center gap-4">
+        <div className="flex gap-4 flex-col">
+            <div className="flex gap-2">
                 {!showSuccessMessage && <div className={"text-black text-3xl"}>Buy {participantUser.name} a beer</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
                     <div>
@@ -72,35 +74,34 @@ export default function Tip({participantUser}: TipProps) {
                     </div>
                 </div>}
             </div>
-        <div className="flex items-center bg-gray-50 gap-4 border-gray-200 max-w-full w-full border border-solid p-6">
-            <div>
-                <div className="avatar placeholder">
-                    <div className="rounded-full w-16">
-                        <img src="https://i.imgur.com/2GWthJ6.png" />
-                    </div>
+        <div className="flex bg-gray-50 gap-2 border-gray-200 border border-solid p-4">
+            <div className="avatar placeholder grow">
+                <div className="rounded-full w-full">
+                    <img src="https://i.imgur.com/2GWthJ6.png"/>
                 </div>
             </div>
-                <div className="avatar placeholder">
-                    <div className="rounded-full w-12">
-                        <span className="text-xl">X</span>
-                    </div>
+            <div className="avatar placeholder grow">
+                <div className="rounded-full">
+                    <span className="text-xl">X</span>
                 </div>
-            {tipOptions.map(t => <div key={t.count} className="avatar placeholder" onClick={() => update(t.count)}>
-                    <div className={`${t.selected ? ' ring ring-primary ring-offset-base-100 ring-offset-2' : ''} bg-accent text-neutral-content rounded-full w-16 bg-accent`}>
+            </div>
+            {tipOptions.map(t => <div key={t.count} className="grow avatar placeholder" onClick={() => update(t.count)}>
+                    <div className={`${t.selected ? ' ring ring-primary ring-offset-base-100 ring-offset-2' : ''} bg-accent text-neutral-content h-12 rounded-full bg-accent`}>
                         <span className="text-xl">{t.count}</span>
                     </div>
                 </div>)}
-
-            <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={tipItemCount} className="input input-bordered w-20 h-16" />
+            <div className="grow avatar placeholder">
+                <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={tipItemCount} className="input input-bordered w-14 h-12" />
+            </div>
         </div>
-            <div className="flex items-center gap-4 w-full">
+            <div className="flex gap-4">
                 <input type="text" onChange={e => setName(e.target.value)} placeholder={"Name or URL of social profile (optional)"} className="input input-bordered grow h-16" />
             </div>
-            <div className="flex items-center gap-4 w-full">
+            <div className="flex gap-4">
                 <textarea  onChange={e => setNote(e.target.value)}  placeholder={"Say something nice (optional)"} className="textarea-md input input-bordered grow h-32" />
             </div>
-            <div className="flex items-center gap-4 w-full">
-            <button onClick={createPaymentIntent} className="btn btn-primary max-w-full w-full">Support ${amount}</button>
+            <div className="flex gap-4">
+            <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-primary">Support ${amount}</button>
             </div>
         </div>
         {clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
