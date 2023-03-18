@@ -85,7 +85,7 @@ export default function Tip({participantUser}: TipProps) {
                         <span className="text-xl">X</span>
                     </div>
                 </div>
-            {tipOptions.map(t => <div className="avatar placeholder" onClick={() => update(t.count)}>
+            {tipOptions.map(t => <div key={t.count} className="avatar placeholder" onClick={() => update(t.count)}>
                     <div className={`${t.selected ? ' ring ring-primary ring-offset-base-100 ring-offset-2' : ''} bg-accent text-neutral-content rounded-full w-16 bg-accent`}>
                         <span className="text-xl">{t.count}</span>
                     </div>
