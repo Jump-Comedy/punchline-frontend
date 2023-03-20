@@ -7,6 +7,7 @@ import Head from "next/head";
 import * as React from "react";
 import {useRouter} from "next/router";
 import {isParticipantUser} from "../../guards/isParticipantUser";
+import Link from "next/link";
 
 type PageProps = {
     transfers: TipTransfer[]
@@ -31,6 +32,13 @@ const Page: NextPageWithLayout<PageProps> = ({transfers, participantUser}: PageP
         <Head>
             <title>{participantUser.name}&#39;s Supporters</title>
         </Head>
+        {transfers.length === 0 && <div>Nobody has supported ${participantUser.name} yet. <Link href={`/${participantUser.slug}`}>Be the first!</Link></div>}
+        {transfers.length !== 0 && <div className="stats shadow mb-10">
+            <div className="stat">
+                <div className="stat-title">Total Supporters</div>
+                <div className="stat-value">{transfers.length}</div>
+            </div>
+        </div>}
         {transfers.map((t, i) => <div key={i} className="chat chat-start">
                 <div className="chat-image avatar">
                     <div className="w-10 rounded-full">
