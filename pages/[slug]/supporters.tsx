@@ -32,7 +32,7 @@ const Page: NextPageWithLayout<PageProps> = ({transfers, participantUser}: PageP
         <Head>
             <title>{participantUser.name}&#39;s Supporters</title>
         </Head>
-        {transfers.length === 0 && <div>Nobody has supported ${participantUser.name} yet. <Link href={`/${participantUser.slug}`}>Be the first!</Link></div>}
+        {transfers.length === 0 && <div>Nobody has supported {participantUser.name} yet. <Link className={"btn btn-link"} href={`/${participantUser.slug}`}>Be the first!</Link></div>}
         {transfers.length !== 0 && <div className="stats shadow mb-10">
             <div className="stat">
                 <div className="stat-title">Total Supporters</div>
