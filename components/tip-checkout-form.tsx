@@ -4,6 +4,7 @@ import {useCancelTipPaymentIntentMutation} from "../store/apiSlice";
 import {PaymentIntent, StripeCardElement} from "@stripe/stripe-js";
 import {BeatLoader} from "react-spinners";
 import {ParticipantUser} from "../models/models";
+import {FaGlassMartiniAlt} from "react-icons/fa";
 
 type TipCheckoutForm = {
     amount: number
@@ -61,8 +62,8 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
                 <div className={`modal-box w-full max-w-full`}>
                     <div className="flex items-center gap-4 flex-col">
                         <div className="avatar placeholder bg-white">
-                            <div className="bg-white rounded-full w-16">
-                                <img src="https://icons.veryicon.com/png/o/object/hand-painted-icons-of-daily-necessities/beer-53.png" />
+                            <div className="bg-white rounded-full w-16 text-4xl">
+                                <FaGlassMartiniAlt/>
                             </div>
                         </div>
                         <h3 className="font-bold text-lg">You are supporting {participant.name}</h3>
