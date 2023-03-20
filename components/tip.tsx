@@ -5,6 +5,7 @@ import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
 import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
 import {FaGlassMartiniAlt} from "react-icons/fa";
+import {RecentTips} from "./recent-tips";
 
 type TipProps = {
     participantUser: ParticipantUser
@@ -26,8 +27,8 @@ export default function Tip({participantUser}: TipProps) {
     const [paymentIntentId, setPaymentIntentId] = useState("")
     const [name, setName] = useState("");
     const [note, setNote] = useState("");
-    const [tipItemCount, setTipItemCount] = useState(2)
-    const [amount, setAmount] = useState(tipItemCount * unitCost)
+    const [unitCount, setUnitCount] = useState(2)
+    const [amount, setAmount] = useState(unitCount * unitCost)
     const [showSuccessMessage, setShowSuccessMessage] = useState(false)
 
     const [createTipPaymentIntent] = useCreateTipPaymentIntentMutation()
@@ -39,7 +40,7 @@ export default function Tip({participantUser}: TipProps) {
     const createPaymentIntent = async () => {
         const paymentIntent = await createTipPaymentIntent({
             slug: participantUser.slug,
-            tipItemCount,
+            unitCount,
             name,
             note
         }).unwrap()
@@ -52,10 +53,7 @@ export default function Tip({participantUser}: TipProps) {
             if (t.count === tipItemCount) t.selected = true
             else t.selected = false
         }
-        setTipItemCount(tipItemCount)
-        if (!tipItemCount) {
-
-        }
+        setUnitCount(tipItemCount)
         setAmount(tipItemCount ? tipItemCount * unitCost : 0)
     }
 
@@ -92,7 +90,7 @@ export default function Tip({participantUser}: TipProps) {
                     </div>
                 </div>)}
             <div className="grow avatar placeholder">
-                <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={tipItemCount} className="input input-bordered w-14 h-12" />
+                <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-14 h-12" />
             </div>
         </div>
             <div className="flex gap-4">

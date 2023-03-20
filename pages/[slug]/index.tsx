@@ -10,6 +10,7 @@ import {isParticipant} from "../../guards/isParticipant";
 import {isVenue} from "../../guards/isVenue";
 import {VenueInfo} from "../../components/venue-info";
 import ParticipantSlugEntity from "../../components/participant-slug-entity";
+import {isStore} from "../../guards/isStore";
 
 const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, products: Product[]}> = (props) => {
 
@@ -18,8 +19,8 @@ const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, product
             <title>{props.slugEntity && props.slugEntity.name}</title>
         </Head>
         {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
-        {isVenue(props.slugEntity) && <div className={"mb-10"}><VenueInfo venue={props.slugEntity} /></div>}
-        <EventList products={props.products}/>
+        {isVenue(props.slugEntity) && <div className={"mb-10"}><VenueInfo venue={props.slugEntity} /> <EventList products={props.products}/></div>}
+        {isStore(props.slugEntity) && <EventList products={props.products}/>}
     </>
 }
 export default Page

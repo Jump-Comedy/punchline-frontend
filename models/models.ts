@@ -63,6 +63,7 @@ export type StoreUser = {
 
 export type User = MedusaUser &  {
     stores: Store[]
+    tips: Tip[]
 }
 
 export type Product = MedusaProduct & {
@@ -128,12 +129,12 @@ export function isProductPaymentInfo(obj: any): obj is ProductPaymentInfo {
         (obj as ProductPaymentInfo).transferAmount !== undefined;
 }
 
-export type TipTransfer = {
+export type Tip = {
     amount: number
     currency: string
     name: string
     note: string
-    tipItemCount: number
+    unitCount: number
     unitCost: number
 }
 

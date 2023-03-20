@@ -42,6 +42,7 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
                 card: elements?.getElement(CardElement) as StripeCardElement
             }
         })
+        resetClientSecret()
         if (!error && paymentIntent?.id) {
             setIsLoading(false)
             setShowModal(false)
