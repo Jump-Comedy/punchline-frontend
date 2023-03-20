@@ -4,6 +4,7 @@ import {useState} from "react";
 import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
 import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
+import {FaGlassMartiniAlt} from "react-icons/fa";
 
 type TipProps = {
     participantUser: ParticipantUser
@@ -66,7 +67,7 @@ export default function Tip({participantUser}: TipProps) {
     return <>
         <div className="flex gap-4 flex-col">
             <div className="flex gap-2">
-                {!showSuccessMessage && <div className={"text-black text-3xl"}>Buy {participantUser.name} a beer</div>}
+                {!showSuccessMessage && <div className={"text-black text-3xl"}>Buy {participantUser.name} a drink</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -76,8 +77,8 @@ export default function Tip({participantUser}: TipProps) {
             </div>
         <div className="flex bg-gray-50 gap-2 border-gray-200 border border-solid p-4">
             <div className="avatar placeholder grow">
-                <div className="rounded-full w-full">
-                    <img src="https://i.imgur.com/2GWthJ6.png"/>
+                <div className="rounded-full w-full text-4xl">
+                    <FaGlassMartiniAlt/>
                 </div>
             </div>
             <div className="avatar placeholder grow">
