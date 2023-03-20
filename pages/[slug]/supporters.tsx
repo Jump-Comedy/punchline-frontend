@@ -6,10 +6,11 @@ import {ParticipantUser, TipTransfer} from "../../models/models";
 import Head from "next/head";
 import * as React from "react";
 import {useRouter} from "next/router";
+import {isParticipantUser} from "../../guards/isParticipantUser";
 
 type PageProps = {
     transfers: TipTransfer[]
-    participantUser: ParticipantUser
+    participantUser?: ParticipantUser
 }
 
 const Page: NextPageWithLayout<PageProps> = ({transfers, participantUser}: PageProps) => {
@@ -21,6 +22,9 @@ const Page: NextPageWithLayout<PageProps> = ({transfers, participantUser}: PageP
         return `${getName(t)} bought ${t.tipItemCount} ${t.tipItemCount === 1 ? 'drink' : 'drinks'} ${t.note ? ` and said ${t.note}` : ''}`
     }
 
+    if (!participantUser) {
+        return <>404</>
+    }
     if (router.isFallback) return <>Loading...</>
 
     return <>
@@ -47,8 +51,8 @@ Page.getLayout = function getLayout(page: ReactElement) {
 }
 
 export async function getStaticPaths() {
-    const stores = await get(`/seo/slugs`)
-    const shape = stores.map( (s: any) => ({params: {slug: s.name}} ))
+    const slugs = (await get(`/seo/slugs`)).filter( (s: any) => s.type === 'participant')
+    const shape = slugs.map( (s: any) => ({params: {slug: s.name}} ))
     return {
         paths: shape,
         fallback: true
@@ -56,9 +60,13 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps(context: any) {
-    let transfers = await get(`/admin/c/stripe/tip/${context.params.slug}/transfers`)
     const slugEntity = await get(`/seo/slugs/${context.params.slug}`);
-    return {
-        props: { transfers, participantUser: slugEntity },
+    if (isParticipantUser(slugEntity)) {
+        let transfers = await get(`/admin/c/stripe/tip/${context.params.slug}/transfers`)
+        return {
+            props: { transfers, participantUser: slugEntity },
+        }
+    } else {
+        return { props: { transfers: [] } }
     }
 }
