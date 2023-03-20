@@ -27,7 +27,7 @@ const Page: NextPageWithLayout<PageProps> = ({transfers, participantUser}: PageP
         <Head>
             <title>{participantUser.name}&#39;s Supporters</title>
         </Head>
-        {transfers.map((t, i) => <div className="chat chat-start">
+        {transfers.map((t, i) => <div key={i} className="chat chat-start">
                 <div className="chat-image avatar">
                     <div className="w-10 rounded-full">
                         <img src="https://cdn-icons-png.flaticon.com/512/2368/2368227.png"/>
