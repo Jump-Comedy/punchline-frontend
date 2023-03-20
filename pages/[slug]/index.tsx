@@ -1,15 +1,15 @@
 import Head from "next/head";
 import * as React from "react";
 import {ReactElement} from "react";
-import StoreLayout from "../components/layout/store-layout";
-import {NextPageWithLayout} from "./_app";
-import {productsTransformer} from "../transformers/getProducts";
-import {EventList} from "../components/event-list";
-import {Participant, Product, Store, Venue} from "../models/models";
-import {isParticipant} from "../guards/isParticipant";
-import {isVenue} from "../guards/isVenue";
-import {VenueInfo} from "../components/venue-info";
-import ParticipantSlugEntity from "../components/participant-slug-entity";
+import StoreLayout from "../../components/layout/store-layout";
+import {NextPageWithLayout} from "../_app";
+import {productsTransformer} from "../../transformers/getProducts";
+import {EventList} from "../../components/event-list";
+import {Participant, Product, Store, Venue} from "../../models/models";
+import {isParticipant} from "../../guards/isParticipant";
+import {isVenue} from "../../guards/isVenue";
+import {VenueInfo} from "../../components/venue-info";
+import ParticipantSlugEntity from "../../components/participant-slug-entity";
 
 const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, products: Product[]}> = (props) => {
 

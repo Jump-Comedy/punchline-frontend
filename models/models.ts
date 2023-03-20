@@ -128,6 +128,15 @@ export function isProductPaymentInfo(obj: any): obj is ProductPaymentInfo {
         (obj as ProductPaymentInfo).transferAmount !== undefined;
 }
 
+export type TipTransfer = {
+    amount: number
+    currency: string
+    name: string
+    note: string
+    tipItemCount: number
+    unitCost: number
+}
+
 export type Store = MedusaStore & {
     slug: string
     default_currency: string
