@@ -8,6 +8,7 @@ import {formatAmount} from "../../../utils/price";
 import {formatOffsetDate} from "../../../utils/date";
 import {UnknownCountInput, UnknownCountList, useUnknownCountList} from "../../../hooks/unknown-count-list";
 import UnknownCountListPaginate from "../../../components/unknown-count-list-paginate";
+import {BeatLoader} from "react-spinners";
 
 const getDescription = (obj: any) => {
     if (obj.description) {
@@ -21,7 +22,7 @@ const getDescription = (obj: any) => {
     }
 }
 const Page: NextPageWithLayout = () => {
-    const [getTransfersForConnectedAccount] = useLazyGetTransfersForConnectedAccountQuery()
+    const [getTransfersForConnectedAccount, result] = useLazyGetTransfersForConnectedAccountQuery()
 
     const loadItems = useCallback(() => (async (input: UnknownCountInput): Promise<UnknownCountList<any>> => {
         return (await getTransfersForConnectedAccount(input)).data as UnknownCountList<any>
@@ -37,7 +38,8 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Transfers</title>
         </Head>
-        <div className="overflow-x-auto">
+        {result.isLoading && <BeatLoader color="#c41141"/>}
+        {items && <div className="overflow-x-auto">
             <table className="table table-compact w-full">
                 <thead>
                     <tr>
@@ -54,7 +56,7 @@ const Page: NextPageWithLayout = () => {
         </tr>)}
                 </tbody>
         </table>
-        </div>
+        </div>}
         <div className={"mt-4"}>
             <UnknownCountListPaginate paginate={paginate} offset={offset}/>
         </div>

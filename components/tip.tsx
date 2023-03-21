@@ -4,8 +4,7 @@ import {useState} from "react";
 import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
 import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
-import {FaGlassMartiniAlt} from "react-icons/fa";
-import {RecentTips} from "./recent-tips";
+import Image from "next/image";
 
 type TipProps = {
     participantUser: ParticipantUser
@@ -74,11 +73,9 @@ export default function Tip({participantUser}: TipProps) {
                 </div>}
             </div>
         <div className="flex bg-gray-50 gap-2 border-gray-200 border border-solid p-4">
-            <div className="avatar placeholder grow">
-                <div className="rounded-full w-full text-4xl">
-                    <FaGlassMartiniAlt/>
+                <div>
+                    <Image src={"https://i.imgur.com/L1VT15D.png"} alt={"drink"} width={50} height={50}/>
                 </div>
-            </div>
             <div className="avatar placeholder grow">
                 <div className="rounded-full">
                     <span className="text-xl">X</span>
@@ -90,7 +87,7 @@ export default function Tip({participantUser}: TipProps) {
                     </div>
                 </div>)}
             <div className="grow avatar placeholder">
-                <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-14 h-12" />
+                <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-16 max-w-full h-12" />
             </div>
         </div>
             <div className="flex gap-4">
