@@ -12,7 +12,7 @@ export function RecentTips({participantUser}: RecentTipsProps) {
     } else {
         return <div>
             <h3 className={"mt-10 mb-5 text-3xl"}>Recent Supporters</h3>
-            {participantUser.user.tips.slice(0, showRecentTipCount).map(t => <SingleTip tip={t}/>)}
+            {participantUser.user.tips.slice(0, showRecentTipCount).map((t, i) => <SingleTip key={i} tip={t}/>)}
             {participantUser.user.tips.length > showRecentTipCount && <Link className={"mt-10 w-fit btn btn-accent"} href={`/${participantUser.slug}/supporters`}>Show More</Link>}
         </div>
     }

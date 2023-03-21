@@ -75,6 +75,6 @@ export async function getStaticProps(context: any) {
             props: {participantUser: slugEntity},
         }
     } else {
-        return {props: {transfers: []}}
+        return {props: {participantUser: undefined}}
     }
 }
