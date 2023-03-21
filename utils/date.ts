@@ -19,3 +19,7 @@ export const toShowtime = (showtime: string): string => {
 export const formatDate = (fullDateString: string): string => {
     return dayjs(fullDateString).format(SHOWTIME_FORMAT_DISPLAY)
 }
+
+export const formatOffsetDate = (offset: number): string => {
+    return dayjs.unix(offset).format(SHOWTIME_FORMAT_DISPLAY)
+}
