@@ -39,7 +39,8 @@ const Page: NextPageWithLayout = () => {
             <title>Transfers</title>
         </Head>
         {result.isLoading && <BeatLoader color="#c41141"/>}
-        {items && <div className="overflow-x-auto">
+        {!result.isLoading && items && items.length === 0 && <div>No payments found.</div>}
+        {!result.isLoading && items && items.length !== 0 && <div className="overflow-x-auto">
             <table className="table table-compact w-full">
                 <thead>
                     <tr>
