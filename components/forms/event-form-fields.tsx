@@ -96,14 +96,14 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
 
-            <div className="mb-6">
+            {stores && stores.length !== 0 && <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select a Store" className="select select-bordered"
                                  name="storeId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Choose a Store"
                                  options={stores}/>
                 </div>
-            </div>
+            </div>}
 
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
