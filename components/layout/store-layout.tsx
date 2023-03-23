@@ -15,7 +15,8 @@ const navigation = {
     pages: [
         { name: 'Events', href: '/store/events/list' },
         { name: 'About', href: '/store/about' },
-        { name: 'Support', href: '/store/support' }
+        { name: 'Support', href: '/store/support' },
+        { name: 'Industry Sign Up', href: '/signup' }
     ],
 }
 

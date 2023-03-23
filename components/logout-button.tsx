@@ -1,16 +1,15 @@
 import Link from "next/link";
 import React from "react";
 import {useLogoutCustomerMutation} from "../store/apiSlice";
-import {useRouter} from "next/router";
 import {Menu} from "@headlessui/react";
 import {classNames} from "../models/models";
+
 export default function LogoutButton() {
     const [logoutCustomer] = useLogoutCustomerMutation()
-    const router = useRouter()
     const logout = (e: any) => {
         e.preventDefault()
         logoutCustomer().then(() => {
-            router.push("/")
+            window.location.href = '/'
         })
     }
 
