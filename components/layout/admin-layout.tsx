@@ -8,7 +8,7 @@ import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
-import {CreditCardIcon, CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
+import {CreditCardIcon, CurrencyDollarIcon, MailIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
 
 type NavItem = {
@@ -30,6 +30,7 @@ const nav: NavItem[] = [
     { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Send Email', href: '/admin/email/by-product', icon: MailIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: UserIcon, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Setup Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
