@@ -81,7 +81,7 @@ const Page: NextPageWithLayout = () => {
 
     const signIn = () => {
         localStorage.setItem(INITIATED_AUTH_FROM_PATH, router.asPath)
-        router.push((`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`))
+        router.push((`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`))
     }
 
     useEffect(() => {
