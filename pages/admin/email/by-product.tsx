@@ -73,7 +73,7 @@ const Page: NextPageWithLayout = () => {
 
         {variants && <><div className="mb-6">
             <div className="form-control w-full max-w-xs">
-                <SelectInput label="Select an Event" className="select select-bordered"
+                <SelectInput label="Select a Show" className="select select-bordered"
                              name="variantId" optionDisplayField="title"
                              optionValueField="id" defaultDisplay="Select a Show"
                              options={variants}/>
@@ -97,7 +97,7 @@ const Page: NextPageWithLayout = () => {
         <div className="mb-6">
             <div className="form-control">
                 <TextInput label="Content" name="body" textarea
-                           className="textarea textarea-bordered h-24"/>
+                           className="textarea textarea-bordered h-48"/>
             </div>
         </div>
             <div className="mb-6">
