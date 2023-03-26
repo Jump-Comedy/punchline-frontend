@@ -5,7 +5,7 @@ import * as React from "react";
 export default function NotLoggedIn() {
     const router = useRouter()
     const navigateToAdminLogin = () => {
-        router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/auth/auth0`)
+        router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin`)
     }
     return <>
         <Head>
