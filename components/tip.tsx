@@ -73,8 +73,10 @@ export default function Tip({participantUser}: TipProps) {
                 </div>}
             </div>
         <div className="flex bg-gray-50 gap-2 border-gray-200 border border-solid p-4">
-                <div>
+                <div className={"avatar placeholder grow"}>
+                    <div className="rounded-full h-12">
                     <Image src={"https://i.imgur.com/L1VT15D.png"} alt={"drink"} width={50} height={50}/>
+                    </div>
                 </div>
             <div className="avatar placeholder grow">
                 <div className="rounded-full">
