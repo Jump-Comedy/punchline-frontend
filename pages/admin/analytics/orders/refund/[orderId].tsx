@@ -70,7 +70,7 @@ const Page: NextPageWithLayout = () => {
         const totals = refundItems.map(ri => ri.item.unit_price * ri.quantityToRefund + unitTax(ri.item, order as Order) * ri.quantityToRefund)
         const sum = totals.reduce((partialSum, a) => partialSum + a, 0);
         setRefundAmount(sum)
-    }, [refundItems])
+    }, [refundItems, order])
 
     useEffect(() => {
         if (orderId) {
@@ -110,14 +110,14 @@ const Page: NextPageWithLayout = () => {
                 <tbody>
 
                 {order.items.map(item => (
-                    <tr>
+                    <tr key={item.id}>
                         <td> {item.title} / {item.variant.title} </td>
                         <td> {formatAmount(order?.currency_code, item.unit_price)} </td>
                         <td> {formatAmount(order?.currency_code, unitTax(item, order))} </td>
                         <td>
                             <select onChange={e => updateRefundAmount(item.id, parseInt(e.target.value))}>
                                 {Array.from(Array(item.fulfilled_quantity - (item.returned_quantity ? item.returned_quantity : 0) + 1), (e, i) =>
-                                    <option value={i}>{i}</option>
+                                    <option key={i} value={i}>{i}</option>
                                 )}
                             </select>
                         </td>
