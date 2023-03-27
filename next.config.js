@@ -15,7 +15,7 @@ const nextConfig = {
     ],
     unoptimized: true
   },
-  reactStrictMode: process.env.NODE_ENV === 'production',
+  reactStrictMode: true,
   swcMinify: true,
   async redirects() {
     return [
