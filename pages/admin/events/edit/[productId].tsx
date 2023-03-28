@@ -13,6 +13,7 @@ import {getShowtime} from "../../../../transformers/getProduct";
 import {Product} from "../../../../models/models";
 import Head from "next/head";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
+import Link from "next/link";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -76,10 +77,16 @@ const Page: NextPageWithLayout = () => {
     }, [productId, getProduct])
 
     if (!initialValues) return <>Loading...</>
-    return <div className={"prose"}>
+    return <div>
         <Head>
             <title>Edit Event</title>
         </Head>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/events/list"}>Manage Events</Link></li>
+                <li>Edit {initialValues.title}</li>
+            </ul>
+        </div>
         <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></div>
 }
 

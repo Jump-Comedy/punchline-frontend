@@ -15,6 +15,7 @@ import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 import Head from "next/head";
 import * as React from "react";
+import Link from "next/link";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -99,10 +100,14 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Scan Tickets</title>
         </Head>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/events/list"}>Manage Events</Link></li>
+                <li><Link href={`/admin/events/edit${variant.product.id}`}>Edit {variant.product.title}</Link></li>
+                <li>Scan Tickets for {variant.title}</li>
+            </ul>
+        </div>
             <ToastContainer/>
-        <p>
-            Scan Tickets for {variant.product.title} / {toShowtime(variant.title)}
-        </p>
         <div className="mb-6">
             <QRCodeScanner onSuccess={onScanSuccess}/>
         </div>

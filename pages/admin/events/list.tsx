@@ -14,6 +14,8 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import Head from "next/head";
 import * as React from "react";
 import Image from "next/image";
+import {CalendarIcon} from "@heroicons/react/outline";
+import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_ORGANIZER, useAdminUser} from "../../../hooks/admin-user";
 
 const Page: NextPageWithLayout = () => {
 
@@ -31,6 +33,7 @@ const Page: NextPageWithLayout = () => {
     const [deleteProduct] = useDeleteProductMutation();
     const router = useRouter()
     const dispatch = useAppDispatch()
+    const {hasRole} = useAdminUser()
 
     const deleteProductHandler = async (e: any, id: string) => {
         e.preventDefault()
@@ -42,6 +45,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Manage Events</title>
         </Head>
+        {hasRole([ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]) && <Link className={"float-right mb-6 btn btn-accent"} href={`/admin/events/create`}>Create Event</Link>}
         <div className="overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
