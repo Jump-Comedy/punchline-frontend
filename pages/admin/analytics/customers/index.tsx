@@ -10,6 +10,7 @@ import Head from "next/head";
 import {useAppDispatch} from "../../../../store/store";
 import {addSuccess} from "../../../../store/messages-slice";
 import {ROLE_ADMIN, useAdminUser} from "../../../../hooks/admin-user";
+import {OrderTabs} from "../../../../components/order-tabs";
 
 const Page: NextPageWithLayout = () => {
 
@@ -38,8 +39,9 @@ const Page: NextPageWithLayout = () => {
     if (!pageCount || !customers || customers.length === 0) return <></>
     return <>
         <Head>
-            <title>Customer List</title>
+            <title>Customers</title>
         </Head>
+        <OrderTabs activeId={"customers"}/>
         <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
@@ -69,7 +71,7 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"Customer List"}>
+        <AdminLayout pageName={"Customers"}>
             {page}
         </AdminLayout>
     )

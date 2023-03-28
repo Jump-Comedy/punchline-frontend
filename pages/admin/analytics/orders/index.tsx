@@ -7,6 +7,7 @@ import {defaultPaginationInput, PaginationInput, usePagination} from "../../../.
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 import Head from "next/head";
+import {OrderTabs} from "../../../../components/order-tabs";
 
 const Page: NextPageWithLayout = () => {
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
@@ -28,6 +29,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Order List</title>
         </Head>
+        <OrderTabs activeId={"orders"}/>
         <OrderList orders={orders}/>
         <ReactPaginate
             onPageChange={handlePageChange}

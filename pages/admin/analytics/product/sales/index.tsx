@@ -7,6 +7,7 @@ import ReactPaginate from "react-paginate";
 import AdminLayout from "../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../_app";
 import Head from "next/head";
+import {OrderTabs} from "../../../../../components/order-tabs";
 
 const Page: NextPageWithLayout = () => {
 
@@ -27,6 +28,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Sales Summary</title>
         </Head>
+        <OrderTabs activeId={"sales-summary"}/>
         <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
@@ -57,7 +59,7 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"Event Sales Summary"}>
+        <AdminLayout pageName={"Sales Summary"}>
             {page}
         </AdminLayout>
     )
