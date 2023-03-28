@@ -12,6 +12,6 @@ export type Tab = {
 
 export default function Tabs({tabs}: TabsProps) {
     return<div className="tabs mb-8">
-        {tabs.map(t => <Link href={t.href} className={`tab tab-lg tab-lifted ${t.active ? 'tab-active' : ''}`}>{t.name}</Link>)}
+        {tabs.map( (t, i) => <Link key={i} href={t.href} className={`tab tab-lg tab-lifted ${t.active ? 'tab-active' : ''}`}>{t.name}</Link>)}
     </div>
 }
