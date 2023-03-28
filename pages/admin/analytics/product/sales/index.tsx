@@ -33,16 +33,17 @@ const Page: NextPageWithLayout = () => {
         <table className="table w-full">
             <thead>
             <tr>
-                <th>Product</th>
-                <th>Showtime</th>
+                <th>Event</th>
                 <th>Tickets Sold</th>
                 <th>Sales</th>
             </tr>
             </thead>
             <tbody>
             {records.map((item: any) => <tr key={item.id}>
-                <td>{item.product_title}</td>
-                <td>{toShowtime(item.variant_title)}</td>
+                <td>
+                    <div className={"break-all"}>{item.product_title}</div>
+                    <div className={"badge badge-ghost"}>{toShowtime(item.variant_title)}</div>
+                </td>
                 <td>{item.variants_quantity_sold}</td>
                 <td>{formatAmount(item.currency_code, item.revenue)}</td>
             </tr>)}
