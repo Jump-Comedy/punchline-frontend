@@ -35,7 +35,6 @@ const nav: NavItem[] = [
     { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'My Payments', href: '/admin/stripe/transfers', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Create Venue', href: '/admin/venues/create', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] },
     { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false, roles: [ROLE_ADMIN] }

@@ -11,6 +11,7 @@ import {VenueFormFields, VenueValues} from "../../../components/forms/venue-form
 import {useRouter} from "next/router";
 import {isVenue} from "../../../guards/isVenue";
 import {Venue} from "../../../models/models";
+import Link from "next/link";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -60,8 +61,14 @@ const Page: NextPageWithLayout = () => {
     if (!initialValues) return <>Loading...</>
     return <>
         <Head>
-            <title>Create User</title>
+            <title>Edit Venue</title>
         </Head>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/venues/list"}>Manage Venues</Link></li>
+                <li>Edit {initialValues.name}</li>
+            </ul>
+        </div>
         <VenueFormFields initialValues={initialValues as VenueValues} submitButtonText={"Update Venue"} onSubmit={submit}/>
     </>
 }
@@ -70,7 +77,7 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"Update Venue"}>
+        <AdminLayout pageName={"Edit Venue"}>
             {page}
         </AdminLayout>
     )

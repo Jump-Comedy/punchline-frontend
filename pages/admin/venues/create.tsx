@@ -8,6 +8,7 @@ import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
 import {scrollToTop} from "../../../utils/scroll-to-top";
 import {VenueFormFields, VenueValues} from "../../../components/forms/venue-form-fields";
+import Link from "next/link";
 
 const initialValues: VenueValues = {
     name: '',
@@ -37,8 +38,14 @@ const Page: NextPageWithLayout = () => {
 
     return <>
         <Head>
-            <title>Create User</title>
+            <title>Create Venue</title>
         </Head>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/venues/list"}>Manage Venues</Link></li>
+                <li>Create Event</li>
+            </ul>
+        </div>
         <VenueFormFields initialValues={initialValues} submitButtonText={"Create Venue"} onSubmit={submit}/>
         </>
 }
