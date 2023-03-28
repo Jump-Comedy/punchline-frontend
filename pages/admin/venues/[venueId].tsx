@@ -26,10 +26,10 @@ const Page: NextPageWithLayout = () => {
             const updated = await updateVenue(values).unwrap()
             setInitialValues(venueToInitialValues(updated))
             dispatch(addSuccess("Venue successfully updated"))
-            scrollToTop()
         } catch (e: any) {
             dispatch(addError(e.data.error))
         }
+        scrollToTop()
     }
 
     useEffect(() => {

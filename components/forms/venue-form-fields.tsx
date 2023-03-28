@@ -1,6 +1,8 @@
 import {Form, Formik} from "formik";
 import {TextInput} from "./text-input";
 import * as React from "react";
+import {useGetCountriesQuery, useGetProvincesQuery} from "../../store/apiSlice";
+import {SelectInput} from "./select-input";
 
 export type VenueValues = {
     id?: string,
@@ -21,6 +23,10 @@ type VenueFormFieldsProps = {
 }
 
 export function VenueFormFields({onSubmit, initialValues, submitButtonText}: VenueFormFieldsProps) {
+
+    const {data: countries} = useGetCountriesQuery()
+    const {data: provinces} = useGetProvincesQuery()
+    if (!countries || !provinces) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
             <div className="mb-6">
@@ -45,9 +51,14 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
                 </div>
             </div>
 
-            <div className="mb-6">
+            <div className={"mb-6"}>
                 <div className="form-control w-full max-w-xs">
-                    <TextInput label="Province/State" name="province" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <SelectInput
+                        label={"Province/State"}
+                        className="select select-bordered"
+                        name={`province`} optionDisplayField="name"
+                        optionValueField="abbreviation"
+                        defaultDisplay="Choose province/state" options={provinces}/>
                 </div>
             </div>
 
@@ -57,9 +68,14 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
                 </div>
             </div>
 
-            <div className="mb-6">
+            <div className={"mb-6"}>
                 <div className="form-control w-full max-w-xs">
-                    <TextInput label="Country" name="country" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <SelectInput
+                        label={"Country"}
+                        className="select select-bordered"
+                        name={`country`} optionDisplayField="name"
+                        optionValueField="abbreviation"
+                        defaultDisplay="Choose country" options={countries}/>
                 </div>
             </div>
 

@@ -29,10 +29,10 @@ const Page: NextPageWithLayout = () => {
         try {
             await addVenue(values).unwrap()
             dispatch(addSuccess("Venue successfully created"))
-            scrollToTop()
         } catch (e: any) {
             dispatch(addError(e.data.error))
         }
+        scrollToTop()
     }
 
     return <>

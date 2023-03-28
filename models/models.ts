@@ -142,3 +142,13 @@ export type Store = MedusaStore & {
     slug: string
     default_currency: string
 }
+
+export type Province = {
+    name: string
+    abbreviation: string
+}
+
+export type Country = {
+    name: string
+    abbreviation: string
+}
