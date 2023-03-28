@@ -21,7 +21,7 @@ const Page: NextPageWithLayout = () => {
         </Head>
         {hasRole([ROLE_CLUB_MANAGER, ROLE_ADMIN]) && <Link className={"float-right mb-6 btn btn-accent"} href={`/admin/venues/create`}>Create Venue</Link>}
         <>{venues && venues?.length !== 0 ? <div className="overflow-x-auto w-full">
-            <table className="table table-compact w-full">
+            <table className="table w-full">
                 <thead>
                 <tr>
                     <th>Name</th>
@@ -31,7 +31,7 @@ const Page: NextPageWithLayout = () => {
                 </thead>
                 <tbody>
                 {venues.map((item: Venue) => <tr key={item.id}>
-                    <td><button onClick={e => router.push(`/admin/venues/${item.id}`)} className="btn btn-link">{item.name}</button></td>
+                    <td><button onClick={e => router.push(`/admin/venues/${item.id}`)} className="btn-link">{item.name}</button></td>
                     <td>{item.address} {item.city} {item.province}</td>
                     <td>{item.slug}</td>
                 </tr>)}

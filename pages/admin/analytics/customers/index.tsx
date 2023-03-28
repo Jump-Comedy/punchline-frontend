@@ -54,8 +54,8 @@ const Page: NextPageWithLayout = () => {
             <tbody>
             {customers.map((item: any) => <tr key={item.id}>
                 <td>{item.email}</td>
-                {hasRole(ROLE_ADMIN) && <td><button onClick={e => resetCustomerStripeHandler(item.id)} className="btn btn-link">Reset</button></td>}
-                <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.id}`)} className="btn btn-link">{item.orders.length}</button></td>
+                {hasRole(ROLE_ADMIN) && <td><button onClick={e => resetCustomerStripeHandler(item.id)} className="btn-link">Reset</button></td>}
+                <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.id}`)} className="btn-link">{item.orders.length}</button></td>
             </tr>)}
             </tbody>
         </table>
