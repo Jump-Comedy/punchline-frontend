@@ -10,6 +10,7 @@ import {isPaymentAccount, PaymentAccount} from "../../../models/models";
 import {toast, ToastContainer} from 'react-toastify';
 import Head from "next/head";
 import {toastOptions} from "../../../utils/toast-options";
+import {PaymentTabs} from "../../../components/payment-tabs";
 
 const Page: NextPageWithLayout = () => {
     const {data: users = [], isLoading} = useGetPayableUsersQuery()
@@ -40,7 +41,10 @@ const Page: NextPageWithLayout = () => {
     }
 
     if (isLoading) return <>Loading...</>
-    return <><Formik initialValues={{
+    return <>
+        <PaymentTabs activeId={"pay-people"}/>
+        {isLoading && <>Loading...</>}
+        <Formik initialValues={{
         amount: []
     }} onSubmit={() => {
     }

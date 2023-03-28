@@ -26,18 +26,15 @@ type AdminLayoutProps = {
 
 const nav: NavItem[] = [
     { name: 'Manage Events', href: '/admin/events/list', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Product Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Sales Summary', href: '/admin/analytics/product/sales', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Customers', href: '/admin/analytics/customers', icon: UserIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Send Email', href: '/admin/email/by-product', icon: MailIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: UserIcon, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
-    { name: 'Setup Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'Cash Out', href: '/admin/stripe/pay-by-product', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'My Payments', href: '/admin/stripe/transfers', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Pay People', href: '/admin/stripe/payable-users', icon: CreditCardIcon, current: false, roles: [ROLE_ADMIN] }
+    { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] }
 ]
 
 export default function AdminLayout({children, pageName}: AdminLayoutProps) {

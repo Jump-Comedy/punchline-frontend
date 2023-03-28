@@ -14,6 +14,7 @@ import {Form, Formik} from "formik";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {BeatLoader} from "react-spinners";
+import {PaymentTabs} from "../../../components/payment-tabs";
 
 type CashOutValues = {
     productId: string
@@ -67,9 +68,11 @@ const Page: NextPageWithLayout = () => {
 
     }
 
-    if (!products || products.length === 0) return <div>No products</div>
+    return <>
 
-    return <Formik initialValues={{
+        <PaymentTabs activeId={"cash-out"}/>
+
+        {products && products.length !== 0 ? <Formik initialValues={{
         productId: '',
         amount: 0
     }} onSubmit={() => {}}>{props => <Form>
@@ -108,14 +111,14 @@ const Page: NextPageWithLayout = () => {
 
                 {cashOutAmount == 0 && <p>There is nothing to cash out.</p>}
             </div></>}</Form>}
-    </Formik>
+    </Formik> : 'No products found.'}</>
 }
 
 export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"Pay by Product"}>
+        <AdminLayout pageName={"Cash Out"}>
             {page}
         </AdminLayout>
     )

@@ -9,6 +9,7 @@ import {formatOffsetDate} from "../../../utils/date";
 import {UnknownCountInput, UnknownCountList, useUnknownCountList} from "../../../hooks/unknown-count-list";
 import UnknownCountListPaginate from "../../../components/unknown-count-list-paginate";
 import {BeatLoader} from "react-spinners";
+import {PaymentTabs} from "../../../components/payment-tabs";
 
 const getDescription = (obj: any) => {
     if (obj.description) {
@@ -38,6 +39,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Transfers</title>
         </Head>
+        <PaymentTabs activeId={"payment-history"}/>
         {result.isLoading && <BeatLoader color="#c41141"/>}
         {!result.isLoading && items && items.length === 0 && <div>No payments found.</div>}
         {!result.isLoading && items && items.length !== 0 && <div className="overflow-x-auto">
@@ -67,7 +69,7 @@ export default Page
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return (
-        <AdminLayout pageName={"My Payments"}>
+        <AdminLayout pageName={"Payment History"}>
             {page}
         </AdminLayout>
     )
