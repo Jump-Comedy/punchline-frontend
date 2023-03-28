@@ -14,7 +14,6 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import Head from "next/head";
 import * as React from "react";
 import Image from "next/image";
-import {CalendarIcon} from "@heroicons/react/outline";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_ORGANIZER, useAdminUser} from "../../../hooks/admin-user";
 
 const Page: NextPageWithLayout = () => {
@@ -33,7 +32,6 @@ const Page: NextPageWithLayout = () => {
     const [deleteProduct] = useDeleteProductMutation();
     const router = useRouter()
     const dispatch = useAppDispatch()
-    const {hasRole} = useAdminUser()
 
     const deleteProductHandler = async (e: any, id: string) => {
         e.preventDefault()
@@ -45,13 +43,14 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Manage Events</title>
         </Head>
-        {hasRole([ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]) && <Link className={"float-right mb-6 btn btn-accent"} href={`/admin/events/create`}>Create Event</Link>}
+        {<Link className={"float-right mb-6 btn btn-accent"} href={`/admin/events/create`}>Create Event</Link>}
         <div className="overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
                 <tr>
                     <th></th>
                     <th>Name</th>
+                    <th>Send Email</th>
                     <th>Scan Tickets</th>
                     <th>Delete</th>
                 </tr>
@@ -69,13 +68,16 @@ const Page: NextPageWithLayout = () => {
                         </div>
                     </td>
                     <td>
-                        <Link className={"btn-link btn"} href={`/admin/events/edit/${p.id}`}><div className="font-bold">{p.title}</div></Link>
+                        <Link className={"btn-link"} href={`/admin/events/edit/${p.id}`}>{p.title}</Link>
+                    </td>
+                    <td>
+                        <Link className={"btn-link"} href={`/admin/email/by-product?productId=${p.id}`}>Send Email</Link>
                     </td>
                         <td>
 
-                        {p.variants.length === 1 && <button className="btn btn-link" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Scan Tickets</button>}
+                        {p.variants.length === 1 && <button className="btn-link" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Scan Tickets</button>}
                         {p.variants.length >1 && <div className="dropdown">
-                            <label tabIndex={0} className="btn btn-link">Scan Tickets</label>
+                            <label tabIndex={0} className="btn-link">Scan Tickets</label>
                             <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
                                 {p.variants.map(v => <li key={v.id}><Link href={`/admin/events/manage-tickets/${v.id}`}>{toShowtime(v.title)}</Link></li>)}
                             </ul></div>}

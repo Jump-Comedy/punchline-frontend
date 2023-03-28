@@ -1,6 +1,6 @@
 import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
-import {BellIcon, CalendarIcon, FolderIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/outline'
+import {BellIcon, CalendarIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
@@ -8,7 +8,7 @@ import {useRouter} from "next/router";
 import AdminUserMenu from "../admin-menu-icon";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
-import {CreditCardIcon, CurrencyDollarIcon, MailIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
+import {CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
 
 type NavItem = {
@@ -29,7 +29,6 @@ const nav: NavItem[] = [
     { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Send Email', href: '/admin/email/by-product', icon: MailIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: UserIcon, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ADMIN] },
     { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] }

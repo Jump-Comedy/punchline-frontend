@@ -10,6 +10,8 @@ import {useAppDispatch} from "../../../store/store";
 import {ProductVariant} from "../../../models/models";
 import {TextInput} from "../../../components/forms/text-input";
 import {addError, addSuccess} from "../../../store/messages-slice";
+import {useRouter} from "next/router";
+import Link from "next/link";
 
 type SendEmailValues = {
     productId: string
@@ -25,6 +27,8 @@ const Page: NextPageWithLayout = () => {
     const [products, setProducts] = useState<Product[]>([])
     const [variants, setVariants] = useState<ProductVariant[]>()
     const dispatch = useAppDispatch();
+    const router = useRouter()
+    const { productId } = router.query
 
 
     const sendEmail = async (values: SendEmailValues) => {
@@ -45,21 +49,32 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
+        if (productId) {
+            setSelectedProduct(productId as string)
+        }
         const load = async () => {
             const products = await getProducts()
             setProducts(products.data as Product[])
         }
         load()
-    }, [getProducts])
+    }, [getProducts, productId, products])
 
     if (!products) return <>Loading...</>
 
-    return <Formik initialValues={{
+    return <>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/events/list"}>Manage Events</Link></li>
+                <li>Send Email</li>
+            </ul>
+        </div>
+
+        <Formik initialValues={{
         body: '',
         subject: '',
         variantId: '',
         replyTo: '',
-        productId: ''
+        productId: productId ? productId as string : ''
     }} onSubmit={sendEmail}>{props => <Form>
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">
@@ -105,7 +120,7 @@ const Page: NextPageWithLayout = () => {
             </div>
         </>}
        </Form>}
-    </Formik>
+    </Formik></>
 }
 export default Page
 
