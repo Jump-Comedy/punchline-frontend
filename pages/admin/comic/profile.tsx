@@ -46,6 +46,7 @@ const Page: NextPageWithLayout = () => {
             scrollToTop()
         } catch (e: any) {
             dispatch(addError(e.data.error))
+            scrollToTop()
         }
     }
 

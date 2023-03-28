@@ -4,6 +4,7 @@ import {TextInput} from "./forms/text-input";
 import * as React from "react";
 import {useRef} from "react";
 import Image from "next/image";
+import {makeSlugUrl} from "../utils/slug";
 
 export type ParticipantValues = {
     picture: string
@@ -43,7 +44,7 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
             </div>
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
-                    <TextInput label="URL Suffix" name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
             <div className="mb-6">
