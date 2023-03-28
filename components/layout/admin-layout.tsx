@@ -10,6 +10,7 @@ import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser}
 import {classNames} from "../../models/models";
 import {CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
+import {FaAddressCard, FaFileInvoice, FaMicrophone, FaStore, FaUsers} from "react-icons/fa";
 
 type NavItem = {
     name: string
@@ -26,12 +27,12 @@ type AdminLayoutProps = {
 
 const nav: NavItem[] = [
     { name: 'Manage Events', href: '/admin/events/list', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Orders', href: '/admin/analytics/orders', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'Manage Venues', href: '/admin/venues/list', icon: MapIcon, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'Comic Profile', href: '/admin/comic/profile', icon: UserIcon, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
-    { name: 'Comics', href: '/admin/participants', icon: StarIcon, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Admin Users', href: '/admin/users/', icon: UserIcon, current: false, roles: [ROLE_ADMIN] }
+    { name: 'Manage Venues', href: '/admin/venues/list', icon: FaStore, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
+    { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Admin Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
 ]
 
 export default function AdminLayout({children, pageName}: AdminLayoutProps) {
