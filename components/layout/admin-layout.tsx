@@ -113,8 +113,8 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                 <div className="flex-shrink-0 flex items-center px-4">
                                     <img
                                         className="h-8 w-auto"
-                                        src="https://tailwindui.com/img/logos/workflow-logo-indigo-500-mark-white-text.svg"
-                                        alt="Workflow"
+                                        src="https://i.imgur.com/PurjLgM.png"
+                                        alt="My Comedy Tickets Admin"
                                     />
                                 </div>
                                 <div className="mt-5 flex-1 h-0 overflow-y-auto">
@@ -156,8 +156,8 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                         <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900">
                             <img
                                 className="h-8 w-auto"
-                                src="https://tailwindui.com/img/logos/workflow-logo-indigo-500-mark-white-text.svg"
-                                alt="Workflow"
+                                src="https://i.imgur.com/PurjLgM.png"
+                                alt="My Comedy Tickets Admin"
                             />
                         </div>
                         <div className="flex-1 flex flex-col overflow-y-auto">
