@@ -6,8 +6,7 @@ import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
 import {Venue} from "../../../models/models";
 import {useRouter} from "next/router";
-import {MapIcon} from "@heroicons/react/solid";
-import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_ORGANIZER, useAdminUser} from "../../../hooks/admin-user";
+import {ROLE_ADMIN, ROLE_CLUB_MANAGER, useAdminUser} from "../../../hooks/admin-user";
 import Link from "next/link";
 
 const Page: NextPageWithLayout = () => {
@@ -17,7 +16,7 @@ const Page: NextPageWithLayout = () => {
     const {hasRole} = useAdminUser()
     return <>
         <Head>
-            <title>List Venues</title>
+            <title>Manage Venues</title>
         </Head>
         {hasRole([ROLE_CLUB_MANAGER, ROLE_ADMIN]) && <Link className={"float-right mb-6 btn btn-accent"} href={`/admin/venues/create`}>Create Venue</Link>}
         <>{venues && venues?.length !== 0 ? <div className="overflow-x-auto w-full">
