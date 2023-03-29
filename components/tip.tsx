@@ -1,10 +1,11 @@
 import {ParticipantUser} from "../models/models";
-import {loadStripe, PaymentIntent} from "@stripe/stripe-js";
+import {PaymentIntent} from "@stripe/stripe-js";
 import {useState} from "react";
 import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
 import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
 import Image from "next/image";
+import {loadStripeByRegion} from "../utils/load-stripe";
 
 type TipProps = {
     participantUser: ParticipantUser
@@ -19,7 +20,7 @@ const tipOptions: TipOption[] = [
     {count: 2, selected: true},
     {count: 3, selected: false}
 ]
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
+const stripePromise = loadStripeByRegion()
 const unitCost = 5
 export default function Tip({participantUser}: TipProps) {
     const [clientSecret, setClientSecret] = useState("");

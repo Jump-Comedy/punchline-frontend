@@ -29,8 +29,9 @@ import {useMedusa} from "../../hooks/medusa";
 import {NextPageWithLayout} from "../_app";
 import {toastOptions} from "../../utils/toast-options";
 import {BeatLoader} from "react-spinners";
+import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string);
+const stripePromise = loadStripeByRegion()
 const Page: NextPageWithLayout = () => {
 
     const router  = useRouter()
@@ -116,7 +117,7 @@ const Page: NextPageWithLayout = () => {
         setLoadingPaymentSection(true)
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
             medusa.carts.setPaymentSession(cart.id as string, {
-                provider_id: 'stripe'
+                provider_id: getStripePaymentProviderId()
             }).then(async ({cart}) => {
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 await dispatch(replaceCart(cart))
@@ -130,7 +131,7 @@ const Page: NextPageWithLayout = () => {
         medusa.carts.createPaymentSessions(cart.id as string)
             .then(({cart}) => {
                 //check if stripe is selected
-                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === 'custom-stripe-provider');
+                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === getStripePaymentProviderId());
                 if (!isStripeAvailable) {
                     dispatch(addError("Payment provider not available."))
                     setLoadingPaymentSection(false)
@@ -138,7 +139,7 @@ const Page: NextPageWithLayout = () => {
                 }
                 //select stripe payment session
                 medusa.carts.setPaymentSession(cart.id, {
-                    provider_id: 'custom-stripe-provider'
+                    provider_id: getStripePaymentProviderId()
                 }).then(({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
