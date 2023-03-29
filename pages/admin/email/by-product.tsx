@@ -1,8 +1,12 @@
 import {NextPageWithLayout} from "../../_app";
+import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
-import * as React from "react";
-import {useLazyGetProductsToManageQuery, useSendEmailByProductVariantMutation} from "../../../store/apiSlice";
+import {
+    useLazyGetEmailCountByVariantIdQuery,
+    useLazyGetProductsToManageQuery,
+    useSendEmailByProductVariantMutation
+} from "../../../store/apiSlice";
 import {Product} from "@medusajs/medusa";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../components/forms/select-input";
@@ -23,9 +27,11 @@ type SendEmailValues = {
 }
 const Page: NextPageWithLayout = () => {
     const [getProducts] = useLazyGetProductsToManageQuery()
+    const [getEmailCountByVariantId] = useLazyGetEmailCountByVariantIdQuery()
     const [sendEmailByProductVariant] = useSendEmailByProductVariantMutation()
     const [products, setProducts] = useState<Product[]>([])
     const [variants, setVariants] = useState<ProductVariant[]>()
+    const [emailCount, setEmailCount] = useState()
     const dispatch = useAppDispatch();
     const router = useRouter()
     const { productId } = router.query
@@ -61,6 +67,15 @@ const Page: NextPageWithLayout = () => {
 
     if (!products) return <>Loading...</>
 
+    async function showEmailByVariantId(variantId: string) {
+        if (variantId === "Select a Show") {
+            setEmailCount(undefined)
+        } else {
+            const emailCount = await getEmailCountByVariantId(variantId)
+            setEmailCount(emailCount.data.emailCount)
+        }
+    }
+
     return <>
         <div className="text-sm breadcrumbs">
             <ul>
@@ -90,6 +105,7 @@ const Page: NextPageWithLayout = () => {
             <div className="form-control w-full max-w-xs">
                 <SelectInput label="Select a Show" className="select select-bordered"
                              name="variantId" optionDisplayField="title"
+                             onChange={(e: any) => {showEmailByVariantId(e.target.value); props.values.variantId = e.target.value}}
                              optionValueField="id" defaultDisplay="Select a Show"
                              options={variants}/>
             </div>
@@ -101,6 +117,10 @@ const Page: NextPageWithLayout = () => {
                                className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
+
+        {emailCount && <div className="mb-6">
+                <div className="badge badge-primary">You are sending an email to {emailCount} recipients</div>
+            </div> }
 
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">
