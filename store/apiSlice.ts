@@ -15,7 +15,7 @@ import {
     Venue,
     VenueArrangement
 } from "../models/models";
-import {Customer, Order, Product, ProductVariant, Store} from "@medusajs/medusa";
+import {Customer, Order, Product, ProductVariant, Region, Store} from "@medusajs/medusa";
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
 import {productTransformer} from "../transformers/getProduct";
@@ -318,6 +318,10 @@ export const apiSlice = createApi({
         }),
         getEmailCountByVariantId: builder.query<any, string>({
             query: (variantId) => `/admin/mct/get-email-count/${variantId}`,
+        }),
+        getRegions: builder.query<Region[], void>({
+            query: () => `/store/regions`,
+            transformResponse: (response: {regions: Region[]}) => (response.regions),
         }),
     })
 })
