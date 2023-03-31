@@ -49,7 +49,7 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
             <h1 className="text-5xl font-bold mb-10">{venue.name}</h1>
             <div>
                     {customer && isFollowingVenue(customer, venue.id) ? <button  className={"btn btn-accent mb-10 btn-lg"} onClick={e => unfollow(venue.id)}>Unfollow</button> :
-                        customer ? <button className={"btn btn-accent mb-10 btn-lg"} onClick={e => follow(venue.id)}>Follow</button> : <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/login`} className={"btn btn-accent mb-10 btn-lg"}>Login to Follow</Link>}
+                        customer ? <button className={"btn btn-accent mb-10 btn-lg"} onClick={e => follow(venue.id)}>Follow</button> : <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`} className={"btn btn-accent mb-10 btn-lg"}>Login to Follow</Link>}
              </div>
             <div>
                 <Venue venue={venue}/>
