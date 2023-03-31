@@ -5,8 +5,7 @@ import StoreNav from "../store-nav";
 import Messages from "../messages";
 import {useLazyGetCustomerUserQuery} from "../../store/apiSlice";
 import {useAppDispatch} from "../../store/store";
-import {StoreUser} from "../../models/models";
-import {Customer} from "@medusajs/medusa";
+import {Customer} from "../../models/models";
 import {setCustomer} from "../../store/user-slice";
 import {useStoreUser} from "../../hooks/store-user";
 import Link from "next/link";
@@ -29,8 +28,7 @@ export default function StoreLayout({children}: any) {
         const load = async () => {
             const result: Customer = (await getCustomerUser()).data as Customer
             if (result) {
-                const storeUser: StoreUser = { isLoggedIn: true, customer: result, email: result.email}
-                await dispatch(setCustomer(storeUser))
+                await dispatch(setCustomer(result))
             }
         }
         load()

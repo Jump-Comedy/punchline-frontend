@@ -8,9 +8,9 @@ import {EventList} from "../../components/event-list";
 import {Participant, Product, Store, Venue} from "../../models/models";
 import {isParticipant} from "../../guards/isParticipant";
 import {isVenue} from "../../guards/isVenue";
-import {VenueInfo} from "../../components/venue-info";
 import ParticipantSlugEntity from "../../components/participant-slug-entity";
 import {isStore} from "../../guards/isStore";
+import VenueSlugEntity from "../../components/venue-slug-entity";
 
 const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, products: Product[]}> = (props) => {
 
@@ -19,7 +19,7 @@ const Page: NextPageWithLayout<{slugEntity: Store | Participant | Venue, product
             <title>{props.slugEntity && props.slugEntity.name}</title>
         </Head>
         {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
-        {isVenue(props.slugEntity) && <div className={"mb-10"}><VenueInfo venue={props.slugEntity} /> <EventList products={props.products}/></div>}
+        {isVenue(props.slugEntity) && <VenueSlugEntity products={props.products} venue={props.slugEntity}/>}
         {isStore(props.slugEntity) && <EventList products={props.products}/>}
     </>
 }

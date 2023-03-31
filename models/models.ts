@@ -1,4 +1,4 @@
-import {Customer, Order, ProductVariant as MedusaProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
+import {Customer as MedusaCustomer, Order, ProductVariant as MedusaProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
 
@@ -53,12 +53,6 @@ export type AuthError = {
     code?: string
     message: string
     type: string
-}
-
-export type StoreUser = {
-    customer: Customer | undefined
-    isLoggedIn: boolean
-    email: string | undefined
 }
 
 export type User = MedusaUser &  {
@@ -151,4 +145,12 @@ export type Province = {
 export type Country = {
     name: string
     abbreviation: string
+}
+
+export type Follow = {
+    venue: Venue
+}
+
+export type Customer = MedusaCustomer & {
+    venueFollows: Follow[]
 }

@@ -1,21 +1,20 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {AppState} from "./store";
 import {User} from "@medusajs/medusa";
-import {StoreUser} from "../models/models";
+import {Customer} from "../models/models";
 
 
 export interface UserState {
     admin: User | undefined
-    customer: StoreUser
+    customer: Customer | undefined
 
 }
 
 const initialState: UserState = {
     admin: undefined,
-    customer: {isLoggedIn: false, email: undefined, customer: undefined}
+    customer: undefined
 };
 
-// @ts-ignore TODO
 const userSlice = createSlice({
     name: 'user',
     initialState,
@@ -30,7 +29,7 @@ const userSlice = createSlice({
 });
 
 export const selectAdmin = (state: AppState): User | undefined => state.user.admin;
-export const selectCustomer = (state: AppState): StoreUser => state.user.customer;
+export const selectCustomer = (state: AppState): Customer | undefined => state.user.customer;
 
 
 export const {setAdmin, setCustomer} = userSlice.actions;
