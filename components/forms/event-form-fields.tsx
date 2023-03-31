@@ -150,7 +150,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     e.preventDefault();
                     props.values.shows.unshift(emptyShow);
                     setRender(r => r+1)
-                }}>Add Showtime</a>
+                }}>Add Another Showtime</a>
             </div>
             {props.values.shows.map((show, i) => (
                 <div key={i} className={"bg-blue-400 mb-6 p-6"}>
