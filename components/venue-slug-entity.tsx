@@ -23,6 +23,8 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
                 <FollowVenueButton venue={venue}/>
             </div>
         </div>
-                <EventList products={products}/>
+        <div className={"mb-8"}>
+            <EventList products={products}/>
+        </div>
     </>
 }
