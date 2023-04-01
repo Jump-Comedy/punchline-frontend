@@ -3,6 +3,8 @@ import {TextInput} from "./text-input";
 import * as React from "react";
 import {useGetCountriesQuery, useGetProvincesQuery} from "../../store/apiSlice";
 import {SelectInput} from "./select-input";
+import Image from "next/image";
+import {FileInput} from "./file-input";
 
 export type VenueValues = {
     id?: string,
@@ -15,6 +17,10 @@ export type VenueValues = {
     country: string
     phone: string,
     slug: string
+    instagramProfile: string
+    twitterProfile: string
+    tiktokProfile: string
+    picture: string
 }
 type VenueFormFieldsProps = {
     onSubmit: (a: VenueValues) => void
@@ -29,6 +35,15 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
     if (!countries || !provinces) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
+            {props.values.picture && <div className="mb-6">
+                <Image src={props.values.picture} alt={props.values.name} width={50} height={50}/>
+            </div>}
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <FileInput label="Picture" name="picture"
+                               className="file-input file-input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Venue Name" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
@@ -88,6 +103,22 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Capacity" name="capacity" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
             <div className="mb-6">

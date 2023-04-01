@@ -27,6 +27,10 @@ export interface Venue {
     phone: string
     slug: string
     arrangements: VenueArrangement[]
+    instagramProfile: string
+    twitterProfile: string
+    tiktokProfile: string
+    picture: string
 
 }
 

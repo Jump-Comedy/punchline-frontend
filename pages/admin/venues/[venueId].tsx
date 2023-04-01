@@ -12,6 +12,7 @@ import {useRouter} from "next/router";
 import {isVenue} from "../../../guards/isVenue";
 import {Venue} from "../../../models/models";
 import Link from "next/link";
+import {useMedusa} from "../../../hooks/medusa";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -20,10 +21,17 @@ const Page: NextPageWithLayout = () => {
     const [getVenue] = useLazyGetVenueQuery()
     const dispatch = useAppDispatch();
     const [initialValues, setInitialValues] = useState<VenueValues>()
+    const {medusa} = useMedusa();
 
 
     const submit = async (values: VenueValues) => {
         try {
+            if ( !(typeof values.picture === 'string') && values.picture !== null ) {
+                const imageResult = await medusa.admin.uploads.create(values.picture)
+                if (imageResult.uploads && imageResult.uploads.length !== 0) {
+                    values.picture = imageResult.uploads[0].url;
+                }
+            }
             const updated = await updateVenue(values).unwrap()
             setInitialValues(venueToInitialValues(updated))
             dispatch(addSuccess("Venue successfully updated"))
@@ -55,7 +63,11 @@ const Page: NextPageWithLayout = () => {
             province: venue.province,
             country: venue.country,
             city: venue.city,
-            id: venue.id
+            id: venue.id,
+            picture: venue.picture,
+            twitterProfile: venue.twitterProfile,
+            instagramProfile: venue.instagramProfile,
+            tiktokProfile: venue.tiktokProfile
         }
     }
     if (!initialValues) return <>Loading...</>
