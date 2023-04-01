@@ -21,7 +21,7 @@ export function EventList({products}: EventListProps) {
         return variants && variants.length !== 0 ? variants[0] : undefined
     }
 
-    return <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+    return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
         {products && products.map((product) => (
             <React.Fragment key={product.id}>{product.activeVariants.length !== 0 && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
@@ -40,10 +40,10 @@ export function EventList({products}: EventListProps) {
                             {product.title}
                         </a>
                     </h3>
-                    <p className="text-sm text-gray-500">{product.description}</p>
+                     <p className="hidden md:visible text-sm text-gray-500">{product.description}</p>
                     <div className="flex-1 flex flex-col justify-end">
                         {consolidatedShowtimes(product).map(v => (
-                            <p key={v} className="text-sm italic text-gray-500">{v}</p>
+                            <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
                         ))}
                         <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product.activeVariants)?.prices[0] as MoneyAmount)}</p>
                     </div>

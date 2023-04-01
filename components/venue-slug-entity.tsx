@@ -13,9 +13,9 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
 
 
     return <>
-        <div className="card w-full h-3/5 xs:h-1/5 shadow-xl">
-            <figure className={"h-96 xs:h-36 w-full"}>
-                <img src={venue.picture} alt={venue.name} className="rounded-xl object-cover" />
+        <div className="card h-1/8 shadow-xl">
+            <figure className={"w-full"}>
+                <img src={venue.picture} alt={venue.name} className="rounded-xl" />
             </figure>
             <div className="card-body items-center text-center">
                 <h1 className="card-title text-5xl">{venue.name}</h1>
@@ -23,7 +23,7 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
                 <FollowVenueButton venue={venue}/>
             </div>
         </div>
-        <div className={"mb-8"}>
+        <div className={"mt-8"}>
             <EventList products={products}/>
         </div>
     </>
