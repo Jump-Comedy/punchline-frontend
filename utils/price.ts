@@ -15,6 +15,9 @@ export const formatRegionAmount = (region: Region | undefined, amount: number | 
     return formatCurrencyAndAmount(region.currency_code, parseInt(amount as string));
 }
 
+export const formatAmountOnly = (amount: number) => {
+    return formatCurrencyAndAmount("", amount)
+}
 const formatCurrencyAndAmount = (currency_code: string, amount: number): string => {
     let prefix = "";
     if (currency_code === 'usd') {

@@ -15,6 +15,7 @@ import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {BeatLoader} from "react-spinners";
 import {PaymentTabs} from "../../../components/payment-tabs";
+import {formatAmountOnly} from "../../../utils/price";
 
 type CashOutValues = {
     productId: string
@@ -97,16 +98,16 @@ const Page: NextPageWithLayout = () => {
                 <div className="stats shadow">
                     <div className="stat">
                         <div className="stat-title">Total Sales</div>
-                        <div className="stat-value">${productPaymentInfo.salesAmount/100}</div>
+                        <div className="stat-value">${formatAmountOnly(productPaymentInfo.salesAmount)}</div>
                     </div>
                     <div className="stat">
                         <div className="stat-title">Total Paid</div>
-                        <div className="stat-value">${productPaymentInfo.transferAmount/100}</div>
+                        <div className="stat-value">${formatAmountOnly(productPaymentInfo.transferAmount)}</div>
                     </div>
                 </div>
             </div>
             <div className="mb-6">
-                {!cashOutLoading && cashOutAmount !== 0 && <button className="btn" onClick={() => cashOutHandler(props.values)} type={"button"}>Cash Out ${cashOutAmount/100}</button>}
+                {!cashOutLoading && cashOutAmount !== 0 && <button className="btn" onClick={() => cashOutHandler(props.values)} type={"button"}>Cash Out ${formatAmountOnly(cashOutAmount)}</button>}
                 {cashOutLoading &&  <div className="mb-6"><BeatLoader color="#c41141"/></div>}
 
                 {cashOutAmount == 0 && <p>There is nothing to cash out.</p>}
