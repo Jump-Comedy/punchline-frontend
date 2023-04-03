@@ -5,6 +5,7 @@ import LoginButton from "./login-button";
 import CartButton from "./cart-button";
 import {Menu, Transition} from "@headlessui/react";
 import MyOrdersButton from "./my-orders-button";
+import SettingsButton from "./settings-button";
 import StoreUserMenu from "./store-menu-icon";
 
 export default function StoreNav() {
@@ -27,6 +28,7 @@ export default function StoreNav() {
                 leaveTo="transform opacity-0 scale-95"
             >
                 <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <SettingsButton/>
                     <MyOrdersButton/>
                     <LogoutButton/>
                 </Menu.Items>

@@ -31,6 +31,7 @@ export interface Venue {
     twitterProfile: string
     tiktokProfile: string
     picture: string
+    notificationSubscriptions: VenueNotificationSubscription[]
 
 }
 
@@ -157,4 +158,14 @@ export type Follow = {
 
 export type Customer = MedusaCustomer & {
     venueFollows: Follow[]
+}
+
+export type NotificationType = {
+    id: string
+    description: string
+}
+
+export type VenueNotificationSubscription = {
+    notificationType: NotificationType
+    venue: Venue
 }
