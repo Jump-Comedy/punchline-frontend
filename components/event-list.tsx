@@ -40,7 +40,7 @@ export function EventList({products}: EventListProps) {
                             {product.title}
                         </a>
                     </h3>
-                     <p className="hidden md:visible text-sm text-gray-500">{product.description}</p>
+                     <p className="hidden md:block text-sm text-gray-500">{product.description}</p>
                     <div className="flex-1 flex flex-col justify-end">
                         {consolidatedShowtimes(product).map(v => (
                             <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
