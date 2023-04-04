@@ -14,7 +14,7 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
 
     return <>
         <div className="card h-1/8 shadow-xl">
-            <figure className={"w-full"}>
+            <figure className={"w-auto h-96"}>
                 <img src={venue.picture} alt={venue.name} className="rounded-xl" />
             </figure>
             <div className="card-body items-center text-center">
