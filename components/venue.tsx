@@ -1,18 +1,23 @@
 import {Venue} from "../models/models";
 import {VenueAddress} from "./venue-address";
+import React from "react";
+import Link from "next/link";
 
 type VenueProps = {
     venue: Venue
 }
 export function Venue({venue}: VenueProps) {
-    return <div className="card w-fit bg-base-100 shadow-md image-full">
-        <figure><img src="https://images.unsplash.com/photo-1446776899648-aa78eefe8ed0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80" alt="Venue" /></figure>
-        <div className="card-body">
-            <h2 className="card-title">Venue: {venue.name}</h2>
-            <VenueAddress venue={venue}/>
-            <div className="card-actions justify-end">
-                <a  rel="noreferrer" target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city} ${venue.province} ${venue.postalCode}`} className="btn btn-accent">View on Google Maps</a>
+    return  <div className="flex flex-wrap bg-gray-100 p-4">
+        <div className={"basis-1/2"}>
+            <h2 className="card-title">{venue.name}</h2>
+            <div className={"mb-2"}><VenueAddress venue={venue}/></div>
+            <div className={"card-actions"}>
+                <div className={"grid grid-cols-1 gap-2"}>
+                    <Link target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city} ${venue.province} ${venue.postalCode}`} className="btn btn-secondary btn-xs">Google Maps</Link>
+                    <Link className={"btn btn-secondary btn-xs"} href={`/${venue.slug}`}>View Venue Page</Link>
+                </div>
             </div>
         </div>
+        <div className={"basis-1/2"}><img src={venue.picture} alt={venue.name} className={"object-fill"} /></div>
     </div>
 }
