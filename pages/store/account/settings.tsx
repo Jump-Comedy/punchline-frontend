@@ -33,7 +33,7 @@ const Page: NextPageWithLayout = () => {
         }
     }
 
-    if (venueNotifications.length === 0 || venueNotificationTypes.length === 0) return <>nothing</>
+    if (venueNotifications.length === 0 || venueNotificationTypes.length === 0) return <>No preferences to manage. Follow a club to receive notifications when new shows are added.</>
     return <div className={"grid grid-cols-1 max-w-md"}>
         <h1 className={"text-3xl mb-2"}>Notification Preferences</h1>
         <div className={"mb-6"}>
