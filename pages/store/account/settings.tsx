@@ -40,10 +40,10 @@ const Page: NextPageWithLayout = () => {
             You will be notified at the following times.
         </div>
         {venueNotifications.map( (item) => (
-                <div className={"mb-6"}>
+                <div key={item.id} className={"mb-6"}>
                 <div className={"text-2xl"}>{item.venue.name}</div>
                 {venueNotificationTypes.map( (vnt: any) => (
-                    <div className="form-control">
+                    <div key={vnt.id} className="form-control">
                         <label className="label cursor-pointer">
                             <input onClick={e => doUpdateVenueSubscription(item.venue.id, vnt.id, (e.target as HTMLInputElement).checked)} type="checkbox" defaultChecked={isSubscribed(vnt.id, item.venue.notificationSubscriptions)} className=" checkbox-secondary checkbox" />
                             <span className="label-text">{vnt.description}</span>

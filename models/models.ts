@@ -166,6 +166,7 @@ export type NotificationType = {
 }
 
 export type VenueNotificationSubscription = {
+    id: string
     notificationType: NotificationType
     venue: Venue
 }
