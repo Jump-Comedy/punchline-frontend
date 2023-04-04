@@ -13,7 +13,7 @@ export default function MyOrdersButton() {
                     'block px-4 py-2 text-sm text-gray-700'
                 )}
             >
-                My Orders
+                Orders
             </Link>
         )}
     </Menu.Item>
