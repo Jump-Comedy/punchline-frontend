@@ -27,11 +27,13 @@ export function useUnknownCountList( {loadItems, dependencies = []}: UnknownCoun
     const paginate = async (input: UnknownCountInput) => {
         const func = loadItems()
         const list = await func(input.offset === "" ? defaultUnknownListInput : {offset: input.offset})
-        setItems(list.items)
-        if (list.hasMore) {
-            setOffset(list.items[list.items.length-1][list.offsetField])
-        } else {
-            setOffset("")
+        if (list && list.items) {
+            setItems(list.items)
+            if (list.hasMore) {
+                setOffset(list.items[list.items.length-1][list.offsetField])
+            } else {
+                setOffset("")
+            }
         }
     }
     useEffect(() => {
