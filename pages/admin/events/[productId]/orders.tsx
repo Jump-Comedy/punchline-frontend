@@ -7,6 +7,8 @@ import {useLazyGetOrdersByProductIdQuery} from "../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../../../../utils/date";
 import {getVariantDisplayTitle} from "../../../../components/variant-info";
+import Link from "next/link";
+import Head from "next/head";
 
 const customerInfo = (order: Order) => {
     if ( (order.customer.first_name || order.customer.last_name) && order.customer?.email) {
@@ -40,6 +42,15 @@ const Page: NextPageWithLayout = () => {
     }, [productId, getOrdersByProductId])
 
     return <>
+        <Head>
+            <title>Event Orders</title>
+        </Head>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/events"}>Manage Events</Link></li>
+                <li>Event Orders</li>
+            </ul>
+        </div>
         <div className="overflow-x-auto">
             <table className="table w-full">
                 <thead>

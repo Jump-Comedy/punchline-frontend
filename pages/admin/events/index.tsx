@@ -51,6 +51,7 @@ const Page: NextPageWithLayout = () => {
                     <th></th>
                     <th>Name</th>
                     <th>Orders</th>
+                    <th>Promo Codes</th>
                     <th>Send Email</th>
                     <th>Scan Tickets</th>
                     <th>Delete</th>
@@ -69,10 +70,10 @@ const Page: NextPageWithLayout = () => {
                         </div>
                     </td>
                     <td>
-                        <Link className={"btn-link"} href={`/admin/events/edit/${p.id}`}>{p.title}</Link>
+                        <Link className={"btn-link"} href={`/admin/events/${p.id}/edit`}>{p.title}</Link>
                     </td>
                     <td>
-                        <Link className={"btn-link"} href={`/admin/events/orders/${p.id}`}>View Orders</Link>
+                        <Link className={"btn-link"} href={`/admin/events/${p.id}/orders`}>View Orders</Link>
                     </td>
                     <td>
                         <Link className={"btn-link"} href={`/admin/email/by-product?productId=${p.id}`}>Send Email</Link>

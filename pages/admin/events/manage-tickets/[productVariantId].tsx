@@ -10,7 +10,6 @@ import QRCodeScanner from "../../../../components/qr-code-scanner";
 import {toast, ToastContainer} from "react-toastify";
 import structuredClone from '@ungap/structured-clone';
 import {ProductVariant} from "@medusajs/medusa";
-import {toShowtime} from "../../../../utils/date";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 import Head from "next/head";
@@ -102,8 +101,8 @@ const Page: NextPageWithLayout = () => {
         </Head>
         <div className="text-sm breadcrumbs">
             <ul>
-                <li><Link href={"/admin/events/list"}>Manage Events</Link></li>
-                <li><Link href={`/admin/events/edit${variant.product.id}`}>Edit {variant.product.title}</Link></li>
+                <li><Link href={"/admin/events"}>Manage Events</Link></li>
+                <li><Link href={`/admin/events/${variant.product.id}/edit`}>Edit {variant.product.title}</Link></li>
                 <li>Scan Tickets for {variant.title}</li>
             </ul>
         </div>
