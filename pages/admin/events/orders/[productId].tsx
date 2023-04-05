@@ -19,7 +19,7 @@ const customerInfo = (order: Order) => {
 }
 
 const itemsInfo = (order: Order) => {
-    const result = order.items.map(i => <div>{getVariantDisplayTitle(i.variant, false)} <span className={"badge"}>{i.quantity}</span></div>)
+    const result = order.items.map(i => <div key={i.id}>{getVariantDisplayTitle(i.variant, false)} <span className={"badge"}>{i.quantity}</span></div>)
     return <>{result}</>
 }
 const Page: NextPageWithLayout = () => {
