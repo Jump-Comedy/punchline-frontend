@@ -34,7 +34,7 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
     const {data: countries} = useGetCountriesQuery()
     const {data: provinces} = useGetProvincesQuery()
     const {data: timezones} = useGetTimezonesQuery()
-    if (!countries || !provinces) return <>Loading...</>
+    if (!countries || !provinces || !timezones) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
             {props.values.picture && <div className="mb-6">
