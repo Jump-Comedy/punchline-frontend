@@ -1,7 +1,7 @@
 import {Form, Formik} from "formik";
 import {TextInput} from "./text-input";
 import * as React from "react";
-import {useGetCountriesQuery, useGetProvincesQuery} from "../../store/apiSlice";
+import {useGetCountriesQuery, useGetProvincesQuery, useGetTimezonesQuery} from "../../store/apiSlice";
 import {SelectInput} from "./select-input";
 import Image from "next/image";
 import {FileInput} from "./file-input";
@@ -17,6 +17,7 @@ export type VenueValues = {
     country: string
     phone: string,
     slug: string
+    timezone: string
     instagramProfile: string
     twitterProfile: string
     tiktokProfile: string
@@ -32,6 +33,7 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
 
     const {data: countries} = useGetCountriesQuery()
     const {data: provinces} = useGetProvincesQuery()
+    const {data: timezones} = useGetTimezonesQuery()
     if (!countries || !provinces) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
@@ -91,6 +93,15 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
                         name={`country`} optionDisplayField="name"
                         optionValueField="abbreviation"
                         defaultDisplay="Choose country" options={countries}/>
+                </div>
+            </div>
+            <div className={"mb-6"}>
+                <div className="form-control w-full max-w-xs">
+                    <SelectInput
+                        label={"Timezone"}
+                        className="select select-bordered"
+                        name={`timezone`}
+                        defaultDisplay="Choose Timezone" options={timezones}/>
                 </div>
             </div>
 

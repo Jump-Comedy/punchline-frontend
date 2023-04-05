@@ -26,6 +26,7 @@ export interface Venue {
     country: string
     phone: string
     slug: string
+    timezone: string
     arrangements: VenueArrangement[]
     instagramProfile: string
     twitterProfile: string

@@ -10,9 +10,9 @@ import {scrollToTop} from "../../../utils/scroll-to-top";
 import {VenueFormFields, VenueValues} from "../../../components/forms/venue-form-fields";
 import {useRouter} from "next/router";
 import {isVenue} from "../../../guards/isVenue";
-import {Venue} from "../../../models/models";
 import Link from "next/link";
 import {useMedusa} from "../../../hooks/medusa";
+import {Venue} from "../../../models/models";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -67,7 +67,8 @@ const Page: NextPageWithLayout = () => {
             picture: venue.picture,
             twitterProfile: venue.twitterProfile,
             instagramProfile: venue.instagramProfile,
-            tiktokProfile: venue.tiktokProfile
+            tiktokProfile: venue.tiktokProfile,
+            timezone: venue.timezone
         }
     }
     if (!initialValues) return <>Loading...</>
