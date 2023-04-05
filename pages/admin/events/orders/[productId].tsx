@@ -52,7 +52,7 @@ const Page: NextPageWithLayout = () => {
                 </thead>
                 <tbody>
                 {orders && orders.map(o => (
-                    <tr>
+                    <tr key={o.id}>
                         <td>{o.display_id}</td>
                         <td>{customerInfo(o)}</td>
                         <td>{itemsInfo(o)}</td>
