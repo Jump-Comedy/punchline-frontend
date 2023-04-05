@@ -3,6 +3,7 @@ import {addError, addSuccess} from "../../../store/messages-slice";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import {
+    useGetAccountsQuery,
     useGetStoresQuery, useLazyGetUserQuery,
     useUpdateAdminUserMutation
 } from "../../../store/apiSlice";
@@ -21,8 +22,10 @@ const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch()
     const [updateAdminUser] = useUpdateAdminUserMutation()
     const {data: stores = []} = useGetStoresQuery();
+    const {data: accounts = []} = useGetAccountsQuery();
     const [getUser] = useLazyGetUserQuery();
     const [storeIdsForAdminUser, setStoreIdsForAdminUser] = useState<string[]>([])
+    const [accountIdsForAdminUser, setAccountIdsForAdminUser] = useState<string[]>([])
     const [adminUser, setAdminUser] = useState<User>()
 
     useEffect(() => {
@@ -32,6 +35,7 @@ const Page: NextPageWithLayout = () => {
             const user = await getUser(userId as string)
             if (isAdminUser(user.data)) {
                 setStoreIdsForAdminUser(user.data?.stores.map(s => s.id))
+                setAccountIdsForAdminUser(user.data?.accounts.map(s => s.id))
                 setAdminUser(user.data)
             }
 
@@ -45,7 +49,9 @@ const Page: NextPageWithLayout = () => {
         </Head>
         {adminUser && <><h3 className={"mb-6"}>Editing {adminUser.email}</h3>  <Formik initialValues={{
             id: adminUser.id,
-            storeIds: adminUser.stores.map(s => s.id)
+            storeIds: adminUser.stores.map(s => s.id),
+            accountIds: adminUser.accounts.map(a=> a.id)
+
         }
         } onSubmit={async (values) => {
             try {
@@ -62,6 +68,16 @@ const Page: NextPageWithLayout = () => {
                         {stores.map(v => (
                             <div key={v.id} className="form-control">
                                 <CheckboxInput label={v.name} defaultChecked={storeIdsForAdminUser.includes(v.id)} name="storeIds" value={v.id} />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <div className="mb-6">
+                    <div>
+                        <h3>Accounts</h3>
+                        {accounts.map(v => (
+                            <div key={v.id} className="form-control">
+                                <CheckboxInput label={v.name} defaultChecked={accountIdsForAdminUser.includes(v.id)} name="accountIds" value={v.id} />
                             </div>
                         ))}
                     </div>

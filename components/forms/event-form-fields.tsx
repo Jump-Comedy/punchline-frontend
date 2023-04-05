@@ -2,7 +2,12 @@ import {SelectInput} from "./select-input";
 import {TextInput} from "./text-input";
 import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
-import {useGetCurrenciesQuery, useGetStoresQuery, useGetVenueArrangementsQuery} from "../../store/apiSlice";
+import {
+    useGetAccountsQuery,
+    useGetCurrenciesQuery,
+    useGetStoresQuery,
+    useGetVenueArrangementsQuery
+} from "../../store/apiSlice";
 import {useEffect, useState} from "react";
 import {FileInput} from "./file-input";
 import {Form, Formik} from "formik";
@@ -34,6 +39,7 @@ export type EventValues = {
     serviceFeeValue: number
     status: string
     storeId: string
+    accountId: string
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
@@ -53,10 +59,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const {data: stores = []} = useGetStoresQuery()
+    const {data: accounts = []} = useGetAccountsQuery()
     const [render, setRender] = useState(0)
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
     const [storeId, setStoreId] = useState<string>("");
+    const [accountId, setAccountId] = useState<string>("");
 
     useEffect(() => {
         if (venueArrangements.length !== 0 && !initialValues.venueArrangementId) {
@@ -65,8 +73,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         if (stores.length !== 0 && !initialValues.storeId) {
             setStoreId(stores[0]?.id)
         }
+        if (accounts.length !== 0 && !initialValues.accountId) {
+            setAccountId(stores[0]?.id)
+        }
 
-    }, [venueArrangements, currencies, stores, venueArrangementId, storeId, initialValues])
+    }, [venueArrangements, currencies, stores, venueArrangementId, storeId, accountId, initialValues])
 
     const dateTimeChanged = (value: string, show: Show) => {
         const v = show.title.trim()
@@ -102,6 +113,15 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                  name="storeId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Choose a Store"
                                  options={stores}/>
+                </div>
+            </div>}
+
+            {accounts && accounts.length !== 0 && <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <SelectInput label="Select an Account" className="select select-bordered"
+                                 name="accountId" optionDisplayField="name"
+                                 optionValueField="id" defaultDisplay="Choose an Account"
+                                 options={accounts}/>
                 </div>
             </div>}
 

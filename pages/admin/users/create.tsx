@@ -3,7 +3,7 @@ import {addError, addSuccess} from "../../../store/messages-slice";
 import {TextInput} from "../../../components/forms/text-input";
 import * as React from "react";
 import {ReactElement} from "react";
-import {useAddAdminUserMutation, useGetStoresQuery} from "../../../store/apiSlice";
+import {useAddAdminUserMutation, useGetAccountsQuery, useGetStoresQuery} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {CheckboxInput} from "../../../components/forms/checkbox-input";
 import AdminLayout from "../../../components/layout/admin-layout";
@@ -14,6 +14,8 @@ const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch()
     const [addAdminUser] = useAddAdminUserMutation();
     const {data: stores = []} = useGetStoresQuery();
+    const {data: accounts = []} = useGetAccountsQuery();
+
 
     return  <>
         <Head>
@@ -21,7 +23,8 @@ const Page: NextPageWithLayout = () => {
         </Head>
         <Formik initialValues={{
             email: '',
-            storeIds: []
+            storeIds: [],
+            accountIds: []
         }
         } onSubmit={async (values) => {
             try {
@@ -46,7 +49,16 @@ const Page: NextPageWithLayout = () => {
                             </div>
                         ))}
                     </div>
-
+                </div>
+                <div className="mb-6">
+                    <div>
+                        <h3>Accounts</h3>
+                        {accounts.map(v => (
+                            <div key={v.id} className="form-control">
+                                <CheckboxInput label={v.name} name={"accountIds"} value={v.id}/>
+                            </div>
+                        ))}
+                    </div>
                 </div>
                 <div className="mb-6">
                     <div className="mb-6">

@@ -63,11 +63,13 @@ export type AuthError = {
 export type User = MedusaUser &  {
     stores: Store[]
     tips: Tip[]
+    accounts: Account[]
 }
 
 export type Product = MedusaProduct & {
     serviceFeeValue: number
     store: Store
+    account: Account
     venueArrangement: VenueArrangement
     activeVariants: ProductVariant[]
 }
@@ -169,4 +171,10 @@ export type VenueNotificationSubscription = {
     id: string
     notificationType: NotificationType
     venue: Venue
+}
+
+export type Account = {
+    id: string
+    name: string
+    cmsApiKey: string
 }
