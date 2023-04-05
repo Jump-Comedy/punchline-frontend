@@ -37,7 +37,7 @@ const Page: NextPageWithLayout = () => {
             setOrders(orders as Order[])
         }
         load()
-    }, [productId])
+    }, [productId, getOrdersByProductId])
 
     return <>
         <div className="overflow-x-auto">
