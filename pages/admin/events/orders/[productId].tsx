@@ -1,0 +1,76 @@
+import {NextPageWithLayout} from "../../../_app";
+import {useRouter} from "next/router";
+import * as React from "react";
+import {ReactElement, useEffect, useState} from "react";
+import AdminLayout from "../../../../components/layout/admin-layout";
+import {useLazyGetOrdersByProductIdQuery} from "../../../../store/apiSlice";
+import {Order} from "@medusajs/medusa";
+import {formatDate} from "../../../../utils/date";
+import {getVariantDisplayTitle} from "../../../../components/variant-info";
+
+const customerInfo = (order: Order) => {
+    if ( (order.customer.first_name || order.customer.last_name) && order.customer?.email) {
+        return <><div>{order.customer.first_name} {order.customer.last_name}</div><div className={"badge badge-ghost"}>{order.customer.email}</div></>
+    } else if (order.email) {
+        return <div className={"badge badge-ghost"}>{order.email}</div>
+    } else {
+        return <>No customer found</>
+    }
+}
+
+const itemsInfo = (order: Order) => {
+    const result = order.items.map(i => <div>{getVariantDisplayTitle(i.variant, false)} <span className={"badge"}>{i.quantity}</span></div>)
+    return <>{result}</>
+}
+const Page: NextPageWithLayout = () => {
+
+    const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery()
+    const router = useRouter()
+    const {productId} = router.query
+    const [orders, setOrders] = useState<Order[]>([])
+
+    useEffect(() => {
+        if (!productId) return;
+
+        const load = async () => {
+            const orders = (await getOrdersByProductId(productId as string)).data
+            setOrders(orders as Order[])
+        }
+        load()
+    }, [productId])
+
+    return <>
+        <div className="overflow-x-auto">
+            <table className="table w-full">
+                <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Showtime/Qty</th>
+                    <th>Order Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                {orders && orders.map(o => (
+                    <tr>
+                        <td>{o.display_id}</td>
+                        <td>{customerInfo(o)}</td>
+                        <td>{itemsInfo(o)}</td>
+                        <td>{formatDate(o.created_at as unknown as string)}</td>
+                    </tr>
+                ))}
+                </tbody>
+            </table>
+        </div>
+    </>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout pageName={"View Orders"}>
+            {page}
+        </AdminLayout>
+    )
+}

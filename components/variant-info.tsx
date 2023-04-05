@@ -9,10 +9,10 @@ export function VariantInfo({variant}: VariantInfoProps) {
     return getVariantDisplayTitle(variant)
 }
 
-const getVariantDisplayTitle = (variant: ProductVariant) => {
+export const getVariantDisplayTitle = (variant: ProductVariant, withFormatting: boolean = true) => {
     if (!variant.options || variant.options.length === 0) {
         if (variant.title) {
-            return <div className={"text-lg text-accent"}>{variant.title}</div>
+            return withFormatting === true ? <div className={"text-lg text-accent"}>{variant.title}</div> : <>{variant.title}</>
         } else {
             return <>no description found</>
         }
@@ -20,12 +20,12 @@ const getVariantDisplayTitle = (variant: ProductVariant) => {
     const showtime = toShowtime(variant.options[0].value)
     const title = variant.title
     if (showtime === title) {
-        return <div className={"text-lg text-accent"}>{variant.title}</div>
+        return withFormatting === true ? <div className={"text-lg text-accent"}>{variant.title}</div> : <>{variant.title}</>
     } else if (!title || title.trim() === '') {
-        return <div className={"text-lg text-accent"}>{showtime}</div>
+        return withFormatting === true ? <div className={"text-lg text-accent"}>{showtime}</div> : <>{showtime}</>
     } else if (showtime && title) {
-        return <><div className={"text-lg text-accent"}>{toShowtime(showtime)}</div>
-            <div className={"text-sm"}>{title}</div></>
+        return withFormatting === true ? <><div className={"text-lg text-accent"}>{toShowtime(showtime)}</div>
+            <div className={"text-sm"}>{title}</div></> : <>{toShowtime(showtime)} / {title}</>
     } else {
         return <div/>
     }
