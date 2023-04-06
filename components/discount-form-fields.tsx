@@ -1,0 +1,74 @@
+import {Form, Formik} from "formik";
+import {SelectInput} from "./forms/select-input";
+import {TextInput} from "./forms/text-input";
+import * as React from "react";
+import {useGetRegionsQuery} from "../store/apiSlice";
+import {FormModes} from "../models/models";
+
+export type DiscountValues = {
+    regions: string[]
+    code: string
+    rule: Rule
+}
+type Condition = {
+    operator: string
+    products: string[]
+}
+type Rule = {
+    id?: string
+    value: number
+    type?: string
+    allocation: string
+    conditions?: Condition[]
+}
+
+type DiscountFormFieldsProps = {
+    onSubmit: (a: DiscountValues) => void
+    onClose: () => void
+    initialValues: DiscountValues
+    submitButtonText: string
+    mode: FormModes
+}
+export function DiscountFormFields({onClose, onSubmit, initialValues, submitButtonText, mode = FormModes.CREATE}: DiscountFormFieldsProps) {
+    const {data: regions =[]} = useGetRegionsQuery()
+
+    return <div className={`modal-box w-full md:w-4/12 max-w-full`}><Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
+        <Form>
+            <div className={" gap-2 bg-gray-200 p-4"}>
+                {FormModes.CREATE === mode && <div className="form-control w-full">
+                    <SelectInput label="Select a Region" className="select select-bordered"
+                                 name="regions[0]" optionDisplayField="name"
+                                 optionValueField="id" defaultDisplay="Choose a Region"
+                                 options={regions}/>
+                </div>}
+                {FormModes.CREATE === mode && <div className="form-control w-full">
+                    <TextInput label="Promo Code" name="code" type="text"
+                               className="input input-bordered w-full"/>
+                </div>}
+                <div className="form-control w-full">
+                    <TextInput label="Discount" name="rule.value" type="text"
+                               onChange={ (v: any) => {
+                                   console.log("v is ", v.target.value)
+                                   props.setFieldValue('rule.value', v.target.value ? parseFloat(v.target.value) : '');
+                               }}
+                               className="input input-bordered w-full"/>
+                </div>
+                {FormModes.CREATE === mode && <div className="form-control w-full">
+                    <SelectInput label="Select Type" className="select w-full select-bordered"
+                                 name="rule.type"
+                                 options={['fixed', 'percentage']}/>
+                </div>}
+                <div className="form-control w-full">
+                    <SelectInput label="Select Allocation" className="select w-full select-bordered"
+                                 name="rule.allocation"
+                                 options={['total', 'item']}/>
+                </div>
+                <div className="form-control w-full pt-9">
+                    <input type={"submit"} className={"btn btn-primary"} value={submitButtonText}/>
+                    <input type={"button"} className={"btn btn-ghost"} onClick={onClose} value={"Cancel"}/>
+
+                </div>
+            </div>
+
+        </Form>}</Formik></div>
+}

@@ -1,62 +1,45 @@
-import {useAddDiscountByProductIdMutation, useGetRegionsQuery} from "../store/apiSlice";
+import {useAddDiscountByProductIdMutation} from "../store/apiSlice";
 import {useAppDispatch} from "../store/store";
-import {addError, addSuccess} from "../store/messages-slice";
-import {Form, Formik} from "formik";
-import {SelectInput} from "./forms/select-input";
-import {TextInput} from "./forms/text-input";
 import * as React from "react";
+import {useEffect, useState} from "react";
+import {DiscountFormFields, DiscountValues} from "./discount-form-fields";
+import {FormModes} from "../models/models";
+import {toast} from "react-toastify";
+import {toastOptions} from "../utils/toast-options";
 
 type AddDiscountProps = {
     productId: string
+    onClose: () => void
+    onComplete: () => void
 }
-export function AddDiscount({productId}: AddDiscountProps) {
+export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) {
     const [addDiscountByProductId] = useAddDiscountByProductIdMutation()
-    const {data: regions =[]} = useGetRegionsQuery()
     const dispatch = useAppDispatch()
+    const [initialValues, setInitialValues] = useState<DiscountValues>()
 
-    return <Formik initialValues={{}} onSubmit={async (values: any) => {
-        try {
-            values.rule.conditions = [ {operator: 'in', products: [productId]} ]
-            values.rule.value = parseFloat(values.rule.value)
-            if (regions.length === 1) {
-                values.regions = [regions[0].id]
+    useEffect(() => {
+        setInitialValues({
+            code: '',
+            regions: [],
+            rule: {
+                type: 'percentage',
+                allocation: 'item',
+                value: 10,
+                conditions: [{operator: 'in', products: [productId]}]
             }
-            await addDiscountByProductId(values).unwrap()
-            dispatch(addSuccess("Code added successfully"))
-        } catch (e: any) {
-            dispatch(addError(e.data.error))
-        }
-    }}>{props =>
-        <Form>
-            <div className={"flex  flex-wrap gap-2 bg-gray-200 p-4"}>
-            {regions.length > 1 && <div className="form-control w-full max-w-xs">
-                <SelectInput label="Select a Store" className="select select-bordered"
-                             name="regions[0]" optionDisplayField="name"
-                             optionValueField="id" defaultDisplay="Choose a Region"
-                             options={regions}/>
-            </div>}
-            <div className="form-control max-w-xs">
-                <TextInput label="Promo Code" name="code" type="text"
-                           className="input input-bordered w-full md:w-64"/>
-            </div>
-            <div className="form-control max-w-xs">
-                <TextInput label="Discount" name="rule.value" type="text"
-                           className="input input-bordered w-full md:w-24 max-w-xs"/>
-            </div>
-            <div className="form-control max-w-xs">
-                <SelectInput label="Select Type" className="select w-full md:w-36  select-bordered"
-                             name="rule.type"
-                             options={['fixed', 'percentage']}/>
-            </div>
-            <div className="form-control w-36 max-w-xs">
-                <SelectInput label="Select Allocation" className="select w-full md:w-36  select-bordered"
-                             name="rule.allocation"
-                             options={['total', 'item']}/>
-            </div>
-            <div className="form-control w-auto max-w-xs pt-9">
-                <input type={"submit"} className={"btn btn-primary"} value={"Create Promo Code"}/>
-            </div>
-            </div>
+        })
+    }, [productId, initialValues])
 
-        </Form>}</Formik>
+    const createDiscount = async (values: DiscountValues) => {
+        try {
+            await addDiscountByProductId(values).unwrap()
+            toast.success(`Promo code added`, toastOptions);
+            onComplete()
+            onClose()
+        } catch (e: any) {
+            toast.warning(`Promo code could not be added`, toastOptions);
+        }
+    }
+    if (!initialValues) return <>Loading...</>
+    return <DiscountFormFields mode={FormModes.CREATE} onClose={onClose} onSubmit={createDiscount} initialValues={initialValues as DiscountValues} submitButtonText={"Create Promo Code"}/>
 }

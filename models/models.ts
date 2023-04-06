@@ -179,3 +179,8 @@ export type Account = {
     name: string
     cmsApiKey: string
 }
+
+export enum FormModes {
+    CREATE,
+    UPDATE
+}
