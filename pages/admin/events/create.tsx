@@ -39,7 +39,7 @@ const Page: NextPageWithLayout = () => {
                 values.thumbnail = imageResult.uploads[0].url;
             }
             const event = await addEvent(multiplyAmountsBy100(values)).unwrap()
-            router.push(`/admin/events/edit/${event.id}`).then(() => {
+            router.push(`/admin/events/${event.id}/edit`).then(() => {
                 dispatch(addSuccess("Event successfully created"))
             })
 
