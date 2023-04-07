@@ -148,7 +148,7 @@ export const apiSlice = createApi({
             transformResponse: (response: {variant: ProductVariant}) => response.variant,
         }),
         getOrderByCartId: builder.query<Order, string>({
-            query: (cartId) => `/store/orders/cart/${cartId}`,
+            query: (cartId) => `/store/c/orders/cart/${cartId}`,
             transformResponse: (response: { order: Order }) => response.order,
         }),
         getOrder: builder.query<Order, string>({
