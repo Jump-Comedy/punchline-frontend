@@ -1,5 +1,6 @@
 import {formatRegionAmount} from "../utils/price";
 import {Cart} from "@medusajs/medusa";
+import Link from "next/link";
 
 type CartTotalsProps = {
     cart: Partial<Cart>
@@ -17,6 +18,12 @@ export default function CartTotals({cart}: CartTotalsProps) {
                 <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, sm.subtotal)}</dd>
             </div>}</div>
         ))}
+        {cart.discounts && cart.discounts.length !== 0 && cart.discount_total !== 0 && <div className="flex items-center justify-between">
+                <dt className="text-sm">
+                    Promo Codes: {cart.discounts.map(d => d.code).join(", ")}
+                </dt>
+                <dd className="text-sm font-medium text-gray-900">-{formatRegionAmount(cart.region, cart.discount_total)}</dd>
+        </div>}
         <div className="flex items-center justify-between">
             <dt className="text-sm">Taxes</dt>
             <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, cart.tax_total)}</dd>

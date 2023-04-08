@@ -1,7 +1,13 @@
 import {TrashIcon} from '@heroicons/react/solid'
 import {ReactElement, useEffect, useState} from "react";
 import {useSelector} from "react-redux";
-import {deleteLineItemFromCart, replaceCart, selectCartState, updateLineItemQuantity} from "../../store/cart-slice";
+import {
+    addPromoCode,
+    deleteLineItemFromCart,
+    replaceCart,
+    selectCartState,
+    updateLineItemQuantity
+} from "../../store/cart-slice";
 import {useAppDispatch} from "../../store/store";
 import StoreLayout from "../../components/layout/store-layout";
 import {Elements} from "@stripe/react-stripe-js";
@@ -33,6 +39,20 @@ const Page: NextPageWithLayout = () => {
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
     const cart = useSelector(selectCartState);
     const {loggedIn, email: customerEmail} = useStoreUser()
+    const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
+    const [promoCode, setPromoCode] = useState("")
+
+    const applyPromoCode = async (e: any) =>  {
+        e.preventDefault()
+        if (promoCode.trim() !== '') {
+            const result = await dispatch(addPromoCode(promoCode))
+            if (!result.payload) {
+                toast.warning("Could not apply promo code", toastOptions);
+            } else {
+                toast.success('Promo code applied', toastOptions);
+            }
+        }
+    }
 
     useEffect(() => {
         if (loggedIn) {
@@ -190,6 +210,10 @@ const Page: NextPageWithLayout = () => {
                             ))}
                         </ul>
                         <CartTotals cart={cart}/>
+                        <ul role="list" className="divide-y divide-gray-200">
+                            {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><Link href={"#"} onClick={() => setShowPromoCodeForm(true)}>Have a promo code?</Link></li>}
+                            {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>Apply</button></li>}
+                        </ul>
                     </div>
                 </div>
                 <div>
