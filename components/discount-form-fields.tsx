@@ -29,6 +29,17 @@ type DiscountFormFieldsProps = {
     submitButtonText: string
     mode: FormModes
 }
+
+export const multiplyDiscountAmountsBy100 = (values: DiscountValues): DiscountValues => {
+    if (values.rule.type === 'fixed') {
+        const newValues = {...values}
+        newValues.rule.value = newValues.rule.value * 100
+        return newValues
+    }
+    return values
+}
+
+
 export function DiscountFormFields({onClose, onSubmit, initialValues, submitButtonText, mode = FormModes.CREATE}: DiscountFormFieldsProps) {
     const {data: regions =[]} = useGetRegionsQuery()
 
@@ -48,7 +59,6 @@ export function DiscountFormFields({onClose, onSubmit, initialValues, submitButt
                 <div className="form-control w-full">
                     <TextInput label="Discount" name="rule.value" type="text"
                                onChange={ (v: any) => {
-                                   console.log("v is ", v.target.value)
                                    props.setFieldValue('rule.value', v.target.value ? parseFloat(v.target.value) : '');
                                }}
                                className="input input-bordered w-full"/>

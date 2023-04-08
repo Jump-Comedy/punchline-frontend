@@ -107,7 +107,7 @@ const Page: NextPageWithLayout = () => {
             {discounts.map(d => (
                 <tr key={d.id}>
                     <td><span className={"badge"}>{d.code}</span></td>
-                    <td>{d.rule.value}</td>
+                    <td>{d.rule.type === 'fixed' ? d.rule.value/100 : d.rule.value}</td>
                     <td>{d.rule.type}</td>
                     <td>{d.rule.allocation}</td>
                     <td>{formatDate(d.created_at as unknown as string)}</td>
