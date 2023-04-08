@@ -7,12 +7,12 @@ import {FormModes} from "../models/models";
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 
-type AddDiscountProps = {
+type EditDiscountProps = {
     discountId: string
     onClose: () => void
     onComplete: () => void
 }
-export function EditDiscount({onComplete, onClose, discountId}: AddDiscountProps) {
+export function EditDiscount({onComplete, onClose, discountId}: EditDiscountProps) {
     const [updateDiscount] = useUpdateDiscountMutation()
     const [getDiscount] = useLazyGetDiscountQuery()
     const [initialValues, setInitialValues] = useState<DiscountValues>()
@@ -27,6 +27,7 @@ export function EditDiscount({onComplete, onClose, discountId}: AddDiscountProps
                         rule: {
                             id: discount.rule.id,
                             allocation: discount.rule.allocation,
+                            type: discount.rule.type,
                             value: discount.rule.type === 'fixed' ? discount.rule.value/100 : discount.rule.value,
                         }
                     })
@@ -39,7 +40,10 @@ export function EditDiscount({onComplete, onClose, discountId}: AddDiscountProps
 
     const updateDiscountHandler = async (values: DiscountValues) => {
         try {
-            await updateDiscount({body: multiplyDiscountAmountsBy100(values), discountId}).unwrap()
+            const newValues  = multiplyDiscountAmountsBy100(values)
+            const {type, ...ruleWithoutType} = newValues.rule
+            newValues.rule = ruleWithoutType
+            await updateDiscount({body: multiplyDiscountAmountsBy100(newValues), discountId}).unwrap()
             toast.success(`Promo code updated`, toastOptions);
             onComplete()
             onClose()
