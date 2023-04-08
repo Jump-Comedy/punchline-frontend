@@ -8,18 +8,36 @@ const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as s
 export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any) => {
     const cartId = localStorage.getItem("cartId") as string;
     const response = await medusa.carts.lineItems.create(cartId, lineItem);
-    return response.cart;
+    return addShippingOption(response.cart)
 })
+
+async function addShippingOption(cart: Partial<Cart>) {
+    const shippingOptions = (await medusa.shippingOptions.listCartOptions(cart.id as string)).shipping_options
+    const serviceFeesOption = shippingOptions.find((so) => so.provider_id === "service-fees")
+    if (serviceFeesOption) {
+        const response = await medusa.carts.addShippingMethod(cart.id as string, {option_id: serviceFeesOption.id})
+        return response.cart
+    }
+    return cart
+}
 
 export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: any, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
     const response = await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
-    return response.cart
+    return addShippingOption(response.cart)
 })
 
 export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (lineItemId: string, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
     const response = await medusa.carts.lineItems.delete(cartId, lineItemId)
+    return addShippingOption(response.cart)
+})
+
+export const updateCustomerIdInCart = createAsyncThunk('medusa/carts/update-customer-id', async (customerId: string, thunkAPI) => {
+    const cartId = localStorage.getItem("cartId") as string;
+    const response = await medusa.carts.update(cartId, {
+        customer_id:customerId
+    })
     return response.cart
 })
 
@@ -122,6 +140,42 @@ const cartSlice = createSlice({
                 state.cart = action.payload
             })
             .addCase(completeCart.rejected, (state, action) => {
+                state.status = 'failed'
+                state.error = action.error.message
+            })
+            .addCase(deleteLineItemFromCart.pending, (state, action) => {
+                state.status = 'loading'
+            })
+            .addCase(deleteLineItemFromCart.fulfilled, (state, action) => {
+                state.status = 'succeeded'
+                // Add any fetched posts to the array
+                state.cart = action.payload
+            })
+            .addCase(deleteLineItemFromCart.rejected, (state, action) => {
+                state.status = 'failed'
+                state.error = action.error.message
+            })
+            .addCase(updateLineItemQuantity.pending, (state, action) => {
+                state.status = 'loading'
+            })
+            .addCase(updateLineItemQuantity.fulfilled, (state, action) => {
+                state.status = 'succeeded'
+                // Add any fetched posts to the array
+                state.cart = action.payload
+            })
+            .addCase(updateLineItemQuantity.rejected, (state, action) => {
+                state.status = 'failed'
+                state.error = action.error.message
+            })
+            .addCase(updateCustomerIdInCart.pending, (state, action) => {
+                state.status = 'loading'
+            })
+            .addCase(updateCustomerIdInCart.fulfilled, (state, action) => {
+                state.status = 'succeeded'
+                // Add any fetched posts to the array
+                state.cart = action.payload
+            })
+            .addCase(updateCustomerIdInCart.rejected, (state, action) => {
                 state.status = 'failed'
                 state.error = action.error.message
             })
