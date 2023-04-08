@@ -116,7 +116,7 @@ const Page: NextPageWithLayout = () => {
                 </tr>
             ))}
             </tbody>
-            </table></div> : <p className={"p-6"}>No discounts exists.</p>}
+            </table></div> : <p className={"p-6"}>No promo codes exists.</p>}
     </>
 }
 
