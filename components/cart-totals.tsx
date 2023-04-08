@@ -1,12 +1,12 @@
 import {formatRegionAmount} from "../utils/price";
 import {Cart} from "@medusajs/medusa";
-import Link from "next/link";
 
 type CartTotalsProps = {
     cart: Partial<Cart>
+    onRemoveDiscount?: (code: string) => void
 }
 
-export default function CartTotals({cart}: CartTotalsProps) {
+export default function CartTotals({onRemoveDiscount, cart}: CartTotalsProps) {
     return <dl className="border-t border-gray-200 py-6 px-4 space-y-6 sm:px-6">
         <div className="flex items-center justify-between">
             <dt className="text-sm">Subtotal</dt>
@@ -20,7 +20,14 @@ export default function CartTotals({cart}: CartTotalsProps) {
         ))}
         {cart.discounts && cart.discounts.length !== 0 && cart.discount_total !== 0 && <div className="flex items-center justify-between">
                 <dt className="text-sm">
-                    Promo Codes: {cart.discounts.map(d => d.code).join(", ")}
+                    {!onRemoveDiscount && <>Promo Codes: {cart.discounts.map(d => d.code).join(", ")}</>}
+                    {onRemoveDiscount && <>Promo Codes: {cart.discounts.map(d => <>
+                        <div onClick={() => onRemoveDiscount(d.code)} className="badge badge-info">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="inline-block w-4 h-4 stroke-current"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            {d.code}
+                        </div>
+                    </>)}</>}
+
                 </dt>
                 <dd className="text-sm font-medium text-gray-900">-{formatRegionAmount(cart.region, cart.discount_total)}</dd>
         </div>}

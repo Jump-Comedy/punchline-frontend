@@ -3,7 +3,7 @@ import {ReactElement, useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {
     addPromoCode,
-    deleteLineItemFromCart,
+    deleteLineItemFromCart, removePromoCode,
     replaceCart,
     selectCartState,
     updateLineItemQuantity
@@ -50,6 +50,17 @@ const Page: NextPageWithLayout = () => {
                 toast.warning("Could not apply promo code", toastOptions);
             } else {
                 toast.success('Promo code applied', toastOptions);
+            }
+        }
+    }
+
+    const removeDiscount = async (code: string) => {
+        if (code.trim() !== '') {
+            const result = await dispatch(removePromoCode(code))
+            if (!result.payload) {
+                toast.warning("Could not remove promo code", toastOptions);
+            } else {
+                toast.success('Promo code removed', toastOptions);
             }
         }
     }
@@ -209,7 +220,7 @@ const Page: NextPageWithLayout = () => {
                                 </li>
                             ))}
                         </ul>
-                        <CartTotals cart={cart}/>
+                        <CartTotals onRemoveDiscount={(code: string) => removeDiscount(code)}  cart={cart}/>
                         <ul role="list" className="divide-y divide-gray-200">
                             {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><Link href={"#"} onClick={() => setShowPromoCodeForm(true)}>Have a promo code?</Link></li>}
                             {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>Apply</button></li>}

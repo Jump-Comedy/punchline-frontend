@@ -49,6 +49,13 @@ export const addPromoCode = createAsyncThunk('medusa/carts/add-promo-code', asyn
     return addShippingOption(response.cart)
 })
 
+export const removePromoCode = createAsyncThunk('medusa/carts/remove-promo-code', async (code: string, thunkAPI) => {
+    const cartId = localStorage.getItem("cartId") as string;
+    const response = await medusa.carts.deleteDiscount(cartId, code)
+    return addShippingOption(response.cart)
+})
+
+
 export const completeCart = createAsyncThunk('medusa/carts/complete', async (): Promise<Cart> => {
     const cartId = localStorage.getItem("cartId") as string;
     try {
@@ -196,6 +203,18 @@ const cartSlice = createSlice({
                 state.cart = action.payload
             })
             .addCase(addPromoCode.rejected, (state, action) => {
+                state.status = 'failed'
+                state.error = action.error.message
+            })
+            .addCase(removePromoCode.pending, (state, action) => {
+                state.status = 'loading'
+            })
+            .addCase(removePromoCode.fulfilled, (state, action) => {
+                state.status = 'succeeded'
+                // Add any fetched posts to the array
+                state.cart = action.payload
+            })
+            .addCase(removePromoCode.rejected, (state, action) => {
                 state.status = 'failed'
                 state.error = action.error.message
             })
