@@ -2,7 +2,7 @@ import {useAddDiscountByProductIdMutation} from "../store/apiSlice";
 import {useAppDispatch} from "../store/store";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {DiscountFormFields, DiscountValues} from "./discount-form-fields";
+import {DiscountFormFields, DiscountValues, multiplyDiscountAmountsBy100} from "./discount-form-fields";
 import {FormModes} from "../models/models";
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
@@ -32,7 +32,7 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
 
     const createDiscount = async (values: DiscountValues) => {
         try {
-            await addDiscountByProductId(values).unwrap()
+            await addDiscountByProductId(multiplyDiscountAmountsBy100(values)).unwrap()
             toast.success(`Promo code added`, toastOptions);
             onComplete()
             onClose()

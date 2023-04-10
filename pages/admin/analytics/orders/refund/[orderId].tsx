@@ -67,7 +67,7 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
-        const totals = refundItems.map(ri => ri.item.unit_price * ri.quantityToRefund + unitTax(ri.item, order as Order) * ri.quantityToRefund)
+        const totals = refundItems.map(ri => Math.min(ri.item.refundable ? ri.item.refundable : 0, ri.item.unit_price * ri.quantityToRefund + unitTax(ri.item, order as Order) * ri.quantityToRefund))
         const sum = totals.reduce((partialSum, a) => partialSum + a, 0);
         setRefundAmount(sum)
     }, [refundItems, order])
@@ -104,6 +104,7 @@ const Page: NextPageWithLayout = () => {
                     <th>Item</th>
                     <th>Price/Item</th>
                     <th>Tax/Item</th>
+                    <th>Refundable</th>
                     <th>Quantity</th>
                 </tr>
                 </thead>
@@ -112,8 +113,9 @@ const Page: NextPageWithLayout = () => {
                 {order.items.map(item => (
                     <tr key={item.id}>
                         <td> {item.title} / {item.variant.title} </td>
-                        <td> {formatAmount(order?.currency_code, item.unit_price)} </td>
+                        <td> {formatAmount(order?.currency_code, item.unit_price)}</td>
                         <td> {formatAmount(order?.currency_code, unitTax(item, order))} </td>
+                        <td>{ (item.refundable !== undefined && item.refundable !== null) ? formatAmount(order?.currency_code, item.refundable) : <>Not Refundable</>}</td>
                         <td>
                             <select onChange={e => updateRefundAmount(item.id, parseInt(e.target.value))}>
                                 {Array.from(Array(item.fulfilled_quantity - (item.returned_quantity ? item.returned_quantity : 0) + 1), (e, i) =>

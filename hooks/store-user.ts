@@ -1,8 +1,7 @@
 import {useSelector} from "react-redux";
 import {selectCustomer} from "../store/user-slice";
 import {useEffect, useState} from "react";
-import {useMedusa} from "./medusa";
-import {replaceCart, selectCartId} from "../store/cart-slice";
+import {selectCartId, updateCustomerIdInCart} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {Customer} from "../models/models";
 
@@ -11,23 +10,16 @@ export function useStoreUser() {
     const [loggedIn, setLoggedIn] = useState(false)
     const [email, setEmail] = useState<string>()
     const [picture, setPicture] = useState<string>()
-    const {medusa} = useMedusa()
     const cartId = useSelector(selectCartId);
     const dispatch = useAppDispatch();
 
     useEffect(() => {
         if (customer === undefined || cartId === undefined) return
-        setLoggedIn(customer !== undefined)
+        setLoggedIn(true)
         if (customer) {
             setEmail(customer.email)
             setPictureVar(customer)
-            medusa.carts.update(cartId, {
-                customer_id: customer?.id
-            }).then(({cart}) => {
-                if (cart) {
-                    dispatch(replaceCart(cart))
-                }
-            })
+            dispatch(updateCustomerIdInCart(customer.id))
         }
     }, [customer, cartId])
 

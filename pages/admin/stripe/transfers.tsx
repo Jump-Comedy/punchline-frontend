@@ -14,7 +14,7 @@ import {PaymentTabs} from "../../../components/payment-tabs";
 const getDescription = (obj: any) => {
     if (obj.description) {
         return obj.description
-    } else if (obj.metadata && obj.metadata.productId) {
+    } else if (obj.metadata && obj.metadata.productId && obj.metadata.type === 'sale') {
         return <div className="badge badge-primary">sale</div>
     } else if (obj.metadata && obj.metadata.type) {
         return <div className="badge badge-secondary">{obj.metadata.type}</div>

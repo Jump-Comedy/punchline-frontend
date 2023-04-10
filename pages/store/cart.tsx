@@ -1,11 +1,10 @@
 import {TrashIcon} from '@heroicons/react/solid'
-import {loadStripe} from "@stripe/stripe-js";
 import {ReactElement, useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {
-    deleteLineItemFromCart,
+    addPromoCode,
+    deleteLineItemFromCart, removePromoCode,
     replaceCart,
-    selectCartId,
     selectCartState,
     updateLineItemQuantity
 } from "../../store/cart-slice";
@@ -19,12 +18,9 @@ import {addError, clearMessages} from "../../store/messages-slice";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
-import {Cart} from "@medusajs/medusa";
 import {string} from 'yup';
 import CartTotals from "../../components/cart-totals";
-import {useRouter} from "next/router";
 import {useStoreUser} from "../../hooks/store-user";
-import {INITIATED_AUTH_FROM_PATH} from "../../models/models";
 import {useMedusa} from "../../hooks/medusa";
 import {NextPageWithLayout} from "../_app";
 import {toastOptions} from "../../utils/toast-options";
@@ -34,7 +30,6 @@ import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-s
 const stripePromise = loadStripeByRegion()
 const Page: NextPageWithLayout = () => {
 
-    const router  = useRouter()
     const {medusa} = useMedusa()
 
     const [showPaymentSection, setShowPaymentSection] = useState(false);
@@ -43,8 +38,32 @@ const Page: NextPageWithLayout = () => {
     const [emailReadOnly, setEmailReadOnly] = useState(false)
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
     const cart = useSelector(selectCartState);
-    const cartId = useSelector(selectCartId);
     const {loggedIn, email: customerEmail} = useStoreUser()
+    const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
+    const [promoCode, setPromoCode] = useState("")
+
+    const applyPromoCode = async (e: any) =>  {
+        e.preventDefault()
+        if (promoCode.trim() !== '') {
+            const result = await dispatch(addPromoCode(promoCode))
+            if (!result.payload) {
+                toast.warning("Could not apply promo code", toastOptions);
+            } else {
+                toast.success('Promo code applied', toastOptions);
+            }
+        }
+    }
+
+    const removeDiscount = async (code: string) => {
+        if (code.trim() !== '') {
+            const result = await dispatch(removePromoCode(code))
+            if (!result.payload) {
+                toast.warning("Could not remove promo code", toastOptions);
+            } else {
+                toast.success('Promo code removed', toastOptions);
+            }
+        }
+    }
 
     useEffect(() => {
         if (loggedIn) {
@@ -55,44 +74,18 @@ const Page: NextPageWithLayout = () => {
 
     const dispatch = useAppDispatch();
     const updateQuantity = async (lineItemId: string, quantity: number) => {
-        await dispatch(updateLineItemQuantity({lineItemId, quantity}))
-        const cart = await addServiceChargeShippingMethod();
-        if (cart) {
-            dispatch(replaceCart(cart))
-            toast.success('Quantity updated', toastOptions);
+        const result = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
+        if (!result.payload) {
+            toast.warning('Could not update quantity.', toastOptions);
+            return
         }
+        toast.success('Quantity updated', toastOptions);
     }
     const deleteLineItem = async (e: any, lineItemId: string) => {
         e.preventDefault();
         await dispatch(deleteLineItemFromCart(lineItemId))
-        const cart = await addServiceChargeShippingMethod();
-        if (cart) {
-            dispatch(replaceCart(cart))
-            toast.success('Item removed from cart', {...toastOptions});
-        }
+        toast.success('Item removed from cart', {...toastOptions});
     }
-    const addServiceChargeShippingMethod = async (): Promise<Partial<Cart> | void> => {
-        const shippingOptions = (await medusa.shippingOptions.listCartOptions(cartId as string)).shipping_options
-        const serviceFeesOption = shippingOptions.find((so) => so.provider_id === "service-fees")
-        if (serviceFeesOption) {
-            const response = await medusa.carts.addShippingMethod(cartId as string, {option_id: serviceFeesOption.id as string})
-            return response.cart;
-        }
-    }
-
-    const signIn = () => {
-        localStorage.setItem(INITIATED_AUTH_FROM_PATH, router.asPath)
-        router.push((`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`))
-    }
-
-    useEffect(() => {
-        if (!cartId) return;
-        addServiceChargeShippingMethod().then(cart => {
-            if (cart) {
-                dispatch(replaceCart(cart))
-            }
-        });
-    }, [cartId])
 
     const continueToPayment = async (e: any) => {
         dispatch(clearMessages())
@@ -227,7 +220,11 @@ const Page: NextPageWithLayout = () => {
                                 </li>
                             ))}
                         </ul>
-                        <CartTotals cart={cart}/>
+                        <CartTotals onRemoveDiscount={(code: string) => removeDiscount(code)}  cart={cart}/>
+                        <ul role="list" className="divide-y divide-gray-200">
+                            {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><Link href={"#"} onClick={() => setShowPromoCodeForm(true)}>Have a promo code?</Link></li>}
+                            {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>Apply</button></li>}
+                        </ul>
                     </div>
                 </div>
                 <div>
@@ -250,7 +247,7 @@ const Page: NextPageWithLayout = () => {
                                     className="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                 />
                                 {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link onClick={signIn} href="#" className="btn-link">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`} className="btn-link">
                                         or Sign In
                                     </Link></div>}
                             </div>
