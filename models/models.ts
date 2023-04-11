@@ -178,6 +178,9 @@ export type Account = {
     id: string
     name: string
     cmsApiKey: string
+    cmsSecretKey: string
+    productCategories: ProductCategory[]
+    users: User[]
 }
 
 export enum FormModes {

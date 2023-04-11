@@ -32,7 +32,9 @@ const nav: NavItem[] = [
     { name: 'Manage Venues', href: '/admin/venues/list', icon: FaStore, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Admin Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
+    { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
+
 ]
 
 export default function AdminLayout({children, pageName}: AdminLayoutProps) {
