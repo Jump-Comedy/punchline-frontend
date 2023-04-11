@@ -1,4 +1,10 @@
-import {Customer as MedusaCustomer, Order, ProductVariant as MedusaProductVariant, Product as MedusaProduct, Store as MedusaStore, User as MedusaUser} from "@medusajs/medusa";
+import {
+    Customer as MedusaCustomer,
+    Order,
+    Product as MedusaProduct,
+    ProductVariant as MedusaProductVariant,
+    User as MedusaUser
+} from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
 
 
@@ -62,17 +68,16 @@ export type AuthError = {
 }
 
 export type User = MedusaUser &  {
-    stores: Store[]
     tips: Tip[]
     accounts: Account[]
 }
 
 export type Product = MedusaProduct & {
     serviceFeeValue: number
-    store: Store
     account: Account
     venueArrangement: VenueArrangement
     activeVariants: ProductVariant[]
+    categories: ProductCategory[]
 }
 export type VariantParticipant = {
     variant: ProductVariant
@@ -140,11 +145,6 @@ export type Tip = {
     unitCost: number
 }
 
-export type Store = MedusaStore & {
-    slug: string
-    default_currency: string
-}
-
 export type Province = {
     name: string
     abbreviation: string
@@ -183,4 +183,10 @@ export type Account = {
 export enum FormModes {
     CREATE,
     UPDATE
+}
+
+export type ProductCategory = {
+    id: string
+    name: string
+    handle: string
 }

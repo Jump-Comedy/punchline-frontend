@@ -15,14 +15,14 @@ import Link from "next/link";
 const initialValues: EventValues = {
     venueArrangementId: '',
     currencyCode: 'cad',
-    storeId: '',
     title: '',
     description: '',
     shows: [{startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
     thumbnail: '',
     serviceFeeValue: 0,
     status: "draft",
-    accountId: ''
+    accountId: '',
+    productCategoryId: ''
 }
 
 const Page: NextPageWithLayout = () => {

@@ -4,8 +4,7 @@ import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
 import {
     useGetAccountsQuery,
-    useGetCurrenciesQuery,
-    useGetStoresQuery,
+    useGetCurrenciesQuery, useGetProductCategoriesForUserQuery,
     useGetVenueArrangementsQuery
 } from "../../store/apiSlice";
 import {useEffect, useState} from "react";
@@ -38,7 +37,7 @@ export type EventValues = {
     thumbnail: any;
     serviceFeeValue: number
     status: string
-    storeId: string
+    productCategoryId: string
     accountId: string
 }
 const emptyShow: Show = {
@@ -58,26 +57,22 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
-    const {data: stores = []} = useGetStoresQuery()
+    const {data: productCategories = []} = useGetProductCategoriesForUserQuery()
     const {data: accounts = []} = useGetAccountsQuery()
     const [render, setRender] = useState(0)
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
-    const [storeId, setStoreId] = useState<string>("");
     const [accountId, setAccountId] = useState<string>("");
 
     useEffect(() => {
         if (venueArrangements.length !== 0 && !initialValues.venueArrangementId) {
             setVenueArrangementId(venueArrangements[0]?.id)
         }
-        if (stores.length !== 0 && !initialValues.storeId) {
-            setStoreId(stores[0]?.id)
-        }
         if (accounts.length !== 0 && !initialValues.accountId) {
-            setAccountId(stores[0]?.id)
+            setAccountId(accounts[0]?.id)
         }
 
-    }, [venueArrangements, currencies, stores, venueArrangementId, storeId, accountId, initialValues])
+    }, [venueArrangements, currencies, venueArrangementId, accountId, initialValues])
 
     const dateTimeChanged = (value: string, show: Show) => {
         const v = show.title.trim()
@@ -107,16 +102,16 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
 
-            {stores && stores.length !== 0 && <div className="mb-6">
+            {productCategories && productCategories.length !== 0 && <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
-                    <SelectInput label="Select a Store" className="select select-bordered"
-                                 name="storeId" optionDisplayField="name"
-                                 optionValueField="id" defaultDisplay="Choose a Store"
-                                 options={stores}/>
+                    <SelectInput label="Select a Category" className="select select-bordered"
+                                 name="productCategoryId" optionDisplayField="name"
+                                 optionValueField="id" defaultDisplay="Choose a Category"
+                                 options={productCategories}/>
                 </div>
             </div>}
 
-            {accounts && accounts.length !== 0 && <div className="mb-6">
+            {accounts && accounts.length > 1 && <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select an Account" className="select select-bordered"
                                  name="accountId" optionDisplayField="name"
