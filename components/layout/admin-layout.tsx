@@ -33,7 +33,8 @@ const nav: NavItem[] = [
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
+    { name: 'Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Categories', href: '/admin/product-categories/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
 
 ]
 
