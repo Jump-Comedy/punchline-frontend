@@ -8,6 +8,7 @@ export type AccountValues = {
     cmsApiKey: string
     cmsSecretKey: string
     name: string
+    storeUrl: string
     productCategoryIds: string[]
 }
 type AccountFormFieldsProps = {
@@ -24,6 +25,12 @@ export function AccountFormFields({onSubmit, initialValues, submitButtonText}: A
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Name" name="name" type="text"
+                               className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Store URL" name="storeUrl" type="text"
                                className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>

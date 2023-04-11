@@ -15,7 +15,8 @@ const Page: NextPageWithLayout = () => {
         cmsSecretKey: '',
         productCategoryIds: [],
         cmsApiKey: '',
-        name: ''
+        name: '',
+        storeUrl: ''
     })
     const router = useRouter()
     const dispatch = useAppDispatch()

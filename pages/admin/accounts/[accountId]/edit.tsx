@@ -32,6 +32,7 @@ const Page: NextPageWithLayout = () => {
                     name: result.name,
                     cmsApiKey: result.cmsApiKey,
                     cmsSecretKey: result.cmsSecretKey,
+                    storeUrl: result.storeUrl,
                     productCategoryIds: result.productCategories.map(pc => pc.id)
                 })
             }

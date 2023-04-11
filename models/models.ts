@@ -177,6 +177,7 @@ export type VenueNotificationSubscription = {
 export type Account = {
     id: string
     name: string
+    storeUrl: string
     cmsApiKey: string
     cmsSecretKey: string
     productCategories: ProductCategory[]
