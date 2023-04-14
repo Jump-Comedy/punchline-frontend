@@ -2,19 +2,22 @@ import {SelectInput} from "./select-input";
 import {TextInput} from "./text-input";
 import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
+import {useEffect, useState} from "react";
 import {
     useGetAccountsQuery,
     useGetCurrenciesQuery,
-    useGetStoresQuery,
+    useGetProductCategoriesForUserQuery,
     useGetVenueArrangementsQuery
 } from "../../store/apiSlice";
-import {useEffect, useState} from "react";
 import {FileInput} from "./file-input";
-import {Form, Formik} from "formik";
-import {isDisplayShowtime, toShowtime} from "../../utils/date";
+import {Form, Formik, FormikProps} from "formik";
+import {formatDateStored, isDisplayShowtime, toShowtimeEventPageForReactDatePicker} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
 import {Participant} from "../../models/models";
 import Image from "next/image";
+import DatePicker from "react-datepicker";
+
+import "react-datepicker/dist/react-datepicker.css";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -24,6 +27,7 @@ type EventFormFieldsProps = {
 
 export type Show = {
     startDateTime: string
+    startDateTimeDate: Date
     title: string
     price: number
     variantId: string
@@ -38,11 +42,12 @@ export type EventValues = {
     thumbnail: any;
     serviceFeeValue: number
     status: string
-    storeId: string
+    productCategoryId: string
     accountId: string
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
+    startDateTimeDate: new Date(),
     price: 0,
     variantId: "",
     participants: []
@@ -58,33 +63,30 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
-    const {data: stores = []} = useGetStoresQuery()
+    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
     const {data: accounts = []} = useGetAccountsQuery()
     const [render, setRender] = useState(0)
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
-    const [storeId, setStoreId] = useState<string>("");
     const [accountId, setAccountId] = useState<string>("");
 
     useEffect(() => {
         if (venueArrangements.length !== 0 && !initialValues.venueArrangementId) {
             setVenueArrangementId(venueArrangements[0]?.id)
         }
-        if (stores.length !== 0 && !initialValues.storeId) {
-            setStoreId(stores[0]?.id)
-        }
         if (accounts.length !== 0 && !initialValues.accountId) {
-            setAccountId(stores[0]?.id)
+            setAccountId(accounts[0]?.id)
         }
 
-    }, [venueArrangements, currencies, stores, venueArrangementId, storeId, accountId, initialValues])
+    }, [venueArrangements, currencies, venueArrangementId, accountId, initialValues])
 
-    const dateTimeChanged = (value: string, show: Show) => {
-        const v = show.title.trim()
+    const dateTimeChanged = (date: Date, props: FormikProps<EventValues>, index: number) => {
+        const v = props.values.shows[index].title.trim()
         if (v === "" || isDisplayShowtime(v)) {
-            show.title = toShowtime(value)
+            props.setFieldValue(`shows[${index}].title`, toShowtimeEventPageForReactDatePicker(date.toString()))
         }
-        show.startDateTime = value
+        props.setFieldValue(`shows[${index}].startDateTimeDate`, date)
+        props.setFieldValue(`shows[${index}].startDateTime`, formatDateStored(date.toString()))
     }
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
@@ -107,16 +109,16 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
 
-            {stores && stores.length !== 0 && <div className="mb-6">
+            {productCategories && productCategories.length !== 0 && <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
-                    <SelectInput label="Select a Store" className="select select-bordered"
-                                 name="storeId" optionDisplayField="name"
-                                 optionValueField="id" defaultDisplay="Choose a Store"
-                                 options={stores}/>
+                    <SelectInput label="Select a Category" className="select select-bordered"
+                                 name="productCategoryId" optionDisplayField="name"
+                                 optionValueField="id" defaultDisplay="Choose a Category"
+                                 options={productCategories}/>
                 </div>
             </div>}
 
-            {accounts && accounts.length !== 0 && <div className="mb-6">
+            {accounts && accounts.length > 1 && <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select an Account" className="select select-bordered"
                                  name="accountId" optionDisplayField="name"
@@ -178,7 +180,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         <h2>Show {props.values.shows.length - i}</h2>
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
-                                <TextInput onChange={(e: any) => dateTimeChanged(e.target.value, show)} label={`Show ${props.values.shows.length - i} Time`} name={`shows[${i}].startDateTime`} type="datetime-local"
+                                <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
+                                            dateFormat={'MMM d, yyyy h:mm a'}
+                                            name={`shows[${i}].startDateTime`}
+                                            onChange={(date: any) => dateTimeChanged(date, props, i)}
                                            className="input input-bordered w-full max-w-xs"/>
                             </div>
                         </div>

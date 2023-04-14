@@ -3,7 +3,7 @@ import {addError, addSuccess} from "../../../store/messages-slice";
 import {TextInput} from "../../../components/forms/text-input";
 import * as React from "react";
 import {ReactElement} from "react";
-import {useAddAdminUserMutation, useGetAccountsQuery, useGetStoresQuery} from "../../../store/apiSlice";
+import {useAddAdminUserMutation, useGetAccountsQuery} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {CheckboxInput} from "../../../components/forms/checkbox-input";
 import AdminLayout from "../../../components/layout/admin-layout";
@@ -13,7 +13,6 @@ import Head from "next/head";
 const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch()
     const [addAdminUser] = useAddAdminUserMutation();
-    const {data: stores = []} = useGetStoresQuery();
     const {data: accounts = []} = useGetAccountsQuery();
 
 
@@ -23,7 +22,6 @@ const Page: NextPageWithLayout = () => {
         </Head>
         <Formik initialValues={{
             email: '',
-            storeIds: [],
             accountIds: []
         }
         } onSubmit={async (values) => {
@@ -38,16 +36,6 @@ const Page: NextPageWithLayout = () => {
                 <div className="mb-6">
                     <div className="form-control w-full max-w-xs">
                         <TextInput label="Email" name="email" type="text" className="input input-bordered w-full max-w-xs"/>
-                    </div>
-                </div>
-                <div className="mb-6">
-                    <div>
-                        <h3>Stores</h3>
-                        {stores.map(v => (
-                            <div key={v.id} className="form-control">
-                                <CheckboxInput label={v.name} name={"storeIds"} value={v.id}/>
-                            </div>
-                        ))}
                     </div>
                 </div>
                 <div className="mb-6">

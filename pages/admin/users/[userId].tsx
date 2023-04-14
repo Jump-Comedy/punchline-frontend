@@ -4,7 +4,7 @@ import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import {
     useGetAccountsQuery,
-    useGetStoresQuery, useLazyGetUserQuery,
+    useLazyGetUserQuery,
     useUpdateAdminUserMutation
 } from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
@@ -21,10 +21,8 @@ const Page: NextPageWithLayout = () => {
     const {userId} = router.query
     const dispatch = useAppDispatch()
     const [updateAdminUser] = useUpdateAdminUserMutation()
-    const {data: stores = []} = useGetStoresQuery();
     const {data: accounts = []} = useGetAccountsQuery();
     const [getUser] = useLazyGetUserQuery();
-    const [storeIdsForAdminUser, setStoreIdsForAdminUser] = useState<string[]>([])
     const [accountIdsForAdminUser, setAccountIdsForAdminUser] = useState<string[]>([])
     const [adminUser, setAdminUser] = useState<User>()
 
@@ -34,7 +32,6 @@ const Page: NextPageWithLayout = () => {
         const load = async () => {
             const user = await getUser(userId as string)
             if (isAdminUser(user.data)) {
-                setStoreIdsForAdminUser(user.data?.stores.map(s => s.id))
                 setAccountIdsForAdminUser(user.data?.accounts.map(s => s.id))
                 setAdminUser(user.data)
             }
@@ -49,7 +46,6 @@ const Page: NextPageWithLayout = () => {
         </Head>
         {adminUser && <><h3 className={"mb-6"}>Editing {adminUser.email}</h3>  <Formik initialValues={{
             id: adminUser.id,
-            storeIds: adminUser.stores.map(s => s.id),
             accountIds: adminUser.accounts.map(a=> a.id)
 
         }
@@ -62,16 +58,6 @@ const Page: NextPageWithLayout = () => {
             }
         }}>{props =>
             <Form>
-                <div className="mb-6">
-                    <div>
-                        <h3>Stores</h3>
-                        {stores.map(v => (
-                            <div key={v.id} className="form-control">
-                                <CheckboxInput label={v.name} defaultChecked={storeIdsForAdminUser.includes(v.id)} name="storeIds" value={v.id} />
-                            </div>
-                        ))}
-                    </div>
-                </div>
                 <div className="mb-6">
                     <div>
                         <h3>Accounts</h3>

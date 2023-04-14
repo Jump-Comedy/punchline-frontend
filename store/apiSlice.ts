@@ -12,7 +12,7 @@ import {
     PaginationContext,
     Participant,
     ParticipantUser,
-    PaymentAccount,
+    PaymentAccount, ProductCategory,
     ProductPaymentInfo,
     Province,
     Ticket,
@@ -47,7 +47,7 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        updateAdminUser: builder.mutation<User, {id: string, storeIds: string[]}>({
+        updateAdminUser: builder.mutation<User, {id: string}>({
             query: (payload) => ({
                 url: `/admin/c/users`,
                 method: 'PUT',
@@ -213,9 +213,6 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: payload
             }),
-        }),
-        getStores: builder.query<Store[], void>({
-            query: () => `/admin/c/stores`,
         }),
         resetConnectedAccount: builder.mutation({
             query: (payload) => ({
@@ -398,11 +395,52 @@ export const apiSlice = createApi({
         getDiscount: builder.query<Discount, string>({
             query: (discountId) => `/admin/discounts/${discountId}`,
             transformResponse: (response: { discount: Discount }) => (response.discount),
-        })
+        }),
+        getProductCategoriesForUser: builder.query<ProductCategory[], {topLevel: boolean}>({
+                query: (query= {topLevel: false}) => `/admin/c/product-categories?topLevel=${query.topLevel}`,
+        }),
+        getAccount: builder.query<Account, string>({
+            query: (accountId) => `/admin/c/accounts/${accountId}`,
+        }),
+        updateAccount: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/accounts/${payload.accountId}`,
+                method: 'POST',
+                body: {...payload}
+            }),
+        }),
+        addAccount: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/accounts`,
+                method: 'POST',
+                body: {...payload}
+            }),
+        }),
+        getProductCategory: builder.query<ProductCategory, string>({
+            query: (productCategoryId) => `/admin/product-categories/${productCategoryId}`,
+            transformResponse: (response: { product_category: ProductCategory } ) => (response.product_category),
+
+        }),
+        addProductCategory: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/product-categories`,
+                method: 'POST',
+                body: {...payload}
+            }),
+            transformResponse: (response: { product_category: ProductCategory } ) => (response.product_category),
+        }),
+        updateProductCategory: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/product-categories/${payload.productCategoryId}`,
+                method: 'POST',
+                body: {name: payload.name}
+            }),
+            transformResponse: (response: { product_category: ProductCategory } ) => (response.product_category),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useLazyGetDiscountQuery, useGetRegionsQuery, useLazyGetDiscountsByProductIdQuery, useAddDiscountByProductIdMutation, useDeleteDiscountMutation, useUpdateDiscountMutation, useLazyGetOrdersByProductIdQuery, useGetTimezonesQuery, useGetAccountsQuery, useUpdateVenueSubscriptionMutation, useGetVenueNotificationTypesQuery, useGetVenueNotificationSettingsQuery, useUnfollowVenueMutation, useFollowVenueMutation, useLazyGetEmailCountByVariantIdQuery, useGetCountriesQuery, useGetProvincesQuery, useReturnOrderItemsMutation, useRefundOrderItemsMutation, useSendEmailByProductVariantMutation, useLazyGetTransfersForConnectedAccountQuery, useCancelTipPaymentIntentMutation, useCreateTipPaymentIntentMutation, useUpdateParticipantUserMutation, useLazyGetParticipantUserQuery, useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useGetStoresQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useAddProductCategoryMutation, useUpdateProductCategoryMutation, useLazyGetProductCategoryQuery, useAddAccountMutation, useUpdateAccountMutation, useLazyGetAccountQuery, useGetProductCategoriesForUserQuery, useLazyGetDiscountQuery, useGetRegionsQuery, useLazyGetDiscountsByProductIdQuery, useAddDiscountByProductIdMutation, useDeleteDiscountMutation, useUpdateDiscountMutation, useLazyGetOrdersByProductIdQuery, useGetTimezonesQuery, useGetAccountsQuery, useUpdateVenueSubscriptionMutation, useGetVenueNotificationTypesQuery, useGetVenueNotificationSettingsQuery, useUnfollowVenueMutation, useFollowVenueMutation, useLazyGetEmailCountByVariantIdQuery, useGetCountriesQuery, useGetProvincesQuery, useReturnOrderItemsMutation, useRefundOrderItemsMutation, useSendEmailByProductVariantMutation, useLazyGetTransfersForConnectedAccountQuery, useCancelTipPaymentIntentMutation, useCreateTipPaymentIntentMutation, useUpdateParticipantUserMutation, useLazyGetParticipantUserQuery, useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useCreateTransferMutation, useGetPayableUsersQuery, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice
