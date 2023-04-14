@@ -147,7 +147,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className="mb-6">
                 <div className="form-control">
                     <TextInput label="Description" name="description" textarea
-                               className="textarea textarea-bordered h-24"/>
+                               className="textarea textarea-bordered h-24 w-full max-w-xl"/>
                 </div>
             </div>
 
