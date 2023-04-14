@@ -18,12 +18,29 @@ const Page: NextPageWithLayout = () => {
             <table className="table w-full">
                 <thead>
                     <th>Name</th>
+                    <th>Payment Info</th>
                 <th>Edit</th>
                 </thead>
                 <tbody>
             {accounts.map(a => (
                 <tr key={a.id}>
                     <td>{a.name}</td>
+                    <td>{a.paymentDestinations.map(pd => (
+
+                        <div className={"flex gap-1 flex-wrap"}>
+                        <span className={"badge"}>{pd.identifier}</span>
+                        <span className="badge">{pd.paymentAccountId}</span>
+                            <span className="badge">{pd.currency}</span>
+                            <span className={"badge"}>{pd.paymentAccountMetadata.id as string}</span>
+                            <span className={"badge"}>{(pd.paymentAccountMetadata.charges_enabled as string).toString()}</span>
+                            <span className={"badge"}>{(pd.paymentAccountMetadata.payouts_enabled as string).toString()}</span>
+                            <span className={"badge"}>{(pd.paymentAccountMetadata.details_submitted as string).toString()}</span>
+                            <span className={"badge"}>{(pd.paymentAccountMetadata.charges_enabled as string).toString()}</span>
+
+                            <span className={"badge"}>{pd.paymentAccountMetadata.default_currency as string}</span>
+                        </div>
+
+                    ))}</td>
                     <td><Link className={"btn btn-secondary"} href={`/admin/accounts/${a.id}/edit`}>Edit</Link></td>
                 </tr>
             ))}

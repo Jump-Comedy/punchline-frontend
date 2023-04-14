@@ -174,6 +174,14 @@ export type VenueNotificationSubscription = {
     venue: Venue
 }
 
+export type PaymentDestination = {
+    name: string
+    identifier: string
+    currency: string
+    paymentAccountId: string
+    paymentAccountMetadata: Record<string, unknown>
+}
+
 export type Account = {
     id: string
     name: string
@@ -182,6 +190,7 @@ export type Account = {
     cmsSecretKey: string
     productCategories: ProductCategory[]
     users: User[]
+    paymentDestinations: PaymentDestination[]
 }
 
 export enum FormModes {
