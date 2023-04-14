@@ -162,9 +162,9 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
             <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
+                <div className="form-control">
                     <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text"
-                               className="input input-bordered w-full max-w-xs"/>
+                               className="input input-bordered w-24"/>
                 </div>
             </div>
             <div className={"mb-6"}>
@@ -174,34 +174,35 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     setRender(r => r+1)
                 }}>Add Another Showtime</a>
             </div>
+            <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
-                <div key={i} className={"bg-blue-400 mb-6 p-6"}>
+                <div key={i} className={"rounded-xl bg-gray-200 mb-6 p-6 max-w-lg"}>
                     <div key={i} className="mb-6">
-                        <h2>Show {props.values.shows.length - i}</h2>
+                        <h2 className={"text-2xl mb-2"}>Show {props.values.shows.length - i}</h2>
                         <div className="mb-6">
                             <div className="form-control w-full max-w-xs">
                                 <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
                                             dateFormat={'MMM d, yyyy h:mm a'}
                                             name={`shows[${i}].startDateTime`}
                                             onChange={(date: any) => dateTimeChanged(date, props, i)}
-                                           className="input input-bordered w-full max-w-xs"/>
+                                           className="input input-bordered w-full max-w-md"/>
                             </div>
                         </div>
                         <div className="mb-6">
-                            <div className="form-control w-full max-w-xs">
-                                <TextInput label={`Show ${i + 1} Title (this is optional and used to display additional info about each show)`} name={`shows[${i}].title`} type="text"
-                                           className="input input-bordered w-full max-w-xs"/>
+                            <div className="form-control w-full max-w-md">
+                                <TextInput label={`Title (optional, used to display additional info about each show)`} name={`shows[${i}].title`} type="text"
+                                           className="input input-bordered w-full max-w-md"/>
                             </div>
                         </div>
                         <div className="mb-6">
-                            <div className="form-control w-full max-w-xs">
+                            <div className="form-control w-24 max-w-xs">
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text"
                                            className="input input-bordered w-full max-w-xs"
                                 />
                             </div>
                         </div>
                         <div className={"mb-6"}>
-                            <div className={"block text-sm font-medium text-gray-700 mb-1"}>Comics</div>
+                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics</div>
                             <DropdownMultipleCombobox key={Math.random()} onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
                         </div>
                         <a className="align-middle inline-block" href="#" onClick={(e) => {
@@ -214,7 +215,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </a>
                     </div>
                 </div>
-            ))}
+            ))}</div>
             <div className="mb-6">
                 <button className="btn btn-active" type="submit">{submitButtonText}</button>
             </div>
