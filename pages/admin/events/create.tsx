@@ -17,7 +17,7 @@ const initialValues: EventValues = {
     currencyCode: 'cad',
     title: '',
     description: '',
-    shows: [{startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
+    shows: [{startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
     thumbnail: '',
     serviceFeeValue: 0,
     status: "draft",

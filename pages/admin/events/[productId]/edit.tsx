@@ -60,6 +60,7 @@ const Page: NextPageWithLayout = () => {
                 price: v.prices[0].amount/100,
                 title: v.title,
                 startDateTime: getShowtime(product, v),
+                startDateTimeDate: new Date(getShowtime(product, v)),
                 variantId: v.id,
                 participants: v.variantParticipants.map( ({participant}) => participant)
             }}),
