@@ -175,6 +175,7 @@ export type VenueNotificationSubscription = {
 }
 
 export type PaymentDestination = {
+    id: string
     name: string
     identifier: string
     currency: string

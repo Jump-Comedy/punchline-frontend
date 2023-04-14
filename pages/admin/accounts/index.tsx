@@ -27,7 +27,7 @@ const Page: NextPageWithLayout = () => {
                     <td>{a.name}</td>
                     <td>{a.paymentDestinations.map(pd => (
 
-                        <div className={"flex gap-1 flex-wrap"}>
+                        <div key={pd.id} className={"flex gap-1 flex-wrap"}>
                         <span className={"badge"}>{pd.identifier}</span>
                         <span className="badge">{pd.paymentAccountId}</span>
                             <span className="badge">{pd.currency}</span>
