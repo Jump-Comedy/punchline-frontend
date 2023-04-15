@@ -18,6 +18,8 @@ import Image from "next/image";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
+import Link from "next/link";
+import {FaExternalLinkAlt} from "react-icons/fa";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -34,6 +36,7 @@ export type Show = {
     participants: Participant[]
 }
 export type EventValues = {
+    id?: string
     currencyCode: string
     venueArrangementId?: string;
     title: string;
@@ -91,6 +94,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
+            {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
 
             {initialValues.thumbnail && <div className={"mb-6"}>
                 <div className="mb-6">
@@ -217,7 +221,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             ))}</div>
             <div className="mb-6">
-                <button className="btn btn-active" type="submit">{submitButtonText}</button>
+                <button className="btn btn-primary" type="submit">{submitButtonText}</button>
             </div>
         </Form>}</Formik>
 }

@@ -47,6 +47,7 @@ const Page: NextPageWithLayout = () => {
 
     const productToInitialValues = (product: Product): EventValues => {
         return {
+            id: product.id,
             description: product.description as string,
             serviceFeeValue: product.serviceFeeValue/100,
             status: product.status,
