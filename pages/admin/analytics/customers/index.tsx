@@ -36,7 +36,7 @@ const Page: NextPageWithLayout = () => {
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
 
-    if (!pageCount || !customers || customers.length === 0) return <></>
+    if (!pageCount || !customers || customers.length === 0) return <>No customers found.</>
     return <>
         <Head>
             <title>Customers</title>

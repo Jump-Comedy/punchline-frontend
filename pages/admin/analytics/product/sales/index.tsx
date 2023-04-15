@@ -23,7 +23,7 @@ const Page: NextPageWithLayout = () => {
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
-    if (!records || records.length === 0) return <></>
+    if (!records || records.length === 0) return <>No orders found.</>
     return <>
         <Head>
             <title>Sales Summary</title>
