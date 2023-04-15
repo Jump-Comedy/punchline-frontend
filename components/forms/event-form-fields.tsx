@@ -113,7 +113,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
 
-            {productCategories && productCategories.length !== 0 && <div className="mb-6">
+            {productCategories && productCategories.length > 1 && <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select a Category" className="select select-bordered"
                                  name="productCategoryId" optionDisplayField="name"

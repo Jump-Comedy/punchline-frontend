@@ -1,6 +1,6 @@
 import * as React from 'react';
-import {ReactElement} from 'react';
-import {useAddEventMutation} from "../../../store/apiSlice";
+import {ReactElement, useEffect} from 'react';
+import {useAddEventMutation, useGetAccountsQuery, useGetProductCategoriesForUserQuery} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {useMedusa} from "../../../hooks/medusa";
@@ -26,7 +26,8 @@ const initialValues: EventValues = {
 }
 
 const Page: NextPageWithLayout = () => {
-
+    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: true})
+    const {data: accounts = []} = useGetAccountsQuery()
     const [addEvent] = useAddEventMutation();
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa();
@@ -49,6 +50,16 @@ const Page: NextPageWithLayout = () => {
         }
     }
 
+    useEffect(() => {
+        if (accounts.length === 0 || productCategories.length === 0) {
+            return;
+        }
+        initialValues.accountId = accounts[0].id
+        initialValues.productCategoryId = productCategories[0].id
+
+    }, [productCategories, accounts])
+
+    if (accounts.length === 0 || productCategories.length === 0) return <div>Loading...</div>
     return <>
         <Head>
             <title>Create Event</title>

@@ -51,7 +51,7 @@ const Page: NextPageWithLayout = () => {
             description: product.description as string,
             serviceFeeValue: product.serviceFeeValue/100,
             status: product.status,
-            accountId: product.account?.id,
+            accountId: product.account.id,
             thumbnail: product.thumbnail,
             title: product.title,
             currencyCode: product.variants[0].prices[0].currency_code,
