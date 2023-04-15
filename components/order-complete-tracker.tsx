@@ -20,6 +20,6 @@ export function OrderCompleteTracker({order}: OrderCompleteTrackerProps) {
         setTitle(order.items.map(i => i.variant.product.title).filter(onlyUnique).join(","))
 
     }, [trackedEnabled])
-    return trackedEnabled ? <img src={`https://tradablebits.com/pixels/7177683/event?event_name=${title}&event_amount=${order.subtotal/100}&order_key=${order.id}`}
+    return trackedEnabled ? <img src={`https://tradablebits.com/pixels/7177683/event?event_name=${encodeURIComponent(title)}&event_amount=${order.subtotal/100}&order_key=${order.id}`}
                 style={{width: 0, height: 0, display: 'none'}}/> : <></>
 }
