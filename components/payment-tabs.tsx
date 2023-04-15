@@ -4,7 +4,6 @@ import {useEffect} from "react";
 
 const tabs: Tab[] = [
     {id: 'setup-stripe', href: '/admin/stripe/payment-account', name: 'Setup Stripe'},
-    {id: 'cash-out', href: '/admin/stripe/pay-by-product', name: 'Cash Out'},
     {id: 'payment-history', href: '/admin/stripe/transfers', name: 'Payment History'}
 ]
 type PaymentTabsProps = {
