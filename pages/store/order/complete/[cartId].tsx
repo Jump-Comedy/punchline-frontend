@@ -7,6 +7,7 @@ import {Order} from "@medusajs/medusa";
 import OrderTotals from "../../../../components/order-totals";
 import OrderItems from "../../../../components/order-items";
 import {NextPageWithLayout} from "../../../_app";
+import {OrderCompleteTracker} from "../../../../components/order-complete-tracker";
 
 
 const Page: NextPageWithLayout = () => {
@@ -55,6 +56,7 @@ const Page: NextPageWithLayout = () => {
                         </div>
                     </section>
                 </div>
+                <OrderCompleteTracker order={order}/>
             </main>
 }
 

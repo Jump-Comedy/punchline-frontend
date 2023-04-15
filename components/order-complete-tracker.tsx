@@ -1,0 +1,25 @@
+import {Order} from "@medusajs/medusa";
+import {useEffect, useState} from "react";
+import {Product} from "../models/models";
+
+type OrderCompleteTrackerProps = {
+    order: Order
+}
+function onlyUnique(value: string, index: number, array: string[]): boolean {
+    return array.indexOf(value) === index;
+}
+
+export function OrderCompleteTracker({order}: OrderCompleteTrackerProps) {
+    const [trackedEnabled, setTrackerEnabled] = useState(false)
+    const [title, setTitle] = useState("")
+    useEffect(() => {
+       setTrackerEnabled(order.items.some(i => {
+            const account  = (i.variant.product as Product).account
+            return !!account.cmsApiKey
+        }))
+        setTitle(order.items.map(i => i.variant.product.title).filter(onlyUnique).join(","))
+
+    }, [trackedEnabled])
+    return trackedEnabled ? <img src={`https://tradablebits.com/pixels/7177683/event?event_name=${title}&event_amount=${order.subtotal}&order_key=${order.id}`}
+                style={{width: 0, height: 0, display: 'none'}}/> : <></>
+}
