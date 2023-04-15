@@ -3,6 +3,7 @@ import {Product, Venue as VenueObject} from "../models/models";
 import {EventList} from "./event-list";
 import {FollowVenueButton} from "./follow-venue-button";
 import {VenueAddress} from "./venue-address";
+import {EventListWithTabs} from "./event-list-with-tabs";
 
 type VenueSlugEntityProps = {
     venue: VenueObject
@@ -24,7 +25,7 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
             </div>
         </div>
         <div className={"mt-8"}>
-            <EventList products={products}/>
+            <EventListWithTabs products={products}/>
         </div>
     </>
 }

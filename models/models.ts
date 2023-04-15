@@ -77,6 +77,7 @@ export type Product = MedusaProduct & {
     account: Account
     venueArrangement: VenueArrangement
     activeVariants: ProductVariant[]
+    inactiveVariants: ProductVariant[]
     categories: ProductCategory[]
 }
 export type VariantParticipant = {

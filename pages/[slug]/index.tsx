@@ -4,13 +4,13 @@ import {ReactElement} from "react";
 import StoreLayout from "../../components/layout/store-layout";
 import {NextPageWithLayout} from "../_app";
 import {productsTransformer} from "../../transformers/getProducts";
-import {EventList} from "../../components/event-list";
 import {Participant, Product, ProductCategory, Venue} from "../../models/models";
 import {isParticipant} from "../../guards/isParticipant";
 import {isVenue} from "../../guards/isVenue";
 import ParticipantSlugEntity from "../../components/participant-slug-entity";
 import {isProductCategory} from "../../guards/isProductCategory";
 import VenueSlugEntity from "../../components/venue-slug-entity";
+import {EventListWithTabs} from "../../components/event-list-with-tabs";
 
 const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venue, products: Product[]}> = (props) => {
 
@@ -20,7 +20,7 @@ const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venu
         </Head>
         {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
         {isVenue(props.slugEntity) && <VenueSlugEntity products={props.products} venue={props.slugEntity}/>}
-        {isProductCategory(props.slugEntity) && <EventList products={props.products}/>}
+        {isProductCategory(props.slugEntity) && <EventListWithTabs products={props.products}/>}
     </>
 }
 export default Page

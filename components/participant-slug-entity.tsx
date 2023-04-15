@@ -6,6 +6,7 @@ import * as React from "react";
 import {Participant, ParticipantUser, Product} from "../models/models";
 import {ParticipantSocial} from "./participant-social";
 import { RecentTips } from "./recent-tips";
+import {EventList} from "./event-list";
 
 type ParticipantSlugEntityProps = {
     participant: Participant | ParticipantUser
@@ -23,5 +24,8 @@ export default function ParticipantSlugEntity({participant, products}: Participa
         {isParticipant(participant) && <div className={"grow"}><ParticipantInfo participant={participant} /></div>}
     </div>
         {products && products.length !== 0 && <div className="mt-10 mb-10">{participant.name} is performing at the below shows.</div>}
+        <div className={"mt-8"}>
+            <EventList products={products}/>
+        </div>
     </>
 }

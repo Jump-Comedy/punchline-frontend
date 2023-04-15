@@ -33,7 +33,8 @@ export function productTransformer(product: Product): Product {
             return 0
         }
     })
-    return {...product, activeVariants} as Product
+    const inactiveVariants = product.variants.filter(v => !activeVariants.some(av => av.id === v.id))
+    return {...product, activeVariants, inactiveVariants} as Product
 }
 
 export function getShowtime(product: Product, variant: ProductVariant): string {

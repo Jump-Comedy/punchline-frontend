@@ -8,11 +8,12 @@ import {Product} from "../models/models";
 
 type EventListProps = {
     products: Product[]
+    showPast?: boolean
 }
-export function EventList({products}: EventListProps) {
+export function EventList({products, showPast = false}: EventListProps) {
 
     const consolidatedShowtimes = (product: Product) => {
-        const showtimes = product.activeVariants.map(v => (
+        const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
             v.options.map(o => toShowtime(o.value))
         )).flat()
         return [...new Set(showtimes)];
@@ -23,7 +24,7 @@ export function EventList({products}: EventListProps) {
 
     return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
         {products && products.map((product) => (
-            <React.Fragment key={product.id}>{product.activeVariants.length !== 0 && <div
+            <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >
                 <div className="bg-gray-200 sm:aspect-none">
@@ -45,7 +46,7 @@ export function EventList({products}: EventListProps) {
                         {consolidatedShowtimes(product).map(v => (
                             <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
                         ))}
-                        <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant(product.activeVariants)?.prices[0] as MoneyAmount)}</p>
+                        <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant((showPast ? product.inactiveVariants : product.activeVariants))?.prices[0] as MoneyAmount)}</p>
                     </div>
                     <StockIndicator inStock={isProductInStock(product)}/>
                 </div>
