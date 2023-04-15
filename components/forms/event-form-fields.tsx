@@ -172,7 +172,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
             <div className={"mb-6"}>
-                <a className={"btn btn-primary"} href={"#"} onClick={(e) => {
+                <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
                     props.values.shows.unshift(emptyShow);
                     setRender(r => r+1)
