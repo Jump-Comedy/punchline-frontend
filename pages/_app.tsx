@@ -33,7 +33,10 @@ const AppWrapper: FC<AppPropsWithLayout> = ({ Component, pageProps }: AppPropsWi
 const App = ({children}: any) => {
     const router = useRouter()
     const dispatch = useAppDispatch();
-    dispatch(fetchCart())
+    useEffect(() => {
+        dispatch(fetchCart())
+    }, [])
+
 
     useEffect(() => {
         const handleRouteChange = () => {
