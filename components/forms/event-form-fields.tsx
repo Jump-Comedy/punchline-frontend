@@ -66,7 +66,7 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
-    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: true})
+    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
     const {data: accounts = []} = useGetAccountsQuery()
     const [render, setRender] = useState(0)
 

@@ -26,7 +26,7 @@ const initialValues: EventValues = {
 }
 
 const Page: NextPageWithLayout = () => {
-    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: true})
+    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
     const {data: accounts = []} = useGetAccountsQuery()
     const [addEvent] = useAddEventMutation();
     const dispatch = useAppDispatch();
