@@ -26,7 +26,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
 }
 
 export async function getStaticProps() {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/products`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events`, {
         credentials: 'include',
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
     })
