@@ -72,7 +72,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
                 }
             });
         }
-    }, [stripe, paymentRequest]);
+    }, [stripe]);
 
     async function handlePayment(e: any) {
         e.preventDefault()
