@@ -51,7 +51,7 @@ const Page: NextPageWithLayout = () => {
                 <li>Event Orders</li>
             </ul>
         </div>
-        <div className="overflow-x-auto">
+        {orders && orders.length !== 0 ? <div className="overflow-x-auto">
             <table className="table w-full">
                 <thead>
                 <tr>
@@ -62,7 +62,7 @@ const Page: NextPageWithLayout = () => {
                 </tr>
                 </thead>
                 <tbody>
-                {orders && orders.map(o => (
+                {orders.map(o => (
                     <tr key={o.id}>
                         <td>{o.display_id}</td>
                         <td>{customerInfo(o)}</td>
@@ -72,7 +72,7 @@ const Page: NextPageWithLayout = () => {
                 ))}
                 </tbody>
             </table>
-        </div>
+        </div> : <div>No orders found</div>}
     </>
 }
 
