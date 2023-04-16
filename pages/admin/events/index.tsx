@@ -79,14 +79,8 @@ const Page: NextPageWithLayout = () => {
                     <td>
                         <Link className={"btn-link"} href={`/admin/email/by-product?productId=${p.id}`}>Send Email</Link>
                     </td>
-                        <td>
-
-                        {p.variants.length === 1 && <button className="btn-link" onClick={e => router.push(`/admin/events/manage-tickets/${p.variants[0].id}`)}>Scan Tickets</button>}
-                        {p.variants.length >1 && <div className="dropdown">
-                            <label tabIndex={0} className="btn-link">Scan Tickets</label>
-                            <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
-                                {p.variants.map(v => <li key={v.id}><Link href={`/admin/events/manage-tickets/${v.id}`}>{toShowtime(v.title)}</Link></li>)}
-                            </ul></div>}
+                    <td>
+                        <Link className={"btn-link"} href={`/admin/events/${p.id}/scan`}>Scan Tickets</Link>
                     </td>
                     <td>
                         <Link href={"#"} className={"btn btn-error"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link>

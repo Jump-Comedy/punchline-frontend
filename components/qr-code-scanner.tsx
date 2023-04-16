@@ -27,5 +27,5 @@ export default function QRCodeScanner({onSuccess}: QRCodeScannerProps) {
 
     return <>
         {!show && <button className={"btn btn-primary"} onClick={showQrCode}>Start QR Code Scanner</button>}
-        <div ref={readerRef}  id="reader" style={{width: '600px'}}></div></>
+        <div className={"w-full max-w-full"} ref={readerRef}  id="reader" style={{width: '600px'}}></div></>
 }

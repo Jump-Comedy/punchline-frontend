@@ -1,11 +1,13 @@
 import {
     useCheckInTicketMutation,
+    useLazyGetProductQuery,
     useLazyGetProductVariantQuery,
     useLazyGetTicketsQuery
 } from "../../../../store/apiSlice";
+import * as React from "react";
 import {ReactElement, useEffect, useRef, useState} from "react";
 import {useRouter} from "next/router";
-import {Ticket} from "../../../../models/models";
+import {Product, Ticket} from "../../../../models/models";
 import QRCodeScanner from "../../../../components/qr-code-scanner";
 import {toast, ToastContainer} from "react-toastify";
 import structuredClone from '@ungap/structured-clone';
@@ -13,12 +15,15 @@ import {ProductVariant} from "@medusajs/medusa";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
 import Head from "next/head";
-import * as React from "react";
 import Link from "next/link";
+import {SelectInput} from "../../../../components/forms/select-input";
+import {isProduct} from "../../../../guards/isProduct";
+import {Formik} from "formik";
+import {toastOptions} from "../../../../utils/toast-options";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
-    const {productVariantId} = router.query
+    const {productId} = router.query
     const [getTickets] = useLazyGetTicketsQuery()
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
@@ -28,23 +33,28 @@ const Page: NextPageWithLayout = () => {
 
     const [checkIn] = useCheckInTicketMutation();
     const [scannedTicketIds, setScannedTicketIds] = useState<Map<string, string>>(new Map())
-
+    const [getProduct] = useLazyGetProductQuery()
+    const [product, setProduct] = useState<Product>()
 
     useEffect(() => {
-        if (!productVariantId) return;
-        const loadTickets = async () => {
-            const result = await getTickets(productVariantId as string)
-            const tickets = result.data as Ticket[]
-            setTickets(tickets)
-            setOriginalTickets(tickets)
-        }
-        const loadVariant = async () => {
-            setVariant((await getProductVariant(productVariantId as string)).data)
-        }
-        loadTickets()
-        loadVariant()
+        if (!productId) return;
 
-    }, [productVariantId, getProductVariant, getTickets])
+        const load = async () => {
+            const product = (await getProduct(productId as string)).data
+            if (isProduct(product)) {
+                setProduct(product)
+            }
+        }
+        load()
+    }, [productId])
+
+    const loadVariant = async (productVariantId: string) => {
+        setVariant((await getProductVariant(productVariantId)).data)
+        const result = await getTickets(productVariantId)
+        const tickets = result.data as Ticket[]
+        setTickets(tickets)
+        setOriginalTickets(tickets)
+    }
 
     function replaceIndexOfTicketIdWithTicket(tickets: Ticket[], ticketId: string, ticket: Ticket) {
         const newTickets = structuredClone(tickets)
@@ -63,9 +73,9 @@ const Page: NextPageWithLayout = () => {
                 const ticket = await checkIn(ticketId).unwrap()
                 setTickets(tickets => replaceIndexOfTicketIdWithTicket(tickets, ticketId, ticket))
                 setOriginalTickets(tickets => replaceIndexOfTicketIdWithTicket(tickets, ticketId, ticket))
-                toast.success('Ticket checked in successfully', {position: "top-center"});
-            } catch (e) {
-                toast.error('Ticket not checked in!!!', {position: "top-center"});
+                toast.success('Ticket checked in successfully', toastOptions);
+            } catch (e: any) {
+                toast.error('Ticket not checked in!!! ' + e.toString(), toastOptions);
             }
         }
     }
@@ -93,17 +103,15 @@ const Page: NextPageWithLayout = () => {
         // @ts-ignore
         searchTermRef.current.value = ""
     }
-
-    if (!tickets || !variant) return <></>
+    if (!product) return <div>Loading...</div>
     return <>
         <Head>
             <title>Scan Tickets</title>
         </Head>
-        <div className="text-sm breadcrumbs">
+        <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
-                <li><Link href={`/admin/events/${variant.product.id}/edit`}>Edit {variant.product.title}</Link></li>
-                <li>Scan Tickets for {variant.title}</li>
+                <li>Scan Tickets for {product.title}</li>
             </ul>
         </div>
             <ToastContainer/>
@@ -111,21 +119,29 @@ const Page: NextPageWithLayout = () => {
             <QRCodeScanner onSuccess={onScanSuccess}/>
         </div>
         <div className="mb-6">
-            <div className="flex flex-wrap">
+            <div className="form-control w-full max-w-xs">
+                <Formik initialValues={{}} onSubmit={e => console.log("s")}><SelectInput label="Select a Show" className="select select-bordered"
+                             name="variantId" optionDisplayField="title"
+                             onChange={(e: any) => loadVariant(e.target.value)}
+                             optionValueField="id" defaultDisplay="Select a Show"
+                                                                  options={product?.variants}/></Formik>
+            </div>
+        </div>
+        <div className="mb-6">
+            <div className="flex flex-nowrap">
                 <div>
                     <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket Number or Email" className="input input-bordered w-full max-w-xs" />
                 </div>
                 <div className={"pl-6"}><button onClick={clearSearchTerm} className="btn btn-accent btn-info">Clear Search</button></div>
             </div>
-
         </div>
 
-            <div className="overflow-x-auto">
+        {tickets && tickets.length !== 0 && <div className="overflow-x-auto">
                 <table className="table table-compact w-full">
                     <thead>
                     <tr>
-                        <th>Ticket ID</th>
-                        <th>Order Number</th>
+                        <th>Ticket</th>
+                        <th>Order</th>
                         <th>Email</th>
                         <th>Status</th>
                         <th></th>
@@ -143,7 +159,7 @@ const Page: NextPageWithLayout = () => {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </div>}
             </>
 }
 

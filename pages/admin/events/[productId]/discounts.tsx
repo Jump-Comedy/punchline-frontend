@@ -76,13 +76,15 @@ const Page: NextPageWithLayout = () => {
             <title>Manage Promo Codes</title>
         </Head>
         <ToastContainer/>
-        <div className="text-sm breadcrumbs">
+        <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Promo Codes for {product?.title}</li>
             </ul>
         </div>
         {<button className={"float-right mb-6 btn btn-accent"} onClick={e => setShowAddModal(true)}>Create Promo Code</button>}
+
+
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
             <AddDiscount onClose={addModalClose} productId={productId as string} onComplete={() => setRender(r => r+1)}/>
         </div>}

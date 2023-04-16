@@ -23,10 +23,11 @@ export function ManageProductsListMobile({products, deleteProductHandler}: Manag
                     <Link className={"btn m-1"} href={`/admin/events/${p.id}/edit`}>Edit</Link>
                     <div className="dropdown">
                         <label tabIndex={0} className="btn m-1 w-full">More</label>
-                        <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-48 gap-1 bg-white">
+                        <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-200 rounded-box w-48 gap-1">
                             <li><Link className={"btn text-white"} href={`/admin/events/${p.id}/discounts`}>Promo Codes</Link></li>
                             <li><Link className={"btn text-white"} href={`/admin/email/by-product?productId=${p.id}`}>Send Email</Link></li>
-                            <li><Link href={"#"} className={"btn text-white"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link></li>
+                            <li><Link className={"btn text-white"} href={`/admin/events/${p.id}/scan`}>Scan Tickets</Link></li>
+                            <li><Link href={"#"} className={"btn btn-error text-white"} onClick={e => deleteProductHandler(e, p.id)}>Delete</Link></li>
                         </ul>
                     </div>
 
