@@ -44,6 +44,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
             console.log("payment request already exists, updating with ", cart.total)
             paymentRequest.update({
                 total: {
+                    label: "My Comedy Tickets",
                     amount: Number(cart.total)
                 }
             });
