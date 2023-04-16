@@ -32,11 +32,14 @@ export async function getStaticProps() {
     } else {
         url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events`
     }
+    console.log("URL is ", url)
     const res = await fetch(url, {
         credentials: 'include',
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
     })
-    const products: Product[] = productsTransformer(await res.json())
+    const json = await res.json()
+    console.log("json is ", json)
+    const products: Product[] = productsTransformer(json)
     return {
         props: { products },
     }
