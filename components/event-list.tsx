@@ -24,7 +24,7 @@ export function EventList({products, showPast = false}: EventListProps) {
     }
 
     return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
-        {products && products.map((product) => (
+        {products && products.length !== 0 ? products.map((product) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city}/>
@@ -52,6 +52,6 @@ export function EventList({products, showPast = false}: EventListProps) {
                     <StockIndicator inStock={isProductInStock(product)}/>
                 </div>
             </div>}</React.Fragment>
-        ))}
+        )) : <div>No events found.</div>}
     </div>
 }
