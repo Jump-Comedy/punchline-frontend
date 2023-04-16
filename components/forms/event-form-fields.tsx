@@ -159,9 +159,9 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
 
             <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
+                <div className="form-control w-full max-w-xl">
                     <TextInput label="Event Title" name="title" type="text"
-                               className="input input-bordered w-full max-w-xs"/>
+                               className="input input-bordered w-full"/>
                 </div>
             </div>
 
