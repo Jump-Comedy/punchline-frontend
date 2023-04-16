@@ -11,7 +11,7 @@ import {
 } from "../../store/apiSlice";
 import {FileInput} from "./file-input";
 import {Form, Formik, FormikProps} from "formik";
-import {formatDateStored, isDisplayShowtime, toShowtimeEventPageForReactDatePicker} from "../../utils/date";
+import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
 import {Participant} from "../../models/models";
 import Image from "next/image";
@@ -106,10 +106,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     }, [venueArrangements, currencies, venueArrangementId, accountId, initialValues])
 
     const dateTimeChanged = (date: Date, props: FormikProps<EventValues>, index: number) => {
-        const v = props.values.shows[index].title.trim()
-        if (v === "" || isDisplayShowtime(v)) {
-            props.setFieldValue(`shows[${index}].title`, toShowtimeEventPageForReactDatePicker(date.toString()))
-        }
         props.setFieldValue(`shows[${index}].startDateTimeDate`, date)
         props.setFieldValue(`shows[${index}].startDateTime`, formatDateStored(date.toString()))
     }
@@ -202,7 +198,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
-                <div key={i} className={"rounded-xl bg-gray-200 mb-6 p-6 max-w-lg"}>
+                <div key={i} className={"rounded-xl bg-gray-200 mb-6 p-6 w-full max-w-md"}>
                     <div key={i} className="mb-6">
                         <h2 className={"text-2xl mb-2"}>Show {props.values.shows.length - i}</h2>
                         <div className="mb-6">
@@ -216,7 +212,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         <div className="mb-6">
                             <div className="form-control w-full max-w-md">
-                                <TextInput label={`Title (optional, used to display additional info about each show)`} name={`shows[${i}].title`} type="text"
+                                <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
                                            className="input input-bordered w-full max-w-md"/>
                             </div>
                         </div>

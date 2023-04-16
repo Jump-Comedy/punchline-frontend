@@ -2,21 +2,19 @@ import * as React from 'react';
 import {ReactElement, useEffect} from 'react';
 import {useAddEventMutation, useGetAccountsQuery, useGetProductCategoriesForUserQuery} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
-import {addError, addSuccess, clearMessages} from "../../../store/messages-slice";
+import {addError, addSuccess} from "../../../store/messages-slice";
 import {useMedusa} from "../../../hooks/medusa";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {
-    EventValues,
     EventFormFields,
+    EventValues,
     multiplyAmountsBy100,
     validateImage
 } from "../../../components/forms/event-form-fields";
 import {useRouter} from "next/router";
 import Head from "next/head";
 import Link from "next/link";
-import {imageWidthAndHeight} from "../../../utils/image-dimensions";
-import {scrollToTop} from "../../../utils/scroll-to-top";
 
 
 const initialValues: EventValues = {

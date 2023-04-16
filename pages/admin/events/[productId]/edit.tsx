@@ -19,6 +19,7 @@ import {Product} from "../../../../models/models";
 import Head from "next/head";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import Link from "next/link";
+import {formatDate} from "../../../../utils/date";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -59,7 +60,7 @@ const Page: NextPageWithLayout = () => {
             productCategoryId: product.categories && product.categories.length !== 0 ? product.categories[0].id : '',
             shows: product.variants.map(v => { return {
                 price: v.prices[0].amount/100,
-                title: v.title,
+                title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',
                 startDateTime: getShowtime(product, v),
                 startDateTimeDate: new Date(getShowtime(product, v)),
                 variantId: v.id,
