@@ -38,6 +38,18 @@ export default function Form({clientSecret, total, email}: FormProps) {
 
 
     useEffect(() => {
+        console.log("in useEffect...")
+        if (!cart) return
+        if (paymentRequest) {
+            console.log("payment request already exists, updating with ", cart.total)
+            paymentRequest.update({
+                total: {
+                    amount: Number(cart.total)
+                }
+            });
+            console.log("updated payment request..")
+        }
+        console.log("creating payment request...", cart.total)
         if (stripe) {
             const pr = stripe.paymentRequest({
                 country: (cart.region?.countries[0].iso_2 as string).toUpperCase(),
@@ -59,7 +71,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
                 }
             });
         }
-    }, [stripe, cart]);
+    }, [stripe, cart, paymentRequest]);
 
     async function handlePayment(e: any) {
         e.preventDefault()
