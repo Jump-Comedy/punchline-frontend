@@ -28,7 +28,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
 export async function getStaticProps() {
     let url
     if (process.env.NEXT_PUBLIC_CATEGORY_HANDLE) {
-        url = `/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`
+        url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`
     } else {
         url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events`
     }
