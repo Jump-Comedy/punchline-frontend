@@ -107,13 +107,13 @@ export default function StoreLayout({children}: any) {
                     <div className="bg-white">
                         <div className="border-b border-gray-200">
                             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                                <div className="h-16 flex items-center justify-between">
+                                <div className="h-16 md:h-24 flex items-center justify-between">
                                     {/* Logo (lg+) */}
                                     <div className="hidden lg:flex lg:items-center">
                                         <Link href="/">
-                                            <span className="sr-only">Workflow</span>
+                                            <span className="sr-only">My Comedy Tickets</span>
                                             <img
-                                                className="h-8 w-auto"
+                                                className="h-14 w-auto"
                                                 src="https://i.imgur.com/VuRvaoH.png"
                                                 alt=""
                                             />
@@ -125,7 +125,7 @@ export default function StoreLayout({children}: any) {
                                                     <Link
                                                         key={page.name}
                                                         href={page.href}
-                                                        className="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
+                                                        className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
                                                     >
                                                         {page.name}
                                                     </Link>
@@ -133,7 +133,7 @@ export default function StoreLayout({children}: any) {
                                     </div>
 
                                     {/* Mobile menu and search (lg-) */}
-                                    <div className="flex-1 flex items-center lg:hidden">
+                                    <div className="flex-shrink flex items-center lg:hidden">
                                         <button
                                             type="button"
                                             className="-ml-2 bg-white p-2 rounded-md text-gray-400"
@@ -150,7 +150,7 @@ export default function StoreLayout({children}: any) {
                                         <img
                                             src="https://i.imgur.com/VuRvaoH.png"
                                             alt=""
-                                            className="h-8 w-auto"
+                                            className="h-10 w-auto"
                                         />
                                     </Link>
 

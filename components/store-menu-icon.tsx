@@ -8,7 +8,7 @@ export default function StoreUserMenu() {
         <span className="sr-only">Open user menu</span>
 
         <img
-            className="h-8 w-8 rounded-full"
+            className="h-10 w-10 rounded-full"
             src={picture}
             alt=""
         />

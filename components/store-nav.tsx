@@ -11,7 +11,7 @@ import ProfileButton from "./profile-button";
 
 export default function StoreNav() {
     const {loggedIn} = useStoreUser()
-    return <div className="grid grid-cols-3 group relative dropdown">
+    return <div className="flex group relative dropdown">
         <CartButton/>
         {!loggedIn && <LoginButton/>}
         {/* Profile dropdown */}
