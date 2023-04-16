@@ -36,13 +36,12 @@ const Page: NextPageWithLayout = () => {
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
 
-    if (!pageCount || !customers || customers.length === 0) return <>No customers found.</>
     return <>
         <Head>
             <title>Customers</title>
         </Head>
         <OrderTabs activeId={"customers"}/>
-        <div className="overflow-x-auto">
+        {pageCount && customers && customers.length !== 0 ? <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
@@ -64,7 +63,7 @@ const Page: NextPageWithLayout = () => {
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-    </div></>
+    </div> : <div className={"mt-2"}>No customers found.</div>}</>
 }
 
 export default Page
