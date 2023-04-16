@@ -114,24 +114,24 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         <Form>
             {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
 
-            {initialValues.thumbnail && <div className={"mb-6"}>
-                <div className="mb-6">
+            {initialValues.thumbnail && <div className={"mb-3"}>
+                <div className="mb-3">
                     <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>
                 </div>
             </div>}
-            <div className="mb-6">
+            <div className="mb-3">
                 <div className="form-control w-full max-w-xs">
                     <FileInput label="Featured Image" name="thumbnail"
                                className="file-input file-input-bordered w-full max-w-xs"/>
                 </div>
             </div>
-            <div className="mb-6">
+            <div className="mb-3">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
                 </div>
             </div>
 
-            {productCategories && productCategories.length > 1 && <div className="mb-6">
+            {productCategories && productCategories.length > 1 && <div className="mb-3">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select a Category" className="select select-bordered"
                                  name="productCategoryId" optionDisplayField="name"
@@ -140,7 +140,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>}
 
-            {accounts && accounts.length > 1 && <div className="mb-6">
+            {accounts && accounts.length > 1 && <div className="mb-3">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select an Account" className="select select-bordered"
                                  name="accountId" optionDisplayField="name"
@@ -149,7 +149,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>}
 
-            <div className="mb-6">
+            <div className="mb-3">
                 <div className="form-control w-full max-w-xs">
                     <SelectInput label="Select a Venue" className="select select-bordered"
                                  name="venueArrangementId" optionDisplayField="name"
@@ -158,7 +158,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
 
-            <div className="mb-6">
+            <div className="mb-3">
                 <div className="form-control w-full max-w-xl">
                     <TextInput label="Event Title" name="title" type="text"
                                className="input input-bordered w-full"/>
@@ -166,14 +166,14 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
 
 
-            <div className="mb-6">
+            <div className="mb-3">
                 <div className="form-control">
                     <TextInput label="Description" name="description" textarea
                                className="textarea textarea-bordered h-24 w-full max-w-xl"/>
                 </div>
             </div>
 
-            <div className={"mb-6"}>
+            <div className={"mb-3"}>
                 <div className="form-control w-full max-w-xs">
                     <SelectInput
                         label={"Select Currency"}
@@ -183,13 +183,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         defaultDisplay="Choose currency" options={currencies}/>
                 </div>
             </div>
-            <div className="mb-6">
+            <div className="mb-3">
                 <div className="form-control">
                     <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text"
                                className="input input-bordered w-24"/>
                 </div>
             </div>
-            <div className={"mb-6"}>
+            <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
                     props.values.shows.unshift(emptyShow);
@@ -198,11 +198,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
-                <div key={i} className={"rounded-xl bg-gray-200 mb-6 p-6 w-full max-w-md"}>
-                    <div key={i} className="mb-6">
-                        <h2 className={"text-2xl mb-2"}>Show {props.values.shows.length - i}</h2>
-                        <div className="mb-6">
+                <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md  overflow-hidden"}>
+                    <h2 className={"text-2xl p-2 bg-accent text-center"}>Show {props.values.shows.length - i}</h2>
+
+                    <div key={i} className={"p-6"}>
+                        <div className="mb-3">
                             <div className="form-control w-full max-w-xs">
+                                <div className={"text-sm mb-1"}>Showtime</div>
                                 <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
                                             dateFormat={'MMM d, yyyy h:mm a'}
                                             name={`shows[${i}].startDateTime`}
@@ -210,20 +212,20 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                            className="input input-bordered w-full max-w-md"/>
                             </div>
                         </div>
-                        <div className="mb-6">
+                        <div className="mb-3">
                             <div className="form-control w-full max-w-md">
                                 <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
                                            className="input input-bordered w-full max-w-md"/>
                             </div>
                         </div>
-                        <div className="mb-6">
+                        <div className="mb-3">
                             <div className="form-control w-24 max-w-xs">
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text"
                                            className="input input-bordered w-full max-w-xs"
                                 />
                             </div>
                         </div>
-                        <div className={"mb-6"}>
+                        <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics</div>
                             <DropdownMultipleCombobox key={Math.random()} onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
                         </div>
@@ -238,7 +240,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     </div>
                 </div>
             ))}</div>
-            <div className="mb-6">
+            <div className="my-3">
                 <button className="btn btn-primary" type="submit">{submitButtonText}</button>
             </div>
         </Form>}</Formik>
