@@ -1,4 +1,10 @@
-import {CardElement, PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js';
+import {
+    CardElement,
+    PaymentElement,
+    PaymentRequestButtonElement,
+    useElements,
+    useStripe
+} from '@stripe/react-stripe-js';
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {useEffect, useState} from "react";
@@ -27,6 +33,33 @@ export default function Form({clientSecret, total, email}: FormProps) {
     useEffect(() => {
         elements?.update({appearance: {theme: "flat"}})
     }, [elements])
+
+    const [paymentRequest, setPaymentRequest] = useState<any>(null);
+
+
+    useEffect(() => {
+        if (stripe) {
+            const pr = stripe.paymentRequest({
+                country: (cart.region?.countries[0].iso_2 as string).toUpperCase(),
+                currency: cart.region?.currency_code as string,
+                total: {
+                    label: 'My Comedy Tickets',
+                    amount: cart.total as number,
+                },
+                requestPayerName: true,
+                requestPayerEmail: true,
+            });
+
+            // Check the availability of the Payment Request API.
+            console.log("checking canmakepayment with ", pr)
+            pr.canMakePayment().then(result => {
+                console.log("result is ", result)
+                if (result) {
+                    setPaymentRequest(pr);
+                }
+            });
+        }
+    }, [stripe, cart]);
 
     async function handlePayment(e: any) {
         e.preventDefault()
@@ -77,6 +110,7 @@ export default function Form({clientSecret, total, email}: FormProps) {
     return (
         <>
             <ToastContainer/>
+            {paymentRequest && enableThirdPartyPayments && <div><PaymentRequestButtonElement options={{paymentRequest}} /></div>}
             {enableThirdPartyPayments && <PaymentElement id={"paymentElement"}/>}
             {!enableThirdPartyPayments && <CardElement id={"paymentElement"} />}
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
