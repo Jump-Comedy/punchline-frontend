@@ -1,20 +1,17 @@
-import {
-    useDeleteProductMutation,
-    useLazyGetProductsToManageQuery
-} from "../../../store/apiSlice";
+import {useDeleteProductMutation, useLazyGetProductsToManageQuery} from "../../../store/apiSlice";
 import Link from "next/link";
 import {useRouter} from "next/router";
 import {toShowtime} from "../../../utils/date";
 import {useAppDispatch} from "../../../store/store";
 import {addSuccess} from "../../../store/messages-slice";
+import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
-import {Product} from "@medusajs/medusa";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import Head from "next/head";
-import * as React from "react";
 import Image from "next/image";
-import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_ORGANIZER, useAdminUser} from "../../../hooks/admin-user";
+import {ManageProductsListMobile} from "../../../components/manage-products-list-mobile";
+import {Product} from "../../../models/models";
 
 const Page: NextPageWithLayout = () => {
 
@@ -24,7 +21,7 @@ const Page: NextPageWithLayout = () => {
     useEffect(() => {
         const load = async () => {
             const products = await getProducts()
-            setProducts(products.data)
+            setProducts(products.data as Product[])
         }
         load()
     }, [getProducts])
@@ -44,7 +41,8 @@ const Page: NextPageWithLayout = () => {
             <title>Manage Events</title>
         </Head>
         {<Link className={"float-right mb-6 btn btn-accent"} href={`/admin/events/create`}>Create Event</Link>}
-        <div className="overflow-x-auto w-full">
+        <div className={"md:hidden"}><ManageProductsListMobile products={products} deleteProductHandler={deleteProductHandler}/></div>
+        <div className="hidden md:block overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
                 <tr>
