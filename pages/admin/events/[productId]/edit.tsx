@@ -8,7 +8,12 @@ import {useMedusa} from "../../../../hooks/medusa";
 import {isProduct} from "../../../../guards/isProduct";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
-import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../components/forms/event-form-fields";
+import {
+    EventFormFields,
+    EventValues,
+    multiplyAmountsBy100,
+    validateImage
+} from "../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../transformers/getProduct";
 import {Product} from "../../../../models/models";
 import Head from "next/head";
@@ -29,12 +34,7 @@ const Page: NextPageWithLayout = () => {
         try {
             // only if new image uploaded which is when the value is an object
             // representing the file input
-            if ( !(typeof values.thumbnail === 'string') && values.thumbnail !== null) {
-                const imageResult = await medusa.admin.uploads.create(values.thumbnail)
-                if (imageResult.uploads && imageResult.uploads.length !== 0) {
-                    values.thumbnail = imageResult.uploads[0].url;
-                }
-            }
+            if ( !(await validateImage(dispatch, medusa, values)) ) return
             const event = await updateEvent({productId, product: multiplyAmountsBy100(values)}).unwrap()
             setInitialValues(event)
             dispatch(addSuccess("Event updated"))

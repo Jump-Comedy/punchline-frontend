@@ -2,14 +2,21 @@ import * as React from 'react';
 import {ReactElement, useEffect} from 'react';
 import {useAddEventMutation, useGetAccountsQuery, useGetProductCategoriesForUserQuery} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
-import {addError, addSuccess} from "../../../store/messages-slice";
+import {addError, addSuccess, clearMessages} from "../../../store/messages-slice";
 import {useMedusa} from "../../../hooks/medusa";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
-import {EventValues, EventFormFields, multiplyAmountsBy100} from "../../../components/forms/event-form-fields";
+import {
+    EventValues,
+    EventFormFields,
+    multiplyAmountsBy100,
+    validateImage
+} from "../../../components/forms/event-form-fields";
 import {useRouter} from "next/router";
 import Head from "next/head";
 import Link from "next/link";
+import {imageWidthAndHeight} from "../../../utils/image-dimensions";
+import {scrollToTop} from "../../../utils/scroll-to-top";
 
 
 const initialValues: EventValues = {
@@ -35,10 +42,7 @@ const Page: NextPageWithLayout = () => {
 
     const createEvent = async (values: EventValues) => {
         try {
-            const imageResult = await medusa.admin.uploads.create(values.thumbnail)
-            if (imageResult.uploads && imageResult.uploads.length !== 0) {
-                values.thumbnail = imageResult.uploads[0].url;
-            }
+            if ( !(await validateImage(dispatch, medusa, values)) ) return
             const event = await addEvent(multiplyAmountsBy100(values)).unwrap()
             router.push(`/admin/events/${event.id}/edit`).then(() => {
                 dispatch(addSuccess("Event successfully created"))
