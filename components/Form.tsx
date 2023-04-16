@@ -34,46 +34,6 @@ export default function Form({clientSecret, total, email}: FormProps) {
         elements?.update({appearance: {theme: "flat"}})
     }, [elements])
 
-    const [paymentRequest, setPaymentRequest] = useState<any>(null);
-
-
-    useEffect(() => {
-        console.log("in useEffect...")
-        if (!cart) return
-        if (paymentRequest) {
-            console.log("payment request already exists, updating with ", cart.total)
-            paymentRequest.update({
-                total: {
-                    label: "My Comedy Tickets",
-                    amount: Number(cart.total)
-                }
-            });
-            console.log("updated payment request..")
-        }
-        console.log("creating payment request...", cart.total)
-        if (stripe) {
-            const pr = stripe.paymentRequest({
-                country: (cart.region?.countries[0].iso_2 as string).toUpperCase(),
-                currency: cart.region?.currency_code as string,
-                total: {
-                    label: 'My Comedy Tickets',
-                    amount: cart.total as number,
-                },
-                requestPayerName: true,
-                requestPayerEmail: true,
-            });
-
-            // Check the availability of the Payment Request API.
-            console.log("checking canmakepayment with ", pr)
-            pr.canMakePayment().then(result => {
-                console.log("result is ", result)
-                if (result) {
-                    setPaymentRequest(pr);
-                }
-            });
-        }
-    }, [stripe]);
-
     async function handlePayment(e: any) {
         e.preventDefault()
         if (!email || email.trim() === "") {
@@ -123,7 +83,6 @@ export default function Form({clientSecret, total, email}: FormProps) {
     return (
         <>
             <ToastContainer/>
-            {paymentRequest && enableThirdPartyPayments && <div><PaymentRequestButtonElement options={{paymentRequest}} /></div>}
             {enableThirdPartyPayments && <PaymentElement id={"paymentElement"}/>}
             {!enableThirdPartyPayments && <CardElement id={"paymentElement"} />}
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
