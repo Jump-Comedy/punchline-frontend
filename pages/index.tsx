@@ -5,6 +5,7 @@ import Head from "next/head";
 import {productsTransformer} from "../transformers/getProducts";
 import {EventList} from "../components/event-list";
 import {Product} from "../models/models";
+import {get} from "./[slug]";
 
 const Page: NextPageWithLayout<{products: Product[]}> = (props) => {
 
@@ -26,21 +27,17 @@ Page.getLayout = function getLayout(page: ReactElement) {
 }
 
 export async function getStaticProps() {
-    let url
     if (process.env.NEXT_PUBLIC_CATEGORY_HANDLE) {
-        url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`
+        const json = await get(`/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`)
+        const products: Product[] = productsTransformer({products: json.items})
+        return {
+            props: { products },
+        }
     } else {
-        url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events`
-    }
-    console.log("URL is ", url)
-    const res = await fetch(url, {
-        credentials: 'include',
-        headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
-    })
-    const json = await res.json()
-    console.log("json is ", json)
-    const products: Product[] = productsTransformer(json)
-    return {
-        props: { products },
+        const json = await get(`/seo/events`)
+        const products: Product[] = productsTransformer(json)
+        return {
+            props: { products },
+        }
     }
 }
