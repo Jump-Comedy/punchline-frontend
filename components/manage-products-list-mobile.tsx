@@ -10,7 +10,7 @@ type ManageProductsListMobile = {
 export function ManageProductsListMobile({products, deleteProductHandler}: ManageProductsListMobile) {
     return <div className={"grid grid-cols-1 w-full"}>
         {products && products.map( (p) => (
-            <div className="grid grid-cols-1 gap-4 p-4 border-b-2">
+            <div key={p.id} className="grid grid-cols-1 gap-4 p-4 border-b-2">
                 <div className={"flex"}>
                     <div className="avatar">
                         <div className="w-20 h-20">
