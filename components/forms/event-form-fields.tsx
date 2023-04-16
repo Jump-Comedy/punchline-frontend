@@ -114,7 +114,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         <Form>
             {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
 
-            {initialValues.thumbnail && <div className={"mb-3"}>
+            {initialValues.thumbnail && <div className={"my-3"}>
                 <div className="mb-3">
                     <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>
                 </div>
@@ -241,7 +241,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             ))}</div>
             <div className="my-3">
-                <button className="btn btn-primary" type="submit">{submitButtonText}</button>
+                <button className="btn btn-primary w-full md:w-auto" type="submit">{submitButtonText}</button>
             </div>
         </Form>}</Formik>
 }
