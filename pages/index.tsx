@@ -26,7 +26,13 @@ Page.getLayout = function getLayout(page: ReactElement) {
 }
 
 export async function getStaticProps() {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events`, {
+    let url
+    if (process.env.NEXT_PUBLIC_CATEGORY_HANDLE) {
+        url = `/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`
+    } else {
+        url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events`
+    }
+    const res = await fetch(url, {
         credentials: 'include',
         headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
     })
