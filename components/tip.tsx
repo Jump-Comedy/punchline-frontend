@@ -90,7 +90,7 @@ export default function Tip({participantUser}: TipProps) {
                     </div>
                 </div>)}
             <div className="grow avatar placeholder">
-                <input type={"number"} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-16 max-w-full h-12" />
+                <input type={"number"} min={1} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-16 max-w-full h-12" />
             </div>
         </div>
             <div className="flex gap-4">
