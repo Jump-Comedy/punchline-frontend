@@ -31,7 +31,7 @@ const nav: NavItem[] = [
     { name: 'Payments', href: '/admin/stripe/payment-account', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Manage Venues', href: '/admin/venues/list', icon: FaStore, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
-    { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Categories', href: '/admin/product-categories/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
@@ -114,11 +114,11 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                     </div>
                                 </Transition.Child>
                                 <div className="flex-shrink-0 flex items-center px-4">
-                                    <img
+                                    <Link target={"_blank"} href={"/"}><img
                                         className="h-8 w-auto"
                                         src="https://i.imgur.com/PurjLgM.png"
                                         alt="My Comedy Tickets Admin"
-                                    />
+                                    /></Link>
                                 </div>
                                 <div className="mt-5 flex-1 h-0 overflow-y-auto">
                                     <nav className="px-2 space-y-1">
@@ -157,11 +157,11 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                     {/* Sidebar component, swap this element with another sidebar if you like */}
                     <div className="flex-1 flex flex-col min-h-0 bg-gray-800">
                         <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900">
-                            <img
+                            <Link target={"_blank"} href={"/"}><img
                                 className="h-8 w-auto"
                                 src="https://i.imgur.com/PurjLgM.png"
                                 alt="My Comedy Tickets Admin"
-                            />
+                            /></Link>
                         </div>
                         <div className="flex-1 flex flex-col overflow-y-auto">
                             <nav className="flex-1 px-2 py-4 space-y-1">
