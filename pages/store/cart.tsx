@@ -41,6 +41,7 @@ const Page: NextPageWithLayout = () => {
     const {loggedIn, email: customerEmail} = useStoreUser()
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
+    const [quantityMap, setQuantityMap] = useState<Map<string, number>>(new Map())
 
     const applyPromoCode = async (e: any) =>  {
         e.preventDefault()
@@ -73,7 +74,10 @@ const Page: NextPageWithLayout = () => {
     }, [loggedIn, setEmailReadOnly, setEmail, customerEmail])
 
     const dispatch = useAppDispatch();
-    const updateQuantity = async (lineItemId: string, quantity: number) => {
+    const updateQuantity = async (lineItemId: string) => {
+        if (!quantityMap.has(lineItemId)) return;
+        const quantity = quantityMap.get(lineItemId) as number
+        if (isNaN(quantity)) return;
         const result = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
         if (!result.payload) {
             toast.warning('Could not update quantity.', toastOptions);
@@ -191,29 +195,23 @@ const Page: NextPageWithLayout = () => {
                                             </div>
                                         </div>
 
-                                        <div className="flex-1 pt-2 flex items-end justify-between">
-                                            <p className="mt-1 text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, item.unit_price)}</p>
+                                        <div className="flex-1 pt-2 flex justify-between items-center">
+                                            <p className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, item.unit_price)}</p>
 
                                             <div className="ml-4">
                                                 <label htmlFor="quantity" className="sr-only">
                                                     Quantity
                                                 </label>
-                                                <select
-                                                    id="quantity"
-                                                    value={item.quantity}
-                                                    onChange={(e) => updateQuantity(item.id, parseInt(e.target.value))}
-                                                    name="quantity"
-                                                    className="rounded-md border border-gray-300 text-base font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                                >
-                                                    <option value={1}>1</option>
-                                                    <option value={2}>2</option>
-                                                    <option value={3}>3</option>
-                                                    <option value={4}>4</option>
-                                                    <option value={5}>5</option>
-                                                    <option value={6}>6</option>
-                                                    <option value={7}>7</option>
-                                                    <option value={8}>8</option>
-                                                </select>
+                                                <div className={"grid grid-cols-2 items-center"}>
+                                                <input name={"quantity"} autoComplete={"off"} onChange={e => {
+                                                    setQuantityMap(qm => {
+                                                        qm.set(item.id, parseInt(e.target.value))
+                                                        return qm;
+                                                    })
+                                                }} defaultValue={item.quantity} type={"text"}
+                                                       className="rounded-md border w-16 border-gray-300 text-base font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+                                                <a className={"pl-1 text-sm text-gray-700"} href={"#"} onClick={e => {e.preventDefault(); updateQuantity(item.id)}}>Update</a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
