@@ -16,7 +16,7 @@ const Page: NextPageWithLayout = () => {
                 <h2 className="card-title">Comics!</h2>
                 <p>Have your fans support you by collecting tips and get paid immediately.</p>
                 <div className="card-actions justify-end">
-                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/comic`} className={"btn btn-primary"}>Comic Signup</Link>
+                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/comics`} className={"btn btn-primary"}>Comic Signup</Link>
                 </div>
             </div>
         </div>
