@@ -18,7 +18,7 @@ import {Venue} from "../../../../components/venue";
 import {Product, ProductVariant} from "../../../../models/models";
 import {Participants} from "../../../../components/participants";
 import {CityName} from "../../../../components/city-name";
-import {useLazyGetProductQuery} from "../../../../store/apiSlice";
+import {useLazyGetProductDetailQuery} from "../../../../store/apiSlice";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -46,7 +46,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
     const [showManualQuantity, setShowManualQuantity] = useState(false)
     const quantityRef = useRef<HTMLInputElement>(null)
     const [product, setProduct] = useState<Product>(pagePropProduct)
-    const [getProduct] = useLazyGetProductQuery()
+    const [getProductDetail] = useLazyGetProductDetailQuery()
 
     const dispatch = useAppDispatch();
 
@@ -69,7 +69,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
     useEffect(() => {
         if (!preview) return;
         const load = async () => {
-            setProduct((await getProduct(productId as string)).data as Product)
+            setProduct((await getProductDetail(productId as string)).data as Product)
         }
         load()
 
