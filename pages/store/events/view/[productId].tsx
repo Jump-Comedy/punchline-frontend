@@ -18,6 +18,7 @@ import {Venue} from "../../../../components/venue";
 import {Product, ProductVariant} from "../../../../models/models";
 import {Participants} from "../../../../components/participants";
 import {CityName} from "../../../../components/city-name";
+import {useLazyGetProductQuery} from "../../../../store/apiSlice";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -34,15 +35,18 @@ function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
 type ProductPageProps = {
     product: Product
 }
-const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps) => {
+const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}: ProductPageProps) => {
 
     const router = useRouter()
+    const {preview, productId} = router.query
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
     const [showManualQuantity, setShowManualQuantity] = useState(false)
     const quantityRef = useRef<HTMLInputElement>(null)
+    const [product, setProduct] = useState<Product>(pagePropProduct)
+    const [getProduct] = useLazyGetProductQuery()
 
     const dispatch = useAppDispatch();
 
@@ -61,6 +65,15 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product}: ProductPageProps
         if (quantityRef.current)
             quantityRef.current.focus()
     }, [quantityRef, showManualQuantity])
+
+    useEffect(() => {
+        if (!preview) return;
+        const load = async () => {
+            setProduct((await getProduct(productId as string)).data as Product)
+        }
+        load()
+
+    }, [productId, preview])
 
     const setVariantId = useCallback((variantId: string) => {
         setSelectedVariantId(variantId)
