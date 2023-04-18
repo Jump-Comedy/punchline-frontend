@@ -1,7 +1,6 @@
-import {Participant, VariantParticipant} from "../models/models";
+import {VariantParticipant} from "../models/models";
 import Image from "next/image";
 import React from "react";
-import {FaInstagram, FaTiktok, FaTwitter} from "react-icons/fa";
 import Link from "next/link";
 import {ParticipantSocial} from "./participant-social";
 
