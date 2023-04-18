@@ -12,8 +12,7 @@ const nextConfig = {
         protocol: 'https',
         hostname: '**',
       }
-    ],
-    unoptimized: true
+    ]
   },
   reactStrictMode: true,
   swcMinify: true,
