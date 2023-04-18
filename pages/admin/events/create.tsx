@@ -22,7 +22,7 @@ const initialValues: EventValues = {
     currencyCode: 'cad',
     title: '',
     description: '',
-    shows: [{startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
+    shows: [{headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
     thumbnail: '',
     serviceFeeValue: 0,
     status: "draft",

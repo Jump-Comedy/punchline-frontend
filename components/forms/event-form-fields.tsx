@@ -39,6 +39,7 @@ export type Show = {
     price: number
     variantId: string
     participants: Participant[]
+    headliners: Participant[]
 }
 export type EventValues = {
     id?: string
@@ -58,7 +59,8 @@ const emptyShow: Show = {
     startDateTimeDate: new Date(),
     price: 0,
     variantId: "",
-    participants: []
+    participants: [],
+    headliners: []
 };
 
 export const validateImage = async (dispatch: AppDispatch, medusa: Medusa, values: EventValues) => {
@@ -112,7 +114,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
-            {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
+            {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}?preview=true`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
 
             {initialValues.thumbnail && <div className={"my-3"}>
                 <div className="mb-3">
@@ -224,6 +226,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                            className="input input-bordered w-full max-w-xs"
                                 />
                             </div>
+                        </div>
+                        <div className={"mb-3"}>
+                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner</div>
+                            <DropdownMultipleCombobox key={Math.random()} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
                         </div>
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics</div>

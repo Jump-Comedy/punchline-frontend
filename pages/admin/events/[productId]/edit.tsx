@@ -64,7 +64,9 @@ const Page: NextPageWithLayout = () => {
                 startDateTime: getShowtime(product, v),
                 startDateTimeDate: new Date(getShowtime(product, v)),
                 variantId: v.id,
-                participants: v.variantParticipants.map( ({participant}) => participant)
+                participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),
+                headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant)
+
             }}),
         }
     }
