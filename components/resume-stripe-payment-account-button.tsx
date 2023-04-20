@@ -14,6 +14,7 @@ type StripeCreateAccountLinksProps = {
 export interface CreateAccountValues {
     currencyCode: string
     countryCode: string
+    accountId?: string
 }
 const currencies = [{label: "Canadian Dollars", value: "cad"}]
 const countries = [{label: "Canada", value: "CA"}]

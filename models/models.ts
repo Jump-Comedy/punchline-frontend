@@ -70,6 +70,8 @@ export type AuthError = {
 export type User = MedusaUser &  {
     tips: Tip[]
     accounts: Account[]
+    paymentDestination: PaymentDestination
+    participant: Participant
 }
 
 export type Product = MedusaProduct & {
@@ -182,6 +184,8 @@ export type PaymentDestination = {
     currency: string
     paymentAccountId: string
     paymentAccountMetadata: Record<string, unknown>
+    paymentAccount: PaymentAccount
+    enabled: boolean
 }
 
 export type Account = {
