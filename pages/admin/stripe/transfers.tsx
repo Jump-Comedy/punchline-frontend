@@ -1,27 +1,17 @@
 import {NextPageWithLayout} from "../../_app";
 import * as React from "react";
-import {ReactElement, useCallback, useEffect, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {useGetPaymentAccountsQuery, useLazyGetTransfersForConnectedAccountQuery} from "../../../store/apiSlice";
 import Head from "next/head";
 import {formatAmount} from "../../../utils/price";
 import {formatOffsetDate} from "../../../utils/date";
-import {
-    defaultUnknownListInput,
-    UnknownCountInput,
-    UnknownCountList,
-    useUnknownCountList
-} from "../../../hooks/unknown-count-list";
-import UnknownCountListPaginate from "../../../components/unknown-count-list-paginate";
+import {UnknownCountInput} from "../../../hooks/unknown-count-list";
 import {BeatLoader} from "react-spinners";
 import {PaymentTabs} from "../../../components/payment-tabs";
 import {SelectInput} from "../../../components/forms/select-input";
 import {Form, Formik} from "formik";
-
-type PaymentAccountOption = {
-    name: string
-    id: string
-}
+import accountsToPaymentAccountOptions, {PaymentAccountOption} from "../../../utils/accounts-to-payment-account-options";
 
 const getDescription = (obj: any) => {
     if (obj.description) {
@@ -56,11 +46,7 @@ const Page: NextPageWithLayout = () => {
 
     useEffect(() => {
         if (!user) return
-        const options = user.accounts.map(account => account.paymentDestinations).flat().map((pd) => ({
-            name: `${pd.paymentAccountId} (${pd.currency})`,
-            id: pd.paymentAccountId
-        }))
-        setPaymentAccountOptions(options)
+        setPaymentAccountOptions(accountsToPaymentAccountOptions(user.accounts))
     }, [user])
 
     return <>
@@ -72,10 +58,10 @@ const Page: NextPageWithLayout = () => {
             <div className="form-control w-full max-w-xs">
                 <Formik initialValues={{}}
                         onSubmit={() => undefined}>{props =><Form><SelectInput label="Select an Account" className="select select-bordered"
-                             name="paymentAccountId" optionDisplayField="name"
+                             name="paymentDestinationId" optionDisplayField="name"
                              onChange={ (e: any) => {
-                                 setPaymentAccountSelectedOption({paymentAccountId: e.target.value})
-                                 paginate({offset}, {paymentAccountId: e.target.value})
+                                 setPaymentAccountSelectedOption({paymentDestinationId: e.target.value})
+                                 paginate({offset}, {paymentDestinationId: e.target.value})
                              }}
                              optionValueField="id" defaultDisplay="Select an Account"
                              options={paymentAccountOptions}/></Form>}</Formik>
