@@ -5,6 +5,7 @@ import {useGetCountriesQuery, useGetProvincesQuery, useGetTimezonesQuery} from "
 import {SelectInput} from "./select-input";
 import Image from "next/image";
 import {FileInput} from "./file-input";
+import {makeSlugUrl} from "../../utils/slug";
 
 export type VenueValues = {
     id?: string,
@@ -53,7 +54,7 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
             </div>
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
-                    <TextInput label="URL Suffix" name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
                 </div>
             </div>
             <div className="mb-6">
