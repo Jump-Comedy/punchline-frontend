@@ -93,13 +93,13 @@ const Page: NextPageWithLayout = () => {
         </div>}
 
         {user.accounts.map(account => (
-            <div className={"grid grid-cols-1"}>
+            <div key={account.id} className={"grid grid-cols-1"}>
                 <div className={"text-2xl my-6"}>
                     {account.name}
                 </div>
                 <div className={"flex flex-wrap gap-4"}>
             {account.paymentDestinations.map(pd => (
-                    <div className="card w-96 bg-base-300 shadow-xl">
+                    <div key={pd.id} className="card w-96 bg-base-300 shadow-xl">
                         <div className="card-body">
                             <h2 className="card-title">
 
