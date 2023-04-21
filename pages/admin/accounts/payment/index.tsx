@@ -1,3 +1,4 @@
+import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import {NextPageWithLayout} from "../../../_app";
 import {useAppDispatch} from "../../../../store/store";
@@ -8,12 +9,11 @@ import {
     useMarkAsTippingPaymentDestinationMutation
 } from "../../../../store/apiSlice";
 import {addError} from "../../../../store/messages-slice";
-import {User} from "../../../../models/models";
+import {PaymentDestination, User} from "../../../../models/models";
 import Head from "next/head";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../components/forms/select-input";
-import * as React from "react";
 import {CreateAccountValues} from "../../../../components/resume-stripe-payment-account-button";
 import {useRouter} from "next/router";
 import {FaCheckCircle, FaSkullCrossbones} from "react-icons/fa";
@@ -27,6 +27,7 @@ const countries = [{label: "Canada", value: "CA"}]
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
+    const {status} = router.query
     const [getPaymentAccounts] = useLazyGetPaymentAccountsQuery()
     const [user, setUser] = useState<User>()
     const dispatch = useAppDispatch()
@@ -72,46 +73,49 @@ const Page: NextPageWithLayout = () => {
         router.push(accountLinks.url)
     }
 
+    const isPaymentDestinationSetup = (pd: PaymentDestination) => {
+        return pd.paymentAccount && pd.paymentAccount.details_submitted && pd.paymentAccount.charges_enabled
+    }
+
     if (!user) return <>Loading...</>
     return <>
         <Head>
             <title>Payment Accounts</title>
         </Head>
         <PaymentTabs activeId={"setup-stripe"}/>
+        {status === 'success' && <Message message={"Account successfully setup."} type={"success"}/>}
+        {status === 'error' && <Message message={"There was a problem setting up the account."} type={"error"}/>}
         {user.participant && !user.paymentDestination && <div className="mt-4 mb-1 alert alert-error shadow-lg">
             <div>
                 <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 <span>You have a Comic profile setup but have not set an account for tipping. You cannot collect tips until an account has been setup.</span>
             </div>
         </div>}
-        <div className={"grid grid-cols-1"}>
+
         {user.accounts.map(account => (
-            <>
+            <div className={"grid grid-cols-1"}>
                 <div className={"text-2xl my-6"}>
                     {account.name}
                 </div>
-                <div className={"flex gap-4"}>
+                <div className={"flex flex-wrap gap-4"}>
             {account.paymentDestinations.map(pd => (
                     <div className="card w-96 bg-base-300 shadow-xl">
                         <div className="card-body">
                             <h2 className="card-title">
 
-                                {pd.paymentAccount && pd.paymentAccount.details_submitted && pd.paymentAccount.charges_enabled ? <FaCheckCircle className={"text-green-700 text-4xl"}/> : <FaSkullCrossbones  className={"text-red-700 text-4xl"}/>}
-
+                                {isPaymentDestinationSetup(pd) ? <FaCheckCircle className={"text-green-700 text-4xl"}/> : <FaSkullCrossbones  className={"text-red-700 text-4xl"}/>}
                                 {pd.name} <div className={"badge uppercase"}>{pd.currency}</div>
-
-
                             </h2>
                             <div className={"gap-2"}>
-                                {pd.paymentAccountId ? <div className={"py-2"}><div className={"badge badge-success p-4"}>{pd.paymentAccountId}</div></div> : <div className={"p-2"}>No account ID found</div>}
-                                {pd.enabled && <Message message={"This account is used for product sales."} type={"success"}/>}
+                                {pd.paymentAccountId ? <div className={"py-2"}><div className={"bg-gray-300 p-2 rounded-xl"}>{pd.paymentAccountId}</div></div> : <div className={"p-2"}>No account ID found</div>}
+                                {pd.enabled && <p className={"p-3"}>This account is used for product sales.</p>}
                                 {user?.participant && user?.paymentDestination?.id === pd.id &&
-                                    <Message message={"This account is used for tips."} type={"success"}/>}
+                                    <p className={"p-3"}>This account is used for tips.</p>}
 
                             </div>
                             <div className="card-actions justify-end">
-                                {!pd.enabled && <button  onClick={() => enablePaymentDestinationHandler(pd.id)}  className={"btn btn-secondary btn-sm btn-outline"}>Use for Product Sales</button>}
-                                {user?.participant && user?.paymentDestination?.id !== pd.id && <button onClick={() => markAsTippingPaymentDestinationHandler(pd.id)} className={"btn btn-sm btn-outline btn-secondary"}>Use for Tipping</button>}
+                                {isPaymentDestinationSetup(pd) && !pd.enabled && <button onClick={() => enablePaymentDestinationHandler(pd.id)}  className={"btn btn-primary btn-sm"}>Use for Product Sales</button>}
+                                {isPaymentDestinationSetup(pd) && user?.participant && user?.paymentDestination?.id !== pd.id && <button onClick={() => markAsTippingPaymentDestinationHandler(pd.id)} className={"btn btn-primary btn-sm"}>Use for Tipping</button>}
                             </div>
                         </div>
                     </div>
@@ -125,11 +129,11 @@ const Page: NextPageWithLayout = () => {
                     </div>
 
 
-
                 </div>
-            </>
+                </div>
+
         ))}
-        </div>
+
 
         <div className={`modal ${accountId ? 'modal-open' : ''}`}>
             <div className="modal-box">
