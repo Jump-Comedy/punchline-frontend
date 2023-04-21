@@ -137,7 +137,7 @@ const Page: NextPageWithLayout = () => {
 
         <div className={`modal ${accountId ? 'modal-open' : ''}`}>
             <div className="modal-box">
-                <h3 className="font-bold text-lg">Congratulations {accountId}</h3>
+                <h3 className="font-bold text-lg">Add Stripe Account</h3>
 
             <Formik initialValues={{
                 currencyCode: currencies[0].value,
