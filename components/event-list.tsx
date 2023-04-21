@@ -6,6 +6,7 @@ import StockIndicator from "./stock-indicator";
 import {isProductInStock} from "../utils/cart";
 import {Product} from "../models/models";
 import {CityName} from "./city-name";
+import Image from "next/image";
 
 type EventListProps = {
     products: Product[]
@@ -29,10 +30,12 @@ export function EventList({products, showPast = false}: EventListProps) {
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city}/>
                 <div className="bg-gray-200 sm:aspect-none">
-                    {product.thumbnail && <img
+                    {product.thumbnail && <Image
                         src={product.thumbnail}
                         alt={product.title}
                         className="w-auto h-auto"
+                        width={800}
+                        height={800}
                     />}
                 </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">

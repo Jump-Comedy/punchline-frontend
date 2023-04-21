@@ -9,6 +9,7 @@ import {Customer} from "../../models/models";
 import {setCustomer} from "../../store/user-slice";
 import {useStoreUser} from "../../hooks/store-user";
 import Link from "next/link";
+import Image from "next/image";
 
 const navigation = {
     pages: [
@@ -112,10 +113,12 @@ export default function StoreLayout({children}: any) {
                                     <div className="hidden lg:flex lg:items-center">
                                         <Link href="/">
                                             <span className="sr-only">My Comedy Tickets</span>
-                                            <img
+                                            <Image
                                                 className="h-14 w-auto"
                                                 src="https://i.imgur.com/VuRvaoH.png"
                                                 alt=""
+                                                width={450}
+                                                height={100}
                                             />
                                         </Link>
                                     </div>
@@ -147,10 +150,12 @@ export default function StoreLayout({children}: any) {
                                     {/* Logo (lg-) */}
                                     <Link href="/" className="lg:hidden">
                                         <span className="sr-only">MyComedyTickets.com</span>
-                                        <img
+                                        <Image
+                                            className="h-10 w-auto"
                                             src="https://i.imgur.com/VuRvaoH.png"
                                             alt=""
-                                            className="h-10 w-auto"
+                                            width={450}
+                                            height={100}
                                         />
                                     </Link>
 

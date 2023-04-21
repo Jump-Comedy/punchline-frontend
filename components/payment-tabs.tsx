@@ -2,7 +2,7 @@ import Tabs, {Tab} from "./tabs";
 import {ROLE_ADMIN, useAdminUser} from "../hooks/admin-user";
 
 const tabs: Tab[] = [
-    {id: 'setup-stripe', href: '/admin/stripe/payment-account', name: 'Setup Stripe'},
+    {id: 'setup-stripe', href: '/admin/accounts/payment', name: 'Payment Accounts'},
     {id: 'cash-out', href: '/admin/stripe/pay-by-product', name: 'Cash Out'},
     {id: 'payment-history', href: '/admin/stripe/transfers', name: 'Payment History'}
 ]
