@@ -10,8 +10,8 @@ export function GoogleAnalyticsTable({data}: any) {
             </tr>
             </thead>
             <tbody>
-            {data.rows.map( (row: any) => (
-               <tr>
+            {data.rows.map( (row: any, idx: number) => (
+               <tr key={idx}>
                    {row.dimensionValues.map((dv: any, idx: number) => <td key={idx}>{dv.value}</td>)}
                    {row.metricValues.map((mv: any, idx: number) => <td key={idx}>{mv.value}</td>)}
                </tr>
