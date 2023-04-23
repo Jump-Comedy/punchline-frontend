@@ -4,14 +4,16 @@ export function GoogleAnalyticsTable({data}: any) {
         <div className="overflow-x-auto">
             <table className="table table-compact w-full">
             <thead>
-                {data.dimensionHeaders.map((dh: any) => <th>{dh.name}</th>)}
-                {data.metricHeaders.map((dh: any) => <th>{dh.name}</th>)}
+            <tr>
+                {data.dimensionHeaders.map((dh: any, idx: number) => <th key={idx}>{dh.name}</th>)}
+                {data.metricHeaders.map((dh: any, idx: number) => <th key={idx}>{dh.name}</th>)}
+            </tr>
             </thead>
             <tbody>
             {data.rows.map( (row: any) => (
                <tr>
-                   {row.dimensionValues.map((dv: any) => <td>{dv.value}</td>)}
-                   {row.metricValues.map((mv: any) => <td>{mv.value}</td>)}
+                   {row.dimensionValues.map((dv: any, idx: number) => <td key={idx}>{dv.value}</td>)}
+                   {row.metricValues.map((mv: any, idx: number) => <td key={idx}>{mv.value}</td>)}
                </tr>
             ))}
             </tbody>
