@@ -12,7 +12,8 @@ import {useRouter} from "next/router";
 import {clearMessages} from "../store/messages-slice";
 import {NextPage} from "next";
 import { Provider } from "react-redux";
-import { GoogleAnalytics } from "nextjs-google-analytics";
+import TagManager from 'react-gtm-module'
+
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
     getLayout?: (page: ReactElement) => ReactNode
 }
@@ -25,7 +26,6 @@ const AppWrapper: FC<AppPropsWithLayout> = ({ Component, pageProps }: AppPropsWi
     const { store, props } = wrapper.useWrappedStore(pageProps);
     const getLayout = Component.getLayout ?? ((page) => page)
     return <>
-        <GoogleAnalytics trackPageViews/>
         <Provider store={store}><App>{getLayout(<Component {...props} />)}</App></Provider>
     </>
 }
@@ -35,6 +35,7 @@ const App = ({children}: any) => {
     const dispatch = useAppDispatch();
     useEffect(() => {
         dispatch(fetchCart())
+        TagManager.initialize({gtmId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID as string})
     }, [])
 
 
