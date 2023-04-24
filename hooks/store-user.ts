@@ -4,6 +4,7 @@ import {useEffect, useState} from "react";
 import {selectCartId, updateCustomerIdInCart} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {Customer} from "../models/models";
+import {sendGaEvent} from "../utils/google-analytics";
 
 export function useStoreUser() {
     const customer = useSelector(selectCustomer)
@@ -17,6 +18,7 @@ export function useStoreUser() {
         if (customer === undefined || cartId === undefined) return
         setLoggedIn(true)
         if (customer) {
+            sendGaEvent('login', {})
             setEmail(customer.email)
             setPictureVar(customer)
             dispatch(updateCustomerIdInCart(customer.id))

@@ -36,7 +36,7 @@ export function createAddToCartPayload(cart: Cart, variantId: string | undefined
     if (!lineItem) return {}
     return {
         currency: cart.region.currency_code.toUpperCase(),
-        value: lineItem.total,
+        value: toGaAmount(lineItem.total),
         items: createItemsPayload([lineItem])
 
     }
@@ -51,6 +51,10 @@ export function createSelectItemPayload(product: Product, listId: string | undef
             item_name: product.title
         }
     }
+}
+
+export function createBeginCheckoutPayload(cart: Cart) {
+    return createViewCartPayload(cart)
 }
 
 function createItemsPayload(items: LineItem[]) {

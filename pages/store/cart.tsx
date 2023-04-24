@@ -26,7 +26,7 @@ import {NextPageWithLayout} from "../_app";
 import {toastOptions} from "../../utils/toast-options";
 import {BeatLoader} from "react-spinners";
 import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
-import {createViewCartPayload, sendGaEvent} from "../../utils/google-analytics";
+import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
 
 const stripePromise = loadStripeByRegion()
@@ -111,6 +111,7 @@ const Page: NextPageWithLayout = () => {
             window.scrollTo(0, 0)
             return
         }
+        sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
         await medusa.carts.update(cart.id as string, {
             email: email
         })
