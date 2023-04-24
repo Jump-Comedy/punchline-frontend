@@ -20,7 +20,7 @@ const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venu
         </Head>
         {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
         {isVenue(props.slugEntity) && <VenueSlugEntity products={props.products} venue={props.slugEntity}/>}
-        {isProductCategory(props.slugEntity) && <EventListWithTabs products={props.products}/>}
+        {isProductCategory(props.slugEntity) && <EventListWithTabs id={"category-event-list"} name={`${props.slugEntity.name} Event List`} products={props.products}/>}
     </>
 }
 export default Page

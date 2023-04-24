@@ -21,6 +21,10 @@ type AppPropsWithLayout = AppProps & {
     Component: NextPageWithLayout
 }
 
+declare global {
+    interface Window { dataLayer: any; }
+}
+
 const AppWrapper: FC<AppPropsWithLayout> = ({ Component, pageProps }: AppPropsWithLayout) => {
     const { store, props } = wrapper.useWrappedStore(pageProps);
     const getLayout = Component.getLayout ?? ((page) => page)

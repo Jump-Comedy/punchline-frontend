@@ -15,7 +15,7 @@ const Page: NextPageWithLayout<{products: Product[]}> = (props) => {
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Comedy tickets at low prices with profits going directly to the performers. "/>
         </Head>
-        <EventList products={props.products}/>
+        <EventList id={"home-page-event-list"} name={"Home Page Event List"} products={props.products}/>
     </>
 }
 

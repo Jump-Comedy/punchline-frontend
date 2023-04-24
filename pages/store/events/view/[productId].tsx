@@ -5,7 +5,7 @@ import {useRouter} from 'next/router'
 import StoreLayout from "../../../../components/layout/store-layout";
 import {addLineItemToCart} from "../../../../store/cart-slice";
 import {useAppDispatch} from "../../../../store/store";
-import {ProductOption} from "@medusajs/medusa";
+import {Cart, ProductOption} from "@medusajs/medusa";
 import {formatMoneyAmount} from "../../../../utils/price";
 import {toast, ToastContainer} from "react-toastify";
 import StockIndicator from "../../../../components/stock-indicator";
@@ -19,6 +19,7 @@ import {Product, ProductVariant} from "../../../../models/models";
 import {Participants} from "../../../../components/participants";
 import {CityName} from "../../../../components/city-name";
 import {useLazyGetProductDetailQuery} from "../../../../store/apiSlice";
+import {createAddToCartPayload, sendGaEvent} from "../../../../utils/google-analytics";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -90,6 +91,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
         if (!result.payload) {
             toast.warning('Could not add to cart.', toastOptions);
         } else {
+            sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariantId))
             if (action === 'checkout') {
                 router.push("/store/cart").then(() => toast.success('Tickets added to cart!', toastOptions))
             } else {

@@ -26,6 +26,8 @@ import {NextPageWithLayout} from "../_app";
 import {toastOptions} from "../../utils/toast-options";
 import {BeatLoader} from "react-spinners";
 import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
+import {createViewCartPayload, sendGaEvent} from "../../utils/google-analytics";
+import {Cart} from "@medusajs/medusa";
 
 const stripePromise = loadStripeByRegion()
 const Page: NextPageWithLayout = () => {
@@ -42,7 +44,7 @@ const Page: NextPageWithLayout = () => {
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
     const [quantityMap, setQuantityMap] = useState<Map<string, number>>(new Map())
-
+    const [viewCartEventSent, setViewCartEventSent] = useState(false)
     const applyPromoCode = async (e: any) =>  {
         e.preventDefault()
         if (promoCode.trim() !== '') {
@@ -72,6 +74,13 @@ const Page: NextPageWithLayout = () => {
             setEmail(customerEmail)
         }
     }, [loggedIn, setEmailReadOnly, setEmail, customerEmail])
+
+    useEffect(() => {
+        if (cart && cart.region && !viewCartEventSent) {
+            sendGaEvent('view_cart', createViewCartPayload(cart as Cart))
+            setViewCartEventSent(true)
+        }
+    }, [cart, viewCartEventSent])
 
     const dispatch = useAppDispatch();
     const updateQuantity = async (lineItemId: string) => {

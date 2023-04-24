@@ -25,7 +25,7 @@ export default function ParticipantSlugEntity({participant, products}: Participa
     </div>
         {products && products.length !== 0 && <div className="mt-10 mb-10">{participant.name} is performing at the below shows.</div>}
         <div className={"mt-8"}>
-            <EventList products={products}/>
+            <EventList id={"comic-event-list"} name={`${participant.name} Event List`} products={products}/>
         </div>
     </>
 }

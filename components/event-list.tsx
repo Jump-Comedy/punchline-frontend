@@ -7,12 +7,15 @@ import {isProductInStock} from "../utils/cart";
 import {Product} from "../models/models";
 import {CityName} from "./city-name";
 import Image from "next/image";
+import {createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
 
 type EventListProps = {
     products: Product[]
     showPast?: boolean
+    id?: string
+    name?: string
 }
-export function EventList({products, showPast = false}: EventListProps) {
+export function EventList({products, showPast = false, id, name}: EventListProps) {
 
     const consolidatedShowtimes = (product: Product) => {
         const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
@@ -40,7 +43,7 @@ export function EventList({products, showPast = false}: EventListProps) {
                 </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">
                     <h3 className="text-sm font-medium text-gray-900">
-                        <a href={`/store/events/view/${product.id}`}>
+                        <a href={`/store/events/view/${product.id}`} onClick={e => sendGaEvent('select_item', createSelectItemPayload(product, id, name))}>
                             <span aria-hidden="true" className="absolute inset-0" />
                             {product.title}
                         </a>

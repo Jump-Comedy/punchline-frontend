@@ -25,7 +25,7 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
             </div>
         </div>
         <div className={"mt-8"}>
-            <EventListWithTabs products={products}/>
+            <EventListWithTabs id={"venue-event-list"} name={`${venue.name} Event List`} products={products}/>
         </div>
     </>
 }

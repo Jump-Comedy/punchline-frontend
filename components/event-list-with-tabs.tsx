@@ -4,8 +4,10 @@ import {EventList} from "./event-list";
 
 type EventListProps = {
     products: Product[]
+    id?: string
+    name?: string
 }
-export function EventListWithTabs({products}: EventListProps) {
+export function EventListWithTabs({products, id, name}: EventListProps) {
     const [showUpcoming, setShowUpcoming] = useState(true)
 
         return <div>
@@ -13,7 +15,7 @@ export function EventListWithTabs({products}: EventListProps) {
             <a className={`tab tab-lg tab-bordered ${showUpcoming ? 'tab-active' : ''}`} onClick={e => setShowUpcoming(true)}>Upcoming</a>
             <a className={`tab tab-lg tab-bordered ${showUpcoming ? '' : 'tab-active'}`} onClick={e => setShowUpcoming(false)}>Past</a>
         </div>
-            {showUpcoming && <EventList showPast={false} products={products}/>}
-            {!showUpcoming && <EventList showPast={true} products={products}/>}
+            {showUpcoming && <EventList id={id} showPast={false} products={products}/>}
+            {!showUpcoming && <EventList name={name} showPast={true} products={products}/>}
     </div>
 }
