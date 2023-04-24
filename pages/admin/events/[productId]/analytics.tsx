@@ -7,12 +7,25 @@ import {useRouter} from "next/router";
 import {GoogleAnalyticsTable} from "../../../../components/google-analytics-table";
 import Link from "next/link";
 import Head from "next/head";
+import {ROLE_ADMIN, useAdminUser} from "../../../../hooks/admin-user";
+
+export const gtmVirtualPageView = (rest: any) => {
+    // @ts-ignore
+    console.log("before....", window.dataLayer)
+    // @ts-ignore
+    window.dataLayer?.push({
+        event: "ZararEventSecondary",
+        ...rest,
+    });
+    console.log("after....")
+};
 
 const Page: NextPageWithLayout = () => {
     const [getProductReferrers] = useLazyGetProductReferrersQuery()
     const router = useRouter()
     const {productId} = router.query
     const [data, setData] = useState()
+    const {hasRole} = useAdminUser()
 
     useEffect(() => {
         if (!productId) return
@@ -22,6 +35,9 @@ const Page: NextPageWithLayout = () => {
         }
         load()
     }, [productId])
+    const me = () => {
+        gtmVirtualPageView({zararParam: {abc: 'def',  def: 'ghi'}})
+    }
     if (!data) return <div>Loading...</div>
     return <>
         <Head>
@@ -33,6 +49,7 @@ const Page: NextPageWithLayout = () => {
                 <li>Analytics</li>
             </ul>
         </div>
+        {hasRole(ROLE_ADMIN) && <button className={"btn"} onClick={me}>test button</button>}
         <div className={"bg-gray-100 p-3 mb-6"}>Information on this page is updated approximately daily.</div>
         <h2 className={"text-2xl pb-8"}>Traffic Sources for Event Page (Last 30 days)</h2>
         <GoogleAnalyticsTable data={data}/>
