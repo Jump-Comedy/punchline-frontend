@@ -20,6 +20,7 @@ import Head from "next/head";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import Link from "next/link";
 import {formatDate} from "../../../../utils/date";
+import dayjs from "dayjs";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -67,7 +68,7 @@ const Page: NextPageWithLayout = () => {
                 participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),
                 headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant)
 
-            }}),
+            }}).sort( (a, b) => dayjs(a.startDateTimeDate).isAfter(b.startDateTimeDate) ? 1 : -1),
         }
     }
 

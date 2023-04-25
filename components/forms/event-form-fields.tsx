@@ -194,14 +194,14 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
-                    props.values.shows.unshift(emptyShow);
+                    props.values.shows.push(emptyShow);
                     setRender(r => r+1)
                 }}>Add Another Showtime</a>
             </div>
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
                 <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md  overflow-hidden"}>
-                    <h2 className={"text-2xl p-2 bg-accent text-center"}>Show {props.values.shows.length - i}</h2>
+                    <h2 className={"text-2xl p-2 bg-accent text-center"}>Show {i + 1}</h2>
 
                     <div key={i} className={"p-6"}>
                         <div className="mb-3">
