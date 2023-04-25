@@ -28,6 +28,7 @@ import {BeatLoader} from "react-spinners";
 import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
 import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
+import Head from "next/head";
 
 const stripePromise = loadStripeByRegion()
 const Page: NextPageWithLayout = () => {
@@ -160,12 +161,16 @@ const Page: NextPageWithLayout = () => {
             setLoadingPaymentSection(false)
         })
     }
+    const head = <Head>
+        <title>Cart - My Comedy Tickets</title>
+    </Head>
 
     if (!cart || cart.items?.length === 0) {
-        return <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-            The cart is empty. <Link href={"/store/events/list"}>View events.</Link></div>
+        return <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">{head}
+            The cart is empty. <Link className={"link"} href={"/store/events/list"}>Check out other shows</Link>.</div>
     }
     return <div className="bg-gray-50">
+        {head}
         <ToastContainer />
         <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
             <h2 className="sr-only">Checkout</h2>
