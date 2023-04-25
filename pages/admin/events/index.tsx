@@ -1,9 +1,11 @@
-import {useDeleteProductMutation, useLazyGetProductsToManageQuery} from "../../../store/apiSlice";
+import {
+    useCloneEventMutation,
+    useDeleteProductMutation,
+    useLazyGetProductsToManageQuery
+} from "../../../store/apiSlice";
 import Link from "next/link";
-import {useRouter} from "next/router";
-import {toShowtime} from "../../../utils/date";
 import {useAppDispatch} from "../../../store/store";
-import {addSuccess} from "../../../store/messages-slice";
+import {addError, addSuccess} from "../../../store/messages-slice";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import {NextPageWithLayout} from "../../_app";
@@ -12,11 +14,15 @@ import Head from "next/head";
 import Image from "next/image";
 import {ManageProductsListMobile} from "../../../components/manage-products-list-mobile";
 import {Product} from "../../../models/models";
+import {toast, ToastContainer} from "react-toastify";
+import {toastOptions} from "../../../utils/toast-options";
 
 const Page: NextPageWithLayout = () => {
 
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
+    const [render, setRender] = useState(0)
+
 
     useEffect(() => {
         const load = async () => {
@@ -24,11 +30,11 @@ const Page: NextPageWithLayout = () => {
             setProducts(products.data as Product[])
         }
         load()
-    }, [getProducts])
+    }, [getProducts, render])
 
     const [deleteProduct] = useDeleteProductMutation();
-    const router = useRouter()
     const dispatch = useAppDispatch()
+    const [cloneEvent] = useCloneEventMutation()
 
     const deleteProductHandler = async (e: any, id: string) => {
         e.preventDefault()
@@ -36,12 +42,25 @@ const Page: NextPageWithLayout = () => {
         dispatch(addSuccess("Product deleted"))
     }
 
+    const cloneProductHandler = async (e: any, productId: string) => {
+        e.preventDefault()
+        try {
+            await cloneEvent(productId).unwrap()
+            toast.success('Event cloned', toastOptions);
+            setRender(r => r + 1)
+        } catch (e: any) {
+            dispatch(addError(e.data.error))
+            window.scrollTo(0, 0)
+        }
+    }
+
     return <>
         <Head>
             <title>Manage Events</title>
         </Head>
         {<Link className={"float-right mb-6 btn btn-accent"} href={`/admin/events/create`}>Create Event</Link>}
-        <div className={"md:hidden"}><ManageProductsListMobile products={products} deleteProductHandler={deleteProductHandler}/></div>
+        <div className={"md:hidden"}><ManageProductsListMobile products={products} cloneProductHandler={cloneProductHandler} deleteProductHandler={deleteProductHandler}/></div>
+        <ToastContainer/>
         <div className="hidden md:block overflow-x-auto w-full">
             <table className="table w-full">
                 <thead>
@@ -50,6 +69,7 @@ const Page: NextPageWithLayout = () => {
                     <th>Name</th>
                     <th>Orders</th>
                     <th>Analytics</th>
+                    <th>Clone</th>
                     <th>Promo Codes</th>
                     <th>Send Email</th>
                     <th>Scan Tickets</th>
@@ -76,6 +96,9 @@ const Page: NextPageWithLayout = () => {
                     </td>
                     <td>
                         <Link className={"btn-link"} href={`/admin/events/${p.id}/analytics`}>Analytics</Link>
+                    </td>
+                    <td>
+                        <Link href={"#"} className={"btn-link"} onClick={e => cloneProductHandler(e, p.id)}>Clone</Link>
                     </td>
                     <td>
                         <Link className={"btn-link"} href={`/admin/events/${p.id}/discounts`}>Promo Codes</Link>
