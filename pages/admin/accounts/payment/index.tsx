@@ -124,7 +124,7 @@ const Page: NextPageWithLayout = () => {
 
                     <div className="card w-96 bg-base-300 shadow-xl">
                         <div className="card-body justify-center">
-                            <button className={"btn btn-primary"} onClick={() => setAccountId(account.id)}>Add Another Stripe Account</button>
+                            <button className={"btn btn-primary"} onClick={() => setAccountId(account.id)}>Add Stripe Account</button>
                         </div>
                     </div>
 
