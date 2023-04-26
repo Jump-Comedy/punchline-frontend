@@ -260,7 +260,7 @@ const Page: NextPageWithLayout = () => {
                                     className="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                 />
                                 {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`} className="btn-link">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/login/customer`} className="btn-link">
                                         or Sign In
                                     </Link></div>}
                             </div>

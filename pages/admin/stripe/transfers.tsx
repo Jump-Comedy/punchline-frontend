@@ -56,7 +56,7 @@ const Page: NextPageWithLayout = () => {
         <PaymentTabs activeId={"payment-history"}/>
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">
-                <Formik initialValues={{}}
+                {paymentAccountOptions && paymentAccountOptions.length !== 0 ? <Formik initialValues={{}}
                         onSubmit={() => undefined}>{props =><Form><SelectInput label="Select an Account" className="select select-bordered"
                              name="paymentDestinationId" optionDisplayField="name"
                              onChange={ (e: any) => {
@@ -64,7 +64,7 @@ const Page: NextPageWithLayout = () => {
                                  paginate({offset}, {paymentDestinationId: e.target.value})
                              }}
                              optionValueField="id" defaultDisplay="Select an Account"
-                             options={paymentAccountOptions}/></Form>}</Formik>
+                             options={paymentAccountOptions}/></Form>}</Formik> : <div>No payment accounts setup.</div>}
             </div>
         </div>
         {result.isLoading && <BeatLoader color="#c41141"/>}

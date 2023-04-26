@@ -7,7 +7,7 @@ import {
     useGetAccountsQuery,
     useGetCurrenciesQuery,
     useGetProductCategoriesForUserQuery,
-    useGetVenueArrangementsQuery
+    useGetVenueArrangementsQuery, useInviteParticipantMutation
 } from "../../store/apiSlice";
 import {FileInput} from "./file-input";
 import {Form, Formik, FormikProps} from "formik";
@@ -25,6 +25,8 @@ import {imageWidthAndHeight} from "../../utils/image-dimensions";
 import {scrollToTop} from "../../utils/scroll-to-top";
 import {AppDispatch} from "../../store/store";
 import Medusa from "@medusajs/medusa-js";
+import {toast, ToastContainer} from "react-toastify";
+import {toastOptions} from "../../utils/toast-options";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -53,6 +55,8 @@ export type EventValues = {
     status: string
     productCategoryId: string
     accountId: string
+    participantName: string
+    participantEmail: string
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
@@ -92,7 +96,31 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
     const {data: accounts = []} = useGetAccountsQuery()
+    const [inviteParticipant] = useInviteParticipantMutation()
     const [render, setRender] = useState(0)
+    const [showNewParticipantModal, setShowNewParticipantModal] = useState(false)
+    const [newParticipantType, setNewParticipantType] = useState<string>()
+    const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
+
+    const createParticipant = async (values: EventValues) => {
+        let participant
+        try {
+            participant = await inviteParticipant({
+                participantName: values.participantName,
+                participantEmail: values.participantEmail
+            }).unwrap()
+            toast.success(`Added comic`, toastOptions);
+        } catch (e: any) {
+            toast.warning(`Could not add comic.`, toastOptions);
+            return;
+        }
+        if (newParticipantType === "headliner") {
+            values.shows[newParticipantShowIndex].headliners.push({name: values.participantName, id: participant.id} as Participant)
+        } else if (newParticipantType === "comic") {
+            values.shows[newParticipantShowIndex].participants.push({name: values.participantName, id: participant.id} as Participant)
+        }
+        setShowNewParticipantModal(false)
+    }
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
     const [accountId, setAccountId] = useState<string>("");
@@ -229,11 +257,21 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner</div>
-                            <DropdownMultipleCombobox key={Math.random()} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
+                            <DropdownMultipleCombobox key={Math.random()} onCreateOption={e => {
+                                setNewParticipantType("headliner")
+                                setShowNewParticipantModal(true)
+                                setNewParticipantShowIndex(i)
+                                props.values.participantName = e
+                            }} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
                         </div>
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics</div>
-                            <DropdownMultipleCombobox key={Math.random()} onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
+                            <DropdownMultipleCombobox key={Math.random()} onCreateOption={e => {
+                                setNewParticipantType("comic")
+                                setShowNewParticipantModal(true)
+                                setNewParticipantShowIndex(i)
+                                props.values.participantName = e
+                            }}  onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
                         </div>
                         <a className="align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
@@ -249,5 +287,30 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className="my-3">
                 <button className="btn btn-primary w-full md:w-auto" type="submit">{submitButtonText}</button>
             </div>
+            <div className={`modal ${showNewParticipantModal ? 'modal-open' : ''}`}>
+                <div className="modal-box">
+                    <h3 className="font-bold text-lg">Create Comic</h3>
+                    <div className="py-4">
+                        <div className="mb-3">
+                            <div className="form-control w-full max-w-xl">
+                                <TextInput label="Comic Name" name="participantName" type="text"
+                                           className="input input-bordered w-full"/>
+                            </div>
+                        </div>
+                        <div className="mb-3">
+                            <div className="form-control w-full max-w-xl">
+                                <TextInput label="Comic Email" name="participantEmail" type="text"
+                                           className="input input-bordered w-full"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div className={"pb-3 text-gray-500"}>We'll email the comic and invite them to setup a profile.</div>
+                    <div className="modal-action">
+                        <button type={"button"} className="btn btn-ghost" onClick={e => setShowNewParticipantModal(false)}>Cancel</button>
+                        <button type={"button"} className={"btn btn-primary"} onClick={e => createParticipant(props.values)}>Create</button>
+                    </div>
+                </div>
+            </div>
+            <ToastContainer/>
         </Form>}</Formik>
 }

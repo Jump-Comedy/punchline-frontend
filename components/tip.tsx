@@ -1,4 +1,4 @@
-import {ParticipantUser} from "../models/models";
+import {Participant, ParticipantUser} from "../models/models";
 import {PaymentIntent} from "@stripe/stripe-js";
 import {useState} from "react";
 import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
@@ -6,9 +6,10 @@ import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
 import Image from "next/image";
 import {loadStripeByRegion} from "../utils/load-stripe";
+import {isParticipantUser} from "../guards/isParticipantUser";
 
 type TipProps = {
-    participantUser: ParticipantUser
+    participant: Participant
 }
 
 type TipOption = {
@@ -22,7 +23,7 @@ const tipOptions: TipOption[] = [
 ]
 const stripePromise = loadStripeByRegion()
 const unitCost = 5
-export default function Tip({participantUser}: TipProps) {
+export default function Tip({participant}: TipProps) {
     const [clientSecret, setClientSecret] = useState("");
     const [paymentIntentId, setPaymentIntentId] = useState("")
     const [name, setName] = useState("");
@@ -39,7 +40,7 @@ export default function Tip({participantUser}: TipProps) {
 
     const createPaymentIntent = async () => {
         const paymentIntent = await createTipPaymentIntent({
-            slug: participantUser.slug,
+            slug: participant.slug,
             unitCount,
             name,
             note
@@ -65,11 +66,11 @@ export default function Tip({participantUser}: TipProps) {
     return <>
         <div className="flex gap-4 flex-col">
             <div className="flex gap-2">
-                {!showSuccessMessage && <div className={"text-black text-3xl"}>Buy {participantUser.name} a drink</div>}
+                {!showSuccessMessage && <div className={"text-black text-3xl"}>Buy {participant.name} a drink</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <span>Thank you for supporting {participantUser.name}.</span>
+                        <span>Thank you for supporting {participant.name}.</span>
                     </div>
                 </div>}
             </div>
@@ -100,11 +101,13 @@ export default function Tip({participantUser}: TipProps) {
                 <textarea  onChange={e => setNote(e.target.value)}  placeholder={"Say something nice (optional)"} className="textarea-md input input-bordered grow h-32" />
             </div>
             <div className="flex gap-4">
-            <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-primary">Support ${amount}</button>
+                {isParticipantUser(participant) ? <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-primary">Support ${amount}</button> : <div className={"grid-cols-1 w-full"}><button className={"w-full btn btn-disabled"}>Support ${amount}</button>
+                <div className={"py-2 text-gray-500 text-center"}>Comic hasn't setup their account.</div>
+                </div>}
             </div>
         </div>
         {clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
-            <TipCheckoutForm participant={participantUser} showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
+            <TipCheckoutForm participant={participant} showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
         </Elements>}
     </>
 }

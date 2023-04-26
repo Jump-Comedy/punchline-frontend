@@ -3,7 +3,7 @@ import {CardElement, useElements, useStripe} from "@stripe/react-stripe-js";
 import {useCancelTipPaymentIntentMutation} from "../store/apiSlice";
 import {PaymentIntent, StripeCardElement} from "@stripe/stripe-js";
 import {BeatLoader} from "react-spinners";
-import {ParticipantUser} from "../models/models";
+import {Participant} from "../models/models";
 import Image from "next/image";
 
 type TipCheckoutForm = {
@@ -12,7 +12,7 @@ type TipCheckoutForm = {
     clientSecret: string,
     resetClientSecret: () => void
     showSuccess: (paymentIntent: PaymentIntent) => void
-    participant: ParticipantUser
+    participant: Participant
 }
 export default function TipCheckoutForm({participant, clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
     const stripe = useStripe();
