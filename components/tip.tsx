@@ -102,7 +102,7 @@ export default function Tip({participant}: TipProps) {
             </div>
             <div className="flex gap-4">
                 {isParticipantUser(participant) ? <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-primary">Support ${amount}</button> : <div className={"grid-cols-1 w-full"}><button className={"w-full btn btn-disabled"}>Support ${amount}</button>
-                <div className={"py-2 text-gray-500 text-center"}>Comic hasn't setup their account.</div>
+                <div className={"py-2 text-gray-500 text-center"}>Comic has not setup their account.</div>
                 </div>}
             </div>
         </div>
