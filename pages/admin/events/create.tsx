@@ -27,7 +27,9 @@ const initialValues: EventValues = {
     serviceFeeValue: 0,
     status: "draft",
     accountId: '',
-    productCategoryId: ''
+    productCategoryId: '',
+    participantName: '',
+    participantEmail: ''
 }
 
 const Page: NextPageWithLayout = () => {

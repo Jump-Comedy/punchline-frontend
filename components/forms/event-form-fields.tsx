@@ -304,7 +304,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             </div>
                         </div>
                     </div>
-                    <div className={"pb-3 text-gray-500"}>We'll email the comic and invite them to setup a profile.</div>
+                    <div className={"pb-3 text-gray-500"}>We will email the comic and invite them to setup a profile.</div>
                     <div className="modal-action">
                         <button type={"button"} className="btn btn-ghost" onClick={e => setShowNewParticipantModal(false)}>Cancel</button>
                         <button type={"button"} className={"btn btn-primary"} onClick={e => createParticipant(props.values)}>Create</button>
