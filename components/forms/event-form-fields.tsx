@@ -7,7 +7,9 @@ import {
     useGetAccountsQuery,
     useGetCurrenciesQuery,
     useGetProductCategoriesForUserQuery,
-    useGetVenueArrangementsQuery, useInviteParticipantMutation
+    useGetVenueArrangementsQuery,
+    useInviteParticipantMutation,
+    useLazyGetParticipantsQuery
 } from "../../store/apiSlice";
 import {FileInput} from "./file-input";
 import {Form, Formik, FormikProps} from "formik";
@@ -95,9 +97,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
+    const [getParticipants] = useLazyGetParticipantsQuery()
     const {data: accounts = []} = useGetAccountsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
+    const [participants, setParticipants] = useState<Participant[]>([])
     const [render, setRender] = useState(0)
+    const [loadParticipants, setLoadParticipants] = useState(0)
     const [showNewParticipantModal, setShowNewParticipantModal] = useState(false)
     const [newParticipantType, setNewParticipantType] = useState<string>()
     const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
@@ -120,6 +125,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             values.shows[newParticipantShowIndex].participants.push({name: values.participantName, id: participant.id} as Participant)
         }
         setShowNewParticipantModal(false)
+        setLoadParticipants(p => p+1)
     }
 
     const [venueArrangementId, setVenueArrangementId] = useState<string>();
@@ -134,6 +140,14 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         }
 
     }, [venueArrangements, currencies, venueArrangementId, accountId, initialValues])
+
+    useEffect(() => {
+        if (!getParticipants) return
+        const load = async () => {
+            setParticipants( (await getParticipants()).data as Participant[])
+        }
+        load()
+    }, [getParticipants, loadParticipants])
 
     const dateTimeChanged = (date: Date, props: FormikProps<EventValues>, index: number) => {
         props.setFieldValue(`shows[${index}].startDateTimeDate`, date)
@@ -257,7 +271,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner</div>
-                            <DropdownMultipleCombobox key={Math.random()} onCreateOption={e => {
+                            <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
                                 setNewParticipantType("headliner")
                                 setShowNewParticipantModal(true)
                                 setNewParticipantShowIndex(i)
@@ -266,7 +280,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics</div>
-                            <DropdownMultipleCombobox key={Math.random()} onCreateOption={e => {
+                            <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
                                 setNewParticipantType("comic")
                                 setShowNewParticipantModal(true)
                                 setNewParticipantShowIndex(i)
