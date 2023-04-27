@@ -7,7 +7,9 @@ type VenueProps = {
     venue: Venue
 }
 export function Venue({venue}: VenueProps) {
-    return  <div className="flex flex-wrap bg-gray-100 p-4">
+    return  <div className={"grid-cols-1"}>
+        <Link className={"btn btn-secondary w-full mb-2"} href={`/${venue.slug}`}>See more events at {venue.name}</Link>
+        <div className="flex flex-wrap bg-gray-100 p-4">
         <div className={"basis-1/2"}>
             <h2 className="card-title">{venue.name}</h2>
             <div className={"mb-2"}><VenueAddress venue={venue}/></div>
@@ -19,5 +21,6 @@ export function Venue({venue}: VenueProps) {
             </div>
         </div>
         <div className={"basis-1/2"}><img src={venue.picture} alt={venue.name} className={"object-fill"} /></div>
+    </div>
     </div>
 }
