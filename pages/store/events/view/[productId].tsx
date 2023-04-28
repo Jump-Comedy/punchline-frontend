@@ -48,6 +48,8 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
     const quantityRef = useRef<HTMLInputElement>(null)
     const [product, setProduct] = useState<Product>(pagePropProduct)
     const [getProductDetail] = useLazyGetProductDetailQuery()
+    const [loadingAddToCart, setLoadingAddToCart] = useState(false)
+    const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
 
     const dispatch = useAppDispatch();
 
@@ -83,6 +85,11 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
         setShowAddToBag(hasInventory !== undefined)
     }, [])
     const addToCart = async (action: string) => {
+        if (action === "checkout") {
+            setLoadingAddToCartAndCheckout(true)
+        } else {
+            setLoadingAddToCart(true)
+        }
         const lineItem = {
             variant_id: selectedVariantId,
             quantity: selectedQuantity
@@ -98,6 +105,8 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
                 toast.success('Tickets added to cart!', toastOptions)
             }
         }
+        setLoadingAddToCart(false)
+        setLoadingAddToCartAndCheckout(false)
     }
 
     useEffect( () => {
@@ -219,8 +228,8 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
                                        className="mt-1 block w-24 pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md" />}
                             </div>
                             <div className="mt-10">
-                                {showAddToBag && <button onClick={() => addToCart('checkout')} className="mb-3 btn btn-primary btn-block" type={"button"}>Add to Cart & Checkout</button>}
-                                {showAddToBag && <button onClick={() => addToCart('shop')} className="btn bg-gray-400 btn-block" type={"button"}>Add to Cart & Continue Shopping</button>}
+                                {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
+                                {showAddToBag && <button onClick={() => addToCart('shop')} disabled={loadingAddToCart} className="btn bg-gray-400 btn-block" type={"button"}>{loadingAddToCart ? <>Adding to cart</> : <>Add to Cart & Continue Shopping</>}</button>}
 
                                 {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
 
