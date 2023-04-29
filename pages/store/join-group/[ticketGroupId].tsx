@@ -95,7 +95,7 @@ const Page: NextPageWithLayout = () => {
                 </div>
             </Form>}
         </Formik></div>}
-        {joinedSuccessfully && <div>You've successfully joined the party!</div>}
+        {joinedSuccessfully && <div>You have successfully joined the party!</div>}
     </>
 }
 export default Page
