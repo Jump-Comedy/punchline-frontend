@@ -48,7 +48,7 @@ export interface Currency {
 
 export interface Ticket {
     id: string;
-    variant: ProductVariant;
+    productVariant: ProductVariant;
     order: Order
     status: string;
 }
@@ -208,4 +208,9 @@ export type ProductCategory = {
     id: string
     name: string
     handle: string
+}
+
+export type TicketGroup = {
+    id: string
+    tickets: Ticket[]
 }
