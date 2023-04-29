@@ -68,7 +68,8 @@ const Page: NextPageWithLayout = () => {
             twitterProfile: venue.twitterProfile,
             instagramProfile: venue.instagramProfile,
             tiktokProfile: venue.tiktokProfile,
-            timezone: venue.timezone
+            timezone: venue.timezone,
+            ticketStrategy: venue.ticketStrategy
         }
     }
     if (!initialValues) return <>Loading...</>

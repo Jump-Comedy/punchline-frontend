@@ -23,6 +23,7 @@ export type VenueValues = {
     twitterProfile: string
     tiktokProfile: string
     picture: string
+    ticketStrategy: string
 }
 type VenueFormFieldsProps = {
     onSubmit: (a: VenueValues) => void
@@ -50,6 +51,20 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
                     <TextInput label="Venue Name" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
+                </div>
+            </div>
+            <div className="mb-6">
+                <div className="form-control w-full max-w-xs">
+                    <SelectInput
+                        label={"Allow Groups?"}
+                        className="select select-bordered"
+                        name={`ticketStrategy`} optionDisplayField="name"
+                        optionValueField="id"
+                        options={[
+                            {id: null, name: "Disable Ticket Grouping"},
+                        {id: "allow-groups", name: "Enable Ticket Grouping"}
+
+                    ]}/>
                 </div>
             </div>
             <div className="mb-6">

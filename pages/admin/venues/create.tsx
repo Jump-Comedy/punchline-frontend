@@ -25,7 +25,8 @@ const initialValues: VenueValues = {
     twitterProfile: '',
     tiktokProfile: '',
     picture: '',
-    timezone: ''
+    timezone: '',
+    ticketStrategy: ''
 }
 const Page: NextPageWithLayout = () => {
 

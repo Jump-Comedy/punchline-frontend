@@ -38,7 +38,8 @@ export interface Venue {
     twitterProfile: string
     tiktokProfile: string
     picture: string
-    notificationSubscriptions: VenueNotificationSubscription[]
+    notificationSubscriptions: VenueNotificationSubscription[],
+    ticketStrategy: string
 
 }
 
