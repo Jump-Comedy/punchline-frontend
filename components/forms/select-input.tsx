@@ -9,7 +9,11 @@ export const SelectInput = ({ label, textarea, options, defaultDisplay, optionDi
         <select  {...field} {...props}>
         {defaultDisplay && <option>{defaultDisplay}</option>}
             {options.map((o: any) => <option key={optionValueField ? o[optionValueField] : o}
-                                                       value={optionValueField ? o[optionValueField] : o}>{optionDisplayField ? o[optionDisplayField] : o}</option>)}
+                                                       value={optionValueField ? o[optionValueField] : o}>
+                {optionDisplayField && typeof optionDisplayField === "string" && o[optionDisplayField]}
+                {optionDisplayField && typeof optionDisplayField === "function" && optionDisplayField(o)}
+                {!optionDisplayField && o}
+            </option>)}
         </select>
     </>
 };

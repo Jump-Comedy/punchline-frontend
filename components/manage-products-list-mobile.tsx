@@ -26,6 +26,7 @@ export function ManageProductsListMobile({products, deleteProductHandler, cloneP
                         <label tabIndex={0} className="btn m-1 w-full">More</label>
                         <ul tabIndex={0} className="dropdown-content menu p-2 shadow bg-base-200 rounded-box w-48 gap-1">
                             <li><Link className={"btn text-white"} href={`/admin/events/${p.id}/orders`}>Orders</Link></li>
+                            <li><Link className={"btn text-white"} href={`/admin/events/${p.id}/tickets`}>Tickets</Link></li>
                             <li><Link className={"btn text-white"} href={`/admin/events/${p.id}/analytics`}>Analytics</Link></li>
                             <li><Link href={"#"} className={"btn text-white"} onClick={e => cloneProductHandler(e, p.id)}>Clone</Link></li>
                             <li><Link className={"btn text-white"} href={`/admin/events/${p.id}/discounts`}>Promo Codes</Link></li>
