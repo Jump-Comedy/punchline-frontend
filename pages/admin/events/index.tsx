@@ -68,6 +68,7 @@ const Page: NextPageWithLayout = () => {
                     <th></th>
                     <th>Name</th>
                     <th>Orders</th>
+                    <th>Tickets</th>
                     <th>Analytics</th>
                     <th>Clone</th>
                     <th>Promo Codes</th>
