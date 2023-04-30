@@ -68,10 +68,11 @@ const Page: NextPageWithLayout = () => {
                          options={product?.variants}/></Formik>
             </div>
         </div>
+        {tickets && tickets.length !== 0 && <div className={"badge badge-lg badge-accent"}>Total Tickets Sold: {tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)}</div>}
         {tickets && tickets.length !== 0 && <table className={"table table-compact"}>
             {tickets.map( (t: any) => (<tr key={t[0]}>
                 <td>
-                    <div className={"text-xl py-4"}>Tickets: {t[1].length}, Order: {[...new Set(t[1].map((t: any) => t.order.display_id))].join(", ")}</div>
+                    {t[0] !== "ungrouped" && <div className={"text-xl py-4"}>Tickets: {t[1].length}, Order: {[...new Set(t[1].map((t: any) => t.order.display_id))].join(", ")}</div>}
                     <div>
                         <table className={"table table-zebra table-compact"}>
                             <thead>
