@@ -13,7 +13,8 @@ import Image from "next/image";
 
 const navigation = {
     pages: [
-        { name: 'Events', href: '/store/events/list' },
+        { name: 'Events', href: '/' },
+        { name: 'Clubs', href: '/clubs' },
         { name: 'About', href: '/store/about' },
         { name: 'Support', href: '/store/support' },
         { name: 'Industry Sign Up', href: '/signup' }
