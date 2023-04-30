@@ -229,13 +229,13 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
                             </div>
                             <div className="mt-10">
                                 {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
-                                {showAddToBag && <button onClick={() => addToCart('shop')} disabled={loadingAddToCart} className="btn bg-gray-400 btn-block" type={"button"}>{loadingAddToCart ? <>Adding to cart</> : <>Add to Cart & Continue Shopping</>}</button>}
+                                {showAddToBag && <button onClick={() => addToCart('shop')} disabled={loadingAddToCart} className="btn btn-primary btn-block" type={"button"}>{loadingAddToCart ? <>Adding to cart</> : <>Add to Cart & Continue Shopping</>}</button>}
 
                                 {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
 
                             </div>
                         </form>
-                        <div className="mt-10">
+                        <div className="mt-8">
                             <Venue venue={product.venueArrangement.venue}/>
                         </div>
                         <div className="mt-10">
