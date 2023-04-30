@@ -305,7 +305,8 @@ export const apiSlice = createApi({
                 body: {
                     type: 'refund',
                     refund_amount: payload.refundAmount,
-                    claim_items: payload.claimItems
+                    claim_items: payload.claimItems,
+                    metadata: payload.metadata
                 }
             }),
         }),

@@ -20,6 +20,7 @@ type RefundItem = {
     quantityToRefund: number
 }
 
+
 const Page: NextPageWithLayout = () => {
 
     const router = useRouter()
@@ -31,6 +32,10 @@ const Page: NextPageWithLayout = () => {
     const [refundAmount, setRefundAmount] = useState(0)
     const [refundItems, setRefundItems] = useState<RefundItem[]>([])
     const dispatch = useAppDispatch()
+
+    const calculateSingleItemRefundAmount = (ri: RefundItem) => {
+        return Math.min(ri.item.refundable ? ri.item.refundable : 0, ri.item.unit_price * ri.quantityToRefund + unitTax(ri.item, order as Order) * ri.quantityToRefund)
+    }
 
     const unitTax = (item: LineItem, order: Order) => {
         return ((item.unit_price/(order.subtotal + order?.shipping_total)) * (order.tax_total !== null ? order.tax_total : 0))
@@ -46,8 +51,10 @@ const Page: NextPageWithLayout = () => {
             quantity: ri.quantityToRefund,
             item_id: ri.item.id,
         }} )
+        const products = refundItems.map(ri => ({amount: calculateSingleItemRefundAmount(ri), productId: ri.item.variant.product_id}))
+        const metadata = {products}
         try {
-            await refundOrderItems({orderId, claimItems, refundAmount}).unwrap()
+            await refundOrderItems({orderId, claimItems, refundAmount, metadata}).unwrap()
             await returnOrderItems({orderId, returnItems}).unwrap()
             router.push(`/admin/analytics/orders/${order?.id}`).then(() => {
                 dispatch(addSuccess("Refund successfully processed."))
@@ -67,7 +74,7 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
-        const totals = refundItems.map(ri => Math.min(ri.item.refundable ? ri.item.refundable : 0, ri.item.unit_price * ri.quantityToRefund + unitTax(ri.item, order as Order) * ri.quantityToRefund))
+        const totals = refundItems.map(calculateSingleItemRefundAmount)
         const sum = totals.reduce((partialSum, a) => partialSum + a, 0);
         setRefundAmount(sum)
     }, [refundItems, order])
