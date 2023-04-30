@@ -14,6 +14,7 @@ import {useAppDispatch} from "../../../../../store/store";
 import Link from "next/link";
 import {formatAmount} from "../../../../../utils/price";
 import {isOrder} from "../../../../../guards/isOrder";
+import {Message} from "../../../../../components/message";
 
 type RefundItem = {
     item: LineItem
@@ -30,6 +31,7 @@ const Page: NextPageWithLayout = () => {
     const [returnOrderItems] = useReturnOrderItemsMutation()
     const [refundAmount, setRefundAmount] = useState(0)
     const [refundItems, setRefundItems] = useState<RefundItem[]>([])
+    const [isRefundAllowed, setIsRefundAllowed] = useState(true)
     const dispatch = useAppDispatch()
 
     const unitTax = (item: LineItem, order: Order) => {
@@ -84,6 +86,12 @@ const Page: NextPageWithLayout = () => {
             load()
         }
     }, [orderId, getOrder])
+
+    useEffect(() => {
+        if (!order) return
+        const isMultiProductOrder = [...new Set(order.items.map(i => i.variant.product_id))].length !== 1
+        setIsRefundAllowed(!isMultiProductOrder)
+    }, [order])
     if (order === undefined) return <></>;
     return <>
         <Head>
@@ -128,7 +136,9 @@ const Page: NextPageWithLayout = () => {
                 </tbody>
             </table>
         </div>
-        {refundAmount !== 0 && <button onClick={e => refund()} className={"btn btn-primary"}>Refund {formatAmount(order?.currency_code, refundAmount)} </button>}
+        {isRefundAllowed && refundAmount !== 0 && <button onClick={e => refund()} className={"btn btn-primary"}>Refund {formatAmount(order?.currency_code, refundAmount)} </button>}
+        {!isRefundAllowed && <Message message={"Refunds are not supported for multi-event purchases at this time"} type={"error"}/>}
+
     </>
 }
 
