@@ -13,6 +13,7 @@ import {getVariantDisplayTitle} from "../../../components/variant-info";
 import {TicketGroup} from "../../../models/models";
 import {addError} from "../../../store/messages-slice";
 import {useAppDispatch} from "../../../store/store";
+import {scrollToTop} from "../../../utils/scroll-to-top";
 
 export type JoinTicketGroupValues = {
     email: string
@@ -73,6 +74,7 @@ const Page: NextPageWithLayout = () => {
                 await joinTicketGroup(values).unwrap()
                 setJoinedSuccessfully(true)
             } catch (e: any) {
+                scrollToTop()
                 dispatch(addError(e.data.error))
             }
         }
