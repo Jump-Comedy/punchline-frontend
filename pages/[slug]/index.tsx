@@ -11,6 +11,8 @@ import ParticipantSlugEntity from "../../components/participant-slug-entity";
 import {isProductCategory} from "../../guards/isProductCategory";
 import VenueSlugEntity from "../../components/venue-slug-entity";
 import {EventListWithTabs} from "../../components/event-list-with-tabs";
+import {isCity} from "../../guards/isCity";
+import CitySlugEntity from "../../components/city-slug-entity";
 
 const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venue, products: Product[]}> = (props) => {
 
@@ -20,6 +22,7 @@ const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venu
         </Head>
         {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
         {isVenue(props.slugEntity) && <VenueSlugEntity products={props.products} venue={props.slugEntity}/>}
+        {isCity(props.slugEntity) && <CitySlugEntity products={props.products} city={props.slugEntity}/>}
         {isProductCategory(props.slugEntity) && <EventListWithTabs id={"category-event-list"} name={`${props.slugEntity.name} Event List`} products={props.products}/>}
     </>
 }
