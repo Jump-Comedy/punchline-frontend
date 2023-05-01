@@ -4,7 +4,7 @@ import {BellIcon, CalendarIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/out
 import Messages from "../messages";
 import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";

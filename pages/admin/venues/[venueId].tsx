@@ -8,15 +8,15 @@ import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
 import {scrollToTop} from "../../../utils/scroll-to-top";
 import {VenueFormFields, VenueValues} from "../../../components/forms/venue-form-fields";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import {isVenue} from "../../../guards/isVenue";
 import Link from "next/link";
 import {useMedusa} from "../../../hooks/medusa";
 import {Venue} from "../../../models/models";
 
 const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {venueId} = router.query
+    const searchParams = useSearchParams();
+    const venueId = searchParams.get("venueId")
     const [updateVenue] = useUpdateVenueMutation();
     const [getVenue] = useLazyGetVenueQuery()
     const dispatch = useAppDispatch();

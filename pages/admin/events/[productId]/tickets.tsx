@@ -5,7 +5,7 @@ import {
 } from "../../../../store/apiSlice";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import {Product} from "../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
 import AdminLayout from "../../../../components/layout/admin-layout";
@@ -18,8 +18,8 @@ import {Formik} from "formik";
 import {getVariantDisplayTitle} from "../../../../components/variant-info";
 
 const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {productId} = router.query
+    const searchParams = useSearchParams()
+    const productId = searchParams.get("productId")
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [variant, setVariant] = useState<ProductVariant>()
     const [getProduct] = useLazyGetProductQuery()

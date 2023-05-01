@@ -20,6 +20,7 @@ import {Participants} from "../../../../components/participants";
 import {CityName} from "../../../../components/city-name";
 import {useLazyGetProductDetailQuery} from "../../../../store/apiSlice";
 import {createAddToCartPayload, sendGaEvent} from "../../../../utils/google-analytics";
+import {useSearchParams} from "next/navigation";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -37,9 +38,10 @@ type ProductPageProps = {
     product: Product
 }
 const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}: ProductPageProps) => {
-
     const router = useRouter()
-    const {preview, productId} = router.query
+    const searchParams = useSearchParams()
+    const preview = searchParams.get("preview")
+    const productId = searchParams.get("productId")
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)

@@ -1,5 +1,5 @@
 import {AccountLink} from "../models/models";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import {Button} from "@mui/material";
 import {useLazyGetAccountLinksQuery} from "../store/apiSlice";
 import * as React from "react";

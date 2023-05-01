@@ -2,14 +2,10 @@ import {Form, Formik} from "formik";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
-import {
-    useGetAccountsQuery,
-    useLazyGetUserQuery,
-    useUpdateAdminUserMutation
-} from "../../../store/apiSlice";
+import {useGetAccountsQuery, useLazyGetUserQuery, useUpdateAdminUserMutation} from "../../../store/apiSlice";
 import {useAppDispatch} from "../../../store/store";
 import {CheckboxInput} from "../../../components/forms/checkbox-input";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import {NextPageWithLayout} from "../../_app";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {User} from "../../../models/models";
@@ -17,8 +13,8 @@ import {isAdminUser} from "../../../hooks/admin-user";
 import Head from "next/head";
 
 const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {userId} = router.query
+    const searchParams = useSearchParams()
+    const userId = searchParams.get("userId")
     const dispatch = useAppDispatch()
     const [updateAdminUser] = useUpdateAdminUserMutation()
     const {data: accounts = []} = useGetAccountsQuery();

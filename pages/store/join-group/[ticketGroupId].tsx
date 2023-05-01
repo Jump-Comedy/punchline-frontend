@@ -1,12 +1,11 @@
 import React, {ReactElement, useEffect, useState} from "react";
 import Head from "next/head";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import {useJoinTicketGroupMutation, useLazyGetTicketGroupQuery} from "../../../store/apiSlice";
 import {isTicketGroup} from "../../../guards/isTicketGroup";
 import StoreLayout from "../../../components/layout/store-layout";
 import {NextPageWithLayout} from "../../_app";
 import {TextInput} from "../../../components/forms/text-input";
-import {Order} from "@medusajs/medusa";
 import {Form, Formik} from "formik";
 import Image from "next/image";
 import {getVariantDisplayTitle} from "../../../components/variant-info";
@@ -21,12 +20,11 @@ export type JoinTicketGroupValues = {
     ticketGroupId: string
 }
 const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {ticketGroupId} = router.query
+    const searchParams = useSearchParams()
+    const ticketGroupId = searchParams.get("ticketGroupId")
     const [ticketGroup, setTicketGroup] = useState<TicketGroup>()
     const [getTicketGroup] = useLazyGetTicketGroupQuery()
     const [joinTicketGroup] = useJoinTicketGroupMutation()
-    const [order, setOrder] = useState<Order>()
     const [joinedSuccessfully, setJoinedSuccessfully] = useState(false)
     const dispatch = useAppDispatch()
 

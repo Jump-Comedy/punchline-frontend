@@ -5,7 +5,7 @@ import {NextPageWithLayout} from "../../../_app";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {useLazyGetProductCategoryQuery, useUpdateProductCategoryMutation} from "../../../../store/apiSlice";
 import {ProductCategory} from "../../../../models/models";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import {addError, addSuccess} from "../../../../store/messages-slice";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {useAppDispatch} from "../../../../store/store";
@@ -13,8 +13,8 @@ import {ProductCategoryFormFields, ProductCategoryValues} from "../../../../comp
 import {isProductCategory} from "../../../../guards/isProductCategory";
 
 const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {productCategoryId} = router.query
+    const searchParams = useSearchParams()
+    const productCategoryId = searchParams.get("productCategoryId")
     const [getProductCategory] = useLazyGetProductCategoryQuery()
     const [productCategory, setProductCategory] = useState<ProductCategory>()
     const [initialValues, setInitialValues] = useState<ProductCategoryValues>()

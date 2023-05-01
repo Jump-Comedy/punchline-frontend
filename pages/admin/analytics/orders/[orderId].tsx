@@ -1,5 +1,4 @@
 import {ReactElement, useEffect, useState} from 'react'
-import {useRouter} from 'next/router'
 import {useLazyGetOrderQuery} from "../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import AdminLayout from "../../../../components/layout/admin-layout";
@@ -8,12 +7,13 @@ import Head from "next/head";
 import {ViewOrder} from "../../../../components/view-order";
 import Link from 'next/link';
 import {isOrder} from "../../../../guards/isOrder";
+import {useSearchParams} from "next/navigation";
 
 
 const Page: NextPageWithLayout = () => {
 
-    const router = useRouter()
-    const {orderId} = router.query
+    const searchParams = useSearchParams()
+    const orderId = searchParams.get("orderId")
     const [getOrder] = useLazyGetOrderQuery()
     const [order, setOrder] = useState<Order | undefined>();
     const [isRefundable, setIsRefundable] = useState(false)

@@ -1,5 +1,4 @@
 import {ReactElement, useEffect, useState} from 'react'
-import {useRouter} from 'next/router'
 
 import StoreLayout from "../../../../components/layout/store-layout";
 import {useLazyGetOrderByCartIdQuery} from "../../../../store/apiSlice";
@@ -8,12 +7,13 @@ import OrderTotals from "../../../../components/order-totals";
 import OrderItems from "../../../../components/order-items";
 import {NextPageWithLayout} from "../../../_app";
 import {OrderCompleteTracker} from "../../../../components/order-complete-tracker";
+import {useSearchParams} from "next/navigation";
 
 
 const Page: NextPageWithLayout = () => {
 
-    const router = useRouter()
-    const {cartId} = router.query
+    const searchParams = useSearchParams()
+    const cartId = searchParams.get("cartId")
     const [getOrderByCartId] = useLazyGetOrderByCartIdQuery()
     const [order, setOrder] = useState<Order | undefined>();
 

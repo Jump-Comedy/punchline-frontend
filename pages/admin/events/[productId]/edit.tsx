@@ -3,16 +3,12 @@ import {ReactElement, useEffect, useState} from 'react';
 import {useLazyGetProductQuery, useUpdateEventMutation} from "../../../../store/apiSlice";
 import {useAppDispatch} from "../../../../store/store";
 import {addError, addSuccess} from "../../../../store/messages-slice";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import {useMedusa} from "../../../../hooks/medusa";
 import {isProduct} from "../../../../guards/isProduct";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
-import {
-    EventFormFields,
-    EventValues,
-    multiplyAmountsBy100
-} from "../../../../components/forms/event-form-fields";
+import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../transformers/getProduct";
 import {Product} from "../../../../models/models";
 import Head from "next/head";
@@ -23,8 +19,8 @@ import dayjs from "dayjs";
 import {validateImage} from "../../../../utils/validate-image";
 
 const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {productId} = router.query
+    const searchParams = useSearchParams()
+    const productId = searchParams.get("productId")
     const [updateEvent] = useUpdateEventMutation();
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa()

@@ -14,7 +14,7 @@ import {useAppDispatch} from "../../../store/store";
 import {ProductVariant} from "../../../models/models";
 import {TextInput} from "../../../components/forms/text-input";
 import {addError, addSuccess} from "../../../store/messages-slice";
-import {useRouter} from "next/router";
+import {useSearchParams} from "next/navigation";
 import Link from "next/link";
 
 type SendEmailValues = {
@@ -33,8 +33,8 @@ const Page: NextPageWithLayout = () => {
     const [variants, setVariants] = useState<ProductVariant[]>()
     const [emailCount, setEmailCount] = useState()
     const dispatch = useAppDispatch();
-    const router = useRouter()
-    const { productId } = router.query
+    const searchParams = useSearchParams()
+    const productId = searchParams.get("productId")
 
 
     const sendEmail = async (values: SendEmailValues) => {

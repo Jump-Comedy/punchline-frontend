@@ -1,6 +1,6 @@
 import {useGetParticipantsQuery} from "../../../store/apiSlice";
 import Link from "next/link";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import * as React from "react";
 import {ReactElement} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";

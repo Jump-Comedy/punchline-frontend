@@ -5,7 +5,7 @@ import {Customer} from "@medusajs/medusa";
 import ReactPaginate from "react-paginate";
 import {NextPageWithLayout} from "../../../_app";
 import AdminLayout from "../../../../components/layout/admin-layout";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import Head from "next/head";
 import {useAppDispatch} from "../../../../store/store";
 import {addSuccess} from "../../../../store/messages-slice";

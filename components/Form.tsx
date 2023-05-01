@@ -8,7 +8,7 @@ import {
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {useEffect, useState} from "react";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {StripeCardElement, StripeElements} from "@stripe/stripe-js";
 import {addError} from "../store/messages-slice";
