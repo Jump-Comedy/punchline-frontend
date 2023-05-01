@@ -9,12 +9,12 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import {
     EventFormFields,
     EventValues,
-    multiplyAmountsBy100,
-    validateImage
+    multiplyAmountsBy100
 } from "../../../components/forms/event-form-fields";
 import {useRouter} from "next/router";
 import Head from "next/head";
 import Link from "next/link";
+import {validateImage} from "../../../utils/validate-image";
 
 
 const initialValues: EventValues = {

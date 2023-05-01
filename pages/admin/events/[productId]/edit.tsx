@@ -11,8 +11,7 @@ import {NextPageWithLayout} from "../../../_app";
 import {
     EventFormFields,
     EventValues,
-    multiplyAmountsBy100,
-    validateImage
+    multiplyAmountsBy100
 } from "../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../transformers/getProduct";
 import {Product} from "../../../../models/models";
@@ -21,6 +20,7 @@ import {scrollToTop} from "../../../../utils/scroll-to-top";
 import Link from "next/link";
 import {formatDate} from "../../../../utils/date";
 import dayjs from "dayjs";
+import {validateImage} from "../../../../utils/validate-image";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()

@@ -220,4 +220,5 @@ export type City = {
     id: string
     name: string
     slug: string
+    thumbnail: string
 }

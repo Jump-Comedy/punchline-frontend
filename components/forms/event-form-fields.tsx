@@ -22,11 +22,6 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Link from "next/link";
 import {FaExternalLinkAlt} from "react-icons/fa";
-import {addError, clearMessages} from "../../store/messages-slice";
-import {imageWidthAndHeight} from "../../utils/image-dimensions";
-import {scrollToTop} from "../../utils/scroll-to-top";
-import {AppDispatch} from "../../store/store";
-import Medusa from "@medusajs/medusa-js";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../utils/toast-options";
 
@@ -68,23 +63,6 @@ const emptyShow: Show = {
     participants: [],
     headliners: []
 };
-
-export const validateImage = async (dispatch: AppDispatch, medusa: Medusa, values: EventValues) => {
-    dispatch(clearMessages())
-    if ( !(typeof values.thumbnail === 'string') && values.thumbnail !== null) {
-        const imageDimensions = await imageWidthAndHeight(values.thumbnail)
-        if (imageDimensions.width !== imageDimensions.height || (imageDimensions.width < 400)) {
-            dispatch(addError("Image must be square and at least 400x400"))
-            scrollToTop()
-            return false
-        }
-        const imageResult = await medusa.admin.uploads.create(values.thumbnail)
-        if (imageResult.uploads && imageResult.uploads.length !== 0) {
-            values.thumbnail = imageResult.uploads[0].url;
-        }
-    }
-    return true
-}
 
 export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
     const newValues = {...values}
