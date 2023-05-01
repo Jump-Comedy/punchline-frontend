@@ -31,7 +31,7 @@ const Page: NextPageWithLayout = () => {
                 <tbody>
                 {venues.map((item: Venue) => <tr key={item.id}>
                     <td><button onClick={e => router.push(`/admin/venues/${item.id}`)} className="btn-link">{item.name}</button></td>
-                    <td>{item.address} {item.city} {item.province}</td>
+                    <td>{item.address} {item.city.name} {item.province}</td>
                     <td>{item.slug}</td>
                 </tr>)}
                 </tbody>

@@ -62,7 +62,7 @@ const Page: NextPageWithLayout = () => {
             name: venue.name,
             province: venue.province,
             country: venue.country,
-            city: venue.city,
+            city: venue.city.id,
             id: venue.id,
             picture: venue.picture,
             twitterProfile: venue.twitterProfile,

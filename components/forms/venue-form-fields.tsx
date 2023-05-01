@@ -1,7 +1,12 @@
 import {Form, Formik} from "formik";
 import {TextInput} from "./text-input";
 import * as React from "react";
-import {useGetCountriesQuery, useGetProvincesQuery, useGetTimezonesQuery} from "../../store/apiSlice";
+import {
+    useGetCitiesQuery,
+    useGetCountriesQuery,
+    useGetProvincesQuery,
+    useGetTimezonesQuery
+} from "../../store/apiSlice";
 import {SelectInput} from "./select-input";
 import Image from "next/image";
 import {FileInput} from "./file-input";
@@ -36,7 +41,9 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
     const {data: countries} = useGetCountriesQuery()
     const {data: provinces} = useGetProvincesQuery()
     const {data: timezones} = useGetTimezonesQuery()
-    if (!countries || !provinces || !timezones) return <>Loading...</>
+    const {data: cities } = useGetCitiesQuery()
+
+    if (!countries || !provinces || !timezones || !cities) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
             {props.values.picture && <div className="mb-6">
@@ -80,10 +87,14 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
 
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
-                    <TextInput label="City" name="city" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <SelectInput
+                        label={"City"}
+                        className="select select-bordered"
+                        name={`city`} optionDisplayField="name"
+                        optionValueField="id"
+                        defaultDisplay="Choose city" options={cities}/>
                 </div>
             </div>
-
             <div className={"mb-6"}>
                 <div className="form-control w-full max-w-xs">
                     <SelectInput

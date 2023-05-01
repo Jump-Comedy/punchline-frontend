@@ -16,7 +16,7 @@ export function Venue({venue}: VenueProps) {
             <div className={"mb-2"}><VenueAddress venue={venue}/></div>
             <div className={"card-actions"}>
                 <div className={"grid grid-cols-1 gap-2"}>
-                    <Link target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city} ${venue.province} ${venue.postalCode}`} className="btn btn-outline btn-xs">Google Maps</Link>
+                    <Link target={"_blank"} href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city.name} ${venue.province} ${venue.postalCode}`} className="btn btn-outline btn-xs">Google Maps</Link>
                 </div>
             </div>
         </div>

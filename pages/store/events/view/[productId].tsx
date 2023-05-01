@@ -143,7 +143,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
                 {/* Product image */}
                 <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
                     <div className="aspect-h-1 rounded-lg overflow-hidden">
-                        <CityName name={product.venueArrangement.venue.city}/>
+                        <CityName name={product.venueArrangement.venue.city.name}/>
                         {product.thumbnail && <img alt="Product Image" src={product.thumbnail} className="w-full h-full object-center object-cover" />}
                     </div>
                 </div>

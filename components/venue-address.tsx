@@ -6,10 +6,10 @@ type VenueAddressProps = {
 }
 export function VenueAddress({condensed, venue}: VenueAddressProps) {
     return <>{condensed ? <p>
-            {venue.address} {venue.city} {venue.province} {venue.postalCode}<br/>
+            {venue.address} {venue.city.name} {venue.province} {venue.postalCode}<br/>
             {venue.phone}
         </p> : <p className={"whitespace-pre-line"}>{venue.address}<br/>
-            {venue.city} {venue.province}<br/>
+            {venue.city.name} {venue.province}<br/>
             {venue.postalCode}<br/>
             {venue.phone}</p>}</>
 }

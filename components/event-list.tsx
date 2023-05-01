@@ -31,7 +31,7 @@ export function EventList({products, showPast = false, id, name}: EventListProps
         {products && products.length !== 0 ? products.map((product) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
-            >   <CityName name={product.venueArrangement.venue.city}/>
+            >   <CityName name={product.venueArrangement.venue.city.name}/>
                 <div className="bg-gray-200 sm:aspect-none">
                     {product.thumbnail && <Image
                         src={product.thumbnail}

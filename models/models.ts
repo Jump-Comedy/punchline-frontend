@@ -26,7 +26,7 @@ export interface Venue {
     id: string
     name: string
     address: string
-    city: string
+    city: City
     province: string
     postalCode: string
     country: string
@@ -214,4 +214,10 @@ export type ProductCategory = {
 export type TicketGroup = {
     id: string
     tickets: Ticket[]
+}
+
+export type City = {
+    id: string
+    name: string
+    slug: string
 }
