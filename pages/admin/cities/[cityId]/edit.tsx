@@ -52,7 +52,7 @@ const Page: NextPageWithLayout = () => {
     const cityToInitialValues = (city: City): CityValues => {
         return {
             id: city.id,
-            name: city.slug,
+            name: city.name,
             slug: city.slug,
             thumbnail: city.thumbnail
         }
