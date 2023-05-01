@@ -16,7 +16,7 @@ const Page: NextPageWithLayout<{cities: City[]}> = ({cities}) => {
         </Head>
         <div className={"flex flex-wrap gap-8"}>
         {cities.map((city) => (
-            <Link href={`/${city.slug}`}><div className={"p-28 bg-base-300 text-black text-4xl rounded-box"}>
+            <Link key={city.id} href={`/${city.slug}`}><div className={"p-28 bg-base-300 text-black text-4xl rounded-box"}>
                 {city.name}
             </div></Link>
         ))}
