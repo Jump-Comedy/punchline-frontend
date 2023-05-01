@@ -4,6 +4,7 @@ import {EventList} from "./event-list";
 import {FollowVenueButton} from "./follow-venue-button";
 import {VenueAddress} from "./venue-address";
 import {EventListWithTabs} from "./event-list-with-tabs";
+import Image from 'next/image'
 
 type VenueSlugEntityProps = {
     venue: VenueObject
@@ -14,15 +15,15 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
 
 
     return <>
-        <div className="card h-1/8 shadow-xl">
-            <figure className={"w-auto max-h-96"}>
-                <img src={venue.picture} alt={venue.name} className="rounded-xl" />
-            </figure>
-            <div className="card-body items-center text-center">
-                <h1 className="card-title text-3xl">{venue.name}</h1>
-                <VenueAddress condensed={true} venue={venue}/>
+        <div className="flex flex-wrap justify-evenly border-gray-200 bordered border-2 p-4 rounded-xl">
+            <div className={"h-full align-middle inline-block m-auto text-center"}>
+                <div className={"font-bold text-3xl"}>{venue.name}</div>
+                <div className={"m-1"}><VenueAddress condensed={true} venue={venue}/></div>
                 <FollowVenueButton venue={venue}/>
             </div>
+            <figure>
+                <Image src={venue.picture} alt={venue.name} className="rounded-xl" width={500} height={500} />
+            </figure>
         </div>
         <div className={"mt-8"}>
             <EventListWithTabs id={"venue-event-list"} name={`${venue.name} Event List`} products={products}/>
