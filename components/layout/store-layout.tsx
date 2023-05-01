@@ -200,8 +200,9 @@ export default function StoreLayout({children}: any) {
                     </div>
 
                     <div className="py-10 md:flex md:items-center md:justify-between">
-                        <div className="text-center md:text-left">
+                        <div className="flex gap-4">
                             <p className="text-sm text-gray-500">&copy; 2023 All Rights Reserved</p>
+                            <a className={"text-sm text-gray-500"} href={"/terms-of-use.html"}>Terms of Use</a>
                         </div>
                     </div>
                 </div>
