@@ -32,6 +32,8 @@ import Head from "next/head";
 import {Formik, Form} from "formik";
 import {TextInput} from "../../components/forms/text-input";
 import {scrollToTop} from "../../utils/scroll-to-top";
+import {useRouter} from "next/router";
+import {getBaseUrl} from "../../utils/slug";
 
 export type CartCustomerValues = {
     firstName: string
@@ -42,7 +44,7 @@ const stripePromise = loadStripeByRegion()
 const Page: NextPageWithLayout = () => {
 
     const {medusa} = useMedusa()
-
+    const router = useRouter()
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
@@ -299,7 +301,7 @@ const Page: NextPageWithLayout = () => {
                                                className={`input input-bordered w-full ${props.values.email && loggedIn ? 'input-disabled' : ''}`}/>
                                 </div>
                                 {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`} className="btn-link">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${getBaseUrl()}${router.pathname}`} className="btn-link">
                                         or Sign In
                                     </Link></div>}
                             </div>
