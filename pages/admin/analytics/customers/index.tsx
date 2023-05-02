@@ -11,6 +11,7 @@ import {useAppDispatch} from "../../../../store/store";
 import {addSuccess} from "../../../../store/messages-slice";
 import {ROLE_ADMIN, useAdminUser} from "../../../../hooks/admin-user";
 import {OrderTabs} from "../../../../components/order-tabs";
+import CustomerBasicInfo from "../../../../components/customer-basic-info";
 
 const Page: NextPageWithLayout = () => {
 
@@ -45,14 +46,14 @@ const Page: NextPageWithLayout = () => {
         <table className="table w-full">
             <thead>
             <tr>
-                <th>Email</th>
+                <th>Customer</th>
                 {hasRole(ROLE_ADMIN) && <th>Reset Stripe</th>}
                 <th># of Orders</th>
             </tr>
             </thead>
             <tbody>
             {customers.map((item: any) => <tr key={item.id}>
-                <td>{item.email}</td>
+                <td><CustomerBasicInfo customer={item}/></td>
                 {hasRole(ROLE_ADMIN) && <td><button onClick={e => resetCustomerStripeHandler(item.id)} className="btn-link">Reset</button></td>}
                 <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.id}`)} className="btn-link">{item.orders.length}</button></td>
             </tr>)}

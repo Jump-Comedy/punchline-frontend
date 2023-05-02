@@ -9,16 +9,8 @@ import {formatDate} from "../../../../utils/date";
 import {getVariantDisplayTitle} from "../../../../components/variant-info";
 import Link from "next/link";
 import Head from "next/head";
+import CustomerBasicInfo from "../../../../components/customer-basic-info";
 
-const customerInfo = (order: Order) => {
-    if ( (order.customer.first_name || order.customer.last_name) && order.customer?.email) {
-        return <><div>{order.customer.first_name} {order.customer.last_name}</div><div className={"badge badge-ghost"}>{order.customer.email}</div></>
-    } else if (order.email) {
-        return <div className={"badge badge-ghost"}>{order.email}</div>
-    } else {
-        return <>No customer found</>
-    }
-}
 
 const itemsInfo = (order: Order) => {
     const result = order.items.map(i => <div key={i.id}>{getVariantDisplayTitle(i.variant, false)} <span className={"badge"}>{i.quantity}</span></div>)
@@ -65,7 +57,7 @@ const Page: NextPageWithLayout = () => {
                 {orders.map(o => (
                     <tr key={o.id}>
                         <td>{o.display_id}</td>
-                        <td>{customerInfo(o)}</td>
+                        <td><CustomerBasicInfo customer={o.customer}/></td>
                         <td>{itemsInfo(o)}</td>
                         <td>{formatDate(o.created_at as unknown as string)}</td>
                     </tr>

@@ -16,6 +16,7 @@ import {SelectInput} from "../../../../components/forms/select-input";
 import {isProduct} from "../../../../guards/isProduct";
 import {Formik} from "formik";
 import {getVariantDisplayTitle} from "../../../../components/variant-info";
+import CustomerBasicInfo from "../../../../components/customer-basic-info";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -87,7 +88,7 @@ const Page: NextPageWithLayout = () => {
                             <tr key={t.id}>
                                 <td>{t.id.substr(-4)}</td>
                                 <td>{t.order.display_id}</td>
-                                <td>{t.order.customer.email}</td>
+                                <td><CustomerBasicInfo customer={t.order.customer}/></td>
                             </tr>
                         ))}
                             </tbody>
