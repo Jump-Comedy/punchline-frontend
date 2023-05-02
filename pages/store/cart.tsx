@@ -126,7 +126,6 @@ const Page: NextPageWithLayout = () => {
         try {
             customerSchema.validateSync(values, {abortEarly: false})
         } catch (e: any) {
-            console.log("e is ", JSON.stringify(e, null, 2))
             dispatch(addError(e.errors))
             scrollToTop()
             return
