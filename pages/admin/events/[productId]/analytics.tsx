@@ -3,16 +3,18 @@ import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {useLazyGetProductReferrersQuery} from "../../../../store/apiSlice";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import {GoogleAnalyticsTable} from "../../../../components/google-analytics-table";
 import Link from "next/link";
 import Head from "next/head";
+import {useAdminUser} from "../../../../hooks/admin-user";
 
 const Page: NextPageWithLayout = () => {
     const [getProductReferrers] = useLazyGetProductReferrersQuery()
-    const searchParams = useSearchParams()
-    const productId = searchParams.get("productId")
+    const router = useRouter()
+    const {productId} = router.query
     const [data, setData] = useState()
+    const {hasRole} = useAdminUser()
 
     useEffect(() => {
         if (!productId) return

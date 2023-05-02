@@ -1,5 +1,5 @@
 import {NextPageWithLayout} from "../../../_app";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import AdminLayout from "../../../../components/layout/admin-layout";
@@ -27,8 +27,8 @@ const itemsInfo = (order: Order) => {
 const Page: NextPageWithLayout = () => {
 
     const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery()
-    const searchParams = useSearchParams()
-    const productId = searchParams.get("productId")
+    const router = useRouter()
+    const {productId} = router.query
     const [orders, setOrders] = useState<Order[]>([])
 
     useEffect(() => {

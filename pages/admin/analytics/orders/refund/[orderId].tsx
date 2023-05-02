@@ -15,7 +15,6 @@ import Link from "next/link";
 import {formatAmount} from "../../../../../utils/price";
 import {isOrder} from "../../../../../guards/isOrder";
 import {Message} from "../../../../../components/message";
-import {useSearchParams} from "next/navigation";
 
 type RefundItem = {
     item: LineItem
@@ -23,9 +22,9 @@ type RefundItem = {
 }
 
 const Page: NextPageWithLayout = () => {
+
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const orderId = searchParams.get("orderId")
+    const {orderId} = router.query
     const [getOrder] = useLazyGetOrderQuery()
     const [order, setOrder] = useState<Order | undefined>();
     const [refundOrderItems] = useRefundOrderItemsMutation()

@@ -6,13 +6,12 @@ import {NextPageWithLayout} from "../../../_app";
 import StoreLayout from "../../../../components/layout/store-layout";
 import {ViewOrder} from "../../../../components/view-order";
 import {useLazyGetOrderQuery} from "../../../../store/apiSlice";
-import {useSearchParams} from "next/navigation";
 
 
 const Page: NextPageWithLayout = () => {
 
-    const searchParams = useSearchParams()
-    const orderId = searchParams.get("orderId")
+    const router = useRouter()
+    const {orderId} = router.query
     const [getOrder] = useLazyGetOrderQuery()
     const [order, setOrder] = useState<Order | undefined>();
 

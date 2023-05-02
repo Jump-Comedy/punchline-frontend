@@ -1,4 +1,5 @@
-import {ReactElement, useState} from 'react'
+import {ReactElement, useEffect, useState} from 'react'
+import {useRouter} from 'next/router'
 import {Order} from "@medusajs/medusa";
 import {useLazyGetOrdersByCustomerIdQuery} from "../../../../../store/apiSlice";
 import OrderList from "../../../../../components/order-list";
@@ -6,12 +7,11 @@ import AdminLayout from "../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../_app";
 import Head from "next/head";
 import {PaginationInput, usePagination} from "../../../../../hooks/pagination";
-import {useSearchParams} from "next/navigation";
 
 
 const Page: NextPageWithLayout = () => {
-    const searchParams = useSearchParams()
-    const customerId = searchParams.get("customerId")
+    const router = useRouter()
+    const {customerId} = router.query
     const [getOrdersByCustomerId] = useLazyGetOrdersByCustomerIdQuery()
     const [orders, setOrders] = useState<Order[]>();
 

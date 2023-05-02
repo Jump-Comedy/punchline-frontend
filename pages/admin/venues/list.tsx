@@ -5,7 +5,7 @@ import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
 import Head from "next/head";
 import {Venue} from "../../../models/models";
-import {useRouter} from "next/navigation";
+import {useRouter} from "next/router";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, useAdminUser} from "../../../hooks/admin-user";
 import Link from "next/link";
 

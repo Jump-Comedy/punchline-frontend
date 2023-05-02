@@ -5,7 +5,7 @@ import {
     useLazyGetDiscountsByProductIdQuery,
     useLazyGetProductQuery
 } from "../../../../store/apiSlice";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import {isProduct} from "../../../../guards/isProduct";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../_app";
@@ -20,8 +20,8 @@ import {toast, ToastContainer} from 'react-toastify';
 import {toastOptions} from "../../../../utils/toast-options";
 
 const Page: NextPageWithLayout = () => {
-    const searchParams = useSearchParams()
-    const productId = searchParams.get("productId")
+    const router = useRouter()
+    const {productId} = router.query
     const [product, setProduct] = useState<Product>()
     const [discounts, setDiscounts] = useState<Discount[]>([])
     const [getDiscountsByProductId] = useLazyGetDiscountsByProductIdQuery()

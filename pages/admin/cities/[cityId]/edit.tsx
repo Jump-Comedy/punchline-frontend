@@ -2,7 +2,7 @@ import * as React from 'react';
 import {ReactElement, useEffect, useState} from 'react';
 
 import Head from "next/head";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import Link from "next/link";
 import {useLazyGetCityQuery, useUpdateCityMutation} from "../../../../store/apiSlice";
 import {CityFormFields, CityValues} from "../../../../components/city-form-fields";
@@ -17,8 +17,8 @@ import {NextPageWithLayout} from "../../../_app";
 import {useMedusa} from "../../../../hooks/medusa";
 
 const Page: NextPageWithLayout = () => {
-    const searchParams = useSearchParams()
-    const cityId = searchParams.get("cityId")
+    const router = useRouter()
+    const {cityId} = router.query
     const [updateCity] = useUpdateCityMutation();
     const [getCity] = useLazyGetCityQuery()
     const dispatch = useAppDispatch();

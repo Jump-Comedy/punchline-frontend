@@ -1,4 +1,4 @@
-import {useRouter} from "next/navigation";
+import {useRouter} from "next/router";
 import Head from "next/head";
 import * as React from "react";
 

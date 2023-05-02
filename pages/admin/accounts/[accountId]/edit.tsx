@@ -5,7 +5,7 @@ import {NextPageWithLayout} from "../../../_app";
 import AdminLayout from "../../../../components/layout/admin-layout";
 import {useLazyGetAccountQuery, useUpdateAccountMutation} from "../../../../store/apiSlice";
 import {Account} from "../../../../models/models";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import Link from "next/link";
 import {AccountFormFields, AccountValues} from "../../../../components/account-form-fields";
 import {isAccount} from "../../../../guards/isAccount";
@@ -14,8 +14,8 @@ import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {useAppDispatch} from "../../../../store/store";
 
 const Page: NextPageWithLayout = () => {
-    const searchParams = useSearchParams()
-    const accountId = searchParams.get("accountId")
+    const router = useRouter()
+    const {accountId} = router.query
     const [getAccount] = useLazyGetAccountQuery()
     const [account, setAccount] = useState<Account>()
     const [initialValues, setInitialValues] = useState<AccountValues>()

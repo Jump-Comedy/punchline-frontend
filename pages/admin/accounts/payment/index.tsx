@@ -15,7 +15,7 @@ import AdminLayout from "../../../../components/layout/admin-layout";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../components/forms/select-input";
 import {CreateAccountValues} from "../../../../components/resume-stripe-payment-account-button";
-import {useRouter, useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import {FaCheckCircle, FaSkullCrossbones} from "react-icons/fa";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
@@ -27,8 +27,7 @@ const countries = [{label: "Canada", value: "CA"}]
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const status = searchParams.get("status")
+    const {status} = router.query
     const [getPaymentAccounts] = useLazyGetPaymentAccountsQuery()
     const [user, setUser] = useState<User>()
     const dispatch = useAppDispatch()

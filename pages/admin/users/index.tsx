@@ -6,7 +6,7 @@ import {
 } from "../../../store/apiSlice";
 import {User} from "@medusajs/medusa";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
+import {useRouter} from "next/router";
 import {ReactElement} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";

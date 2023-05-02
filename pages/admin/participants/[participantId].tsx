@@ -8,13 +8,13 @@ import Head from "next/head";
 import {ParticipantFormFields, ParticipantValues} from "../../../components/participant-form-fields";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {isParticipant} from "../../../guards/isParticipant";
 
 const Page: NextPageWithLayout = () => {
-    const searchParams = useSearchParams()
-    const participantId = searchParams.get("participantId")
+    const router = useRouter()
+    const {participantId} = router.query
     const [getParticipant] = useLazyGetParticipantQuery()
     const [updateParticipant] = useUpdateParticipantMutation();
     const [initialValues, setInitialValues] = useState<ParticipantValues>()
@@ -30,7 +30,7 @@ const Page: NextPageWithLayout = () => {
             }
         }
         load()
-    }, [participantId, getParticipant])
+    }, [participantId, router, getParticipant])
 
     const submit = async (values: any) => {
         try {

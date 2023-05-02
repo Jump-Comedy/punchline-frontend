@@ -3,7 +3,7 @@ import {selectAdmin, setAdmin} from "../store/user-slice";
 import {useEffect, useState} from "react";
 import {useLazyGetAdminUserQuery} from "../store/apiSlice";
 import {useAppDispatch} from "../store/store";
-import {useRouter} from "next/navigation";
+import {useRouter} from "next/router";
 import {User} from "@medusajs/medusa";
 import {AuthError} from "../models/models";
 

@@ -1,7 +1,7 @@
 import {formatAmount, formatRegionAmount} from "../utils/price";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../utils/date";
-import {useRouter} from "next/navigation";
+import {useRouter} from "next/router";
 
 type OrderListProps = {
     orders: Partial<Order>[] | undefined

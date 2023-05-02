@@ -1,6 +1,6 @@
 import {useGetCitiesQuery} from "../../../store/apiSlice";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
+import {useRouter} from "next/router";
 import * as React from "react";
 import {ReactElement} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";

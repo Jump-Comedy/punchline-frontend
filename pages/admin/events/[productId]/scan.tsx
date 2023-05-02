@@ -6,7 +6,7 @@ import {
 } from "../../../../store/apiSlice";
 import * as React from "react";
 import {ReactElement, useEffect, useRef, useState} from "react";
-import {useSearchParams} from "next/navigation";
+import {useRouter} from "next/router";
 import {Product, Ticket} from "../../../../models/models";
 import QRCodeScanner from "../../../../components/qr-code-scanner";
 import {toast, ToastContainer} from "react-toastify";
@@ -22,8 +22,8 @@ import {Formik} from "formik";
 import {toastOptions} from "../../../../utils/toast-options";
 
 const Page: NextPageWithLayout = () => {
-    const searchParams = useSearchParams()
-    const productId = searchParams.get("productId")
+    const router = useRouter()
+    const {productId} = router.query
     const [getTickets] = useLazyGetTicketsQuery()
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
