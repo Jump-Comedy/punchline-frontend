@@ -25,6 +25,7 @@ const messagesSlice = createSlice({
     initialState,
     reducers: {
         addError(state, action) {
+            state.errors = []
             if (isErrorResponse(action.payload)) {
                 state.errors.push(action.payload.data.error)
             } else if (Array.isArray(action.payload)) {
@@ -34,6 +35,7 @@ const messagesSlice = createSlice({
             }
         },
         addSuccess(state, action) {
+            state.success = []
             if (Array.isArray(action.payload)) {
                 action.payload.map( (m: string) => state.success.push(m))
             } else {
