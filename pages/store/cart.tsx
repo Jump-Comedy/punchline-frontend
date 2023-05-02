@@ -11,14 +11,14 @@ import {
 import {useAppDispatch} from "../../store/store";
 import StoreLayout from "../../components/layout/store-layout";
 import {Elements} from "@stripe/react-stripe-js";
-import Form from "../../components/Form";
+import StripePaymentForm from "../../components/Form";
 import Image from "next/image";
 import {formatRegionAmount} from "../../utils/price";
 import {addError, clearMessages} from "../../store/messages-slice";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
 import {toShowtime} from "../../utils/date";
-import {string} from 'yup';
+import {object, string} from 'yup';
 import CartTotals from "../../components/cart-totals";
 import {useStoreUser} from "../../hooks/store-user";
 import {useMedusa} from "../../hooks/medusa";
@@ -29,7 +29,15 @@ import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-s
 import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
 import Head from "next/head";
+import {Formik, Form} from "formik";
+import {TextInput} from "../../components/forms/text-input";
+import {scrollToTop} from "../../utils/scroll-to-top";
 
+export type CartCustomerValues = {
+    firstName: string
+    lastName: string
+    email: string
+}
 const stripePromise = loadStripeByRegion()
 const Page: NextPageWithLayout = () => {
 
@@ -37,15 +45,19 @@ const Page: NextPageWithLayout = () => {
 
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
-    const [email, setEmail] = useState<string>()
-    const [emailReadOnly, setEmailReadOnly] = useState(false)
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
     const cart = useSelector(selectCartState);
-    const {loggedIn, email: customerEmail} = useStoreUser()
+    const {loggedIn, customer} = useStoreUser()
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
     const [quantityMap, setQuantityMap] = useState<Map<string, number>>(new Map())
     const [viewCartEventSent, setViewCartEventSent] = useState(false)
+    const [customerInfoInitialValues, setCustomerInfoInitialValues] = useState<CartCustomerValues>({
+        firstName: "",
+        lastName: "",
+        email: ""
+    })
+
     const applyPromoCode = async (e: any) =>  {
         e.preventDefault()
         if (promoCode.trim() !== '') {
@@ -71,10 +83,13 @@ const Page: NextPageWithLayout = () => {
 
     useEffect(() => {
         if (loggedIn) {
-            setEmailReadOnly(true)
-            setEmail(customerEmail)
+            setCustomerInfoInitialValues({
+                email: customer?.email as string,
+                firstName: customer?.first_name as string,
+                lastName: customer?.last_name as string
+            })
         }
-    }, [loggedIn, setEmailReadOnly, setEmail, customerEmail])
+    }, [loggedIn])
 
     useEffect(() => {
         if (cart && cart.region && !viewCartEventSent) {
@@ -101,23 +116,46 @@ const Page: NextPageWithLayout = () => {
         toast.success('Item removed from cart', {...toastOptions});
     }
 
-    const continueToPayment = async (e: any) => {
+    const continueToPayment = async (values: CartCustomerValues) => {
         dispatch(clearMessages())
-        e.preventDefault()
-        let emailSchema = string().email().required()
+        let customerSchema = object({
+            email: string().required("Email is required.").email("Email is required."),
+            firstName: string().required("First name is required."),
+            lastName: string().required("Last name is required.")
+        })
         try {
-            emailSchema.validateSync(email)
-        } catch (e) {
-            dispatch(addError("Email address is required."))
-            window.scrollTo(0, 0)
+            customerSchema.validateSync(values, {abortEarly: false})
+        } catch (e: any) {
+            console.log("e is ", JSON.stringify(e, null, 2))
+            dispatch(addError(e.errors))
+            scrollToTop()
             return
         }
+        if (!loggedIn) {
+            let newCustomer
+            try {
+                const response = await medusa.customers.create({
+                    email: values.email,
+                    first_name: values.firstName,
+                    last_name: values.lastName,
+                    password: Math.random() + ''
+                })
+                newCustomer = response.customer
+            } catch (e: any) {
+                // could not create customer
+            }
+            if (newCustomer) {
+                await medusa.carts.update(cart.id as string, {
+                    customer_id:  newCustomer.id
+                })
+            } else {
+                await medusa.carts.update(cart.id as string, {
+                    email: values.email
+                })
+            }
+        }
         sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
-        await medusa.carts.update(cart.id as string, {
-            email: email
-        })
         await showStripeForm()
-        setEmailReadOnly(true)
         setShowPaymentSection(true)
     }
 
@@ -174,7 +212,7 @@ const Page: NextPageWithLayout = () => {
         <ToastContainer />
         <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
             <h2 className="sr-only">Checkout</h2>
-            <form id={"payment-form"} className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+            <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
                 <div className="mt-10 lg:mt-0">
                     <h2 className="text-lg font-medium text-gray-900">Order summary</h2>
 
@@ -242,23 +280,25 @@ const Page: NextPageWithLayout = () => {
                 </div>
                 <div>
                     <div>
-                        <h2 className="text-lg font-medium text-gray-900">Checkout</h2>
-
+                        <h2 className="text-lg font-medium text-gray-900 mt-4 md:mt-0">Checkout</h2>
+                        <Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}>{props => <Form>
                         <div className="mt-4">
-                            <label htmlFor="email-address" className="block text-sm font-medium text-gray-700">
-                                Guest Checkout with Email Address
-                            </label>
-                            <div className="mt-1">
-                                <input
-                                    type="email"
-                                    readOnly={emailReadOnly}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    id="email-address"
-                                    value={email}
-                                    name="email-address"
-                                    autoComplete="email"
-                                    className="block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                />
+                            <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
+                                <div className="form-control w-full">
+                                    <TextInput label="First Name" name="firstName" type="text"
+                                               readOnly={props.values.firstName && loggedIn}
+                                               className={`input input-bordered w-full ${props.values.firstName && loggedIn ? 'input-disabled' : ''}`}/>
+                                </div>
+                                <div className="form-control w-full">
+                                    <TextInput label="Last Name" name="lastName" type="text"
+                                               readOnly={props.values.lastName && loggedIn}
+                                               className={`input input-bordered w-full ${props.values.lastName && loggedIn ? 'input-disabled' : ''}`}/>
+                                </div>
+                                <div className="form-control w-full">
+                                    <TextInput label="Email" name="email" type="text" autoComplete="email"
+                                               readOnly={props.values.email && loggedIn}
+                                               className={`input input-bordered w-full ${props.values.email && loggedIn ? 'input-disabled' : ''}`}/>
+                                </div>
                                 {!loggedIn && <div className="mt-1 mb-1">
                                     <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer`} className="btn-link">
                                         or Sign In
@@ -267,32 +307,32 @@ const Page: NextPageWithLayout = () => {
                         </div>
                         <div className="mt-4">
                             {!showPaymentSection && <button
-                                form={"payment-form"}
-                                onClick={continueToPayment}
+                                type={"submit"}
                                 className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
                             >
                                 Continue to Payment
                             </button>}
                         </div>
+                        </Form>}</Formik>
                     </div>
                     {loadingPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
                         <BeatLoader color="#c41141"/>
                     </div>}
 
                     {/* Payment */}
-                    {showPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
+                    {showPaymentSection && <form id={"payment-form"}><div className="mt-10 border-t border-gray-200 pt-10">
                         <h2 className="text-lg font-medium text-gray-900">Payment</h2>
                         <div className="mt-6 grid gap-y-6 gap-x-4">
                             {clientSecret && <Elements stripe={stripePromise} options={{
                                 clientSecret
-                            }}><Form email={email} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
+                            }}><StripePaymentForm customerValues={customerInfoInitialValues} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
                         </div>
-                    </div>}
+                    </div></form>}
                 </div>
 
 
 
-            </form>
+            </div>
         </div>
     </div>
 }

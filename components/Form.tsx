@@ -1,7 +1,6 @@
 import {
     CardElement,
     PaymentElement,
-    PaymentRequestButtonElement,
     useElements,
     useStripe
 } from '@stripe/react-stripe-js';
@@ -15,13 +14,14 @@ import {addError} from "../store/messages-slice";
 import {BeatLoader} from "react-spinners";
 import {ToastContainer, toast} from 'react-toastify';
 import {useFeatureFlag} from "../hooks/feature-flag";
+import {CartCustomerValues} from "../pages/store/cart";
 
 type FormProps = {
     clientSecret: string;
     total: string | undefined;
-    email: string | undefined;
+    customerValues: CartCustomerValues;
 }
-export default function Form({clientSecret, total, email}: FormProps) {
+export default function Form({clientSecret, total, customerValues}: FormProps) {
     const stripe = useStripe();
     const elements = useElements();
     const dispatch = useAppDispatch();
@@ -36,10 +36,6 @@ export default function Form({clientSecret, total, email}: FormProps) {
 
     async function handlePayment(e: any) {
         e.preventDefault()
-        if (!email || email.trim() === "") {
-            dispatch(addError("Email address is required."))
-            return;
-        }
         try {
             setSubmittingPayment(true)
             let result
@@ -48,9 +44,10 @@ export default function Form({clientSecret, total, email}: FormProps) {
                     elements: elements as StripeElements, confirmParams: {
                         payment_method_data: {
                             billing_details: {
-                                email: email
-                            }
-                        }
+                                email: customerValues.email,
+                                name: `${customerValues.firstName} ${customerValues.lastName}`
+                            },
+                        },
                     }, redirect: 'if_required'
                 })
             } else {
@@ -58,7 +55,8 @@ export default function Form({clientSecret, total, email}: FormProps) {
                     payment_method: {
                         card: elements?.getElement(CardElement) as StripeCardElement,
                         billing_details: {
-                            email: email
+                            email: customerValues.email,
+                            name: `${customerValues.firstName} ${customerValues.lastName}`
                         }
                     }
                 })
