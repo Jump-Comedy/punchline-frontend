@@ -26,7 +26,7 @@ const orderEmails = (tickets: Ticket[]) => {
     const customers = tickets.map(t => t.order.customer)
     const map = new Map(customers.map(pos => [pos.id, pos]));
     const uniques = [...map.values()];
-    return uniques.map(u => <CustomerBasicInfo avoidEmail={true} customer={u}/>)
+    return uniques.map(u => <CustomerBasicInfo key={u.id} avoidEmail={true} customer={u}/>)
 }
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
