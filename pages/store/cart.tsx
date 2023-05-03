@@ -33,7 +33,6 @@ import {Formik, Form} from "formik";
 import {TextInput} from "../../components/forms/text-input";
 import {scrollToTop} from "../../utils/scroll-to-top";
 import {useRouter} from "next/router";
-import {getBaseUrl} from "../../utils/slug";
 
 export type CartCustomerValues = {
     firstName: string
@@ -288,20 +287,20 @@ const Page: NextPageWithLayout = () => {
                                 <div className="form-control w-full">
                                     <TextInput label="First Name" name="firstName" type="text"
                                                readOnly={props.values.firstName && loggedIn}
-                                               className={`input input-bordered w-full ${props.values.firstName && loggedIn ? 'input-disabled' : ''}`}/>
+                                               className={`input w-full ${props.values.firstName && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
                                 </div>
                                 <div className="form-control w-full">
                                     <TextInput label="Last Name" name="lastName" type="text"
                                                readOnly={props.values.lastName && loggedIn}
-                                               className={`input input-bordered w-full ${props.values.lastName && loggedIn ? 'input-disabled' : ''}`}/>
+                                               className={`input w-full ${props.values.lastName && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
                                 </div>
                                 <div className="form-control w-full">
                                     <TextInput label="Email" name="email" type="text" autoComplete="email"
                                                readOnly={props.values.email && loggedIn}
-                                               className={`input input-bordered w-full ${props.values.email && loggedIn ? 'input-disabled' : ''}`}/>
+                                               className={`input w-full ${props.values.email && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
                                 </div>
                                 {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${getBaseUrl()}${router.pathname}`} className="btn-link">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${router.pathname}`} className="btn-link">
                                         or Sign In
                                     </Link></div>}
                             </div>
