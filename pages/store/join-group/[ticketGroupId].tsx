@@ -10,15 +10,23 @@ import {Order} from "@medusajs/medusa";
 import {Form, Formik} from "formik";
 import Image from "next/image";
 import {getVariantDisplayTitle} from "../../../components/variant-info";
-import {TicketGroup} from "../../../models/models";
+import {Ticket, TicketGroup} from "../../../models/models";
 import {addError} from "../../../store/messages-slice";
 import {useAppDispatch} from "../../../store/store";
 import {scrollToTop} from "../../../utils/scroll-to-top";
+import CustomerBasicInfo from "../../../components/customer-basic-info";
 
 export type JoinTicketGroupValues = {
     email: string
     displayOrderId: string,
     ticketGroupId: string
+}
+
+const orderEmails = (tickets: Ticket[]) => {
+    const customers = tickets.map(t => t.order.customer)
+    const map = new Map(customers.map(pos => [pos.id, pos]));
+    const uniques = [...map.values()];
+    return uniques.map(u => <CustomerBasicInfo avoidEmail={true} customer={u}/>)
 }
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -26,7 +34,6 @@ const Page: NextPageWithLayout = () => {
     const [ticketGroup, setTicketGroup] = useState<TicketGroup>()
     const [getTicketGroup] = useLazyGetTicketGroupQuery()
     const [joinTicketGroup] = useJoinTicketGroupMutation()
-    const [order, setOrder] = useState<Order>()
     const [joinedSuccessfully, setJoinedSuccessfully] = useState(false)
     const dispatch = useAppDispatch()
 
@@ -64,13 +71,14 @@ const Page: NextPageWithLayout = () => {
         </div>
         {!joinedSuccessfully && <div>
             <p className={"mb-2"}>
-                <span className={"font-bold"}>{ticketGroup.tickets[0].order.email}</span> has invited you to sit together with {ticketGroup.tickets.length == 1 ? <>them</> : <>their party of {ticketGroup.tickets.length}</>}.
+                <span className={"font-bold"}>{orderEmails(ticketGroup.tickets)}</span> has invited you to sit together with {ticketGroup.tickets.length == 1 ? <>them</> : <>their party of {ticketGroup.tickets.length}</>}.
             </p>
         <p className={"mb-2"}>
             Enter your order information below to join them - this information can be found in the order confirmation email you received.
         </p>
         <Formik initialValues={{ticketGroupId: ticketGroupId as string, email: '', displayOrderId: ''}} onSubmit={async (values: JoinTicketGroupValues) => {
             try {
+                values.ticketGroupId = ticketGroup.id
                 await joinTicketGroup(values).unwrap()
                 setJoinedSuccessfully(true)
             } catch (e: any) {
