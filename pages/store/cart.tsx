@@ -301,7 +301,7 @@ const Page: NextPageWithLayout = () => {
                                 </div>
                                 {!loggedIn && <div className="mt-1 mb-1">
                                     <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${router.pathname}`} className="btn-link">
-                                        or Sign In
+                                        or Sign In (social logins available)
                                     </Link></div>}
                             </div>
                         </div>
