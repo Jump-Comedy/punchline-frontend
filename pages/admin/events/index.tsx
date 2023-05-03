@@ -1,4 +1,3 @@
-"use client"
 import {
     useCloneEventMutation,
     useDeleteProductMutation,
@@ -8,16 +7,17 @@ import Link from "next/link";
 import {useAppDispatch} from "../../../store/store";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import * as React from "react";
-import {useEffect, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
+import {NextPageWithLayout} from "../../_app";
+import AdminLayout from "../../../components/layout/admin-layout";
 import Head from "next/head";
 import Image from "next/image";
 import {ManageProductsListMobile} from "../../../components/manage-products-list-mobile";
 import {Product} from "../../../models/models";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../utils/toast-options";
-import {PageName} from "../../../components/page-name";
 
-export default function Page() {
+const Page: NextPageWithLayout = () => {
 
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
@@ -58,7 +58,6 @@ export default function Page() {
         <Head>
             <title>Manage Events</title>
         </Head>
-        <PageName title={"Manage Events"}/>
         {<Link className={"float-right mb-6 btn btn-accent"} href={`/admin/events/create`}>Create Event</Link>}
         <div className={"md:hidden"}><ManageProductsListMobile products={products} cloneProductHandler={cloneProductHandler} deleteProductHandler={deleteProductHandler}/></div>
         <ToastContainer/>
@@ -122,4 +121,14 @@ export default function Page() {
                 </tbody>
             </table>
         </div></>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout pageName={"Manage Events"}>
+           {page}
+        </AdminLayout>
+    )
 }

@@ -1,22 +1,30 @@
-"use client";
 import * as React from 'react';
-import {useEffect, useState} from 'react';
-import {useLazyGetProductQuery, useUpdateEventMutation} from "../../../../../store/apiSlice";
-import {useAppDispatch} from "../../../../../store/store";
-import {addError, addSuccess} from "../../../../../store/messages-slice";
-import {useMedusa} from "../../../../../hooks/medusa";
-import {isProduct} from "../../../../../guards/isProduct";
-import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../../components/forms/event-form-fields";
-import {getShowtime} from "../../../../../transformers/getProduct";
-import {Product} from "../../../../../models/models";
+import {ReactElement, useEffect, useState} from 'react';
+import {useLazyGetProductQuery, useUpdateEventMutation} from "../../../../store/apiSlice";
+import {useAppDispatch} from "../../../../store/store";
+import {addError, addSuccess} from "../../../../store/messages-slice";
+import {useRouter} from "next/router";
+import {useMedusa} from "../../../../hooks/medusa";
+import {isProduct} from "../../../../guards/isProduct";
+import AdminLayout from "../../../../components/layout/admin-layout";
+import {NextPageWithLayout} from "../../../_app";
+import {
+    EventFormFields,
+    EventValues,
+    multiplyAmountsBy100
+} from "../../../../components/forms/event-form-fields";
+import {getShowtime} from "../../../../transformers/getProduct";
+import {Product} from "../../../../models/models";
 import Head from "next/head";
-import {scrollToTop} from "../../../../../utils/scroll-to-top";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
 import Link from "next/link";
-import {formatDate} from "../../../../../utils/date";
+import {formatDate} from "../../../../utils/date";
 import dayjs from "dayjs";
-import {validateImage} from "../../../../../utils/validate-image";
+import {validateImage} from "../../../../utils/validate-image";
 
-export default function Page({params}: any) {
+const Page: NextPageWithLayout = () => {
+    const router = useRouter()
+    const {productId} = router.query
     const [updateEvent] = useUpdateEventMutation();
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa()
@@ -29,7 +37,7 @@ export default function Page({params}: any) {
             // only if new image uploaded which is when the value is an object
             // representing the file input
             if ( !(await validateImage(dispatch, medusa, values)) ) return
-            const event = await updateEvent({productId: params.productId, product: multiplyAmountsBy100(values)}).unwrap()
+            const event = await updateEvent({productId, product: multiplyAmountsBy100(values)}).unwrap()
             setInitialValues(event)
             dispatch(addSuccess("Event updated"))
             scrollToTop()
@@ -67,15 +75,15 @@ export default function Page({params}: any) {
     }
 
     useEffect(() => {
-        if (!params.productId) return;
+        if (!productId) return;
         const load = async () => {
-            const result = (await getProduct(params.productId)).data
+            const result = (await getProduct(productId as string)).data
             if (isProduct(result)) {
                 setInitialValues(productToInitialValues(result))
             }
         }
         load()
-    }, [params.productId, getProduct])
+    }, [productId, getProduct])
 
     if (!initialValues) return <>Loading...</>
     return <div>
@@ -89,4 +97,14 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></div>
+}
+
+export default Page
+
+Page.getLayout = function getLayout(page: ReactElement) {
+    return (
+        <AdminLayout pageName={"Edit Event"}>
+            {page}
+        </AdminLayout>
+    )
 }
