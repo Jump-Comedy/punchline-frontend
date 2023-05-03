@@ -1,16 +1,19 @@
+"use client";
+
 import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
 import {BellIcon, CalendarIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 import {CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
 import {FaAddressCard, FaFileInvoice, FaMicrophone, FaStore, FaUsers} from "react-icons/fa";
+import {PageName} from "../page-name";
 
 type NavItem = {
     name: string
@@ -250,11 +253,8 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
 
                     <main className="flex-1">
                         <div className="py-6">
+                            <PageName title={pageName}/>
                             <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-                                <h1 className="text-2xl font-semibold text-gray-900">{pageName}</h1>
-                            </div>
-                            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-
                                  <div className="py-4">
                                     <Messages/>
                                     <div className="h-96">
