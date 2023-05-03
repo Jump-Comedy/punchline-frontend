@@ -300,7 +300,7 @@ const Page: NextPageWithLayout = () => {
                                                className={`input w-full ${props.values.email && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
                                 </div>
                                 {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${router.pathname}`} className="btn-link">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${router.pathname}`} className="btn-link a-customer-sign-in-link">
                                         or Sign In (social logins available)
                                     </Link></div>}
                             </div>
