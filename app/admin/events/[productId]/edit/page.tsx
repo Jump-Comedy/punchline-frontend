@@ -30,7 +30,7 @@ export default function Page({params}: any) {
             // representing the file input
             if ( !(await validateImage(dispatch, medusa, values)) ) return
             const event = await updateEvent({productId: params.productId, product: multiplyAmountsBy100(values)}).unwrap()
-            setInitialValues(event)
+            setInitialValues(productToInitialValues(event))
             dispatch(addSuccess("Event updated"))
             scrollToTop()
         } catch (e: any) {
@@ -59,6 +59,7 @@ export default function Page({params}: any) {
                 startDateTime: getShowtime(product, v),
                 startDateTimeDate: new Date(getShowtime(product, v)),
                 variantId: v.id,
+                inventoryQuantity: v.inventory_quantity,
                 participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),
                 headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant)
 

@@ -36,6 +36,7 @@ export type Show = {
     startDateTimeDate: Date
     title: string
     price: number
+    inventoryQuantity?: number
     variantId: string
     participants: Participant[]
     headliners: Participant[]
@@ -247,6 +248,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 />
                             </div>
                         </div>
+                        {props.values.shows[i].inventoryQuantity !== undefined && <div className="mb-3">
+                            <div className="form-control w-36 max-w-xs">
+                                <TextInput label="Tickets Remaining" name={`shows[${i}].inventoryQuantity`} type="text"
+                                           className="w-24 input input-bordered max-w-xs"
+                                />
+                            </div>
+                        </div>}
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner</div>
                             <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
