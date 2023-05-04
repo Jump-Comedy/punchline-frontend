@@ -222,3 +222,8 @@ export type City = {
     slug: string
     thumbnail: string
 }
+
+export type EmailContent = {
+    subject: string
+    body: string
+}

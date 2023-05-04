@@ -3,7 +3,7 @@ import {ReactElement, useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {
     addPromoCode,
-    deleteLineItemFromCart, removePromoCode,
+    deleteLineItemFromCart, fetchCart, removePromoCode,
     replaceCart,
     selectCartState,
     updateLineItemQuantity
@@ -44,6 +44,7 @@ const Page: NextPageWithLayout = () => {
 
     const {medusa} = useMedusa()
     const router = useRouter()
+    const {cartId} = router.query
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
@@ -58,6 +59,13 @@ const Page: NextPageWithLayout = () => {
         lastName: "",
         email: ""
     })
+
+    useEffect(() => {
+        if (cartId) {
+            localStorage.setItem("cartId", cartId as string)
+            dispatch(fetchCart())
+        }
+    }, [cartId])
 
     const applyPromoCode = async (e: any) =>  {
         e.preventDefault()
