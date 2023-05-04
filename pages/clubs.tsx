@@ -19,7 +19,7 @@ const Page: NextPageWithLayout<{venuesByCity: [string, Venue[][]]}> = ({venuesBy
                 <div className={"grid grid-cols-2 md:grid-cols-4 gap-4"}>
                     {(vbc[1] as Venue[]).map( (venue: Venue) => (
                         <div key={venue.id} className="card card-compact w-full bg-base-100 shadow-xl">
-                            <figure><img src={venue.picture} alt={venue.name} /></figure>
+                            <figure><img src={venue.thumbnail} alt={venue.name} /></figure>
                             <div className="card-body">
                                 <h2 className="card-title">{venue.name}</h2>
                                 <div className="card-actions justify-end">

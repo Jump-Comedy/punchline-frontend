@@ -13,6 +13,7 @@ import {isVenue} from "../../../guards/isVenue";
 import Link from "next/link";
 import {useMedusa} from "../../../hooks/medusa";
 import {Venue} from "../../../models/models";
+import {validateImage} from "../../../utils/validate-image";
 
 const Page: NextPageWithLayout = () => {
     const router = useRouter()
@@ -26,12 +27,7 @@ const Page: NextPageWithLayout = () => {
 
     const submit = async (values: VenueValues) => {
         try {
-            if ( !(typeof values.picture === 'string') && values.picture !== null ) {
-                const imageResult = await medusa.admin.uploads.create(values.picture)
-                if (imageResult.uploads && imageResult.uploads.length !== 0) {
-                    values.picture = imageResult.uploads[0].url;
-                }
-            }
+            if ( !(await validateImage(dispatch, medusa, values)) ) return
             const updated = await updateVenue(values).unwrap()
             setInitialValues(venueToInitialValues(updated))
             dispatch(addSuccess("Venue successfully updated"))
@@ -64,7 +60,7 @@ const Page: NextPageWithLayout = () => {
             country: venue.country,
             city: venue.city.id,
             id: venue.id,
-            picture: venue.picture,
+            thumbnail: venue.thumbnail,
             twitterProfile: venue.twitterProfile,
             instagramProfile: venue.instagramProfile,
             tiktokProfile: venue.tiktokProfile,

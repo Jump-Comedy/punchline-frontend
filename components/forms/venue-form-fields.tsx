@@ -27,7 +27,7 @@ export type VenueValues = {
     instagramProfile: string
     twitterProfile: string
     tiktokProfile: string
-    picture: string
+    thumbnail: string
     ticketStrategy: string
 }
 type VenueFormFieldsProps = {
@@ -46,12 +46,12 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
     if (!countries || !provinces || !timezones || !cities) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
-            {props.values.picture && <div className="mb-6">
-                <Image src={props.values.picture} alt={props.values.name} width={50} height={50}/>
+            {props.values.thumbnail && <div className="mb-6">
+                <Image src={props.values.thumbnail} alt={props.values.name} width={50} height={50}/>
             </div>}
             <div className="mb-6">
                 <div className="form-control w-full max-w-xs">
-                    <FileInput label="Picture" name="picture"
+                    <FileInput label="Picture" name="thumbnail"
                                className="file-input file-input-bordered w-full max-w-xs"/>
                 </div>
             </div>

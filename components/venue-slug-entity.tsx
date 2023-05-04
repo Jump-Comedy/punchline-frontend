@@ -22,7 +22,7 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
                 <FollowVenueButton venue={venue}/>
             </div>
             <figure>
-                <Image src={venue.picture} alt={venue.name} className="rounded-xl" width={500} height={500} />
+                <Image src={venue.thumbnail} alt={venue.name} className="rounded-xl" width={500} height={500} />
             </figure>
         </div>
         <div className={"mt-8"}>

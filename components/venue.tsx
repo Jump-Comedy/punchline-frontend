@@ -20,7 +20,7 @@ export function Venue({venue}: VenueProps) {
                 </div>
             </div>
         </div>
-        <div className={"basis-1/2"}><img src={venue.picture} alt={venue.name} className={"object-fill"} /></div>
+        <div className={"basis-1/2"}><img src={venue.thumbnail} alt={venue.name} className={"object-fill"} /></div>
     </div>
     </div>
 }

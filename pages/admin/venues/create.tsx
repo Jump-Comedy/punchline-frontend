@@ -10,6 +10,7 @@ import {scrollToTop} from "../../../utils/scroll-to-top";
 import {VenueFormFields, VenueValues} from "../../../components/forms/venue-form-fields";
 import Link from "next/link";
 import {useMedusa} from "../../../hooks/medusa";
+import {validateImage} from "../../../utils/validate-image";
 
 const initialValues: VenueValues = {
     name: '',
@@ -24,7 +25,7 @@ const initialValues: VenueValues = {
     instagramProfile: '',
     twitterProfile: '',
     tiktokProfile: '',
-    picture: '',
+    thumbnail: '',
     timezone: '',
     ticketStrategy: ''
 }
@@ -36,12 +37,7 @@ const Page: NextPageWithLayout = () => {
 
     const submit = async (values: VenueValues) => {
         try {
-            if ( !(typeof values.picture === 'string') && values.picture !== null ) {
-                const imageResult = await medusa.admin.uploads.create(values.picture)
-                if (imageResult.uploads && imageResult.uploads.length !== 0) {
-                    values.picture = imageResult.uploads[0].url;
-                }
-            }
+            if ( !(await validateImage(dispatch, medusa, values)) ) return
             await addVenue(values).unwrap()
             dispatch(addSuccess("Venue successfully created"))
         } catch (e: any) {
