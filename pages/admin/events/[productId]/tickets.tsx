@@ -69,7 +69,7 @@ const Page: NextPageWithLayout = () => {
                          options={product?.variants}/></Formik>
             </div>
         </div>
-        {tickets && tickets.length !== 0 && <div className={"badge badge-lg badge-accent"}>Total Tickets Sold: {tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)}</div>}
+        {tickets && tickets.length !== 0 && <div className={"rounded-box bg-gray-300 p-4 w-72 text-2xl "}>Total Tickets Sold: {tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)}</div>}
         {tickets && tickets.length !== 0 && <table className={"table table-compact"}>
             {tickets.map( (t: any) => (<tr key={t[0]}>
                 <td>
