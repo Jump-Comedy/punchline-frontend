@@ -59,11 +59,11 @@ export default function Page() {
             </thead>
         <tbody>
         {carts.map( (cart: Cart) => (
-            <tr id={cart.id}>
+            <tr key={cart.id}>
                 <td>{cart.customer ? <CustomerBasicInfo customer={cart.customer}/> : cart.email}</td>
                 <td>
                     {cart.items.map(item =>
-                        <div id={item.id}>{item.title}</div>
+                        <div key={item.id}>{item.title}</div>
                     )}
                 </td>
                 <td>
