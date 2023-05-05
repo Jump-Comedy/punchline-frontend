@@ -12,7 +12,7 @@ import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser}
 import {classNames} from "../../models/models";
 import {CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
-import {FaAddressCard, FaFileInvoice, FaMicrophone, FaStore, FaUsers} from "react-icons/fa";
+import {FaAddressCard, FaFileInvoice, FaMicrophone, FaShoppingCart, FaStore, FaUsers} from "react-icons/fa";
 import {PageName} from "../page-name";
 
 type NavItem = {
@@ -38,7 +38,8 @@ const nav: NavItem[] = [
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Categories', href: '/admin/product-categories/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] }
+    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] }
 
 ]
 
