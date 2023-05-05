@@ -42,6 +42,6 @@ export function FollowVenueButton({venue}: FollowVenueButtonProps) {
 
     return             <div>
         {customer && isFollowingVenue(customer, venue.id) ? <button  className={"btn btn-accent mb-10 btn-md"} onClick={e => unfollow(venue.id)}>Following {venue.name}</button> :
-            customer ? <button className={"btn btn-accent mb-10 btn-md"} onClick={e => follow(venue.id)}>Notify Me When Events are Added</button> : <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${venue.slug}`} className={"btn btn-accent mb-10 btn-md"}>Notify Me When Events are Added</Link>}
+            customer ? <button className={"btn btn-accent mb-10 btn-md"} onClick={e => follow(venue.id)}>Notify Me for New Shows</button> : <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${venue.slug}`} className={"btn btn-accent mb-10 btn-md"}>Notify Me for New Shows</Link>}
     </div>
 }
