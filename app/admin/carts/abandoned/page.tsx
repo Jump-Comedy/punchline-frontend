@@ -14,6 +14,7 @@ import {Form, Formik} from "formik";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
 import {isEmailContent} from "../../../../guards/isEmailContent";
+import {PageName} from "../../../../components/page-name";
 
 type EmailValues = {
     cartId: string
@@ -47,7 +48,10 @@ export default function Page() {
     }
 
     if (getAbandonedCartsIsLoading) return <div>Loading...</div>
-    return <>{carts.length !== 0 ? <div className="overflow-x-auto">
+    return <>
+        <PageName title={"Abandoned Carts"}/>
+
+        {carts.length !== 0 ? <div className="overflow-x-auto">
         <table className="table w-full">
             <thead>
             <tr>
