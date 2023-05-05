@@ -1,17 +1,19 @@
-import {NextPageWithLayout} from "../../_app";
+"use client";
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {useGetPaymentAccountsQuery, useLazyGetTransfersForConnectedAccountQuery} from "../../../store/apiSlice";
+import {useEffect, useState} from "react";
+import {useGetPaymentAccountsQuery, useLazyGetTransfersForConnectedAccountQuery} from "../../../../store/apiSlice";
 import Head from "next/head";
-import {formatAmount} from "../../../utils/price";
-import {formatOffsetDate} from "../../../utils/date";
-import {UnknownCountInput} from "../../../hooks/unknown-count-list";
+import {formatAmount} from "../../../../utils/price";
+import {formatOffsetDate} from "../../../../utils/date";
+import {UnknownCountInput} from "../../../../hooks/unknown-count-list";
 import {BeatLoader} from "react-spinners";
-import {PaymentTabs} from "../../../components/payment-tabs";
-import {SelectInput} from "../../../components/forms/select-input";
+import {PaymentTabs} from "../../../../components/payment-tabs";
+import {SelectInput} from "../../../../components/forms/select-input";
 import {Form, Formik} from "formik";
-import accountsToPaymentAccountOptions, {PaymentAccountOption} from "../../../utils/accounts-to-payment-account-options";
+import accountsToPaymentAccountOptions, {
+    PaymentAccountOption
+} from "../../../../utils/accounts-to-payment-account-options";
+import {PageName} from "../../../../components/page-name";
 
 const getDescription = (obj: any) => {
     if (obj.description) {
@@ -24,7 +26,7 @@ const getDescription = (obj: any) => {
         return <div className="badge badge-ghost">n/a</div>
     }
 }
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     const [getTransfersForConnectedAccount, result] = useLazyGetTransfersForConnectedAccountQuery()
     const {data: user} = useGetPaymentAccountsQuery()
     const [paymentAccountOptions, setPaymentAccountOptions] = useState<PaymentAccountOption[]>([])
@@ -53,6 +55,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Transfers</title>
         </Head>
+        <PageName title={"Payment History"}/>
         <PaymentTabs activeId={"payment-history"}/>
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">
@@ -91,13 +94,4 @@ const Page: NextPageWithLayout = () => {
             {offset && <button className={"btn btn-accent"} onClick={() => paginate({offset}, paymentAccountSelectedOption)}>Next</button>}
         </div>
     </>
-}
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Payment History"}>
-            {page}
-        </AdminLayout>
-    )
 }

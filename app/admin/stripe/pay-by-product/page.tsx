@@ -1,27 +1,27 @@
-import {ReactElement, useEffect, useState} from "react";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../_app";
+"use client";
+import * as React from "react";
+import {useEffect, useState} from "react";
 import {
     useCashOutMutation,
     useLazyGetPaymentInfoByProductIdQuery,
     useLazyGetProductsToManageQuery
-} from "../../../store/apiSlice";
+} from "../../../../store/apiSlice";
 import {Product} from "@medusajs/medusa";
-import {SelectInput} from "../../../components/forms/select-input";
-import * as React from "react";
-import {isProductPaymentInfo, ProductPaymentInfo} from "../../../models/models";
+import {SelectInput} from "../../../../components/forms/select-input";
+import {isProductPaymentInfo, ProductPaymentInfo} from "../../../../models/models";
 import {Form, Formik} from "formik";
-import {useAppDispatch} from "../../../store/store";
-import {addError, addSuccess} from "../../../store/messages-slice";
+import {useAppDispatch} from "../../../../store/store";
+import {addError, addSuccess} from "../../../../store/messages-slice";
 import {BeatLoader} from "react-spinners";
-import {PaymentTabs} from "../../../components/payment-tabs";
-import {formatAmountOnly} from "../../../utils/price";
+import {PaymentTabs} from "../../../../components/payment-tabs";
+import {formatAmountOnly} from "../../../../utils/price";
+import {PageName} from "../../../../components/page-name";
 
 type CashOutValues = {
     productId: string
     amount?: number
 }
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
     const [productPaymentInfo, setProductPaymentInfo] = useState<ProductPaymentInfo>()
@@ -71,6 +71,7 @@ const Page: NextPageWithLayout = () => {
 
     return <>
 
+        <PageName title={"Cash Out"}/>
         <PaymentTabs activeId={"cash-out"}/>
 
         {products && products.length !== 0 ? <Formik initialValues={{
@@ -113,14 +114,4 @@ const Page: NextPageWithLayout = () => {
                 {cashOutAmount == 0 && <p>There is nothing to cash out.</p>}
             </div></>}</Form>}
     </Formik> : 'No products found.'}</>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Cash Out"}>
-            {page}
-        </AdminLayout>
-    )
 }

@@ -1,19 +1,19 @@
+"use client";
 import {useLazyGetCustomersQuery, useResetCustomerStripeMutation} from "../../../../store/apiSlice";
 import {PaginationInput, usePagination} from "../../../../hooks/pagination";
-import {ReactElement, useState} from "react";
+import {useState} from "react";
 import {Customer} from "@medusajs/medusa";
 import ReactPaginate from "react-paginate";
-import {NextPageWithLayout} from "../../../_app";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import Head from "next/head";
 import {useAppDispatch} from "../../../../store/store";
 import {addSuccess} from "../../../../store/messages-slice";
 import {ROLE_ADMIN, useAdminUser} from "../../../../hooks/admin-user";
 import {OrderTabs} from "../../../../components/order-tabs";
 import CustomerBasicInfo from "../../../../components/customer-basic-info";
+import {PageName} from "../../../../components/page-name";
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
 
     const [getCustomers] = useLazyGetCustomersQuery()
     const [customers, setCustomers] = useState<Customer[]>()
@@ -41,6 +41,8 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Customers</title>
         </Head>
+        <PageName title={"Customers"}/>
+
         <OrderTabs activeId={"customers"}/>
         {pageCount && customers && customers.length !== 0 ? <div className="overflow-x-auto">
         <table className="table w-full">
@@ -65,14 +67,4 @@ const Page: NextPageWithLayout = () => {
             pageCount={pageCount}
         />
     </div> : <div className={"mt-2"}>No customers found.</div>}</>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Customers"}>
-            {page}
-        </AdminLayout>
-    )
 }

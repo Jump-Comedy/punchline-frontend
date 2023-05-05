@@ -1,15 +1,15 @@
-import {useLazyGetOrdersForLoggedInAdminUserQuery } from "../../../../store/apiSlice";
+"use client";
+import {useLazyGetOrdersForLoggedInAdminUserQuery} from "../../../../store/apiSlice";
 import OrderList from "../../../../components/order-list";
 import ReactPaginate from "react-paginate";
-import {ReactElement, useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {Order} from "@medusajs/medusa";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../_app";
 import Head from "next/head";
 import {OrderTabs} from "../../../../components/order-tabs";
+import {PageName} from "../../../../components/page-name";
 
-const Page: NextPageWithLayout = () => {
+export default function Page(){
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
     const [orders, setOrders] = useState<Order[]>()
 
@@ -29,6 +29,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Order List</title>
         </Head>
+        <PageName title={"Orders"}/>
         <OrderTabs activeId={"orders"}/>
         <OrderList orders={orders}/>
         <ReactPaginate
@@ -37,14 +38,4 @@ const Page: NextPageWithLayout = () => {
             pageCount={pageCount}
         />
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Orders"}>
-            {page}
-        </AdminLayout>
-    )
 }

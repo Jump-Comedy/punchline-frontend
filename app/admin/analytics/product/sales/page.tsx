@@ -1,15 +1,15 @@
+"use client";
 import {useLazyGetProductSalesSummaryQuery} from "../../../../../store/apiSlice";
 import {formatAmount} from "../../../../../utils/price";
 import {toShowtime} from "../../../../../utils/date";
 import {PaginationInput, usePagination} from "../../../../../hooks/pagination";
-import {ReactElement, useState} from "react";
+import {useState} from "react";
 import ReactPaginate from "react-paginate";
-import AdminLayout from "../../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../../_app";
 import Head from "next/head";
 import {OrderTabs} from "../../../../../components/order-tabs";
+import {PageName} from "../../../../../components/page-name";
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
 
     const [getSalesSummary] = useLazyGetProductSalesSummaryQuery()
     const [records, setRecords] = useState<any[]>([])
@@ -27,6 +27,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Sales Summary</title>
         </Head>
+        <PageName title={"Sales Summary"}/>
         <OrderTabs activeId={"sales-summary"}/>
         {records && records.length !== 0  ? <div className="overflow-x-auto">
         <table className="table w-full">
@@ -54,13 +55,4 @@ const Page: NextPageWithLayout = () => {
             pageCount={pageCount}
         />
         </div> : <div className={"mt-2"}>No orders found.</div>}</>
-}
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Sales Summary"}>
-            {page}
-        </AdminLayout>
-    )
 }

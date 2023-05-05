@@ -1,7 +1,8 @@
+"use client"
 import {formatAmount} from "../utils/price";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../utils/date";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import CustomerBasicInfo from "./customer-basic-info";
 
 type OrderListProps = {

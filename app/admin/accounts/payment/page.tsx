@@ -1,6 +1,6 @@
+"use client";
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import {NextPageWithLayout} from "../../../_app";
+import {useEffect, useState} from "react";
 import {useAppDispatch} from "../../../../store/store";
 import {
     useEnablePaymentDestinationMutation,
@@ -11,23 +11,24 @@ import {
 import {addError} from "../../../../store/messages-slice";
 import {PaymentDestination, User} from "../../../../models/models";
 import Head from "next/head";
-import AdminLayout from "../../../../components/layout/admin-layout";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../components/forms/select-input";
 import {CreateAccountValues} from "../../../../components/resume-stripe-payment-account-button";
-import {useRouter} from "next/router";
+import {ReadonlyURLSearchParams, useRouter, useSearchParams} from "next/navigation";
 import {FaCheckCircle, FaSkullCrossbones} from "react-icons/fa";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
 import {Message} from "../../../../components/message";
 import {PaymentTabs} from "../../../../components/payment-tabs";
+import {PageName} from "../../../../components/page-name";
 
 const currencies = [{label: "Canadian Dollars", value: "cad"}]
 const countries = [{label: "Canada", value: "CA"}]
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     const router = useRouter()
-    const {status} = router.query
+    const searchParams = useSearchParams() as ReadonlyURLSearchParams
+    const status = searchParams.get("status")
     const [getPaymentAccounts] = useLazyGetPaymentAccountsQuery()
     const [user, setUser] = useState<User>()
     const dispatch = useAppDispatch()
@@ -82,6 +83,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Payment Accounts</title>
         </Head>
+        <PageName title={"Payment Methods"}/>
         <PaymentTabs activeId={"setup-stripe"}/>
         {status === 'success' && <Message message={"Account successfully setup."} type={"success"}/>}
         {status === 'error' && <Message message={"There was a problem setting up the account."} type={"error"}/>}
@@ -163,14 +165,4 @@ const Page: NextPageWithLayout = () => {
             </div>
         </div>
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Payment Accounts"}>
-            {page}
-        </AdminLayout>
-    )
 }
