@@ -70,7 +70,7 @@ const Page: NextPageWithLayout = () => {
         </Head>
         <div className="text-sm breadcrumbs">
             <ul>
-                <li><Link href={"/admin/events/list"}>Manage Events</Link></li>
+                <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Create Event</li>
             </ul>
         </div>
