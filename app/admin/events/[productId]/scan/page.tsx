@@ -1,29 +1,25 @@
+"use client";
 import {
     useCheckInTicketMutation,
     useLazyGetProductQuery,
     useLazyGetProductVariantQuery,
     useLazyGetTicketsQuery
-} from "../../../../store/apiSlice";
+} from "../../../../../store/apiSlice";
 import * as React from "react";
-import {ReactElement, useEffect, useRef, useState} from "react";
-import {useRouter} from "next/router";
-import {Product, Ticket} from "../../../../models/models";
-import QRCodeScanner from "../../../../components/qr-code-scanner";
+import {useEffect, useRef, useState} from "react";
+import {Product, Ticket} from "../../../../../models/models";
+import QRCodeScanner from "../../../../../components/qr-code-scanner";
 import {toast, ToastContainer} from "react-toastify";
 import structuredClone from '@ungap/structured-clone';
 import {ProductVariant} from "@medusajs/medusa";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../_app";
 import Head from "next/head";
 import Link from "next/link";
-import {SelectInput} from "../../../../components/forms/select-input";
-import {isProduct} from "../../../../guards/isProduct";
+import {SelectInput} from "../../../../../components/forms/select-input";
+import {isProduct} from "../../../../../guards/isProduct";
 import {Formik} from "formik";
-import {toastOptions} from "../../../../utils/toast-options";
+import {toastOptions} from "../../../../../utils/toast-options";
 
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {productId} = router.query
+export default function Page({params}: any){
     const [getTickets] = useLazyGetTicketsQuery()
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
@@ -37,16 +33,14 @@ const Page: NextPageWithLayout = () => {
     const [product, setProduct] = useState<Product>()
 
     useEffect(() => {
-        if (!productId) return;
-
         const load = async () => {
-            const product = (await getProduct(productId as string)).data
+            const product = (await getProduct(params.productId)).data
             if (isProduct(product)) {
                 setProduct(product)
             }
         }
         load()
-    }, [productId])
+    }, [])
 
     const loadVariant = async (productVariantId: string) => {
         setVariant((await getProductVariant(productVariantId)).data)
@@ -161,14 +155,4 @@ const Page: NextPageWithLayout = () => {
                 </table>
             </div>}
             </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Scan Tickets"}>
-            {page}
-        </AdminLayout>
-    )
 }

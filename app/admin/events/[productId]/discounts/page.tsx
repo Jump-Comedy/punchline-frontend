@@ -1,27 +1,24 @@
+"use client";
 import * as React from 'react';
-import {ReactElement, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {
     useDeleteDiscountMutation,
     useLazyGetDiscountsByProductIdQuery,
     useLazyGetProductQuery
-} from "../../../../store/apiSlice";
-import {useRouter} from "next/router";
-import {isProduct} from "../../../../guards/isProduct";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../_app";
-import {Product} from "../../../../models/models";
+} from "../../../../../store/apiSlice";
+import {isProduct} from "../../../../../guards/isProduct";
+import {Product} from "../../../../../models/models";
 import Head from "next/head";
 import Link from "next/link";
 import {Discount} from "@medusajs/medusa";
-import {formatDate} from "../../../../utils/date";
-import {AddDiscount} from "../../../../components/add-discount";
-import {EditDiscount} from "../../../../components/edit-discount";
+import {formatDate} from "../../../../../utils/date";
+import {AddDiscount} from "../../../../../components/add-discount";
+import {EditDiscount} from "../../../../../components/edit-discount";
 import {toast, ToastContainer} from 'react-toastify';
-import {toastOptions} from "../../../../utils/toast-options";
+import {toastOptions} from "../../../../../utils/toast-options";
+import {PageName} from "../../../../../components/page-name";
 
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {productId} = router.query
+export default function Page ({params}: any) {
     const [product, setProduct] = useState<Product>()
     const [discounts, setDiscounts] = useState<Discount[]>([])
     const [getDiscountsByProductId] = useLazyGetDiscountsByProductIdQuery()
@@ -35,17 +32,18 @@ const Page: NextPageWithLayout = () => {
 
 
     useEffect(() => {
-        if (!productId) return;
+        console.log("params a", params)
+        if (!params.productId) return
         const load = async () => {
-            const result = (await getProduct(productId as string)).data
+            const result = (await getProduct(params.productId)).data
             if (isProduct(result)) {
                 setProduct(result)
             }
-            const discounts = (await getDiscountsByProductId(productId as string)).data
+            const discounts = (await getDiscountsByProductId(params.productId)).data
             setDiscounts(discounts as Discount[])
         }
         load()
-    }, [productId, getProduct, render])
+    }, [getProduct, render])
 
     const deleteDiscountHandler = async (discountId: string) => {
         try {
@@ -75,6 +73,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Manage Promo Codes</title>
         </Head>
+        <PageName title={"Manage Promo Codes"}/>
         <ToastContainer/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
@@ -86,7 +85,7 @@ const Page: NextPageWithLayout = () => {
 
 
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
-            <AddDiscount onClose={addModalClose} productId={productId as string} onComplete={() => setRender(r => r+1)}/>
+            <AddDiscount onClose={addModalClose} productId={params.productId} onComplete={() => setRender(r => r+1)}/>
         </div>}
         {showEditModal && discountIdBeingEdited && <div className={`modal cursor-pointer w-full max-w-full  ${showEditModal ? 'modal-open' : ''}`}>
             <EditDiscount onClose={editModalClose} discountId={discountIdBeingEdited} onComplete={() => setRender(r => r+1)}/>
@@ -120,14 +119,4 @@ const Page: NextPageWithLayout = () => {
             </tbody>
             </table></div> : <p className={"p-6"}>No promo codes exists.</p>}
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Manage Promo Codes"}>
-            {page}
-        </AdminLayout>
-    )
 }

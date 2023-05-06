@@ -1,26 +1,24 @@
+"use client"
 import {
     useLazyGetProductQuery,
     useLazyGetProductVariantQuery,
     useLazyGetTicketsForVariantQuery
-} from "../../../../store/apiSlice";
+} from "../../../../../store/apiSlice";
 import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
-import {useRouter} from "next/router";
-import {Product} from "../../../../models/models";
+import {Product} from "../../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../_app";
+import AdminLayout from "../../../../../components/layout/admin-layout";
+import {NextPageWithLayout} from "../../../../../pages/_app";
 import Head from "next/head";
 import Link from "next/link";
-import {SelectInput} from "../../../../components/forms/select-input";
-import {isProduct} from "../../../../guards/isProduct";
+import {SelectInput} from "../../../../../components/forms/select-input";
+import {isProduct} from "../../../../../guards/isProduct";
 import {Formik} from "formik";
-import {getVariantDisplayTitle} from "../../../../components/variant-info";
-import CustomerBasicInfo from "../../../../components/customer-basic-info";
+import {getVariantDisplayTitle} from "../../../../../components/variant-info";
+import CustomerBasicInfo from "../../../../../components/customer-basic-info";
 
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {productId} = router.query
+const Page: NextPageWithLayout = ({params}: any) => {
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [variant, setVariant] = useState<ProductVariant>()
     const [getProduct] = useLazyGetProductQuery()
@@ -29,16 +27,14 @@ const Page: NextPageWithLayout = () => {
     const [tickets, setTickets] = useState<any>()
 
     useEffect(() => {
-        if (!productId) return;
-
         const load = async () => {
-            const product = (await getProduct(productId as string)).data
+            const product = (await getProduct(params.productId)).data
             if (isProduct(product)) {
                 setProduct(product)
             }
         }
         load()
-    }, [productId])
+    }, [])
 
     const loadVariant = async (productVariantId: string) => {
         const variant = (await getProductVariant(productVariantId)).data as ProductVariant

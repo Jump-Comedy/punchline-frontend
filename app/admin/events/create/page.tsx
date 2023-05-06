@@ -1,20 +1,21 @@
+"use client"
 import * as React from 'react';
 import {ReactElement, useEffect} from 'react';
-import {useAddEventMutation, useGetAccountsQuery, useGetProductCategoriesForUserQuery} from "../../../store/apiSlice";
-import {useAppDispatch} from "../../../store/store";
-import {addError, addSuccess} from "../../../store/messages-slice";
-import {useMedusa} from "../../../hooks/medusa";
-import {NextPageWithLayout} from "../../_app";
-import AdminLayout from "../../../components/layout/admin-layout";
+import {useAddEventMutation, useGetAccountsQuery, useGetProductCategoriesForUserQuery} from "../../../../store/apiSlice";
+import {useAppDispatch} from "../../../../store/store";
+import {addError, addSuccess} from "../../../../store/messages-slice";
+import {useMedusa} from "../../../../hooks/medusa";
+import {NextPageWithLayout} from "../../../../pages/_app";
+import AdminLayout from "../../../../components/layout/admin-layout";
 import {
     EventFormFields,
     EventValues,
     multiplyAmountsBy100
-} from "../../../components/forms/event-form-fields";
-import {useRouter} from "next/router";
+} from "../../../../components/forms/event-form-fields";
+import {useRouter} from "next/navigation";
 import Head from "next/head";
 import Link from "next/link";
-import {validateImage} from "../../../utils/validate-image";
+import {validateImage} from "../../../../utils/validate-image";
 
 
 const initialValues: EventValues = {
@@ -44,9 +45,8 @@ const Page: NextPageWithLayout = () => {
         try {
             if ( !(await validateImage(dispatch, medusa, values)) ) return
             const event = await addEvent(multiplyAmountsBy100(values)).unwrap()
-            router.push(`/admin/events/${event.id}/edit`).then(() => {
-                dispatch(addSuccess("Event successfully created"))
-            })
+            router.push(`/admin/events/${event.id}/edit`);
+            dispatch(addSuccess("Event successfully created"))
 
         } catch (e: any) {
             dispatch(addError(e.data.error))

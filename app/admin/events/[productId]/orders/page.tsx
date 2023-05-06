@@ -1,37 +1,32 @@
-import {NextPageWithLayout} from "../../../_app";
-import {useRouter} from "next/router";
+"use client";
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {useLazyGetOrdersByProductIdQuery} from "../../../../store/apiSlice";
+import {useEffect, useState} from "react";
+import {useLazyGetOrdersByProductIdQuery} from "../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
-import {formatDate} from "../../../../utils/date";
-import {getVariantDisplayTitle} from "../../../../components/variant-info";
+import {formatDate} from "../../../../../utils/date";
+import {getVariantDisplayTitle} from "../../../../../components/variant-info";
 import Link from "next/link";
 import Head from "next/head";
-import CustomerBasicInfo from "../../../../components/customer-basic-info";
+import CustomerBasicInfo from "../../../../../components/customer-basic-info";
+import {PageName} from "../../../../../components/page-name";
 
 
 const itemsInfo = (order: Order) => {
     const result = order.items.map(i => <div key={i.id}>{getVariantDisplayTitle(i.variant, false)} <span className={"badge"}>{i.quantity}</span></div>)
     return <>{result}</>
 }
-const Page: NextPageWithLayout = () => {
+export default function Page({params}: any) {
 
     const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery()
-    const router = useRouter()
-    const {productId} = router.query
     const [orders, setOrders] = useState<Order[]>([])
 
     useEffect(() => {
-        if (!productId) return;
-
         const load = async () => {
-            const orders = (await getOrdersByProductId(productId as string)).data
+            const orders = (await getOrdersByProductId(params.productId)).data
             setOrders(orders as Order[])
         }
         load()
-    }, [productId, getOrdersByProductId])
+    }, [getOrdersByProductId])
 
     return <>
         <Head>
@@ -43,6 +38,7 @@ const Page: NextPageWithLayout = () => {
                 <li>Event Orders</li>
             </ul>
         </div>
+        <PageName title={"View Orders"}/>
         {orders && orders.length !== 0 ? <div className="overflow-x-auto">
             <table className="table w-full">
                 <thead>
@@ -66,14 +62,4 @@ const Page: NextPageWithLayout = () => {
             </table>
         </div> : <div>No orders found</div>}
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"View Orders"}>
-            {page}
-        </AdminLayout>
-    )
 }
