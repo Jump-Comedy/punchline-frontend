@@ -22,8 +22,8 @@ import {Message} from "../../../../components/message";
 import {PaymentTabs} from "../../../../components/payment-tabs";
 import {PageName} from "../../../../components/page-name";
 
-const currencies = [{label: "Canadian Dollars", value: "cad"}]
-const countries = [{label: "Canada", value: "CA"}]
+const currencies = [{label: "Canadian Dollars", value: "cad"}, {label: "US Dollars", value: "usd"}]
+const countries = [{label: "Canada", value: "CA"}, {label: "USA", value: "US"}]
 
 export default function Page() {
     const router = useRouter()

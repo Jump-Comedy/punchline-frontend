@@ -16,8 +16,8 @@ export interface CreateAccountValues {
     countryCode: string
     accountId?: string
 }
-const currencies = [{label: "Canadian Dollars", value: "cad"}]
-const countries = [{label: "Canada", value: "CA"}]
+const currencies = [{label: "Canadian Dollars", value: "cad"}, {label: "US Dollars", value: "usd"}]
+const countries = [{label: "Canada", value: "CA"}, {label: "USA", value: "US"}]
 
 export default function StripeCreateAccountLinks({text = "Your Stripe account is not setup.", label = "Setup Account"}: StripeCreateAccountLinksProps) {
 
