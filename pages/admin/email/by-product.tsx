@@ -16,6 +16,7 @@ import {TextInput} from "../../../components/forms/text-input";
 import {addError, addSuccess} from "../../../store/messages-slice";
 import {useRouter} from "next/router";
 import Link from "next/link";
+import {getVariantDisplayTitle} from "../../../components/variant-info";
 
 type SendEmailValues = {
     productId: string
@@ -79,7 +80,7 @@ const Page: NextPageWithLayout = () => {
     return <>
         <div className="text-sm breadcrumbs">
             <ul>
-                <li><Link href={"/admin/events/list"}>Manage Events</Link></li>
+                <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Send Email</li>
             </ul>
         </div>
@@ -104,7 +105,7 @@ const Page: NextPageWithLayout = () => {
         {variants && <><div className="mb-6">
             <div className="form-control w-full max-w-xs">
                 <SelectInput label="Select a Show" className="select select-bordered"
-                             name="variantId" optionDisplayField="title"
+                             name="variantId" optionDisplayField={(v: ProductVariant) => getVariantDisplayTitle(v)}
                              onChange={(e: any) => {showEmailByVariantId(e.target.value); props.values.variantId = e.target.value}}
                              optionValueField="id" defaultDisplay="Select a Show"
                              options={variants}/>
