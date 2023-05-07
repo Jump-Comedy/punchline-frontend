@@ -15,6 +15,7 @@ import {BeatLoader} from "react-spinners";
 import {ToastContainer, toast} from 'react-toastify';
 import {useFeatureFlag} from "../hooks/feature-flag";
 import {CartCustomerValues} from "../pages/store/cart";
+import {Cart} from "@medusajs/medusa";
 
 type FormProps = {
     clientSecret: string;
@@ -25,7 +26,7 @@ export default function Form({clientSecret, total, customerValues}: FormProps) {
     const stripe = useStripe();
     const elements = useElements();
     const dispatch = useAppDispatch();
-    const cart = useSelector(selectCartState)
+    const cart = useSelector(selectCartState) as Cart
     const router = useRouter()
     const {flagValue: enableThirdPartyPayments} = useFeatureFlag("third_party_payments")
     const [submittingPayment, setSubmittingPayment] = useState(false);
