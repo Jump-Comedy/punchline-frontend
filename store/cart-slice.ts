@@ -1,7 +1,7 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import Medusa from "@medusajs/medusa-js";
 import {AppState} from "./store";
-import {Cart} from "@medusajs/medusa";
+import {Cart, Region} from "@medusajs/medusa";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -15,7 +15,7 @@ async function addShippingOption(cart: Partial<Cart>) {
     const shippingOptions = (await medusa.shippingOptions.listCartOptions(cart.id as string)).shipping_options
     const serviceFeesOption = shippingOptions.find((so) => so.provider_id === "service-fees")
     if (serviceFeesOption) {
-        const response = await medusa.carts.addShippingMethod(cart.id as string, {option_id: serviceFeesOption.id})
+        const response = await medusa.carts.addShippingMethod(cart.id as string, {option_id: serviceFeesOption.id as string})
         return response.cart
     }
     return cart
@@ -56,7 +56,7 @@ export const removePromoCode = createAsyncThunk('medusa/carts/remove-promo-code'
 })
 
 
-export const completeCart = createAsyncThunk('medusa/carts/complete', async (): Promise<Cart> => {
+export const completeCart = createAsyncThunk('medusa/carts/complete', async (arg, thunkAPI): Promise<Cart | undefined> => {
     const cartId = localStorage.getItem("cartId") as string;
     try {
         await medusa.carts.complete(cartId)
@@ -65,32 +65,26 @@ export const completeCart = createAsyncThunk('medusa/carts/complete', async (): 
     }
     localStorage.removeItem("cartId")
 
-    return await createOrFetchCart();
+    return await createOrFetchCart(thunkAPI);
 })
 
-export const fetchCart = createAsyncThunk('medusa/carts/fetch', async (): Promise<Cart>  => {
-    return await createOrFetchCart();
+export const fetchCart = createAsyncThunk('medusa/carts/fetch', async (arg, thunkAPI): Promise<Cart | undefined>  => {
+    return await createOrFetchCart(thunkAPI);
 })
 
-const createOrFetchCart = async (): Promise<Cart>  => {
+const createOrFetchCart = async (thunkAPI: any): Promise<Cart | undefined>  => {
     const cartId = localStorage.getItem("cartId");
     if (!cartId) {
-        try {
-            const response = await medusa.carts.create()
-            localStorage.setItem("cartId", response.cart.id)
-            return response.cart as Cart;
-        } catch (e) {
-            throw e;
-        }
+        const result = createRegionalCart(thunkAPI)
+        if (result !== undefined) return result
     } else {
         try {
             const response = await medusa.carts.retrieve(cartId)
             return response.cart as Cart;
         } catch (e) {
             try {
-                const response = await medusa.carts.create()
-                localStorage.setItem("cartId", response.cart.id)
-                return response.cart as Cart;
+                const result = createRegionalCart(thunkAPI)
+                if (result !== undefined) return result
             } catch (e) {
                 throw e;
             }
@@ -98,8 +92,32 @@ const createOrFetchCart = async (): Promise<Cart>  => {
     }
 }
 
+const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  {
+    let region: Region | string | null = localStorage.getItem("region");
+    if (!region) {
+        const response = await medusa.regions.list()
+        if (response.regions.length === 1) {
+            localStorage.setItem("region", JSON.stringify(response.regions[0]))
+            region = response.regions[0]
+        } else {
+            thunkAPI.dispatch(regionNotAssigned())
+            return undefined
+        }
+    }
+    const response = await medusa.carts.create({region_id: (region as Region).id})
+    localStorage.setItem("cartId", response.cart.id)
+    return response.cart as Cart;
+}
+
+export enum RegionStatus {
+    NOT_INITIALIZED,
+    ASSIGNED,
+    INITIALIZED_NOT_ASSIGNED,
+}
+
 export interface CartState {
-    cart: Partial<Cart>;
+    cart: Partial<Cart> | undefined;
+    regionStatus: RegionStatus
     stripeSecretKey: string | undefined
     status: 'idle' | 'loading' | 'succeeded' | 'failed',
     error: string | null | undefined
@@ -107,6 +125,7 @@ export interface CartState {
 
 const initialState: CartState = {
     cart: {items: [], total: 0, subtotal: 0},
+    regionStatus: RegionStatus.NOT_INITIALIZED,
     stripeSecretKey: undefined,
     status: 'idle',
     error: null
@@ -118,6 +137,13 @@ const cartSlice = createSlice({
     reducers: {
         replaceCart(state, action) {
             state.cart = action.payload;
+        },
+        regionNotAssigned(state) {
+            state.regionStatus = RegionStatus.INITIALIZED_NOT_ASSIGNED
+        },
+        assignRegion(state, action) {
+            state.regionStatus = RegionStatus.ASSIGNED
+            localStorage.setItem("region", JSON.stringify(action.payload))
         }
     },
     extraReducers(builder) {
@@ -221,12 +247,13 @@ const cartSlice = createSlice({
     }
 });
 
-export const selectCartState = (state: AppState): Partial<Cart> => state.cart.cart;
-export const selectCartId = (state: AppState): string | undefined => state.cart.cart.id;
+export const selectCartState = (state: AppState): Partial<Cart | undefined> => state.cart.cart;
+export const selectCartId = (state: AppState): string | undefined => state.cart.cart?.id;
+export const selectRegionStatus = (state: AppState): RegionStatus => state.cart.regionStatus
 
 export default cartSlice.reducer
 
-export const {replaceCart} = cartSlice.actions;
+export const {replaceCart, regionNotAssigned, assignRegion} = cartSlice.actions;
 
 
 

@@ -33,6 +33,7 @@ import {Formik, Form} from "formik";
 import {TextInput} from "../../components/forms/text-input";
 import {scrollToTop} from "../../utils/scroll-to-top";
 import {useRouter} from "next/router";
+import {Stripe} from "@stripe/stripe-js";
 
 export type CartCustomerValues = {
     firstName: string
@@ -48,7 +49,7 @@ const Page: NextPageWithLayout = () => {
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
-    const cart = useSelector(selectCartState);
+    const cart = useSelector(selectCartState) as Cart;
     const {loggedIn, customer} = useStoreUser()
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
@@ -331,7 +332,7 @@ const Page: NextPageWithLayout = () => {
                     {showPaymentSection && <form id={"payment-form"}><div className="mt-10 border-t border-gray-200 pt-10">
                         <h2 className="text-lg font-medium text-gray-900">Payment</h2>
                         <div className="mt-6 grid gap-y-6 gap-x-4">
-                            {clientSecret && <Elements stripe={stripePromise} options={{
+                            {clientSecret && <Elements stripe={stripePromise as unknown as Stripe} options={{
                                 clientSecret
                             }}><StripePaymentForm customerValues={customerInfoInitialValues} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
                         </div>

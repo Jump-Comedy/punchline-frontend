@@ -1,9 +1,32 @@
 import {loadStripe} from "@stripe/stripe-js";
+import {Region} from "@medusajs/medusa";
+
+const getRegion = (): (Region | undefined) => {
+    let region: Region | string | null = null
+    if (typeof window !== 'undefined') {
+        region = localStorage["region"]
+        if (region) {
+            region = JSON.parse(region as string)
+            return region as Region
+        }
+    }
+    return undefined
+}
 
 export const loadStripeByRegion = () => {
-    return loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string)
+    let stripeKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
+    const region = getRegion()
+    if (region && region.currency_code === 'us') {
+        stripeKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY_US as string
+    }
+    return loadStripe(stripeKey)
 }
 
 export const getStripePaymentProviderId = () => {
-    return "custom-stripe-provider"
+    let provider = "custom-stripe-provider"
+    const region = getRegion()
+    if (region && region.currency_code === 'us') {
+        provider = "custom-stripe-provider-us"
+    }
+   return provider
 }

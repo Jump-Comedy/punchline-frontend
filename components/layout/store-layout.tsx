@@ -10,6 +10,7 @@ import {setCustomer} from "../../store/user-slice";
 import {useStoreUser} from "../../hooks/store-user";
 import Link from "next/link";
 import Image from "next/image";
+import RegionSelector from "../region-selector";
 
 const navigation = {
     pages: [
@@ -105,7 +106,7 @@ export default function StoreLayout({children}: any) {
             <header className="relative z-10">
                 <nav aria-label="Top">
                     {/* Top navigation */}
-
+                    <RegionSelector/>
                     {/* Secondary navigation */}
                     <div className="bg-white">
                         <div className="border-b border-gray-200">
