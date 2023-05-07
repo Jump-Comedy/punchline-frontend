@@ -6,7 +6,7 @@ import {selectCartState} from "../store/cart-slice";
 import {Cart} from "@medusajs/medusa";
 
 export default function CartButton() {
-    const cart = useSelector(selectCartState);
+    const cart = useSelector(selectCartState) as Cart;
 
     const getItemCount = (cart: Partial<Cart>) => {
         if (!cart || !cart.items) return 0;
