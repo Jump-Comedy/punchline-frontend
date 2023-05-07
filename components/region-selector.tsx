@@ -15,7 +15,9 @@ export default function RegionSelector() {
     const dispatch = useAppDispatch()
 
     return <Formik initialValues={{id: ''}} onSubmit={(values: RegionSelectorValues) => {
-        dispatch(assignRegion(regions.find(r => r.id === values.id)))
+        const region = regions.find(r => r.id === values.id)
+        localStorage.setItem("region", JSON.stringify(region))
+        dispatch(assignRegion())
         dispatch(fetchCart())
     }}>{props => <Form>
         <div className={`modal ${regionStatus === RegionStatus.INITIALIZED_NOT_ASSIGNED ? 'modal-open' : ''}`}>

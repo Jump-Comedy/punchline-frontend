@@ -103,6 +103,8 @@ const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  
             thunkAPI.dispatch(regionNotAssigned())
             return undefined
         }
+    } else {
+        region = JSON.parse(region) as Region
     }
     const response = await medusa.carts.create({region_id: (region as Region).id})
     localStorage.setItem("cartId", response.cart.id)
@@ -141,9 +143,8 @@ const cartSlice = createSlice({
         regionNotAssigned(state) {
             state.regionStatus = RegionStatus.INITIALIZED_NOT_ASSIGNED
         },
-        assignRegion(state, action) {
+        assignRegion(state) {
             state.regionStatus = RegionStatus.ASSIGNED
-            localStorage.setItem("region", JSON.stringify(action.payload))
         }
     },
     extraReducers(builder) {
