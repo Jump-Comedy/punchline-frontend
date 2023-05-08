@@ -45,18 +45,18 @@ export default function RegionSelector() {
                     setShowRegionModal(false)
                 }}>{props => <Form>
                     <div className={`modal ${showRegionModal ? 'modal-open' : ''}`}>
-                        <div className="modal-box">
+                        <div className="modal-box w-64">
                             <h3 className="font-bold text-lg">Select a Country</h3>
                             <div className="py-4">
                                 <div className="mb-3">
-                                        <SelectInput label="Select a Region" className="select select-bordered"
+                                        <SelectInput label="Select a Country" className="w-full select select-bordered"
                                                      name="id" optionDisplayField="name"
                                                      optionValueField="id" defaultDisplay="Choose a country"
                                                      options={regions}/>
                                 </div>
                             </div>
-                            <div className="modal-action">
-                                <button type={"submit"} className={"btn btn-primary"}>Select</button>
+                            <div>
+                                <button type={"submit"} className={"btn btn-primary w-full"}>Select</button>
                             </div>
                         </div>
                     </div>
