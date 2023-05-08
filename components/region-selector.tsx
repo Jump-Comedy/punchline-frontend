@@ -40,7 +40,7 @@ export default function RegionSelector() {
                 <Formik initialValues={{id: ''}} onSubmit={(values: RegionSelectorValues) => {
                     const region = regions.find(r => r.id === values.id)
                     if (!region) return
-                    dispatch(assignRegion(region.id))
+                    dispatch(assignRegion(region))
                     dispatch(updateCartRegion(region.id))
                     setShowRegionModal(false)
                 }}>{props => <Form>

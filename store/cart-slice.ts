@@ -92,7 +92,7 @@ const createOrFetchCart = async (thunkAPI: any): Promise<Cart | undefined>  => {
     } else {
         try {
             const response = await medusa.carts.retrieve(cartId)
-            thunkAPI.dispatch(assignRegion(response.cart.region.id))
+            thunkAPI.dispatch(assignRegion(response.cart.region))
             return response.cart as Cart;
         } catch (e) {
             try {
@@ -112,7 +112,7 @@ const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  
         const response = await medusa.regions.list()
         if (response.regions.length === 1) {
             region = response.regions[0]
-            thunkAPI.dispatch(assignRegion(region.id))
+            thunkAPI.dispatch(assignRegion(region))
             thunkAPI.dispatch(updateCartRegion(region.id))
         } else {
             thunkAPI.dispatch(regionNotAssigned())
@@ -120,7 +120,7 @@ const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  
         }
     } else {
         region = (await medusa.regions.retrieve(regionId)).region
-        thunkAPI.dispatch(assignRegion(region.id))
+        thunkAPI.dispatch(assignRegion(region))
         thunkAPI.dispatch(updateCartRegion(region.id))
     }
     const response = await medusa.carts.create({region_id: region.id})
@@ -165,7 +165,9 @@ const cartSlice = createSlice({
         // We are storing regionId to avoid making an API call
         assignRegion(state, action) {
             state.regionStatus = RegionStatus.ASSIGNED
-            localStorage.setItem("regionId", action.payload)
+            localStorage.setItem("regionId", action.payload.id)
+            // used only in load-stripe.ts to figure out which provider to load
+            localStorage.setItem("region", JSON.stringify(action.payload))
         }
     },
     extraReducers(builder) {
