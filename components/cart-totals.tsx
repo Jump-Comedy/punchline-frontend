@@ -6,6 +6,8 @@ type CartTotalsProps = {
     onRemoveDiscount?: (code: string) => void
 }
 
+const serviceFeeTooltip = "This helps cover administrative fees so that the organizers get 100% of the price of the ticket."
+
 export default function CartTotals({onRemoveDiscount, cart}: CartTotalsProps) {
     return <dl className="border-t border-gray-200 py-6 px-4 space-y-6 sm:px-6">
         <div className="flex items-center justify-between">
@@ -14,7 +16,9 @@ export default function CartTotals({onRemoveDiscount, cart}: CartTotalsProps) {
         </div>
         {cart.shipping_methods?.map(sm => (
             <div key={sm.id}> {sm.subtotal !== 0 && <div key={sm.id} className="flex items-center justify-between">
-                <dt className="text-sm">{sm.shipping_option.name}</dt>
+                <dt className="text-sm">{sm.shipping_option.name}               <br/>  <span className="tooltip" data-tip={serviceFeeTooltip}>
+                    <span className={"text-xs text-gray-400 items-baseline"}>Learn more</span>
+                </span></dt>
                 <dd className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, sm.subtotal)}</dd>
             </div>}</div>
         ))}
