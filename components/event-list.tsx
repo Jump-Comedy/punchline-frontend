@@ -10,7 +10,7 @@ import Image from "next/image";
 import {createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
 
 type EventListProps = {
-    products: Product[]
+    products?: Product[]
     showPast?: boolean
     id?: string
     name?: string
@@ -28,7 +28,7 @@ export function EventList({products, showPast = false, id, name}: EventListProps
     }
 
     return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
-        {products && products.length !== 0 ? products.map((product) => (
+        {products && products.length !== 0 && products.map((product) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city.name}/>
@@ -58,6 +58,7 @@ export function EventList({products, showPast = false, id, name}: EventListProps
                     <StockIndicator inStock={isProductInStock(product)}/>
                 </div>
             </div>}</React.Fragment>
-        )) : <div>No events found.</div>}
+        ))}
+        {products && products.length === 0 && <div>No events found.</div>}
     </div>
 }

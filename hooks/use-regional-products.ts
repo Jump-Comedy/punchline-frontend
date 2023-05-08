@@ -6,7 +6,7 @@ import {Product, ProductsByRegion} from "../models/models";
 
 export function useRegionalProducts(productsByRegion: ProductsByRegion[]) {
     const cart = useSelector(selectCartState) as Cart
-    const [products, setProducts] = useState<Product[]>([])
+    const [products, setProducts] = useState<Product[]>()
     useEffect(() => {
         if (!cart || !cart.region) return
         const found = productsByRegion.find(pbr => pbr.region.id === cart.region.id)
