@@ -26,7 +26,7 @@ export default function RegionSelector() {
         }
     }, [regionStatus])
 
-    return <>{regions.length !== 0 && <div className="border-b border-gray-200 bg-gray-100 ">
+    return <>{regions.length > 1 && <div className="border-b border-gray-200 bg-gray-100 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="h-8 flex items-center justify-between">
                 {cart?.region && <Link href={"#"} onClick={(e) => {
@@ -49,11 +49,10 @@ export default function RegionSelector() {
                             <h3 className="font-bold text-lg">Select a Country</h3>
                             <div className="py-4">
                                 <div className="mb-3">
-                                    {regions.length > 1 &&
                                         <SelectInput label="Select a Region" className="select select-bordered"
                                                      name="id" optionDisplayField="name"
                                                      optionValueField="id" defaultDisplay="Choose a country"
-                                                     options={regions}/>}
+                                                     options={regions}/>
                                 </div>
                             </div>
                             <div className="modal-action">
