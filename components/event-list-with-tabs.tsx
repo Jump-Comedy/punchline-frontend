@@ -3,7 +3,7 @@ import {Product} from "../models/models";
 import {EventList} from "./event-list";
 
 type EventListProps = {
-    products: Product[]
+    products?: Product[]
     id?: string
     name?: string
 }

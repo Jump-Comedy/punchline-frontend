@@ -10,7 +10,7 @@ import {EventList} from "./event-list";
 
 type ParticipantSlugEntityProps = {
     participant: Participant | ParticipantUser
-    products: Product[]
+    products?: Product[]
 }
 
 export default function ParticipantSlugEntity({participant, products}: ParticipantSlugEntityProps) {

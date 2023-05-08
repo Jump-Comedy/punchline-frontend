@@ -8,7 +8,7 @@ import Image from 'next/image'
 
 type VenueSlugEntityProps = {
     venue: VenueObject
-    products: Product[]
+    products?: Product[]
 }
 
 export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps) {

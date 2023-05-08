@@ -4,7 +4,7 @@ import {EventListWithTabs} from "./event-list-with-tabs";
 
 type CitySlugEntityProps = {
     city: City
-    products: Product[]
+    products?: Product[]
 }
 
 export default function CitySlugEntity({city, products}: CitySlugEntityProps) {
