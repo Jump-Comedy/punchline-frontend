@@ -1,21 +1,24 @@
 import StoreLayout from "../components/layout/store-layout";
-import React, {ReactElement, useEffect, useState} from "react";
+import React, {ReactElement} from "react";
 import {NextPageWithLayout} from "./_app";
 import Head from "next/head";
 import {productsTransformer} from "../transformers/getProducts";
 import {EventList} from "../components/event-list";
-import {Product} from "../models/models";
+import {Product, ProductsByRegion} from "../models/models";
 import {get} from "./[slug]";
+import {Region} from "@medusajs/medusa";
+import filterProductsByRegion from "../transformers/filter-products-by-region";
+import {useRegionalProducts} from "../hooks/use-regional-products";
 
-const Page: NextPageWithLayout<{products: Product[]}> = (props) => {
-
+const Page: NextPageWithLayout<{productsByRegion: ProductsByRegion[]}> = (props) => {
+    const products = useRegionalProducts(props.productsByRegion)
     return <>
         <Head>
             <title>My Comedy Tickets: Made by Comedians for Comedy Lovers</title>
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Comedy tickets at low prices with profits going directly to the performers. "/>
         </Head>
-        <EventList id={"home-page-event-list"} name={"Home Page Event List"} products={props.products}/>
+        <EventList id={"home-page-event-list"} name={"Home Page Event List"} products={products}/>
     </>
 }
 
@@ -27,6 +30,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
 }
 
 export async function getStaticProps() {
+    const regionsData: {regions: Region[]} = await get('/store/regions')
     if (process.env.NEXT_PUBLIC_CATEGORY_HANDLE) {
         const json = await get(`/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`)
         const products: Product[] = productsTransformer({products: json.items})
@@ -36,8 +40,9 @@ export async function getStaticProps() {
     } else {
         const json = await get(`/seo/events`)
         const products: Product[] = productsTransformer(json)
+        const productsByRegion = regionsData.regions.map(r => ( {region: r, products: filterProductsByRegion(products, r)} ))
         return {
-            props: { products },
+            props: { productsByRegion },
         }
     }
 }

@@ -2,7 +2,7 @@ import {
     Customer as MedusaCustomer,
     Order,
     Product as MedusaProduct,
-    ProductVariant as MedusaProductVariant,
+    ProductVariant as MedusaProductVariant, Region,
     User as MedusaUser
 } from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
@@ -226,4 +226,9 @@ export type City = {
 export type EmailContent = {
     subject: string
     body: string
+}
+
+export type ProductsByRegion = {
+    region: Region
+    products: Product[]
 }

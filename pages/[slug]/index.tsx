@@ -4,7 +4,7 @@ import {ReactElement} from "react";
 import StoreLayout from "../../components/layout/store-layout";
 import {NextPageWithLayout} from "../_app";
 import {productsTransformer} from "../../transformers/getProducts";
-import {Participant, Product, ProductCategory, Venue} from "../../models/models";
+import {Participant, ProductCategory, ProductsByRegion, Venue} from "../../models/models";
 import {isParticipant} from "../../guards/isParticipant";
 import {isVenue} from "../../guards/isVenue";
 import ParticipantSlugEntity from "../../components/participant-slug-entity";
@@ -13,17 +13,20 @@ import VenueSlugEntity from "../../components/venue-slug-entity";
 import {EventListWithTabs} from "../../components/event-list-with-tabs";
 import {isCity} from "../../guards/isCity";
 import CitySlugEntity from "../../components/city-slug-entity";
+import {useRegionalProducts} from "../../hooks/use-regional-products";
+import {Region} from "@medusajs/medusa";
+import filterProductsByRegion from "../../transformers/filter-products-by-region";
 
-const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venue, products: Product[]}> = (props) => {
-
+const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venue, productsByRegion: ProductsByRegion[]}> = (props) => {
+    const products = useRegionalProducts(props.productsByRegion)
     return <>
         <Head>
             <title>{props.slugEntity && props.slugEntity.name}</title>
         </Head>
-        {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={props.products} participant={props.slugEntity}/>}
-        {isVenue(props.slugEntity) && <VenueSlugEntity products={props.products} venue={props.slugEntity}/>}
-        {isCity(props.slugEntity) && <CitySlugEntity products={props.products} city={props.slugEntity}/>}
-        {isProductCategory(props.slugEntity) && <EventListWithTabs id={"category-event-list"} name={`${props.slugEntity.name} Event List`} products={props.products}/>}
+        {isParticipant(props.slugEntity) && <ParticipantSlugEntity products={products} participant={props.slugEntity}/>}
+        {isVenue(props.slugEntity) && <VenueSlugEntity products={products} venue={props.slugEntity}/>}
+        {isCity(props.slugEntity) && <CitySlugEntity products={products} city={props.slugEntity}/>}
+        {isProductCategory(props.slugEntity) && <EventListWithTabs id={"category-event-list"} name={`${props.slugEntity.name} Event List`} products={products}/>}
     </>
 }
 export default Page
@@ -43,11 +46,13 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps(context: any) {
+    const regionsData: {regions: Region[]} = await get('/store/regions')
     let products = await get(`/seo/slugs/${context.params.slug}/products`)
     const slugEntity = await get(`/seo/slugs/${context.params.slug}`);
     products = productsTransformer({products: products.items})
+    const productsByRegion = regionsData.regions.map(r => ( {region: r, products: filterProductsByRegion(products, r)} ))
     return {
-        props: { products, slugEntity },
+        props: { productsByRegion, slugEntity },
     }
 }
 
