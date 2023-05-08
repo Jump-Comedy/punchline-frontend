@@ -16,7 +16,8 @@ import {SelectInput} from "../../../../../components/forms/select-input";
 import {isProduct} from "../../../../../guards/isProduct";
 import {Formik} from "formik";
 import {getVariantDisplayTitle} from "../../../../../components/variant-info";
-import CustomerBasicInfo from "../../../../../components/customer-basic-info";
+import TicketListGrouped from "../../../../../components/ticket-list-grouped";
+import TicketListUngrouped from "../../../../../components/ticket-list-ungrouped";
 
 const Page: NextPageWithLayout = ({params}: any) => {
     const [getProductVariant] = useLazyGetProductVariantQuery()
@@ -25,6 +26,7 @@ const Page: NextPageWithLayout = ({params}: any) => {
     const [product, setProduct] = useState<Product>()
     const [getTicketsForVariant] = useLazyGetTicketsForVariantQuery()
     const [tickets, setTickets] = useState<any>()
+    const [showUngrouped, setShowUngrouped] = useState(false)
 
     useEffect(() => {
         const load = async () => {
@@ -65,35 +67,26 @@ const Page: NextPageWithLayout = ({params}: any) => {
                          options={product?.variants}/></Formik>
             </div>
         </div>
-        {tickets && tickets.length !== 0 && <div className={"rounded-box bg-gray-300 p-4 w-72 text-2xl "}>Total Tickets Sold: {tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)}</div>}
-        {tickets && tickets.length !== 0 && <table className={"table table-compact"}>
-            {tickets.map( (t: any) => (<tr key={t[0]}>
-                <td>
-                    {t[0] !== "ungrouped" && <div className={"text-xl py-4"}>Tickets: {t[1].length}, Order: {[...new Set(t[1].map((t: any) => t.order.display_id))].join(", ")}</div>}
-                    <div>
-                        <table className={"table table-zebra table-compact"}>
-                            <thead>
-                            <tr>
-                            <td>Ticket</td>
-                            <td>Order</td>
-                            <td>Customer</td>
-                            </tr>
-                            </thead>
-                            <tbody>
-                        {t[1].map( (t: any) => (
-                            <tr key={t.id}>
-                                <td>{t.id.substr(-4)}</td>
-                                <td>{t.order.display_id}</td>
-                                <td><CustomerBasicInfo customer={t.order.customer}/></td>
-                            </tr>
-                        ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </td>
-            </tr>))}
-        </table>
-        }
+        {tickets && tickets.length !== 0 && <div>
+
+            Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
+
+            <div className={"rounded-box bg-gray-300 p-4 w-72 text-2xl "}>Total Tickets Sold: {tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)}</div>
+
+            <table className={"table table-compact"}>
+                {tickets.map( (t: any) => (<tr key={t[0]}>
+                    <td>
+                        {t[0] !== "ungrouped" && <div className={"text-xl py-4"}>Tickets: {t[1].length}, Order: {[...new Set(t[1].map((t: any) => t.order.display_id))].join(", ")}</div>}
+                        <div>
+                            {showUngrouped ? <TicketListUngrouped items={t[1]}/> : <TicketListGrouped items={t[1]}/>}
+                        </div>
+                    </td>
+                </tr>))}
+            </table>
+
+        </div>}
+
+
     </>
 }
 
