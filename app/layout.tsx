@@ -14,7 +14,7 @@ export default function RootLayout({ children }: {
     return (
         <html lang="en">
         <body>
-        <Providers><AdminLayout>{children}</AdminLayout></Providers>
+        <Providers>{children}</Providers>
         </body>
         </html>
     );

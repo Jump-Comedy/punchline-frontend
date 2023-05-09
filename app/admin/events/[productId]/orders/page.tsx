@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {useLazyGetOrdersByProductIdQuery} from "../../../../../store/apiSlice";
+import {useLazyEncryptStringQuery, useLazyGetOrdersByProductIdQuery} from "../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../../../../../utils/date";
 import {getVariantDisplayTitle} from "../../../../../components/variant-info";
@@ -19,12 +19,19 @@ export default function Page({params}: any) {
 
     const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery()
     const [orders, setOrders] = useState<Order[]>([])
+    const [encryptString] = useLazyEncryptStringQuery()
+    const [encryptedProductId, setEncryptedProductId] = useState("")
 
     useEffect(() => {
         const load = async () => {
             const orders = (await getOrdersByProductId(params.productId)).data
             setOrders(orders as Order[])
+
+            const result = (await encryptString(params.productId)).data?.value
+            setEncryptedProductId(result as string)
+
         }
+
         load()
     }, [getOrdersByProductId])
 
@@ -32,6 +39,10 @@ export default function Page({params}: any) {
         <Head>
             <title>Event Orders</title>
         </Head>
+
+        Public Sales Link:
+        <input className={"input input-bordered w-full"} type={"text"} value={`${window.location.protocol}://${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`} onClick={(e: any) => e.target.select()}/>
+
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

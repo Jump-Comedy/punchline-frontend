@@ -8,6 +8,7 @@ import ReactPaginate from "react-paginate";
 import Head from "next/head";
 import {OrderTabs} from "../../../../../components/order-tabs";
 import {PageName} from "../../../../../components/page-name";
+import ProductSalesSummaryTable from "../../../../../components/product-sales-summary-table";
 
 export default function Page() {
 
@@ -30,25 +31,7 @@ export default function Page() {
         <PageName title={"Sales Summary"}/>
         <OrderTabs activeId={"sales-summary"}/>
         {records && records.length !== 0  ? <div className="overflow-x-auto">
-        <table className="table w-full">
-            <thead>
-            <tr>
-                <th>Event</th>
-                <th>Tickets Sold</th>
-                <th>Sales</th>
-            </tr>
-            </thead>
-            <tbody>
-            {records.map((item: any) => <tr key={item.id}>
-                <td>
-                    <div className={"break-all"}>{item.product_title}</div>
-                    <div className={"badge badge-ghost"}>{toShowtime(item.variant_title)}</div>
-                </td>
-                <td>{item.variants_quantity_sold}</td>
-                <td>{formatAmount(item.currency_code, item.revenue)}</td>
-            </tr>)}
-            </tbody>
-        </table>
+         <ProductSalesSummaryTable items={records}/>
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
