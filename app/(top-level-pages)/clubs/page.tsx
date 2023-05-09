@@ -1,12 +1,11 @@
-import StoreLayout from "../components/layout/store-layout";
-import React, {ReactElement} from "react";
-import {NextPageWithLayout} from "./_app";
+"use client";
+import React from "react";
 import Head from "next/head";
-import {Venue} from "../models/models";
-import {get} from "./[slug]";
+import {Venue} from "../../../models/models";
+import {get} from "../../../utils/fetch";
 
-const Page: NextPageWithLayout<{venuesByCity: [string, Venue[][]]}> = ({venuesByCity}) => {
-
+export default async function Page() {
+    const venuesByCity: [string, Venue[][]] = await getData()
     return <>
         <Head>
             <title>Clubs - My Comedy Tickets</title>
@@ -34,16 +33,6 @@ const Page: NextPageWithLayout<{venuesByCity: [string, Venue[][]]}> = ({venuesBy
         ))}
     </>
 }
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout><div className="bg-white">
-        <div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">{page}</div></div></StoreLayout>
-}
-
-export async function getStaticProps() {
-    return {
-        props: { venuesByCity: await get(`/seo/venues`) },
-    }
+async function getData() {
+    return await get(`/seo/venues`)
 }
