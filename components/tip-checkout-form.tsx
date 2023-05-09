@@ -42,19 +42,22 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
                 card: elements?.getElement(CardElement) as StripeCardElement
             }
         })
-        resetClientSecret()
-        if (!error && paymentIntent?.id) {
+        if (error) {
+            if (error.message) {
+                setMessage(error.message);
+            } else {
+                setMessage("An unexpected error occurred.");
+            }
+            setIsLoading(false);
+            return
+        }
+
+        if (paymentIntent?.id) {
+            resetClientSecret()
             setIsLoading(false)
             setShowModal(false)
             showSuccess(paymentIntent)
         }
-        if (error?.type === "card_error" || error?.type === "validation_error") {
-            setMessage(error?.message as string);
-        } else {
-            setMessage("An unexpected error occurred.");
-        }
-
-        setIsLoading(false);
     };
 
 
