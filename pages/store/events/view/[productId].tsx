@@ -20,6 +20,7 @@ import {Participants} from "../../../../components/participants";
 import {CityName} from "../../../../components/city-name";
 import {useLazyGetProductDetailQuery} from "../../../../store/apiSlice";
 import {createAddToCartPayload, sendGaEvent} from "../../../../utils/google-analytics";
+import AnalyticsCodeSnippet from "../../../../components/analytics-code";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -246,6 +247,7 @@ const Page: NextPageWithLayout<ProductPageProps> = ( {product: pagePropProduct}:
             </div>
         </div>}
             <ToastContainer/>
+            <AnalyticsCodeSnippet entity={product.account}/>
         </>
     )
 }

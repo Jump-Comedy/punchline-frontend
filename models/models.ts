@@ -40,7 +40,7 @@ export interface Venue {
     thumbnail: string
     notificationSubscriptions: VenueNotificationSubscription[],
     ticketStrategy: string
-
+    analyticsCode: string
 }
 
 export interface Currency {
@@ -198,6 +198,7 @@ export type Account = {
     productCategories: ProductCategory[]
     users: User[]
     paymentDestinations: PaymentDestination[]
+    analyticsCode: string
 }
 
 export enum FormModes {
@@ -231,4 +232,8 @@ export type EmailContent = {
 export type ProductsByRegion = {
     region: Region
     products: Product[]
+}
+
+export interface AnalyticsCode {
+    analyticsCode: string
 }

@@ -1,4 +1,4 @@
-import {ReactElement, useEffect, useState} from 'react'
+import React, {ReactElement, useEffect, useState} from 'react'
 import {useRouter} from 'next/router'
 
 import StoreLayout from "../../../../components/layout/store-layout";
@@ -8,6 +8,8 @@ import OrderTotals from "../../../../components/order-totals";
 import OrderItems from "../../../../components/order-items";
 import {NextPageWithLayout} from "../../../_app";
 import {OrderCompleteTracker} from "../../../../components/order-complete-tracker";
+import AnalyticsCodeSnippet from "../../../../components/analytics-code";
+import {Product} from "../../../../models/models";
 
 
 const Page: NextPageWithLayout = () => {
@@ -57,6 +59,7 @@ const Page: NextPageWithLayout = () => {
                     </section>
                 </div>
                 <OrderCompleteTracker order={order}/>
+                {order.items.map(item => <AnalyticsCodeSnippet entity={ (item.variant.product as Product).account}/>)}
             </main>
 }
 

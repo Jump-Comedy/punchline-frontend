@@ -1,10 +1,10 @@
 import * as React from "react";
 import {Product, Venue as VenueObject} from "../models/models";
-import {EventList} from "./event-list";
 import {FollowVenueButton} from "./follow-venue-button";
 import {VenueAddress} from "./venue-address";
 import {EventListWithTabs} from "./event-list-with-tabs";
 import Image from 'next/image'
+import AnalyticsCodeSnippet from "./analytics-code";
 
 type VenueSlugEntityProps = {
     venue: VenueObject
@@ -28,5 +28,6 @@ export default function VenueSlugEntity({venue, products}: VenueSlugEntityProps)
         <div className={"mt-8"}>
             <EventListWithTabs id={"venue-event-list"} name={`${venue.name} Event List`} products={products}/>
         </div>
+        <AnalyticsCodeSnippet entity={venue}/>
     </>
 }
