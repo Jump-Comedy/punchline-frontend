@@ -41,7 +41,7 @@ export default function Page({params}: any) {
         </Head>
 
         Public Sales Link:
-        <input className={"input input-bordered w-full"} type={"text"} value={`${window.location.protocol}://${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`} onClick={(e: any) => e.target.select()}/>
+        <input className={"input input-bordered w-full"} type={"text"} value={`${window.location.protocol}//${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`} onClick={(e: any) => e.target.select()}/>
 
         <div className="text-sm breadcrumbs">
             <ul>
