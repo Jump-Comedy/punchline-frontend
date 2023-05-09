@@ -59,7 +59,7 @@ const Page: NextPageWithLayout = () => {
                     </section>
                 </div>
                 <OrderCompleteTracker order={order}/>
-                {order.items.map(item => <AnalyticsCodeSnippet entity={ (item.variant.product as Product).account}/>)}
+                {order.items.map(item => <AnalyticsCodeSnippet key={item.id} entity={ (item.variant.product as Product).account}/>)}
             </main>
 }
 
