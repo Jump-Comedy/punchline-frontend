@@ -35,6 +35,6 @@ export default async function Page() {
     </>
 }
 
-export async function getData() {
+async function getData() {
     return await get(`/seo/venues`)
 }
