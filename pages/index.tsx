@@ -5,10 +5,10 @@ import Head from "next/head";
 import {productsTransformer} from "../transformers/getProducts";
 import {EventList} from "../components/event-list";
 import {Product, ProductsByRegion} from "../models/models";
-import {get} from "./[slug]";
 import {Region} from "@medusajs/medusa";
 import filterProductsByRegion from "../transformers/filter-products-by-region";
 import {useRegionalProducts} from "../hooks/use-regional-products";
+import {get} from "../utils/fetch";
 
 const Page: NextPageWithLayout<{productsByRegion: ProductsByRegion[]}> = (props) => {
     const products = useRegionalProducts(props.productsByRegion)

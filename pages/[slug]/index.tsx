@@ -16,6 +16,7 @@ import CitySlugEntity from "../../components/city-slug-entity";
 import {useRegionalProducts} from "../../hooks/use-regional-products";
 import {Region} from "@medusajs/medusa";
 import filterProductsByRegion from "../../transformers/filter-products-by-region";
+import {get} from "../../utils/fetch";
 
 const Page: NextPageWithLayout<{slugEntity: ProductCategory | Participant | Venue, productsByRegion: ProductsByRegion[]}> = (props) => {
     const products = useRegionalProducts(props.productsByRegion)
@@ -56,12 +57,3 @@ export async function getStaticProps(context: any) {
     }
 }
 
-export async function get(url: string) {
-    const absoluteUrl = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}${url}`
-    const res =  (await fetch(absoluteUrl, {
-        credentials: 'include',
-        headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_JWT_TOKEN}`}
-    }))
-
-    return await res.json()
-}

@@ -9,7 +9,7 @@ import {SingleTip} from "../../components/single-tip";
 import {ParticipantSocial} from "../../components/participant-social";
 import StoreLayout from "../../components/layout/store-layout";
 import {isParticipantUser} from "../../guards/isParticipantUser";
-import {get} from "./index";
+import {get} from "../../utils/fetch";
 
 type PageProps = {
     participantUser?: ParticipantUser

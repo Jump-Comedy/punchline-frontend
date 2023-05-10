@@ -1,9 +1,7 @@
-import React, {ReactElement} from "react";
-import StoreLayout from "../../components/layout/store-layout";
-import {NextPageWithLayout} from "../_app";
+import React from "react";
 import Head from "next/head";
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     return <>
         <Head>
             <title>About MyComedyTickets.com</title>
@@ -21,9 +19,4 @@ const Page: NextPageWithLayout = () => {
         </div>
 
     </>
-}
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout><div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">{page}</div></StoreLayout>
 }
