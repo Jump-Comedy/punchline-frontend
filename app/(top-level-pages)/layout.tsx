@@ -1,5 +1,5 @@
 import Layout from "../store/layout";
-
+import RootLayout from "../layout";
 export default function MyLayout({children}: any) {
-    return <Layout>{children}</Layout>
+    return <RootLayout><Layout>{children}</Layout></RootLayout>
 }

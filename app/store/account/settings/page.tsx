@@ -1,19 +1,17 @@
-import {ReactElement} from 'react'
+"use client";
 import {
     useGetVenueNotificationSettingsQuery,
     useGetVenueNotificationTypesQuery,
     useUpdateVenueSubscriptionMutation
-} from "../../../store/apiSlice";
-import {NextPageWithLayout} from "../../_app";
-import StoreLayout from "../../../components/layout/store-layout";
-import {VenueNotificationSubscription} from "../../../models/models";
-import {addError} from "../../../store/messages-slice";
-import {useAppDispatch} from "../../../store/store";
-import {scrollToTop} from "../../../utils/scroll-to-top";
+} from "../../../../store/apiSlice";
+import {VenueNotificationSubscription} from "../../../../models/models";
+import {addError} from "../../../../store/messages-slice";
+import {useAppDispatch} from "../../../../store/store";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../../../utils/toast-options";
+import {toastOptions} from "../../../../utils/toast-options";
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
 
     const {data: venueNotifications = []} = useGetVenueNotificationSettingsQuery()
     const {data: venueNotificationTypes = []} = useGetVenueNotificationTypesQuery()
@@ -54,10 +52,4 @@ const Page: NextPageWithLayout = () => {
         ))}
         <ToastContainer/>
         </div>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout><div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">{page}</div></StoreLayout>
 }

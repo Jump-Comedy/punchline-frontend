@@ -1,3 +1,4 @@
+"use client";
 import {useStoreUser} from "../hooks/store-user";
 import {useFollowVenueMutation, useUnfollowVenueMutation} from "../store/apiSlice";
 import {useAppDispatch} from "../store/store";

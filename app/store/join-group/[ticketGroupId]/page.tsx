@@ -1,20 +1,17 @@
-import React, {ReactElement, useEffect, useState} from "react";
+"use client";
+import React, {useEffect, useState} from "react";
 import Head from "next/head";
-import {useRouter} from "next/router";
-import {useJoinTicketGroupMutation, useLazyGetTicketGroupQuery} from "../../../store/apiSlice";
-import {isTicketGroup} from "../../../guards/isTicketGroup";
-import StoreLayout from "../../../components/layout/store-layout";
-import {NextPageWithLayout} from "../../_app";
-import {TextInput} from "../../../components/forms/text-input";
-import {Order} from "@medusajs/medusa";
+import {useJoinTicketGroupMutation, useLazyGetTicketGroupQuery} from "../../../../store/apiSlice";
+import {isTicketGroup} from "../../../../guards/isTicketGroup";
+import {TextInput} from "../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import Image from "next/image";
-import {getVariantDisplayTitle} from "../../../components/variant-info";
-import {Ticket, TicketGroup} from "../../../models/models";
-import {addError} from "../../../store/messages-slice";
-import {useAppDispatch} from "../../../store/store";
-import {scrollToTop} from "../../../utils/scroll-to-top";
-import CustomerBasicInfo from "../../../components/customer-basic-info";
+import {getVariantDisplayTitle} from "../../../../components/variant-info";
+import {Ticket, TicketGroup} from "../../../../models/models";
+import {addError} from "../../../../store/messages-slice";
+import {useAppDispatch} from "../../../../store/store";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
+import CustomerBasicInfo from "../../../../components/customer-basic-info";
 
 export type JoinTicketGroupValues = {
     email: string
@@ -28,9 +25,8 @@ const orderEmails = (tickets: Ticket[]) => {
     const uniques = [...map.values()];
     return uniques.map(u => <CustomerBasicInfo key={u.id} avoidEmail={true} customer={u}/>)
 }
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {ticketGroupId} = router.query
+export default function Page({params}: any) {
+
     const [ticketGroup, setTicketGroup] = useState<TicketGroup>()
     const [getTicketGroup] = useLazyGetTicketGroupQuery()
     const [joinTicketGroup] = useJoinTicketGroupMutation()
@@ -38,15 +34,15 @@ const Page: NextPageWithLayout = () => {
     const dispatch = useAppDispatch()
 
     useEffect(() => {
-        if (!ticketGroupId) return
+        if (!params.ticketGroupId) return
         const load = async () => {
-            const data = await getTicketGroup(ticketGroupId as string).unwrap()
+            const data = await getTicketGroup(params.ticketGroupId).unwrap()
             if (isTicketGroup(data)) {
                 setTicketGroup(data)
             }
         }
         load()
-    }, [ticketGroupId])
+    }, [params.ticketGroupId])
 
     if (!ticketGroup) return <div>Loading...</div>
     return <>
@@ -76,7 +72,7 @@ const Page: NextPageWithLayout = () => {
         <p className={"mb-2"}>
             Enter your order information below to join them - this information can be found in the order confirmation email you received.
         </p>
-        <Formik initialValues={{ticketGroupId: ticketGroupId as string, email: '', displayOrderId: ''}} onSubmit={async (values: JoinTicketGroupValues) => {
+        <Formik initialValues={{ticketGroupId: params.ticketGroupId, email: '', displayOrderId: ''}} onSubmit={async (values: JoinTicketGroupValues) => {
             try {
                 values.ticketGroupId = ticketGroup.id
                 await joinTicketGroup(values).unwrap()
@@ -107,9 +103,4 @@ const Page: NextPageWithLayout = () => {
         </Formik></div>}
         {joinedSuccessfully && <div>You have successfully joined the party!</div>}
     </>
-}
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout><div className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">{page}</div></StoreLayout>
 }

@@ -3,17 +3,17 @@ import Tip from "./tip";
 import {isParticipant} from "../guards/isParticipant";
 import {ParticipantInfo} from "./participant-info";
 import * as React from "react";
-import {Participant, ParticipantUser, Product} from "../models/models";
+import {Participant, ParticipantUser, Product, ProductsByRegion} from "../models/models";
 import {ParticipantSocial} from "./participant-social";
 import { RecentTips } from "./recent-tips";
 import {EventList} from "./event-list";
 
 type ParticipantSlugEntityProps = {
     participant: Participant | ParticipantUser
-    products?: Product[]
+    productsByRegion: ProductsByRegion[]
 }
 
-export default function ParticipantSlugEntity({participant, products}: ParticipantSlugEntityProps) {
+export default function ParticipantSlugEntity({participant, productsByRegion}: ParticipantSlugEntityProps) {
     return <><h1 className="text-5xl font-bold">{participant.name}</h1>
     <ParticipantSocial participant={participant}/>
     <div className={"flex flex-wrap sm:flex-row-reverse gap-4"}>
@@ -23,9 +23,9 @@ export default function ParticipantSlugEntity({participant, products}: Participa
         </div>
         {isParticipant(participant) && <div className={"grow"}><ParticipantInfo participant={participant} /></div>}
     </div>
-        {products && products.length !== 0 && <div className="mt-10 mb-10">{participant.name} is performing at the below shows.</div>}
+        {participant.name} is featured at the below shows.
         <div className={"mt-8"}>
-            <EventList id={"comic-event-list"} name={`${participant.name} Event List`} products={products}/>
+            <EventList id={"comic-event-list"} name={`${participant.name} Event List`} productsByRegion={productsByRegion}/>
         </div>
     </>
 }

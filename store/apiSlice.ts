@@ -32,7 +32,7 @@ import {CreateAccountValues} from "../components/resume-stripe-payment-account-b
 import {EventValues} from "../components/forms/event-form-fields";
 import {VenueValues} from "../components/forms/venue-form-fields";
 import {UnknownCountInput, UnknownCountList} from "../hooks/unknown-count-list";
-import {JoinTicketGroupValues} from "../pages/store/join-group/[ticketGroupId]";
+import {JoinTicketGroupValues} from "../app/store/join-group/[ticketGroupId]/page";
 import {CityValues} from "../components/city-form-fields";
 
 

@@ -1,22 +1,25 @@
+"use client";
 import React from "react";
 import {toShowtime} from "../utils/date";
 import {formatMoneyAmount} from "../utils/price";
 import {MoneyAmount, ProductVariant} from "@medusajs/medusa";
 import StockIndicator from "./stock-indicator";
 import {isProductInStock} from "../utils/cart";
-import {Product} from "../models/models";
+import {Product, ProductsByRegion} from "../models/models";
 import {CityName} from "./city-name";
 import Image from "next/image";
 import {createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
+import {useRegionalProducts} from "../hooks/use-regional-products";
+import Link from "next/link";
 
 type EventListProps = {
-    products?: Product[]
+    productsByRegion: ProductsByRegion[]
     showPast?: boolean
     id?: string
     name?: string
 }
-export function EventList({products, showPast = false, id, name}: EventListProps) {
-
+export function EventList({productsByRegion, showPast = false, id, name}: EventListProps) {
+    const products = useRegionalProducts(productsByRegion)
     const consolidatedShowtimes = (product: Product) => {
         const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
             v.options.map(o => toShowtime(o.value))
@@ -43,10 +46,10 @@ export function EventList({products, showPast = false, id, name}: EventListProps
                 </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">
                     <h3 className="text-sm font-medium text-gray-900">
-                        <a href={`/store/events/view/${product.id}`} onClick={e => sendGaEvent('select_item', createSelectItemPayload(product, id, name))}>
+                        <Link href={`/store/events/view/${product.id}`} onClick={e => sendGaEvent('select_item', createSelectItemPayload(product, id, name))}>
                             <span aria-hidden="true" className="absolute inset-0" />
                             {product.title}
-                        </a>
+                        </Link>
                     </h3>
                      <p className="hidden md:block text-sm text-gray-500">{product.description}</p>
                     <div className="flex-1 flex flex-col justify-end">

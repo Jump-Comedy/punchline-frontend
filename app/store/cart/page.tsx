@@ -1,39 +1,41 @@
+"use client";
 import {TrashIcon} from '@heroicons/react/solid'
-import {ReactElement, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {
     addPromoCode,
-    deleteLineItemFromCart, fetchCart, removePromoCode,
+    deleteLineItemFromCart,
+    fetchCart,
+    removePromoCode,
     replaceCart,
     selectCartState,
     updateLineItemQuantity
-} from "../../store/cart-slice";
-import {useAppDispatch} from "../../store/store";
-import StoreLayout from "../../components/layout/store-layout";
+} from "../../../store/cart-slice";
+import {useAppDispatch} from "../../../store/store";
 import {Elements} from "@stripe/react-stripe-js";
-import StripePaymentForm from "../../components/Form";
+import StripePaymentForm from "../../../components/Form";
 import Image from "next/image";
-import {formatRegionAmount} from "../../utils/price";
-import {addError, clearMessages} from "../../store/messages-slice";
+import {formatRegionAmount} from "../../../utils/price";
+import {addError, clearMessages} from "../../../store/messages-slice";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
-import {toShowtime} from "../../utils/date";
+import {toShowtime} from "../../../utils/date";
 import {object, string} from 'yup';
-import CartTotals from "../../components/cart-totals";
-import {useStoreUser} from "../../hooks/store-user";
-import {useMedusa} from "../../hooks/medusa";
-import {NextPageWithLayout} from "../_app";
-import {toastOptions} from "../../utils/toast-options";
+import CartTotals from "../../../components/cart-totals";
+import {useStoreUser} from "../../../hooks/store-user";
+import {useMedusa} from "../../../hooks/medusa";
+import {toastOptions} from "../../../utils/toast-options";
 import {BeatLoader} from "react-spinners";
-import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
-import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../utils/google-analytics";
+import {getStripePaymentProviderId, loadStripeByRegion} from "../../../utils/load-stripe";
+import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
 import Head from "next/head";
-import {Formik, Form} from "formik";
-import {TextInput} from "../../components/forms/text-input";
-import {scrollToTop} from "../../utils/scroll-to-top";
-import {useRouter} from "next/router";
+import {Form, Formik} from "formik";
+import {TextInput} from "../../../components/forms/text-input";
+import {scrollToTop} from "../../../utils/scroll-to-top";
+import {usePathname, useSearchParams} from "next/navigation";
 import {Stripe} from "@stripe/stripe-js";
+import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 
 export type CartCustomerValues = {
     firstName: string
@@ -41,11 +43,12 @@ export type CartCustomerValues = {
     email: string
 }
 const stripePromise = loadStripeByRegion()
-const Page: NextPageWithLayout = () => {
+export default function Page() {
 
     const {medusa} = useMedusa()
-    const router = useRouter()
-    const {cartId} = router.query
+    const pathname = usePathname()
+    const searchParams = useSearchParams() as ReadonlyURLSearchParams
+    const cartId = searchParams.get("cartId")
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
@@ -309,7 +312,7 @@ const Page: NextPageWithLayout = () => {
                                                className={`input w-full ${props.values.email && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
                                 </div>
                                 {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${router.pathname}`} className="btn-link a-sign-in-link">
+                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${pathname}`} className="btn-link a-sign-in-link">
                                         or Sign In (social logins available)
                                     </Link></div>}
                             </div>
@@ -344,10 +347,4 @@ const Page: NextPageWithLayout = () => {
             </div>
         </div>
     </div>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout>{page}</StoreLayout>
 }

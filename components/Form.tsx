@@ -1,3 +1,4 @@
+"use client";
 import {
     CardElement,
     PaymentElement,
@@ -7,14 +8,14 @@ import {
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {useEffect, useState} from "react";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {StripeCardElement, StripeElements} from "@stripe/stripe-js";
 import {addError} from "../store/messages-slice";
 import {BeatLoader} from "react-spinners";
 import {ToastContainer, toast} from 'react-toastify';
 import {useFeatureFlag} from "../hooks/feature-flag";
-import {CartCustomerValues} from "../pages/store/cart";
+import {CartCustomerValues} from "../app/store/cart/page";
 import {Cart} from "@medusajs/medusa";
 
 type FormProps = {

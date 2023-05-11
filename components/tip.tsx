@@ -1,3 +1,4 @@
+"use client"
 import {Participant, ParticipantUser} from "../models/models";
 import {PaymentIntent} from "@stripe/stripe-js";
 import {useState} from "react";

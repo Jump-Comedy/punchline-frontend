@@ -1,26 +1,16 @@
 import * as React from 'react'
-import {ReactElement} from 'react'
-import {NextPageWithLayout} from "../_app";
-import {ParticipantUser} from "../../models/models";
 import Head from "next/head";
-import {useRouter} from "next/router";
 import Link from "next/link";
-import {SingleTip} from "../../components/single-tip";
-import {ParticipantSocial} from "../../components/participant-social";
-import StoreLayout from "../../components/layout/store-layout";
-import {isParticipantUser} from "../../guards/isParticipantUser";
-import {get} from "../../utils/fetch";
+import {SingleTip} from "../../../../components/single-tip";
+import {ParticipantSocial} from "../../../../components/participant-social";
+import {isParticipantUser} from "../../../../guards/isParticipantUser";
+import {get} from "../../../../utils/fetch";
 
-type PageProps = {
-    participantUser?: ParticipantUser
-}
-
-const Page: NextPageWithLayout<PageProps> = ({participantUser}: PageProps) => {
-    const router = useRouter()
+export default async function Page({params}: any) {
+    const participantUser = await getData(params.slug)
     if (!participantUser || !participantUser.user) {
         return <>404</>
     }
-    if (router.isFallback) return <>Loading...</>
 
     return <>
         <Head>
@@ -50,31 +40,12 @@ const Page: NextPageWithLayout<PageProps> = ({participantUser}: PageProps) => {
     </>
 }
 
-export default Page
 
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout>
-        <div
-            className="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">{page}</div>
-    </StoreLayout>
-}
-
-export async function getStaticPaths() {
-    const slugs = (await get(`/seo/slugs`)).filter((s: any) => s.type === 'participant')
-    const shape = slugs.map((s: any) => ({params: {slug: s.name}}))
-    return {
-        paths: shape,
-        fallback: true
-    }
-}
-
-export async function getStaticProps(context: any) {
-    const slugEntity = await get(`/seo/slugs/${context.params.slug}`);
+async function getData(slug: string) {
+    const slugEntity = await get(`/seo/slugs/${slug}`);
     if (isParticipantUser(slugEntity)) {
-        return {
-            props: {participantUser: slugEntity},
-        }
+        return slugEntity
     } else {
-        return {props: {participantUser: {}}}
+        return undefined
     }
 }

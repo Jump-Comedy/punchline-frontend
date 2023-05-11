@@ -135,7 +135,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
-            {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}?preview=true`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
+            {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
 
             {initialValues.thumbnail && <div className={"my-3"}>
                 <div className="mb-3">

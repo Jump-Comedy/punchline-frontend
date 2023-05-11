@@ -1,38 +1,30 @@
-import React, {ReactElement, useEffect, useState} from 'react'
-import {useRouter} from 'next/router'
-
-import StoreLayout from "../../../../components/layout/store-layout";
-import {useLazyGetOrderByCartIdQuery} from "../../../../store/apiSlice";
+"use client";
+import React, {useEffect, useState} from 'react'
+import {useLazyGetOrderByCartIdQuery} from "../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
-import OrderTotals from "../../../../components/order-totals";
-import OrderItems from "../../../../components/order-items";
-import {NextPageWithLayout} from "../../../_app";
-import {OrderCompleteTracker} from "../../../../components/order-complete-tracker";
-import AnalyticsCodeSnippet from "../../../../components/analytics-code";
-import {Product} from "../../../../models/models";
+import OrderTotals from "../../../../../components/order-totals";
+import OrderItems from "../../../../../components/order-items";
+import {OrderCompleteTracker} from "../../../../../components/order-complete-tracker";
+import AnalyticsCodeSnippet from "../../../../../components/analytics-code";
+import {Product} from "../../../../../models/models";
 
 
-const Page: NextPageWithLayout = () => {
+export default function Page({params}: any) {
 
-    const router = useRouter()
-    const {cartId} = router.query
     const [getOrderByCartId] = useLazyGetOrderByCartIdQuery()
     const [order, setOrder] = useState<Order | undefined>();
 
-
-
     useEffect(() => {
-        if (cartId) {
+        if (params.cartId) {
             const load = async () => {
-                const orderByCardIdResult = await getOrderByCartId(cartId as string)
+                const orderByCardIdResult = await getOrderByCartId(params.cartId)
                 setOrder(orderByCardIdResult.data)
             }
             load()
         }
-    }, [cartId, getOrderByCartId])
+    }, [params.cartId, getOrderByCartId])
     if (order === undefined) return <></>;
-    return <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
-                <div className="max-w-3xl mx-auto">
+    return <div className="max-w-3xl mx-auto">
                     <div className="max-w-xl">
                         <h1 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Thank you!</h1>
                         <p className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">It&apos;s on the way!</p>
@@ -57,14 +49,9 @@ const Page: NextPageWithLayout = () => {
                             <OrderTotals order={order}/>
                         </div>
                     </section>
+                    <OrderCompleteTracker order={order}/>
+                    {order.items.map(item => <AnalyticsCodeSnippet key={item.id} entity={ (item.variant.product as Product).account}/>)}
+
                 </div>
-                <OrderCompleteTracker order={order}/>
-                {order.items.map(item => <AnalyticsCodeSnippet key={item.id} entity={ (item.variant.product as Product).account}/>)}
-            </main>
-}
 
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return <StoreLayout>{page}</StoreLayout>
 }
