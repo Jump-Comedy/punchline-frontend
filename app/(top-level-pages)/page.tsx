@@ -6,6 +6,12 @@ import {Product, ProductsByRegion} from "../../models/models";
 import {Region} from "@medusajs/medusa";
 import filterProductsByRegion from "../../transformers/filter-products-by-region";
 import {get} from "../../utils/fetch";
+import {Metadata} from "next";
+
+export const metadata: Metadata = {
+    title: 'My Comedy Tickets: Made by Comedians',
+    description: 'Comedy tickets at low prices with profits going directly to the performers.'
+};
 
 export default async function Page() {
     const productsByRegion = await getProductsByRegion()

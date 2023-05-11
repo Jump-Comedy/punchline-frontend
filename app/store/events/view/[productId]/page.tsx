@@ -1,6 +1,8 @@
 import React from 'react'
 import {productTransformer} from "../../../../../transformers/getProduct";
 import ProductDetail from "../../../../../components/product-detail";
+import {get} from "../../../../../utils/fetch";
+import {Metadata} from "next";
 
 
 export default async function Page( {params}: any) {
@@ -9,10 +11,16 @@ export default async function Page( {params}: any) {
 }
 
 async function getData(productId: string) {
-    const url = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/seo/events/${productId}`;
-    const res = await fetch(url, {
-        credentials: 'include',
-        headers: {Authentication: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_JWT_TOKEN}`}
-    })
-    return productTransformer(await res.json())
+    return productTransformer(await get(`/seo/events/${productId}`))
+}
+
+
+export async function generateMetadata({ params }: any): Promise<Metadata> {
+    const product = productTransformer(await get(`/seo/events/${params.productId}`))
+    const comics = product.variants.flatMap(v => v.variantParticipants.flatMap(vp => vp.participant.name))
+    return {
+        title: product.title,
+        description: product.description,
+        keywords: ["comedy", "shows", product.venueArrangement.venue.name].concat(comics)
+    }
 }
