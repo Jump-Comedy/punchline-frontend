@@ -32,6 +32,7 @@ const Page: NextPageWithLayout = () => {
     const [refundAmount, setRefundAmount] = useState(0)
     const [refundItems, setRefundItems] = useState<RefundItem[]>([])
     const [isRefundAllowed, setIsRefundAllowed] = useState(true)
+    const [issuingRefundIndicator, setIssuingRefundIndicator] = useState(false)
     const dispatch = useAppDispatch()
 
     const unitTax = (item: LineItem, order: Order) => {
@@ -39,6 +40,7 @@ const Page: NextPageWithLayout = () => {
     }
 
     const refund = async () => {
+        setIssuingRefundIndicator(true)
         const claimItems = refundItems.map(ri => { return {
             quantity: ri.quantityToRefund,
             item_id: ri.item.id,
@@ -51,10 +53,12 @@ const Page: NextPageWithLayout = () => {
         try {
             await refundOrderItems({orderId, claimItems, refundAmount}).unwrap()
             await returnOrderItems({orderId, returnItems}).unwrap()
+            setIssuingRefundIndicator(false)
             router.push(`/admin/analytics/orders/${order?.id}`).then(() => {
                 dispatch(addSuccess("Refund successfully processed."))
             })
         } catch (e: any) {
+            setIssuingRefundIndicator(false)
             dispatch(addError(e.data.error))
             window.scrollTo(0, 0)
         }
@@ -136,7 +140,7 @@ const Page: NextPageWithLayout = () => {
                 </tbody>
             </table>
         </div>
-        {isRefundAllowed && refundAmount !== 0 && <button onClick={e => refund()} className={"btn btn-primary"}>Refund {formatAmount(order?.currency_code, refundAmount)} </button>}
+        {isRefundAllowed && refundAmount !== 0 && <button onClick={e => refund()} className={`btn btn-primary ${issuingRefundIndicator ? 'btn-disabled' : ''}`}>{issuingRefundIndicator ? 'Issuing Refund...' : `Refund ${formatAmount(order?.currency_code, refundAmount)}`} </button>}
         {!isRefundAllowed && <Message message={"Refunds are not supported for multi-event purchases at this time"} type={"error"}/>}
 
     </>
