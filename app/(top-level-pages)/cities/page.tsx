@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {get} from "../../../utils/fetch";
 import {City} from "../../../models/models";
+import {Metadata} from "next";
 
 export default async function Page() {
     const cities: City[] = await getData();
@@ -34,3 +35,8 @@ export default async function Page() {
 async function getData() {
     return await get(`/seo/cities`)
 }
+
+export const metadata: Metadata = {
+    title: 'Cities | My Comedy Tickets',
+    description: 'Comedy Cities'
+};

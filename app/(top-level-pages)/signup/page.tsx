@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Head from "next/head";
+import {Metadata} from "next";
 
 
 export default function Page() {
@@ -43,3 +44,8 @@ export default function Page() {
         </p>
     </>
 }
+
+export const metadata: Metadata = {
+    title: 'Sign Up | My Comedy Tickets',
+    description: 'Sign Up for My Comedy Tickets'
+};

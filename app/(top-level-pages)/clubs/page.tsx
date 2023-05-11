@@ -2,6 +2,7 @@ import React from "react";
 import Head from "next/head";
 import {Venue} from "../../../models/models";
 import {get} from "../../../utils/fetch";
+import {Metadata} from "next";
 
 export default async function Page() {
 
@@ -38,3 +39,8 @@ export default async function Page() {
 async function getData() {
     return await get(`/seo/venues`)
 }
+
+export const metadata: Metadata = {
+    title: 'Clubs | My Comedy Tickets',
+    description: 'Comedy Clubs'
+};
