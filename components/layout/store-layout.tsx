@@ -117,6 +117,7 @@ export default function StoreLayout({children}: any) {
                                         <Link href="/">
                                             <span className="sr-only">My Comedy Tickets</span>
                                             <Image
+                                                priority={true}
                                                 className="h-14 w-auto"
                                                 src="https://i.imgur.com/VuRvaoH.png"
                                                 alt=""
@@ -154,6 +155,7 @@ export default function StoreLayout({children}: any) {
                                     <Link href="/" className="lg:hidden">
                                         <span className="sr-only">MyComedyTickets.com</span>
                                         <Image
+                                            priority={true}
                                             className="h-10 w-auto"
                                             src="https://i.imgur.com/VuRvaoH.png"
                                             alt=""
@@ -191,7 +193,8 @@ export default function StoreLayout({children}: any) {
                     <div className="border-t border-gray-200">
                         <div className="pt-16 pb-20">
                             <div className="md:flex md:justify-center">
-                                <img
+                                <Image
+                                    priority={true}
                                     src="https://i.imgur.com/VuRvaoH.png"
                                     alt=""
                                     className="h-8 w-auto"

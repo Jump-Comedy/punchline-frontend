@@ -36,7 +36,8 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city.name}/>
                 <div className="bg-gray-200 sm:aspect-none">
-                    <img
+                    <Image
+                        priority={true}
                         src={product.thumbnail as string}
                         alt={product.title}
                         className="w-auto h-auto"
