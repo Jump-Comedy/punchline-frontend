@@ -234,7 +234,7 @@ export default function Page() {
                             {cart.items?.map((item) => (
                                 <li key={item.id} className="flex py-6 px-4 sm:px-6">
                                     <div className="flex-shrink-0">
-                                        {item.variant.product.thumbnail && <Image alt="Product Image" src={item.variant.product.thumbnail as string} width={300} height={300} className="w-20 rounded-md" />}
+                                        {item.variant.product.thumbnail && <Image alt="Product Image" src={item.variant.product.thumbnail as string} priority={true} width={300} height={300} className="w-20 rounded-md" />}
                                     </div>
 
                                     <div className="ml-6 flex-1 flex flex-col">
