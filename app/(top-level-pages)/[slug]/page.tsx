@@ -5,6 +5,7 @@ import {Region} from "@medusajs/medusa";
 import filterProductsByRegion from "../../../transformers/filter-products-by-region";
 import {get} from "../../../utils/fetch";
 import SlugEntity from "../../../components/slug-entity";
+import {Metadata} from "next";
 
 export default async function Page({params}: any) {
     const {productsByRegion, slugEntity} = await getProductsByRegion(params.slug)
@@ -20,3 +21,11 @@ async function getProductsByRegion(slug: string): Promise<{productsByRegion: Pro
     return { productsByRegion, slugEntity }
 }
 
+export async function generateMetadata({ params }: any): Promise<Metadata> {
+    const slugEntity: {name: string} = await get(`/seo/slugs/${params.slug}`);
+    return {
+        title: slugEntity.name,
+        description: slugEntity.name,
+        keywords: ["comedy", "shows", slugEntity.name]
+    }
+}
