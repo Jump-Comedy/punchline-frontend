@@ -9,6 +9,6 @@ export default async function Page() {
 }
 
 import features from '../../../data/features'
-export const getData = async (): Promise<{title: string, description: string}[]> => {
+const getData = async (): Promise<{title: string, description: string}[]> => {
     return features
 }
