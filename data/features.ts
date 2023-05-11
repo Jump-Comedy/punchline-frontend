@@ -1,0 +1,90 @@
+export default [
+    {
+        title: 'Instant Payments',
+        description: 'Never wait for a payment! Get immediate payments directly into your account at the moment tickets are purchased.'
+    },
+
+    {
+        title: 'Calendar Invites',
+        description: 'Send automatic calendar invites to people who purchased tickets with event details right in the calendar event.'
+    },
+
+    {
+        title: 'Sit with Friends',
+        description: 'Customers have the option to group tickets together even though they may have purchased tickets separately.'
+    },
+
+    {
+        title: 'Hassle-free Refunds',
+        description: 'With just a couple clicks you can effortlessly issue refunds for any shows.'
+    },
+
+    {
+        title: 'Share Revenue and Tickets Sold Details',
+        description: 'Organizing an event for someone else. Easily shaer a link which gives them access to tickets sold and revenue details without logging in.'
+    },
+
+    {
+        title: 'Traffic Sources',
+        description: 'Promoting the event on different websites or social media? See where traffic is coming for your shows on a per-show basis.'
+    },
+
+    {
+        title: 'Promo Codes',
+        description: 'Discount shows by reducing price per item, price order or a percentage amount.'
+    },
+
+    {
+        title: 'Scan Tickets',
+        description: 'Scan tickets at the door without an app! Track in real time how many tickets have been scanned from multiple devices.'
+    },
+
+    {
+        title: 'Email Customers',
+        description: 'Email customers who purchased tickets to a show to convey relevant event and venue information.'
+    },
+
+    {
+        title: 'Tip Comics',
+        description: 'Tip comics who made you laugh by visiting their comic profile page - the money goes directly to the comic instantly.'
+    },
+
+    {
+        title: 'Clone Events',
+        description: 'Manage a lot of events and want an easy way to create them? Clone existing events to quickly create new events.'
+    },
+
+    {
+        title: 'Print Order & Ticketing Details',
+        description: 'Easily print condensed or detailed ticketing information for shows to make life easy at the door.'
+    },
+
+    {
+        title: 'Notifications for New Shows',
+        description: 'Follow clubs and get notified the second a new show is added to avoid disappointment.'
+    },
+
+    {
+        title: 'Comic Profiles on Show Pages',
+        description: 'Promote comic profiles on show pages including social media links to drive comic engagement.'
+    },
+
+    {
+        title: 'International Support',
+        description: 'Create pricing in US Dollars, Canadian Dollars and more.'
+    },
+    {
+        title: 'Club Pages',
+        description: 'Dedicated and customizable club pages where all club shows - past and future - are listed.'
+    },
+
+    {
+        title: 'CRM Integrations',
+        description: 'Manage a member list elsewhere? Integrate with third-parties so that order and customer details are synchronized with your CRM.'
+    },
+
+    {
+        title: 'Custom Analytics Tracking',
+        description: 'Use Facebook Pixel or Google Analytics or any other tracking system? Send events to third-party analytics systems with ease.'
+    },
+]

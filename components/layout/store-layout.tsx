@@ -17,6 +17,7 @@ const navigation = {
         { name: 'Events', href: '/' },
         { name: 'Clubs', href: '/clubs' },
         { name: 'Cities', href: '/cities' },
+        { name: 'Features', href: '/features' },
         { name: 'About', href: '/about' },
         { name: 'Industry Sign Up', href: '/signup' }
     ],
