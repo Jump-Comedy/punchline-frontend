@@ -195,6 +195,8 @@ export default function StoreLayout({children}: any) {
                             <div className="md:flex md:justify-center">
                                 <Image
                                     priority={true}
+                                    width={450}
+                                    height={100}
                                     src="https://i.imgur.com/VuRvaoH.png"
                                     alt=""
                                     className="h-8 w-auto"
