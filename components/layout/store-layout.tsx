@@ -18,7 +18,6 @@ const navigation = {
         { name: 'Clubs', href: '/clubs' },
         { name: 'Cities', href: '/cities' },
         { name: 'About', href: '/about' },
-        { name: 'Support', href: '/support' },
         { name: 'Industry Sign Up', href: '/signup' }
     ],
 }
