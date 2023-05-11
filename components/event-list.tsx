@@ -36,13 +36,13 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city.name}/>
                 <div className="bg-gray-200 sm:aspect-none">
-                    {product.thumbnail && <Image
-                        src={product.thumbnail}
+                    <Image
+                        src={product.thumbnail as string}
                         alt={product.title}
                         className="w-auto h-auto"
                         width={800}
                         height={800}
-                    />}
+                    />
                 </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">
                     <h3 className="text-sm font-medium text-gray-900">
