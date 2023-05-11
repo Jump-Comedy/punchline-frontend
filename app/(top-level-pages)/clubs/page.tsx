@@ -3,6 +3,7 @@ import Head from "next/head";
 import {Venue} from "../../../models/models";
 import {get} from "../../../utils/fetch";
 import {Metadata} from "next";
+import {PageName} from "../../../components/page-name";
 
 export default async function Page() {
 
@@ -14,6 +15,7 @@ export default async function Page() {
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Clubs hosting their shows on My Comedy Tickets"/>
         </Head>
+        <PageName title={"Clubs"}/>
         {venuesByCity.map((vbc) => (
             <div key={vbc[0] as string}>
                 <h2 className={"text-2xl border-b-2 pb-2 mb-4 mt-8 uppercase font-extrabold"}>{vbc[0] as string}</h2>

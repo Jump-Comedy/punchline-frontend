@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Head from "next/head";
 import {Metadata} from "next";
+import {PageName} from "../../../components/page-name";
 
 
 export default function Page() {
@@ -9,6 +10,7 @@ export default function Page() {
         <Head>
             <title>Sign Up - Comics, Promoters, Club Owners</title>
         </Head>
+        <PageName title={"Sign Up"}/>
         <div className="flex flex-wrap gap-4">
         <div className="card w-96 bg-base-100 shadow-xl">
             <div className="card-body">

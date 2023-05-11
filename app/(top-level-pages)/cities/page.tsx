@@ -5,6 +5,7 @@ import Image from "next/image";
 import {get} from "../../../utils/fetch";
 import {City} from "../../../models/models";
 import {Metadata} from "next";
+import {PageName} from "../../../components/page-name";
 
 export default async function Page() {
     const cities: City[] = await getData();
@@ -14,7 +15,7 @@ export default async function Page() {
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Comedy Cities"/>
         </Head>
-        <h1 className={"text-4xl"}>Cities</h1>
+        <PageName title={"Cities"}/>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {cities.map((city) => (
