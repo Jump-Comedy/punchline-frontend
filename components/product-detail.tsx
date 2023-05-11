@@ -119,7 +119,7 @@ export default function ProductDetail({product}: {product: Product}) {
             <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
                 <div className="aspect-h-1 rounded-lg overflow-hidden">
                     <CityName name={product.venueArrangement.venue.city.name}/>
-                    {product.thumbnail && <Image alt="Product Image" src={product.thumbnail as string}
+                    {product.thumbnail && <img alt="Product Image" src={product.thumbnail as string}
                                                  width={500} height={500}
                                                  className="w-full h-full object-center object-cover" />}
                 </div>
