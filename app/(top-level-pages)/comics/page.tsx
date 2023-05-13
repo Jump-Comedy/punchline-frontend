@@ -12,7 +12,7 @@ export default async function Page() {
     return <div>
         <PageName title={"Comics"}/>
         <ul role="list" className="divide-y divide-gray-100">
-        {participants.map( (p: Participant) => (
+        {participants.filter(p => !p.name.toLowerCase().includes("zarar")).map( (p) => (
             <li key={p.id} className="flex justify-between gap-x-6 py-5">
                 <div className="flex gap-x-4">
                     <Image height={200} width={200} className="h-24 w-24 flex-none rounded-full bg-gray-50"
@@ -20,7 +20,7 @@ export default async function Page() {
                          alt=""/>
                         <div className="min-w-0 flex-auto">
                             <p className="text-sm font-semibold leading-6 text-gray-900">{p.name}</p>
-                            <p className="mt-1 truncate text-xs leading-5 text-gray-500">{p.profile}</p>
+                            <p className="mt-1 text-xs leading-5 text-gray-500 max-w-lg">{p.profile}</p>
                         </div>
                 </div>
                 <div className="">
@@ -32,7 +32,7 @@ export default async function Page() {
     </div>
 }
 
-async function getData() {
+async function getData(): Promise<Participant[]> {
     return await get('/public/participant')
 }
 
