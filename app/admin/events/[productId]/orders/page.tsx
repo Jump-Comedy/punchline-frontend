@@ -8,7 +8,10 @@ import {getVariantDisplayTitle} from "../../../../../components/variant-info";
 import Link from "next/link";
 import Head from "next/head";
 import CustomerBasicInfo from "../../../../../components/customer-basic-info";
-import {PageName} from "../../../../../components/page-name";
+import TableActionHeader from "../../../../../components/tables/table-action-header";
+import TableWrapper from "../../../../../components/tables/table-wrapper";
+import TableColumn from "../../../../../components/tables/table-column";
+import TableLink from "../../../../../components/tables/table-link";
 
 
 const itemsInfo = (order: Order) => {
@@ -49,28 +52,30 @@ export default function Page({params}: any) {
                 <li>Event Orders</li>
             </ul>
         </div>
-        <PageName title={"View Orders"}/>
-        {orders && orders.length !== 0 ? <div className="overflow-x-auto">
-            <table className="table w-full">
-                <thead>
+        <TableActionHeader title={"Orders"} description={"Orders for a single event"}/>
+        {orders && orders.length !== 0 ? <TableWrapper>
+            <thead className="bg-gray-50">
                 <tr>
-                    <th>Order ID</th>
-                    <th>Customer</th>
-                    <th>Showtime/Qty</th>
-                    <th>Order Date</th>
+                    <TableColumn heading={true}>Order ID</TableColumn>
+                    <TableColumn heading={true}>Customer</TableColumn>
+                    <TableColumn heading={true}>Showtime/Qty</TableColumn>
+                    <TableColumn heading={true}>Order Date</TableColumn>
                 </tr>
                 </thead>
-                <tbody>
+            <tbody className="divide-y divide-gray-200 bg-white">
                 {orders.map(o => (
                     <tr key={o.id}>
-                        <td>{o.display_id}</td>
-                        <td><CustomerBasicInfo customer={o.customer}/></td>
-                        <td>{itemsInfo(o)}</td>
-                        <td>{formatDate(o.created_at as unknown as string)}</td>
+                        <TableColumn><TableLink href={`/admin/analytics/orders/${o.id}`}>{o.display_id}</TableLink></TableColumn>
+                        <TableColumn>
+                            <TableLink href={`/admin/analytics/customers/orders/cus_01H01TC677TKC7GENHDCJB2F35`}>
+                                <CustomerBasicInfo customer={o.customer}/>
+                            </TableLink>
+                        </TableColumn>
+                        <TableColumn>{itemsInfo(o)}</TableColumn>
+                        <TableColumn>{formatDate(o.created_at as unknown as string)}</TableColumn>
                     </tr>
                 ))}
                 </tbody>
-            </table>
-        </div> : <div>No orders found</div>}
+        </TableWrapper> : <div>No orders found</div>}
     </>
 }
