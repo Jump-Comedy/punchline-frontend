@@ -1,23 +1,20 @@
+"use client"
 import * as React from 'react';
-import {ReactElement, useEffect, useState} from 'react';
-import {useLazyGetVenueQuery, useUpdateVenueMutation} from "../../../store/apiSlice";
-import {useAppDispatch} from "../../../store/store";
-import {addError, addSuccess} from "../../../store/messages-slice";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../_app";
+import {useEffect, useState} from 'react';
+import {useLazyGetVenueQuery, useUpdateVenueMutation} from "../../../../store/apiSlice";
+import {useAppDispatch} from "../../../../store/store";
+import {addError, addSuccess} from "../../../../store/messages-slice";
 import Head from "next/head";
-import {scrollToTop} from "../../../utils/scroll-to-top";
-import {VenueFormFields, VenueValues} from "../../../components/forms/venue-form-fields";
-import {useRouter} from "next/router";
-import {isVenue} from "../../../guards/isVenue";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
+import {VenueFormFields, VenueValues} from "../../../../components/forms/venue-form-fields";
+import {isVenue} from "../../../../guards/isVenue";
 import Link from "next/link";
-import {useMedusa} from "../../../hooks/medusa";
-import {Venue} from "../../../models/models";
-import {validateImage} from "../../../utils/validate-image";
+import {useMedusa} from "../../../../hooks/medusa";
+import {Venue} from "../../../../models/models";
+import {validateImage} from "../../../../utils/validate-image";
 
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {venueId} = router.query
+export default function Page({params}: any) {
+
     const [updateVenue] = useUpdateVenueMutation();
     const [getVenue] = useLazyGetVenueQuery()
     const dispatch = useAppDispatch();
@@ -38,15 +35,15 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
-        if (!venueId) return;
+        if (!params.venueId) return;
         const load = async () => {
-            const result = (await getVenue(venueId as string)).data
+            const result = (await getVenue(params.venueId)).data
             if (isVenue(result)) {
                 setInitialValues(venueToInitialValues(result))
             }
         }
         load()
-    }, [venueId, getVenue])
+    }, [params.venueId, getVenue])
 
     const venueToInitialValues = (venue: Venue): VenueValues => {
         return {
@@ -81,14 +78,4 @@ const Page: NextPageWithLayout = () => {
         </div>
         <VenueFormFields initialValues={initialValues as VenueValues} submitButtonText={"Update Venue"} onSubmit={submit}/>
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Edit Venue"}>
-            {page}
-        </AdminLayout>
-    )
 }

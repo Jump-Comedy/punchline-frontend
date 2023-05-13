@@ -1,14 +1,8 @@
 "use client";
 import * as React from 'react';
-import {ReactElement} from 'react';
 import {useGetVenuesQuery} from "../../../store/apiSlice";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../pages/_app";
 import Head from "next/head";
 import {Venue} from "../../../models/models";
-import {useRouter} from "next/navigation";
-import {ROLE_ADMIN, ROLE_CLUB_MANAGER, useAdminUser} from "../../../hooks/admin-user";
-import Link from "next/link";
 import TableWrapper from "../../../components/tables/table-wrapper";
 import TableColumn from "../../../components/tables/table-column";
 import TableLink from "../../../components/tables/table-link";
@@ -16,9 +10,7 @@ import TableActionHeader from "../../../components/tables/table-action-header";
 
 export default function Page() {
 
-    const router = useRouter()
     const {data: venues} = useGetVenuesQuery();
-    const {hasRole} = useAdminUser()
     return <>
         <Head>
             <title>Manage Venues</title>
