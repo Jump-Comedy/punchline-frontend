@@ -12,7 +12,7 @@ export default async function Page() {
         <PageName title={"Comics"}/>
         <ul role="list" className="divide-y divide-gray-100">
         {participants.map( (p: Participant) => (
-            <li className="flex justify-between gap-x-6 py-5">
+            <li key={p.id} className="flex justify-between gap-x-6 py-5">
                 <div className="flex gap-x-4">
                     <Image height={200} width={200} className="h-24 w-24 flex-none rounded-full bg-gray-50"
                          src={p.picture ? p.picture : "https://external-preview.redd.it/fBai3DKZrSGf3YRd89f9pUHJua_lyGNS3LF0I-joA8Y.jpg?auto=webp&s=a2792118a8b080350240abc745d3ca6e53f18ca1"}
