@@ -3,6 +3,7 @@ import {PageName} from "../../../components/page-name";
 import {Participant} from "../../../models/models";
 import {ParticipantSocial} from "../../../components/participant-social";
 import Image from "next/image";
+import {Metadata} from "next";
 
 export default async function Page() {
     const participants = await getData()
@@ -34,3 +35,8 @@ export default async function Page() {
 async function getData() {
     return await get('/public/participant')
 }
+
+export const metadata: Metadata = {
+    title: 'Comics | My Comedy Tickets',
+    description: 'Comics with shows on MyComedyTickets.com'
+};
