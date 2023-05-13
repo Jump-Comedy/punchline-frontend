@@ -31,13 +31,16 @@ const Page: NextPageWithLayout = () => {
                         <span className={"badge"}>{pd.identifier}</span>
                         <span className="badge">{pd.paymentAccountId}</span>
                             <span className="badge">{pd.currency}</span>
+                            {pd.paymentAccountMetadata && <>
                             <span className={"badge"}>{pd.paymentAccountMetadata?.id as string}</span>
                             <span className={"badge"}>{(pd.paymentAccountMetadata?.charges_enabled as string).toString()}</span>
                             <span className={"badge"}>{(pd.paymentAccountMetadata?.payouts_enabled as string).toString()}</span>
                             <span className={"badge"}>{(pd.paymentAccountMetadata?.details_submitted as string).toString()}</span>
                             <span className={"badge"}>{(pd.paymentAccountMetadata?.charges_enabled as string).toString()}</span>
+                                <span className={"badge"}>{pd.paymentAccountMetadata.default_currency as string}</span>
 
-                            <span className={"badge"}>{pd.paymentAccountMetadata.default_currency as string}</span>
+                            </>}
+
                         </div>
 
                     ))}</td>
