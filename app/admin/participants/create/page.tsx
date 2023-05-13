@@ -6,18 +6,9 @@ import {addError, addSuccess} from "../../../../store/messages-slice";
 import Head from "next/head";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {useMedusa} from "../../../../hooks/medusa";
-import {ParticipantFormFields, ParticipantValues} from "../../../../components/participant-form-fields";
+import {ParticipantFormFields} from "../../../../components/participant-form-fields";
 import {PageName} from "../../../../components/page-name";
-
-export const defaultParticipantInitialValues: ParticipantValues = {
-    name: '',
-    profile: '',
-    picture: '',
-    instagramProfile: '',
-    twitterProfile: '',
-    tiktokProfile: '',
-    slug: ''
-}
+import {defaultParticipantInitialValues} from "../../../../utils/participant-initial-values";
 
 export default function Page() {
 
