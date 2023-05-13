@@ -135,83 +135,40 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
+            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
             {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
-
-            {initialValues.thumbnail && <div className={"my-3"}>
-                <div className="mb-3">
-                    <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>
-                </div>
-            </div>}
-            <div className="mb-3">
-                <div className="form-control w-full max-w-xs">
+            {initialValues.thumbnail &&  <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>}
                     <FileInput label="Featured Image" name="thumbnail"
                                className="file-input file-input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-            <div className="mb-3">
-                <div className="form-control w-full max-w-xs">
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
-                </div>
-            </div>
 
-            {productCategories && productCategories.length > 1 && <div className="mb-3">
-                <div className="form-control w-full max-w-xs">
-                    <SelectInput label="Select a Category" className="select select-bordered"
+            {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Category" 
                                  name="productCategoryId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Choose a Category"
                                  options={productCategories}/>
-                </div>
-            </div>}
+               }
 
-            {accounts && accounts.length > 1 && <div className="mb-3">
-                <div className="form-control w-full max-w-xs">
-                    <SelectInput label="Select an Account" className="select select-bordered"
+            {accounts && accounts.length > 1 &&
+                    <SelectInput label="Select an Account"
                                  name="accountId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Choose an Account"
                                  options={accounts}/>
-                </div>
-            </div>}
+               }
 
-            <div className="mb-3">
-                <div className="form-control w-full max-w-xs">
-                    <SelectInput label="Select a Venue" className="select select-bordered"
+                    <SelectInput label="Select a Venue"
                                  name="venueArrangementId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Choose a venue"
                                  options={venueArrangements}/>
-                </div>
-            </div>
+                    <TextInput label="Event Title" name="title" type="text" />
 
-            <div className="mb-3">
-                <div className="form-control w-full max-w-xl">
-                    <TextInput label="Event Title" name="title" type="text"
-                               className="input input-bordered w-full"/>
-                </div>
-            </div>
+                    <TextInput label="Description" name="description" textarea />
 
-
-            <div className="mb-3">
-                <div className="form-control">
-                    <TextInput label="Description" name="description" textarea
-                               className="textarea textarea-bordered h-24 w-full max-w-xl"/>
-                </div>
-            </div>
-
-            <div className={"mb-3"}>
-                <div className="form-control w-full max-w-xs">
                     <SelectInput
                         label={"Select Currency"}
-                        className="select select-bordered"
                         name={`currencyCode`} optionDisplayField="name"
                         optionValueField="code"
                         defaultDisplay="Choose currency" options={currencies}/>
-                </div>
-            </div>
-            <div className="mb-3">
-                <div className="form-control">
-                    <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text"
-                               className="input input-bordered w-24"/>
-                </div>
-            </div>
+                    <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text" />
             <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
@@ -232,26 +189,16 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                             dateFormat={'MMM d, yyyy h:mm a'}
                                             name={`shows[${i}].startDateTime`}
                                             onChange={(date: any) => dateTimeChanged(date, props, i)}
-                                           className="input input-bordered w-full max-w-md"/>
+                                          />
                             </div>
                         </div>
-                        <div className="mb-3">
-                            <div className="form-control w-full max-w-md">
                                 <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
-                                           className="input input-bordered w-full max-w-md"/>
-                            </div>
-                        </div>
-                        <div className="mb-3">
-                            <div className="form-control w-24 max-w-xs">
+                                          />
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text"
-                                           className="input input-bordered w-full max-w-xs"
                                 />
-                            </div>
-                        </div>
                         {props.values.shows[i].inventoryQuantity !== undefined && <div className="mb-3">
                             <div className="form-control w-36 max-w-xs">
                                 <TextInput label="Tickets Remaining" name={`shows[${i}].inventoryQuantity`} type="text"
-                                           className="w-24 input input-bordered max-w-xs"
                                 />
                             </div>
                         </div>}
@@ -291,18 +238,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 <div className="modal-box">
                     <h3 className="font-bold text-lg">Create Comic</h3>
                     <div className="py-4">
-                        <div className="mb-3">
-                            <div className="form-control w-full max-w-xl">
                                 <TextInput label="Comic Name" name="participantName" type="text"
-                                           className="input input-bordered w-full"/>
-                            </div>
-                        </div>
-                        <div className="mb-3">
-                            <div className="form-control w-full max-w-xl">
+                                           />
                                 <TextInput label="Comic Email" name="participantEmail" type="text"
-                                           className="input input-bordered w-full"/>
-                            </div>
-                        </div>
+                                           />
                     </div>
                     <div className={"pb-3 text-gray-500"}>We will email the comic and invite them to setup a profile.</div>
                     <div className="modal-action">
@@ -312,5 +251,5 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
             <ToastContainer/>
-        </Form>}</Formik>
+            </div></Form>}</Formik>
 }

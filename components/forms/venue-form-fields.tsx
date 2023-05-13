@@ -45,26 +45,15 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
 
     if (!countries || !provinces || !timezones || !cities) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
-        <Form>
+        <Form><div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
             {props.values.thumbnail && <div className="mb-6">
                 <Image src={props.values.thumbnail} alt={props.values.name} width={50} height={50}/>
             </div>}
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <FileInput label="Picture" name="thumbnail"
+                    <FileInput name="thumbnail"
                                className="file-input file-input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Venue Name" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Venue Name" name="name" type="text"/>
                     <SelectInput
                         label={"Allow Groups?"}
-                        className="select select-bordered"
                         name={`ticketStrategy`} optionDisplayField="name"
                         optionValueField="id"
                         options={[
@@ -72,98 +61,43 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
                         {id: "allow-groups", name: "Enable Ticket Grouping"}
 
                     ]}/>
-                </div>
-            </div>
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Address" name="address" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
+                    <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text"/>
 
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Address" name="address" type="text" className="input input-bordered w-full max-w-xs"/>
+
                     <SelectInput
                         label={"City"}
-                        className="select select-bordered"
                         name={`city`} optionDisplayField="name"
                         optionValueField="id"
                         defaultDisplay="Choose city" options={cities}/>
-                </div>
-            </div>
-            <div className={"mb-6"}>
-                <div className="form-control w-full max-w-xs">
                     <SelectInput
                         label={"Province/State"}
-                        className="select select-bordered"
                         name={`province`} optionDisplayField="name"
                         optionValueField="abbreviation"
                         defaultDisplay="Choose province/state" options={provinces}/>
-                </div>
-            </div>
-
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Postal Code/Zip" name="postalCode" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-
-            <div className={"mb-6"}>
-                <div className="form-control w-full max-w-xs">
+                    <TextInput label="Postal Code/Zip" name="postalCode" type="text"/>
                     <SelectInput
                         label={"Country"}
-                        className="select select-bordered"
                         name={`country`} optionDisplayField="name"
                         optionValueField="abbreviation"
                         defaultDisplay="Choose country" options={countries}/>
-                </div>
-            </div>
-            <div className={"mb-6"}>
-                <div className="form-control w-full max-w-xs">
                     <SelectInput
                         label={"Timezone"}
-                        className="select select-bordered"
                         name={`timezone`}
                         defaultDisplay="Choose Timezone" options={timezones}/>
-                </div>
-            </div>
 
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Phone" name="phone" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
+                    <TextInput label="Phone" name="phone" type="text"/>
 
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Capacity" name="capacity" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
+                    <TextInput label="Capacity" name="capacity" type="text"/>
+                    <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text" />
 
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text" className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
+                    <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text" />
+                    <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text" />
             <div className="mb-6">
                 <div className="mb-6">
                     <button className="btn btn-active" type="submit">{submitButtonText}</button>
                 </div>
             </div>
-        </Form>}
+        </div></Form>}
     </Formik>
 }
