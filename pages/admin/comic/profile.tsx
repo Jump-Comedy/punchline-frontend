@@ -9,8 +9,8 @@ import Head from "next/head";
 import {scrollToTop} from "../../../utils/scroll-to-top";
 import {useMedusa} from "../../../hooks/medusa";
 import {ParticipantFormFields, ParticipantValues} from "../../../components/participant-form-fields";
-import {defaultParticipantInitialValues} from "../../../app/admin/participants/create/create";
 import {isParticipant} from "../../../guards/isParticipant";
+import {defaultParticipantInitialValues} from "../../../app/admin/participants/create/page";
 
 const Page: NextPageWithLayout = () => {
 
