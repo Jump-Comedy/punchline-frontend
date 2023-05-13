@@ -1,20 +1,17 @@
-import {NextPageWithLayout} from "../../_app";
-import {useLazyGetParticipantQuery, useUpdateParticipantMutation} from "../../../store/apiSlice";
-import {useAppDispatch} from "../../../store/store";
-import {useMedusa} from "../../../hooks/medusa";
-import {addError, addSuccess} from "../../../store/messages-slice";
-import {scrollToTop} from "../../../utils/scroll-to-top";
+"use client";
+import {useLazyGetParticipantQuery, useUpdateParticipantMutation} from "../../../../store/apiSlice";
+import {useAppDispatch} from "../../../../store/store";
+import {useMedusa} from "../../../../hooks/medusa";
+import {addError, addSuccess} from "../../../../store/messages-slice";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
 import Head from "next/head";
-import {ParticipantFormFields, ParticipantValues} from "../../../components/participant-form-fields";
+import {ParticipantFormFields, ParticipantValues} from "../../../../components/participant-form-fields";
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import {useRouter} from "next/router";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {isParticipant} from "../../../guards/isParticipant";
+import {useEffect, useState} from "react";
+import {isParticipant} from "../../../../guards/isParticipant";
+import {PageName} from "../../../../components/page-name";
 
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {participantId} = router.query
+export default function Page({params}: any) {
     const [getParticipant] = useLazyGetParticipantQuery()
     const [updateParticipant] = useUpdateParticipantMutation();
     const [initialValues, setInitialValues] = useState<ParticipantValues>()
@@ -22,15 +19,15 @@ const Page: NextPageWithLayout = () => {
     const {medusa} = useMedusa();
 
     useEffect(() => {
-        if (!participantId) return;
+        if (!params.participantId) return;
         const load = async () => {
-            const result = (await getParticipant(participantId as string)).data
+            const result = (await getParticipant(params.participantId)).data
             if (isParticipant(result)) {
                 setInitialValues({...result })
             }
         }
         load()
-    }, [participantId, router, getParticipant])
+    }, [params.participantId, params.participantId, getParticipant])
 
     const submit = async (values: any) => {
         try {
@@ -54,16 +51,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Create Comic</title>
         </Head>
+        <PageName title={"Edit Comic"}/>
         <ParticipantFormFields onSubmit={submit} initialValues={initialValues} submitButtonText={"Save Comic"}/>
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Update Comic"}>
-            {page}
-        </AdminLayout>
-    )
 }

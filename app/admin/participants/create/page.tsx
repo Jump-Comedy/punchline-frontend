@@ -1,14 +1,13 @@
+"use client";
 import * as React from 'react';
-import {ReactElement} from 'react';
-import {useCreateParticipantMutation} from "../../../store/apiSlice";
-import {useAppDispatch} from "../../../store/store";
-import {addError, addSuccess} from "../../../store/messages-slice";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../_app";
+import {useCreateParticipantMutation} from "../../../../store/apiSlice";
+import {useAppDispatch} from "../../../../store/store";
+import {addError, addSuccess} from "../../../../store/messages-slice";
 import Head from "next/head";
-import {scrollToTop} from "../../../utils/scroll-to-top";
-import {useMedusa} from "../../../hooks/medusa";
-import {ParticipantFormFields, ParticipantValues} from "../../../components/participant-form-fields";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
+import {useMedusa} from "../../../../hooks/medusa";
+import {ParticipantFormFields, ParticipantValues} from "../../../../components/participant-form-fields";
+import {PageName} from "../../../../components/page-name";
 
 export const defaultParticipantInitialValues: ParticipantValues = {
     name: '',
@@ -20,7 +19,7 @@ export const defaultParticipantInitialValues: ParticipantValues = {
     slug: ''
 }
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
 
     const [createParticipant] = useCreateParticipantMutation();
     const dispatch = useAppDispatch();
@@ -45,16 +44,7 @@ const Page: NextPageWithLayout = () => {
         <Head>
             <title>Create Comic</title>
         </Head>
+        <PageName title={"Create Comic"}/>
         <ParticipantFormFields onSubmit={submit} initialValues={defaultParticipantInitialValues} submitButtonText={"Create Comic"}/>
         </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Create Comic"}>
-            {page}
-        </AdminLayout>
-    )
 }
