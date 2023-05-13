@@ -8,6 +8,7 @@ import {defaultPaginationInput, PaginationInput, usePagination} from "../../../.
 import Head from "next/head";
 import {OrderTabs} from "../../../../components/order-tabs";
 import {PageName} from "../../../../components/page-name";
+import TableActionHeader from "../../../../components/tables/table-action-header";
 
 export default function Page(){
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
@@ -29,7 +30,7 @@ export default function Page(){
         <Head>
             <title>Order List</title>
         </Head>
-        <PageName title={"Orders"}/>
+        <TableActionHeader title={"Orders"} description={"Orders placed for events you manage."}/>
         <OrderTabs activeId={"orders"}/>
         <OrderList orders={orders}/>
         <ReactPaginate

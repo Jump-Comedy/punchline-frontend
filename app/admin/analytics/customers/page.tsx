@@ -12,6 +12,10 @@ import {ROLE_ADMIN, useAdminUser} from "../../../../hooks/admin-user";
 import {OrderTabs} from "../../../../components/order-tabs";
 import CustomerBasicInfo from "../../../../components/customer-basic-info";
 import {PageName} from "../../../../components/page-name";
+import TableWrapper from "../../../../components/tables/table-wrapper";
+import TableColumn from "../../../../components/tables/table-column";
+import TableLink from "../../../../components/tables/table-link";
+import TableActionHeader from "../../../../components/tables/table-action-header";
 
 export default function Page() {
 
@@ -41,26 +45,25 @@ export default function Page() {
         <Head>
             <title>Customers</title>
         </Head>
-        <PageName title={"Customers"}/>
+        <TableActionHeader title={"Customers"} description={"Customers who purchased a ticket to events you manage."}/>
 
         <OrderTabs activeId={"customers"}/>
-        {pageCount && customers && customers.length !== 0 ? <div className="overflow-x-auto">
-        <table className="table w-full">
-            <thead>
+        {pageCount && customers && customers.length !== 0 ? <div><TableWrapper>
+            <thead className="bg-gray-50">
             <tr>
-                <th>Customer</th>
-                {hasRole(ROLE_ADMIN) && <th>Reset Stripe</th>}
-                <th># of Orders</th>
+                <TableColumn heading={true}>Customer</TableColumn>
+                {hasRole(ROLE_ADMIN) && <TableColumn heading={true}>Reset Stripe</TableColumn>}
+                <TableColumn heading={true}># of Orders</TableColumn>
             </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-gray-200 bg-white">
             {customers.map((item: any) => <tr key={item.id}>
-                <td><CustomerBasicInfo customer={item}/></td>
-                {hasRole(ROLE_ADMIN) && <td><button onClick={e => resetCustomerStripeHandler(item.id)} className="btn-link">Reset</button></td>}
-                <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.id}`)} className="btn-link">{item.orders.length}</button></td>
+                <TableColumn><CustomerBasicInfo customer={item}/></TableColumn>
+                {hasRole(ROLE_ADMIN) && <TableColumn><TableLink href={"#"} onClick={(e: any) => {e.preventDefault(); resetCustomerStripeHandler(item.id)}}>Reset</TableLink></TableColumn>}
+                <TableColumn><TableLink href={`/admin/analytics/customers/orders/${item.id}`}>{item.orders.length}</TableLink></TableColumn>
             </tr>)}
             </tbody>
-        </table>
+            </TableWrapper>
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}

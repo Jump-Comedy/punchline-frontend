@@ -9,6 +9,7 @@ import Head from "next/head";
 import {OrderTabs} from "../../../../../components/order-tabs";
 import {PageName} from "../../../../../components/page-name";
 import ProductSalesSummaryTable from "../../../../../components/product-sales-summary-table";
+import TableActionHeader from "../../../../../components/tables/table-action-header";
 
 export default function Page() {
 
@@ -28,7 +29,7 @@ export default function Page() {
         <Head>
             <title>Sales Summary</title>
         </Head>
-        <PageName title={"Sales Summary"}/>
+        <TableActionHeader title={"Sales Summary"} description={"Tickets sold and revenue for each event."}/>
         <OrderTabs activeId={"sales-summary"}/>
         {records && records.length !== 0  ? <div className="overflow-x-auto">
          <ProductSalesSummaryTable items={records}/>

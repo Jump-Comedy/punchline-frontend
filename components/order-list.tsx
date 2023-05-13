@@ -4,6 +4,10 @@ import {Order} from "@medusajs/medusa";
 import {formatDate} from "../utils/date";
 import {useRouter} from "next/navigation";
 import CustomerBasicInfo from "./customer-basic-info";
+import TableWrapper from "./tables/table-wrapper";
+import TableColumn from "./tables/table-column";
+import * as React from "react";
+import TableLink from "./tables/table-link";
 
 type OrderListProps = {
     orders: Partial<Order>[] | undefined
@@ -14,24 +18,22 @@ export default function OrderList({orders}: OrderListProps) {
     if (!orders || orders.length === 0) {
         return <p>No orders found.</p>
     }
-    return <>{orders && orders?.length !== 0 && <div className="overflow-x-auto">
-        <table className="table w-full">
-            <thead>
+    return <>{orders && orders?.length !== 0 && <TableWrapper>
+            <thead className="bg-gray-50">
             <tr>
-                <th>Order</th>
-                <th>Date Added</th>
-                <th>Total</th>
-                <th>Customer</th>
+                <TableColumn heading={true}>Order</TableColumn>
+                <TableColumn heading={true}>Date Added</TableColumn>
+                <TableColumn heading={true}>Total</TableColumn>
+                <TableColumn heading={true}>Customer</TableColumn>
             </tr>
             </thead>
-            <tbody>
+        <tbody className="divide-y divide-gray-200 bg-white">
             {orders.map((item: any) => <tr key={item.id}>
-                <td><button onClick={e => router.push(`/admin/analytics/orders/${item.id}`)} className="btn-link">{item.display_id}</button></td>
-                <td>{formatDate(item.created_at)}</td>
-                <td>{formatAmount(item.currency_code, item.total)}</td>
-                <td><button onClick={e => router.push(`/admin/analytics/customers/orders/${item.customer.id}`)} className="btn-link"><CustomerBasicInfo customer={item.customer}/></button></td>
+                <TableColumn><TableLink href={`/admin/analytics/orders/${item.id}`}>{item.display_id}</TableLink></TableColumn>
+                <TableColumn>{formatDate(item.created_at)}</TableColumn>
+                <TableColumn>{formatAmount(item.currency_code, item.total)}</TableColumn>
+                <TableColumn><TableLink href={`/admin/analytics/customers/orders/${item.customer.id}`}><CustomerBasicInfo customer={item.customer}/></TableLink></TableColumn>
             </tr>)}
             </tbody>
-        </table>
-    </div>}</>
+    </TableWrapper>}</>
 }

@@ -1,24 +1,26 @@
 import {toShowtime} from "../utils/date";
 import {formatAmount} from "../utils/price";
+import TableWrapper from "./tables/table-wrapper";
+import TableColumn from "./tables/table-column";
 
 export default function ProductSalesSummaryTable({items}: any) {
-    return <table className="table w-full">
-        <thead>
+    return <TableWrapper>
+        <thead className="bg-gray-50">
         <tr>
-            <th>Event</th>
-            <th>Tickets Sold</th>
-            <th>Sales</th>
+            <TableColumn>Event</TableColumn>
+            <TableColumn>Tickets Sold</TableColumn>
+            <TableColumn>Sales</TableColumn>
         </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-gray-200 bg-white">
         {items.map((item: any) => <tr key={item.id}>
-            <td>
+            <TableColumn>
                 <div className={"break-all"}>{item.product_title}</div>
                 <div className={"badge badge-ghost"}>{toShowtime(item.variant_title)}</div>
-            </td>
-            <td>{item.variants_quantity_sold}</td>
-            <td>{formatAmount(item.currency_code, item.revenue)}</td>
+            </TableColumn>
+            <TableColumn>{item.variants_quantity_sold}</TableColumn>
+            <TableColumn>{formatAmount(item.currency_code, item.revenue)}</TableColumn>
         </tr>)}
         </tbody>
-    </table>
+    </TableWrapper>
 }

@@ -6,6 +6,7 @@ type TableActionHeaderProps = {
     description: string
     linkHref?: string
     linkText?: string
+    onClick?: any
 }
 export default function TableActionHeader( props: TableActionHeaderProps) {
     return <div className="sm:flex sm:items-center">
@@ -15,9 +16,10 @@ export default function TableActionHeader( props: TableActionHeaderProps) {
                 {props.description}
             </p>
         </div>
-        {props.linkHref && props.linkText && <div className="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+        {( (props.linkHref && props.linkText) || (props.onClick && props.linkText)) && <div className="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
             <Link
-                href={props.linkHref}
+                onClick={props.onClick ?  (e: any) => {e.preventDefault(); props.onClick(e)} : () => ""}
+                href={props.onClick ? "#" : props.linkHref as string}
                 className="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto"
             >
                 {props.linkText}
