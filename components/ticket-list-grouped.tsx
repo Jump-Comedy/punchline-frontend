@@ -1,24 +1,26 @@
 import {group} from "group-items";
 import CustomerBasicInfo from "./customer-basic-info";
 import * as React from "react";
+import TableWrapper from "./tables/table-wrapper";
+import TableColumn from "./tables/table-column";
 
 export default function TicketListGrouped({items}: any) {
-    return <table className={"table table-zebra table-compact"}>
-        <thead>
+    return <TableWrapper  skipPadding={true}>
+        <thead className="bg-gray-200">
         <tr>
-            <td># Tickets</td>
-            <td>Order</td>
-            <td>Customer</td>
+            <TableColumn heading={true}># Tickets</TableColumn>
+            <TableColumn heading={true}>Order</TableColumn>
+            <TableColumn heading={true}>Customer</TableColumn>
         </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-gray-200 bg-white">
         {group(items).by((item, index) => item.order.display_id).asEntries().map( (t: any) => (
             <tr key={t.items[0].order.display_id}>
-                <td>{t.items.length}</td>
-                <td>{t.items[0].order.display_id}</td>
-                <td><CustomerBasicInfo customer={t.items[0].order.customer}/></td>
+                <TableColumn>{t.items.length}</TableColumn>
+                <TableColumn>{t.items[0].order.display_id}</TableColumn>
+                <TableColumn><CustomerBasicInfo customer={t.items[0].order.customer}/></TableColumn>
             </tr>
         ))}
         </tbody>
-    </table>
+    </TableWrapper>
 }

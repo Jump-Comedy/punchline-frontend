@@ -1,23 +1,25 @@
 import CustomerBasicInfo from "./customer-basic-info";
 import * as React from "react";
+import TableColumn from "./tables/table-column";
+import TableWrapper from "./tables/table-wrapper";
 
 export default function TicketListUngrouped({items}: any) {
-    return <table className={"table table-zebra table-compact"}>
-        <thead>
+    return <TableWrapper skipPadding={true}>
+        <thead className="bg-gray-200">
         <tr>
-            <td>Ticket</td>
-            <td>Order</td>
-            <td>Customer</td>
+            <TableColumn heading={true}>Ticket</TableColumn>
+            <TableColumn heading={true}>Order</TableColumn>
+            <TableColumn heading={true}>Customer</TableColumn>
         </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-gray-200 bg-white">
         {items.map( (t: any) => (
             <tr key={t.id}>
-                <td>{t.id.substr(-4)}</td>
-                <td>{t.order.display_id}</td>
-                <td><CustomerBasicInfo customer={t.order.customer}/></td>
+                <TableColumn>{t.id.substr(-4)}</TableColumn>
+                <TableColumn>{t.order.display_id}</TableColumn>
+                <TableColumn><CustomerBasicInfo customer={t.order.customer}/></TableColumn>
             </tr>
         ))}
         </tbody>
-    </table>
+    </TableWrapper>
 }
