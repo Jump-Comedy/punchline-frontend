@@ -12,6 +12,8 @@ import TableActionHeader from "../../../../../components/tables/table-action-hea
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import TableLink from "../../../../../components/tables/table-link";
+import {TextInput} from "../../../../../components/forms/text-input";
+import {Form, Formik} from "formik";
 
 
 const itemsInfo = (order: Order) => {
@@ -38,13 +40,11 @@ export default function Page({params}: any) {
         load()
     }, [getOrdersByProductId])
 
+    if (!encryptedProductId) return <div>Loading...</div>
     return <>
         <Head>
             <title>Event Orders</title>
         </Head>
-
-        Public Sales Link:
-        <input className={"input input-bordered w-full"} type={"text"} value={`${window.location.protocol}//${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`} onClick={(e: any) => e.target.select()}/>
 
         <div className="text-sm breadcrumbs">
             <ul>
@@ -52,6 +52,13 @@ export default function Page({params}: any) {
                 <li>Event Orders</li>
             </ul>
         </div>
+        Public Sales Link:
+        <Formik initialValues={{
+            url: `${window.location.protocol}//${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`
+        }} onSubmit={() => {}}><Form>
+            <TextInput name={"url"} onClick={(e: any) => e.target.select()}/>
+        </Form></Formik>
+
         <TableActionHeader title={"Orders"} description={"Orders for a single event"}/>
         {orders && orders.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
