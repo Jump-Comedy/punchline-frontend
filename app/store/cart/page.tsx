@@ -36,6 +36,7 @@ import {scrollToTop} from "../../../utils/scroll-to-top";
 import {usePathname, useSearchParams} from "next/navigation";
 import {Stripe} from "@stripe/stripe-js";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
+import {getVariantDisplayTitle} from "../../../components/variant-info";
 
 export type CartCustomerValues = {
     firstName: string
@@ -241,11 +242,11 @@ export default function Page() {
                                         <div className="flex">
                                             <div className="min-w-0 flex-1">
                                                 <h4 className="text-sm">
-                                                    <a href={`/store/event/view/${item.variant.product.id}`} className="font-medium text-gray-700 hover:text-gray-800">
+                                                    <a href={`/store/events/view/${item.variant.product.id}`} className="font-medium text-gray-700 hover:text-gray-800">
                                                         {item.variant.product.title}
                                                     </a>
                                                 </h4>
-                                                <p className="mt-1 text-sm text-gray-500">{toShowtime(item.variant.title)}</p>
+                                                <p className="mt-1 text-sm text-gray-500">{getVariantDisplayTitle(item.variant, false)}</p>
                                             </div>
 
                                             <div className="ml-4 flex-shrink-0 flow-root">
