@@ -31,12 +31,12 @@ export default function Page() {
         </Head>
         <TableActionHeader title={"Sales Summary"} description={"Tickets sold and revenue for each event."}/>
         <OrderTabs activeId={"sales-summary"}/>
-        {records && records.length !== 0  ? <div className="overflow-x-auto">
+        {records && records.length !== 0  ? <>
          <ProductSalesSummaryTable items={records}/>
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-        </div> : <div className={"mt-2"}>No orders found.</div>}</>
+        </> : <div className={"mt-2"}>No orders found.</div>}</>
 }
