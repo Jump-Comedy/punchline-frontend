@@ -15,7 +15,6 @@ export type Tab = {
 
 export default function Tabs({tabs}: TabsProps) {
     const router = useRouter()
-
     return <div>
         <div className="sm:hidden">
             <label htmlFor="tabs" className="sr-only">
@@ -27,10 +26,9 @@ export default function Tabs({tabs}: TabsProps) {
                 name="tabs"
                 onChange={(e: any) => router.push( e.target.value)}
                 className="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-                defaultValue={ (tabs.find((tab) => tab.active) as Tab).name}
             >
                 {tabs.map((tab) => (
-                    <option value={tab.href} key={tab.href}>{tab.name}</option>
+                    <option selected={tab.active} value={tab.href} key={tab.href}>{tab.name}</option>
                 ))}
             </select>
         </div>
