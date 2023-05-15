@@ -135,25 +135,24 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form>
-            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
-            {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
-            {initialValues.thumbnail &&  <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>}
-                    <FileInput label="Featured Image" name="thumbnail"
-                               className="file-input file-input-bordered w-full max-w-xs"/>
+            <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
+                <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
+
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
 
-            {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Category" 
-                                 name="productCategoryId" optionDisplayField="name"
-                                 optionValueField="id" defaultDisplay="Choose a Category"
-                                 options={productCategories}/>
-               }
+                    {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Category"
+                                                                                        name="productCategoryId" optionDisplayField="name"
+                                                                                        optionValueField="id" defaultDisplay="Choose a Category"
+                                                                                        options={productCategories}/>
+                    }
 
-            {accounts && accounts.length > 1 &&
-                    <SelectInput label="Select an Account"
-                                 name="accountId" optionDisplayField="name"
-                                 optionValueField="id" defaultDisplay="Choose an Account"
-                                 options={accounts}/>
-               }
+                    {accounts && accounts.length > 1 &&
+                        <SelectInput label="Select an Account"
+                                     name="accountId" optionDisplayField="name"
+                                     optionValueField="id" defaultDisplay="Choose an Account"
+                                     options={accounts}/>
+                    }
+
 
                     <SelectInput label="Select a Venue"
                                  name="venueArrangementId" optionDisplayField="name"
@@ -231,9 +230,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     </div>
                 </div>
             ))}</div>
-            <div className="my-3">
-                <button className="btn btn-primary w-full md:w-auto" type="submit">{submitButtonText}</button>
-            </div>
             <div className={`modal ${showNewParticipantModal ? 'modal-open' : ''}`}>
                 <div className="modal-box">
                     <h3 className="font-bold text-lg">Create Comic</h3>
@@ -251,5 +247,19 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
             </div>
             <ToastContainer/>
-            </div></Form>}</Formik>
+            </div>
+
+                <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
+                    {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
+                    {initialValues.thumbnail &&  <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>}
+                    <FileInput label="Featured Image" name="thumbnail"
+                               className="file-input file-input-bordered w-full max-w-xs"/>
+
+                </div>
+
+            </div>
+            <div className="my-3">
+                <button className="btn btn-primary w-full md:w-auto" type="submit">{submitButtonText}</button>
+            </div>
+            </Form>}</Formik>
 }
