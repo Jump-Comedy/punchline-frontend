@@ -13,6 +13,7 @@ export default async function Page( {params}: any) {
 async function getData(productId: string) {
     console.log("getting data")
     let json
+    /*
     if (productId === 'prod_01GQWWY8N55KK8J9VD8S6FZXKK') {
         json = JSON.parse(`{
     "id": "prod_01GQWWY8N55KK8J9VD8S6FZXKK",
@@ -1089,7 +1090,8 @@ async function getData(productId: string) {
     } else {
         json = await get(`/seo/events/${productId}`)
     }
-    return productTransformer(json)
+    */
+    return productTransformer(await get(`/seo/events/${productId}`))
 }
 
 

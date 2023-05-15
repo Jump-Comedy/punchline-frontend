@@ -9,16 +9,11 @@ export function productTransformer(product: Product): Product {
     const today = dayjs()
     const activeVariants = product.variants.filter((v) => {
         const showtime = getShowtime(product, v)
-        const eventDate = dayjs(showtime, SHOWTIME_FORMAT_DISPLAY)
+        if (!showtime) return false
+        const eventDate = dayjs(showtime, SHOWTIME_FORMAT_STORED)
         if (eventDate.isValid()) {
             // @ts-ignore
             return eventDate.isSameOrAfter(today, 'date')
-        } else {
-            const eventDate = dayjs(showtime, SHOWTIME_FORMAT_STORED)
-            if (eventDate.isValid()) {
-                // @ts-ignore
-                return eventDate.isSameOrAfter(today, 'date')
-            }
         }
         return false;
     });
@@ -41,7 +36,7 @@ export function productTransformer(product: Product): Product {
     return {...product, activeVariants, inactiveVariants} as Product
 }
 
-export function getShowtime(product: Product, variant: ProductVariant): string {
+export function getShowtime(product: Product, variant: ProductVariant): string | undefined {
     const showtimeOption = product.options.find(o => o.title === 'Showtime')
     let showtimeOptionId: string | undefined
     if (showtimeOption) {
@@ -53,5 +48,5 @@ export function getShowtime(product: Product, variant: ProductVariant): string {
             return showtimeVariantOption.value
         }
     }
-    return variant.title
+    return undefined
 }
