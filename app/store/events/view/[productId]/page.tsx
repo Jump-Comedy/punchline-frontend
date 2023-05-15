@@ -11,7 +11,7 @@ export default async function Page( {params}: any) {
 }
 
 async function getData(productId: string) {
-    return productTransformer(await get(`/seo/events/${productId}`))
+    return productTransformer(await get(`/seo/events/${productId}?new=1`))
 }
 
 
