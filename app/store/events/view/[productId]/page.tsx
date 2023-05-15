@@ -13,7 +13,7 @@ export default async function Page( {params}: any) {
 async function getData(productId: string) {
     let json
     if (productId === 'prod_01GQWWY8N55KK8J9VD8S6FZXKK') {
-        json = JSON.stringify(`{
+        json = JSON.parse(`{
     "id": "prod_01GQWWY8N55KK8J9VD8S6FZXKK",
     "created_at": "2023-01-28T19:16:19.742Z",
     "updated_at": "2023-04-28T21:14:06.178Z",
@@ -1083,6 +1083,8 @@ async function getData(productId: string) {
         }
     ]
 }`)
+        const testing = await get(`/seo/events/${productId}`)
+        console.log("just what is this product returning ", JSON.stringify(testing, null, 2))
     } else {
         json = await get(`/seo/events/${productId}`)
     }
