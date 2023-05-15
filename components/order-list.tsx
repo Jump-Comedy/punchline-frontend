@@ -2,7 +2,6 @@
 import {formatAmount} from "../utils/price";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../utils/date";
-import {useRouter} from "next/navigation";
 import CustomerBasicInfo from "./customer-basic-info";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
@@ -11,11 +10,12 @@ import TableLink from "./tables/table-link";
 
 type OrderListProps = {
     orders: Partial<Order>[] | undefined
+    hideTotals?: boolean
 }
 
-export default function OrderList({orders}: OrderListProps) {
-    const router = useRouter()
-    if (!orders || orders.length === 0) {
+export default function OrderList({orders, hideTotals}: OrderListProps) {
+    if (!orders) return <div></div>
+    if (orders.length === 0) {
         return <p>No orders found.</p>
     }
     return <>{orders && orders?.length !== 0 && <TableWrapper>
@@ -23,7 +23,7 @@ export default function OrderList({orders}: OrderListProps) {
             <tr>
                 <TableColumn heading={true}>Order</TableColumn>
                 <TableColumn heading={true}>Date Added</TableColumn>
-                <TableColumn heading={true}>Total</TableColumn>
+                {!hideTotals && <TableColumn heading={true}>Total</TableColumn>}
                 <TableColumn heading={true}>Customer</TableColumn>
             </tr>
             </thead>
@@ -31,7 +31,7 @@ export default function OrderList({orders}: OrderListProps) {
             {orders.map((item: any) => <tr key={item.id}>
                 <TableColumn><TableLink href={`/admin/analytics/orders/${item.id}`}>{item.display_id}</TableLink></TableColumn>
                 <TableColumn>{formatDate(item.created_at)}</TableColumn>
-                <TableColumn>{formatAmount(item.currency_code, item.total)}</TableColumn>
+                {!hideTotals && <TableColumn>{formatAmount(item.currency_code, item.total)}</TableColumn>}
                 <TableColumn><TableLink href={`/admin/analytics/customers/orders/${item.customer.id}`}><CustomerBasicInfo customer={item.customer}/></TableLink></TableColumn>
             </tr>)}
             </tbody>
