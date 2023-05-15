@@ -14,9 +14,9 @@ export default async function Page( {params}: any) {
 async function getData(productId: string) {
     console.log("product id  is ", productId)
     const productWithTransformed = await get(`/seo/events/${productId}`)
-    console.log("productWithoutTransformed is ", productWithTransformed)
+    console.log("productWithoutTransformed is ", JSON.stringify(productWithTransformed, null, 2))
     const x = productTransformer(productWithTransformed)
-    console.log("transformed is ", x)
+    console.log("transformed is ", JSON.stringify(x, null, 2));
     console.log("x is ", x)
     return x
 }
