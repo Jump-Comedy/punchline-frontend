@@ -7,6 +7,7 @@ const handler = async (req: any, res: any) => {
         paths = [paths]
     }
     let atLeastOneRevalidated = false
+    res.revalidateTag('globalCache')
     if (paths && paths.length !== 0) {
         for (const p of paths) {
             try {
