@@ -1,4 +1,4 @@
-import { unstable_revalidateTag } from 'next/server';
+import { revalidateTag, revalidatePath } from 'next/cache';
 
 const handler = async (req: any, res: any) => {
     let {paths, token} = req.body
@@ -10,7 +10,7 @@ const handler = async (req: any, res: any) => {
     }
     let atLeastOneRevalidated = false
     try {
-        unstable_revalidateTag('globalCache')
+        revalidateTag('globalCache')
     } catch (e: any) {
         console.log("Could not validate using unstable tag")
     }
@@ -24,6 +24,7 @@ const handler = async (req: any, res: any) => {
         for (const p of paths) {
             try {
                 await res.revalidate(p);
+                await revalidatePath(p)
                 atLeastOneRevalidated = true
             } catch (e) {
                 console.log(`Could not revalidate path ${p}`)
