@@ -7,18 +7,11 @@ import {Metadata} from "next";
 
 export default async function Page( {params}: any) {
     const product = await getData(params.productId)
-    console.log("rendering product ", product)
     return <ProductDetail product={product}/>
 }
 
 async function getData(productId: string) {
-    console.log("product id  is ", productId)
-    const productWithTransformed = await get(`/seo/events/${productId}`)
-    console.log("productWithoutTransformed is ", productWithTransformed)
-    const x = productTransformer(productWithTransformed)
-    console.log("transformed is ", x)
-    console.log("x is ", x)
-    return x
+    return productTransformer(await get(`/seo/events/${productId}`))
 }
 
 

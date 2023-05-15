@@ -99,7 +99,7 @@ export default function ProductDetail({product}: {product: Product}) {
         setShowAddToBag(firstVariantCanBeAddedToCart(product.activeVariants))
     }, [product, setVariantId])
 
-    if (product === undefined) return <>Event not found.</>;
+    if (product === undefined) return <></>;
     return <>{product && product.activeVariants && product.activeVariants.length !== 0 && <div className="bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
             <div className="lg:max-w-lg lg:self-end">
