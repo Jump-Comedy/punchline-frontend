@@ -1093,7 +1093,7 @@ async function getData(productId: string): Promise<Product> {
     }
     */
     if (productId === 'prod_01GQWWY8N55KK8J9VD8S6FZXKK') {
-       const product: Product = await get(`/seo/events/${productId}`) as Product
+       const product: Product = await get(`/seo/events/${productId}?cachebreaker=yes`) as Product
         product.activeVariants = product.variants
         product.inactiveVariants = []
         return product
