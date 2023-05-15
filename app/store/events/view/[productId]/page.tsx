@@ -3,7 +3,6 @@ import {productTransformer} from "../../../../../transformers/getProduct";
 import ProductDetail from "../../../../../components/product-detail";
 import {get} from "../../../../../utils/fetch";
 import {Metadata} from "next";
-import {Product} from "../../../../../models/models";
 
 
 export default async function Page( {params}: any) {
@@ -11,7 +10,7 @@ export default async function Page( {params}: any) {
     return <ProductDetail product={product}/>
 }
 
-async function getData(productId: string): Promise<Product> {
+async function getData(productId: string) {
     console.log("getting data")
     let json
     /*
@@ -1092,14 +1091,7 @@ async function getData(productId: string): Promise<Product> {
         json = await get(`/seo/events/${productId}`)
     }
     */
-    if (productId === 'prod_01GQWWY8N55KK8J9VD8S6FZXKK') {
-       const product: Product = await get(`/seo/events/${productId}`) as Product
-        product.activeVariants = product.variants
-        product.inactiveVariants = []
-        return product
-    } else {
-        return productTransformer(await get(`/seo/events/${productId}`)) as Product
-    }
+    return productTransformer(await get(`/seo/events/${productId}`))
 }
 
 
