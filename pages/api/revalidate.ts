@@ -1,3 +1,5 @@
+import { unstable_revalidateTag } from 'next/server';
+
 const handler = async (req: any, res: any) => {
     let {paths, token} = req.body
     if (token !== process.env.ISR_REVALIDATE_TOKEN) {
@@ -7,7 +9,17 @@ const handler = async (req: any, res: any) => {
         paths = [paths]
     }
     let atLeastOneRevalidated = false
-    res.revalidateTag('globalCache')
+    try {
+        unstable_revalidateTag('globalCache')
+    } catch (e: any) {
+        console.log("Could not validate using unstable tag")
+    }
+    try {
+        res.revalidateTag('globalCache')
+    } catch (e: any) {
+        console.log("Could not validate using res.revalidateTag")
+    }
+
     if (paths && paths.length !== 0) {
         for (const p of paths) {
             try {
