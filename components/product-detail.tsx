@@ -93,7 +93,6 @@ export default function ProductDetail({product}: {product: Product}) {
     }, [])
 
     useEffect( () => {
-        console.log("product is ", JSON.stringify(product, null, 2));
         if (product.activeVariants.length !== 0) {
             setVariantId(product.activeVariants[0].id as string)
         }
