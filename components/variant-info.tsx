@@ -9,6 +9,10 @@ export function VariantInfo({variant}: VariantInfoProps) {
     return getVariantDisplayTitle(variant)
 }
 
+export const getVariantShowtimeOnly = (variant: ProductVariant) => {
+    return toShowtime(variant.options[0].value)
+}
+
 export const getVariantDisplayTitle = (variant: ProductVariant, withFormatting: boolean = true) => {
     if (!variant.options || variant.options.length === 0) {
         if (variant.title) {
