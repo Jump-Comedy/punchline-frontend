@@ -4,7 +4,7 @@ import {useEffect, useState} from "react";
 import {useLazyEncryptStringQuery, useLazyGetOrdersByProductIdQuery} from "../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../../../../../utils/date";
-import {getVariantDisplayTitle} from "../../../../../components/variant-info";
+import {getVariantDisplayTitle, getVariantShowtimeOnly} from "../../../../../components/variant-info";
 import Link from "next/link";
 import Head from "next/head";
 import CustomerBasicInfo from "../../../../../components/customer-basic-info";
@@ -17,7 +17,7 @@ import {Form, Formik} from "formik";
 
 
 const itemsInfo = (order: Order) => {
-    const result = order.items.map(i => <div key={i.id}>{getVariantDisplayTitle(i.variant, false)} <span className={"badge"}>{i.quantity}</span></div>)
+    const result = order.items.map(i => <div key={i.id}>{getVariantShowtimeOnly(i.variant)} <span className={"badge"}>{i.quantity}</span></div>)
     return <>{result}</>
 }
 export default function Page({params}: any) {
