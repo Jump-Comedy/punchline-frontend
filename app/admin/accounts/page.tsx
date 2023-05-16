@@ -3,13 +3,13 @@ import {
     useAddAccountMutation,
     useAddProductCategoryToAccountMutation,
     useGetPaymentAccountsQuery
-} from "../../../../store/apiSlice";
-import TableActionHeader from "../../../../components/tables/table-action-header";
+} from "../../../store/apiSlice";
+import TableActionHeader from "../../../components/tables/table-action-header";
 import {Form, Formik} from "formik";
-import {TextInput} from "../../../../components/forms/text-input";
+import {TextInput} from "../../../components/forms/text-input";
 import {useEffect, useState} from "react";
 import Link from "next/link";
-import {toastOptions} from "../../../../utils/toast-options";
+import {toastOptions} from "../../../utils/toast-options";
 import {toast, ToastContainer} from "react-toastify";
 
 export default function Page() {
@@ -38,13 +38,13 @@ export default function Page() {
         />
         <ul role="list" className="divide-y divide-gray-100">
             {user.accounts.map(account =>
-                <li className="flex justify-between gap-x-6 py-5">
+                <li key={account.id} className="flex justify-between gap-x-6 py-5">
                     <div className="flex gap-x-4">
                         <div className="min-w-0 flex-auto">
                             <p className="text-sm font-semibold leading-6 text-gray-900">{account.name}</p>
                             <p className="mt-1 truncate text-xs leading-5 text-gray-500">
                                 {account.productCategories.length !== 0 ? <>Categories in this
-                                        account: {account.productCategories.map(pc => pc.name).join(", ")}.</>
+                                        account: {account.productCategories.map((pc, i) => <span key={pc.id} className={"font-semibold"}>{pc.name}{account.productCategories.length-1 !== i ? ", " : ""}</span>)}.</>
                                     : <>There are no categories associated with this account. Add one to start.</>}
                             </p>
                             <p className="mt-1 truncate text-xs leading-5 text-gray-500">To add Stripe accounts, <Link className={"text-indigo-600"} href={"/admin/accounts/payment"}>go to the payment accounts page.</Link></p>
@@ -52,7 +52,7 @@ export default function Page() {
                     </div>
                     <div className="mt-3">
                         <Link
-                            href="#"
+                            href="app/admin/accounts/page#"
                             onClick={(e: any) => {
                                 e.preventDefault();
                                 setAccountId(account.id);
