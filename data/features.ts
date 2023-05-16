@@ -3,7 +3,10 @@ export default [
         title: 'Instant Payments',
         description: 'Never wait for a payment! Get immediate payments directly into your account at the moment tickets are purchased.'
     },
-
+    {
+        title: 'Instant Payments',
+        description: 'Never wait for a payment! Get immediate payments directly into your account at the moment tickets are purchased.'
+    },
     {
         title: 'Calendar Invites',
         description: 'Send automatic calendar invites to people who purchased tickets with event details right in the calendar event.'
