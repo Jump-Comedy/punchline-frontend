@@ -12,12 +12,12 @@ const handler = async (req: any, res: any) => {
     try {
         revalidateTag('globalCache')
     } catch (e: any) {
-        console.log("Could not validate using unstable tag")
+        console.log("Could not validate using unstable tag ", e)
     }
     try {
         res.revalidateTag('globalCache')
     } catch (e: any) {
-        console.log("Could not validate using res.revalidateTag")
+        console.log("Could not validate using res.revalidateTag ", e)
     }
 
     if (paths && paths.length !== 0) {
@@ -27,7 +27,7 @@ const handler = async (req: any, res: any) => {
                 await revalidatePath(p)
                 atLeastOneRevalidated = true
             } catch (e) {
-                console.log(`Could not revalidate path ${p}`)
+                console.log(`Could not revalidate path ${p}`, e)
             }
         }
     }
