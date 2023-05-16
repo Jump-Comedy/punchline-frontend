@@ -22,6 +22,9 @@ export default function Page() {
         <PageName title={"Find Order"}/>
         <OrderTabs activeId={"find-order"}/>
 
+        <p className={"text-base leading-7 text-gray-700 mt-2"}>
+            You can use an Order ID or a customer email to look up an order.
+        </p>
         <Formik initialValues={ { orderDisplayId: '', customerEmail: '' } } onSubmit={async (values: FindOrderValues) => {
             try {
                 const orders = await findOrders(values).unwrap()
