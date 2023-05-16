@@ -11,6 +11,8 @@ import {useEffect, useState} from "react";
 import Link from "next/link";
 import {toastOptions} from "../../../utils/toast-options";
 import {toast, ToastContainer} from "react-toastify";
+import {PageName} from "../../../components/page-name";
+import * as React from "react";
 
 export default function Page() {
 
@@ -29,6 +31,23 @@ export default function Page() {
 
     if (user === undefined) return <div>Loading...</div>
     return <>
+        <PageName title={"Accounts and Categories"}/>
+        <p className={"mt-2 text-sm text-gray-700"}>
+            Accounts and Categories can be used to manage multiple shows for different partners easily.
+        </p>
+        <p className={"mt-2 text-sm text-gray-700"}>
+            <span className={"font-semibold"}>Accounts</span> are specific to payment destinations. For example,
+             all events belonging to a particular account have their payouts sent to the Stripe account associated with
+            that account.  If you would like to receive payouts for events to different Stripe accounts, you should create a separate account.
+
+        </p>
+        <p className={"mb-4 mt-2 text-sm text-gray-700"}>
+            <span className={"font-semibold"}>Categories</span> can be used to manage a different set of shows. For example, if you
+            are a promoter who wants to manage shows for two different partners (e.g., clubs) but want each club to have their own
+            dedicated page where shows are listed, create a category and associate each event with the category (in the event edit page).
+        </p>
+
+
         <TableActionHeader title={"My Accounts"}
                            description={"Accounts and categories that you can use to manage your events"}
                            onClick={(e: any) => {
