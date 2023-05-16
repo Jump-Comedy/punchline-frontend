@@ -10,20 +10,14 @@ const handler = async (req: any, res: any) => {
     }
     let atLeastOneRevalidated = false
     try {
-        revalidateTag('globalCache')
+        await revalidateTag('globalCache')
     } catch (e: any) {
-        console.log("Could not validate using unstable tag ", e)
-    }
-    try {
-        res.revalidateTag('globalCache')
-    } catch (e: any) {
-        console.log("Could not validate using res.revalidateTag ", e)
+        console.log("Could not validate using tag ", e)
     }
 
     if (paths && paths.length !== 0) {
         for (const p of paths) {
             try {
-                await res.revalidate(p);
                 await revalidatePath(p)
                 atLeastOneRevalidated = true
             } catch (e) {
