@@ -127,6 +127,8 @@ export default function Page({params}: any){
         const searchTermLower = term.toLowerCase()
         const newTickets = originalTickets.filter(t =>
             t.order.display_id.toString().toLowerCase().includes(searchTermLower) ||
+            t.order.customer?.first_name?.toString().toLowerCase().includes(searchTermLower) ||
+            t.order.customer?.last_name?.toString().toLowerCase().includes(searchTermLower) ||
             t.order.email.toLowerCase().includes(searchTermLower) ||
             t.id.slice(-4).toLowerCase().includes(searchTermLower))
         setTickets(newTickets)
