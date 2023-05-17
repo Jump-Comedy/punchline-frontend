@@ -39,7 +39,7 @@ const nav: NavItem[] = [
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Old Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Categories', href: '/admin/product-categories/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] }
 
 ]
