@@ -28,14 +28,13 @@ import {getStripePaymentProviderId, loadStripeByRegion} from "../../../utils/loa
 import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
 import Head from "next/head";
-import {Form, Formik} from "formik";
-import {TextInput} from "../../../components/forms/text-input";
 import {scrollToTop} from "../../../utils/scroll-to-top";
-import {usePathname, useSearchParams} from "next/navigation";
+import {useSearchParams} from "next/navigation";
 import {Stripe} from "@stripe/stripe-js";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {getVariantDisplayTitle} from "../../../components/variant-info";
 import {createCustomer, validateCustomerCartFields} from "../../../utils/cart";
+import CustomerFieldsForCheckout from "../../../components/forms/customer-fields-for-checkout";
 
 export type CartCustomerValues = {
     firstName: string
@@ -46,7 +45,6 @@ const stripePromise = loadStripeByRegion()
 export default function Page() {
 
     const {medusa} = useMedusa()
-    const pathname = usePathname()
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
     const cartId = searchParams.get("cartId")
     const [showPaymentSection, setShowPaymentSection] = useState(false);
@@ -268,39 +266,7 @@ export default function Page() {
                 <div>
                     <div>
                         <h2 className="text-lg font-medium text-gray-900 mt-4 md:mt-0">Checkout</h2>
-                        <Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}>{props => <Form>
-                        <div className="mt-4">
-                            <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
-                                <div className="form-control w-full">
-                                    <TextInput label="First Name" name="firstName" type="text"
-                                               readOnly={props.values.firstName && loggedIn}
-                                               className={`input w-full ${props.values.firstName && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
-                                </div>
-                                <div className="form-control w-full">
-                                    <TextInput label="Last Name" name="lastName" type="text"
-                                               readOnly={props.values.lastName && loggedIn}
-                                               className={`input w-full ${props.values.lastName && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
-                                </div>
-                                <div className="form-control w-full">
-                                    <TextInput label="Email" name="email" type="text" autoComplete="email"
-                                               readOnly={props.values.email && loggedIn}
-                                               className={`input w-full ${props.values.email && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
-                                </div>
-                                {!loggedIn && <div className="mt-1 mb-1">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${pathname}`} className="btn-link a-sign-in-link">
-                                        or Sign In (social logins available)
-                                    </Link></div>}
-                            </div>
-                        </div>
-                        <div className="mt-4">
-                            {!showPaymentSection && <button
-                                type={"submit"}
-                                className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
-                            >
-                                Continue to Payment
-                            </button>}
-                        </div>
-                        </Form>}</Formik>
+                        <CustomerFieldsForCheckout loggedIn={loggedIn} showPaymentSection={showPaymentSection} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}/>
                     </div>
                     {loadingPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
                         <BeatLoader color="#c41141"/>
