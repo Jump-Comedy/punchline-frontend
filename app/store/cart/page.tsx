@@ -19,8 +19,6 @@ import {formatRegionAmount} from "../../../utils/price";
 import {addError, clearMessages} from "../../../store/messages-slice";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
-import {toShowtime} from "../../../utils/date";
-import {object, string} from 'yup';
 import CartTotals from "../../../components/cart-totals";
 import {useStoreUser} from "../../../hooks/store-user";
 import {useMedusa} from "../../../hooks/medusa";
@@ -37,6 +35,7 @@ import {usePathname, useSearchParams} from "next/navigation";
 import {Stripe} from "@stripe/stripe-js";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {getVariantDisplayTitle} from "../../../components/variant-info";
+import {createCustomer, validateCustomerCartFields} from "../../../utils/cart";
 
 export type CartCustomerValues = {
     firstName: string
@@ -132,40 +131,15 @@ export default function Page() {
 
     const continueToPayment = async (values: CartCustomerValues) => {
         dispatch(clearMessages())
-        let customerSchema = object({
-            email: string().required("Email is required.").email("Email is required."),
-            firstName: string().required("First name is required."),
-            lastName: string().required("Last name is required.")
-        })
         try {
-            customerSchema.validateSync(values, {abortEarly: false})
+            validateCustomerCartFields(values)
         } catch (e: any) {
             dispatch(addError(e.errors))
             scrollToTop()
             return
         }
         if (!loggedIn) {
-            let newCustomer
-            try {
-                const response = await medusa.customers.create({
-                    email: values.email,
-                    first_name: values.firstName,
-                    last_name: values.lastName,
-                    password: Math.random() + ''
-                })
-                newCustomer = response.customer
-            } catch (e: any) {
-                // could not create customer
-            }
-            if (newCustomer) {
-                await medusa.carts.update(cart.id as string, {
-                    customer_id:  newCustomer.id
-                })
-            } else {
-                await medusa.carts.update(cart.id as string, {
-                    email: values.email
-                })
-            }
+            await createCustomer(values, cart.id, medusa)
         }
         sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
         await showStripeForm()
