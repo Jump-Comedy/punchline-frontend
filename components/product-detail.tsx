@@ -12,9 +12,9 @@ import {toastOptions} from "../utils/toast-options";
 import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
 import {useAppDispatch} from "../store/store";
 import {useRouter} from 'next/navigation'
-import Image from "next/image";
 import ProductVariantOptions from "./product-variant-options";
 import ProductQuantitySelector from "./product-quantity-selector";
+import ProductThumbnail from "./product-thumbnail";
 
 function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
     if (variants.length === 0) {
@@ -96,10 +96,7 @@ export default function ProductDetail({product}: {product: Product}) {
             <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
                 <div className="aspect-h-1 rounded-lg overflow-hidden">
                     <CityName name={product.venueArrangement.venue.city.name}/>
-                    {product.thumbnail && <Image alt="Product Image" src={product.thumbnail as string}
-                                                 priority={true}
-                                                 width={500} height={500}
-                                                 className="w-full h-full object-center object-cover" />}
+                    <ProductThumbnail product={product}/>
                 </div>
             </div>
 
