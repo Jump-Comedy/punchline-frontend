@@ -1,16 +1,12 @@
 "use client"
 import {CityName} from "./city-name";
-import {Cart, ProductOption} from "@medusajs/medusa";
-import {RadioGroup} from "@headlessui/react";
+import {Cart} from "@medusajs/medusa";
 import {Product, ProductVariant} from "../models/models";
-import {VariantInfo} from "./variant-info";
-import {formatMoneyAmount} from "../utils/price";
-import StockIndicator from "./stock-indicator";
 import {Venue} from "./venue";
 import {Participants} from "./participants";
 import {toast, ToastContainer} from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {addLineItemToCart} from "../store/cart-slice";
 import {toastOptions} from "../utils/toast-options";
 import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
@@ -18,6 +14,7 @@ import {useAppDispatch} from "../store/store";
 import {useRouter} from 'next/navigation'
 import Image from "next/image";
 import ProductVariantOptions from "./product-variant-options";
+import ProductQuantitySelector from "./product-quantity-selector";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -41,24 +38,6 @@ export default function ProductDetail({product}: {product: Product}) {
     const dispatch = useAppDispatch();
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
-    const [showManualQuantity, setShowManualQuantity] = useState(false)
-    const quantityRef = useRef<HTMLInputElement>(null)
-
-    const updateQuantity = (quantity: string) => {
-        if (quantity.trim() === '') return
-        if (quantity === '10+') {
-            setShowManualQuantity(true)
-            return;
-        }
-        const numQuantity = parseInt(quantity)
-        if (isNaN(numQuantity)) return;
-        setSelectedQuantity(numQuantity)
-    }
-
-    useEffect(() => {
-        if (quantityRef.current)
-            quantityRef.current.focus()
-    }, [quantityRef, showManualQuantity])
 
     const addToCart = async (action: string) => {
         if (action === "checkout") {
@@ -139,30 +118,7 @@ export default function ProductDetail({product}: {product: Product}) {
                             <ProductVariantOptions product={product} setVariantId={(variantId) => setVariantId(variantId)}/>
                         </div>
                         <div className={"mt-4"}>
-                            <label htmlFor="quantity" className="block text-sm font-medium text-gray-700">
-                                Quantity
-                            </label>
-                            {!showManualQuantity ? <select
-                                    id="quantity"
-                                    name="location"
-                                    onChange={(e) => updateQuantity(e.target.value)}
-                                    className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-                                    value={selectedQuantity}
-                                >
-                                    <option>1</option>
-                                    <option>2</option>
-                                    <option>3</option>
-                                    <option>4</option>
-                                    <option>5</option>
-                                    <option>6</option>
-                                    <option>7</option>
-                                    <option>8</option>
-                                    <option>9</option>
-                                    <option>10</option>
-                                    <option>10+</option>
-                                </select> :
-                                <input ref={quantityRef} autoComplete={"off"} name={"quantity"} type={"text"} onChange={e => updateQuantity(e.target.value)}
-                                       className="mt-1 block w-24 pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md" />}
+                            <ProductQuantitySelector setSelectedQuantity={(quantity) => setSelectedQuantity(quantity)}/>
                         </div>
                         <div className="mt-10">
                             {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
