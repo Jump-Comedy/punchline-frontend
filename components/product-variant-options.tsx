@@ -1,4 +1,3 @@
-"use client";
 import {ProductOption} from "@medusajs/medusa";
 import {RadioGroup} from "@headlessui/react";
 import {classNames, Product, ProductVariant} from "../models/models";
