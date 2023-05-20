@@ -12,23 +12,10 @@ import {toastOptions} from "../utils/toast-options";
 import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
 import {useAppDispatch} from "../store/store";
 import {useRouter} from 'next/navigation'
-import Image from "next/image";
 import ProductVariantOptions from "./product-variant-options";
 import ProductQuantitySelector from "./product-quantity-selector";
 import ProductThumbnail from "./product-thumbnail";
-
-function classNames(...classes: any) {
-    return classes.filter(Boolean).join(' ')
-}
-
-function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
-    if (variants.length === 0) {
-        return false
-    } else {
-        const first = variants[0];
-        return first.manage_inventory && first.inventory_quantity !== 0
-    }
-}
+import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
 
 export default function ProductDetail({product}: {product: Product}) {
     const router = useRouter()
@@ -37,7 +24,6 @@ export default function ProductDetail({product}: {product: Product}) {
     const [loadingAddToCart, setLoadingAddToCart] = useState(false)
     const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
     const dispatch = useAppDispatch();
-    const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
 
     const addToCart = async (action: string) => {
@@ -47,14 +33,14 @@ export default function ProductDetail({product}: {product: Product}) {
             setLoadingAddToCart(true)
         }
         const lineItem = {
-            variant_id: selectedVariantId,
+            variant_id: selectedVariant?.id,
             quantity: selectedQuantity
         };
         const result = await dispatch(addLineItemToCart(lineItem));
         if (!result.payload) {
             toast.warning('Could not add to cart.', toastOptions);
         } else {
-            sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariantId))
+            sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariant?.id))
             if (action === 'checkout') {
                 toast.success('Tickets added to cart!', toastOptions)
                 router.push("/store/cart")
@@ -67,7 +53,6 @@ export default function ProductDetail({product}: {product: Product}) {
     }
 
     const setVariantId = useCallback((variantId: string) => {
-        setSelectedVariantId(variantId)
         setSelectedVariant(product.activeVariants.find(v => v.id === variantId))
         const hasInventory = product.activeVariants.find(v => v.id === variantId && v.inventory_quantity != 0)
         setShowAddToBag(hasInventory !== undefined)

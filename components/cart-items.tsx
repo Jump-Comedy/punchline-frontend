@@ -1,0 +1,88 @@
+"use client"
+import Image from "next/image";
+import {getVariantDisplayTitle} from "./variant-info";
+import {TrashIcon} from "@heroicons/react/solid";
+import {formatRegionAmount} from "../utils/price";
+import {useSelector} from "react-redux";
+import {deleteLineItemFromCart, selectCartState, updateLineItemQuantity} from "../store/cart-slice";
+import {Cart} from "@medusajs/medusa";
+import {useState} from "react";
+import {useAppDispatch} from "../store/store";
+
+type CartItemsProps = {
+    deleteLineItem?: () => void
+    updateQuantity?: (result: any) => void
+}
+export default function CartItems({deleteLineItem, updateQuantity}: CartItemsProps) {
+    const cart = useSelector(selectCartState) as Cart;
+    const [quantityMap, setQuantityMap] = useState<Map<string, number>>(new Map())
+    const dispatch = useAppDispatch()
+
+
+    const internalDeleteLineItem = async (lineItemId: string) => {
+        await dispatch(deleteLineItemFromCart(lineItemId))
+        if (deleteLineItem) deleteLineItem()
+    }
+    const internalUpdateQuantity = async (lineItemId: string) => {
+        if (!quantityMap.has(lineItemId)) return;
+        const quantity = quantityMap.get(lineItemId) as number
+        if (isNaN(quantity)) return;
+        const result = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
+        if (updateQuantity) updateQuantity(result)
+    }
+
+
+    return <ul role="list" className="divide-y divide-gray-200">
+        {cart.items?.map((item) => (
+            <li key={item.id} className="flex py-6 px-4 sm:px-6">
+                <div className="flex-shrink-0">
+                    {item.variant.product.thumbnail && <Image alt="Product Image" src={item.variant.product.thumbnail as string} priority={true} width={300} height={300} className="w-20 rounded-md" />}
+                </div>
+
+                <div className="ml-6 flex-1 flex flex-col">
+                    <div className="flex">
+                        <div className="min-w-0 flex-1">
+                            <h4 className="text-sm">
+                                <a href={`/store/events/view/${item.variant.product.id}`} className="font-medium text-gray-700 hover:text-gray-800">
+                                    {item.variant.product.title}
+                                </a>
+                            </h4>
+                            <p className="mt-1 text-sm text-gray-500">{getVariantDisplayTitle(item.variant, false)}</p>
+                        </div>
+
+                        <div className="ml-4 flex-shrink-0 flow-root">
+                            <button
+                                onClick={(e) => {e.preventDefault(); internalDeleteLineItem(item.id)}}
+                                type="button"
+                                className="-m-2.5 bg-white p-2.5 flex items-center justify-center text-gray-400 hover:text-gray-500"
+                            >
+                                <span className="sr-only">Remove</span>
+                                <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="flex-1 pt-2 flex justify-between items-center">
+                        <p className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, item.unit_price)}</p>
+
+                        <div className="ml-4">
+                            <label htmlFor="quantity" className="sr-only">
+                                Quantity
+                            </label>
+                            <div className={"grid grid-cols-2 items-center"}>
+                                <input name={"quantity"} autoComplete={"off"} onChange={e => {
+                                    setQuantityMap(qm => {
+                                        qm.set(item.id, parseInt(e.target.value))
+                                        return qm;
+                                    })
+                                }} defaultValue={item.quantity} type={"text"}
+                                       className="rounded-md border w-16 border-gray-300 text-base font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+                                <a className={"pl-1 text-sm text-gray-700"} href={"#"} onClick={e => {e.preventDefault(); internalUpdateQuantity(item.id)}}>Update</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        ))}
+    </ul>
+}

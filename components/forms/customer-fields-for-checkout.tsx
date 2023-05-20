@@ -7,11 +7,10 @@ import {usePathname} from "next/navigation";
 type CustomerFieldsForCheckoutProps = {
     onSubmit: (values: CartCustomerValues) => void
     initialValues: CartCustomerValues
-    showPaymentSection: boolean
     loggedIn: boolean
 
 }
-export default function CustomerFieldsForCheckout({showPaymentSection, initialValues, loggedIn, onSubmit}: CustomerFieldsForCheckoutProps) {
+export default function CustomerFieldsForCheckout({initialValues, loggedIn, onSubmit}: CustomerFieldsForCheckoutProps) {
     const pathname = usePathname()
 
     return <Formik enableReinitialize={true} initialValues={initialValues} onSubmit={onSubmit}>{props => <Form>
@@ -39,12 +38,12 @@ export default function CustomerFieldsForCheckout({showPaymentSection, initialVa
             </div>
         </div>
         <div className="mt-4">
-            {!showPaymentSection && <button
+           <button
                 type={"submit"}
                 className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
             >
                 Continue to Payment
-            </button>}
+            </button>
         </div>
     </Form>}</Formik>
 }

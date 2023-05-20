@@ -1,26 +1,15 @@
 "use client";
-import {TrashIcon} from '@heroicons/react/solid'
 import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
-import {
-    addPromoCode,
-    deleteLineItemFromCart,
-    fetchCart,
-    removePromoCode,
-    replaceCart,
-    selectCartState,
-    updateLineItemQuantity
-} from "../../../store/cart-slice";
+import {addPromoCode, fetchCart, removePromoCode, replaceCart, selectCartState} from "../../../store/cart-slice";
 import {useAppDispatch} from "../../../store/store";
 import {Elements} from "@stripe/react-stripe-js";
 import StripePaymentForm from "../../../components/Form";
-import Image from "next/image";
 import {formatRegionAmount} from "../../../utils/price";
 import {addError, clearMessages} from "../../../store/messages-slice";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
 import CartTotals from "../../../components/cart-totals";
-import {useStoreUser} from "../../../hooks/store-user";
 import {useMedusa} from "../../../hooks/medusa";
 import {toastOptions} from "../../../utils/toast-options";
 import {BeatLoader} from "react-spinners";
@@ -32,9 +21,10 @@ import {scrollToTop} from "../../../utils/scroll-to-top";
 import {useSearchParams} from "next/navigation";
 import {Stripe} from "@stripe/stripe-js";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
-import {getVariantDisplayTitle} from "../../../components/variant-info";
 import {createCustomer, validateCustomerCartFields} from "../../../utils/cart";
 import CustomerFieldsForCheckout from "../../../components/forms/customer-fields-for-checkout";
+import CartItems from "../../../components/cart-items";
+import useCustomerInfoValues from "../../../hooks/customer-info-values";
 
 export type CartCustomerValues = {
     firstName: string
@@ -51,16 +41,10 @@ export default function Page() {
     const [clientSecret, setClientSecret] = useState<string>()
     const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
     const cart = useSelector(selectCartState) as Cart;
-    const {loggedIn, customer} = useStoreUser()
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
-    const [quantityMap, setQuantityMap] = useState<Map<string, number>>(new Map())
     const [viewCartEventSent, setViewCartEventSent] = useState(false)
-    const [customerInfoInitialValues, setCustomerInfoInitialValues] = useState<CartCustomerValues>({
-        firstName: "",
-        lastName: "",
-        email: ""
-    })
+    const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
 
     useEffect(() => {
         if (cartId) {
@@ -92,15 +76,6 @@ export default function Page() {
         }
     }
 
-    useEffect(() => {
-        if (loggedIn) {
-            setCustomerInfoInitialValues({
-                email: customer?.email as string,
-                firstName: customer?.first_name as string,
-                lastName: customer?.last_name as string
-            })
-        }
-    }, [loggedIn])
 
     useEffect(() => {
         if (cart && cart.region && !viewCartEventSent) {
@@ -110,20 +85,15 @@ export default function Page() {
     }, [cart, viewCartEventSent])
 
     const dispatch = useAppDispatch();
-    const updateQuantity = async (lineItemId: string) => {
-        if (!quantityMap.has(lineItemId)) return;
-        const quantity = quantityMap.get(lineItemId) as number
-        if (isNaN(quantity)) return;
-        const result = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
+
+    const updateQuantity = async (result: any) => {
         if (!result.payload) {
             toast.warning('Could not update quantity.', toastOptions);
             return
         }
         toast.success('Quantity updated', toastOptions);
     }
-    const deleteLineItem = async (e: any, lineItemId: string) => {
-        e.preventDefault();
-        await dispatch(deleteLineItemFromCart(lineItemId))
+    const deleteLineItem = async () => {
         toast.success('Item removed from cart', {...toastOptions});
     }
 
@@ -203,59 +173,7 @@ export default function Page() {
 
                     <div className="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm">
                         <h3 className="sr-only">Items in your cart</h3>
-                        <ul role="list" className="divide-y divide-gray-200">
-                            {cart.items?.map((item) => (
-                                <li key={item.id} className="flex py-6 px-4 sm:px-6">
-                                    <div className="flex-shrink-0">
-                                        {item.variant.product.thumbnail && <Image alt="Product Image" src={item.variant.product.thumbnail as string} priority={true} width={300} height={300} className="w-20 rounded-md" />}
-                                    </div>
-
-                                    <div className="ml-6 flex-1 flex flex-col">
-                                        <div className="flex">
-                                            <div className="min-w-0 flex-1">
-                                                <h4 className="text-sm">
-                                                    <a href={`/store/events/view/${item.variant.product.id}`} className="font-medium text-gray-700 hover:text-gray-800">
-                                                        {item.variant.product.title}
-                                                    </a>
-                                                </h4>
-                                                <p className="mt-1 text-sm text-gray-500">{getVariantDisplayTitle(item.variant, false)}</p>
-                                            </div>
-
-                                            <div className="ml-4 flex-shrink-0 flow-root">
-                                                <button
-                                                    onClick={(e) => deleteLineItem(e, item.id)}
-                                                    type="button"
-                                                    className="-m-2.5 bg-white p-2.5 flex items-center justify-center text-gray-400 hover:text-gray-500"
-                                                >
-                                                    <span className="sr-only">Remove</span>
-                                                    <TrashIcon className="h-5 w-5" aria-hidden="true" />
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex-1 pt-2 flex justify-between items-center">
-                                            <p className="text-sm font-medium text-gray-900">{formatRegionAmount(cart.region, item.unit_price)}</p>
-
-                                            <div className="ml-4">
-                                                <label htmlFor="quantity" className="sr-only">
-                                                    Quantity
-                                                </label>
-                                                <div className={"grid grid-cols-2 items-center"}>
-                                                <input name={"quantity"} autoComplete={"off"} onChange={e => {
-                                                    setQuantityMap(qm => {
-                                                        qm.set(item.id, parseInt(e.target.value))
-                                                        return qm;
-                                                    })
-                                                }} defaultValue={item.quantity} type={"text"}
-                                                       className="rounded-md border w-16 border-gray-300 text-base font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
-                                                <a className={"pl-1 text-sm text-gray-700"} href={"#"} onClick={e => {e.preventDefault(); updateQuantity(item.id)}}>Update</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
+                        <CartItems deleteLineItem={deleteLineItem} updateQuantity={updateQuantity}/>
                         <CartTotals onRemoveDiscount={(code: string) => removeDiscount(code)}  cart={cart}/>
                         <ul role="list" className="divide-y divide-gray-200">
                             {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowPromoCodeForm(true) }}>Have a promo code?</a></li>}
@@ -266,7 +184,7 @@ export default function Page() {
                 <div>
                     <div>
                         <h2 className="text-lg font-medium text-gray-900 mt-4 md:mt-0">Checkout</h2>
-                        <CustomerFieldsForCheckout loggedIn={loggedIn} showPaymentSection={showPaymentSection} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}/>
+                        <CustomerFieldsForCheckout loggedIn={loggedIn} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}/>
                     </div>
                     {loadingPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
                         <BeatLoader color="#c41141"/>
