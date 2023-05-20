@@ -17,7 +17,6 @@ import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
 import {useAppDispatch} from "../store/store";
 import {useRouter} from 'next/navigation'
 import Image from "next/image";
-import ProductVariantOptions from "./product-variant-options";
 
 function classNames(...classes: any) {
     return classes.filter(Boolean).join(' ')
@@ -136,7 +135,49 @@ export default function ProductDetail({product}: {product: Product}) {
 
                     <form>
                         <div className="sm:flex sm:justify-between">
-                            <ProductVariantOptions product={product} setVariantId={(variantId) => setVariantId(variantId)}/>
+                            {/* Size selector */}
+                            {product.options.map( (o: ProductOption) => (
+                                <RadioGroup defaultValue={product.activeVariants[0].id} key={o.id}>
+                                    <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
+                                    <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                        {product.activeVariants.map((v: ProductVariant) => (
+                                            v.options.map(o => (
+                                                <RadioGroup.Option
+                                                    as="div"
+                                                    onClick={() => setVariantId(v.id)}
+                                                    key={v.id}
+                                                    value={v.id}
+                                                    className={({ active }) =>
+                                                        classNames(
+                                                            active ? 'ring-2 ring-indigo-500' : '',
+                                                            'relative block border border-gray-300 rounded-lg p-4 cursor-pointer focus:outline-none'
+                                                        )
+                                                    }
+                                                >
+                                                    {({ active, checked }) => (
+                                                        <>
+                                                            <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
+                                                                <VariantInfo variant={v}/>
+                                                                <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
+                                                            </RadioGroup.Label>
+                                                            <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
+                                                                <StockIndicator inventory_quantity={v.inventory_quantity}/>
+                                                            </RadioGroup.Description>
+                                                            <div
+                                                                className={classNames(
+                                                                    active ? 'border' : 'border-2',
+                                                                    checked ? 'border-indigo-500' : 'border-transparent',
+                                                                    'absolute -inset-px rounded-lg pointer-events-none'
+                                                                )}
+                                                                aria-hidden="true"
+                                                            />
+                                                        </>
+                                                    )}
+                                                </RadioGroup.Option>)
+                                            )))}
+                                    </div>
+                                </RadioGroup>
+                            ))}
                         </div>
                         <div className={"mt-4"}>
                             <label htmlFor="quantity" className="block text-sm font-medium text-gray-700">
