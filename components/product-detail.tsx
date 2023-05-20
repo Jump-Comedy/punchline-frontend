@@ -1,26 +1,20 @@
 "use client"
 import {CityName} from "./city-name";
-import {Cart, ProductOption} from "@medusajs/medusa";
-import {RadioGroup} from "@headlessui/react";
+import {Cart} from "@medusajs/medusa";
 import {Product, ProductVariant} from "../models/models";
-import {VariantInfo} from "./variant-info";
-import {formatMoneyAmount} from "../utils/price";
-import StockIndicator from "./stock-indicator";
 import {Venue} from "./venue";
 import {Participants} from "./participants";
 import {toast, ToastContainer} from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {addLineItemToCart} from "../store/cart-slice";
 import {toastOptions} from "../utils/toast-options";
 import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
 import {useAppDispatch} from "../store/store";
 import {useRouter} from 'next/navigation'
 import Image from "next/image";
-
-function classNames(...classes: any) {
-    return classes.filter(Boolean).join(' ')
-}
+import ProductVariantOptions from "./product-variant-options";
+import ProductQuantitySelector from "./product-quantity-selector";
 
 function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
     if (variants.length === 0) {
@@ -40,24 +34,7 @@ export default function ProductDetail({product}: {product: Product}) {
     const dispatch = useAppDispatch();
     const [selectedVariantId, setSelectedVariantId] = useState<string>()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
-    const [showManualQuantity, setShowManualQuantity] = useState(false)
-    const quantityRef = useRef<HTMLInputElement>(null)
 
-    const updateQuantity = (quantity: string) => {
-        if (quantity.trim() === '') return
-        if (quantity === '10+') {
-            setShowManualQuantity(true)
-            return;
-        }
-        const numQuantity = parseInt(quantity)
-        if (isNaN(numQuantity)) return;
-        setSelectedQuantity(numQuantity)
-    }
-
-    useEffect(() => {
-        if (quantityRef.current)
-            quantityRef.current.focus()
-    }, [quantityRef, showManualQuantity])
 
     const addToCart = async (action: string) => {
         if (action === "checkout") {
@@ -135,75 +112,10 @@ export default function ProductDetail({product}: {product: Product}) {
 
                     <form>
                         <div className="sm:flex sm:justify-between">
-                            {/* Size selector */}
-                            {product.options.map( (o: ProductOption) => (
-                                <RadioGroup defaultValue={product.activeVariants[0].id} key={o.id}>
-                                    <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
-                                    <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                        {product.activeVariants.map((v: ProductVariant) => (
-                                            v.options.map(o => (
-                                                <RadioGroup.Option
-                                                    as="div"
-                                                    onClick={() => setVariantId(v.id)}
-                                                    key={v.id}
-                                                    value={v.id}
-                                                    className={({ active }) =>
-                                                        classNames(
-                                                            active ? 'ring-2 ring-indigo-500' : '',
-                                                            'relative block border border-gray-300 rounded-lg p-4 cursor-pointer focus:outline-none'
-                                                        )
-                                                    }
-                                                >
-                                                    {({ active, checked }) => (
-                                                        <>
-                                                            <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
-                                                                <VariantInfo variant={v}/>
-                                                                <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
-                                                            </RadioGroup.Label>
-                                                            <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
-                                                                <StockIndicator inventory_quantity={v.inventory_quantity}/>
-                                                            </RadioGroup.Description>
-                                                            <div
-                                                                className={classNames(
-                                                                    active ? 'border' : 'border-2',
-                                                                    checked ? 'border-indigo-500' : 'border-transparent',
-                                                                    'absolute -inset-px rounded-lg pointer-events-none'
-                                                                )}
-                                                                aria-hidden="true"
-                                                            />
-                                                        </>
-                                                    )}
-                                                </RadioGroup.Option>)
-                                            )))}
-                                    </div>
-                                </RadioGroup>
-                            ))}
+                            <ProductVariantOptions product={product} setVariantId={setVariantId}/>
                         </div>
                         <div className={"mt-4"}>
-                            <label htmlFor="quantity" className="block text-sm font-medium text-gray-700">
-                                Quantity
-                            </label>
-                            {!showManualQuantity ? <select
-                                    id="quantity"
-                                    name="location"
-                                    onChange={(e) => updateQuantity(e.target.value)}
-                                    className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-                                    value={selectedQuantity}
-                                >
-                                    <option>1</option>
-                                    <option>2</option>
-                                    <option>3</option>
-                                    <option>4</option>
-                                    <option>5</option>
-                                    <option>6</option>
-                                    <option>7</option>
-                                    <option>8</option>
-                                    <option>9</option>
-                                    <option>10</option>
-                                    <option>10+</option>
-                                </select> :
-                                <input ref={quantityRef} autoComplete={"off"} name={"quantity"} type={"text"} onChange={e => updateQuantity(e.target.value)}
-                                       className="mt-1 block w-24 pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md" />}
+                            <ProductQuantitySelector setSelectedQuantity={setSelectedQuantity}/>
                         </div>
                         <div className="mt-10">
                             {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
