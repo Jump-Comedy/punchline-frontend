@@ -1,16 +1,16 @@
 "use client";
 import React from "react";
+import {toShowtime} from "../utils/date";
 import {formatMoneyAmount} from "../utils/price";
-import {MoneyAmount} from "@medusajs/medusa";
+import {MoneyAmount, ProductVariant} from "@medusajs/medusa";
 import StockIndicator from "./stock-indicator";
 import {isProductInStock} from "../utils/cart";
-import {ProductsByRegion} from "../models/models";
+import {Product, ProductsByRegion} from "../models/models";
 import {CityName} from "./city-name";
 import Image from "next/image";
 import {createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
 import {useRegionalProducts} from "../hooks/use-regional-products";
 import Link from "next/link";
-import {conslidatedShowtimes, firstVariant} from "../utils/event-list-helpers";
 
 type EventListProps = {
     productsByRegion: ProductsByRegion[]
@@ -20,7 +20,15 @@ type EventListProps = {
 }
 export function EventList({productsByRegion, showPast = false, id, name}: EventListProps) {
     const products = useRegionalProducts(productsByRegion)
-
+    const consolidatedShowtimes = (product: Product) => {
+        const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
+            v.options.map(o => toShowtime(o.value))
+        )).flat()
+        return [...new Set(showtimes)];
+    }
+    const firstVariant = (variants: ProductVariant[]): ProductVariant | undefined => {
+        return variants && variants.length !== 0 ? variants[0] : undefined
+    }
 
     return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
         {products && products.length !== 0 && products.map((product) => (
@@ -45,7 +53,7 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
                         </Link>
                     </h3>
                     <div className="flex-1 flex flex-col justify-end">
-                        {conslidatedShowtimes(product, showPast).map(v => (
+                        {consolidatedShowtimes(product).map(v => (
                             <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
                         ))}
                         <p className="text-base font-medium text-gray-900">{formatMoneyAmount(firstVariant((showPast ? product.inactiveVariants : product.activeVariants))?.prices[0] as MoneyAmount)}</p>
