@@ -137,8 +137,8 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
             }}>Checkout ({getItemCount(cart)})</Link>}
 
         </div>
-        <div className={"flex flex-col sm:flex-row items-start p-4"}>
-            <div className={"w-full sm:w-2/3"}>
+        <div className={"flex flex-col lg:flex-row items-start p-4"}>
+            <div className={"w-full lg:w-2/3"}>
                 <div className="bg-white">
 
                     {product && !checkingOut && <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
@@ -183,12 +183,12 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                             </section>
                         </div>
                     </div>}
-                    {checkingOut && <div className={"flex flex-col gap-4 sm:flex-row p-4"}>
-                        <div className={"w-full sm:w-1/2"}>
+                    {checkingOut && <div className={"flex flex-col gap-4 lg:flex-row p-4"}>
+                        <div className={"w-full lg:w-1/2"}>
                             <CartItems deleteLineItem={deleteLineItem} updateQuantity={updateQuantity}/>
                             <CartTotals cart={cart}/>
                         </div>
-                        <div className={"w-full sm:w-1/2"}>
+                        <div className={"w-full lg:w-1/2"}>
                             <div>
                                 <Messages/>
                             </div>
@@ -200,7 +200,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                     </div>}
                 </div>
             </div>
-            {!checkingOut && <div className={"w-full sm:w-1/3"}>
+            {!checkingOut && <div className={"w-full lg:w-1/3"}>
                 <div className="grid grid-cols-1">
                     {rest && rest.length !== 0 && products.map((product) => (
                         <React.Fragment key={product.id}>{ (product.activeVariants.length !== 0) && <div
