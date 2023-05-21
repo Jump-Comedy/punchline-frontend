@@ -109,6 +109,12 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
     }
 
     useEffect(() => {
+        if (cart.items.length === 0) {
+            setCheckingOut(false)
+        }
+    }, [cart])
+
+    useEffect(() => {
         if (!product) return
         if (product.activeVariants.length !== 0) {
             setVariantId(product.activeVariants[0].id as string)
@@ -130,9 +136,6 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                 setCheckingOut(true)
             }}>Checkout ({getItemCount(cart)})</Link>}
 
-        </div>
-        <div>
-            <Messages/>
         </div>
         <div className={"flex flex-col sm:flex-row items-start p-4"}>
             <div className={"w-full sm:w-2/3"}>
@@ -186,6 +189,9 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                             <CartTotals cart={cart}/>
                         </div>
                         <div className={"w-full sm:w-1/2"}>
+                            <div>
+                                <Messages/>
+                            </div>
                             <CustomerFieldsForCheckout
                                 preContinueToPaymentHook={preContinueToPaymentHook}
                                 customerFieldValidationHandler={customerFieldValidationHandler}
@@ -194,7 +200,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                     </div>}
                 </div>
             </div>
-            <div className={"w-full sm:w-1/3"}>
+            {!checkingOut && <div className={"w-full sm:w-1/3"}>
                 <div className="grid grid-cols-1">
                     {rest && rest.length !== 0 && products.map((product) => (
                         <React.Fragment key={product.id}>{ (product.activeVariants.length !== 0) && <div
@@ -216,6 +222,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                         e.preventDefault()
                                         sendGaEvent('select_item', createSelectItemPayload(product, "embedded-list", "embedded-list"))
                                         setProduct(product)
+                                        scrollToTop()
                                     }}>
                                         <span aria-hidden="true" className="absolute inset-0" />
                                         {product.title}
@@ -232,7 +239,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                         </div>}</React.Fragment>
                     ))}
                 </div>
-            </div>
+            </div>}
         </div>
     </div>
 }
