@@ -1,50 +1,35 @@
 "use client";
 import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
-import {addPromoCode, fetchCart, removePromoCode, replaceCart, selectCartState} from "../../../store/cart-slice";
+import {addPromoCode, fetchCart, removePromoCode, selectCartState} from "../../../store/cart-slice";
 import {useAppDispatch} from "../../../store/store";
-import {Elements} from "@stripe/react-stripe-js";
-import StripePaymentForm from "../../../components/Form";
-import {formatRegionAmount} from "../../../utils/price";
-import {addError, clearMessages} from "../../../store/messages-slice";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
 import CartTotals from "../../../components/cart-totals";
-import {useMedusa} from "../../../hooks/medusa";
 import {toastOptions} from "../../../utils/toast-options";
-import {BeatLoader} from "react-spinners";
-import {getStripePaymentProviderId, loadStripeByRegion} from "../../../utils/load-stripe";
-import {createBeginCheckoutPayload, createViewCartPayload, sendGaEvent} from "../../../utils/google-analytics";
+import {createViewCartPayload, sendGaEvent} from "../../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
 import Head from "next/head";
-import {scrollToTop} from "../../../utils/scroll-to-top";
 import {useSearchParams} from "next/navigation";
-import {Stripe} from "@stripe/stripe-js";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
-import {createCustomer, validateCustomerCartFields} from "../../../utils/cart";
 import CustomerFieldsForCheckout from "../../../components/forms/customer-fields-for-checkout";
 import CartItems from "../../../components/cart-items";
-import useCustomerInfoValues from "../../../hooks/customer-info-values";
+import {addError, clearMessages} from "../../../store/messages-slice";
+import {scrollToTop} from "../../../utils/scroll-to-top";
 
 export type CartCustomerValues = {
     firstName: string
     lastName: string
     email: string
 }
-const stripePromise = loadStripeByRegion()
 export default function Page() {
 
-    const {medusa} = useMedusa()
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
     const cartId = searchParams.get("cartId")
-    const [showPaymentSection, setShowPaymentSection] = useState(false);
-    const [clientSecret, setClientSecret] = useState<string>()
-    const [loadingPaymentSection, setLoadingPaymentSection] = useState(false)
     const cart = useSelector(selectCartState) as Cart;
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
     const [viewCartEventSent, setViewCartEventSent] = useState(false)
-    const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
 
     useEffect(() => {
         if (cartId) {
@@ -52,6 +37,20 @@ export default function Page() {
             dispatch(fetchCart())
         }
     }, [cartId])
+
+    const customerFieldValidationHandler = (e: any) => {
+        dispatch(addError(e.errors))
+        scrollToTop()
+    }
+
+    const paymentSessionErrorHandler = (str: any) => {
+        dispatch(addError(str))
+        scrollToTop()
+    }
+
+    const preContinueToPaymentHook = () => {
+        dispatch(clearMessages())
+    }
 
     const applyPromoCode = async (e: any) =>  {
         e.preventDefault()
@@ -76,7 +75,6 @@ export default function Page() {
         }
     }
 
-
     useEffect(() => {
         if (cart && cart.region && !viewCartEventSent) {
             sendGaEvent('view_cart', createViewCartPayload(cart as Cart))
@@ -97,63 +95,6 @@ export default function Page() {
         toast.success('Item removed from cart', {...toastOptions});
     }
 
-    const continueToPayment = async (values: CartCustomerValues) => {
-        dispatch(clearMessages())
-        try {
-            validateCustomerCartFields(values)
-        } catch (e: any) {
-            dispatch(addError(e.errors))
-            scrollToTop()
-            return
-        }
-        if (!loggedIn) {
-            await createCustomer(values, cart.id, medusa)
-        }
-        sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
-        await showStripeForm()
-        setShowPaymentSection(true)
-    }
-
-    const showStripeForm = async () => {
-        setLoadingPaymentSection(true)
-        if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
-            medusa.carts.setPaymentSession(cart.id as string, {
-                provider_id: getStripePaymentProviderId()
-            }).then(async ({cart}) => {
-                setClientSecret(cart.payment_session?.data.client_secret as string);
-                await dispatch(replaceCart(cart))
-                setLoadingPaymentSection(false)
-            }).catch((e) => {
-                dispatch(addError("Could not set payment session after one was found. " + e))
-                setLoadingPaymentSection(false)
-            })
-            return;
-        }
-        medusa.carts.createPaymentSessions(cart.id as string)
-            .then(({cart}) => {
-                //check if stripe is selected
-                const isStripeAvailable = cart.payment_sessions?.some((session) => session.provider_id === getStripePaymentProviderId());
-                if (!isStripeAvailable) {
-                    dispatch(addError("Payment provider not available."))
-                    setLoadingPaymentSection(false)
-                    return;
-                }
-                //select stripe payment session
-                medusa.carts.setPaymentSession(cart.id, {
-                    provider_id: getStripePaymentProviderId()
-                }).then(({cart}) => {
-                    setClientSecret(cart.payment_session?.data.client_secret as string);
-                    dispatch(replaceCart(cart))
-                    setLoadingPaymentSection(false)
-                }).catch((e: any) => {
-                    dispatch(addError("Could not set payment session after one was created. " + e.toString()))
-                    setLoadingPaymentSection(false)
-                })
-            }).catch((e: any) => {
-            dispatch(addError("Could not create a payment session. " + e.toString()))
-            setLoadingPaymentSection(false)
-        })
-    }
     const head = <Head>
         <title>Cart - My Comedy Tickets</title>
     </Head>
@@ -184,21 +125,12 @@ export default function Page() {
                 <div>
                     <div>
                         <h2 className="text-lg font-medium text-gray-900 mt-4 md:mt-0">Checkout</h2>
-                        <CustomerFieldsForCheckout loggedIn={loggedIn} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}/>
+                        <CustomerFieldsForCheckout
+                            preContinueToPaymentHook={preContinueToPaymentHook}
+                            customerFieldValidationHandler={customerFieldValidationHandler}
+                            paymentSessionErrorHandler={paymentSessionErrorHandler} />
                     </div>
-                    {loadingPaymentSection && <div className="mt-10 border-t border-gray-200 pt-10">
-                        <BeatLoader color="#c41141"/>
-                    </div>}
 
-                    {/* Payment */}
-                    {showPaymentSection && <form id={"payment-form"}><div className="mt-10 border-t border-gray-200 pt-10">
-                        <h2 className="text-lg font-medium text-gray-900">Payment</h2>
-                        <div className="mt-6 grid gap-y-6 gap-x-4">
-                            {clientSecret && <Elements stripe={stripePromise as unknown as Stripe} options={{
-                                clientSecret
-                            }}><StripePaymentForm customerValues={customerInfoInitialValues} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
-                        </div>
-                    </div></form>}
                 </div>
 
 
