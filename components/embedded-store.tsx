@@ -1,5 +1,5 @@
 "use client"
-import {Product, ProductsByRegion} from "../models/models";
+import {Product, ProductsByRegion, ProductVariant} from "../models/models";
 import React, {useEffect, useState} from "react";
 import {useRegionalProducts} from "../hooks/use-regional-products";
 import Image from "next/image";
@@ -174,7 +174,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
             </div>}
 
 
-            {cartId && <div className={"mb-10 p-4"}><OrderConfirmation cartId={cartId}/></div>}
+            {cartId && <div className={"mb-10 pb-10 border-b border-gray-200"}><OrderConfirmation cartId={cartId}/></div>}
 
 
             <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={(values: Selections) => {
@@ -214,7 +214,16 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                         className={"pl-2 block w-full rounded-md border-0 h-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 text-md"}
                                         name={`selections[${productIndex}].quantity`} /></div>
                                     <div><SelectInput className={"block w-full h-10 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm rounded-md"}
-                                                      name={`selections[${productIndex}].variantId`} optionValueField={"id"} optionDisplayField={ (v: any) => `${toShowtimeShort(v.options[0].value)} (${formatMoneyAmount(firstVariant((product.activeVariants))?.prices[0] as MoneyAmount)})` } options={product.activeVariants} /></div>
+                                                      name={`selections[${productIndex}].variantId`} optionValueField={"id"}
+                                                      optionDisplayField={ (v: ProductVariant) => {
+                                                          if (v.inventory_quantity === 0) {
+                                                              return `${toShowtimeShort(v.options[0].value)} (Sold Out)`
+                                                          } else {
+                                                              return `${toShowtimeShort(v.options[0].value)} (${formatMoneyAmount(firstVariant((product.activeVariants))?.prices[0] as MoneyAmount)})`
+
+                                                          }
+
+                                                      } } options={product.activeVariants} /></div>
                                 </div>
                                 <button onClick={() => props.values.selections[productIndex].selected = true} disabled={loadingAddToCart === product.id} type={"submit"} className={"mb-4 btn btn-primary"}>Add to Cart</button>
 
