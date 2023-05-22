@@ -69,7 +69,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
                             <label htmlFor="quantity" className="sr-only">
                                 Quantity
                             </label>
-                            <div className={"grid grid-cols-2 items-center"}>
+                            <div className={"grid grid-cols-1 gap-1 sm:grid-cols-2 items-center"}>
                                 <input name={"quantity"} autoComplete={"off"} onChange={e => {
                                     setQuantityMap(qm => {
                                         qm.set(item.id, parseInt(e.target.value))
