@@ -9,13 +9,12 @@ import * as React from "react";
 import {useEffect, useRef, useState} from "react";
 import {Product, Ticket} from "../../../../../../models/models";
 import {toast, ToastContainer} from "react-toastify";
-import structuredClone from '@ungap/structured-clone';
 import {ProductVariant} from "@medusajs/medusa";
 import Link from "next/link";
 import {isProduct} from "../../../../../../guards/isProduct";
 import {toastOptions} from "../../../../../../utils/toast-options";
 import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
-import {FaCheck, FaQrcode} from "react-icons/fa";
+import {FaCheck, FaExclamation, FaQrcode} from "react-icons/fa";
 import {PageName} from "../../../../../../components/page-name";
 import QrScanner from "qr-scanner";
 
@@ -25,13 +24,12 @@ export default function Page({params}: any){
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
     const [variant, setVariant] = useState<ProductVariant>()
-    const [originalTickets, setOriginalTickets] = useState<Ticket[]>([])
     const searchTermRef = useRef(null)
     const [showScanner, setShowScanner] = useState(false)
     const scannerRef = useRef(null);
+    const[searchTerm, setSearchTerm] = useState("")
 
     const [checkIn] = useCheckInTicketMutation();
-    const [scannedTicketIds, setScannedTicketIds] = useState<Map<string, string>>(new Map())
     const [getProduct] = useLazyGetProductQuery()
     const [product, setProduct] = useState<Product>()
 
@@ -50,27 +48,12 @@ export default function Page({params}: any){
         const result = await getTickets(productVariantId)
         const tickets = result.data as Ticket[]
         setTickets(tickets)
-        setOriginalTickets(tickets)
-    }
-
-    function replaceIndexOfTicketIdWithTicket(tickets: Ticket[], ticketId: string, ticket: Ticket) {
-        const newTickets = structuredClone(tickets)
-        const index = newTickets.findIndex((t: Ticket) => t.id === ticketId)
-        newTickets[index] = ticket
-        return newTickets
     }
 
     const checkInByTicketId = async (ticketId: string, fromScanner: boolean = false) => {
-        if (!scannedTicketIds.has(ticketId)) {
-            setScannedTicketIds((ticketIds) => {
-                ticketIds.set(ticketId, "scanned")
-                return ticketIds
-            })
             try {
-                const ticket = await checkIn(ticketId).unwrap()
-                setTickets(tickets => replaceIndexOfTicketIdWithTicket(tickets, ticketId, ticket))
-                setOriginalTickets(tickets => replaceIndexOfTicketIdWithTicket(tickets, ticketId, ticket))
-                if (fromScanner) {
+                const ticketAndStatus = await checkIn(ticketId).unwrap()
+                if (fromScanner && ticketAndStatus.status === "checked") {
                     toast(<div className={"flex place-content-center h-screen w-screen items-center bg-green-600 text-center"}>
                             <FaCheck className={"text-9xl text-white"}/>
                         </div>,
@@ -81,12 +64,22 @@ export default function Page({params}: any){
                             progress: undefined,
 
                         });
-                }
+                } else if (fromScanner && ticketAndStatus.status === "already-checked") {
+                    toast(<div className={"flex flex-col place-content-center h-screen w-screen items-center bg-yellow-600 text-center"}>
+                            <FaExclamation className={"text-9xl text-white"}/>
+                        </div>,
+                        {
+                            position: "top-center",
+                            autoClose: 200,
+                            hideProgressBar: true,
+                            progress: undefined,
 
+                        });
+                }
+                setTickets((await getTickets(variant?.id as string)).data as Ticket[])
             } catch (e: any) {
                 toast.error('Ticket not checked in!!! ' + e.toString(), toastOptions);
             }
-        }
     }
 
     useEffect(() => {
@@ -112,33 +105,26 @@ export default function Page({params}: any){
                 onDecodeError: (result: any) => {
                     // ignore this
                 },
-                maxScansPerSecond: 3, highlightScanRegion: true, highlightCodeOutline: true},
+                maxScansPerSecond: .5, highlightScanRegion: true, highlightCodeOutline: true},
         );
         qrScanner.start();
     }
 
 
     const searchTickets = (e: any) => {
-        const term = e.target.value.trim()
-        if (term === "") {
-            setTickets(originalTickets)
-            return
-        }
-        const searchTermLower = term.toLowerCase()
-        const newTickets = originalTickets.filter(t =>
-            t.order.display_id.toString().toLowerCase().includes(searchTermLower) ||
-            t.order.customer?.first_name?.toString().toLowerCase().includes(searchTermLower) ||
-            t.order.customer?.last_name?.toString().toLowerCase().includes(searchTermLower) ||
-            t.order.email.toLowerCase().includes(searchTermLower) ||
-            t.id.slice(-4).toLowerCase().includes(searchTermLower))
-        setTickets(newTickets)
+        const searchTermLower = e.target.value.trim().toLowerCase()
+        setSearchTerm(searchTermLower)
     }
 
-    const clearSearchTerm = () => {
-        setTickets(originalTickets)
-        // @ts-ignore
-        searchTermRef.current.value = ""
+    const searchFilter = (t: Ticket) => {
+        if (!searchTerm) return true
+        return t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
+            t.order.customer?.first_name?.toString().toLowerCase().includes(searchTerm) ||
+            t.order.customer?.last_name?.toString().toLowerCase().includes(searchTerm) ||
+            t.order.email.toLowerCase().includes(searchTerm) ||
+            t.id.slice(-4).toLowerCase().includes(searchTerm)
     }
+
     if (!product) return <div>Loading...</div>
     return <>
 {/*
@@ -171,7 +157,7 @@ export default function Page({params}: any){
                 <button onClick={() => setShowScanner(false)} className={"max-w-full w-full bg-gray-200"}>Stop Scanner</button></div>}
 
         {tickets && tickets.length !== 0 && <div className="grid grid-cols-1 gap-6 p-4">
-                        {tickets.map(t => (
+                        {tickets.filter(searchFilter).map(t => (
                             <div key={t.id} className={"grid grid-cols-2 gap-1 justify-between p-2"}>
                                 <div>
                                     <span className={"font-bold"}>{t.order.customer.first_name} {t.order.customer.last_name}</span> <br/>

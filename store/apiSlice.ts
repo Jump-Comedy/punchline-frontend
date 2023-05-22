@@ -123,7 +123,7 @@ export const apiSlice = createApi({
             query: (productVariantId) => `/admin/tickets/${productVariantId}`,
             transformResponse: (response: any) => response,
         }),
-        checkInTicket: builder.mutation<Ticket, string>({
+        checkInTicket: builder.mutation<{ticket: Ticket, status: string}, string>({
             query: ( ticketId) => ({
                 url: `/admin/tickets/${ticketId}/check-in`,
                 method: 'POST'
