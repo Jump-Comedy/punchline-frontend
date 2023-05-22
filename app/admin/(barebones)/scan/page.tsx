@@ -19,7 +19,7 @@ export default function Page() {
     }, [getProducts])
 
     if (!products) return <div>Loading...</div>
-    return <ul role="list" className="divide-y divide-gray-100">
+    return <ul role="list" className="divide-y divide-gray-100 p-4">
         {products.map(product => <li className="flex justify-between gap-x-6 py-5">
             <div className="flex gap-x-4">
                 <Image className="h-12 w-12 flex-none rounded-full bg-gray-50"
