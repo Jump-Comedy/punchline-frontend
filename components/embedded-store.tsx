@@ -134,7 +134,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
 
 
 
-            {getItemCount(cart) !== 0 && <Button
+            {getItemCount(cart) !== 0 && !checkingOut &&  <Button
                 onClick={() => {
                     setCheckingOut(true)
                 }}>
@@ -159,6 +159,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                 <div className="bg-white">
                     <div className={"flex flex-col gap-4 lg:flex-row p-4"}>
                         <div className={"w-full"}>
+                            <p className="mt-2 text-3xl font-extrabold tracking-tight sm:text-xl">Checkout</p>
                             <CartItems deleteLineItem={deleteLineItem} updateQuantity={updateQuantity}/>
                             <CartTotals cart={cart}/>
                         </div>
