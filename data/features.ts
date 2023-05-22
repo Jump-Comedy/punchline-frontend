@@ -1,7 +1,15 @@
 export default [
     {
+        title: 'Dedicated Shows Page',
+        description: `Your own dedicated shows page at <span class="font-semibold">mycomedytickets.com/your-name</span> listing all your past and future shows.`
+    },
+    {
         title: 'Instant Payments',
         description: 'Never wait for a payment! Get immediate payments directly into your account at the moment tickets are purchased.'
+    },
+    {
+      title: "Embeddable Widget",
+      description: "Sell tickets to your shows without the user ever leaving your site."
     },
     {
         title: 'Instant Payments',
