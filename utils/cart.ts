@@ -2,6 +2,7 @@ import {Product, ProductVariant} from "../models/models";
 import {CartCustomerValues} from "../app/store/cart/page";
 import {object, string} from "yup";
 import Medusa from "@medusajs/medusa-js";
+import {Cart} from "@medusajs/medusa";
 
 export const isVariantInStock = (variant: ProductVariant) => {
     return variant.manage_inventory && variant.inventory_quantity !== 0;
@@ -42,4 +43,11 @@ export const createCustomer = async (values: CartCustomerValues, cartId: string,
             email: values.email
         })
     }
+}
+
+export const getItemCount = (cart: Partial<Cart>) => {
+    if (!cart || !cart.items) return 0;
+    return cart.items.reduce((total, currentValue, currentIndex, arr) => {
+        return total + currentValue.quantity
+    }, 0)
 }

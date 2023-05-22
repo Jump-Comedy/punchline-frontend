@@ -22,8 +22,9 @@ type FormProps = {
     clientSecret: string;
     total: string | undefined;
     customerValues: CartCustomerValues;
+    onSuccessCallback?: (cartId: string) => void
 }
-export default function Form({clientSecret, total, customerValues}: FormProps) {
+export default function Form({clientSecret, total, customerValues, onSuccessCallback}: FormProps) {
     const stripe = useStripe();
     const elements = useElements();
     const dispatch = useAppDispatch();
@@ -72,7 +73,11 @@ export default function Form({clientSecret, total, customerValues}: FormProps) {
             }
             const cartId = cart.id;
             await dispatch(completeCart())
-            router.push(`/store/order/complete/${cartId}`)
+            if (onSuccessCallback) {
+                onSuccessCallback(cartId)
+            } else {
+                router.push(`/store/order/complete/${cartId}`)
+            }
         } catch (e) {
             toast.error("There was a problem with your payment " + e, {position: "bottom-center",})
         }
