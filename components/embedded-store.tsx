@@ -6,8 +6,8 @@ import Image from "next/image";
 import {createAddToCartPayload, createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
 import {formatAmount, formatMoneyAmount} from "../utils/price";
 import {Cart, MoneyAmount} from "@medusajs/medusa";
-import {getItemCount} from "../utils/cart";
-import {firstVariant} from "../utils/event-display-helpers";
+import {getItemCount, isProductInStock} from "../utils/cart";
+import {consolidatedShowtimes, firstVariant} from "../utils/event-display-helpers";
 import {addLineItemToCart, selectCartState} from "../store/cart-slice";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
@@ -28,6 +28,7 @@ import OrderConfirmation from "./order-confirmation";
 import Button from "./forms/button";
 import {FaAngleLeft, FaAngleRight, FaShoppingCart} from "react-icons/fa";
 import Script from "next/script";
+import StockIndicator from "./stock-indicator";
 
 type Selections = {
     selections: Selection[]
@@ -201,7 +202,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                     height={800}
                                 />
                             </div>
-                            <h3 className="text-2xl font-medium text-gray-900">
+                            <div className="text-2xl font-medium text-gray-900 flex flex-col gap-2">
                                 <Link href={`#`} onClick={e => {
                                     e.preventDefault()
                                     sendGaEvent('select_item', createSelectItemPayload(product, "embedded-list", "embedded-list"))
@@ -209,7 +210,11 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                 }}>
                                     {product.title}
                                 </Link>
-                            </h3>
+                                {consolidatedShowtimes(product, false).map(v => (
+                                    <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
+                                ))}
+                                <div><StockIndicator inStock={isProductInStock(product)}/></div>
+                            </div>
                             <div className="col-span-2 flex-1 px-2 gap-4 flex flex-col">
                                 <div className="flex gap-2">
                                     <div className={"w-16"}><TextInput
