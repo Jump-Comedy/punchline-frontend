@@ -4,16 +4,10 @@ import React from "react";
 import {useSelector} from "react-redux";
 import {selectCartState} from "../store/cart-slice";
 import {Cart} from "@medusajs/medusa";
+import {getItemCount} from "../utils/cart";
 
 export default function CartButton() {
     const cart = useSelector(selectCartState) as Cart;
-
-    const getItemCount = (cart: Partial<Cart>) => {
-        if (!cart || !cart.items) return 0;
-        return cart.items.reduce((total, currentValue, currentIndex, arr) => {
-            return total + currentValue.quantity
-        }, 0)
-    }
 
     return <Link href="/store/cart" className="group -m-2 p-2 flex items-center">
         <ShoppingCartIcon

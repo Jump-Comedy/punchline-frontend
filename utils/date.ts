@@ -16,6 +16,15 @@ export const toShowtime = (showtime: string): string => {
     return showtime
 }
 
+export const toShowtimeShort = (showtime: string): string => {
+    if (!showtime) return "";
+    const date = dayjs(showtime, SHOWTIME_FORMAT_STORED)
+    if (date.isValid()) {
+        return date.format('ddd MMM D, h:mm A')
+    }
+    return showtime
+}
+
 export const toShowtimeEventPageForReactDatePicker = (showtime: string): string => {
     if (!showtime) return "";
     const date = dayjs(showtime)
