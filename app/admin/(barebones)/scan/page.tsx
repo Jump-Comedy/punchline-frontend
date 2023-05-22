@@ -3,8 +3,8 @@ import {useLazyGetProductsToManageQuery} from "../../../../store/apiSlice";
 import {useEffect, useState} from "react";
 import {Product} from "../../../../models/models";
 import Image from 'next/image'
-import Button from "../../../../components/forms/button";
 import Link from "next/link";
+import {toShowtime} from "../../../../utils/date";
 
 export default function Page() {
     const [getProducts] = useLazyGetProductsToManageQuery()
@@ -29,7 +29,7 @@ export default function Page() {
                      alt=""/>
                     <div className="min-w-0 flex-auto">
                         <p className="text-sm font-semibold leading-6 text-gray-900">{product.title}</p>
-                        <p className="mt-1 truncate text-xs leading-5 text-gray-500">leslie.alexander@example.com</p>
+                        <div className="mt-1 text-xs leading-5 text-gray-500"><div className={"flex gap-x-2"}>{product.variants.map(v => <div>{toShowtime(v.options[0].value)}</div>)}</div></div>
                     </div>
             </div>
             <div className="sm:flex sm:flex-col sm:items-end">
