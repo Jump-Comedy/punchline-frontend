@@ -213,7 +213,6 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                 {consolidatedShowtimes(product, false).map(v => (
                                     <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
                                 ))}
-                                <div><StockIndicator inStock={isProductInStock(product)}/></div>
                             </div>
                             <div className="col-span-2 flex-1 px-2 gap-4 flex flex-col">
                                 <div className="flex gap-2">
