@@ -17,6 +17,7 @@ import {getVariantShowtimeOnly} from "../../../../../../components/variant-info"
 import {FaCheck, FaExclamation, FaQrcode} from "react-icons/fa";
 import {PageName} from "../../../../../../components/page-name";
 import QrScanner from "qr-scanner";
+import { v4 as uuidv4 } from 'uuid';
 
 export default function Page({params}: any){
     let qrScanner: QrScanner
@@ -28,6 +29,7 @@ export default function Page({params}: any){
     const [showScanner, setShowScanner] = useState(false)
     const scannerRef = useRef(null);
     const[searchTerm, setSearchTerm] = useState("")
+    const [ticketsScannedFromDevice, setTicketsScannedFromDevice] = useState(0)
 
     const [checkIn] = useCheckInTicketMutation();
     const [getProduct] = useLazyGetProductQuery()
@@ -43,6 +45,12 @@ export default function Page({params}: any){
         load()
     }, [])
 
+    useEffect(() => {
+        if (!tickets) return
+        const count = tickets.filter(t => t.scannedDeviceId && t.scannedDeviceId === localStorage.getItem("deviceId")).length
+        setTicketsScannedFromDevice(count)
+    }, [tickets])
+
     const loadVariant = async (productVariantId: string) => {
         setVariant((await getProductVariant(productVariantId)).data)
         const result = await getTickets(productVariantId)
@@ -52,7 +60,12 @@ export default function Page({params}: any){
 
     const checkInByTicketId = async (ticketId: string, fromScanner: boolean = false) => {
             try {
-                const ticketAndStatus = await checkIn(ticketId).unwrap()
+                let scannedDeviceId = localStorage.getItem("deviceId")
+                if (!scannedDeviceId) {
+                    scannedDeviceId = uuidv4()
+                    localStorage.setItem("deviceId", scannedDeviceId)
+                }
+                const ticketAndStatus = await checkIn({ticketId, scannedDeviceId}).unwrap()
                 if (fromScanner && ticketAndStatus.status === "checked") {
                     toast(<div className={"flex place-content-center h-screen w-screen items-center bg-green-600 text-center"}>
                             <FaCheck className={"text-9xl text-white"}/>
@@ -140,7 +153,9 @@ export default function Page({params}: any){
                     {getVariantShowtimeOnly(variant)}
                 </div>
                     {product.variants.length > 1 && <div className={"inline-block align-baseline"}><Link className={"text-xs"} href={"#"} onClick={(e: any) => {e.preventDefault(); setVariant(undefined)}}>Change</Link></div>}
-
+                </div>
+                <div>
+                    Tickets checked-in from this device: {ticketsScannedFromDevice}
                 </div>
             </div>
             <div className="grid grid-cols-5 gap-4 p-4">

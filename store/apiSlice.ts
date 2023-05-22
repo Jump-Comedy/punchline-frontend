@@ -34,7 +34,8 @@ import {VenueValues} from "../components/forms/venue-form-fields";
 import {UnknownCountInput, UnknownCountList} from "../hooks/unknown-count-list";
 import {JoinTicketGroupValues} from "../app/store/join-group/[ticketGroupId]/page";
 import {CityValues} from "../components/city-form-fields";
-import {FindOrderValues} from "../app/admin/analytics/orders/find/page";
+import {FindOrderValues} from "../app/admin/(default)/analytics/orders/find/page";
+
 
 
 // Define our single API slice object
@@ -123,10 +124,11 @@ export const apiSlice = createApi({
             query: (productVariantId) => `/admin/tickets/${productVariantId}`,
             transformResponse: (response: any) => response,
         }),
-        checkInTicket: builder.mutation<{ticket: Ticket, status: string}, string>({
-            query: ( ticketId) => ({
-                url: `/admin/tickets/${ticketId}/check-in`,
-                method: 'POST'
+        checkInTicket: builder.mutation<{ticket: Ticket, status: string}, {ticketId: string, scannedDeviceId: string | undefined}>({
+            query: ( payload) => ({
+                url: `/admin/tickets/${payload.ticketId}/check-in`,
+                method: 'POST',
+                body: {scannedDeviceId: payload.scannedDeviceId}
             }),
             invalidatesTags: ['Product', 'Products']
         }),

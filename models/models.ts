@@ -52,6 +52,7 @@ export interface Ticket {
     productVariant: ProductVariant;
     order: Order
     status: string;
+    scannedDeviceId: string
 }
 
 export type PaginationContext = PaginationInput & {
