@@ -20,7 +20,7 @@ export default function Page() {
 
     if (!products) return <div>Loading...</div>
     return <ul role="list" className="divide-y divide-gray-100 p-4">
-        {products.map(product => <li className="flex justify-between gap-x-6 py-5">
+        {products.map(product => <li key={product.id} className="flex justify-between gap-x-6 py-5">
             <div className="flex gap-x-4">
                 <Image className="h-12 w-12 flex-none rounded-full bg-gray-50"
                       width={200}
@@ -29,7 +29,7 @@ export default function Page() {
                      alt=""/>
                     <div className="min-w-0 flex-auto">
                         <p className="text-sm font-semibold leading-6 text-gray-900">{product.title}</p>
-                        <div className="mt-1 text-xs leading-5 text-gray-500"><div className={"flex gap-x-2"}>{product.variants.map(v => <div>{toShowtime(v.options[0].value)}</div>)}</div></div>
+                        <div className="mt-1 text-xs leading-5 text-gray-500"><div className={"flex gap-x-2"}>{product.variants.map(v => <div key={v.id}>{toShowtime(v.options[0].value)}</div>)}</div></div>
                     </div>
             </div>
             <div className="sm:flex sm:flex-col sm:items-end">
