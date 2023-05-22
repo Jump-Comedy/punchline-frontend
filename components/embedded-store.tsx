@@ -4,7 +4,7 @@ import React, {useEffect, useState} from "react";
 import {useRegionalProducts} from "../hooks/use-regional-products";
 import Image from "next/image";
 import {createAddToCartPayload, createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
-import {formatMoneyAmount} from "../utils/price";
+import {formatAmount, formatMoneyAmount} from "../utils/price";
 import {Cart, MoneyAmount} from "@medusajs/medusa";
 import {getItemCount} from "../utils/cart";
 import {firstVariant} from "../utils/event-display-helpers";
@@ -24,6 +24,9 @@ import {Form, Formik} from "formik";
 import {SelectInput} from "./forms/select-input";
 import {TextInput} from "./forms/text-input";
 import {toShowtimeShort} from "../utils/date";
+import OrderConfirmation from "./order-confirmation";
+import Button from "./forms/button";
+import {FaAngleLeft, FaAngleRight, FaShoppingCart} from "react-icons/fa";
 
 type Selections = {
     selections: Selection[]
@@ -32,19 +35,21 @@ type Selection = {
     quantity: number
     variantId: string
     selected: boolean
+    productId: string
 }
 export default function EmbeddedStore({productsByRegion}: {productsByRegion: ProductsByRegion[]}) {
 
     const products = useRegionalProducts(productsByRegion) as Product[]
     const [activeProducts, setActiveProducts] = useState<Product[]>()
-    const [loadingAddToCart, setLoadingAddToCart] = useState(false)
+    const [loadingAddToCart, setLoadingAddToCart] = useState<string>()
     const dispatch = useAppDispatch()
     const cart = useSelector(selectCartState) as Cart;
     const [checkingOut, setCheckingOut] = useState(false)
     const [initialValues, setInitialValues] = useState<Selections>({selections: []})
+    const [cartId, setCartId] = useState<string>()
 
     const addToCart = async (selection: Selection) => {
-        setLoadingAddToCart(true)
+        setLoadingAddToCart(selection.productId)
         const lineItem = {
             variant_id: selection.variantId,
             quantity: selection.quantity
@@ -55,7 +60,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
         } else {
             sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selection.variantId))
         }
-        setLoadingAddToCart(false)
+        setLoadingAddToCart("")
         setCheckingOut(true)
     }
 
@@ -78,7 +83,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
         if ( (!products || products.length === 0)) return
         const activeProducts = products.filter(p => p.activeVariants.length !== 0)
         setActiveProducts(activeProducts)
-        const selections: Selection[] = activeProducts.map(p => ({variantId: p.activeVariants[0].id, quantity: 2, selected: false}))
+        const selections: Selection[] = activeProducts.map(p => ({variantId: p.activeVariants[0].id, quantity: 2, selected: false, productId: p.id}))
         setInitialValues({selections})
 
     }, [products])
@@ -100,19 +105,50 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
             setCheckingOut(false)
         }
     }, [cart])
-
+    if (!cart || !cart.region) return <div>Loading...</div>
     return <div className={"flex-col"}>
         <ToastContainer/>
-        <div className={"bg-gray-200 p-4"}>
-            {getItemCount(cart) === 0 && <div></div>}
-            {getItemCount(cart) !== 0 && checkingOut && <Link href={"#"} className={"btn btn-accent "}  onClick={(e: any) => {
+        <div className={"bg-gray-200 p-4 flex justify-between px-8  max-w-screen-lg"}>
+            {!cartId && !checkingOut && getItemCount(cart) === 0 &&
+                <div></div>          }
+
+            {cartId &&
+                <Button onClick={(e: any) => {
+                    setCartId(undefined)
+                    setCheckingOut(false)
+                }}>Back to Store</Button>
+            }
+
+            {!checkingOut && getItemCount(cart) !== 0 && <Button onClick={(e: any) => {
+                setCheckingOut(true)
+            }}>Checkout <FaAngleRight/></Button>}
+
+
+            {checkingOut && <Button onClick={(e: any) => {
                 e.preventDefault()
                 setCheckingOut(false)
-            }}>Back to Store</Link>}
-            {getItemCount(cart) !== 0 && !checkingOut && <Link className={"btn btn-accent"} href={"#"} onClick={(e: any) => {
-                e.preventDefault()
-                setCheckingOut(true)
-            }}>Checkout ({getItemCount(cart)})</Link>}
+            }}><FaAngleLeft/> Back to Store</Button>}
+
+
+
+            {getItemCount(cart) !== 0 && <Button
+                onClick={() => {
+                    setCheckingOut(true)
+                }}>
+                <div className={"flex gap-x-2"}>
+                    <div className={" text-xl"}><FaShoppingCart/></div>
+                    <div>
+                        {`${formatAmount(cart.region.currency_code, cart.total as number)}`}
+                        ({getItemCount(cart)})</div>
+                </div>
+           </Button>}
+
+            {getItemCount(cart) === 0 &&
+                <div className={"flex gap-x-2"}>
+                    <div className={"text-xl mt-1"}><FaShoppingCart/></div>
+                    <div> (0) </div>
+                </div>
+           }
 
         </div>
         <div className={"flex flex-col items-start p-4"}>
@@ -129,12 +165,18 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                             </div>
                             <CustomerFieldsForCheckout
                                 preContinueToPaymentHook={preContinueToPaymentHook}
+                                onSuccessCallback={(cartId) => {setCartId(cartId)}}
                                 customerFieldValidationHandler={customerFieldValidationHandler}
                                 paymentSessionErrorHandler={paymentSessionErrorHandler} />
                         </div>
                     </div>
                 </div>
             </div>}
+
+
+            {cartId && <div className={"mb-10 p-4"}><OrderConfirmation cartId={cartId}/></div>}
+
+
             <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={(values: Selections) => {
                 const selected = values.selections.find(s => s.selected)
                 if (selected) {
@@ -174,7 +216,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                     <div><SelectInput className={"block w-full h-10 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm rounded-md"}
                                                       name={`selections[${productIndex}].variantId`} optionValueField={"id"} optionDisplayField={ (v: any) => `${toShowtimeShort(v.options[0].value)} (${formatMoneyAmount(firstVariant((product.activeVariants))?.prices[0] as MoneyAmount)})` } options={product.activeVariants} /></div>
                                 </div>
-                                <button onClick={() => props.values.selections[productIndex].selected = true} disabled={loadingAddToCart} type={"submit"} className={"mb-4 btn btn-primary"}>Add to Cart</button>
+                                <button onClick={() => props.values.selections[productIndex].selected = true} disabled={loadingAddToCart === product.id} type={"submit"} className={"mb-4 btn btn-primary"}>Add to Cart</button>
 
                             </div>
                         </div>}</div>
