@@ -27,6 +27,7 @@ import {toShowtimeShort} from "../utils/date";
 import OrderConfirmation from "./order-confirmation";
 import Button from "./forms/button";
 import {FaAngleLeft, FaAngleRight, FaShoppingCart} from "react-icons/fa";
+import Script from "next/script";
 
 type Selections = {
     selections: Selection[]
@@ -107,6 +108,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
     }, [cart])
     if (!cart || !cart.region) return <div>Loading...</div>
     return <div className={"flex-col"}>
+        <Script id={"iframe-resizer"} src={"https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.6/iframeResizer.contentWindow.min.js"}/>
         <ToastContainer/>
         <div className={"bg-gray-200 p-4 flex justify-between px-8  max-w-screen-lg"}>
             {!cartId && !checkingOut && getItemCount(cart) === 0 &&
