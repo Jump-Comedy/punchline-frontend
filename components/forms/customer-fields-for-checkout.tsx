@@ -25,8 +25,10 @@ type CustomerFieldsForCheckoutProps = {
     customerFieldValidationHandler?: (error: any) => void
     paymentSessionErrorHandler?: (error: any) => void
     preContinueToPaymentHook?: () => void
+    onSuccessCallback?: (cartId: string) => void
 }
-export default function CustomerFieldsForCheckout({preContinueToPaymentHook, customerFieldValidationHandler, paymentSessionErrorHandler}: CustomerFieldsForCheckoutProps) {
+
+export default function CustomerFieldsForCheckout({preContinueToPaymentHook, customerFieldValidationHandler, paymentSessionErrorHandler, onSuccessCallback}: CustomerFieldsForCheckoutProps) {
     const pathname = usePathname()
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
@@ -150,7 +152,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             <div className="mt-6 grid gap-y-6 gap-x-4">
                 {clientSecret && <Elements stripe={stripePromise as unknown as Stripe} options={{
                     clientSecret
-                }}><StripePaymentForm customerValues={customerInfoInitialValues} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
+                }}><StripePaymentForm onSuccessCallback={onSuccessCallback} customerValues={customerInfoInitialValues} total={formatRegionAmount(cart.region, cart.total)} clientSecret={clientSecret}/></Elements>}
             </div>
         </div></form>}
 
