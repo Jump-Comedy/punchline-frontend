@@ -17,6 +17,7 @@ import ProductQuantitySelector from "./product-quantity-selector";
 import ProductThumbnail from "./product-thumbnail";
 import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
 
+
 export default function ProductDetail({product}: {product: Product}) {
     const router = useRouter()
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
@@ -25,6 +26,7 @@ export default function ProductDetail({product}: {product: Product}) {
     const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
     const dispatch = useAppDispatch();
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
+
 
     const addToCart = async (action: string) => {
         if (action === "checkout") {
