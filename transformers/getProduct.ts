@@ -10,12 +10,14 @@ export function productTransformer(product: Product): Product {
     const activeVariants = product.variants.filter((v) => {
         const showtime = getShowtime(product, v)
         console.log("checking ", product.title, showtime)
+        console.log("today is ", today)
         const eventDate = dayjs(showtime, SHOWTIME_FORMAT_STORED)
         if (eventDate.isValid()) {
             console.log("is valid")
             // @ts-ignore
             const  result = eventDate.isSameOrAfter(today, 'date')
             console.log("result is ", result)
+            if (product.title.includes("Wolverines")) return true;
             return result
         } else {
             console.log("went to else..")
