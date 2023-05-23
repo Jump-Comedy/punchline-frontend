@@ -13,8 +13,8 @@ export function EventListWithTabs({productsByRegion, id, name}: EventListProps) 
 
         return <div>
         <div className="tabs mb-6">
-            <a className={`tab tab-lg tab-bordered ${showUpcoming ? 'tab-active' : ''}`} onClick={e => setShowUpcoming(true)}>Upcoming</a>
-            <a className={`tab tab-lg tab-bordered ${showUpcoming ? '' : 'tab-active'}`} onClick={e => setShowUpcoming(false)}>Past</a>
+            <a href={"#"} className={`tab tab-lg tab-bordered ${showUpcoming ? 'tab-active' : ''}`} onClick={e => {e.preventDefault(); setShowUpcoming(true)}}>Upcoming</a>
+            <a href={"#"} className={`tab tab-lg tab-bordered ${showUpcoming ? '' : 'tab-active'}`} onClick={e => {e.preventDefault(); setShowUpcoming(false)}}>Past</a>
         </div>
             {showUpcoming && <EventList id={id} showPast={false} productsByRegion={productsByRegion}/>}
             {!showUpcoming && <EventList name={name} showPast={true} productsByRegion={productsByRegion}/>}
