@@ -10,18 +10,20 @@ dayjs.extend(require('dayjs/plugin/timezone'))
 export function productTransformer(product: Product): Product {
     // @ts-ignore
     const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
-    console.log("today is ", product.venueArrangement.venue.timezone, today)
     const activeVariants = product.variants.filter((v) => {
-        const showtime = getShowtime(product, v)
-        // @ts-ignore
-        const eventDate = dayjs.tz(showtime, SHOWTIME_FORMAT_STORED, product.venueArrangement.venue.timezone)
-        console.log("event date is ", product.venueArrangement.venue.timezone, eventDate)
-
-        if (eventDate.isValid()) {
+        try {
+            const showtime = getShowtime(product, v)
             // @ts-ignore
-            return eventDate.isSameOrAfter(today, 'date')
+            const eventDate = dayjs.tz(showtime, SHOWTIME_FORMAT_STORED, product.venueArrangement.venue.timezone)
+            if (eventDate.isValid()) {
+                // @ts-ignore
+                return eventDate.isSameOrAfter(today, 'date')
+            }
+            return false;
+        } catch (e: any) {
+            console.log("Threw timezone parsing exception ", product.title, e)
+            return false;
         }
-        return false;
     });
     activeVariants.sort((a, b) => {
         const priceA = a.prices[0].amount
