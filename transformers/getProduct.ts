@@ -9,12 +9,17 @@ export function productTransformer(product: Product): Product {
     const today = dayjs()
     const activeVariants = product.variants.filter((v) => {
         const showtime = getShowtime(product, v)
-        const eventDate = dayjs(showtime, SHOWTIME_FORMAT_DISPLAY)
+        console.log("checking ", product.title, showtime)
+        const eventDate = dayjs(showtime, SHOWTIME_FORMAT_STORED)
         if (eventDate.isValid()) {
+            console.log("is valid")
             // @ts-ignore
-            return eventDate.isSameOrAfter(today, 'date')
+            const  result = eventDate.isSameOrAfter(today, 'date')
+            console.log("result is ", result)
+            return result
         } else {
-            const eventDate = dayjs(showtime, SHOWTIME_FORMAT_STORED)
+            console.log("went to else..")
+            const eventDate = dayjs(showtime, SHOWTIME_FORMAT_DISPLAY)
             if (eventDate.isValid()) {
                 // @ts-ignore
                 return eventDate.isSameOrAfter(today, 'date')
