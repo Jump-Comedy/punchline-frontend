@@ -4,28 +4,22 @@ import {SHOWTIME_FORMAT_DISPLAY, SHOWTIME_FORMAT_STORED} from "../utils/date";
 import {Product} from "../models/models";
 dayjs.extend(require('dayjs/plugin/customParseFormat'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/timezone'))
 
 export function productTransformer(product: Product): Product {
-    const today = dayjs()
+    // @ts-ignore
+    const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
+    console.log("today is ", product.venueArrangement.venue.timezone, today)
     const activeVariants = product.variants.filter((v) => {
         const showtime = getShowtime(product, v)
-        console.log("checking ", product.title, showtime)
-        console.log("today is ", today)
-        const eventDate = dayjs(showtime, SHOWTIME_FORMAT_STORED)
+        // @ts-ignore
+        const eventDate = dayjs.tz(showtime, SHOWTIME_FORMAT_STORED, product.venueArrangement.venue.timezone)
+        console.log("event date is ", product.venueArrangement.venue.timezone, eventDate)
+
         if (eventDate.isValid()) {
-            console.log("is valid")
             // @ts-ignore
-            const  result = eventDate.isSameOrAfter(today, 'date')
-            console.log("result is ", result)
-            if (product.title.includes("Wolverines")) return true;
-            return result
-        } else {
-            console.log("went to else..")
-            const eventDate = dayjs(showtime, SHOWTIME_FORMAT_DISPLAY)
-            if (eventDate.isValid()) {
-                // @ts-ignore
-                return eventDate.isSameOrAfter(today, 'date')
-            }
+            return eventDate.isSameOrAfter(today, 'date')
         }
         return false;
     });
