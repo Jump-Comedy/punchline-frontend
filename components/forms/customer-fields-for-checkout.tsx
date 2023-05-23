@@ -19,6 +19,7 @@ import {useMedusa} from "../../hooks/medusa";
 import {useAppDispatch} from "../../store/store";
 import {useSelector} from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
+import {addError} from "../../store/messages-slice";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -52,7 +53,12 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             }
         }
         if (!loggedIn) {
-            await createCustomer(values, cart.id, medusa)
+            try {
+                await createCustomer(values, cart.id, medusa)
+            } catch (e: any) {
+                dispatch(addError("A customer with this email already exists. Please login."))
+                return
+            }
         }
         sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
         await showStripeForm()

@@ -22,18 +22,13 @@ export const validateCustomerCartFields = (values: CartCustomerValues) => {
 }
 
 export const createCustomer = async (values: CartCustomerValues, cartId: string, medusa: Medusa) => {
-    let newCustomer
-    try {
-        const response = await medusa.customers.create({
-            email: values.email,
-            first_name: values.firstName,
-            last_name: values.lastName,
-            password: Math.random() + ''
-        })
-        newCustomer = response.customer
-    } catch (e: any) {
-        // could not create customer
-    }
+    const response = await medusa.customers.create({
+        email: values.email,
+        first_name: values.firstName,
+        last_name: values.lastName,
+        password: Math.random() + ''
+    })
+    const newCustomer = response.customer
     if (newCustomer) {
         await medusa.carts.update(cartId, {
             customer_id:  newCustomer.id
