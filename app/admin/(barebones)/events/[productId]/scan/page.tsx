@@ -40,6 +40,9 @@ export default function Page({params}: any){
             const product = (await getProduct(params.productId)).data
             if (isProduct(product)) {
                 setProduct(product)
+                if (product.variants.length === 1) {
+                    setVariant(product.variants[0])
+                }
             }
         }
         load()
