@@ -6,7 +6,7 @@ import Image from "next/image";
 import {createAddToCartPayload, createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
 import {formatAmount, formatMoneyAmount} from "../utils/price";
 import {Cart, MoneyAmount} from "@medusajs/medusa";
-import {getItemCount, isProductInStock} from "../utils/cart";
+import {getItemCount} from "../utils/cart";
 import {consolidatedShowtimes, firstVariant} from "../utils/event-display-helpers";
 import {addLineItemToCart, selectCartState} from "../store/cart-slice";
 import {toast, ToastContainer} from "react-toastify";
@@ -28,7 +28,6 @@ import OrderConfirmation from "./order-confirmation";
 import Button from "./forms/button";
 import {FaAngleLeft, FaAngleRight, FaShoppingCart} from "react-icons/fa";
 import Script from "next/script";
-import StockIndicator from "./stock-indicator";
 
 type Selections = {
     selections: Selection[]
@@ -203,17 +202,19 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                     height={800}
                                 />
                             </div>
-                            <div className="text-2xl font-medium text-gray-900 flex flex-col gap-2">
-                                <Link href={`#`} onClick={e => {
+                            <div className="flex flex-col gap-2 pt-2">
+                                <Link className={"text-xl font-bold leading-6 text-gray-900 "} href={`#`} onClick={e => {
                                     e.preventDefault()
                                     sendGaEvent('select_item', createSelectItemPayload(product, "embedded-list", "embedded-list"))
                                     scrollToTop()
                                 }}>
                                     {product.title}
                                 </Link>
-                                {consolidatedShowtimes(product, false).map(v => (
-                                    <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
-                                ))}
+                                <div>
+                                    {consolidatedShowtimes(product, false).map(v => (
+                                        <p key={v} className="text-xs md:text-sm italic text-gray-500">{v}</p>
+                                    ))}
+                                </div>
                             </div>
                             <div className="col-span-2 flex-1 px-2 gap-4 flex flex-col">
                                 <div className="flex gap-2">
