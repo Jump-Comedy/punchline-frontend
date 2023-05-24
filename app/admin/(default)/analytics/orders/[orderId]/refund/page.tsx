@@ -1,30 +1,25 @@
-import {ReactElement, useEffect, useState} from 'react'
-import {useRouter} from 'next/router'
+"use client"
+import {useEffect, useState} from 'react'
 import {
     useLazyGetOrderQuery,
     useRefundOrderItemsMutation,
     useReturnOrderItemsMutation
-} from "../../../../../store/apiSlice";
+} from "../../../../../../../store/apiSlice";
 import {LineItem, Order} from "@medusajs/medusa";
-import AdminLayout from "../../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../../_app";
 import Head from "next/head";
-import {addError, addSuccess} from "../../../../../store/messages-slice";
-import {useAppDispatch} from "../../../../../store/store";
+import {addError, addSuccess} from "../../../../../../../store/messages-slice";
+import {useAppDispatch} from "../../../../../../../store/store";
 import Link from "next/link";
-import {formatAmount} from "../../../../../utils/price";
-import {isOrder} from "../../../../../guards/isOrder";
-import {Message} from "../../../../../components/message";
+import {formatAmount} from "../../../../../../../utils/price";
+import {isOrder} from "../../../../../../../guards/isOrder";
+import {Message} from "../../../../../../../components/message";
 
 type RefundItem = {
     item: LineItem
     quantityToRefund: number
 }
 
-const Page: NextPageWithLayout = () => {
-
-    const router = useRouter()
-    const {orderId} = router.query
+export default function Page({params}: any) {
     const [getOrder] = useLazyGetOrderQuery()
     const [order, setOrder] = useState<Order | undefined>();
     const [refundOrderItems] = useRefundOrderItemsMutation()
@@ -51,12 +46,10 @@ const Page: NextPageWithLayout = () => {
             item_id: ri.item.id,
         }} )
         try {
-            await refundOrderItems({orderId, claimItems, refundAmount}).unwrap()
-            await returnOrderItems({orderId, returnItems}).unwrap()
+            await refundOrderItems({orderId: params.orderId, claimItems, refundAmount}).unwrap()
+            await returnOrderItems({orderId: params.orderId, returnItems}).unwrap()
             setIssuingRefundIndicator(false)
-            router.push(`/admin/analytics/orders/${order?.id}`).then(() => {
-                dispatch(addSuccess("Refund successfully processed."))
-            })
+            dispatch(addSuccess("Refund successfully processed."))
         } catch (e: any) {
             setIssuingRefundIndicator(false)
             dispatch(addError(e.data.error))
@@ -79,17 +72,15 @@ const Page: NextPageWithLayout = () => {
     }, [refundItems, order])
 
     useEffect(() => {
-        if (orderId) {
-            const load = async () => {
-                const orderByCardIdResult = await getOrder(orderId as string)
-                if (isOrder(orderByCardIdResult.data)) {
-                    setOrder(orderByCardIdResult.data)
-                    setRefundItems( orderByCardIdResult.data.items.map(item => { return {item, quantityToRefund: 0} } ))
-                }
+        const load = async () => {
+            const orderByCardIdResult = await getOrder(params.orderId)
+            if (isOrder(orderByCardIdResult.data)) {
+                setOrder(orderByCardIdResult.data)
+                setRefundItems( orderByCardIdResult.data.items.map(item => { return {item, quantityToRefund: 0} } ))
             }
-            load()
         }
-    }, [orderId, getOrder])
+        load()
+    }, [getOrder])
 
     useEffect(() => {
         if (!order) return
@@ -144,14 +135,4 @@ const Page: NextPageWithLayout = () => {
         {!isRefundAllowed && <Message message={"Refunds are not supported for multi-event purchases at this time"} type={"error"}/>}
 
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Order Refund"}>
-            {page}
-        </AdminLayout>
-    )
 }
