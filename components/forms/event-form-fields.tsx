@@ -49,7 +49,6 @@ export type EventValues = {
     description?: string;
     shows: Show[]
     thumbnail: any;
-    serviceFeeValue: number
     status: string
     productCategoryId: string
     accountId: string
@@ -68,7 +67,6 @@ const emptyShow: Show = {
 export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
     const newValues = {...values}
     newValues.shows = values.shows.map(s => ( {...s, price: s.price*100} ))
-    newValues.serviceFeeValue = values.serviceFeeValue*100
     return newValues
 }
 
@@ -167,7 +165,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         name={`currencyCode`} optionDisplayField="name"
                         optionValueField="code"
                         defaultDisplay="Choose currency" options={currencies}/>
-                    <TextInput label="Service Fee per Ticket" name="serviceFeeValue" type="text" />
             <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();

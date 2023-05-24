@@ -77,7 +77,6 @@ export type User = MedusaUser &  {
 }
 
 export type Product = MedusaProduct & {
-    serviceFeeValue: number
     account: Account
     venueArrangement: VenueArrangement
     activeVariants: ProductVariant[]

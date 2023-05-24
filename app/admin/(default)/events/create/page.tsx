@@ -25,7 +25,6 @@ const initialValues: EventValues = {
     description: '',
     shows: [{headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
     thumbnail: '',
-    serviceFeeValue: 0,
     status: "draft",
     accountId: '',
     productCategoryId: '',

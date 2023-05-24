@@ -43,7 +43,6 @@ export default function Page({params}: any) {
         return {
             id: product.id,
             description: product.description as string,
-            serviceFeeValue: product.serviceFeeValue/100,
             status: product.status,
             accountId: product.account.id,
             thumbnail: product.thumbnail,
