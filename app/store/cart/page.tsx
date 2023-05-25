@@ -10,7 +10,7 @@ import {toastOptions} from "../../../utils/toast-options";
 import {createViewCartPayload, sendGaEvent} from "../../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
 import Head from "next/head";
-import {useSearchParams} from "next/navigation";
+import {useRouter, useSearchParams} from "next/navigation";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import CustomerFieldsForCheckout from "../../../components/forms/customer-fields-for-checkout";
 import CartItems from "../../../components/cart-items";
@@ -23,7 +23,7 @@ export type CartCustomerValues = {
     email: string
 }
 export default function Page() {
-
+    const router = useRouter()
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
     const cartId = searchParams.get("cartId")
     const cart = useSelector(selectCartState) as Cart;
@@ -62,6 +62,12 @@ export default function Page() {
                 toast.success('Promo code applied', toastOptions);
             }
         }
+    }
+
+    const onSuccess = (cart: Cart) => {
+        const productIds = cart.items.map(i => i.variant.product_id).join(",")
+        const variantIds = cart.items.map(i => i.variant_id).join(",")
+        router.push(`/store/order/complete/${cart.id}?pid=${productIds}&vid=${variantIds}&content_id=${productIds}|${variantIds}`)
     }
 
     const removeDiscount = async (code: string) => {
@@ -126,6 +132,7 @@ export default function Page() {
                     <div>
                         <h2 className="text-lg font-medium text-gray-900 mt-4 md:mt-0">Checkout</h2>
                         <CustomerFieldsForCheckout
+                            onSuccessCallback={() => onSuccess(structuredClone(cart))}
                             preContinueToPaymentHook={preContinueToPaymentHook}
                             customerFieldValidationHandler={customerFieldValidationHandler}
                             paymentSessionErrorHandler={paymentSessionErrorHandler} />
