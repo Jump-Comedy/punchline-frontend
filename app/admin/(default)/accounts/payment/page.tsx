@@ -89,7 +89,12 @@ export default function Page() {
             {status === 'error' && <Message message={"There was a problem setting up the account."} type={"error"}/>}
             {user.participant && !user.paymentDestination && <ComicProfileNotSetupMessage/>}
 
+            <div>
         <PageName title={"Payment Methods"}/>
+            <p>
+                This page is where you can add Stripe accounts.
+            </p>
+            </div>
 
 
         <PaymentTabs activeId={"setup-stripe"}/>
