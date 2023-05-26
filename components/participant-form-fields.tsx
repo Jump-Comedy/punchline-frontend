@@ -5,6 +5,7 @@ import * as React from "react";
 import {useRef} from "react";
 import Image from "next/image";
 import {makeSlugUrl} from "../utils/slug";
+import Link from "next/link";
 
 export type ParticipantValues = {
     picture: string
@@ -44,7 +45,7 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
                             <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
                         </div>
                         <div className={"text-gray-500 text-sm "}>
-                            <a target={"_blank"} className={"underline"} href={`${makeSlugUrl(props.values.slug)}`}>Visit your page</a> (opens in new window)
+                            <Link target={"_blank"} className={"underline"} href={`${makeSlugUrl(props.values.slug)}`}>Visit your page</Link> (opens in new window)
                         </div>
                     </div>
                     <TextInput textarea label="Profile" name="profile" type="text" className="textarea textarea-bordered h-36"/>

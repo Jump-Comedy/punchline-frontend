@@ -12,7 +12,7 @@ export default function Messages() {
                 <span>{m}</span>
             </div>
         </div>)}
-        {success && success.map( (m, i) => <Message message={m} type={"success"}/>)}
+        {success && success.map( (m, i) => <Message key={i} message={m} type={"success"}/>)}
     </>
 
 }
