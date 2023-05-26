@@ -113,5 +113,5 @@ export default function Page() {
 
                 {cashOutAmount == 0 && <p>There is nothing to cash out.</p>}
             </div></>}</Form>}
-    </Formik> : 'No products found.'}</>
+        </Formik> : <div className={"mt-6"}>You have not listed any shows yet.</div>}</>
 }

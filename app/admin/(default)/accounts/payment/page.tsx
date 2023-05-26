@@ -21,6 +21,7 @@ import {toastOptions} from "../../../../../utils/toast-options";
 import {Message} from "../../../../../components/message";
 import {PaymentTabs} from "../../../../../components/payment-tabs";
 import {PageName} from "../../../../../components/page-name";
+import ComicProfileNotSetupMessage from "../../../../../components/comic-profile-not-setup-message";
 
 const currencies = [{label: "Canadian Dollars", value: "cad"}, {label: "US Dollars", value: "usd"}]
 const countries = [{label: "Canada", value: "CA"}, {label: "USA", value: "US"}]
@@ -83,17 +84,15 @@ export default function Page() {
         <Head>
             <title>Payment Accounts</title>
         </Head>
-        <PageName title={"Payment Methods"}/>
-        <PaymentTabs activeId={"setup-stripe"}/>
-        {status === 'success' && <Message message={"Account successfully setup."} type={"success"}/>}
-        {status === 'error' && <Message message={"There was a problem setting up the account."} type={"error"}/>}
-        {user.participant && !user.paymentDestination && <div className="mt-4 mb-1 alert alert-error shadow-lg">
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <span>You have a Comic profile setup but have not set an account for tipping. You cannot collect tips until an account has been setup.</span>
-            </div>
-        </div>}
+        <div className={"flex flex-col gap-y-4"}>
+            {status === 'success' && <Message message={"Account successfully setup."} type={"success"}/>}
+            {status === 'error' && <Message message={"There was a problem setting up the account."} type={"error"}/>}
+            {user.participant && !user.paymentDestination && <ComicProfileNotSetupMessage/>}
 
+        <PageName title={"Payment Methods"}/>
+
+
+        <PaymentTabs activeId={"setup-stripe"}/>
         {user.accounts.map(account => (
             <div key={account.id} className={"grid grid-cols-1"}>
                 <div className={"text-2xl my-6"}>
@@ -163,6 +162,7 @@ export default function Page() {
 
                 </Form>)}</Formik>
             </div>
+        </div>
         </div>
     </>
 }

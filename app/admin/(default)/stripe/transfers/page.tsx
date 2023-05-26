@@ -67,7 +67,7 @@ export default function Page() {
                                  paginate({offset}, {paymentDestinationId: e.target.value})
                              }}
                              optionValueField="id" defaultDisplay="Select an Account"
-                             options={paymentAccountOptions}/></Form>}</Formik> : <div>No payment accounts setup.</div>}
+                             options={paymentAccountOptions}/></Form>}</Formik> : <div className={"mt-6"}>All payments made to you will be listed here.</div>}
             </div>
         </div>
         {result.isLoading && <BeatLoader color="#c41141"/>}
