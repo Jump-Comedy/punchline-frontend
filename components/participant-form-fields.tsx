@@ -16,6 +16,7 @@ export type ParticipantValues = {
     twitterProfile: string
     tiktokProfile: string
     slug: string
+    email: string
 }
 type ParticipantFormFieldsProps = {
     onSubmit: (a: ParticipantValues) => void
@@ -40,19 +41,20 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
 
             </div>
 
-                    <TextInput label="Name" name="name" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <TextInput label="Name" name="name" type="text"/>
+                    {!props.values.id && <TextInput label="Email" name="email" type="text"/>}
                     <div className={"flex gap-x-6 items-end"}>
                         <div>
-                            <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text" className="input input-bordered w-full max-w-xs"/>
+                            <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text"/>
                         </div>
                         <div className={"text-gray-500 text-sm "}>
                             <Link target={"_blank"} className={"underline"} href={`${makeSlugUrl(props.values.slug)}`}>Visit your page</Link> (opens in new window)
                         </div>
                     </div>
                     <TextInput textarea label="Profile" name="profile" type="text" className="textarea textarea-bordered h-36"/>
-                    <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text" className="input input-bordered w-full max-w-xs"/>
-                    <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text" className="input input-bordered w-full max-w-xs"/>
-                    <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text" className="input input-bordered w-full max-w-xs"/>
+                    <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text"/>
+                    <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text"/>
+                    <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text"/>
                     <button className="btn btn-active" type="submit">{submitButtonText}</button>
             </div>
             </Form>}
