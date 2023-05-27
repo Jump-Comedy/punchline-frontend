@@ -8,7 +8,7 @@ import {makeSlugUrl} from "../utils/slug";
 import Link from "next/link";
 
 export type ParticipantValues = {
-    id: string
+    id?: string
     picture: string
     name: string
     profile: string
