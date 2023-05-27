@@ -74,6 +74,7 @@ export default function Page() {
                     <TableColumn heading={true}>Analytics</TableColumn>
                     <TableColumn heading={true}>Clone</TableColumn>
                     <TableColumn heading={true}>Send Email</TableColumn>
+                    <TableColumn heading={true}>Claims</TableColumn>
                     <TableColumn heading={true}>Scan Tickets</TableColumn>
                     <TableColumn heading={true}>Delete</TableColumn>
                 </tr>
@@ -125,7 +126,7 @@ export default function Page() {
                         <TableLink href={`/admin/email/by-product?productId=${p.id}`}>Send Email</TableLink>
                     </TableColumn>
                     <TableColumn>
-                        <TableLink href={`/admin/events/${p.id}/draft-orders`}>Draft Orders</TableLink>
+                        <TableLink href={`/admin/events/${p.id}/draft-orders`}>Claims</TableLink>
                     </TableColumn>
                     <TableColumn>
                         <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
