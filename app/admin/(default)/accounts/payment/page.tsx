@@ -38,6 +38,7 @@ export default function Page() {
     const [markAsTippingPaymentDestination] = useMarkAsTippingPaymentDestinationMutation()
     const [enablePaymentDestination] = useEnablePaymentDestinationMutation()
     const [render, setRender] = useState(0)
+    const [redirectingToStripe, setRedirectingToStripe] = useState(false)
 
     useEffect(() => {
         const load = async () => {
@@ -71,6 +72,7 @@ export default function Page() {
         }
     }
     const addStripeAccount = async (values: CreateAccountValues, accountId: string) => {
+        setRedirectingToStripe(true)
         const accountLinks = await getAccountLinksNew({...values, accountId}).unwrap()
         router.push(accountLinks.url)
     }
@@ -160,7 +162,7 @@ export default function Page() {
                     </div>
                 </div>
                 <div className="modal-action">
-                    <button type={"button"} onClick={() => addStripeAccount(props.values, accountId)} className={"btn btn-primary"}>Add</button>
+                    <button type={"button"} onClick={() => addStripeAccount(props.values, accountId)} className={`btn btn-primary`}>{redirectingToStripe ? 'Redirecting to Stripe...' : 'Add'}</button>
 
                     <label htmlFor="my-modal" onClick={() => setAccountId("")} className="btn btn-ghost">Close</label>
                 </div>
