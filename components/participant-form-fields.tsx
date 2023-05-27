@@ -16,7 +16,7 @@ export type ParticipantValues = {
     twitterProfile: string
     tiktokProfile: string
     slug: string
-    email: string
+    email?: string
 }
 type ParticipantFormFieldsProps = {
     onSubmit: (a: ParticipantValues) => void
