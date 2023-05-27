@@ -237,3 +237,14 @@ export type ProductsByRegion = {
 export interface AnalyticsCode {
     analyticsCode: string
 }
+
+export type DraftOrderInvite = {
+    id: string
+    code: string
+    draftOrderInviteVariants: DraftOrderInviteVariant[]
+    maxTicketsPerShowPerEmail: number
+}
+
+type DraftOrderInviteVariant = {
+    variant: ProductVariant
+}

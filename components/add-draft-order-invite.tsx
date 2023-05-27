@@ -1,0 +1,52 @@
+import {Form, Formik} from "formik";
+import {CheckboxInput} from "./forms/checkbox-input";
+import {getVariantShowtimeOnly} from "./variant-info";
+import {TextInput} from "./forms/text-input";
+import Button from "./forms/button";
+import * as React from "react";
+import {useState} from "react";
+import {CreateLinkValues} from "../app/admin/(default)/events/[productId]/draft-orders/page";
+import {Product} from "../models/models";
+import {useCreateDraftOrderInviteMutation} from "../store/apiSlice";
+import {toast} from "react-toastify";
+import {toastOptions} from "../utils/toast-options";
+
+export default function AddDraftOrderInvite({product, onClose, onComplete}: {product: Product, onClose: () => void, onComplete: () => void}) {
+    const [createDraftOrderInvite] = useCreateDraftOrderInviteMutation();
+
+
+    const createLink = async (values: CreateLinkValues) => {
+        try {
+            await createDraftOrderInvite(values).unwrap();
+            toast.success("Link created successfully", toastOptions)
+            onComplete()
+            onClose()
+        } catch (e: any) {
+            toast.warning("Could not create invite.", toastOptions)
+        }
+    }
+
+    const [initialValues, setInitialValues] = useState<CreateLinkValues>({
+        maxTicketsPerShowPerEmail: 4,
+        variantIds: [],
+    })
+
+    if (!product) return <div>Loading...</div>
+    return <div className="modal-box"><Formik initialValues={initialValues} onSubmit={createLink}>{props =>
+        <Form>
+            <div className="flex flex-col gap-x-6 gap-y-4 max-w-xs">
+                <div className={"flex flex-col"}>
+                    <div className={"block text-sm font-medium leading-6 text-gray-900"}>Which showtimes should this apply to?</div>
+                    <div>{product.variants.map((v) =>
+                        <CheckboxInput value={v.id} label={getVariantShowtimeOnly(v)} key={v.id} name={`variantIds`} />
+                    )}</div>
+                </div>
+                <TextInput label={"Maximum Tickets per Showtime per Email"} name={"maxTicketsPerShowPerEmail"}/>
+                <div className="modal-action">
+                    <Button onClick={() => onClose()}>Cancel</Button>
+                    <Button type={"submit"}>Create Link</Button>
+                </div>
+            </div>
+        </Form>}
+    </Formik></div>
+}

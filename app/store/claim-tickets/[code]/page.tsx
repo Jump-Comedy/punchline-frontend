@@ -63,7 +63,6 @@ export default function Page({params}: any) {
                     regionId: localStorage.getItem("regionId"), quantity: 0, variantId: '', code: params.code}
                 }
                 onSubmit={async (values: any) => {
-                    console.log("valus ", values)
                     if (await validateCustomerFields(values)) {
                         try {
                             await createDraftOrder({
@@ -80,6 +79,7 @@ export default function Page({params}: any) {
                         }
                     }
         }}>{props => <Form>
+            <div className={"flex flex-col gap-y-8 max-w-2xl"}>
             <CustomerPersonalInfoFields loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
@@ -105,7 +105,7 @@ export default function Page({params}: any) {
           but preserve the same layout if the text wraps without making the image jump around.
         */}
                     <div className="pt-1.5">
-                        <h1 className="text-2xl font-bold text-gray-900">{v.product.title}</h1>
+                        <h1 className="text-xl font-bold text-gray-900">{v.product.title}</h1>
                         <p className="text-sm font-medium text-gray-500">
                             <span className="text-gray-900">
                                 {toShowtimeShort(v.options[0].value)}
@@ -114,7 +114,7 @@ export default function Page({params}: any) {
                     </div>
                 </div>
                 <div className="mt-6 flex flex-col-reverse justify-stretch space-y-4 space-y-reverse sm:flex-row-reverse sm:justify-end sm:space-x-reverse sm:space-y-0 sm:space-x-3 md:mt-0 md:flex-row md:space-x-3">
-                    <TextInput name={"_quantity"}/>
+                    <div className={"w-16"}><TextInput name={`_quantity[${idx}]`}/></div>
                     <Button onClick={() => {
                         props.setFieldValue("quantity", props.values._quantity[idx])
                         props.values.variantId = v.id
@@ -123,8 +123,7 @@ export default function Page({params}: any) {
                 </div>
             </div>
         </div>)}
-        </Form>}</Formik>
-
+            </div></Form>}</Formik>
     </>
 }
 
