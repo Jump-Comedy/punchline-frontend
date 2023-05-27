@@ -125,6 +125,9 @@ export default function Page() {
                         <TableLink href={`/admin/email/by-product?productId=${p.id}`}>Send Email</TableLink>
                     </TableColumn>
                     <TableColumn>
+                        <TableLink href={`/admin/events/${p.id}/draft-orders`}>Draft Orders</TableLink>
+                    </TableColumn>
+                    <TableColumn>
                         <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
                     </TableColumn>
                     <TableColumn>
