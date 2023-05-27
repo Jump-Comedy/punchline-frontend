@@ -83,7 +83,7 @@ export default function Page({params}: any) {
             <CustomerPersonalInfoFields loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
-        {variants.map((v, idx) => <div className={"flex gap-8"}>
+        {variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>
 
 
             <div className="md:flex md:items-center md:justify-between md:space-x-5">
