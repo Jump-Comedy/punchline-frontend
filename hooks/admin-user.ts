@@ -28,6 +28,7 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
     const [picture, setPicture] = useState<string | undefined>()
     const [email, setEmail] = useState<string>()
     const [roles, setRoles] = useState<string[]>([])
+    const [permissions, setPermissions] = useState<string[]>([])
     const [getAdminUser] = useLazyGetAdminUserQuery()
     const dispatch = useAppDispatch();
     const router = useRouter()
@@ -64,10 +65,18 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         if (profile[rolesNamespace]) {
             setRoles(profile[rolesNamespace])
         }
+
+        const permissionsNamespace = "permissions"
+        const access = adminUser.metadata?.access as any
+        if (access && access[permissionsNamespace]) {
+            setPermissions(access[permissionsNamespace])
+        }
+
         setPicture(picture)
     }
 
-    const hasRole = (role: string | string[]) => {
+    const hasRole = (role: string | string[] | undefined) => {
+        if (!role) return false
         if (Array.isArray(role)) {
             return role.some(r => roles.includes(r))
         } else {
@@ -75,5 +84,14 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         }
     }
 
-    return {loggedIn, apiToken, email, picture, hasRole}
+    const hasPermission = (permission: string | string[] | undefined) => {
+        if (!permission) return false
+        if (Array.isArray(permission)) {
+            return permission.some(p => permissions.includes(p))
+        } else {
+            return permissions.includes(permission)
+        }
+    }
+
+    return {loggedIn, apiToken, email, picture, hasRole, hasPermission}
 }

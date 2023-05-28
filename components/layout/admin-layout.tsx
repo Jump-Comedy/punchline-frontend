@@ -20,7 +20,8 @@ type NavItem = {
     href: string
     icon: any
     current: boolean
-    roles: string[]
+    roles?: string[]
+    permissions?: string[]
 }
 
 type AdminLayoutProps = {
@@ -32,14 +33,14 @@ const nav: NavItem[] = [
     { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, roles: [ROLE_CLUB_MANAGER, ROLE_ADMIN] },
+    { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, permissions: ["manage:venues"] },
     { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Old Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Categories', href: '/admin/product-categories/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
+    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, permissions: ["manage:cities"] },
     { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
 
@@ -49,13 +50,13 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
     const [navigation, setNavigation] = useState<NavItem[]>([])
-    const {loggedIn, hasRole} = useAdminUser()
+    const {loggedIn, hasRole, hasPermission} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
 
     useEffect(() => {
         if (!loggedIn) return;
         setNavigation(() => {
-            return nav.filter(item => hasRole(item.roles))
+            return nav.filter(item => hasRole(item.roles) || hasPermission(item.permissions))
         })
     }, [loggedIn])
 
