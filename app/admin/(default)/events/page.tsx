@@ -74,7 +74,7 @@ export default function Page() {
                     <TableColumn heading={true}>Analytics</TableColumn>
                     <TableColumn heading={true}>Clone</TableColumn>
                     <TableColumn heading={true}>Send Email</TableColumn>
-                    <TableColumn heading={true}>Claims</TableColumn>
+                    <TableColumn heading={true}>Purchase Invites</TableColumn>
                     <TableColumn heading={true}>Scan Tickets</TableColumn>
                     <TableColumn heading={true}>Delete</TableColumn>
                 </tr>

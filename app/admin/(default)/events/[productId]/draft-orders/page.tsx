@@ -70,7 +70,7 @@ export default function Page({params}: any) {
                 </tr>
             ))}
             </tbody>
-        </TableWrapper> : <p className={"p-6"}>No promo codes exists.</p>}
+        </TableWrapper> : <p className={"p-6"}>No purchase invites exist.</p>}
 
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
             <AddDraftOrderInvite onComplete={() => refetch()} onClose={() => setShowAddModal(false)} product={product}/>
