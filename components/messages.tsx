@@ -6,7 +6,7 @@ export default function Messages() {
     const errors = useSelector(selectErrors);
     const success = useSelector(selectSuccess)
     return <div className={"flex flex-col gap-y-2 mx-4 my-2"}>
-        {errors && errors.map( (m, i) => <Message key={i} message={m} type={"error"}/>)})
+        {errors && errors.map( (m, i) => <Message key={i} message={m} type={"error"}/>)}
         {success && success.map( (m, i) => <Message key={i} message={m} type={"success"}/>)}
     </div>
 
