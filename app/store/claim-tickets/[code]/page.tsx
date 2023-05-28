@@ -13,9 +13,8 @@ import CustomerPersonalInfoFields from "../../../../components/customer-personal
 import useCustomerInfoValues from "../../../../hooks/customer-info-values";
 import {usePathname} from "next/navigation";
 import {validateCustomerCartFields} from "../../../../utils/cart";
-import {addError, addSuccess} from "../../../../store/messages-slice";
+import {addError, addSuccess, clearMessages} from "../../../../store/messages-slice";
 import {CartCustomerValues} from "../../cart/page";
-import {useMedusa} from "../../../../hooks/medusa";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {useAppDispatch} from "../../../../store/store";
 import Image from 'next/image'
@@ -32,7 +31,6 @@ export type CreateDraftOrderValues = {
 export default function Page({params}: any) {
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
     const pathname = usePathname()
-    const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
     const {data: variants = [], isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
@@ -78,6 +76,7 @@ export default function Page({params}: any) {
                     regionId: localStorage.getItem("regionId"), quantity: 0, variantId: '', code: params.code}
                 }
                 onSubmit={async (values: any) => {
+                    dispatch(clearMessages())
                     const customer = await validateCustomerFields(values)
                     if (customer) {
                         try {
@@ -90,8 +89,7 @@ export default function Page({params}: any) {
                             }).unwrap()
                             dispatch(addSuccess("Your tickets have been claimed and emailed to you."))
                         } catch (e: any) {
-                            console.log(e)
-                            dispatch(addError("Problem claiming tickets"))
+                            dispatch(addError(e.data.error))
                         }
                     }
         }}>{props => <Form>
