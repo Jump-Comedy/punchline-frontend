@@ -29,16 +29,14 @@ export const createCustomer = async (values: CartCustomerValues, cartId: string,
         password: Math.random() + ''
     })
     const newCustomer = response.customer
-    if (cartId) {
-        if (newCustomer) {
-            await medusa.carts.update(cartId, {
-                customer_id: newCustomer.id
-            })
-        } else {
-            await medusa.carts.update(cartId, {
-                email: values.email
-            })
-        }
+    if (newCustomer) {
+        await medusa.carts.update(cartId, {
+            customer_id:  newCustomer.id
+        })
+    } else {
+        await medusa.carts.update(cartId, {
+            email: values.email
+        })
     }
 }
 

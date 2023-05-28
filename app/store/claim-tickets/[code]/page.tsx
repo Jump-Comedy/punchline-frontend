@@ -1,6 +1,10 @@
 "use client"
 import {PageName} from "../../../../components/page-name";
-import {useCreateDraftOrderMutation, useGetDraftOrderInviteVariantsQuery} from "../../../../store/apiSlice";
+import {
+    useCreateCustomerMutation,
+    useCreateDraftOrderMutation,
+    useGetDraftOrderInviteVariantsQuery
+} from "../../../../store/apiSlice";
 import {toShowtimeShort} from "../../../../utils/date";
 import {TextInput} from "../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
@@ -8,7 +12,7 @@ import Button from "../../../../components/forms/button";
 import CustomerPersonalInfoFields from "../../../../components/customer-personal-info-fields";
 import useCustomerInfoValues from "../../../../hooks/customer-info-values";
 import {usePathname} from "next/navigation";
-import {createCustomer, validateCustomerCartFields} from "../../../../utils/cart";
+import {validateCustomerCartFields} from "../../../../utils/cart";
 import {addError, addSuccess} from "../../../../store/messages-slice";
 import {CartCustomerValues} from "../../cart/page";
 import {useMedusa} from "../../../../hooks/medusa";
@@ -32,6 +36,7 @@ export default function Page({params}: any) {
     const dispatch = useAppDispatch()
     const {data: variants = [], isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
+    const [createCustomer] = useCreateCustomerMutation()
 
     const validateCustomerFields = async (values: CartCustomerValues) => {
         try {
@@ -43,8 +48,18 @@ export default function Page({params}: any) {
         }
         if (!loggedIn) {
             try {
-                await createCustomer(values, "", medusa)
+                await createCustomer({
+                    email: values.email,
+                    first_name: values.firstName,
+                    last_name: values.lastName,
+                    password: Math.random() + ''
+                }).unwrap()
+                return true;
             } catch (e: any) {
+                if (e.data.type === "duplicate_error") {
+                    // duplicate, that's ok, we're just making sure there's an account
+                    return true
+                }
                 dispatch(addError("A customer with this email already exists. Please login."))
                 scrollToTop()
                 return false
@@ -63,10 +78,11 @@ export default function Page({params}: any) {
                     regionId: localStorage.getItem("regionId"), quantity: 0, variantId: '', code: params.code}
                 }
                 onSubmit={async (values: any) => {
-                    if (await validateCustomerFields(values)) {
+                    const customer = await validateCustomerFields(values)
+                    if (customer) {
                         try {
                             await createDraftOrder({
-                                email: customerInfoInitialValues.email,
+                                email: values.email,
                                 variantId: values.variantId,
                                 code: params.code,
                                 quantity: values.quantity,
