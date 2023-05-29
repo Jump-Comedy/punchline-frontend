@@ -80,7 +80,7 @@ export default function Page({params}: any){
                             progress: undefined,
 
                         });
-                } else if (fromScanner && ticketAndStatus.status === "already-checked") {
+                } else if (fromScanner && ticketAndStatus.status === "already-checked" ||  ticketAndStatus.status === "refunded") {
                     toast(<div className={"flex flex-col place-content-center h-screen w-screen items-center bg-yellow-600 text-center"}>
                             <FaExclamation className={"text-9xl text-white"}/>
                         </div>,
