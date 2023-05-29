@@ -15,9 +15,10 @@ export default function Page({params}: any) {
                 <TableColumn>Event</TableColumn>
                 <TableColumn>Orders Placed</TableColumn>
                 <TableColumn>Tickets Sold</TableColumn>
-                <TableColumn>Sales (excl. discounts and tax)</TableColumn>
+                <TableColumn>Total Sales <br/>(excl. discounts, refunds, tax)</TableColumn>
                 <TableColumn>Discounts</TableColumn>
-                <TableColumn>Net Sales</TableColumn>
+                <TableColumn>Refunds <br/>(incl. tax refunded)</TableColumn>
+                <TableColumn>Net Sales <br/>(excl. refunds)</TableColumn>
                 <TableColumn>Tax Collected</TableColumn>
             </tr>
             </thead>
@@ -28,6 +29,7 @@ export default function Page({params}: any) {
                 <TableColumn>{item.quantity}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.amount)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.discounts)}</TableColumn>
+                <TableColumn>{formatAmount(item.currency, item.refunds)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.net)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.tax)}</TableColumn>
             </tr>)}
