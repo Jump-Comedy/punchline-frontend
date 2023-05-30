@@ -15,7 +15,7 @@ import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
 import {CreateAccountValues} from "../../../../../components/resume-stripe-payment-account-button";
 import {ReadonlyURLSearchParams, useRouter, useSearchParams} from "next/navigation";
-import {FaCheckCircle, FaSkullCrossbones} from "react-icons/fa";
+import {FaCheckCircle, FaExclamation} from "react-icons/fa";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {Message} from "../../../../../components/message";
@@ -111,7 +111,7 @@ export default function Page() {
                         <div className="card-body">
                             <h2 className="card-title">
 
-                                {isPaymentDestinationSetup(pd) ? <FaCheckCircle className={"text-green-700 text-4xl"}/> : <FaSkullCrossbones  className={"text-red-700 text-4xl"}/>}
+                                {isPaymentDestinationSetup(pd) ? <FaCheckCircle className={"text-green-700 text-4xl"}/> : <FaExclamation  className={"text-yellow-500 text-4xl"}/>}
                                 {pd.name} <div className={"badge uppercase"}>{pd.currency}</div>
                             </h2>
                             <div className={"gap-2"}>
