@@ -68,7 +68,7 @@ export default function Page({params}: any) {
     useEffect(() => {
         const totals = refundItems.map(ri => Math.min(ri.item.refundable ? ri.item.refundable : 0, ri.item.unit_price * ri.quantityToRefund + unitTax(ri.item, order as Order) * ri.quantityToRefund))
         const sum = totals.reduce((partialSum, a) => partialSum + a, 0);
-        setRefundAmount(sum)
+        setRefundAmount(Math.ceil(sum))
     }, [refundItems, order])
 
     useEffect(() => {
