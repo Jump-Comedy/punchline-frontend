@@ -11,7 +11,7 @@ export function RecentTips({participantUser}: RecentTipsProps) {
         return <></>
     } else {
         return <div>
-            <h3 className={"mt-2 mb-2 text-xl"}>Recent Supporters</h3>
+            <h3 className={"mt-2 mb-2 text-black text-2xl"}>Recent Supporters</h3>
             {participantUser.user.tips.slice(0, showRecentTipCount).map((t, i) => <SingleTip key={i} tip={t}/>)}
         </div>
     }
