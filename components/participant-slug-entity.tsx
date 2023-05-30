@@ -23,7 +23,7 @@ export default function ParticipantSlugEntity({participant, productsByRegion}: P
         </div>
         {isParticipant(participant) && <div className={"grow"}><ParticipantInfo participant={participant} /></div>}
     </div>
-        <h3 className="text-3xl font-bold">{participant.name}'s Shows</h3>
+        <h3 className="text-3xl font-bold">{participant.name}&apos;s Shows</h3>
         <div className={"mt-8"}>
             <EventListWithTabs id={"comic-event-list"} name={`${participant.name} Event List`} productsByRegion={productsByRegion}/>
         </div>
