@@ -18,6 +18,8 @@ import {Formik} from "formik";
 import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
 import TicketListGrouped from "../../../../../../components/ticket-list-grouped";
 import TicketListUngrouped from "../../../../../../components/ticket-list-ungrouped";
+import {EventTabs} from "../../../../../../components/event-tabs";
+import {PageName} from "../../../../../../components/page-name";
 
 function getTotalTicketsSold(tickets: Ticket[]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -72,6 +74,9 @@ const Page: NextPageWithLayout = ({params}: any) => {
                 <li>View Tickets for {product.title}</li>
             </ul>
         </div>
+        <PageName title={"Event Tickets"}/>
+        <EventTabs activeId={"tickets"} productId={params.productId}/>
+
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">
                 <Formik initialValues={{}} onSubmit={e => console.log("s")}>

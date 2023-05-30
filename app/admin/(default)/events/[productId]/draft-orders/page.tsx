@@ -13,6 +13,8 @@ import AddDraftOrderInvite from "../../../../../../components/add-draft-order-in
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
+import {EventTabs} from "../../../../../../components/event-tabs";
+import Link from "next/link";
 
 export type CreateLinkValues = {
     maxTicketsPerShowPerEmail: number
@@ -40,7 +42,14 @@ export default function Page({params}: any) {
 
     return <div>
         <ToastContainer/>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/events"}>Manage Events</Link></li>
+                <li>Purchase Invites</li>
+            </ul>
+        </div>
         <PageName title={`Create Purchase Invites for ${product.title}`}/>
+        <EventTabs activeId={"draft-orders"} productId={params.productId}/>
 
         <TableActionHeader title={"Invites"}
                            description={"List of invites created for this event."}

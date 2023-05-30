@@ -15,6 +15,8 @@ import Link from "next/link";
 import {formatDate} from "../../../../../../utils/date";
 import dayjs from "dayjs";
 import {validateImage} from "../../../../../../utils/validate-image";
+import {EventTabs} from "../../../../../../components/event-tabs";
+import {PageName} from "../../../../../../components/page-name";
 
 export default function Page({params}: any) {
     const [updateEvent] = useUpdateEventMutation();
@@ -88,5 +90,7 @@ export default function Page({params}: any) {
                 <li>Edit {initialValues.title}</li>
             </ul>
         </div>
+        <PageName title={"Edit Event"}/>
+        <EventTabs activeId={"edit"} productId={params.productId}/>
         <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></div>
 }

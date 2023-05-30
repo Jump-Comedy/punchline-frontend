@@ -20,6 +20,8 @@ import TableActionHeader from "../../../../../../components/tables/table-action-
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import TableLink from "../../../../../../components/tables/table-link";
+import {EventTabs} from "../../../../../../components/event-tabs";
+import {PageName} from "../../../../../../components/page-name";
 
 export default function Page ({params}: any) {
     const [product, setProduct] = useState<Product>()
@@ -83,6 +85,8 @@ export default function Page ({params}: any) {
                 <li>Promo Codes for {product?.title}</li>
             </ul>
         </div>
+        <PageName title={"Promo Codes"}/>
+        <EventTabs activeId={"discounts"} productId={params.productId}/>
         <TableActionHeader linkText={"Create Promo Code"}
                            title={"Promo Codes"}
                            onClick={(e: any) => setShowAddModal(true)}

@@ -14,6 +14,8 @@ import TableColumn from "../../../../../../components/tables/table-column";
 import TableLink from "../../../../../../components/tables/table-link";
 import {TextInput} from "../../../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
+import {EventTabs} from "../../../../../../components/event-tabs";
+import {PageName} from "../../../../../../components/page-name";
 
 
 const itemsInfo = (order: Order) => {
@@ -52,6 +54,9 @@ export default function Page({params}: any) {
                 <li>Event Orders</li>
             </ul>
         </div>
+        <PageName title={"Event Orders"}/>
+        <EventTabs activeId={"orders"} productId={params.productId}/>
+
         Public Sales Link:
         <Formik initialValues={{
             url: `${window.location.protocol}//${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`

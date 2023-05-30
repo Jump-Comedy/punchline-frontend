@@ -15,7 +15,7 @@ export type Tab = {
 
 export default function Tabs({tabs}: TabsProps) {
     const router = useRouter()
-    return <div>
+    return <div className={"mb-6"}>
         <div className="sm:hidden">
             <label htmlFor="tabs" className="sr-only">
                 Select a tab
