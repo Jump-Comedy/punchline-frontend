@@ -4,7 +4,7 @@ import LinkButton from "./forms/link-button";
 
 const QRCode = require('qrcode')
 
-export default function QrCode({data}: {data: string}) {
+export default function QrCode({data, fileNameWithoutExtension}: {data: string, fileNameWithoutExtension: string}) {
     const qrcodeRef = useRef<any>(null)
     const downloadLinkRef = useRef<any>(null)
 
@@ -13,12 +13,12 @@ export default function QrCode({data}: {data: string}) {
         QRCode.toCanvas(qrcodeRef.current, data, {width: 400}, function (error: any) {
             if (error) console.error(error)
         })
-    }, [data])
+    }, [data, fileNameWithoutExtension])
 
     const download = (e: any) => {
         e.preventDefault()
         const link = downloadLinkRef.current;
-        link.setAttribute('download', 'qrcode.png');
+        link.setAttribute('download', `${fileNameWithoutExtension}.png`);
         link.setAttribute('href', qrcodeRef.current.toDataURL("image/png").replace("image/png", "image/octet-stream"));
         link.click();
     }

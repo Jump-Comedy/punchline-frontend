@@ -62,7 +62,7 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
                                    className="file-input file-input-bordered w-full max-w-xs"/>
 
                     </div>
-                    <QrCode data={makeSlugUrl(props.values.slug)}/>
+                    <QrCode fileNameWithoutExtension={`${props.values.slug}-qrcode`} data={makeSlugUrl(props.values.slug)}/>
                 </div>
             </div>
         </Form>}
