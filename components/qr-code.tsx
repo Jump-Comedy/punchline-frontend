@@ -1,0 +1,32 @@
+import * as React from "react";
+import {useEffect, useRef} from "react";
+import LinkButton from "./forms/link-button";
+
+const QRCode = require('qrcode')
+
+export default function QrCode({data}: {data: string}) {
+    const qrcodeRef = useRef<any>(null)
+    const downloadLinkRef = useRef<any>(null)
+
+    useEffect(() => {
+        if (!qrcodeRef) return
+        QRCode.toCanvas(qrcodeRef.current, data, {width: 400}, function (error: any) {
+            if (error) console.error(error)
+        })
+    }, [data])
+
+    const download = (e: any) => {
+        e.preventDefault()
+        const link = downloadLinkRef.current;
+        link.setAttribute('download', 'qrcode.png');
+        link.setAttribute('href', qrcodeRef.current.toDataURL("image/png").replace("image/png", "image/octet-stream"));
+        link.click();
+    }
+
+    return <div className={"grid grid-cols-1 content-center"}>
+        <div className={"text-center m-auto"}><canvas ref={qrcodeRef} width={400} height={400}/></div>
+        <div className={"text-gray-500 m-auto"}><LinkButton href={"#"} onClick={download}>Download QR Code for Your Page</LinkButton>        <a ref={downloadLinkRef}></a>
+        </div>
+
+    </div>
+}
