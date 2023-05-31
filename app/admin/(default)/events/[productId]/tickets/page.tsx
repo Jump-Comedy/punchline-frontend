@@ -20,6 +20,7 @@ import TicketListGrouped from "../../../../../../components/ticket-list-grouped"
 import TicketListUngrouped from "../../../../../../components/ticket-list-ungrouped";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import {PageName} from "../../../../../../components/page-name";
+import TableWrapper from "../../../../../../components/tables/table-wrapper";
 
 function getTotalTicketsSold(tickets: Ticket[]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -100,27 +101,42 @@ const Page: NextPageWithLayout = ({params}: any) => {
                 </dl>
             </div>
 
-                {tickets.map( (t: any) => (<div key={t[0]}>
-                        {t[0] !== "ungrouped" && <div>
-                            {getSummaryInfo(t[1]).numOrders > 1 && <div>
-                                <div className="rounded-md bg-yellow-50 p-4">
-                                    <div className="flex">
-                                        <div className="ml-3">
-                                            <h3 className="text-sm font-medium text-yellow-800">Multi-Order Group</h3>
-                                            <div className="mt-2 text-sm text-yellow-700">
-                                                <p>
-                                                    {getSummaryInfo(t[1]).numTickets} tickets in {getSummaryInfo(t[1]).numOrders} orders.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>}
-                        </div>}
-                        <div className={"mb-6 border-b-2"}>
+            <TableWrapper skipPadding={true}>
+                {showUngrouped ?         <thead className="bg-gray-200">
+                <tr>
+                    <th className={"text-left p-1 text-xs"}>Ticket</th>
+                    <th className={"text-left p-1 text-xs"}>Order</th>
+                    <th className={"text-left p-1 text-xs"}>Customer</th>
+                </tr>
+                </thead>
+
+                    : <thead className="bg-gray-200">
+                    <tr>
+                        <th className={"text-left p-1 text-xs"}># Tickets</th>
+                        <th className={"text-left p-1 text-xs"}>Order</th>
+                        <th className={"text-left p-1 text-xs"}>Customer</th>
+                    </tr>
+                    </thead>
+
+
+                }
+
+                <tbody className="divide-y divide-gray-200 bg-white">
+                {tickets.map( (t: any) => (<React.Fragment key={t[0]}>
+
+                    {t[0] !== "ungrouped" && <>
+                        {getSummaryInfo(t[1]).numOrders > 1 &&
+                                            <tr>
+
+                                                <td className={"bg-yellow-400 p-1 text-xs"} colSpan={3}>Multi-Order Group: {getSummaryInfo(t[1]).numTickets} tickets in {getSummaryInfo(t[1]).numOrders} orders.</td>
+                                            </tr>
+                    }
+                    </>}
+
                             {showUngrouped ? <TicketListUngrouped items={t[1]}/> : <TicketListGrouped items={t[1]}/>}
-                        </div>
-                </div>))}
+                </React.Fragment>))}
+                </tbody>
+            </TableWrapper>
 
         </div>}
 
