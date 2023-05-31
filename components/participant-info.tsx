@@ -8,7 +8,7 @@ export function ParticipantInfo({participant}: ParticipantProps) {
     return <div className={"flex flex-wrap flex-col"}>
         <div className="avatar">
             <div className="rounded">
-                <Image height={300} width={300} alt={participant.name} src={participant.picture} className="max-w-xl xs:w-full rounded-lg shadow-2xl"/>
+                <Image height={500} width={500} alt={participant.name} src={participant.picture} className="w-full max-w-xl xs:w-full rounded-lg shadow-2xl"/>
             </div>
         </div>
 
