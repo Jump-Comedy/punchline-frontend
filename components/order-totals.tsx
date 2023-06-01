@@ -29,5 +29,9 @@ export default function OrderTotals({order}: OrderTotalsProps) {
             <dt className="font-medium text-gray-900">Total</dt>
             <dd className="text-gray-900">{formatRegionAmount(order.region, order.total)}</dd>
         </div>
+        {order.refunded_total !== 0 && <div className="flex justify-between">
+            <dt className="font-medium text-gray-900">Refunds</dt>
+            <dd className="text-gray-700">-{formatRegionAmount(order.region, order.refunded_total)}</dd>
+        </div>}
     </dl>
 }
