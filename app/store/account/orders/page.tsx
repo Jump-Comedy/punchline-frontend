@@ -10,6 +10,7 @@ import ReactPaginate from "react-paginate";
 import {formatDate} from "../../../../utils/date";
 import {formatAmount} from "../../../../utils/price";
 import Link from "next/link";
+import LinkButton from "../../../../components/forms/link-button";
 
 export default function Page() {
 
@@ -46,7 +47,7 @@ export default function Page() {
                     <td><Link className={"btn btn-link"} href={`/store/account/orders/${item.id}`}>{item.display_id}</Link></td>
                     <td>{formatDate(item.created_at)}</td>
                     <td>{formatAmount(item.currency_code, item.total)}</td>
-                    <td><Link href={`/store/account/orders/${item.id}/refund`}>Request Refund</Link></td>
+                    <td><LinkButton href={`/store/account/orders/${item.id}/refund`}>Request Refund</LinkButton></td>
                 </tr>)}
                 </tbody>
             </table>

@@ -12,7 +12,7 @@ import {addError, addSuccess, clearMessages} from "../../../../../../store/messa
 
 export default function Page({params}: any) {
 
-    const {data: order} = useGetOrderDetailQuery(params.orderId)
+    const {data: order, refetch} = useGetOrderDetailQuery(params.orderId)
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
 
@@ -23,12 +23,12 @@ export default function Page({params}: any) {
             dispatch(clearMessages())
             const quantity = values.quantity[values.submittingIndex]
             const itemId = values.itemId[values.submittingIndex]
-            console.log("hi ", quantity, itemId)
             try {
                 await medusa.returns.create({
                     order_id: order.id,
                     items: [{quantity: parseInt(quantity as unknown as string), item_id: itemId}]
                 })
+                await refetch()
                 dispatch(addSuccess("Refund request sent."))
             } catch (e: any) {
                 dispatch(addError("Problem sending request."))
@@ -62,7 +62,7 @@ export default function Page({params}: any) {
 
                 </TableColumn>
                 <TableColumn>
-                    <Button disabled={i.refundable !== 0} onClick={() => { props.values.submittingIndex = idx} } type={"submit"}>Request Refund</Button>
+                    {i.refundable !== 0 && <Button onClick={() => { props.values.submittingIndex = idx} } type={"submit"}>Request Refund</Button>}
                     {i.refundable === 0 && <div className={"text-gray-500"}>Not refundable</div>}
                 </TableColumn>
 

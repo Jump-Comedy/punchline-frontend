@@ -13,30 +13,36 @@ import {useAppDispatch} from "../../../../../store/store";
 import {addError, addSuccess, clearMessages} from "../../../../../store/messages-slice";
 import {RefundTabs} from "../../../../../components/refund-tabs";
 import TableLink from "../../../../../components/tables/table-link";
+import {useState} from "react";
 
 export default function Page() {
 
-    const {data: returns} = useGetReturnsQuery("requested")
+    const {data: returns, refetch} = useGetReturnsQuery("requested")
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
+    const [refundingLoader, setRefundingLoader] = useState("")
 
     const issueRefund = async (ret: Return) => {
         dispatch(clearMessages())
         try {
+            setRefundingLoader(ret.id)
             await medusa.admin.returns.receive(ret.id, {
                 refund: ret.refund_amount,
                 items: ret.items.map(i => ({item_id: i.item_id, quantity: i.quantity}))
             })
             dispatch(addSuccess("Successfully refunded"))
+            await refetch()
+            setRefundingLoader("")
         } catch (e: any) {
+            setRefundingLoader("")
             dispatch(addError("Problem refunding"))
         }
     }
-    if (!returns) return <div>Loading...</div>
+    if (!returns || !returns.items) return <div>Loading...</div>
     return <>
         <PageName title={"Requested Refunds"}/>
         <RefundTabs activeId={"refunds-requested"}/>
-        <TableWrapper>
+        {returns.items && returns.items.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
             <TableColumn heading={true}>Order ID</TableColumn>
             <TableColumn heading={true}>Event</TableColumn>
@@ -47,7 +53,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {returns.items.map(r => <tr key={r.id}>
                 <TableColumn>
-                    <TableLink href={`/analytics/orders/${r.order.id}`}>{r.order.display_id}</TableLink>
+                    <TableLink href={`/admin/analytics/orders/${r.order.id}`}>{r.order.display_id}</TableLink>
                 </TableColumn>
                 <TableColumn>
                     {r.items.map(r => <div key={r.item_id}>
@@ -62,10 +68,10 @@ export default function Page() {
                     {formatAmount(r.order.currency_code, r.refund_amount)}
                 </TableColumn>
                 <TableColumn>
-                    <Button onClick={() => issueRefund(r)}>Issue Refund</Button>
+                    <Button onClick={() => issueRefund(r)}>{refundingLoader === r.id ? 'Refunding...' : 'Issue Refund'}</Button>
                 </TableColumn>
             </tr>)}
             </tbody>
-        </TableWrapper>
+        </TableWrapper> : <div>No requested returns exist.</div>}
     </>
 }

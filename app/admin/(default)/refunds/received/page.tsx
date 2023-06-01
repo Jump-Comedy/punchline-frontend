@@ -13,11 +13,11 @@ export default function Page() {
 
     const {data: returns} = useGetReturnsQuery("received")
 
-    if (!returns) return <div>Loading...</div>
+    if (!returns || !returns.items) return <div>Loading...</div>
     return <>
         <PageName title={"Completed Refunds"}/>
         <RefundTabs activeId={"refunds-received"}/>
-        <TableWrapper>
+        {returns.items && returns.items.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
             <TableColumn heading={true}>Order ID</TableColumn>
             <TableColumn heading={true}>Event</TableColumn>
@@ -27,7 +27,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {returns.items.map(r => <tr key={r.id}>
                 <TableColumn>
-                    <TableLink href={`/analytics/orders/${r.order.id}`}>{r.order.display_id}</TableLink>
+                    <TableLink href={`/admin/analytics/orders/${r.order.id}`}>{r.order.display_id}</TableLink>
                 </TableColumn>
                 <TableColumn>
                     {r.items.map(r => <div key={r.item_id}>
@@ -43,6 +43,6 @@ export default function Page() {
                 </TableColumn>
             </tr>)}
             </tbody>
-        </TableWrapper>
+        </TableWrapper> : <div>No completed returns exist.</div>}
     </>
 }
