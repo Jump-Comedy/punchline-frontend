@@ -5,8 +5,11 @@ import {selectCartId, updateCustomerIdInCart} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {Customer} from "../models/models";
 import {sendGaEvent} from "../utils/google-analytics";
+import {usePathname, useRouter} from "next/navigation";
 
 export function useStoreUser() {
+    const pathname = usePathname()
+    const router = useRouter()
     const customer = useSelector(selectCustomer)
     const [loggedIn, setLoggedIn] = useState(false)
     const [email, setEmail] = useState<string>()
@@ -15,6 +18,9 @@ export function useStoreUser() {
     const dispatch = useAppDispatch();
 
     useEffect(() => {
+        if (customer === undefined && pathname?.startsWith("/store/account")) {
+            router.push("/")
+        }
         if (customer === undefined || cartId === undefined) return
         setLoggedIn(true)
         if (customer) {
