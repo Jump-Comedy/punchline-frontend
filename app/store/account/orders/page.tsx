@@ -1,7 +1,9 @@
 "use client";
 import {useState} from 'react'
 import {Order} from "@medusajs/medusa";
-import {useLazyGetOrdersByCustomerIdQuery} from "../../../../store/apiSlice";
+import {
+    useLazyGetCustomerOrdersQuery,
+} from "../../../../store/apiSlice";
 import {useStoreUser} from "../../../../hooks/store-user";
 import {PaginationInput, usePagination} from "../../../../hooks/pagination";
 import ReactPaginate from "react-paginate";
@@ -12,12 +14,12 @@ import Link from "next/link";
 export default function Page() {
 
     const {customer} = useStoreUser()
-    const [getOrdersByCustomerId, result] = useLazyGetOrdersByCustomerIdQuery()
+    const [getOrdersByCustomerId, result] = useLazyGetCustomerOrdersQuery()
     const [orders, setOrders] = useState<Partial<Order>[]>();
 
     const loadItems = async (input: PaginationInput) => {
         if (!customer) return;
-        const result = await getOrdersByCustomerId( {input, customerId: customer?.id as string} )
+        const result = await getOrdersByCustomerId( {input} )
         setOrders(result.data?.items)
         initialize(result.data?.count as number)
     }

@@ -1,7 +1,7 @@
 "use client"
 import {useEffect, useState} from 'react'
 import {
-    useLazyGetOrderQuery,
+    useLazyGetOrderDetailQuery,
     useRefundOrderItemsMutation,
     useReturnOrderItemsMutation
 } from "../../../../../../../store/apiSlice";
@@ -20,7 +20,7 @@ type RefundItem = {
 }
 
 export default function Page({params}: any) {
-    const [getOrder] = useLazyGetOrderQuery()
+    const [getOrder] = useLazyGetOrderDetailQuery()
     const [order, setOrder] = useState<Order | undefined>();
     const [refundOrderItems] = useRefundOrderItemsMutation()
     const [returnOrderItems] = useReturnOrderItemsMutation()

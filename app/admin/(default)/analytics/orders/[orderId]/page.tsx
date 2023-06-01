@@ -1,6 +1,6 @@
 "use client"
 import {useEffect, useState} from 'react'
-import {useLazyGetOrderQuery} from "../../../../../../store/apiSlice";
+import {useLazyGetOrderDetailQuery} from "../../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import Head from "next/head";
 import {ViewOrder} from "../../../../../../components/view-order";
@@ -11,7 +11,7 @@ import {PageName} from "../../../../../../components/page-name";
 
 export default function Page({params}: any) {
 
-    const [getOrder] = useLazyGetOrderQuery()
+    const [getOrder] = useLazyGetOrderDetailQuery()
     const [order, setOrder] = useState<Order | undefined>();
     const [isRefundable, setIsRefundable] = useState(false)
 

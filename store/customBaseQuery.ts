@@ -8,6 +8,10 @@ const baseQuery = fetchBaseQuery({
         if (adminUser) {
             headers.set('Authorization', `Bearer ${adminUser.api_token}`)
         }
+        const customer = (getState() as any).user.customer;
+        if (customer && customer.metadata) {
+            headers.set('Authorization', `Bearer ${customer.metadata.api_token}`)
+        }
         return headers
     },
     credentials: 'include', // This allows server to set cookies

@@ -3,12 +3,12 @@ import {useEffect, useState} from 'react'
 import {Order} from "@medusajs/medusa";
 import Head from "next/head";
 import {ViewOrder} from "../../../../../components/view-order";
-import {useLazyGetOrderQuery} from "../../../../../store/apiSlice";
+import {useLazyGetOrderDetailQuery} from "../../../../../store/apiSlice";
 
 
 export default function Page({params}: any) {
 
-    const [getOrder] = useLazyGetOrderQuery()
+    const [getOrder] = useLazyGetOrderDetailQuery()
     const [order, setOrder] = useState<Order | undefined>();
 
     useEffect(() => {
