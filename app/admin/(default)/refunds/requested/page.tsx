@@ -45,12 +45,12 @@ export default function Page() {
             <TableColumn heading={true}>Issue Refund</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
-            {returns.items.map(r => <tr>
+            {returns.items.map(r => <tr key={r.id}>
                 <TableColumn>
                     <TableLink href={`/analytics/orders/${r.order.id}`}>{r.order.display_id}</TableLink>
                 </TableColumn>
                 <TableColumn>
-                    {r.items.map(r => <div>
+                    {r.items.map(r => <div key={r.item_id}>
                         {r.item.title} / {toShowtime(r.item.variant?.options[0].value)}
                         <div className={"text-gray-500"}>Quantity: {r.requested_quantity}</div>
                     </div>)}
