@@ -1,0 +1,48 @@
+"use client"
+import {PageName} from "../../../../../components/page-name";
+import {useGetReturnsQuery} from "../../../../../store/apiSlice";
+import TableWrapper from "../../../../../components/tables/table-wrapper";
+import TableColumn from "../../../../../components/tables/table-column";
+import CustomerBasicInfo from "../../../../../components/customer-basic-info";
+import {toShowtime} from "../../../../../utils/date";
+import {formatAmount} from "../../../../../utils/price";
+import {RefundTabs} from "../../../../../components/refund-tabs";
+import TableLink from "../../../../../components/tables/table-link";
+
+export default function Page() {
+
+    const {data: returns} = useGetReturnsQuery("received")
+
+    if (!returns) return <div>Loading...</div>
+    return <>
+        <PageName title={"Completed Refunds"}/>
+        <RefundTabs activeId={"refunds-received"}/>
+        <TableWrapper>
+            <thead className="bg-gray-50">
+            <TableColumn heading={true}>Order ID</TableColumn>
+            <TableColumn heading={true}>Event</TableColumn>
+            <TableColumn heading={true}>Customer</TableColumn>
+            <TableColumn heading={true}>Amount</TableColumn>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+            {returns.items.map(r => <tr>
+                <TableColumn>
+                    <TableLink href={`/analytics/orders/${r.order.id}`}>{r.order.display_id}</TableLink>
+                </TableColumn>
+                <TableColumn>
+                    {r.items.map(r => <div>
+                        {r.item.title} / {toShowtime(r.item.variant?.options[0].value)}
+                        <div className={"text-gray-500"}>Quantity: {r.requested_quantity}</div>
+                    </div>)}
+                </TableColumn>
+                <TableColumn>
+                    <CustomerBasicInfo customer={r.order.customer}/>
+                </TableColumn>
+                <TableColumn>
+                    {formatAmount(r.order.currency_code, r.refund_amount)}
+                </TableColumn>
+            </tr>)}
+            </tbody>
+        </TableWrapper>
+    </>
+}

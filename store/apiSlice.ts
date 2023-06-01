@@ -30,7 +30,7 @@ import {
     Order,
     Product,
     ProductVariant,
-    Region,
+    Region, Return,
     StoreCustomersRes,
     StorePostCustomersReq
 } from "@medusajs/medusa";
@@ -168,6 +168,10 @@ export const apiSlice = createApi({
         }),
         getOrder: builder.query<Order, string>({
             query: (orderId) => `/store/orders/${orderId}`,
+            transformResponse: (response: { order: Order }) => response.order,
+        }),
+        getOrderDetail: builder.query<Order, string>({
+            query: (orderId) => `/store/c/orders/${orderId}`,
             transformResponse: (response: { order: Order }) => response.order,
         }),
         getVenue: builder.query<Venue, string>({
@@ -590,10 +594,13 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
+        getReturns: builder.query<PaginatedList<Return>, string>({
+            query: (status) => `/admin/c/returns?status=${status}`
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
-export const { useCreateCustomerMutation, useGetDraftOrderInvitesQuery, useCreateDraftOrderMutation, useGetDraftOrderInviteVariantsQuery, useCreateDraftOrderInviteMutation, useAddProductCategoryToAccountMutation, useLazyFindOrdersQuery, useLazyEncryptStringQuery, useGetPublicProductSalesSummaryQuery, useSendAbandonedCartEmailMutation, useLazyGetAbandonedCartEmailQuery, useGetAbandonedCartsQuery, useLazyGetCityQuery, useUpdateCityMutation, useAddCityMutation, useGetCitiesQuery, useLazyGetTicketsForVariantQuery, useJoinTicketGroupMutation, useLazyGetTicketGroupQuery, useInviteParticipantMutation, useCloneEventMutation, useLazyGetProductReferrersQuery, useGetPaymentAccountsQuery, useEnablePaymentDestinationMutation, useMarkAsTippingPaymentDestinationMutation, useGetAccountLinksNewMutation, useLazyGetPaymentAccountsQuery, useLazyGetProductDetailQuery, useDeleteSpoofedUserMutation, useSpoofUserMutation, useAddProductCategoryMutation, useUpdateProductCategoryMutation, useLazyGetProductCategoryQuery, useAddAccountMutation, useUpdateAccountMutation, useLazyGetAccountQuery, useGetProductCategoriesForUserQuery, useLazyGetDiscountQuery, useGetRegionsQuery, useLazyGetDiscountsByProductIdQuery, useAddDiscountByProductIdMutation, useDeleteDiscountMutation, useUpdateDiscountMutation, useLazyGetOrdersByProductIdQuery, useGetTimezonesQuery, useGetAccountsQuery, useUpdateVenueSubscriptionMutation, useGetVenueNotificationTypesQuery, useGetVenueNotificationSettingsQuery, useUnfollowVenueMutation, useFollowVenueMutation, useLazyGetEmailCountByVariantIdQuery, useGetCountriesQuery, useGetProvincesQuery, useReturnOrderItemsMutation, useRefundOrderItemsMutation, useSendEmailByProductVariantMutation, useLazyGetTransfersForConnectedAccountQuery, useCancelTipPaymentIntentMutation, useCreateTipPaymentIntentMutation, useLazyGetParticipantUserQuery, useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useLazyGetParticipantsQuery, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useCreateTransferMutation, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
+export const { useGetReturnsQuery, useGetOrderDetailQuery, useCreateCustomerMutation, useGetDraftOrderInvitesQuery, useCreateDraftOrderMutation, useGetDraftOrderInviteVariantsQuery, useCreateDraftOrderInviteMutation, useAddProductCategoryToAccountMutation, useLazyFindOrdersQuery, useLazyEncryptStringQuery, useGetPublicProductSalesSummaryQuery, useSendAbandonedCartEmailMutation, useLazyGetAbandonedCartEmailQuery, useGetAbandonedCartsQuery, useLazyGetCityQuery, useUpdateCityMutation, useAddCityMutation, useGetCitiesQuery, useLazyGetTicketsForVariantQuery, useJoinTicketGroupMutation, useLazyGetTicketGroupQuery, useInviteParticipantMutation, useCloneEventMutation, useLazyGetProductReferrersQuery, useGetPaymentAccountsQuery, useEnablePaymentDestinationMutation, useMarkAsTippingPaymentDestinationMutation, useGetAccountLinksNewMutation, useLazyGetPaymentAccountsQuery, useLazyGetProductDetailQuery, useDeleteSpoofedUserMutation, useSpoofUserMutation, useAddProductCategoryMutation, useUpdateProductCategoryMutation, useLazyGetProductCategoryQuery, useAddAccountMutation, useUpdateAccountMutation, useLazyGetAccountQuery, useGetProductCategoriesForUserQuery, useLazyGetDiscountQuery, useGetRegionsQuery, useLazyGetDiscountsByProductIdQuery, useAddDiscountByProductIdMutation, useDeleteDiscountMutation, useUpdateDiscountMutation, useLazyGetOrdersByProductIdQuery, useGetTimezonesQuery, useGetAccountsQuery, useUpdateVenueSubscriptionMutation, useGetVenueNotificationTypesQuery, useGetVenueNotificationSettingsQuery, useUnfollowVenueMutation, useFollowVenueMutation, useLazyGetEmailCountByVariantIdQuery, useGetCountriesQuery, useGetProvincesQuery, useReturnOrderItemsMutation, useRefundOrderItemsMutation, useSendEmailByProductVariantMutation, useLazyGetTransfersForConnectedAccountQuery, useCancelTipPaymentIntentMutation, useCreateTipPaymentIntentMutation, useLazyGetParticipantUserQuery, useGetVenuesQuery, useLazyGetVenueQuery, useUpdateVenueMutation, useLazyGetParticipantQuery, useUpdateParticipantMutation, useCreateParticipantMutation, useLazyGetParticipantsQuery, useGetParticipantsQuery, useCashOutMutation, useLazyGetPaymentInfoByProductIdQuery, useResetCustomerStripeMutation, useResetConnectedAccountMutation, useLazyGetUserQuery, useCreateTransferMutation, useSavePaymentAccountMutation, useLazyGetAccountLinksQuery, useGetPaymentAccountQuery, useLazyGetPaymentAccountQuery, useLazyGetProductsToManageQuery, useUpdateAdminUserMutation, useDeleteProductMutation, useAddAdminUserMutation, useGetAdminUsersQuery, useLogoutCustomerMutation, useLazyGetCustomerUserQuery, useLogoutAdminUserMutation, useLazyGetAdminUserQuery, useGetCurrenciesQuery, useGetVenueArrangementsQuery, useAddVenueMutation, useLazyGetOrdersForLoggedInAdminUserQuery, useLazyGetOrderQuery, useLazyGetCustomersQuery, useLazyGetOrdersByCustomerIdQuery, useLazyGetProductVariantQuery,
     useAddEventMutation, useCheckInTicketMutation, useUpdateEventMutation, useLazyGetTicketsQuery, useLazyGetProductQuery, useLazyGetOrderByCartIdQuery, useLazyGetProductSalesSummaryQuery } = apiSlice

@@ -36,6 +36,7 @@ export default function Page() {
                     <th>Order</th>
                     <th>Date Ordered</th>
                     <th>Total</th>
+                    <th>Request Refund</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -43,6 +44,7 @@ export default function Page() {
                     <td><Link className={"btn btn-link"} href={`/store/account/orders/${item.id}`}>{item.display_id}</Link></td>
                     <td>{formatDate(item.created_at)}</td>
                     <td>{formatAmount(item.currency_code, item.total)}</td>
+                    <td><Link href={`/store/account/orders/${item.id}/refund`}>Request Refund</Link></td>
                 </tr>)}
                 </tbody>
             </table>
