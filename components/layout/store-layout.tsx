@@ -27,7 +27,7 @@ const navigation = {
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const {loggedIn} = useStoreUser()
-    const [getCustomerUser] = useLazyGetCustomerUserQuery()
+    const [getCustomerUser, getCustomerUserStatus] = useLazyGetCustomerUserQuery()
     const dispatch = useAppDispatch()
     useEffect(() => {
         const load = async () => {
@@ -38,7 +38,7 @@ export default function StoreLayout({children}: any) {
         }
         load()
     }, [getCustomerUser, dispatch])
-
+    if (getCustomerUserStatus.isLoading) return <>Loading...</>
     return (
         <div className="bg-white">
             {/* Mobile menu */}

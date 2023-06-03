@@ -248,3 +248,10 @@ export type DraftOrderInvite = {
 type DraftOrderInviteVariant = {
     variant: ProductVariant
 }
+
+export type Review = {
+    id: string
+    variant: ProductVariant
+    rating: number
+    note: string
+}
