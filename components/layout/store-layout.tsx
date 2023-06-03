@@ -38,7 +38,6 @@ export default function StoreLayout({children}: any) {
         }
         load()
     }, [getCustomerUser, dispatch])
-    if (getCustomerUserStatus.isLoading) return <>Loading...</>
     return (
         <div className="bg-white">
             {/* Mobile menu */}
