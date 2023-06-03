@@ -15,6 +15,10 @@ export default [
         title: 'Calendar Invites',
         description: 'Send automatic calendar invites to people who purchased tickets with event details right in the calendar event.'
     },
+    {
+        title: 'One-Click Ticket Claims',
+        description: 'Want to offer free tickets to your mailing list for a show that&pos;s slow in selling out? Customers can claim tickets with one click'
+    },
 
     {
         title: 'Sit with Friends',
