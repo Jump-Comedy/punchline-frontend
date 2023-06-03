@@ -63,7 +63,7 @@ export default function Rating(context: RatingContext) {
     if (getSingleReviewStatus.isLoading) return <div>Loading...</div>
     return <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={async (values) => {
         try {
-            await postReview({...context, ...values, rating: initialValues.rating}).unwrap()
+            await postReview({...context, ...values, rating: review ? review.rating : 0}).unwrap()
             setReviewPosted(true)
         } catch (e: any) {
             toast.warning("Review could not be posted", toastOptions)
