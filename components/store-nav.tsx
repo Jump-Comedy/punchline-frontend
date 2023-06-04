@@ -8,6 +8,7 @@ import MyOrdersButton from "./my-orders-button";
 import SettingsButton from "./settings-button";
 import StoreUserMenu from "./store-menu-icon";
 import ProfileButton from "./profile-button";
+import ReviewsButton from "./reviews-button";
 
 export default function StoreNav() {
     const {loggedIn} = useStoreUser()
@@ -32,6 +33,7 @@ export default function StoreNav() {
                     <MyOrdersButton/>
                     <ProfileButton/>
                     <SettingsButton/>
+                    <ReviewsButton/>
                     <LogoutButton/>
                 </Menu.Items>
             </Transition>
