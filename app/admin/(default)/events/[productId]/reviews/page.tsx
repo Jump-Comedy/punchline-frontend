@@ -1,5 +1,5 @@
 "use client"
-import {useGetReviewsQuery} from "../../../../../../store/apiSlice";
+import {useGetProductQuery, useGetReviewsQuery, useLazyGetProductQuery} from "../../../../../../store/apiSlice";
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
@@ -9,10 +9,12 @@ import Link from "next/link";
 import {PageName} from "../../../../../../components/page-name";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import * as React from "react";
+import RatingStars from "../../../../../../components/rating-stars";
 
 export default function Page({params}: any) {
 
     const {data: reviews} = useGetReviewsQuery(params)
+    const {data: product} = useGetProductQuery(params.productId)
 
     return <>
         <Head>
@@ -22,7 +24,7 @@ export default function Page({params}: any) {
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
-                <li>Event Reviews</li>
+                {product && <li>Reviews for {product.title}</li>}
             </ul>
         </div>
         <PageName title={"Reviews"}/>
@@ -48,10 +50,7 @@ export default function Page({params}: any) {
                         <CustomerBasicInfo customer={r.customer}/>
                     </TableColumn>
                     <TableColumn>
-                        {r.rating}
-                    </TableColumn>
-                    <TableColumn>
-                        {r.note}
+                        <RatingStars rating={r.rating}/>
                     </TableColumn>
                     <TableColumn>
                         {r.note}

@@ -13,6 +13,7 @@ import {usePathname, useSearchParams} from "next/navigation";
 import {Review} from "../models/models";
 import {isReview} from "../guards/isReview";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
+import RatingStars from "./rating-stars";
 
 type RatingContext = {
     participantId?: string
@@ -81,9 +82,6 @@ export default function Rating(context: RatingContext) {
             toast.warning("Star rating could not be recorded", toastOptions)
         }
     }
-    const colorClassName = (rating: number) => {
-        return (review && review.rating && rating <= review.rating) ? "text-yellow-500" : ""
-    }
 
     if (getSingleReviewStatus.isLoading) return <div>Loading...</div>
     return <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={async (values) => {
@@ -100,12 +98,7 @@ export default function Rating(context: RatingContext) {
                 <p>
                     What did you think?
                 </p>
-                <FaStar className={`text-3xl ${colorClassName(1)}`} onClick={(e => rate( 1))}/>
-                <FaStar className={`text-3xl ${colorClassName(2)}`} onClick={(e => rate(2))}/>
-                <FaStar className={`text-3xl ${colorClassName(3)}`} onClick={(e => rate(3))}/>
-                <FaStar className={`text-3xl ${colorClassName(4)}`} onClick={(e => rate(4))}/>
-                <FaStar className={`text-3xl ${colorClassName(5)}`} onClick={(e => rate(5))}/>
-
+                <RatingStars rating={review ? review.rating : 0} onClick={rate}/>
                 {!loggedIn && (!encryptedCustomerId || exceptionWhenLoadingReview) && <div className={"text-gray-500"}>You must be logged in to post a review - <Link
                     className={'text-gray-600 font-semibold underline'}
                     href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${pathname}`}>log
