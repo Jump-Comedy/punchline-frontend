@@ -21,7 +21,7 @@ const nextConfig = {
       }
     ]
   },
-  reactStrictMode: false,
+  reactStrictMode: true,
   swcMinify: true,
   async redirects() {
     return [
