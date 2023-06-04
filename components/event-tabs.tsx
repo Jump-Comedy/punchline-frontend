@@ -16,6 +16,7 @@ export function EventTabs({activeId, productId}: EventTabsProps) {
         {id: 'analytics', href: `/admin/events/${productId}/analytics`, name: 'Analytics'},
         {id: 'email', href: `/admin/email/by-product?productId=${productId}`, name: 'Send Email'},
         {id: 'draft-orders', href: `/admin/events/${productId}/draft-orders`, name: 'Purchase Invites'},
+        {id: 'reviews', href: `/admin/events/${productId}/reviews`, name: 'Reviews'},
         {id: 'scan', href: `/admin/events/${productId}/scan`, name: 'Scan Tickets'},
     ]
     const withActive = tabs.map(t => t.id === activeId ? {...t, active: true} : t)

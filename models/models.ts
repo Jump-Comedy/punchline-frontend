@@ -254,4 +254,5 @@ export type Review = {
     variant: ProductVariant
     rating: number
     note: string
+    customer: Customer
 }
