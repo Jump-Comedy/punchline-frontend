@@ -9,9 +9,10 @@ import {toast, ToastContainer} from "react-toastify";
 import Button from "./forms/button";
 import {useGetSingleReviewMutation, usePostReviewMutation} from "../store/apiSlice";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
+import {usePathname, useSearchParams} from "next/navigation";
 import {Review} from "../models/models";
 import {isReview} from "../guards/isReview";
+import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 
 type RatingContext = {
     participantId?: string
@@ -19,6 +20,8 @@ type RatingContext = {
 }
 export default function Rating(context: RatingContext) {
     const pathname = usePathname()
+    const searchParams = useSearchParams() as ReadonlyURLSearchParams
+    const rating = searchParams.get("rating")
     const {customer, loggedIn} = useStoreUser()
     const [postReview] = usePostReviewMutation()
     const [getSingleReview, getSingleReviewStatus] = useGetSingleReviewMutation()
@@ -41,8 +44,12 @@ export default function Rating(context: RatingContext) {
                 })
             }
         }
-        load()
-    }, [loggedIn])
+        if (rating) {
+            rate(parseInt(rating))
+        } else {
+            load()
+        }
+    }, [loggedIn, rating])
 
     const rate = async (rating: number) => {
         if (!customer) {
