@@ -18,47 +18,65 @@ type RatingContext = {
     participantId?: string
     variantId?: string
 }
+
+export type GetSingleReviewValues = {
+    participantId?: string
+    variantId?: string
+    encryptedCustomerId?: string | null
+}
+
+export type ReviewValues = GetSingleReviewValues & {
+    rating: number
+    note?: string,
+}
+
 export default function Rating(context: RatingContext) {
     const pathname = usePathname()
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
     const rating = searchParams.get("rating")
-    const {customer, loggedIn} = useStoreUser()
+    const encryptedCustomerId = searchParams.get("ecid")
+    const {loggedIn} = useStoreUser()
     const [postReview] = usePostReviewMutation()
     const [getSingleReview, getSingleReviewStatus] = useGetSingleReviewMutation()
     const [initialValues, setInitialValues] = useState<FormikValues>({rating: 0, note: ""})
     const [review, setReview] = useState<Review>()
     const [reviewPosted, setReviewPosted] = useState(false)
+    const [exceptionWhenLoadingReview, setExceptionWhenLoadingReview] = useState(false)
 
     useEffect(() => {
-        if (!loggedIn) return
+        if (!loggedIn && !encryptedCustomerId) {
+           return
+        }
         const load = async () => {
-            const result = await getSingleReview({
-                participantId: context.participantId,
-                variantId: context.variantId
-            }).unwrap()
-            if (isReview(result)) {
-                setReview(result)
-                setInitialValues({
-                    rating: result.rating,
-                    note: result.note
-                })
+            try {
+                const result = await getSingleReview({
+                    participantId: context.participantId,
+                    variantId: context.variantId,
+                    encryptedCustomerId
+                }).unwrap()
+                if (isReview(result)) {
+                    setReview(result)
+                    setInitialValues({
+                        rating: result.rating,
+                        note: result.note
+                    })
+                }
+            } catch (e: any) {
+                setExceptionWhenLoadingReview(true)
             }
+
         }
         if (rating) {
-            rate(parseInt(rating))
+            load().then(() => rate(parseInt(rating)))
         } else {
             load()
         }
-    }, [loggedIn, rating])
+    }, [loggedIn, rating, encryptedCustomerId])
 
     const rate = async (rating: number) => {
-        if (!customer) {
-            toast.warning("You must be logged in to review.", toastOptions)
-            return
-        }
         try {
-            const review = await postReview({...context, rating}).unwrap()
-            setReview(review)
+            const r = await postReview({...context, rating, note: review?.note, encryptedCustomerId}).unwrap()
+            setReview(r)
         } catch (e: any) {
             toast.warning("Star rating could not be recorded", toastOptions)
         }
@@ -70,7 +88,7 @@ export default function Rating(context: RatingContext) {
     if (getSingleReviewStatus.isLoading) return <div>Loading...</div>
     return <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={async (values) => {
         try {
-            await postReview({...context, ...values, rating: review ? review.rating : 0}).unwrap()
+            await postReview({...context, ...values, rating: review ? review.rating : 0, encryptedCustomerId}).unwrap()
             setReviewPosted(true)
         } catch (e: any) {
             toast.warning("Review could not be posted", toastOptions)
@@ -88,7 +106,7 @@ export default function Rating(context: RatingContext) {
                 <FaStar className={`text-3xl ${colorClassName(4)}`} onClick={(e => rate(4))}/>
                 <FaStar className={`text-3xl ${colorClassName(5)}`} onClick={(e => rate(5))}/>
 
-                {!loggedIn && <div className={"text-gray-500"}>You must be logged in to post a review - <Link
+                {!loggedIn && (!encryptedCustomerId || exceptionWhenLoadingReview) && <div className={"text-gray-500"}>You must be logged in to post a review - <Link
                     className={'text-gray-600 font-semibold underline'}
                     href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${pathname}`}>log
                     in</Link>.</div>}

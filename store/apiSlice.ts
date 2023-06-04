@@ -51,7 +51,7 @@ import {CityValues} from "../components/city-form-fields";
 import {FindOrderValues} from "../app/admin/(default)/analytics/orders/find/page";
 import {CreateLinkValues} from "../app/admin/(default)/events/[productId]/draft-orders/page";
 import {CreateDraftOrderValues} from "../app/store/claim-tickets/[code]/page";
-import {ReviewValues} from "../app/store/review/show/[variantId]/page";
+import {GetSingleReviewValues, ReviewValues} from "../components/rating";
 
 
 // Define our single API slice object
@@ -608,9 +608,9 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        getSingleReview: builder.mutation<Review, {participantId: string | undefined, variantId: string | undefined}>({
+        getSingleReview: builder.mutation<Review, GetSingleReviewValues>({
             query: (payload) => ({
-                url: `/store/c/customer/reviews/single`,
+                url: `/store/c/reviews/single`,
                 method: 'POST',
                 body: payload
             })

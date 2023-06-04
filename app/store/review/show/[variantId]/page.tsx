@@ -5,12 +5,6 @@ import Image from 'next/image'
 import Rating from "../../../../../components/rating";
 import {PageName} from "../../../../../components/page-name";
 
-export type ReviewValues = {
-    rating: number
-    participantId?: string
-    variantId?: string
-    note?: string
-}
 export default async function Page({params}: any) {
     const variant = await getData(params.variantId)
 
