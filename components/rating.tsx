@@ -72,6 +72,9 @@ export default function Rating(context: RatingContext) {
     }>{props => <Form>
         <div className={"flex flex-col gap-y-4 max-w-2xl"}>
             <div className={"flex gap-x-1.5 items-center"}>
+                <p>
+                    What did you think?
+                </p>
                 <FaStar className={`text-3xl ${colorClassName(1)}`} onClick={(e => rate( 1))}/>
                 <FaStar className={`text-3xl ${colorClassName(2)}`} onClick={(e => rate(2))}/>
                 <FaStar className={`text-3xl ${colorClassName(3)}`} onClick={(e => rate(3))}/>
