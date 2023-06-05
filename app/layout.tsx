@@ -40,6 +40,7 @@ function AppWrapper({children}: {children: React.ReactNode}) {
     const dispatch = useAppDispatch();
     const pathname = usePathname();
     useEffect(() => {
+        console.log("fetching cart")
         dispatch(fetchCart())
     }, [])
 
