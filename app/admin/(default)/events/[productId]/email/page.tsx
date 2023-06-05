@@ -1,22 +1,22 @@
-import {NextPageWithLayout} from "../../_app";
+"use client"
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import AdminLayout from "../../../components/layout/admin-layout";
+import {useEffect, useState} from "react";
 import {
     useLazyGetEmailCountByVariantIdQuery,
     useLazyGetProductsToManageQuery,
     useSendEmailByProductVariantMutation
-} from "../../../store/apiSlice";
+} from "../../../../../../store/apiSlice";
 import {Product} from "@medusajs/medusa";
 import {Form, Formik} from "formik";
-import {SelectInput} from "../../../components/forms/select-input";
-import {useAppDispatch} from "../../../store/store";
-import {ProductVariant} from "../../../models/models";
-import {TextInput} from "../../../components/forms/text-input";
-import {addError, addSuccess} from "../../../store/messages-slice";
-import {useRouter} from "next/router";
+import {SelectInput} from "../../../../../../components/forms/select-input";
+import {useAppDispatch} from "../../../../../../store/store";
+import {ProductVariant} from "../../../../../../models/models";
+import {TextInput} from "../../../../../../components/forms/text-input";
+import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import Link from "next/link";
-import {getVariantDisplayTitle} from "../../../components/variant-info";
+import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
+import {PageName} from "../../../../../../components/page-name";
+import {EventTabs} from "../../../../../../components/event-tabs";
 
 type SendEmailValues = {
     productId: string
@@ -26,7 +26,7 @@ type SendEmailValues = {
     replyTo: string
 
 }
-const Page: NextPageWithLayout = () => {
+export default function Page({params}: any) {
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [getEmailCountByVariantId] = useLazyGetEmailCountByVariantIdQuery()
     const [sendEmailByProductVariant] = useSendEmailByProductVariantMutation()
@@ -34,9 +34,6 @@ const Page: NextPageWithLayout = () => {
     const [variants, setVariants] = useState<ProductVariant[]>()
     const [emailCount, setEmailCount] = useState()
     const dispatch = useAppDispatch();
-    const router = useRouter()
-    const { productId } = router.query
-
 
     const sendEmail = async (values: SendEmailValues) => {
         try {
@@ -56,15 +53,13 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
-        if (productId) {
-            setSelectedProduct(productId as string)
-        }
+        setSelectedProduct(params.productId)
         const load = async () => {
             const products = await getProducts()
             setProducts(products.data as Product[])
         }
         load()
-    }, [getProducts, productId, products])
+    }, [getProducts, params.productId, products])
 
     if (!products) return <>Loading...</>
 
@@ -78,19 +73,21 @@ const Page: NextPageWithLayout = () => {
     }
 
     return <>
+        <EventTabs activeId={"email"} productId={params.productId}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Send Email</li>
             </ul>
         </div>
+        <PageName title={"Send Email"}/>
 
         <Formik initialValues={{
         body: '',
         subject: '',
         variantId: '',
         replyTo: '',
-        productId: productId ? productId as string : ''
+        productId: params.productId
     }} onSubmit={sendEmail}>{props => <Form>
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">
@@ -142,13 +139,4 @@ const Page: NextPageWithLayout = () => {
         </>}
        </Form>}
     </Formik></>
-}
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Send Event Emails"}>
-            {page}
-        </AdminLayout>
-    )
 }

@@ -124,7 +124,7 @@ export default function Page() {
                         <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
                     </TableColumn>
                     <TableColumn>
-                        <TableLink href={`/admin/email/by-product?productId=${p.id}`}>Send Email</TableLink>
+                        <TableLink href={`/admin/events/${p.id}/email`}>Send Email</TableLink>
                     </TableColumn>
                     <TableColumn>
                         <TableLink href={`/admin/events/${p.id}/draft-orders`}>Purchase Invites</TableLink>

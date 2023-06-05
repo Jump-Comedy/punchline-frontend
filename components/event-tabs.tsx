@@ -14,7 +14,7 @@ export function EventTabs({activeId, productId}: EventTabsProps) {
         {id: 'tickets', href: `/admin/events/${productId}/tickets`, name: 'Tickets'},
         {id: 'discounts', href: `/admin/events/${productId}/discounts`, name: 'Promo Codes'},
         {id: 'analytics', href: `/admin/events/${productId}/analytics`, name: 'Analytics'},
-        {id: 'email', href: `/admin/email/by-product?productId=${productId}`, name: 'Send Email'},
+        {id: 'email', href: `/admin/events/${productId}/email`, name: 'Send Email'},
         {id: 'draft-orders', href: `/admin/events/${productId}/draft-orders`, name: 'Purchase Invites'},
         {id: 'reviews', href: `/admin/events/${productId}/reviews`, name: 'Reviews'},
         {id: 'scan', href: `/admin/events/${productId}/scan`, name: 'Scan Tickets'},
