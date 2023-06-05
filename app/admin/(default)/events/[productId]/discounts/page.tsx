@@ -48,7 +48,7 @@ export default function Page ({params}: any) {
             setDiscounts(discounts as Discount[])
         }
         load()
-    }, [getProduct, render])
+    }, [getProduct, render, getDiscountsByProductId, params])
 
     const deleteDiscountHandler = async (discountId: string) => {
         try {

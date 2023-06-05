@@ -26,7 +26,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [getOrder])
+    }, [getOrder, params.orderId])
     if (order === undefined) return <></>;
     return <>
         <Head>

@@ -4,6 +4,7 @@ import {Venue} from "../../../models/models";
 import {get} from "../../../utils/fetch";
 import {Metadata} from "next";
 import {PageName} from "../../../components/page-name";
+import Image from "next/image";
 
 export default async function Page() {
 
@@ -22,7 +23,7 @@ export default async function Page() {
                 <div className={"grid grid-cols-2 md:grid-cols-4 gap-4"}>
                     {(vbc[1] as Venue[]).map( (venue: Venue) => (
                         <div key={venue.id} className="card card-compact w-full bg-base-100 shadow-xl">
-                            <figure><img src={venue.thumbnail} alt={venue.name} /></figure>
+                            <figure><Image width={500} height={500} src={venue.thumbnail} alt={venue.name} /></figure>
                             <div className="card-body">
                                 <h2 className="card-title">{venue.name}</h2>
                                 <div className="card-actions justify-end">

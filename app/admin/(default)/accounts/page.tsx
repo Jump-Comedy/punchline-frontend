@@ -23,7 +23,7 @@ export default function Page() {
 
     useEffect(() => {
         paymentAccountsRefetch()
-    }, [render])
+    }, [render, paymentAccountsRefetch])
 
     const [showCreateAccountModal, setShowCreateAccountModal] = useState(false)
     const [showCreateCategoryModal, setShowCreateCategoryModal] = useState(false)

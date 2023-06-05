@@ -18,7 +18,7 @@ export default function Page({params}: any) {
             setData(data)
         }
         load()
-    }, [])
+    }, [getProductReferrers, params.productId])
     if (!data) return <div>Loading...</div>
     return <>
         <Head>

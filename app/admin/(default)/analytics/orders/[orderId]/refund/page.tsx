@@ -80,7 +80,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [getOrder])
+    }, [getOrder, params.orderId])
 
     useEffect(() => {
         if (!order) return

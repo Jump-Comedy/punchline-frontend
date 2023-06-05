@@ -35,7 +35,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [])
+    }, [getProduct, params.productId])
 
 
     if (!product || !invites) return <div>Loading...</div>
