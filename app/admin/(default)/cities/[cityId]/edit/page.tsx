@@ -1,24 +1,20 @@
+"use client"
 import * as React from 'react';
-import {ReactElement, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import Head from "next/head";
-import {useRouter} from "next/router";
 import Link from "next/link";
-import {useLazyGetCityQuery, useUpdateCityMutation} from "../../../../store/apiSlice";
-import {CityFormFields, CityValues} from "../../../../components/city-form-fields";
-import {City} from "../../../../models/models";
-import {isCity} from "../../../../guards/isCity";
-import {validateImage} from "../../../../utils/validate-image";
-import {useAppDispatch} from "../../../../store/store";
-import {addError, addSuccess} from "../../../../store/messages-slice";
-import {scrollToTop} from "../../../../utils/scroll-to-top";
-import AdminLayout from "../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../_app";
-import {useMedusa} from "../../../../hooks/medusa";
+import {useLazyGetCityQuery, useUpdateCityMutation} from "../../../../../../store/apiSlice";
+import {CityFormFields, CityValues} from "../../../../../../components/city-form-fields";
+import {City} from "../../../../../../models/models";
+import {isCity} from "../../../../../../guards/isCity";
+import {validateImage} from "../../../../../../utils/validate-image";
+import {useAppDispatch} from "../../../../../../store/store";
+import {addError, addSuccess} from "../../../../../../store/messages-slice";
+import {scrollToTop} from "../../../../../../utils/scroll-to-top";
+import {useMedusa} from "../../../../../../hooks/medusa";
 
-const Page: NextPageWithLayout = () => {
-    const router = useRouter()
-    const {cityId} = router.query
+export default function Page({params}: any) {
     const [updateCity] = useUpdateCityMutation();
     const [getCity] = useLazyGetCityQuery()
     const dispatch = useAppDispatch();
@@ -39,15 +35,15 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
-        if (!cityId) return;
+        if (!params.cityId) return;
         const load = async () => {
-            const result = (await getCity(cityId as string)).data
+            const result = (await getCity(params.cityId)).data
             if (isCity(result)) {
                 setInitialValues(cityToInitialValues(result))
             }
         }
         load()
-    }, [cityId, getCity])
+    }, [params.cityId, getCity])
 
     const cityToInitialValues = (city: City): CityValues => {
         return {
@@ -70,14 +66,4 @@ const Page: NextPageWithLayout = () => {
         </div>
         <CityFormFields initialValues={initialValues as CityValues} submitButtonText={"Update City"} onSubmit={submit}/>
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Edit City"}>
-            {page}
-        </AdminLayout>
-    )
 }

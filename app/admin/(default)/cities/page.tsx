@@ -7,6 +7,7 @@ import TableLink from "../../../../components/tables/table-link";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import TableActionHeader from "../../../../components/tables/table-action-header";
+import {PageName} from "../../../../components/page-name";
 
 export default function Page() {
     const {
@@ -18,6 +19,7 @@ export default function Page() {
         <Head>
             <title>Manage Comics</title>
         </Head>
+        <PageName title={"Manage Cities"}/>
         <TableActionHeader title={"Cities"} description={"Cities which appear on the main cities page."} linkHref={"/admin/cities/create"} linkText={"Add City"}/>
         {!isLoading && <TableWrapper>
             <thead className="bg-gray-50">
