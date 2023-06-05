@@ -69,6 +69,7 @@ const Page: NextPageWithLayout = ({params}: any) => {
         <Head>
             <title>Scan Tickets</title>
         </Head>
+        <EventTabs activeId={"tickets"} productId={params.productId}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
@@ -76,7 +77,6 @@ const Page: NextPageWithLayout = ({params}: any) => {
             </ul>
         </div>
         <PageName title={"Event Tickets"}/>
-        <EventTabs activeId={"tickets"} productId={params.productId}/>
 
         <div className="mb-6">
             <div className="form-control w-full max-w-xs">

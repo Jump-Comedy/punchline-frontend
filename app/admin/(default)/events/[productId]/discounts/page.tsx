@@ -37,7 +37,6 @@ export default function Page ({params}: any) {
 
 
     useEffect(() => {
-        console.log("params a", params)
         if (!params.productId) return
         const load = async () => {
             const result = (await getProduct(params.productId)).data
@@ -79,6 +78,7 @@ export default function Page ({params}: any) {
             <title>Manage Promo Codes</title>
         </Head>
         <ToastContainer/>
+        <EventTabs activeId={"discounts"} productId={params.productId}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
@@ -86,7 +86,6 @@ export default function Page ({params}: any) {
             </ul>
         </div>
         <PageName title={"Promo Codes"}/>
-        <EventTabs activeId={"discounts"} productId={params.productId}/>
         <TableActionHeader linkText={"Create Promo Code"}
                            title={"Promo Codes"}
                            onClick={(e: any) => setShowAddModal(true)}

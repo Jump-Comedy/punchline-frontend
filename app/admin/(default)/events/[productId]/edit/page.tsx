@@ -84,6 +84,7 @@ export default function Page({params}: any) {
         <Head>
             <title>Edit Event</title>
         </Head>
+        <EventTabs activeId={"edit"} productId={params.productId}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
@@ -91,6 +92,5 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={"Edit Event"}/>
-        <EventTabs activeId={"edit"} productId={params.productId}/>
         <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></div>
 }

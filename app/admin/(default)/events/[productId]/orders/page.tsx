@@ -47,6 +47,7 @@ export default function Page({params}: any) {
         <Head>
             <title>Event Orders</title>
         </Head>
+        <EventTabs activeId={"orders"} productId={params.productId}/>
 
         <div className="text-sm breadcrumbs">
             <ul>
@@ -55,7 +56,6 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={"Event Orders"}/>
-        <EventTabs activeId={"orders"} productId={params.productId}/>
 
         Public Sales Link:
         <Formik initialValues={{

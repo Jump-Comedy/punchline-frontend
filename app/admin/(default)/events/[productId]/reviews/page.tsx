@@ -20,6 +20,7 @@ export default function Page({params}: any) {
         <Head>
             <title>Event Reviews</title>
         </Head>
+        <EventTabs activeId={"reviews"} productId={params.productId}/>
 
         <div className="text-sm breadcrumbs">
             <ul>
@@ -28,7 +29,6 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={"Reviews"}/>
-        <EventTabs activeId={"reviews"} productId={params.productId}/>
         {reviews && reviews.items && reviews.items.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>

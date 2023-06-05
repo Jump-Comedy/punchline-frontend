@@ -42,6 +42,7 @@ export default function Page({params}: any) {
 
     return <div>
         <ToastContainer/>
+        <EventTabs activeId={"draft-orders"} productId={params.productId}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
@@ -49,7 +50,6 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={`Create Purchase Invites for ${product.title}`}/>
-        <EventTabs activeId={"draft-orders"} productId={params.productId}/>
 
         <TableActionHeader title={"Invites"}
                            description={"List of invites created for this event."}
