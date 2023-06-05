@@ -7,6 +7,7 @@ import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import TableLink from "../../../../components/tables/table-link";
 import TableActionHeader from "../../../../components/tables/table-action-header";
+import {PageName} from "../../../../components/page-name";
 
 export default function Page() {
 
@@ -15,7 +16,8 @@ export default function Page() {
         <Head>
             <title>Manage Venues</title>
         </Head>
-        <TableActionHeader title={"Add Venue"} description={"Available venues."} linkText={"Add Venue"} linkHref={`/admin/venues/create`}/>
+        <PageName title={"Manage Venues"}/>
+        <TableActionHeader title={"Venues"} description={"Available venues."} linkText={"Add Venue"} linkHref={`/admin/venues/create`}/>
         <>{venues && venues?.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
