@@ -5,15 +5,17 @@ import {TextInput} from "../../../../../../components/forms/text-input";
 import {SelectInput} from "../../../../../../components/forms/select-input";
 import * as React from "react";
 import {useGetMailingListsQuery} from "../../../../../../store/apiSlice";
-import ReactQuill from "react-quill";
-import {useState} from "react";
-import 'react-quill/dist/quill.snow.css';
+import {useMemo, useState} from "react";
 import Button from "../../../../../../components/forms/button";
+import 'react-quill/dist/quill.snow.css';
+import dynamic from "next/dynamic";
 
 export default function Page() {
 
     const {data: mailingLists, isLoading: isLoadingMailingLists} = useGetMailingListsQuery()
     const [value, setValue] = useState('');
+    const ReactQuill = useMemo(() => dynamic(() => import('react-quill'), { ssr: false }),[]);
+
 
     if (isLoadingMailingLists) return <div>Loading...</div>
     return <div>
