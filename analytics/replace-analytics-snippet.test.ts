@@ -11,7 +11,7 @@ describe('replaceAnalyticsCode', function () {
             subtotal: 5000,
             currency_code: 'cad'
         } as Order
-        expect(replaceAnalyticsCode("|FBQ_REPLACEMENT_TOKEN|", order)).to.be.equals("|fbq('track', 'Purchase', {value: 50, currency: 'CAD'})|")
+        expect(replaceAnalyticsCode("|FBQ_REPLACEMENT_TOKEN|", order)).to.be.equals("|fbq('track', 'Purchase', {value: 50, currency: 'CAD'});|")
     })
     it ('empty fb called when no order present', () => {
         expect(replaceAnalyticsCode("|FBQ_REPLACEMENT_TOKEN|", undefined)).to.be.equals("||")
