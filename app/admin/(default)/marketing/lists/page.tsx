@@ -1,0 +1,84 @@
+"use client"
+import {
+    useCreateMailingListMutation,
+    useGetAccountsQuery,
+    useGetMailingListsQuery
+} from "../../../../../store/apiSlice";
+import {PageName} from "../../../../../components/page-name";
+import TableActionHeader from "../../../../../components/tables/table-action-header";
+import TableWrapper from "../../../../../components/tables/table-wrapper";
+import TableColumn from "../../../../../components/tables/table-column";
+import {formatDate} from "../../../../../utils/date";
+import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
+import EmptyListState from "../../../../../components/empty-list-state";
+import {TextInput} from "../../../../../components/forms/text-input";
+import * as React from "react";
+import {useState} from "react";
+import {Form, Formik} from "formik";
+import {SelectInput} from "../../../../../components/forms/select-input";
+import Button from "../../../../../components/forms/button";
+import {toast, ToastContainer} from "react-toastify";
+import {toastOptions} from "../../../../../utils/toast-options";
+
+export default function Page() {
+    const {data: mailingLists, refetch: refetchMailingLists} = useGetMailingListsQuery()
+    const [createMailingList] = useCreateMailingListMutation()
+    const [showNewListModal, setShowNewListModal] = useState(false)
+    const {data: accounts} = useGetAccountsQuery()
+
+    return <>
+        <MarketingTabs activeId={"lists"}/>
+        <PageName title={"Mailing Lists"}/>
+
+        <TableActionHeader title={"Mailing Lists"} description={"Mailing Lists you can send emails to."} onClick={() => setShowNewListModal(true)} linkText={"Create List"}/>
+        {mailingLists && mailingLists.length !== 0 && <TableWrapper>
+            <thead className="bg-gray-50">
+            <tr>
+                <TableColumn heading={true}>List Name</TableColumn>
+                <TableColumn heading={true}>Account</TableColumn>
+                <TableColumn heading={true}>Created</TableColumn>
+            </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+            {mailingLists.map(c => <tr key={c.id}>
+                <TableColumn>{c.providerList.name}</TableColumn>
+                <TableColumn>{c.account.name}</TableColumn>
+                <TableColumn>{formatDate(c.created_at)}</TableColumn>
+            </tr> )}
+            </tbody>
+        </TableWrapper>}
+        <EmptyListState list={mailingLists} message={"No mailing lists found."}/>
+
+
+        <Formik initialValues={ {accountId: '', name: ''} } onSubmit={async (values) => {
+            try {
+                await createMailingList(values).unwrap()
+                setShowNewListModal(false)
+                toast.success("List created successfully", toastOptions)
+                refetchMailingLists()
+            } catch (e: any) {
+                toast.warning("Could not create list", toastOptions)
+            }
+        }
+        }>{props => <Form>
+
+            {showNewListModal && <div className={`modal ${showNewListModal ? 'modal-open' : ''}`}>
+            <div className="modal-box">
+                <h3 className="font-bold text-lg">Create List</h3>
+                <div className="flex flex-col gap-y-4 mt-4">
+                    <SelectInput label="Account" name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
+                    <TextInput label="Name" name="name" type="text"
+                    />
+                </div>
+                <div className="modal-action">
+                    <button type={"button"} className="btn btn-ghost" onClick={e => setShowNewListModal(false)}>Cancel</button>
+                    <Button type={"submit"} >Create List</Button>
+                </div>
+            </div>
+        </div>}
+
+        </Form>}
+        </Formik>
+        <ToastContainer/>
+    </>
+}

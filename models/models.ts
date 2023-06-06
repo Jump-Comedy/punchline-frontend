@@ -256,3 +256,29 @@ export type Review = {
     note: string
     customer: Customer
 }
+
+export type MailingList = {
+    id: string
+    account: Account
+    providerList: ListMonkList
+    created_at: Date
+
+}
+export type ListMonkCampaign = {
+    id: number
+    created_at: Date
+    updated_at: Date
+    views: number
+    clicks: number
+    bounces: number
+    name: string
+    subject: string
+    status: string
+    lists: ListMonkList[]
+}
+
+export type ListMonkList = {
+    id: number
+    name: string
+    subscriber_count: number
+}

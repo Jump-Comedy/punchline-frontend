@@ -1,0 +1,38 @@
+"use client"
+import {PageName} from "../../../../../components/page-name";
+import TableActionHeader from "../../../../../components/tables/table-action-header";
+import TableWrapper from "../../../../../components/tables/table-wrapper";
+import TableColumn from "../../../../../components/tables/table-column";
+import {useGetCampaignsQuery} from "../../../../../store/apiSlice";
+import {formatDate} from "../../../../../utils/date";
+import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
+import EmptyListState from "../../../../../components/empty-list-state";
+
+export default function Page() {
+
+    const {data: campaigns} = useGetCampaignsQuery()
+
+    return <>
+        <MarketingTabs activeId={"campaigns"}/>
+        <PageName title={"Campaign Management"}/>
+
+        <TableActionHeader title={"Campaigns"} description={"List of campaigns"} linkHref={"/admin/marketing/campaigns/create"} linkText={"Create Campaign"}/>
+        {campaigns && campaigns.items.length !== 0 && <TableWrapper>
+            <thead className="bg-gray-50">
+                <tr>
+                    <TableColumn heading={true}>Name</TableColumn>
+                    <TableColumn heading={true}>Status</TableColumn>
+                    <TableColumn heading={true}>Created</TableColumn>
+                </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+            {campaigns.items.map(c => <tr key={c.id}>
+                        <TableColumn>{c.name}</TableColumn>
+                        <TableColumn>{c.status}</TableColumn>
+                        <TableColumn>{formatDate(c.created_at)}</TableColumn>
+                </tr> )}
+            </tbody>
+        </TableWrapper>}
+        <EmptyListState list={campaigns?.items} message={"No campaigns found."}/>
+    </>
+}

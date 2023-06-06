@@ -32,7 +32,7 @@ export const toShowtimeEventPageForReactDatePicker = (showtime: string): string 
 }
 
 
-export const formatDate = (fullDateString: string): string => {
+export const formatDate = (fullDateString: string | Date): string => {
     return dayjs(fullDateString).format(SHOWTIME_FORMAT_DISPLAY)
 }
 
