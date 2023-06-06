@@ -20,3 +20,5 @@ describe('replaceAnalyticsCode', function () {
         expect(replaceAnalyticsCode("|FBQ_REPLACEMENT_TOKEN|FBQ_REPLACEMENT_TOKEN|", undefined)).to.be.equals("|||")
     })
 });
+
+//
