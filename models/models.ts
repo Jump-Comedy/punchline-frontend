@@ -266,6 +266,7 @@ export type MailingList = {
 }
 export type ListMonkCampaign = {
     id: number
+    body: string
     created_at: Date
     updated_at: Date
     views: number
@@ -274,6 +275,7 @@ export type ListMonkCampaign = {
     name: string
     subject: string
     status: string
+    from_email: string
     lists: ListMonkList[]
 }
 
@@ -281,4 +283,11 @@ export type ListMonkList = {
     id: number
     name: string
     subscriber_count: number
+}
+
+export type Campaign = {
+    providerCampaign: ListMonkCampaign
+    id: string
+    account: Account
+    created_at: Date
 }

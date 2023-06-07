@@ -3,15 +3,15 @@ import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
-import {useGetCampaignsQuery} from "../../../../../store/apiSlice";
+import {useGetAccountsQuery, useGetCampaignsQuery} from "../../../../../store/apiSlice";
 import {formatDate} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
+import TableLink from "../../../../../components/tables/table-link";
 
 export default function Page() {
 
     const {data: campaigns} = useGetCampaignsQuery()
-
     return <>
         <MarketingTabs activeId={"campaigns"}/>
         <PageName title={"Campaign Management"}/>
@@ -27,8 +27,10 @@ export default function Page() {
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {campaigns.items.map(c => <tr key={c.id}>
-                        <TableColumn>{c.name}</TableColumn>
-                        <TableColumn>{c.status}</TableColumn>
+                        <TableColumn>
+                            <TableLink href={`/admin/marketing/campaigns/${c.id}`}>{c.providerCampaign.name}</TableLink>
+                        </TableColumn>
+                        <TableColumn>{c.providerCampaign.status}</TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
                 </tr> )}
             </tbody>
