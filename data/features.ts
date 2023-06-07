@@ -8,6 +8,10 @@ export default [
         description: 'Never wait for a payment! Get immediate payments directly into your account at the moment tickets are purchased.'
     },
     {
+        title: 'Immediate Audience Feedback',
+        description: 'Get feedback from the audience immediately after the show ends through a one-click star rating (with option to provide comments).'
+    },
+    {
       title: "Embeddable Widget",
       description: "Sell tickets to your shows without the user ever leaving your site."
     },
