@@ -8,6 +8,8 @@ import {deleteLineItemFromCart, selectCartState, updateLineItemQuantity} from ".
 import {Cart} from "@medusajs/medusa";
 import {useState} from "react";
 import {useAppDispatch} from "../store/store";
+import {FaCircleNotch} from "react-icons/fa";
+import * as React from "react";
 
 type CartItemsProps = {
     deleteLineItem?: () => void
@@ -17,18 +19,29 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
     const cart = useSelector(selectCartState) as Cart;
     const [quantityMap, setQuantityMap] = useState<Map<string, number>>(new Map())
     const dispatch = useAppDispatch()
+    const [deleteItemLoadingIndicator, setDeleteItemLoadingIndicator] = useState("")
+    const [updateItemLoadingIndicator, setUpdateItemLoadingIndicator] = useState("")
 
 
     const internalDeleteLineItem = async (lineItemId: string) => {
+        setDeleteItemLoadingIndicator(lineItemId)
         await dispatch(deleteLineItemFromCart(lineItemId))
         if (deleteLineItem) deleteLineItem()
+        setDeleteItemLoadingIndicator("")
     }
     const internalUpdateQuantity = async (lineItemId: string) => {
-        if (!quantityMap.has(lineItemId)) return;
+        setUpdateItemLoadingIndicator(lineItemId)
+        if (!quantityMap.has(lineItemId)) {
+            setUpdateItemLoadingIndicator("")
+            return
+        }
         const quantity = quantityMap.get(lineItemId) as number
-        if (isNaN(quantity)) return;
+        if (isNaN(quantity)) {
+            setUpdateItemLoadingIndicator("")
+        }
         const result = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
         if (updateQuantity) updateQuantity(result)
+        setUpdateItemLoadingIndicator("")
     }
 
 
@@ -57,7 +70,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
                                 className="-m-2.5 bg-white p-2.5 flex items-center justify-center text-gray-400 hover:text-gray-500"
                             >
                                 <span className="sr-only">Remove</span>
-                                <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                                {deleteItemLoadingIndicator === item.id ? <FaCircleNotch className={"h-5 w-5"}/> : <TrashIcon className="h-5 w-5" aria-hidden="true" />}
                             </button>
                         </div>
                     </div>
@@ -77,7 +90,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
                                     })
                                 }} defaultValue={item.quantity} type={"text"}
                                        className="rounded-md border w-16 border-gray-300 text-base font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
-                                <a className={"pl-1 text-sm text-gray-700"} href={"#"} onClick={e => {e.preventDefault(); internalUpdateQuantity(item.id)}}>Update</a>
+                                {updateItemLoadingIndicator === item.id ? <FaCircleNotch className={"h-5 w-5"}/> : <a className={"pl-1 text-sm text-gray-700"} href={"#"} onClick={e => {e.preventDefault(); internalUpdateQuantity(item.id)}}>Update</a>}
                             </div>
                         </div>
                     </div>
