@@ -15,7 +15,8 @@ export type CampaignValues = {
     name: string
     body: string
     listId: string
-    fromEmail: string
+    replyToEmail: string
+    fromEmailName: string
     subject: string
     accountId: string
 }
@@ -75,7 +76,8 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
                          optionDisplayField={(o: any) => o.providerList.name }/>
             <TextInput label={"Name"} name={"name"}/>
             <TextInput label={"Subject"} name={"subject"}/>
-            <TextInput label={"From Email"} name={"fromEmail"}/>
+            <TextInput label={"Reply-To Email"} name={"replyToEmail"}/>
+            <TextInput label={"From Email Name"} name={"fromEmailName"}/>
             <div>
                 <ReactQuill
                     modules={ {

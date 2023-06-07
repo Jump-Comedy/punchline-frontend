@@ -13,12 +13,13 @@ type CampaignValues = {
     name: string
     body: string
     listId: string
-    fromEmail: string
+    replyToEmail: string
+    fromEmailName: string
     subject: string
     accountId: string
 }
 const initialValues: CampaignValues = {
-    accountId: "", body: "", fromEmail: "", listId: "", name: "", subject: ""
+    accountId: "", body: "", fromEmailName: "", listId: "", name: "", subject: "", replyToEmail: ""
 
 }
 export default function Page() {

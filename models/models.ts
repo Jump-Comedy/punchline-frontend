@@ -275,7 +275,8 @@ export type ListMonkCampaign = {
     name: string
     subject: string
     status: string
-    from_email: string
+    fromEmailName: string
+    replyToEmail: string
     lists: ListMonkList[]
 }
 
