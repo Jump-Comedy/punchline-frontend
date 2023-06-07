@@ -3,20 +3,22 @@ import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
-import {useGetAccountsQuery, useGetCampaignsQuery} from "../../../../../store/apiSlice";
+import {useGetCampaignsQuery, useGetMailingListsQuery} from "../../../../../store/apiSlice";
 import {formatDate} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableLink from "../../../../../components/tables/table-link";
+import {Message} from "../../../../../components/message";
+import Link from "next/link";
 
 export default function Page() {
-
+    const {data: mailingLists} = useGetMailingListsQuery()
     const {data: campaigns} = useGetCampaignsQuery()
     return <>
         <MarketingTabs activeId={"campaigns"}/>
         <PageName title={"Campaign Management"}/>
 
-        <TableActionHeader title={"Campaigns"} description={"List of campaigns"} linkHref={"/admin/marketing/campaigns/create"} linkText={"Create Campaign"}/>
+        {mailingLists && mailingLists.length !== 0 && <><TableActionHeader title={"Campaigns"} description={"List of campaigns"} linkHref={"/admin/marketing/campaigns/create"} linkText={"Create Campaign"}/>
         {campaigns && campaigns.items.length !== 0 && <TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
@@ -36,5 +38,7 @@ export default function Page() {
             </tbody>
         </TableWrapper>}
         <EmptyListState list={campaigns?.items} message={"No campaigns found."}/>
+            </>}
+        {mailingLists && mailingLists.length === 0 && <Message message={<div>You don't have any lists to create campaigns for. <Link className={"underline font-semibold"} href={"/admin/marketing/lists"}>Create a list to get started.</Link></div>} title={"No Lists Exist"} type={"warning"}/>}
     </>
 }

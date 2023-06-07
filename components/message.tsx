@@ -3,7 +3,7 @@ import {ExclamationIcon, XIcon} from "@heroicons/react/solid";
 import {FaCheck} from "react-icons/fa";
 
 type MessageProps = {
-    message: string
+    message: string | React.ReactNode
     type: string | undefined
     title?: string | undefined
 }
