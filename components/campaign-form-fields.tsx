@@ -49,7 +49,6 @@ function imageHandler() {
 export default function CampaignFormFields({initialValues, onSubmit}: CampaignFormFieldsProps) {
     const ReactQuill = useMemo(() => dynamic(() => import('react-quill'), { ssr: false }),[]);
 
-    const [body, setBody] = useState('');
     const {data: mailingLists, isLoading: isLoadingMailingLists} = useGetMailingListsQuery()
     const {data: accounts = []} = useGetAccountsQuery()
     const [getCampaignHtmlPreview] = useLazyGetCampaignHtmlPreviewQuery()
@@ -71,8 +70,8 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
             <div>
                 <Button type={"button"} onClick={preview}>Preview Email</Button>
             </div>
-            <SelectInput label="Account" name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
-            <SelectInput label={"List"} name={"listId"} options={mailingLists} optionValueField="id"
+            <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account" name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
+            <SelectInput  defaultDisplay={"Select a List"} defaultDisplayValue={''} label={"List"} name={"listId"} options={mailingLists} optionValueField="id"
                          optionDisplayField={(o: any) => o.providerList.name }/>
             <TextInput label={"Name"} name={"name"}/>
             <TextInput label={"Subject"} name={"subject"}/>

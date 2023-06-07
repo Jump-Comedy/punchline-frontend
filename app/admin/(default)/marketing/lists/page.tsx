@@ -66,12 +66,12 @@ export default function Page() {
             <div className="modal-box">
                 <h3 className="font-bold text-lg">Create List</h3>
                 <div className="flex flex-col gap-y-4 mt-4">
-                    <SelectInput label="Account" name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
+                    <SelectInput  defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account" name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
                     <TextInput label="Name" name="name" type="text"
                     />
                 </div>
                 <div className="modal-action">
-                    <button type={"button"} className="btn btn-ghost" onClick={e => setShowNewListModal(false)}>Cancel</button>
+                    <button type={"button"} onClick={e => setShowNewListModal(false)}>Cancel</button>
                     <Button type={"submit"} >Create List</Button>
                 </div>
             </div>
