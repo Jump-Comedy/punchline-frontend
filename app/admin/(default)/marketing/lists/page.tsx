@@ -35,6 +35,7 @@ export default function Page() {
             <thead className="bg-gray-50">
             <tr>
                 <TableColumn heading={true}>List Name</TableColumn>
+                <TableColumn heading={true}>Subscribers</TableColumn>
                 <TableColumn heading={true}>Account</TableColumn>
                 <TableColumn heading={true}>Created</TableColumn>
             </tr>
@@ -42,6 +43,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {mailingLists.map(c => <tr key={c.id}>
                 <TableColumn>{c.providerList.name}</TableColumn>
+                <TableColumn>{c.providerList.subscriber_count}</TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
             </tr> )}
