@@ -28,7 +28,8 @@ export default function Page({params}: any) {
             fromEmailName: campaign.providerCampaign.fromEmailName,
             replyToEmail: campaign.providerCampaign.replyToEmail,
             listId: campaign.providerCampaign.lists[0].id as unknown as string,
-            accountId: campaign.account.id
+            accountId: campaign.account.id,
+            status: campaign.providerCampaign.status
         })
     }, [isLoadingGetCampaign, campaign])
 
