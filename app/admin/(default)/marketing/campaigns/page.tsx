@@ -39,6 +39,6 @@ export default function Page() {
         </TableWrapper>}
         <EmptyListState list={campaigns?.items} message={"No campaigns found."}/>
             </>}
-        {mailingLists && mailingLists.length === 0 && <Message message={<div>You don't have any lists to create campaigns for. <Link className={"underline font-semibold"} href={"/admin/marketing/lists"}>Create a list to get started.</Link></div>} title={"No Lists Exist"} type={"warning"}/>}
+        {mailingLists && mailingLists.length === 0 && <Message message={<div>You don&apos;t have any lists to create campaigns for. <Link className={"underline font-semibold"} href={"/admin/marketing/lists"}>Create a list to get started.</Link></div>} title={"No Lists Exist"} type={"warning"}/>}
     </>
 }
