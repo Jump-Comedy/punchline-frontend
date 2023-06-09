@@ -57,7 +57,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             try {
                 await createCustomer(values, cart.id, medusa)
             } catch (e: any) {
-                dispatch(addError("A customer with this email already exists. Please login."))
+                dispatch(addError("A previous order with this email already exists. Please try logging in (or creating an account) with the same email."))
                 return
             }
         }
