@@ -19,7 +19,11 @@ import {SelectInput} from "../../../../../components/forms/select-input";
 import Button from "../../../../../components/forms/button";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
+import Link from "next/link";
 
+const listUrl = (slug: string) => {
+    return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
+}
 export default function Page() {
     const {data: mailingLists, refetch: refetchMailingLists} = useGetMailingListsQuery()
     const [createMailingList] = useCreateMailingListMutation()
@@ -42,7 +46,7 @@ export default function Page() {
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {mailingLists.map(c => <tr key={c.id}>
-                <TableColumn>{c.providerList.name}</TableColumn>
+                <TableColumn>{c.providerList.name}<br/><Link target={"_blank"} className={"text-gray-500 text-xs"} href={listUrl(c.slug)}>{listUrl(c.slug)}</Link></TableColumn>
                 <TableColumn>{c.providerList.subscriber_count}</TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
