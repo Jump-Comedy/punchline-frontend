@@ -263,6 +263,7 @@ export type MailingList = {
     providerList: ListMonkList
     created_at: Date
     subscriber_count: string
+    slug: string
 
 }
 export type ListMonkCampaign = {
