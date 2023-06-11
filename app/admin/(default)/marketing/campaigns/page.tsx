@@ -25,6 +25,7 @@ export default function Page() {
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Created</TableColumn>
+                    <TableColumn heading={true}>Views/Clicks/Bounces</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -34,6 +35,7 @@ export default function Page() {
                         </TableColumn>
                         <TableColumn>{c.providerCampaign.status}</TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
+                        <TableColumn>{c.providerCampaign.views}/{c.providerCampaign.clicks}/{c.providerCampaign.bounces}</TableColumn>
                 </tr> )}
             </tbody>
         </TableWrapper>}
