@@ -12,7 +12,16 @@ import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser}
 import {classNames} from "../../models/models";
 import {CurrencyDollarIcon, MapIcon, StarIcon, UserIcon} from "@heroicons/react/solid";
 import Head from "next/head";
-import {FaAddressCard, FaFileInvoice, FaMicrophone, FaQrcode, FaShoppingCart, FaStore, FaUsers} from "react-icons/fa";
+import {
+    FaAddressCard,
+    FaEnvelopeSquare,
+    FaFileInvoice,
+    FaMicrophone,
+    FaQrcode,
+    FaShoppingCart,
+    FaStore,
+    FaUsers
+} from "react-icons/fa";
 import {PageName} from "../page-name";
 
 type NavItem = {
@@ -36,6 +45,7 @@ const nav: NavItem[] = [
     { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, permissions: ["manage:venues"] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
+    { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
