@@ -12,8 +12,12 @@ export default [
         description: 'Get feedback from the audience immediately after the show ends through a one-click star rating (with option to provide comments).'
     },
     {
-      title: "Embeddable Widget",
-      description: "Sell tickets to your shows without the user ever leaving your site."
+        title: 'Campaign Management & Mailing Lists',
+        description: 'Manage mailing lists, campaigns and send emails to your customers with full open, click and bounce tracking. '
+    },
+    {
+      title: "Branded Native Experience",
+      description: "Sell tickets to your shows without the user ever leaving your site when purchasing tickets."
     },
     {
         title: 'Calendar Invites',
