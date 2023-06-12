@@ -45,7 +45,7 @@ const nav: NavItem[] = [
     { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, permissions: ["manage:venues"] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
