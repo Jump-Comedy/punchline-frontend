@@ -31,11 +31,13 @@ export default function Page({params}: any) {
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>Name</TableColumn>
                 <TableColumn heading={true}>Email</TableColumn>
+                <TableColumn heading={true}>Status</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
-            {subscribers.map(s => <tr>
+            {subscribers.map(s => <tr key={s.id}>
                 <TableColumn>{s.name}</TableColumn>
                 <TableColumn>{s.email}</TableColumn>
+                <TableColumn>{s.status}</TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>

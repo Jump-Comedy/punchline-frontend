@@ -296,6 +296,8 @@ export type Campaign = {
 }
 
 export type Subscriber = {
+    id: number
     name: string
     email: string
+    status: string
 }
