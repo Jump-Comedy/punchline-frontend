@@ -52,7 +52,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {mailingLists.map(c => <tr key={c.id}>
                 <TableColumn>{c.providerList.name}<br/><Link target={"_blank"} className={"text-gray-500 text-xs"} href={listUrl(c.slug)}>{listUrl(c.slug)}</Link></TableColumn>
-                <TableColumn>{c.providerList.subscriber_count}</TableColumn>
+                <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>{c.providerList.subscriber_count}</TableLink></TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
                 <TableColumn><TableLink href="#" onClick={ (e: any) => { e.preventDefault(); setListImportingInto(c.id) } }>Import</TableLink></TableColumn>

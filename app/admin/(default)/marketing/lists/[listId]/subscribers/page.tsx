@@ -1,0 +1,48 @@
+"use client"
+import {useLazyGetListSubscribersQuery} from "../../../../../../../store/apiSlice";
+import TableActionHeader from "../../../../../../../components/tables/table-action-header";
+import TableWrapper from "../../../../../../../components/tables/table-wrapper";
+import {useState} from "react";
+import {PaginationInput, usePagination} from "../../../../../../../hooks/pagination";
+import {Subscriber} from "../../../../../../../models/models";
+import ReactPaginate from "react-paginate";
+import TableColumn from "../../../../../../../components/tables/table-column";
+import EmptyListState from "../../../../../../../components/empty-list-state";
+import {PageName} from "../../../../../../../components/page-name";
+
+export default function Page({params}: any) {
+    const [getListSubscribers, status] = useLazyGetListSubscribersQuery()
+    const [subscribers, setSubscribers] = useState<Subscriber[]>()
+    const loadItems = async (input: PaginationInput) => {
+        if (!params.listId) return;
+        const result = await getListSubscribers( {...input, listId: params.listId as string} )
+        setSubscribers(result.data?.items)
+        initialize(result.data?.count as number)
+    }
+
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems, dependencies: [params.listId]})
+
+
+    if (status.isLoading || !subscribers) return <div>Loading...</div>
+    return <>
+        <PageName title={"Subscribers in a List"}/>
+        <TableActionHeader title={"Subscribers"} description={"Subscribers in a list"}/>
+        {subscribers.length !== 0 ? <><TableWrapper>
+            <thead className="bg-gray-50">
+                <TableColumn heading={true}>Name</TableColumn>
+                <TableColumn heading={true}>Email</TableColumn>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+            {subscribers.map(s => <tr>
+                <TableColumn>{s.name}</TableColumn>
+                <TableColumn>{s.email}</TableColumn>
+            </tr>)}
+            </tbody>
+        </TableWrapper>
+        <ReactPaginate
+            onPageChange={handlePageChange}
+            pageRangeDisplayed={5}
+            pageCount={pageCount}
+        /></> : <EmptyListState list={subscribers} message={"No subscribers in this list."}/>}
+    </>
+}

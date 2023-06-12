@@ -294,3 +294,8 @@ export type Campaign = {
     account: Account
     created_at: Date
 }
+
+export type Subscriber = {
+    name: string
+    email: string
+}
