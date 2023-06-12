@@ -631,14 +631,14 @@ export const apiSlice = createApi({
             query: (campaignId) => ( `/admin/mailing-list/api/campaigns/${campaignId}`)
         }),
 
-        createCampaign: builder.mutation<ListMonkCampaign, CampaignValues>({
+        createCampaign: builder.mutation<Campaign, CampaignValues>({
             query: (payload) => ({
                 url: `/admin/mailing-list/api/campaigns`,
                 method: 'POST',
                 body: payload
             })
         }),
-        updateCampaign: builder.mutation<ListMonkCampaign, CampaignValues>({
+        updateCampaign: builder.mutation<Campaign, CampaignValues>({
             query: (payload) => ({
                 url: `/admin/mailing-list/api/campaigns/${payload.id}`,
                 method: 'POST',

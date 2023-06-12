@@ -11,6 +11,7 @@ import {ToastContainer} from "react-toastify";
 import CampaignFormFields, {CampaignValues} from "../../../../../../components/campaign-form-fields";
 import * as React from "react";
 import {useEffect, useState} from "react";
+import {MarketingTabs} from "../../../../../../components/mailing-list-tabs";
 
 export default function Page({params}: any) {
     const dispatch = useAppDispatch()
@@ -46,6 +47,7 @@ export default function Page({params}: any) {
     }
     if (!initialValues) return <div>Loading...</div>
     return <div>
+        <MarketingTabs activeId={"campaigns"}/>
         <PageName title={"Edit Campaign"}/>
         <ToastContainer/>
         <CampaignFormFields initialValues={initialValues} onSubmit={update}/>

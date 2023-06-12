@@ -91,9 +91,12 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
                  title={"Campaign Published!"}/> :
         <Formik initialValues={initialValues} onSubmit={onSubmit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-3xl"}>
-                <div>
+                {initialValues.id && <div className={"flex gap-x-6"}>
                     <Button type={"button"} onClick={preview}>Preview Email</Button>
-                </div>
+                    <Button onClick={() => setShowStartCampaignModal(true)}
+                            additionalclassnames={"!bg-green-600 !focus:ring-green-500"}
+                            type={"button"}>Start Campaign</Button>
+                </div>}
                 <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account"
                              name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
                 <SelectInput defaultDisplay={"Select a List"} defaultDisplayValue={''} label={"List"} name={"listId"}
@@ -119,9 +122,6 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
                 </div>
                 <>{initialValues.status === "draft" ? <div className={"mt-16 gap-x-8 flex"}>
                         <Button type={"submit"}>Save Changes</Button>
-                        {initialValues.id && <Button onClick={() => setShowStartCampaignModal(true)}
-                                                     additionalclassnames={"!bg-green-600 !focus:ring-green-500"}
-                                                     type={"button"}>Start Campaign</Button>}
                     </div> :
                     <div className={"mt-16"}><Message message={"Published campaigns cannot be edited"} type={"warning"}
                                                       title={"Campaign Published"}/></div>}</>

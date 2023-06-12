@@ -9,6 +9,8 @@ import ReactPaginate from "react-paginate";
 import TableColumn from "../../../../../../../components/tables/table-column";
 import EmptyListState from "../../../../../../../components/empty-list-state";
 import {PageName} from "../../../../../../../components/page-name";
+import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
+import * as React from "react";
 
 export default function Page({params}: any) {
     const [getListSubscribers, status] = useLazyGetListSubscribersQuery()
@@ -25,6 +27,7 @@ export default function Page({params}: any) {
 
     if (status.isLoading || !subscribers) return <div>Loading...</div>
     return <>
+        <MarketingTabs activeId={"lists"}/>
         <PageName title={"Subscribers in a List"}/>
         <TableActionHeader title={"Subscribers"} description={"Subscribers in a list"}/>
         {subscribers.length !== 0 ? <><TableWrapper>
