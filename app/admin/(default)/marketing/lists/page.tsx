@@ -22,6 +22,7 @@ import {toastOptions} from "../../../../../utils/toast-options";
 import Link from "next/link";
 import {FileInput} from "../../../../../components/forms/file-input";
 import TableLink from "../../../../../components/tables/table-link";
+import {ROLE_ADMIN, useAdminUser} from "../../../../../hooks/admin-user";
 
 const listUrl = (slug: string) => {
     return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
@@ -33,6 +34,7 @@ export default function Page() {
     const [listImportingInto, setListImportingInto] = useState("")
     const {data: accounts} = useGetAccountsQuery()
     const [importSubscribersIntoList, importStatus] = useImportSubscribersIntoListMutation()
+    const {hasRole} = useAdminUser()
 
     return <>
         <MarketingTabs activeId={"lists"}/>
@@ -46,7 +48,7 @@ export default function Page() {
                 <TableColumn heading={true}>Subscribers</TableColumn>
                 <TableColumn heading={true}>Account</TableColumn>
                 <TableColumn heading={true}>Created</TableColumn>
-                <TableColumn heading={true}>Import</TableColumn>
+                {hasRole(ROLE_ADMIN) && <TableColumn heading={true}>Import</TableColumn>}
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -55,7 +57,7 @@ export default function Page() {
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>{c.providerList.subscriber_count}</TableLink></TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
-                <TableColumn><TableLink href="#" onClick={ (e: any) => { e.preventDefault(); setListImportingInto(c.id) } }>Import</TableLink></TableColumn>
+                {hasRole(ROLE_ADMIN) && <TableColumn><TableLink href="#" onClick={ (e: any) => { e.preventDefault(); setListImportingInto(c.id) } }>Import</TableLink></TableColumn>}
             </tr> )}
             </tbody>
         </TableWrapper>}
