@@ -16,6 +16,8 @@ import CustomerFieldsForCheckout from "../../../components/forms/customer-fields
 import CartItems from "../../../components/cart-items";
 import {addError, clearMessages} from "../../../store/messages-slice";
 import {scrollToTop} from "../../../utils/scroll-to-top";
+import {isApiError} from "../../../guards/isApiError";
+import {toastWarning} from "../../../utils/display-errors";
 
 export type CartCustomerValues = {
     firstName: string
@@ -91,8 +93,8 @@ export default function Page() {
     const dispatch = useAppDispatch();
 
     const updateQuantity = async (result: any) => {
-        if (!result.payload) {
-            toast.warning('Could not update quantity.', toastOptions);
+        if (isApiError(result.payload)) {
+            toastWarning(result.payload)
             return
         }
         toast.success('Quantity updated', toastOptions);

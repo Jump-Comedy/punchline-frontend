@@ -1,14 +1,19 @@
-import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
+import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import Medusa from "@medusajs/medusa-js";
 import {AppState} from "./store";
 import {Cart, Region} from "@medusajs/medusa";
+import {rejectOrThrowError} from "../utils/display-errors";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
-export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any) => {
+export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
-    const response = await medusa.carts.lineItems.create(cartId, lineItem);
-    return addShippingOption(response.cart)
+    try {
+        const response = await medusa.carts.lineItems.create(cartId, lineItem);
+        return addShippingOption(response.cart)
+    } catch (e: any) {
+        return rejectOrThrowError(e, thunkAPI)
+    }
 })
 
 async function addShippingOption(cart: Partial<Cart>) {
@@ -23,8 +28,12 @@ async function addShippingOption(cart: Partial<Cart>) {
 
 export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: any, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
-    const response = await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
-    return addShippingOption(response.cart)
+    try {
+        const response = await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
+        return addShippingOption(response.cart)
+    } catch (e: any) {
+        return rejectOrThrowError(e, thunkAPI)
+    }
 })
 
 export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (lineItemId: string, thunkAPI) => {
@@ -139,7 +148,7 @@ export interface CartState {
     regionStatus: RegionStatus
     stripeSecretKey: string | undefined
     status: 'idle' | 'loading' | 'succeeded' | 'failed',
-    error: string | null | undefined
+    error: string | null | undefined | {error: {message: string}}
 }
 
 const initialState: CartState = {
@@ -192,9 +201,10 @@ const cartSlice = createSlice({
                 state.status = 'succeeded'
                 state.cart = action.payload
             })
-            .addCase(addLineItemToCart.rejected, (state, action) => {
+            .addCase(addLineItemToCart.rejected, (state, action: PayloadAction<any>) => {
                 state.status = 'failed'
-                state.error = action.error.message
+                console.log("action1 is ", JSON.stringify(action, null, 2))
+                state.error = action.payload
             })
             .addCase(completeCart.pending, (state, action) => {
                 state.status = 'loading'
@@ -228,9 +238,10 @@ const cartSlice = createSlice({
                 // Add any fetched posts to the array
                 state.cart = action.payload
             })
-            .addCase(updateLineItemQuantity.rejected, (state, action) => {
+            .addCase(updateLineItemQuantity.rejected, (state, action: PayloadAction<any>) => {
                 state.status = 'failed'
-                state.error = action.error.message
+                console.log("action is ", JSON.stringify(action, null, 2))
+                state.error = action.payload
             })
             .addCase(updateCustomerIdInCart.pending, (state, action) => {
                 state.status = 'loading'

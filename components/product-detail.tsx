@@ -16,6 +16,8 @@ import ProductVariantOptions from "./product-variant-options";
 import ProductQuantitySelector from "./product-quantity-selector";
 import ProductThumbnail from "./product-thumbnail";
 import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
+import {isApiError} from "../guards/isApiError";
+import {toastWarning} from "../utils/display-errors";
 
 
 export default function ProductDetail({product}: {product: Product}) {
@@ -39,8 +41,8 @@ export default function ProductDetail({product}: {product: Product}) {
             quantity: selectedQuantity
         };
         const result = await dispatch(addLineItemToCart(lineItem));
-        if (!result.payload) {
-            toast.warning('Could not add to cart.', toastOptions);
+        if (isApiError(result.payload)) {
+            toastWarning(result.payload)
         } else {
             sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariant?.id))
             if (action === 'checkout') {

@@ -301,3 +301,7 @@ export type Subscriber = {
     email: string
     status: string
 }
+
+export type ApiError = {
+    error: string[]
+}
