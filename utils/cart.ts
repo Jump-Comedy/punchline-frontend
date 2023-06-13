@@ -1,6 +1,6 @@
 import {Product, ProductVariant} from "../models/models";
 import {CartCustomerValues} from "../app/store/cart/page";
-import {object, string} from "yup";
+import {mixed, object, string} from "yup";
 import Medusa from "@medusajs/medusa-js";
 import {Cart} from "@medusajs/medusa";
 
@@ -16,7 +16,8 @@ export const validateCustomerCartFields = (values: CartCustomerValues) => {
     let customerSchema = object({
         email: string().required("Email is required.").email("Email is required."),
         firstName: string().required("First name is required."),
-        lastName: string().required("Last name is required.")
+        lastName: string().required("Last name is required."),
+        termsOfService: mixed().required("You must agree to the Terms of Service")
     })
     customerSchema.validateSync(values, {abortEarly: false})
 }

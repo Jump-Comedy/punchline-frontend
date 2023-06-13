@@ -1,6 +1,8 @@
 import {TextInput} from "./forms/text-input";
 import Link from "next/link";
 import {FormikProps} from "formik";
+import {CheckboxInput} from "./forms/checkbox-input";
+import {useRef} from "react";
 
 type CustomerPersonalInfoFieldsProps = {
     loggedIn: boolean
@@ -8,6 +10,7 @@ type CustomerPersonalInfoFieldsProps = {
     pathname: string | null
 }
 export default function CustomerPersonalInfoFields({props, loggedIn, pathname}: CustomerPersonalInfoFieldsProps) {
+    const modalRef = useRef(null)
     return <div className="mt-4">
         <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
             <div className="form-control w-full">
@@ -29,6 +32,39 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname}: 
                 <Link target={"_top"} href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${pathname}`} className="btn-link a-sign-in-link">
                     or Sign In (social logins available)
                 </Link></div>}
+            <div>
+                <CheckboxInput name={"termsOfService"} label={<span>I agree to the <Link className={"underline"} href={"#"} onClick={(e: any) => {
+                    e.preventDefault();
+                    // @ts-ignore
+                    modalRef.current.showModal()
+                }
+                }>terms of service</Link> <span className={"text-gray-500 text-xs"}>(very brief, read without leaving page)</span></span>}/>
+            </div>
         </div>
+        <dialog ref={modalRef}  className="modal">
+            <form method="dialog" className="modal-box">
+                <h3 className="font-bold text-lg">How we use your email</h3>
+                <p className={"my-6"}>
+                    We will send you three emails:
+                </p>
+                <ol className={"list-decimal ml-4"}>
+                    <li className={"py-2"}>One with your tickets in them. This will contain a PDF and an invoice. You can show this email at the door.</li>
+                    <li className={"py-2"}>One to ask for a review of the show you just watched.</li>
+                    <li className={"py-2"}>One with info about other shows <strong>very closely related</strong> to the one you purchased (usually at the same venue/city).
+                        You can click the &apos;Unsubscribe&apos; link in this email to never hear from us again. If you don&apos;t, we&apos;ll send occasional (and relevant) emails to you which you can unsubscribe from any time.</li>
+                </ol>
+                <p className={"my-6"}>
+                    We also promise:
+                </p>
+                <ol className={"list-decimal ml-4"}>
+                    <li className={"py-2"}>Never give or sell your personal information including your email to anyone.</li>
+                    <li className={"py-2"}>Never send you information unrelated to comedy events.</li>
+                </ol>
+                <div className="modal-action">
+                    {/* if there is a button in form, it will close the modal */}
+                    <button className="btn">Close</button>
+                </div>
+            </form>
+        </dialog>
     </div>
 }
