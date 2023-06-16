@@ -580,8 +580,8 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        getDraftOrderInviteVariants: builder.query<ProductVariant[], string>({
-            query: (code) =>  { return { url: `/store/c/draft-order-invite/${code}/variants`} },
+        getDraftOrderInviteVariants: builder.query<{variants: ProductVariant[], defaultTicketsPerShowPerEmail: number | undefined}, string>({
+            query: (code) =>  { return { url: `/store/c/draft-order-invite/${code}`} },
         }),
         createDraftOrder: builder.mutation<any, CreateDraftOrderValues>({
             query: (payload) => ({

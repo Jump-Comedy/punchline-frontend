@@ -29,6 +29,8 @@ export default function AddDraftOrderInvite({product, onClose, onComplete}: {pro
     const [initialValues, setInitialValues] = useState<CreateLinkValues>({
         maxTicketsPerShowPerEmail: 4,
         variantIds: [],
+        maxTickets: 20,
+        defaultTicketsPerShowPerEmail: 4
     })
 
     if (!product) return <div>Loading...</div>
@@ -42,6 +44,8 @@ export default function AddDraftOrderInvite({product, onClose, onComplete}: {pro
                     )}</div>
                 </div>
                 <TextInput label={"Maximum Tickets per Showtime per Email"} name={"maxTicketsPerShowPerEmail"}/>
+                <TextInput label={"Maximum Tickets Overall"} name={"maxTickets"}/>
+                <TextInput label={"Default Value of Tickets"} name={"defaultTicketsPerShowPerEmail"}/>
                 <div className="modal-action">
                     <Button onClick={() => onClose()}>Cancel</Button>
                     <Button type={"submit"}>Create Link</Button>

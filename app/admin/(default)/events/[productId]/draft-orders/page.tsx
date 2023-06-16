@@ -18,6 +18,8 @@ import Link from "next/link";
 
 export type CreateLinkValues = {
     maxTicketsPerShowPerEmail: number
+    defaultTicketsPerShowPerEmail: number
+    maxTickets: number
     variantIds: string[]
 }
 export default function Page({params}: any) {
@@ -62,6 +64,8 @@ export default function Page({params}: any) {
                 <TableColumn heading={true}>Shows</TableColumn>
                 <TableColumn heading={true}>URL</TableColumn>
                 <TableColumn heading={true}>Max/Show/Email</TableColumn>
+                <TableColumn heading={true}>Max Tickets</TableColumn>
+                <TableColumn heading={true}>Default Tickets</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -76,6 +80,8 @@ export default function Page({params}: any) {
                         </Form></Formik></div>
                     </TableColumn>
                     <TableColumn>{d.maxTicketsPerShowPerEmail}</TableColumn>
+                    <TableColumn>{d.maxTickets}</TableColumn>
+                    <TableColumn>{d.defaultTicketsPerShowPerEmail}</TableColumn>
                 </tr>
             ))}
             </tbody>

@@ -32,7 +32,7 @@ export default function Page({params}: any) {
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
     const pathname = usePathname()
     const dispatch = useAppDispatch()
-    const {data: variants = [], isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
+    const {data: invite, isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
     const [createCustomer] = useCreateCustomerMutation()
 
@@ -66,13 +66,13 @@ export default function Page({params}: any) {
         return true;
     }
 
-    if (isLoading) return <div>Loading...</div>
+    if (isLoading || !invite) return <div>Loading...</div>
     return <>
         <PageName title={"Claim Tickets"}/>
         <Formik enableReinitialize={true}
                 initialValues={ {
                     ...customerInfoInitialValues,
-                    _quantity: variants.map(() => 2),
+                    _quantity: invite.variants.map(() => invite.defaultTicketsPerShowPerEmail),
                     regionId: localStorage.getItem("regionId"), quantity: 0, variantId: '', code: params.code}
                 }
                 onSubmit={async (values: any) => {
@@ -97,7 +97,7 @@ export default function Page({params}: any) {
             <CustomerPersonalInfoFields loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
-        {variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>
+        {invite.variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>
 
 
             <div className="md:flex md:items-center md:justify-between md:space-x-5">

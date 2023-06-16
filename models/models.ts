@@ -243,6 +243,8 @@ export type DraftOrderInvite = {
     code: string
     draftOrderInviteVariants: DraftOrderInviteVariant[]
     maxTicketsPerShowPerEmail: number
+    maxTickets: number
+    defaultTicketsPerShowPerEmail: number
 }
 
 type DraftOrderInviteVariant = {
