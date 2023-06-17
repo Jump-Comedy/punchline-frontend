@@ -127,7 +127,7 @@ export default function Page({params}: any) {
                         </p>
                     </div>
                 </div>
-                <div className="mt-6 flex flex-col-reverse justify-stretch space-y-4 space-y-reverse sm:flex-row-reverse sm:justify-end sm:space-x-reverse sm:space-y-0 sm:space-x-3 md:mt-0 md:flex-row md:space-x-3">
+                <div className="mt-6 flex flex-row gap-x-4">
                     <div className={"w-16"}><TextInput name={`_quantity[${idx}]`}/></div>
                     <Button onClick={() => {
                         props.setFieldValue("quantity", props.values._quantity[idx])
