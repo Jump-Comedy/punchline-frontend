@@ -43,7 +43,10 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname}: 
         </div>
         <dialog ref={modalRef}  className="modal modal-bottom sm:modal-middle">
             <form method="dialog" className="modal-box">
-                <h3 className="font-bold text-lg">How we use your email</h3>
+                <div className={"flex flex-row gap-x-6 items-center"}>
+                    <h3 className="font-bold text-xl">How we use your email</h3>
+                     <button className="btn btn-secondary btn-md">Close</button>
+                </div>
                 <p className={"my-6"}>
                     We will send you three emails:
                 </p>
@@ -60,10 +63,6 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname}: 
                     <li className={"py-2"}>Never give or sell your personal information including your email to anyone.</li>
                     <li className={"py-2"}>Never send you information unrelated to comedy events.</li>
                 </ol>
-                <div className="modal-action">
-                    {/* if there is a button in form, it will close the modal */}
-                    <button className="btn">Close</button>
-                </div>
             </form>
         </dialog>
     </div>
