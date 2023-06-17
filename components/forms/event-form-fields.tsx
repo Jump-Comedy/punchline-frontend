@@ -15,7 +15,7 @@ import {FileInput} from "./file-input";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
-import {Participant} from "../../models/models";
+import {Participant, PlaceAddress} from "../../models/models";
 import Image from "next/image";
 import DatePicker from "react-datepicker";
 
@@ -24,6 +24,7 @@ import Link from "next/link";
 import {FaExternalLinkAlt} from "react-icons/fa";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../utils/toast-options";
+import Places from "../places";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -44,7 +45,7 @@ export type Show = {
 export type EventValues = {
     id?: string
     currencyCode: string
-    venueArrangementId?: string;
+    providerPlaceId?: string; // outgoing
     title: string;
     description?: string;
     shows: Show[]
@@ -54,6 +55,7 @@ export type EventValues = {
     accountId: string
     participantName: string
     participantEmail: string
+    venue?: PlaceAddress // incoming
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
@@ -72,7 +74,6 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const {data: currencies = []} = useGetCurrenciesQuery()
-    const {data: venueArrangements = []} = useGetVenueArrangementsQuery()
     const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
     const [getParticipants] = useLazyGetParticipantsQuery()
     const {data: accounts = []} = useGetAccountsQuery()
@@ -105,18 +106,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         setLoadParticipants(p => p+1)
     }
 
-    const [venueArrangementId, setVenueArrangementId] = useState<string>();
     const [accountId, setAccountId] = useState<string>("");
 
     useEffect(() => {
-        if (venueArrangements.length !== 0 && !initialValues.venueArrangementId) {
-            setVenueArrangementId(venueArrangements[0]?.id)
-        }
         if (accounts.length !== 0 && !initialValues.accountId) {
             setAccountId(accounts[0]?.id)
         }
-
-    }, [venueArrangements, currencies, venueArrangementId, accountId, initialValues])
+    }, [currencies, accountId, initialValues])
 
     useEffect(() => {
         if (!getParticipants) return
@@ -150,12 +146,15 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                      optionValueField="id" defaultDisplay="Choose an Account"
                                      options={accounts}/>
                     }
-
-
-                    <SelectInput label="Select a Venue"
-                                 name="venueArrangementId" optionDisplayField="name"
-                                 optionValueField="id" defaultDisplay="Choose a venue"
-                                 options={venueArrangements}/>
+                    <div>
+                        <div className={"block text-sm font-medium text-gray-700"}>Venue</div>
+                        <Places name={"providerPlaceId"} defaultValue={ {
+                            label: initialValues.venue ? initialValues.venue.name : '',
+                            value: initialValues.venue ? initialValues.venue.id : ''}
+                        } onChange={ (pa: PlaceAddress) => {
+                            props.setFieldValue("providerPlaceId", pa.id)
+                        }}/>
+                    </div>
                     <TextInput label="Event Title" name="title" type="text" />
 
                     <TextInput label="Description" name="description" textarea />

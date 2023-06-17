@@ -50,10 +50,11 @@ export default function Page({params}: any) {
             thumbnail: product.thumbnail,
             title: product.title,
             currencyCode: product.variants[0].prices[0].currency_code,
-            venueArrangementId: product.venueArrangement.id,
+            venue: product.venue,
             productCategoryId: product.categories && product.categories.length !== 0 ? product.categories[0].id : '',
             participantEmail: '',
             participantName: '',
+            providerPlaceId: product.venue.id,
             shows: product.variants.map(v => { return {
                 price: v.prices[0].amount/100,
                 title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',

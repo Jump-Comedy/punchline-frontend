@@ -79,6 +79,7 @@ export type User = MedusaUser &  {
 export type Product = MedusaProduct & {
     account: Account
     venueArrangement: VenueArrangement
+    venue: PlaceAddress
     activeVariants: ProductVariant[]
     inactiveVariants: ProductVariant[]
     categories: ProductCategory[]
@@ -306,4 +307,9 @@ export type Subscriber = {
 
 export type ApiError = {
     error: string[]
+}
+
+export type PlaceAddress = {
+    id: string
+    name: string
 }
