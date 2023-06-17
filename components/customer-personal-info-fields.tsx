@@ -41,7 +41,7 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname}: 
                 }>terms of service</Link> <span className={"text-gray-500 text-xs"}>(very brief, read without leaving page)</span></span>}/>
             </div>
         </div>
-        <dialog ref={modalRef}  className="modal">
+        <dialog ref={modalRef}  className="modal modal-bottom sm:modal-middle">
             <form method="dialog" className="modal-box">
                 <h3 className="font-bold text-lg">How we use your email</h3>
                 <p className={"my-6"}>
