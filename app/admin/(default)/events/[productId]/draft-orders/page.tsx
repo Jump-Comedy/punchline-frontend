@@ -66,6 +66,7 @@ export default function Page({params}: any) {
                 <TableColumn heading={true}>Max/Show/Email</TableColumn>
                 <TableColumn heading={true}>Max Tickets</TableColumn>
                 <TableColumn heading={true}>Default Tickets</TableColumn>
+                <TableColumn heading={true}>Redemptions</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -82,6 +83,7 @@ export default function Page({params}: any) {
                     <TableColumn>{d.maxTicketsPerShowPerEmail}</TableColumn>
                     <TableColumn>{d.maxTickets}</TableColumn>
                     <TableColumn>{d.defaultTicketsPerShowPerEmail}</TableColumn>
+                    <TableColumn>{d.totalRedemptions}</TableColumn>
                 </tr>
             ))}
             </tbody>
