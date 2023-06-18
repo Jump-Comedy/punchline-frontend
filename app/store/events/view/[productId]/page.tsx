@@ -18,9 +18,17 @@ async function getData(productId: string) {
 export async function generateMetadata({ params }: any): Promise<Metadata> {
     const product = productTransformer(await get(`/seo/events/${params.productId}?new=1`))
     const comics = product.variants.flatMap(v => v.variantParticipants.flatMap(vp => vp.participant.name))
+
     return {
         title: product.title,
         description: product.description,
+        openGraph: {
+            title: product.title,
+            description: product.description as string,
+            images: [{
+                url: product.thumbnail as string,
+            }]
+        },
         keywords: ["comedy", "shows", product.venueArrangement.venue.name].concat(comics)
     }
 }
