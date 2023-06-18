@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
         openGraph: {
             title: product.title,
             description: product.description as string,
+            type: "website",
+            url: `${process.env.STORE_URL}/store/events/view/${product.id}`,
             images: [{
                 url: product.thumbnail as string,
             }]
