@@ -6,7 +6,7 @@ export default function CustomerBasicInfo({customer, avoidEmail}: {customer: Cus
     if (!customer) {
         return <></>
     } else if (customer.first_name && customer.last_name) {
-        return <>{customer.first_name} {customer.last_name}  {avoidEmail ? '' : `${customer.email}`}</>
+        return <>{customer.last_name}, {customer.first_name} {avoidEmail ? '' : `(${customer.email})`}</>
     } else {
         return <>{customer.email}</>
     }
