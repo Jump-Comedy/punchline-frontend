@@ -6,7 +6,7 @@ export default function TicketListUngrouped({items}: any) {
         {items.map( (t: any, idx: number) => (
             <tr key={t.id}>
                 <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}>{t.id.substr(-4)}</td>
-                <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}>{t.order.display_id}</td>
+                <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}>{t.order.display_id} {t.order.draft_order_id && <div className={"badge badge-sm"}>Free</div>}</td>
                 <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}><CustomerBasicInfo customer={t.order.customer}/></td>
             </tr>
         ))}
