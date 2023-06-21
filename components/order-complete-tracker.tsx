@@ -26,5 +26,5 @@ export function OrderCompleteTracker({order}: OrderCompleteTrackerProps) {
         sendGaEvent('purchase', createPurchasePayload(order))
     }, [])
     return trackedEnabled ? <img src={`https://tradablebits.com/pixels/7177683/event?event_name=${encodeURIComponent(title)}&event_amount=${order.subtotal/100}&order_key=${order.id}`}
-                style={{width: 0, height: 0, display: 'none'}}/> : <></>
+                style={{width: 0, height: 0}}/> : <></>
 }
