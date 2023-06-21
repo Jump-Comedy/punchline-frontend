@@ -8,7 +8,7 @@ import Image from "next/image";
 
 export default async function Page() {
 
-    const venuesByCity: [string, Venue[][]] = await getData()
+    const venues: Venue[] = await getData()
 
     return <>
         <Head>
@@ -17,11 +17,9 @@ export default async function Page() {
             <meta name="description" content="Clubs hosting their shows on My Comedy Tickets"/>
         </Head>
         <PageName title={"Clubs"}/>
-        {venuesByCity.map((vbc) => (
-            <div key={vbc[0] as string}>
-                <h2 className={"text-2xl border-b-2 pb-2 mb-4 mt-8 uppercase font-extrabold"}>{vbc[0] as string}</h2>
-                <div className={"grid grid-cols-2 md:grid-cols-4 gap-4"}>
-                    {(vbc[1] as Venue[]).map( (venue: Venue) => (
+        <div className={"grid grid-cols-2 md:grid-cols-4 gap-4"}>
+        {venues.map((venue) => (
+
                         <div key={venue.id} className="card card-compact w-full bg-base-100 shadow-xl">
                             <figure><Image width={500} height={500} src={venue.thumbnail} alt={venue.name} /></figure>
                             <div className="card-body">
@@ -31,15 +29,13 @@ export default async function Page() {
                                 </div>
                             </div>
                         </div>
-                    ))}
 
-                </div>
-            </div>
         ))}
+        </div>
     </>
 }
 
-async function getData() {
+async function getData(): Promise<Venue[]> {
     return await get(`/seo/venues`)
 }
 
