@@ -34,8 +34,8 @@ export default function Page() {
     const dispatch = useAppDispatch()
     useEffect(() => {
         const load = async () => {
-            const products = await getProducts()
-            setProducts(products.data)
+            const products = await getProducts({offset: 0, limit: 25})
+            setProducts(products.data?.items)
         }
         load()
     }, [getProducts])
