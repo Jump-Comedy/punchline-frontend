@@ -106,12 +106,12 @@ export default function Page() {
                             <dt className="sr-only">Title</dt>
                             <dd className="mt-1 truncate  sm:hidden">
                                 <TableLink href={`/admin/events/${p.id}/orders`}>
-                                    {p.variants.map(v => (v as ProductVariant).orderCount).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
+                                    {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
                             </dd>
                             <dt className="sr-only sm:hidden">Email</dt>
                             <dd className="mt-1 truncate sm:hidden">
                                 <TableLink href={`/admin/events/${p.id}/tickets`}>
-                                    {p.variants.map(v => (v as ProductVariant).ticketsSoldCount).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
+                                    {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                             </dd>
                             <dd className="mt-1 truncate sm:hidden">
                                 <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
@@ -120,11 +120,11 @@ export default function Page() {
                     </td>
                     <TableColumn hideOnMobile={true}>
                         <TableLink href={`/admin/events/${p.id}/orders`}>
-                            {p.variants.map(v => (v as ProductVariant).orderCount).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
+                            {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
                     </TableColumn>
                     <TableColumn hideOnMobile={true}>
                         <TableLink href={`/admin/events/${p.id}/tickets`}>
-                            {p.variants.map(v => (v as ProductVariant).ticketsSoldCount).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
+                            {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
                     <TableColumn hideOnMobile={true}>
                         <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
