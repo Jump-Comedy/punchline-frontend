@@ -55,8 +55,8 @@ export default function Page({params}: any) {
     useEffect(() => {
         setSelectedProduct(params.productId)
         const load = async () => {
-            const products = await getProducts()
-            setProducts(products.data as Product[])
+            const products = await getProducts({offset: 0, limit: 25})
+            setProducts(products.data?.items as Product[])
         }
         load()
     }, [getProducts, params.productId, products])
