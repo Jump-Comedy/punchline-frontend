@@ -7,16 +7,18 @@ import {
 import {useAppDispatch} from "../../../../store/store";
 import {addError, addSuccess} from "../../../../store/messages-slice";
 import * as React from "react";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import Head from "next/head";
 import Image from "next/image";
-import {Product} from "../../../../models/models";
+import {Product, ProductVariant} from "../../../../models/models";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
 import TableColumn from "../../../../components/tables/table-column";
 import TableLink from "../../../../components/tables/table-link";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableActionHeader from "../../../../components/tables/table-action-header";
+import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
+import ReactPaginate from "react-paginate";
 
 export default function Page() {
 
@@ -24,13 +26,16 @@ export default function Page() {
     const [products, setProducts] = useState<Product[]>()
     const [render, setRender] = useState(0)
 
+    const loadItems = useCallback(async (input: PaginationInput) => {
+        const products = await getProducts(input)
+        setProducts(products.data?.items as Product[])
+        initialize(products.data?.count as number)
+
+    }, [getProducts])
+
 
     useEffect(() => {
-        const load = async () => {
-            const products = await getProducts()
-            setProducts(products.data as Product[])
-        }
-        load()
+        loadItems(defaultPaginationInput)
     }, [getProducts, render])
 
     const [deleteProduct] = useDeleteProductMutation();
@@ -55,6 +60,9 @@ export default function Page() {
         }
     }
 
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
+
+    if (!products) return <div>Loading...</div>
     return <>
         <Head>
             <title>Manage Events</title>
@@ -81,7 +89,7 @@ export default function Page() {
                 </tr>
                 </thead>
                             <tbody className="divide-y divide-gray-200 bg-white">
-                {products && products.map( (p) => (
+                {products.map( (p) => (
                 <tr key={p.id}>
                     <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
                         <div className="flex items-center space-x-3">
@@ -97,11 +105,13 @@ export default function Page() {
                         <dl className="font-normal lg:hidden flex gap-x-6">
                             <dt className="sr-only">Title</dt>
                             <dd className="mt-1 truncate  sm:hidden">
-                                <TableLink href={`/admin/events/${p.id}/orders`}>Orders</TableLink>
+                                <TableLink href={`/admin/events/${p.id}/orders`}>
+                                    {p.variants.map(v => (v as ProductVariant).orderCount).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
                             </dd>
                             <dt className="sr-only sm:hidden">Email</dt>
                             <dd className="mt-1 truncate sm:hidden">
-                                <TableLink href={`/admin/events/${p.id}/tickets`}>Tickets</TableLink>
+                                <TableLink href={`/admin/events/${p.id}/tickets`}>
+                                    {p.variants.map(v => (v as ProductVariant).ticketsSoldCount).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                             </dd>
                             <dd className="mt-1 truncate sm:hidden">
                                 <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
@@ -109,10 +119,12 @@ export default function Page() {
                         </dl>
                     </td>
                     <TableColumn hideOnMobile={true}>
-                        <TableLink href={`/admin/events/${p.id}/orders`}>Orders</TableLink>
+                        <TableLink href={`/admin/events/${p.id}/orders`}>
+                            {p.variants.map(v => (v as ProductVariant).orderCount).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
                     </TableColumn>
                     <TableColumn hideOnMobile={true}>
-                        <TableLink href={`/admin/events/${p.id}/tickets`}>Tickets</TableLink>
+                        <TableLink href={`/admin/events/${p.id}/tickets`}>
+                            {p.variants.map(v => (v as ProductVariant).ticketsSoldCount).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
                     <TableColumn hideOnMobile={true}>
                         <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
@@ -141,5 +153,12 @@ export default function Page() {
                 </tr>
                 ))}
                 </tbody>
-        </TableWrapper></>
+        </TableWrapper>
+        <ReactPaginate
+            onPageChange={handlePageChange}
+            pageRangeDisplayed={5}
+            pageCount={pageCount}
+        />
+
+    </>
 }
