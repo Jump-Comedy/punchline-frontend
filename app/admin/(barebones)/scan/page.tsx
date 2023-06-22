@@ -5,6 +5,7 @@ import {Product} from "../../../../models/models";
 import Image from 'next/image'
 import Link from "next/link";
 import {toShowtime} from "../../../../utils/date";
+import {defaultPaginationInput} from "../../../../hooks/pagination";
 
 export default function Page() {
     const [getProducts] = useLazyGetProductsToManageQuery()
@@ -12,8 +13,8 @@ export default function Page() {
 
     useEffect(() => {
         const load = async () => {
-            const products = await getProducts()
-            setProducts(products.data as Product[])
+            const products = await getProducts({limit: 100, offset: 0})
+            setProducts(products.data?.items as Product[])
         }
         load()
     }, [getProducts])
