@@ -32,6 +32,12 @@ export default function ReviewList({reviews, showDetailShowInfo}: ReviewListProp
             <tbody className="divide-y divide-gray-200 bg-white">
             {reviews.map(r => <tr key={r.id}>
                 <TableColumn>
+                    {showDetailShowInfo ? <div>
+                        <div>{r.variant.product.title}</div>
+                        <div className={"text-xs text-gray-500"}>{getVariantShowtimeOnly(r.variant)}</div>
+                    </div> : getVariantShowtimeOnly(r.variant)}
+                </TableColumn>
+                <TableColumn>
                     <CustomerBasicInfo customer={r.customer}/>
                 </TableColumn>
                 <TableColumn>
@@ -39,12 +45,6 @@ export default function ReviewList({reviews, showDetailShowInfo}: ReviewListProp
                 </TableColumn>
                 <TableColumn>
                     {r.note}
-                </TableColumn>
-                <TableColumn>
-                    {showDetailShowInfo ? <div>
-                        <div>{r.variant.product.title}</div>
-                        <div className={"text-xs text-gray-500"}>{getVariantShowtimeOnly(r.variant)}</div>
-                    </div> : getVariantShowtimeOnly(r.variant)}
                 </TableColumn>
             </tr>)}
             </tbody>
