@@ -149,7 +149,7 @@ export default function Page() {
                             setRender(r => r + 1)
                             toast.success("Category added", toastOptions)
                         } catch (e: any) {
-                            toast.warning("Could not add category", toastOptions)
+                            toast.warning(e.data.error[0], toastOptions)
                         }
                     } }>{props =>
                 <Form className={"grid grid-cols-1 gap-8"}>
