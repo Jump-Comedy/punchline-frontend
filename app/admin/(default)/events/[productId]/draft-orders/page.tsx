@@ -15,6 +15,7 @@ import TableColumn from "../../../../../../components/tables/table-column";
 import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
+import EmptyListState from "../../../../../../components/empty-list-state";
 
 export type CreateLinkValues = {
     maxTicketsPerShowPerEmail: number
@@ -87,7 +88,7 @@ export default function Page({params}: any) {
                 </tr>
             ))}
             </tbody>
-        </TableWrapper> : <p className={"p-6"}>No purchase invites exist.</p>}
+        </TableWrapper> : <EmptyListState list={invites} message="No purchase invites exist."/>}
 
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
             <AddDraftOrderInvite onComplete={() => refetch()} onClose={() => setShowAddModal(false)} product={product}/>
