@@ -19,6 +19,7 @@ import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableActionHeader from "../../../../components/tables/table-action-header";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
 import ReactPaginate from "react-paginate";
+import EmptyListState from "../../../../components/empty-list-state";
 
 export default function Page() {
 
@@ -71,7 +72,7 @@ export default function Page() {
         <TableActionHeader title={"Manage Events"}
                            description={"A list of all events that you have access to."}
                            linkHref={"/admin/events/create"} linkText={"Add Event"}/>
-        <TableWrapper>
+        {products.length !== 0 ? <><TableWrapper>
                             <thead className="bg-gray-50">
                 <tr>
                     <th></th>
@@ -158,7 +159,7 @@ export default function Page() {
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
             pageCount={pageCount}
-        />
+        /></> : <EmptyListState list={products} message={"No events found."}/>}
 
     </>
 }
