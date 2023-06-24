@@ -1,7 +1,7 @@
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {useAddAccountMutation} from "../store/apiSlice";
-import AccountFormFields2 from "./accont-form-fields2";
+import AccountFormFields2 from "./account-form-fields2";
 import {FormModes} from "../models/models";
 import * as React from "react";
 
