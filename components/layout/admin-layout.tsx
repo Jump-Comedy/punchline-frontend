@@ -40,8 +40,8 @@ type AdminLayoutProps = {
 }
 
 const nav: NavItem[] = [
-    { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
