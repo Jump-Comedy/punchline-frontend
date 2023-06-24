@@ -6,7 +6,7 @@ import {BellIcon, CalendarIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/out
 import Messages from "../messages";
 import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
-import {useRouter} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
 import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
@@ -51,11 +51,11 @@ const nav: NavItem[] = [
     { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Old Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Categories', href: '/admin/product-categories/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Cities', href: '/admin/cities/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Categories', href: '/admin/product-categories', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Cities', href: '/admin/cities', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
     { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Users', href: '/admin/users/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Users', href: '/admin/users', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
 
 ]
 
@@ -65,11 +65,18 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [navigation, setNavigation] = useState<NavItem[]>([])
     const {loggedIn, hasRole, hasPermission} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
+    const pathname = usePathname() as string
 
     useEffect(() => {
         if (!loggedIn) return;
         setNavigation(() => {
-            return nav.filter(item => hasRole(item.roles) || hasPermission(item.permissions))
+            const filteredNav = nav.filter(item => hasRole(item.roles) || hasPermission(item.permissions))
+            const withActiveSelected = filteredNav.map(fn =>  {
+                const firstTwoSegments = fn.href.split("/")
+                firstTwoSegments.length = 3
+                return {...fn, current: pathname.startsWith(firstTwoSegments.join("/"))} })
+            return withActiveSelected
+
         })
     }, [loggedIn])
 
