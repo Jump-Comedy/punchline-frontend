@@ -30,7 +30,7 @@ export default function EditAccount(props: EditAccountProps) {
         <div className={`modal modal-open`}>
             <div className="modal-box">
                 <h3 className="text-base font-semibold leading-6 text-gray-900"
-                    id="modal-title">Add Account</h3>
+                    id="modal-title">Edit Account</h3>
                 <AccountFormFields2 mode={FormModes.UPDATE} onClose={props.onClose} onSubmit={saveAccountHandler} initialValues={account} submitButtonText={"Update Account"}/>
             </div>
         </div>
