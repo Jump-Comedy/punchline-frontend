@@ -84,19 +84,6 @@ export default function StoreLayout({children}: any) {
                                     </div>
                                 ))}
                             </div>
-
-                            {!loggedIn && <div className="border-t border-gray-200 py-6 px-4 space-y-6">
-                                <div className="flow-root">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`} className="-m-2 p-2 block font-medium text-gray-900">
-                                        Create an account
-                                    </Link>
-                                </div>
-                                <div className="flow-root">
-                                    <Link href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/auth/auth0`} className="-m-2 p-2 block font-medium text-gray-900">
-                                        Sign in
-                                    </Link>
-                                </div>
-                            </div>}
                         </div>
                     </Transition.Child>
                 </Dialog>
