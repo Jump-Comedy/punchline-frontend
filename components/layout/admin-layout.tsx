@@ -49,7 +49,7 @@ const nav: NavItem[] = [
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
+    { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN] },
     { name: 'Old Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Categories', href: '/admin/product-categories', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Cities', href: '/admin/cities', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
