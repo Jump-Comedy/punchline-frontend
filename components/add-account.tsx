@@ -1,6 +1,6 @@
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
-import {useAddAccountMutation} from "../store/apiSlice";
+import {useUpdateAccountMutation} from "../store/apiSlice";
 import AccountFormFields2 from "./account-form-fields2";
 import {FormModes} from "../models/models";
 import * as React from "react";
@@ -10,11 +10,11 @@ type AddAccountProps = {
     onComplete: () => void
 }
 export default function AddAccount(props: AddAccountProps) {
-    const [addAccount] = useAddAccountMutation()
+    const [updateAccount] = useUpdateAccountMutation()
 
     const createAccountHandler = async (values: any) => {
         try {
-            await addAccount({...values, params: {addUser: true}}).unwrap()
+            await updateAccount({...values, params: {addUser: true}}).unwrap()
             props.onComplete()
             toast.success("Account successfully added", toastOptions)
         } catch (e: any) {
