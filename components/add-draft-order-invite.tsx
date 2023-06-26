@@ -22,7 +22,7 @@ export default function AddDraftOrderInvite({product, onClose, onComplete}: {pro
             onComplete()
             onClose()
         } catch (e: any) {
-            toast.warning("Could not create invite.", toastOptions)
+            toast.warning(e.data.error[0], toastOptions)
         }
     }
 
@@ -36,7 +36,7 @@ export default function AddDraftOrderInvite({product, onClose, onComplete}: {pro
     if (!product) return <div>Loading...</div>
     return <div className="modal-box"><Formik initialValues={initialValues} onSubmit={createLink}>{props =>
         <Form>
-            <div className="flex flex-col gap-x-6 gap-y-4 max-w-xs">
+            <div className="flex flex-col gap-x-6 gap-y-4">
                 <div className={"flex flex-col"}>
                     <div className={"block text-sm font-medium leading-6 text-gray-900"}>Which showtimes should this apply to?</div>
                     <div>{product.variants.map((v) =>
@@ -47,8 +47,8 @@ export default function AddDraftOrderInvite({product, onClose, onComplete}: {pro
                 <TextInput label={"Maximum Tickets Overall"} name={"maxTickets"}/>
                 <TextInput label={"Default Value of Tickets"} name={"defaultTicketsPerShowPerEmail"}/>
                 <div className="modal-action">
-                    <Button onClick={() => onClose()}>Cancel</Button>
-                    <Button type={"submit"}>Create Link</Button>
+                    <button className={"btn btn-sm btn-ghost"} onClick={() => onClose()}>Cancel</button>
+                    <button className={"btn btn-primary btn-sm"} type={"submit"}>Create Link</button>
                 </div>
             </div>
         </Form>}
