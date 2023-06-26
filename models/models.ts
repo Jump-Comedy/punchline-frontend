@@ -213,6 +213,7 @@ export type ProductCategory = {
     id: string
     name: string
     handle: string
+    created_at: Date
 }
 
 export type TicketGroup = {

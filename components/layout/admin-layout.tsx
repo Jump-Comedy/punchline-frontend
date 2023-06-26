@@ -21,6 +21,7 @@ import {
     FaShoppingCart,
     FaStar,
     FaStore,
+    FaTh,
     FaUsers
 } from "react-icons/fa";
 import {PageName} from "../page-name";
@@ -41,6 +42,7 @@ type AdminLayoutProps = {
 
 const nav: NavItem[] = [
     { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
+    { name: 'Collections', href: '/admin/collections', icon: FaTh, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
