@@ -13,7 +13,7 @@ export default function Page() {
         <div className="lg:pr-14 max-w-xl ">
             <div className="text-base leading-7 text-gray-700 lg:max-w-lg">
                 <p>
-                    Made by comedians. Get in touch at mycomedytickets@gmail.com to add your show to the site.
+                    Made by comedians. Get in touch at info@mycomedytickets.com to add your show to the site.
                 </p>
             </div>
         </div>

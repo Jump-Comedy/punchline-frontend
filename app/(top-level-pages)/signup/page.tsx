@@ -42,7 +42,7 @@ export default function Page() {
         </div>
         </div>
         <p className={"mt-10"}>
-            Have questions? Email mycomedytickets@gmail.com
+            Have questions? Email info@mycomedytickets.com
         </p>
     </>
 }
