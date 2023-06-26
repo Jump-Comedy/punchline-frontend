@@ -1,5 +1,6 @@
 import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../utils/date";
+import {Product} from "../models/models";
 
 type VariantInfoProps = {
     variant: ProductVariant
@@ -11,6 +12,17 @@ export function VariantInfo({variant}: VariantInfoProps) {
 
 export const getVariantShowtimeOnly = (variant: ProductVariant) => {
     return toShowtime(variant.options[0].value)
+}
+
+export const getCondensedShowtimes = (product: Product) => {
+    let result = ""
+    product.variants.forEach( (value, index) => {
+        result += toShowtime(value.options[0].value, 'ddd MMM D, h:mm A')
+        if (index !== product.variants.length-1) {
+            result += ", "
+        }
+    })
+    return result
 }
 
 export const getVariantDisplayTitle = (variant: ProductVariant, withFormatting: boolean = true) => {

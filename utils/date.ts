@@ -7,11 +7,11 @@ export const SHOWTIME_FORMAT_STORED = 'YYYY-MM-DDTHH:mm'
 export const isDisplayShowtime = (date: string) => {
     return dayjs(date, SHOWTIME_FORMAT_DISPLAY).isValid()
 }
-export const toShowtime = (showtime: string): string => {
+export const toShowtime = (showtime: string, format = SHOWTIME_FORMAT_DISPLAY): string => {
     if (!showtime) return "";
     const date = dayjs(showtime, SHOWTIME_FORMAT_STORED)
     if (date.isValid()) {
-        return date.format(SHOWTIME_FORMAT_DISPLAY)
+        return date.format(format)
     }
     return showtime
 }

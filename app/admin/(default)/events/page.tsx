@@ -20,6 +20,7 @@ import TableActionHeader from "../../../../components/tables/table-action-header
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
 import ReactPaginate from "react-paginate";
 import EmptyListState from "../../../../components/empty-list-state";
+import {getCondensedShowtimes} from "../../../../components/variant-info";
 
 export default function Page() {
 
@@ -77,16 +78,9 @@ export default function Page() {
                 <tr>
                     <th></th>
                     <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Title</th>
-                    <TableColumn hideOnMobile={true} heading={true}>Orders</TableColumn>
-                    <TableColumn hideOnMobile={true} heading={true}>Tickets</TableColumn>
-                    <TableColumn hideOnMobile={true} heading={true}>Promo Codes</TableColumn>
-                    <TableColumn heading={true}>Analytics</TableColumn>
-                    <TableColumn heading={true}>Clone</TableColumn>
-                    <TableColumn heading={true}>Send Email</TableColumn>
-                    <TableColumn heading={true}>Purchase Invites</TableColumn>
-                    <TableColumn heading={true}>Reviews</TableColumn>
-                    <TableColumn heading={true}>Scan Tickets</TableColumn>
-                    <TableColumn heading={true}>Delete</TableColumn>
+                    <TableColumn heading={true} hideOnMobile={true}>Orders</TableColumn>
+                    <TableColumn heading={true} hideOnMobile={true}>Tickets</TableColumn>
+                    <TableColumn heading={true}>More Options</TableColumn>
                 </tr>
                 </thead>
                             <tbody className="divide-y divide-gray-200 bg-white">
@@ -95,27 +89,26 @@ export default function Page() {
                     <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
                         <div className="flex items-center space-x-3">
                             <div className="avatar">
-                                <div className="mask mask-squircle w-12 h-12">
-                                    {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={75} height={75}/>}
+                                <div className="mask mask-squircle w-14 h-14">
+                                    {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={100} height={100}/>}
                                 </div>
                             </div>
                         </div>
                     </td>
                     <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-                        <TableLink href={`/admin/events/${p.id}/edit`}>{p.title}</TableLink>
-                        <dl className="font-normal lg:hidden flex gap-x-6">
-                            <dt className="sr-only">Title</dt>
-                            <dd className="mt-1 truncate  sm:hidden">
+
+                            <div className={"flex flex-col"}>
+                                <TableLink href={`/admin/events/${p.id}/edit`}><span className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
+                                <span className={"text-gray-500 font-normal text-xs"}>{getCondensedShowtimes(p)}</span>
+                            </div>
+                        <dl className="font-normal flex gap-x-6">
+                            <dd className="mt-1 truncate lg:hidden">
                                 <TableLink href={`/admin/events/${p.id}/orders`}>
                                     {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
                             </dd>
-                            <dt className="sr-only sm:hidden">Email</dt>
-                            <dd className="mt-1 truncate sm:hidden">
+                            <dd className="mt-1 truncate lg:hidden">
                                 <TableLink href={`/admin/events/${p.id}/tickets`}>
                                     {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
-                            </dd>
-                            <dd className="mt-1 truncate sm:hidden">
-                                <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
                             </dd>
                         </dl>
                     </td>
@@ -127,29 +120,36 @@ export default function Page() {
                         <TableLink href={`/admin/events/${p.id}/tickets`}>
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
-                    <TableColumn hideOnMobile={true}>
-                        <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
-                    </TableColumn>
                     <TableColumn>
-                        <TableLink href={`/admin/events/${p.id}/analytics`}>Analytics</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <TableLink href={`/admin/events/${p.id}/email`}>Send Email</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <TableLink href={`/admin/events/${p.id}/draft-orders`}>Purchase Invites</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <TableLink href={`/admin/events/${p.id}/reviews`}>Reviews</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
+                        <div className="dropdown">
+                            <label tabIndex={0} className="btn btn-ghost btn-sm m-1">More</label>
+                            <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/analytics`}>Analytics</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/email`}>Send Email</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/draft-orders`}>Purchase Invites</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/reviews`}>Reviews</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
+                                </li>
+                            </ul>
+                        </div>
                     </TableColumn>
                 </tr>
                 ))}
