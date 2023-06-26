@@ -13,7 +13,7 @@ type ReviewListProps = {
 export default function ReviewList({reviews, showDetailShowInfo, showThumbnail}: ReviewListProps) {
 
 
-    return <div className={"flex gap-4"}>
+    return <div className={"flex flex-wrap gap-4"}>
         {reviews && reviews.length !== 0 ?
             <>{reviews.map(r => <div key={r.id} className="card w-80 bg-base-100 shadow-xl">
                 {showThumbnail && <figure className="px-5 pt-5">
