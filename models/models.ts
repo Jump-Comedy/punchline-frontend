@@ -317,3 +317,7 @@ export type PlaceAddress = {
     id: string
     name: string
 }
+
+export type Feedback = {
+    text: string
+}
