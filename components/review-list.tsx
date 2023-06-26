@@ -15,7 +15,7 @@ export default function ReviewList({reviews, showDetailShowInfo, showThumbnail}:
 
     return <div className={"flex gap-4"}>
         {reviews && reviews.length !== 0 ?
-            <>{reviews.map(r => <div className="card w-80 bg-base-100 shadow-xl">
+            <>{reviews.map(r => <div key={r.id} className="card w-80 bg-base-100 shadow-xl">
                 {showThumbnail && <figure className="px-5 pt-5">
                     <Image alt={r.variant.product.title} className={"rounded-xl"} height={200} width={200} src={r.variant.product.thumbnail as string}  />
                 </figure>}
