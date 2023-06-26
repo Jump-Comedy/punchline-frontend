@@ -10,7 +10,7 @@ export default function Page() {
     <p>
         This page shows reviews left on shows you either organized or performed in. Only you can see these, nobody else.
     </p>
-        {reviews && <ReviewList showDetailShowInfo={true} reviews={reviews.items}/>}
+        {reviews && <ReviewList showThumbnail={true} showDetailShowInfo={true} reviews={reviews.items}/>}
     </>
 
 }
