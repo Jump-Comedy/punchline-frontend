@@ -27,6 +27,7 @@ export default function Page() {
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
     const [render, setRender] = useState(0)
+    const [moreSelected, setMoreSelected] = useState("")
 
     const loadItems = useCallback(async (input: PaginationInput) => {
         const products = await getProducts(input)
@@ -121,9 +122,9 @@ export default function Page() {
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
                     <TableColumn>
-                        <div className="dropdown">
-                            <label tabIndex={0} className="btn btn-ghost btn-sm m-1">More</label>
-                            <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
+                        <details className="dropdown  dropdown-end">
+                        <summary onClick={ () => setMoreSelected((m) =>  m !== "" ? "" : p.id) } className="btn btn-ghost btn-sm m-1">{moreSelected === p.id ? 'Close' : 'More'}</summary>
+                            <ul tabIndex={0} className="dropdown-content z-[1000] overflow-visible menu p-2 shadow bg-base-100 rounded-box">
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
                                 </li>
@@ -149,7 +150,7 @@ export default function Page() {
                                     <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
                                 </li>
                             </ul>
-                        </div>
+                        </details>
                     </TableColumn>
                 </tr>
                 ))}
