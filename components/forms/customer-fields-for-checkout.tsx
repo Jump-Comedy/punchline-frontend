@@ -10,7 +10,7 @@ import {Stripe} from "@stripe/stripe-js";
 import StripePaymentForm from "../Form";
 import {formatRegionAmount} from "../../utils/price";
 import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {createCustomer, validateCustomerCartFields} from "../../utils/cart";
 import {createBeginCheckoutPayload, sendGaEvent} from "../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
@@ -39,6 +39,11 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     const dispatch = useAppDispatch()
     const cart = useSelector(selectCartState) as Cart;
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
+
+    const [storeUrl, setStoreUrl] = useState("")
+    useEffect(() => {
+        setStoreUrl(`${window.location.protocol}//${window.location.hostname}`)
+    }, [])
 
 
     const continueToPayment = async (values: CartCustomerValues) => {
@@ -117,7 +122,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     }
 
     return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}>{props => <Form>
-        <CustomerPersonalInfoFields loggedIn={loggedIn} props={props} pathname={pathname}/>
+        <CustomerPersonalInfoFields storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
         {!showPaymentSection && <div className="mt-4">
             <button
                 type={"submit"}

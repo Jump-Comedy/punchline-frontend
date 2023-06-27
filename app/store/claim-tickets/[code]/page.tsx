@@ -18,6 +18,7 @@ import {CartCustomerValues} from "../../cart/page";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {useAppDispatch} from "../../../../store/store";
 import Image from 'next/image'
+import {useEffect, useState} from "react";
 
 export type CreateDraftOrderValues = {
     email: string
@@ -35,6 +36,11 @@ export default function Page({params}: any) {
     const {data: invite, isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
     const [createCustomer] = useCreateCustomerMutation()
+
+    const [storeUrl, setStoreUrl] = useState("")
+    useEffect(() => {
+        setStoreUrl(`${window.location.protocol}//${window.location.hostname}`)
+    }, [])
 
     const validateCustomerFields = async (values: CartCustomerValues) => {
         try {
@@ -94,7 +100,7 @@ export default function Page({params}: any) {
                     }
         }}>{props => <Form>
             <div className={"flex flex-col gap-y-8 max-w-2xl"}>
-            <CustomerPersonalInfoFields loggedIn={loggedIn} props={props} pathname={pathname}/>
+            <CustomerPersonalInfoFields storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
         {invite.variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>
