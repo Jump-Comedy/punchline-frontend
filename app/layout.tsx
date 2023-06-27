@@ -11,7 +11,7 @@ import {fetchCart} from "../store/cart-slice";
 import {usePathname} from "next/navigation";
 import {clearMessages} from "../store/messages-slice";
 import Script from "next/script";
-import {useGetSiteQuery} from "../store/apiSlice";
+import {useLazyGetSiteQuery} from "../store/apiSlice";
 import {setSite} from "../store/site-slice";
 
 export default function RootLayout({ children }: {
@@ -40,13 +40,15 @@ export default function RootLayout({ children }: {
 
 function AppWrapper({children}: {children: React.ReactNode}) {
     const dispatch = useAppDispatch();
-    const {data: site} = useGetSiteQuery(window.location.host)
+    const [getSite] = useLazyGetSiteQuery()
     const pathname = usePathname();
     useEffect(() => {
-        if (site) {
+        const load = async () => {
+            const site = await getSite(window.location.host).unwrap()
             dispatch(setSite(site))
         }
-    }, [site])
+        load()
+    }, [getSite])
     useEffect(() => {
         console.log("fetching cart")
         dispatch(fetchCart())

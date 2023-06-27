@@ -723,7 +723,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-    useGetSiteQuery,
+    useLazyGetSiteQuery,
     useCreateFeedbackMutation,
     useDeletePaymentDestinationMutation,
     useGetAccountQuery,
