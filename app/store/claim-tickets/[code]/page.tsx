@@ -18,7 +18,9 @@ import {CartCustomerValues} from "../../cart/page";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import {useAppDispatch} from "../../../../store/store";
 import Image from 'next/image'
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
+import {useSelector} from "react-redux";
+import {selectSite} from "../../../../store/site-slice";
 
 export type CreateDraftOrderValues = {
     email: string
@@ -36,6 +38,7 @@ export default function Page({params}: any) {
     const {data: invite, isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
     const [createCustomer] = useCreateCustomerMutation()
+    const site = useSelector(selectSite)
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
@@ -71,7 +74,7 @@ export default function Page({params}: any) {
         }
         return true;
     }
-
+    if (!site) return <></>
     if (isLoading || !invite) return <div>Loading...</div>
     return <>
         <PageName title={"Claim Tickets"}/>
@@ -100,7 +103,7 @@ export default function Page({params}: any) {
                     }
         }}>{props => <Form>
             <div className={"flex flex-col gap-y-8 max-w-2xl"}>
-            <CustomerPersonalInfoFields storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
+            <CustomerPersonalInfoFields enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
         {invite.variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>

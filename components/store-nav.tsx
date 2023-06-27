@@ -9,14 +9,18 @@ import SettingsButton from "./settings-button";
 import StoreUserMenu from "./store-menu-icon";
 import ProfileButton from "./profile-button";
 import ReviewsButton from "./reviews-button";
+import {useSelector} from "react-redux";
+import {selectSite} from "../store/site-slice";
 
 export default function StoreNav() {
     const {loggedIn} = useStoreUser()
+    const site = useSelector(selectSite)
+    if (!site) return <></>
     return <div className="flex group relative dropdown">
         <CartButton/>
-        {!loggedIn && <LoginButton/>}
+        {site.enableCustomerLogin && !loggedIn && <LoginButton/>}
         {/* Profile dropdown */}
-        {loggedIn && <Menu as="div" className="ml-3">
+        {site.enableCustomerLogin && loggedIn && <Menu as="div" className="ml-3">
             <div>
                 <StoreUserMenu />
             </div>

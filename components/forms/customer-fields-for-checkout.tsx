@@ -1,7 +1,5 @@
 "use client"
 import {Form, Formik} from "formik";
-import {TextInput} from "./text-input";
-import Link from "next/link";
 import {CartCustomerValues} from "../../app/store/cart/page";
 import {usePathname} from "next/navigation";
 import {BeatLoader} from "react-spinners";
@@ -10,7 +8,7 @@ import {Stripe} from "@stripe/stripe-js";
 import StripePaymentForm from "../Form";
 import {formatRegionAmount} from "../../utils/price";
 import {getStripePaymentProviderId, loadStripeByRegion} from "../../utils/load-stripe";
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {createCustomer, validateCustomerCartFields} from "../../utils/cart";
 import {createBeginCheckoutPayload, sendGaEvent} from "../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
@@ -19,8 +17,8 @@ import {useMedusa} from "../../hooks/medusa";
 import {useAppDispatch} from "../../store/store";
 import {useSelector} from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
-import {addError} from "../../store/messages-slice";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
+import {selectSite} from "../../store/site-slice";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -39,12 +37,12 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     const dispatch = useAppDispatch()
     const cart = useSelector(selectCartState) as Cart;
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
+    const site = useSelector(selectSite)
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
         setStoreUrl(`${window.location.protocol}//${window.location.hostname}`)
     }, [])
-
 
     const continueToPayment = async (values: CartCustomerValues) => {
         if (preContinueToPaymentHook) {
@@ -121,8 +119,10 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
         })
     }
 
+    if (!site) return <></>
+
     return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}>{props => <Form>
-        <CustomerPersonalInfoFields storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
+        <CustomerPersonalInfoFields enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
         {!showPaymentSection && <div className="mt-4">
             <button
                 type={"submit"}

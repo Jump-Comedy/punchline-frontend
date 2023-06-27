@@ -9,8 +9,9 @@ type CustomerPersonalInfoFieldsProps = {
     props: FormikProps<any>
     pathname: string | null
     storeUrl: string
+    enableCustomerLogin: boolean
 }
-export default function CustomerPersonalInfoFields({props, loggedIn, pathname, storeUrl}: CustomerPersonalInfoFieldsProps) {
+export default function CustomerPersonalInfoFields({props, loggedIn, pathname, storeUrl, enableCustomerLogin}: CustomerPersonalInfoFieldsProps) {
     const modalRef = useRef(null)
     return <div className="mt-4">
         <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
@@ -29,7 +30,7 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
                            readOnly={props.values.email && loggedIn}
                            className={`input w-full ${props.values.email && loggedIn ? 'input-disabled focus:ring-0 outline-0 border-none' : 'input-bordered '}`}/>
             </div>
-            {!loggedIn && <div className="mt-1 mb-1">
+            {enableCustomerLogin && !loggedIn && <div className="mt-1 mb-1">
                 <Link target={"_top"} href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${storeUrl}${pathname}`} className="btn-link a-sign-in-link">
                     or Sign In (social logins available)
                 </Link></div>}
