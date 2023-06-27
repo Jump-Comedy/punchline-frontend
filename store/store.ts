@@ -2,6 +2,7 @@ import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
 import cartReducer from "./cart-slice";
 import messagesReducer from "./messages-slice";
 import regionReducer from "./region-slice";
+import siteReducer from "./site-slice";
 
 import { createWrapper } from "next-redux-wrapper";
 import {useDispatch} from "react-redux";
@@ -14,7 +15,8 @@ export const store = configureStore({
         [apiSlice.reducerPath]: apiSlice.reducer,
         'messages': messagesReducer,
         'user': userReducer,
-        'region': regionReducer
+        'region': regionReducer,
+        'site': siteReducer
     },
     middleware: getDefaultMiddleware =>
     getDefaultMiddleware().concat(apiSlice.middleware),

@@ -11,17 +11,8 @@ import {useStoreUser} from "../../hooks/store-user";
 import Link from "next/link";
 import Image from "next/image";
 import RegionSelector from "../region-selector";
-
-const navigation = {
-    pages: [
-        { name: 'Events', href: '/' },
-        { name: 'Clubs', href: '/clubs' },
-        { name: 'Features', href: '/features' },
-        { name: 'About', href: '/about' },
-        { name: 'Sign Up', href: '/signup' },
-        { name: 'Manage Events', href: '/admin' }
-    ],
-}
+import {useSelector} from "react-redux";
+import {selectSite} from "../../store/site-slice";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -37,6 +28,9 @@ export default function StoreLayout({children}: any) {
         }
         load()
     }, [getCustomerUser, dispatch])
+
+    const site = useSelector(selectSite)
+    if (!site) return <></>
     return (
         <div className="bg-white">
             {/* Mobile menu */}
@@ -76,10 +70,10 @@ export default function StoreLayout({children}: any) {
                             </div>
 
                             <div className="border-t border-gray-200 py-6 px-4 space-y-6">
-                                {navigation.pages.map((page) => (
-                                    <div key={page.name} className="flow-root">
-                                        <Link onClick={() => setMobileMenuOpen(false)} href={page.href} className="-m-2 p-2 block font-medium text-gray-900">
-                                            {page.name}
+                                {site.menu.main.map((page: any) => (
+                                    <div key={page.title} className="flow-root">
+                                        <Link onClick={() => setMobileMenuOpen(false)} href={page.path} className="-m-2 p-2 block font-medium text-gray-900">
+                                            {page.title}
                                         </Link>
                                     </div>
                                 ))}
@@ -105,7 +99,7 @@ export default function StoreLayout({children}: any) {
                                             <Image
                                                 priority={true}
                                                 className="h-14 w-auto"
-                                                src="https://i.imgur.com/VuRvaoH.png"
+                                                src={site.logo}
                                                 alt=""
                                                 width={450}
                                                 height={100}
@@ -114,13 +108,13 @@ export default function StoreLayout({children}: any) {
                                     </div>
 
                                     <div className="hidden h-full lg:flex">
-                                                {navigation.pages.map((page) => (
+                                                {site.menu.main.map((page: any) => (
                                                     <Link
-                                                        key={page.name}
-                                                        href={page.href}
+                                                        key={page.title}
+                                                        href={page.path}
                                                         className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
                                                     >
-                                                        {page.name}
+                                                        {page.title}
                                                     </Link>
                                                 ))}
                                     </div>
@@ -143,7 +137,7 @@ export default function StoreLayout({children}: any) {
                                         <Image
                                             priority={true}
                                             className="h-10 w-auto"
-                                            src="https://i.imgur.com/VuRvaoH.png"
+                                            src={site.logo}
                                             alt=""
                                             width={450}
                                             height={100}

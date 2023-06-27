@@ -714,12 +714,16 @@ export const apiSlice = createApi({
                 body: payload,
             })
         }),
+        getSite: builder.query<any, string>({
+            query: (id) => ( {url: `/store/c/sites/${id}`}),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetSiteQuery,
     useCreateFeedbackMutation,
     useDeletePaymentDestinationMutation,
     useGetAccountQuery,
