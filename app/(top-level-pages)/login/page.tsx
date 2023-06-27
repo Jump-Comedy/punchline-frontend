@@ -1,7 +1,8 @@
 "use client"
 import Link from "next/link";
-import {makeSlugUrl, storePageUrl} from "../../../utils/slug";
-
+function storePageUrl() {
+    return `${window.location.protocol}//${window.location.hostname}`
+}
 export default function Login() {
     return <>
         <div className="flex w-full">
