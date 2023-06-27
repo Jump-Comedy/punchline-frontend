@@ -7,6 +7,7 @@ import {FormModes} from "../models/models";
 import {useGetAccountsQuery} from "../store/apiSlice";
 import {SelectInput} from "./forms/select-input";
 import {makeSlugUrl} from "../utils/slug";
+import {useEffect} from "react";
 
 type CategoryValues = {
     accountId: string
@@ -23,9 +24,13 @@ type CategoryFormFieldsProps = {
 export default function CategoryFormFields({initialValues, onSubmit, onClose, submitButtonText, mode}: CategoryFormFieldsProps) {
 
     const {data: accounts} = useGetAccountsQuery()
-
+    useEffect(() => {
+        if (accounts && accounts.length === 1) {
+            initialValues.accountId = accounts[0].id
+        }
+    }, [accounts])
     if (!accounts) return <div>Loading...</div>
-    return <Formik initialValues={initialValues}
+    return <Formik enableReinitialize={true} initialValues={initialValues}
                    onSubmit={onSubmit}>{props =>
         <Form>
             <div className="mt-2 flex flex-col gap-y-4">
