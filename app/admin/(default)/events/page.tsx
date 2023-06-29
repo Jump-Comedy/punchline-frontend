@@ -122,8 +122,8 @@ export default function Page() {
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
                     <TableColumn>
-                        <details className={`dropdown dropdown-end ${moreSelected !== '' ? 'dropdown-open' : ''}`}>
-                        <summary onClick={ () => setMoreSelected((m) =>  m !== "" ? "" : p.id) } className="btn btn-ghost btn-sm m-1">{moreSelected === p.id ? 'Close' : 'More'}</summary>
+                        <details className={`dropdown dropdown-end`}>
+                        <summary className="btn btn-ghost btn-sm m-1">More</summary>
                             <ul tabIndex={0} className="dropdown-content z-[1000] overflow-visible menu p-2 shadow bg-base-100 rounded-box">
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
