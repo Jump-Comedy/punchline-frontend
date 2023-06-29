@@ -2,6 +2,7 @@ import {Order} from "@medusajs/medusa";
 import {useEffect, useState} from "react";
 import {Product} from "../models/models";
 import {createPurchasePayload, sendGaEvent} from "../utils/google-analytics";
+import Script from "next/script";
 
 type OrderCompleteTrackerProps = {
     order: Order
@@ -25,6 +26,12 @@ export function OrderCompleteTracker({order}: OrderCompleteTrackerProps) {
     useEffect(() => {
         sendGaEvent('purchase', createPurchasePayload(order))
     }, [])
-    return trackedEnabled ? <img src={`https://tradablebits.com/pixels/7177683/event?event_name=${encodeURIComponent(title)}&event_amount=${order.subtotal/100}&order_key=${order.id}`}
-                style={{width: 0, height: 0}}/> : <></>
+    return trackedEnabled ? <>
+        <Script id={`order-loader-snippet-${order.id}`} strategy={"afterInteractive"}>
+            {`
+             window.tbEvents = []; window.tbEvents.push({eventName:"purchase",eventAmount:'${order.subtotal/100}',orderKey:'${order.id}'});
+            `}
+        </Script>
+        <Script id={`order-loader-script-${order.id}`} strategy={"afterInteractive"} src={'https://tradablebits.com/pixels/7177683/sdk.js'}/>
+    </> : <></>
 }
