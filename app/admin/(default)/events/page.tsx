@@ -86,7 +86,7 @@ export default function Page() {
                 </thead>
                             <tbody className="divide-y divide-gray-200 bg-white">
                 {products.map( (p) => (
-                <tr key={p.id}>
+                <tr key={p.id} className={"overflow-visible"}>
                     <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
                         <div className="flex items-center space-x-3">
                             <div className="avatar">
@@ -124,7 +124,7 @@ export default function Page() {
                     <TableColumn>
                         <details className={`dropdown dropdown-end`}>
                         <summary className="btn btn-ghost btn-sm m-1">More</summary>
-                            <ul tabIndex={0} className="dropdown-content z-[1000] overflow-visible menu p-2 shadow bg-base-100 rounded-box">
+                            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box">
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
                                 </li>
