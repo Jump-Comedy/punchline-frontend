@@ -254,8 +254,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 </div>
 
             </div>
-            <div className="my-3 mb-10">
-                <button className="btn btn-primary w-full md:w-auto" type="submit">{submitButtonText}</button>
+            <div className="my-3">
+                <button className="btn btn-primary w-full md:w-auto mb-40" type="submit">{submitButtonText}</button>
             </div>
             </Form>}</Formik>
 }
