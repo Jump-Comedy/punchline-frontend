@@ -73,7 +73,7 @@ export default function ProductDetail({product}: {product: Product}) {
     if (product === undefined) return <></>;
     return <>{product && product.activeVariants && product.activeVariants.length !== 0 && <div className="bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
-            <div className="lg:max-w-lg lg:self-end">
+            <div className="lg:max-w-lg lg:self-auto">
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>
 
                 <section aria-labelledby="information-heading" className="mt-4">
@@ -96,7 +96,7 @@ export default function ProductDetail({product}: {product: Product}) {
             </div>
 
             {/* Product form */}
-            <div className="mt-10 lg:max-w-lg lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div className="mt-10">
                 <section aria-labelledby="options-heading">
                     <h2 id="options-heading" className="sr-only">
                         Product options
