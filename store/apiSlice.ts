@@ -5,7 +5,7 @@ import {
     AccountLink,
     AuthError,
     Campaign,
-    City,
+    City, ContentBlock,
     Country,
     Currency,
     Customer,
@@ -58,6 +58,7 @@ import {CreateDraftOrderValues} from "../app/store/claim-tickets/[code]/page";
 import {GetSingleReviewValues, ReviewValues} from "../components/rating";
 import {CampaignValues} from "../components/campaign-form-fields";
 import {MailingListSubscriberValues} from "../components/mailing-list-sign-up";
+import {ContentBlockValues} from "../components/content-block-form-fields";
 
 
 // Define our single API slice object
@@ -717,12 +718,47 @@ export const apiSlice = createApi({
         getSite: builder.query<any, string>({
             query: (id) => ( {url: `/store/c/sites/${id}`}),
         }),
+        getContentBlocksForProduct: builder.query<ContentBlock[], string>({
+            query: (productId) => ( {url: `/admin/c/cms/content-blocks/product/${productId}`}),
+            transformResponse: (response: {data: ContentBlock[]}) => response.data,
+        }),
+        createContentBlockForProduct: builder.mutation<ContentBlock, ContentBlockValues>({
+            query: (payload) => ({
+                url: `/admin/c/cms/content-blocks/product/${payload.productId}`,
+                method: 'POST',
+                body: payload,
+                transformResponse: (response: {data: ContentBlock}) => response.data,
+            })
+        }),
+        updateContentBlock: builder.mutation<ContentBlock, ContentBlockValues>({
+            query: (payload) => ({
+                url: `/admin/c/cms/content-blocks/${payload.id}`,
+                method: 'PUT',
+                body: payload,
+                transformResponse: (response: {data: ContentBlock}) => response.data,
+            })
+        }),
+        getContentBlock: builder.mutation<ContentBlock, string>({
+            query: (id) => ( {url: `/admin/c/cms/content-blocks/${id}`}),
+            transformResponse: (response: {data: ContentBlock}) => response.data,
+        }),
+        deleteContentBlock: builder.mutation<void, string>({
+            query: (id) => ( {
+                url: `/admin/c/cms/content-blocks/${id}`,
+                method: 'DELETE'
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDeleteContentBlockMutation,
+    useGetContentBlockMutation,
+    useUpdateContentBlockMutation,
+    useCreateContentBlockForProductMutation,
+    useGetContentBlocksForProductQuery,
     useLazyGetSiteQuery,
     useCreateFeedbackMutation,
     useDeletePaymentDestinationMutation,

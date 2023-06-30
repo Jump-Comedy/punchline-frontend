@@ -83,6 +83,7 @@ export type Product = MedusaProduct & {
     activeVariants: ProductVariant[]
     inactiveVariants: ProductVariant[]
     categories: ProductCategory[]
+    productContentBlocks: ProductContentBlock[]
 }
 export type VariantParticipant = {
     variant: ProductVariant
@@ -320,4 +321,16 @@ export type PlaceAddress = {
 
 export type Feedback = {
     text: string
+}
+
+export type ContentBlock = {
+    id: string
+    title: string
+    text: string
+    thumbnail: string
+    created_at: Date
+}
+
+export type ProductContentBlock = {
+    contentBlock: ContentBlock
 }

@@ -23,3 +23,12 @@ export const validateImage = async (dispatch: AppDispatch, medusa: Medusa, value
     }
     return true
 }
+
+export const uploadImage = async (medusa: Medusa, values: HasThumbnail) => {
+    if (!(typeof values.thumbnail === 'string') && values.thumbnail !== null) {
+        const imageResult = await medusa.admin.uploads.create(values.thumbnail)
+        if (imageResult.uploads && imageResult.uploads.length !== 0) {
+            values.thumbnail = imageResult.uploads[0].url;
+        }
+    }
+}

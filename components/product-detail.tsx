@@ -18,6 +18,7 @@ import ProductThumbnail from "./product-thumbnail";
 import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
 import {isApiError} from "../guards/isApiError";
 import {toastWarning} from "../utils/display-errors";
+import ProductContentBlocks from "./product-content-blocks";
 
 
 export default function ProductDetail({product}: {product: Product}) {
@@ -90,6 +91,7 @@ export default function ProductDetail({product}: {product: Product}) {
                 <div className="aspect-h-1 rounded-lg overflow-hidden">
                     <CityName name={product.venueArrangement.venue.city.name}/>
                     <ProductThumbnail product={product}/>
+                    <div className={"hidden md:block"}><Venue venue={product.venueArrangement.venue}/></div>
                 </div>
             </div>
 
@@ -116,7 +118,8 @@ export default function ProductDetail({product}: {product: Product}) {
                         </div>
                     </form>
                     <div className="mt-8">
-                        <Venue venue={product.venueArrangement.venue}/>
+                        <div className={"md:hidden"}><Venue venue={product.venueArrangement.venue}/></div>
+                        <div className={"mt-8"}><ProductContentBlocks cards={product.productContentBlocks.map(pcb => pcb.contentBlock)}/></div>
                     </div>
                     <div className="mt-10">
                         <Participants variantParticipants={selectedVariant?.variantParticipants}/>

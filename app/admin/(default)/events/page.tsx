@@ -129,10 +129,10 @@ export default function Page() {
                                     <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
                                 </li>
                                 <li>
-                                    <TableLink href={`/admin/events/${p.id}/analytics`}>Analytics</TableLink>
+                                    <TableLink href={`/admin/events/${p.id}/reviews`}>Reviews</TableLink>
                                 </li>
                                 <li>
-                                    <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
+                                    <TableLink href={`/admin/events/${p.id}/content-blocks`}>Cards</TableLink>
                                 </li>
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/email`}>Send Email</TableLink>
@@ -141,10 +141,13 @@ export default function Page() {
                                     <TableLink href={`/admin/events/${p.id}/draft-orders`}>Purchase Invites</TableLink>
                                 </li>
                                 <li>
-                                    <TableLink href={`/admin/events/${p.id}/reviews`}>Reviews</TableLink>
+                                    <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
                                 </li>
                                 <li>
-                                    <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
+                                    <TableLink href={`/admin/events/${p.id}/analytics`}>Analytics</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
                                 </li>
                                 <li>
                                     <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
