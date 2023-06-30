@@ -117,12 +117,12 @@ export default function ProductDetail({product}: {product: Product}) {
 
                         </div>
                     </form>
+                    <div className="mt-10">
+                        <Participants variantParticipants={selectedVariant?.variantParticipants}/>
+                    </div>
                     <div className="mt-8">
                         <div className={"md:hidden"}><Venue venue={product.venueArrangement.venue}/></div>
                         <div className={"mt-8"}><ProductContentBlocks cards={product.productContentBlocks.map(pcb => pcb.contentBlock)}/></div>
-                    </div>
-                    <div className="mt-10">
-                        <Participants variantParticipants={selectedVariant?.variantParticipants}/>
                     </div>
                 </section>
             </div>
