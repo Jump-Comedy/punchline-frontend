@@ -20,6 +20,10 @@ export default [
       description: "Sell tickets to your shows without the user ever leaving your site when purchasing tickets."
     },
     {
+        title: "Customizable Event Pages",
+        description: "Partnering with someone and want to promote their content on your event pages, or just want to run custom ads? Do it easily with the Cards feature."
+    },
+    {
         title: 'Calendar Invites',
         description: 'Send automatic calendar invites to people who purchased tickets with event details right in the calendar event.'
     },
