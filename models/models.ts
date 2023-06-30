@@ -263,6 +263,7 @@ export type Review = {
     rating: number
     note: string
     customer: Customer
+    participant: Participant
 }
 
 export type MailingList = {

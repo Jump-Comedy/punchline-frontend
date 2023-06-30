@@ -19,6 +19,7 @@ export default function ReviewList({reviews, showDetailShowInfo, showThumbnail}:
                 {showThumbnail && <figure className="px-5 pt-5">
                     <Image alt={r.variant.product.title} className={"rounded-xl"} height={200} width={200} src={r.variant.product.thumbnail as string}  />
                 </figure>}
+                {r.participant && <div className={"m-auto badge-accent rounded-xl p-2 my-2"}>{r.participant.name}</div>}
                 <div className="card-body items-center text-center">
                     {showDetailShowInfo ? <div>
                         <div>{r.variant.product.title}</div>

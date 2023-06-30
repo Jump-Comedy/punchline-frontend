@@ -18,6 +18,7 @@ import RatingStars from "./rating-stars";
 type RatingContext = {
     participantId?: string
     variantId?: string
+    autoRate: boolean
 }
 
 export type GetSingleReviewValues = {
@@ -34,7 +35,7 @@ export type ReviewValues = GetSingleReviewValues & {
 export default function Rating(context: RatingContext) {
     const pathname = usePathname()
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
-    const rating = searchParams.get("rating")
+    const rating = context.autoRate ? searchParams.get("rating") : ""
     const encryptedCustomerId = searchParams.get("ecid")
     const {loggedIn} = useStoreUser()
     const [postReview] = usePostReviewMutation()
@@ -67,7 +68,7 @@ export default function Rating(context: RatingContext) {
             }
 
         }
-        if (rating) {
+        if (rating && context.autoRate) {
             load().then(() => rate(parseInt(rating)))
         } else {
             load()
@@ -95,9 +96,6 @@ export default function Rating(context: RatingContext) {
     }>{props => <Form>
         <div className={"flex flex-col gap-y-4 max-w-2xl"}>
             <div className={"flex gap-x-1.5 items-center"}>
-                <p>
-                    What did you think?
-                </p>
                 <RatingStars rating={review ? review.rating : 0} onClick={rate}/>
                 {!loggedIn && (!encryptedCustomerId || exceptionWhenLoadingReview) && <div className={"text-gray-500"}>You must be logged in to post a review - <Link
                     className={'text-gray-600 font-semibold underline'}
