@@ -19,7 +19,7 @@ export default function AddContentBlock(props: AddContentBlockProps) {
     const createHandler = async (values: ContentBlockValues) => {
         try {
             await uploadImage(medusa, values)
-            await createContentBlockForProduct(values)
+            await createContentBlockForProduct(values).unwrap()
             toast.success("Content block created", toastOptions)
             props.onComplete()
         } catch (e: any) {
