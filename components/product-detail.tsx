@@ -25,7 +25,6 @@ export default function ProductDetail({product}: {product: Product}) {
     const router = useRouter()
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
-    const [loadingAddToCart, setLoadingAddToCart] = useState(false)
     const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
     const dispatch = useAppDispatch();
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
@@ -34,8 +33,6 @@ export default function ProductDetail({product}: {product: Product}) {
     const addToCart = async (action: string) => {
         if (action === "checkout") {
             setLoadingAddToCartAndCheckout(true)
-        } else {
-            setLoadingAddToCart(true)
         }
         const lineItem = {
             variant_id: selectedVariant?.id,
@@ -53,7 +50,6 @@ export default function ProductDetail({product}: {product: Product}) {
                 toast.success('Tickets added to cart!', toastOptions)
             }
         }
-        setLoadingAddToCart(false)
         setLoadingAddToCartAndCheckout(false)
     }
 
