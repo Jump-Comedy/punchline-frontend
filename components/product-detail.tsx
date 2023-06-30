@@ -91,7 +91,7 @@ export default function ProductDetail({product}: {product: Product}) {
                 <div className="aspect-h-1 rounded-lg overflow-hidden">
                     <CityName name={product.venueArrangement.venue.city.name}/>
                     <ProductThumbnail product={product}/>
-                    <div className={"hidden md:block"}><Venue venue={product.venueArrangement.venue}/></div>
+                    <div className={"hidden md:block mt-4"}><Venue venue={product.venueArrangement.venue}/></div>
                 </div>
             </div>
 
