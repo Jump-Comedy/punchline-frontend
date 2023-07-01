@@ -63,10 +63,10 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
                 </p>
                 <ol className={"list-decimal ml-4"}>
                     <li className={"py-2"}><strong>Refunds:</strong> Refunds can be requested by logging into your account or by replying to the order email.</li>
-                    <li className={"py-2"}><strong>Cancellations:</strong> Cancellations are handled by the venue/promoter directly, you'll receive an email from them.</li>
+                    <li className={"py-2"}><strong>Cancellations:</strong> Cancellations are handled by the venue/promoter directly, you&apos;ll receive an email from them.</li>
                     <li className={"py-2"}><strong>TV/Filming:</strong> Some events are recorded and ticket buyers may be on TV.</li>
                     <li className={"py-2"}><strong>Privacy: </strong> We never give or sell your email or personal info to anyone.</li>
-                    <li className={"py-2"}><strong>Email Content: </strong> We don't send you information unrelated to comedy events.</li>
+                    <li className={"py-2"}><strong>Email Content: </strong> We don&apos;t send you information unrelated to comedy events.</li>
                 </ol>
             </form>
         </dialog>
