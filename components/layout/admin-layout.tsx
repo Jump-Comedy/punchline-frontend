@@ -18,6 +18,7 @@ import {
     FaFileInvoice,
     FaMicrophone,
     FaQrcode,
+    FaRegCalendarPlus,
     FaShoppingCart,
     FaStar,
     FaStore,
@@ -34,6 +35,7 @@ type NavItem = {
     current: boolean
     roles?: string[]
     permissions?: string[]
+    classNames?: string
 }
 
 type AdminLayoutProps = {
@@ -42,6 +44,7 @@ type AdminLayoutProps = {
 }
 
 const nav: NavItem[] = [
+    { name: 'Create Event', href: '/admin/events/create', classNames: 'bg-red-800 hover:bg-red-900', icon: FaRegCalendarPlus, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Collections', href: '/admin/collections', icon: FaTh, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
@@ -160,7 +163,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                                 onClick={() => setSidebarOpen(false)}
                                                 className={classNames(
                                                     item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
-                                                    'group flex items-center px-2 py-2 text-base font-medium rounded-md'
+                                                    `group flex items-center px-2 py-2 text-base font-medium rounded-md ${item.classNames ? item.classNames : ''}`
                                                 )}
                                             >
                                                 <item.icon
@@ -202,7 +205,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                         href={item.href}
                                         className={classNames(
                                             item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
-                                            'group flex items-center px-2 py-2 text-sm font-medium rounded-md'
+                                            `group flex items-center px-2 py-2 text-sm font-medium rounded-md  ${item.classNames ? item.classNames : ''}`
                                         )}
                                     >
                                         <item.icon
