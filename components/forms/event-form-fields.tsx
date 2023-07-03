@@ -21,10 +21,11 @@ import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
 import Link from "next/link";
-import {FaExternalLinkAlt} from "react-icons/fa";
+import {FaCopy, FaExternalLinkAlt} from "react-icons/fa";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../utils/toast-options";
 import Places from "../places";
+import {makeSlugUrl} from "../../utils/slug";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -134,7 +135,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
 
-                    {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Category"
+                    {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Collection"
                                                                                         name="productCategoryId" optionDisplayField="name"
                                                                                         optionValueField="id" defaultDisplay="Choose a Category"
                                                                                         options={productCategories}/>
@@ -246,11 +247,21 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
 
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
-                    {initialValues.id && <Link  className="float-right btn btn-secondary" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>}
-                    {initialValues.thumbnail &&  <Image src={initialValues.thumbnail} alt={initialValues.thumbnail} width={100} height={100}/>}
-                    <FileInput label="Featured Image" name="thumbnail"
-                               className="file-input file-input-bordered w-full max-w-xs"/>
-
+                    {initialValues.id && <div className={"flex gap-4"}>
+                        <Link  className="float-right btn btn-accent btn-xs" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>
+                        <button type={"button"}  className="float-right btn btn-accent btn-xs" onClick={() => {navigator.clipboard.writeText(makeSlugUrl(`store/events/view/${initialValues.id}`))}}>Copy Event URL<FaCopy/> </button>
+                    </div>}
+                    {initialValues.thumbnail &&
+                        <div className="card card-compact w-96 bg-base-100 shadow-xl">
+                            <figure><Image width={400} height={400} src={initialValues.thumbnail} alt="Test" /></figure>
+                            <div className="card-body">
+                                <p>They must be <span className={"font-semibold"}>square and at least 400x400 pixels</span>. Formats allowed: jpg, jpeg, png, tiff, bmp. </p>
+                                <div className="card-actions justify-center">
+                                    <FileInput label="Featured Image" name="thumbnail"
+                                               className="file-input file-input-bordered w-full max-w-xs"/>
+                                </div>
+                            </div>
+                        </div>}
                 </div>
 
             </div>
