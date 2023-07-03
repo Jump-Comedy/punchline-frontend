@@ -62,9 +62,7 @@ export default function Page({params}: any) {
             instagramProfile: venue.instagramProfile,
             tiktokProfile: venue.tiktokProfile,
             timezone: venue.timezone,
-            ticketStrategy: venue.ticketStrategy,
-            lat: venue.lat,
-            lon: venue.lon
+            ticketStrategy: venue.ticketStrategy
         }
     }
     if (!initialValues) return <>Loading...</>

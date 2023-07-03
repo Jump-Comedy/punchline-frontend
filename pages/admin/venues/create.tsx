@@ -27,9 +27,7 @@ const initialValues: VenueValues = {
     tiktokProfile: '',
     thumbnail: '',
     timezone: '',
-    ticketStrategy: '',
-    lat: 0,
-    lon: 0
+    ticketStrategy: ''
 }
 const Page: NextPageWithLayout = () => {
 
