@@ -29,6 +29,8 @@ export type VenueValues = {
     tiktokProfile: string
     thumbnail: string
     ticketStrategy: string
+    lat: number
+    lon: number
 }
 type VenueFormFieldsProps = {
     onSubmit: (a: VenueValues) => void
@@ -89,7 +91,8 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
                     <TextInput label="Phone" name="phone" type="text"/>
 
                     <TextInput label="Capacity" name="capacity" type="text"/>
-                    <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text" />
+                    <TextInput label="Latitude" name="lat" type="text"/>
+                    <TextInput label="Longitude" name="lon" type="text"/>
 
                     <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text" />
                     <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text" />

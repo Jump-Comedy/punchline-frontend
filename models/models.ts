@@ -41,6 +41,8 @@ export interface Venue {
     notificationSubscriptions: VenueNotificationSubscription[],
     ticketStrategy: string
     analyticsCode: string
+    lat: number
+    lon: number
 }
 
 export interface Currency {
@@ -334,4 +336,16 @@ export type ContentBlock = {
 
 export type ProductContentBlock = {
     contentBlock: ContentBlock
+}
+
+export type LocationResult = {
+    status: string
+    city: string
+    lat: number
+    lon: number
+    country: string
+    countryCode: string
+    region: string
+    regionName: string
+    timezone: string
 }

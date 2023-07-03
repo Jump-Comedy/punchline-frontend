@@ -2,8 +2,29 @@ import {useSelector} from "react-redux";
 import {selectCartState} from "../store/cart-slice";
 import {Cart} from "@medusajs/medusa";
 import {useEffect, useState} from "react";
-import {Product, ProductsByRegion} from "../models/models";
+import {LocationResult, Product, ProductsByRegion} from "../models/models";
+import {getDistance} from "geolib";
 
+export function sortProductsByLocation(products: Product[]): Product[] {
+    const userLocationString = localStorage.getItem("location")
+    if (!userLocationString) return products
+    const location = JSON.parse(userLocationString) as LocationResult
+    const userLocation = {latitude: location.lat, longitude: location.lon}
+    products.sort( (a, b) => {
+        const va = a.venueArrangement.venue
+        const vb = b.venueArrangement.venue
+        if (va.lon && va.lat && vb.lat && vb.lon) {
+            const venueA = {latitude: va.lat, longitude: va.lon}
+            const venueB = {latitude: vb.lat, longitude: vb.lon}
+            const resultA = getDistance(userLocation, venueA)
+            const resultB = getDistance(userLocation, venueB)
+            return resultA < resultB ? -1 : 1
+        } else {
+            return 0
+        }
+    })
+    return products
+}
 export function useRegionalProducts(productsByRegion: ProductsByRegion[]) {
     const cart = useSelector(selectCartState) as Cart
     const [products, setProducts] = useState<Product[]>()
@@ -11,7 +32,8 @@ export function useRegionalProducts(productsByRegion: ProductsByRegion[]) {
         if (!cart || !cart.region) return
         const found = productsByRegion.find(pbr => pbr.region.id === cart.region.id)
         if (found) {
-            setProducts(found.products)
+            const products = sortProductsByLocation(found.products)
+            setProducts(products)
         }
     }, [cart?.region])
 
