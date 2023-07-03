@@ -3,6 +3,7 @@ import Medusa from "@medusajs/medusa-js";
 import {AppState} from "./store";
 import {Cart, Region} from "@medusajs/medusa";
 import {rejectOrThrowError} from "../utils/display-errors";
+import {LocationResult} from "../models/models";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
@@ -114,27 +115,49 @@ const createOrFetchCart = async (thunkAPI: any): Promise<Cart | undefined>  => {
     }
 }
 
+async function getIpToLocation(): Promise<LocationResult> {
+    const result = await fetch('http://ip-api.com/json')
+    if (result.status === 200) {
+        const data = await result.json()
+        if (data.status === "success") {
+            return data
+        }
+    }
+    throw undefined
+}
+
+function getRegionBasedOnLocation(regionList: Region[], locationResult: LocationResult): Region | undefined {
+    return regionList.find(r => r.countries.some(c => c.iso_2.toUpperCase() === locationResult.countryCode))
+}
+
 const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  {
-    let regionId  = localStorage.getItem("regionId") as string
-    let region: Region
-    if (!regionId) {
-        const response = await medusa.regions.list()
-        if (response.regions.length === 1) {
-            region = response.regions[0]
-            thunkAPI.dispatch(assignRegion(region))
-            thunkAPI.dispatch(updateCartRegion(region.id))
-        } else {
-            thunkAPI.dispatch(regionNotAssigned())
-            return undefined
+    let locationData: LocationResult
+    let locationDataString = localStorage.getItem("location")
+    if (!locationDataString) {
+        locationData = await getIpToLocation()
+        if (locationData) {
+            localStorage.setItem("location", JSON.stringify(locationData))
         }
     } else {
-        region = (await medusa.regions.retrieve(regionId)).region
-        thunkAPI.dispatch(assignRegion(region))
-        thunkAPI.dispatch(updateCartRegion(region.id))
+        locationData = JSON.parse(locationDataString)
     }
-    const response = await medusa.carts.create({region_id: region.id})
-    localStorage.setItem("cartId", response.cart.id)
-    return response.cart as Cart;
+    const regionString = localStorage.getItem("region")
+    let region: Region | undefined
+    if (regionString) {
+        region = JSON.parse(regionString)
+    } else if (!regionString && locationData) {
+        const response = await medusa.regions.list()
+        region = getRegionBasedOnLocation(response.regions, locationData)
+    }
+    if (region) {
+        thunkAPI.dispatch(assignRegion(region))
+    } else {
+        thunkAPI.dispatch(regionNotAssigned())
+        return undefined
+    }
+    const createCartResponse = await medusa.carts.create({region_id: region.id})
+    localStorage.setItem("cartId", createCartResponse.cart.id)
+    return createCartResponse.cart as Cart;
 }
 
 export enum RegionStatus {
