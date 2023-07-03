@@ -78,9 +78,14 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
         setNavigation(() => {
             const filteredNav = nav.filter(item => hasRole(item.roles) || hasPermission(item.permissions))
             const withActiveSelected = filteredNav.map(fn =>  {
-                const firstTwoSegments = fn.href.split("/")
-                firstTwoSegments.length = 3
-                return {...fn, current: pathname.startsWith(firstTwoSegments.join("/"))} })
+                if (pathname === '/admin/events/create') {
+                    return fn
+                } else {
+                    const firstTwoSegments = fn.href.split("/")
+                    firstTwoSegments.length = 3
+                    return {...fn, current: pathname.startsWith(firstTwoSegments.join("/"))}
+                }
+            })
             return withActiveSelected
 
         })
