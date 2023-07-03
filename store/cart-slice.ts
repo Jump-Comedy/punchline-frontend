@@ -116,7 +116,7 @@ const createOrFetchCart = async (thunkAPI: any): Promise<Cart | undefined>  => {
 }
 
 async function getIpToLocation(): Promise<LocationResult> {
-    const result = await fetch('http://ip-api.com/json')
+    const result = await fetch('https://pro.ip-api.com/json?key=1F6fHO9M03mcW0O')
     if (result.status === 200) {
         const data = await result.json()
         if (data.status === "success") {
