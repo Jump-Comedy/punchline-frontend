@@ -85,6 +85,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [showNewParticipantModal, setShowNewParticipantModal] = useState(false)
     const [newParticipantType, setNewParticipantType] = useState<string>()
     const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
+    const [submitting, setSubmitting] = useState(false)
 
     const createParticipant = async (values: EventValues) => {
         let participant
@@ -128,7 +129,18 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         props.setFieldValue(`shows[${index}].startDateTime`, formatDateStored(date.toString()))
     }
 
-    return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
+    const submitHandler = async (values: EventValues) => {
+        try {
+            setSubmitting(true)
+            await onSubmit(values)
+            setSubmitting(false)
+        } catch (e: any) {
+            setSubmitting(false)
+            throw e
+        }
+    }
+
+    return <Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
@@ -266,7 +278,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
             </div>
             <div className="my-3">
-                <button className="btn btn-primary w-full md:w-auto mb-40" type="submit">{submitButtonText}</button>
+                <button className="btn btn-primary w-full md:w-auto mb-40" type="submit">{submitting ? 'Submitting...' : submitButtonText}</button>
             </div>
             </Form>}</Formik>
 }
