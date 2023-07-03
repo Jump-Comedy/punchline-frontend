@@ -8,7 +8,9 @@ export default function useCustomerInfoValues() {
     const [customerInfoInitialValues, setCustomerInfoInitialValues] = useState<CartCustomerValues>({
         firstName: "",
         lastName: "",
-        email: ""
+        email: "",
+        termsOfService: false
+
     })
 
     useEffect(() => {
@@ -16,7 +18,8 @@ export default function useCustomerInfoValues() {
             setCustomerInfoInitialValues({
                 email: customer?.email as string,
                 firstName: customer?.first_name as string,
-                lastName: customer?.last_name as string
+                lastName: customer?.last_name as string,
+                termsOfService: false
             })
         }
     }, [loggedIn])
