@@ -12,9 +12,9 @@ export default async function Page() {
 
     return <>
         <Head>
-            <title>Clubs - My Comedy Tickets</title>
+            <title>Clubs - Jump Comedy</title>
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
-            <meta name="description" content="Clubs hosting their shows on My Comedy Tickets"/>
+            <meta name="description" content="Clubs hosting their shows on Jump Comedy"/>
         </Head>
         <PageName title={"Clubs"}/>
         <div className={"grid grid-cols-2 md:grid-cols-4 gap-4"}>
@@ -40,6 +40,6 @@ async function getData(): Promise<Venue[]> {
 }
 
 export const metadata: Metadata = {
-    title: 'Clubs | My Comedy Tickets',
+    title: 'Clubs | Jump Comedy',
     description: 'Comedy Clubs'
 };

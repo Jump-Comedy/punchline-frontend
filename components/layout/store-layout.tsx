@@ -95,7 +95,7 @@ export default function StoreLayout({children}: any) {
                                     {/* Logo (lg+) */}
                                     <div className="hidden lg:flex lg:items-center">
                                         <Link href="/">
-                                            <span className="sr-only">My Comedy Tickets</span>
+                                            <span className="sr-only">Jump Comedy</span>
                                             <Image
                                                 priority={true}
                                                 className="h-14 w-auto"

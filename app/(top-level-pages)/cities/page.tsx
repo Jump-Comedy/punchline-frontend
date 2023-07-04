@@ -11,7 +11,7 @@ export default async function Page() {
     const cities: City[] = await getData();
     return <>
         <Head>
-            <title>Cities - My Comedy Tickets</title>
+            <title>Cities - Jump Comedy</title>
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
             <meta name="description" content="Comedy Cities"/>
         </Head>
@@ -38,6 +38,6 @@ async function getData() {
 }
 
 export const metadata: Metadata = {
-    title: 'Cities | My Comedy Tickets',
+    title: 'Cities | Jump Comedy',
     description: 'Comedy Cities'
 };

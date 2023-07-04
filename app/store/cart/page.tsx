@@ -105,7 +105,7 @@ export default function Page() {
     }
 
     const head = <Head>
-        <title>Cart - My Comedy Tickets</title>
+        <title>Cart - Jump Comedy</title>
     </Head>
 
     if (!cart || cart.items?.length === 0) {

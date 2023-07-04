@@ -9,17 +9,17 @@ import {get} from "../../utils/fetch";
 import {Metadata} from "next";
 
 export const metadata: Metadata = {
-    title: 'My Comedy Tickets: Made by Comedians',
-    description: 'Comedy tickets at low prices with profits going directly to the performers.'
+    title: 'Jump Comedy: Tickets, Campaign & Venue Management, Content Management and more',
+    description: 'Jump Comedy is a one-stop shop for comedy-goers, club owners and promoters.'
 };
 
 export default async function Page() {
     const productsByRegion = await getProductsByRegion()
     return <>
         <Head>
-            <title>My Comedy Tickets: Made by Comedians for Comedy Lovers</title>
+            <title>Jump Comedy</title>
             <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
-            <meta name="description" content="Comedy tickets at low prices with profits going directly to the performers. "/>
+            <meta name="description" content="Jump Comedy is a one-stop shop for comedy-goers, club owners and promoters. "/>
         </Head>
         <EventList id={"home-page-event-list"} name={"Home Page Event List"} productsByRegion={productsByRegion}/>
     </>

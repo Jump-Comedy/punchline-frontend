@@ -29,6 +29,6 @@ export default function Page() {
 }
 
 export const metadata: Metadata = {
-    title: 'Sign Up | My Comedy Tickets',
-    description: 'Sign Up for My Comedy Tickets'
+    title: 'Sign Up | Jump Comedy',
+    description: 'Sign Up for Jump Comedy'
 };

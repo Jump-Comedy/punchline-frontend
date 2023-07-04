@@ -98,7 +98,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     return (
         <>
             <Head>
-                <title>My Comedy Tickets</title>
+                <title>Jump Comedy</title>
             </Head>
             {/*
         This example requires updating your template:
@@ -156,7 +156,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                     <Link target={"_blank"} href={"/"}><img
                                         className="h-8 w-auto"
                                         src="https://i.imgur.com/PurjLgM.png"
-                                        alt="My Comedy Tickets Admin"
+                                        alt="MJump Comedy Admin"
                                     /></Link>
                                 </div>
                                 <div className="mt-5 flex-1 h-0 overflow-y-auto">
@@ -199,7 +199,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                             <Link target={"_blank"} href={"/"}><img
                                 className="h-8 w-auto"
                                 src="https://i.imgur.com/PurjLgM.png"
-                                alt="My Comedy Tickets Admin"
+                                alt="Jump Comedy Admin"
                             /></Link>
                         </div>
                         <div className="flex-1 flex flex-col overflow-y-auto">
