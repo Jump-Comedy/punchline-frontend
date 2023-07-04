@@ -12,6 +12,10 @@ export default [
         description: 'Get feedback from the audience immediately after the show ends through a one-click star rating (with option to provide comments).'
     },
     {
+        title: 'Location Aware Events',
+        description: 'Customers see events in their neighborhood first, then the city, then the province and then the country.',
+    },
+    {
         title: 'Campaign Management & Mailing Lists',
         description: 'Manage mailing lists, campaigns and send emails to your customers with full open, click and bounce tracking. '
     },
