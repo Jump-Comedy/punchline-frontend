@@ -13,6 +13,7 @@ import {clearMessages} from "../store/messages-slice";
 import Script from "next/script";
 import {useLazyGetSiteQuery} from "../store/apiSlice";
 import {setSite} from "../store/site-slice";
+import {LocationResult} from "../models/models";
 
 export default function RootLayout({ children }: {
     children: React.ReactNode;
@@ -38,12 +39,35 @@ export default function RootLayout({ children }: {
     );
 }
 
+async function getIpToLocation(): Promise<LocationResult> {
+    const result = await fetch('https://pro.ip-api.com/json?key=1F6fHO9M03mcW0O')
+    if (result.status === 200) {
+        const data = await result.json()
+        if (data.status === "success") {
+            return data
+        }
+    }
+    throw undefined
+}
+
+async function initializeLocation() {
+    let locationData: LocationResult
+    let locationDataString = localStorage.getItem("location")
+    if (!locationDataString) {
+        locationData = await getIpToLocation()
+        if (locationData) {
+            localStorage.setItem("location", JSON.stringify(locationData))
+        }
+    }
+}
+
 function AppWrapper({children}: {children: React.ReactNode}) {
     const dispatch = useAppDispatch();
     const [getSite] = useLazyGetSiteQuery()
     const pathname = usePathname();
     useEffect(() => {
         const load = async () => {
+            await initializeLocation()
             const site = await getSite(window.location.host).unwrap()
             dispatch(setSite(site))
         }

@@ -115,30 +115,14 @@ const createOrFetchCart = async (thunkAPI: any): Promise<Cart | undefined>  => {
     }
 }
 
-async function getIpToLocation(): Promise<LocationResult> {
-    const result = await fetch('https://pro.ip-api.com/json?key=1F6fHO9M03mcW0O')
-    if (result.status === 200) {
-        const data = await result.json()
-        if (data.status === "success") {
-            return data
-        }
-    }
-    throw undefined
-}
-
 function getRegionBasedOnLocation(regionList: Region[], locationResult: LocationResult): Region | undefined {
     return regionList.find(r => r.countries.some(c => c.iso_2.toUpperCase() === locationResult.countryCode))
 }
 
 const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  {
-    let locationData: LocationResult
+    let locationData: LocationResult | null = null
     let locationDataString = localStorage.getItem("location")
-    if (!locationDataString) {
-        locationData = await getIpToLocation()
-        if (locationData) {
-            localStorage.setItem("location", JSON.stringify(locationData))
-        }
-    } else {
+    if (locationDataString) {
         locationData = JSON.parse(locationDataString)
     }
     const regionString = localStorage.getItem("region")
