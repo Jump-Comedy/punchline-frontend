@@ -193,7 +193,7 @@ export const apiSlice = createApi({
         }),
         addVenue: builder.mutation({
             query: venueInfo => ({
-                url: '/store/venue',
+                url: '/admin/c/venues',
                 method: 'POST',
                 body: venueInfo
             }),
@@ -201,7 +201,7 @@ export const apiSlice = createApi({
         }),
         updateVenue: builder.mutation<Venue, VenueValues>({
             query: venueValues => ({
-                url: `/store/venue/${venueValues.id}`,
+                url: `/admin/c/venues/${venueValues.id}`,
                 method: 'POST',
                 body: venueValues
             }),
