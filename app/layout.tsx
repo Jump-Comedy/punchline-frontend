@@ -70,13 +70,10 @@ function AppWrapper({children}: {children: React.ReactNode}) {
             await initializeLocation()
             const site = await getSite(window.location.host).unwrap()
             dispatch(setSite(site))
+            dispatch(fetchCart())
         }
         load()
     }, [getSite])
-    useEffect(() => {
-        console.log("fetching cart")
-        dispatch(fetchCart())
-    }, [])
 
     useEffect(() => {
         dispatch(clearMessages())
