@@ -155,7 +155,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                 <div className="flex-shrink-0 flex items-center px-4">
                                     <Link target={"_blank"} href={"/"}><img
                                         className="h-8 w-auto"
-                                        src="https://i.imgur.com/aQbAt4c.png"
+                                        src="https://i.imgur.com/mhLuCTV.png"
                                         alt="MJump Comedy Admin"
                                     /></Link>
                                 </div>
@@ -198,7 +198,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                         <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900">
                             <Link target={"_blank"} href={"/"}><img
                                 className="h-8 w-auto"
-                                src="https://i.imgur.com/aQbAt4c.png"
+                                src="https://i.imgur.com/mhLuCTV.png"
                                 alt="Jump Comedy Admin"
                             /></Link>
                         </div>
