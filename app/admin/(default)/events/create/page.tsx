@@ -28,7 +28,8 @@ const initialValues: EventValues = {
     accountId: '',
     productCategoryId: '',
     participantName: '',
-    participantEmail: ''
+    participantEmail: '',
+    handle: null
 }
 
 const Page: NextPageWithLayout = () => {

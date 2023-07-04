@@ -38,7 +38,7 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
                 </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">
                     <h3 className="text-sm font-medium text-gray-900">
-                        <Link href={`/store/events/view/${product.id}`} onClick={e => sendGaEvent('select_item', createSelectItemPayload(product, id, name))}>
+                        <Link href={`/e/${product.handle}`} onClick={e => sendGaEvent('select_item', createSelectItemPayload(product, id, name))}>
                             <span aria-hidden="true" className="absolute inset-0" />
                             {product.title}
                         </Link>

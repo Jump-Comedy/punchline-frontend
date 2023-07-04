@@ -129,7 +129,7 @@ export default function Page() {
                                 <li>
                                     <TableLink href={"#"} onClick={(e: any) => {
                                         e.preventDefault();
-                                        navigator.clipboard.writeText(makeSlugUrl(`store/events/view/${p.id}`));
+                                        navigator.clipboard.writeText(makeSlugUrl(`e/${p.handle}`));
                                         toast.success("Copied URL!", toastOptions)}
                                     }>Copy Event URL</TableLink>
                                 </li>

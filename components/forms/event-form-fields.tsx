@@ -48,6 +48,7 @@ export type EventValues = {
     currencyCode: string
     providerPlaceId?: string; // outgoing
     title: string;
+    handle: string | null
     description?: string;
     shows: Show[]
     thumbnail: any;
@@ -263,7 +264,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     {initialValues.id && <div className={"flex gap-4"}>
                         <Link  className="float-right btn btn-accent btn-xs" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>
                         <button type={"button"}  className="float-right btn btn-accent btn-xs" onClick={() => {
-                            navigator.clipboard.writeText(makeSlugUrl(`store/events/view/${initialValues.id}`));
+                            navigator.clipboard.writeText(makeSlugUrl(`e/${initialValues.handle}`));
                             toast.success("Copied URL!", toastOptions)}}>Copy Event URL<FaCopy/>
                         </button>
                     </div>}

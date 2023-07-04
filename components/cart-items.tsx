@@ -56,7 +56,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
                     <div className="flex">
                         <div className="min-w-0 flex-1">
                             <h4 className="text-sm">
-                                <a href={`/store/events/view/${item.variant.product.id}`} className="font-medium text-gray-700 hover:text-gray-800">
+                                <a href={`/e/${item.variant.product.handle}`} className="font-medium text-gray-700 hover:text-gray-800">
                                     {item.variant.product.title}
                                 </a>
                             </h4>

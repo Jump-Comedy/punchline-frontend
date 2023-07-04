@@ -51,6 +51,7 @@ export default function Page({params}: any) {
             title: product.title,
             currencyCode: product.variants[0].prices[0].currency_code,
             venue: product.venue,
+            handle: product.handle,
             productCategoryId: product.categories && product.categories.length !== 0 ? product.categories[0].id : '',
             participantEmail: '',
             participantName: '',
