@@ -124,7 +124,7 @@ export default function Page() {
                     </TableColumn>
                     <TableColumn>
                         <details className={`dropdown dropdown-end`}>
-                        <summary className="btn btn-ghost btn-sm m-1">More</summary>
+                        <summary onClick={() => setMoreSelected(moreSelected === "" ? p.id : "")} className="btn btn-ghost w-16 btn-sm m-1">{moreSelected ? "Close" : "More"}</summary>
                             <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box">
                                 <li>
                                     <TableLink href={"#"} onClick={(e: any) => {
