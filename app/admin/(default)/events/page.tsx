@@ -21,6 +21,7 @@ import {defaultPaginationInput, PaginationInput, usePagination} from "../../../.
 import ReactPaginate from "react-paginate";
 import EmptyListState from "../../../../components/empty-list-state";
 import {getCondensedShowtimes} from "../../../../components/variant-info";
+import {makeSlugUrl} from "../../../../utils/slug";
 
 export default function Page() {
 
@@ -125,6 +126,13 @@ export default function Page() {
                         <details className={`dropdown dropdown-end`}>
                         <summary className="btn btn-ghost btn-sm m-1">More</summary>
                             <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box">
+                                <li>
+                                    <TableLink href={"#"} onClick={(e: any) => {
+                                        e.preventDefault();
+                                        navigator.clipboard.writeText(makeSlugUrl(`store/events/view/${p.id}`));
+                                        toast.success("Copied URL!", toastOptions)}
+                                    }>Copy Event URL</TableLink>
+                                </li>
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
                                 </li>
