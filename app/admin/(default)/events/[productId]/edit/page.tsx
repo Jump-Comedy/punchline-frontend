@@ -47,7 +47,7 @@ export default function Page({params}: any) {
             description: product.description as string,
             status: product.status,
             accountId: product.account.id,
-            thumbnail: product.thumbnail,
+            thumbnail: product.thumbnail ? product.thumbnail : 'https://i.imgur.com/Z4mnGwR.png',
             title: product.title,
             currencyCode: product.variants[0].prices[0].currency_code,
             venue: product.venue,
