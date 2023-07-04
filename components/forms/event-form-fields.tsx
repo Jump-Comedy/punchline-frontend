@@ -142,6 +142,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
     return <Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
+            <ToastContainer/>
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
 
@@ -261,7 +262,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
                     {initialValues.id && <div className={"flex gap-4"}>
                         <Link  className="float-right btn btn-accent btn-xs" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>
-                        <button type={"button"}  className="float-right btn btn-accent btn-xs" onClick={() => {navigator.clipboard.writeText(makeSlugUrl(`store/events/view/${initialValues.id}`))}}>Copy Event URL<FaCopy/> </button>
+                        <button type={"button"}  className="float-right btn btn-accent btn-xs" onClick={() => {navigator.clipboard.writeText(makeSlugUrl(`store/events/view/${initialValues.id}`)); toast.success("Copied URL!", toastOptions)}}>Copy Event URL<FaCopy/> </button>
                     </div>}
                     {initialValues.thumbnail &&
                         <div className="card card-compact w-96 bg-base-100 shadow-xl">
