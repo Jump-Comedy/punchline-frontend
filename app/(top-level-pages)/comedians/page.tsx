@@ -11,18 +11,19 @@ export default async function Page() {
 
     return <div>
         <PageName title={"Comedians"}/>
-        <div className="flex gap-4 flex-wrap divide-y divide-gray-100">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-full">
         {participants.filter(p => !p.name.toLowerCase().includes("zarar")).filter(p => !!p.picture).map( (p) => (
-                <div key={p.id} className="flex flex-col gap-4 items-center bg-gray-100 rounded-xl">
-                    <Image height={500} width={500} className="rounded-xl h-96 w-96 flex-none bg-gray-50"
-                         src={p.picture ? p.picture : "https://external-preview.redd.it/fBai3DKZrSGf3YRd89f9pUHJua_lyGNS3LF0I-joA8Y.jpg?auto=webp&s=a2792118a8b080350240abc745d3ca6e53f18ca1"}
-                         alt=""/>
-                        <div className="min-w-0 flex-auto">
-                            <p className="text-center text-xl font-semibold leading-6 text-gray-900">{p.name}</p>
-                            <div className="m-auto"><ParticipantSocial participant={p}/></div>
-                        </div>
-                    <p className="mt-1 text-xs leading-5 p-6 text-gray-500 max-w-lg">{p.profile}</p>
-                </div>
+            <div
+               className="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow md:flex-row md:max-w-xl dark:border-gray-100 dark:bg-gray-200">
+                <Image className="object-cover w-full rounded-t-lg h-fit md:h-auto md:w-48 md:rounded-none md:rounded-l-lg"
+                     src={p.picture} width={500} height={500} alt=""/>
+                    <div className="flex flex-col justify-between p-4 leading-normal items-start items-start">
+                        <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">{p.name}</h5>
+                        <p className="mb-3 font-normal text-gray-700">{p.profile}</p>
+                        <ParticipantSocial participant={p}/>
+                    </div>
+            </div>
+
         ))}
         </div>
     </div>
