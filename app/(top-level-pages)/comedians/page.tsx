@@ -10,25 +10,21 @@ export default async function Page() {
 
 
     return <div>
-        <PageName title={"Comics"}/>
-        <ul role="list" className="divide-y divide-gray-100">
-        {participants.filter(p => !p.name.toLowerCase().includes("zarar")).map( (p) => (
-            <li key={p.id} className="flex justify-between gap-x-6 py-5">
-                <div className="flex gap-x-4">
-                    <Image height={200} width={200} className="h-24 w-24 flex-none rounded-full bg-gray-50"
+        <PageName title={"Comedians"}/>
+        <div className="flex gap-4 flex-wrap divide-y divide-gray-100">
+        {participants.filter(p => !p.name.toLowerCase().includes("zarar")).filter(p => !!p.picture).map( (p) => (
+                <div className="flex flex-col gap-4 items-center bg-gray-100 rounded-xl">
+                    <Image height={500} width={500} className="rounded-xl h-96 w-96 flex-none bg-gray-50"
                          src={p.picture ? p.picture : "https://external-preview.redd.it/fBai3DKZrSGf3YRd89f9pUHJua_lyGNS3LF0I-joA8Y.jpg?auto=webp&s=a2792118a8b080350240abc745d3ca6e53f18ca1"}
                          alt=""/>
                         <div className="min-w-0 flex-auto">
-                            <p className="text-sm font-semibold leading-6 text-gray-900">{p.name}</p>
-                            <p className="mt-1 text-xs leading-5 text-gray-500 max-w-lg">{p.profile}</p>
+                            <p className="text-center text-xl font-semibold leading-6 text-gray-900">{p.name}</p>
+                            <div className="m-auto"><ParticipantSocial participant={p}/></div>
                         </div>
+                    <p className="mt-1 text-xs leading-5 p-6 text-gray-500 max-w-lg">{p.profile}</p>
                 </div>
-                <div className="">
-                    <ParticipantSocial participant={p}/>
-                </div>
-            </li>
         ))}
-        </ul>
+        </div>
     </div>
 }
 
@@ -37,6 +33,6 @@ async function getData(): Promise<Participant[]> {
 }
 
 export const metadata: Metadata = {
-    title: 'Comics | Jump Comedy',
+    title: 'Comedians | Jump Comedy',
     description: 'Comics with shows on JumpComedy.com'
 };
