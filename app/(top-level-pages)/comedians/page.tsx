@@ -13,7 +13,7 @@ export default async function Page() {
         <PageName title={"Comedians"}/>
         <div className="flex gap-4 flex-wrap divide-y divide-gray-100">
         {participants.filter(p => !p.name.toLowerCase().includes("zarar")).filter(p => !!p.picture).map( (p) => (
-                <div className="flex flex-col gap-4 items-center bg-gray-100 rounded-xl">
+                <div key={p.id} className="flex flex-col gap-4 items-center bg-gray-100 rounded-xl">
                     <Image height={500} width={500} className="rounded-xl h-96 w-96 flex-none bg-gray-50"
                          src={p.picture ? p.picture : "https://external-preview.redd.it/fBai3DKZrSGf3YRd89f9pUHJua_lyGNS3LF0I-joA8Y.jpg?auto=webp&s=a2792118a8b080350240abc745d3ca6e53f18ca1"}
                          alt=""/>
