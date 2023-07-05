@@ -11,17 +11,20 @@ export default async function Page() {
 
     return <div>
         <PageName title={"Comedians"}/>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-full">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-full place-items-stretch">
         {participants.filter(p => !p.name.toLowerCase().includes("zarar")).filter(p => !!p.picture).map( (p) => (
             <div key={p.id}
-               className="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow md:flex-row md:max-w-xl dark:border-gray-100 dark:bg-gray-200">
-                <Image className="object-cover w-full rounded-t-lg h-fit md:h-auto md:w-48 md:rounded-none md:rounded-l-lg"
-                     src={p.picture} width={500} height={500} alt=""/>
-                    <div className="flex flex-col justify-between p-4 leading-normal items-start items-start">
-                        <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">{p.name}</h5>
-                        <p className="mb-3 font-normal text-gray-700">{p.profile}</p>
-                        <ParticipantSocial participant={p}/>
-                    </div>
+               className="grid grid-cols-2 items-start">
+                <div className={"relative h-80 place-self-auto"}>
+                <Image className="object-cover h-96 w-full rounded-t-lg h-fit md:h-auto md:w-48 md:rounded-none md:rounded-l-lg"
+                       src={p.picture}
+                     fill={true} style={{objectFit: "cover"}} alt=""/>
+                </div>
+                <div className="grid grid-cols-1 p-4 self-auto">
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">{p.name}</h5>
+                    <div className={"self-baseline"}><ParticipantSocial participant={p}/></div>
+                    <p className="mb-3 font-normal text-sm text-gray-700">{p.profile}</p>
+                </div>
             </div>
 
         ))}
