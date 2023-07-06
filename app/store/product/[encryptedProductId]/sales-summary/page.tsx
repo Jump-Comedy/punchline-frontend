@@ -4,11 +4,12 @@ import TableColumn from "../../../../../components/tables/table-column";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import {toShowtime} from "../../../../../utils/date";
 import {formatAmount} from "../../../../../utils/price";
+import EmptyListState from "../../../../../components/empty-list-state";
 
 export default function Page({params}: any) {
     const {data: items} = useGetPublicProductSalesSummaryQuery(params.encryptedProductId)
     if (!items) return <div>Loading..</div>
-    return <div>
+    return <>{items.length !== 0 ? <div>
         <TableWrapper>
             <thead className="bg-gray-50">
             <tr>
@@ -23,7 +24,10 @@ export default function Page({params}: any) {
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {items.map((item: any) => <tr key={item.id}>
-                <TableColumn><div className={"flex flex-col"}><div>{item.productTitle}</div> <div className={"text-gray-500"}>{toShowtime(item.showtime)}</div></div></TableColumn>
+                <TableColumn><div className={"flex flex-col"}><div>{item.productTitle}</div>
+                    <div className={"text-gray-500"}>{toShowtime(item.showtime)}</div>
+                    {item.variantTitle && <div className={"text-gray-500"}>{item.variantTitle}</div>}
+                </div></TableColumn>
                 <TableColumn>{item.numOrders}</TableColumn>
                 <TableColumn>{item.quantity}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.amount)}</TableColumn>
@@ -33,5 +37,5 @@ export default function Page({params}: any) {
             </tr>)}
             </tbody>
         </TableWrapper>
-    </div>
+    </div> : <EmptyListState list={items} message={"There are no orders yet. As soon as one comes in, you'll see information here."}/>}</>
 }
