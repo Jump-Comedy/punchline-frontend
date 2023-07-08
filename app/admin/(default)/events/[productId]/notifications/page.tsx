@@ -45,7 +45,7 @@ export default function Page({params}: any) {
         <TableActionHeader  onClick={() => setShowAddModal(true)}
                             linkText={"Add Email"}
                             title={"Notifications"}
-                            description={"You can add emails which will get notified whenever there is a new order for this event."}/>
+                            description={"By default when a new order happens we only notify the person who created the event. You can add additional emails which will get notified whenever there is a new order for this event."}/>
         {items.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
             <tr>
