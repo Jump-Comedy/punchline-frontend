@@ -149,6 +149,9 @@ export default function Page() {
                                     <TableLink href={`/admin/events/${p.id}/draft-orders`}>Purchase Invites</TableLink>
                                 </li>
                                 <li>
+                                    <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>
+                                </li>
+                                <li>
                                     <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
                                 </li>
                                 <li>

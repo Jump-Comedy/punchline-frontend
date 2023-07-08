@@ -349,3 +349,9 @@ export type LocationResult = {
     regionName: string
     timezone: string
 }
+
+export type ProductSaleNotificationSubscription = {
+    id: string
+    email: string
+    created_at: Date
+}

@@ -22,6 +22,7 @@ import {
     PaymentDestination,
     ProductCategory,
     ProductPaymentInfo,
+    ProductSaleNotificationSubscription,
     Province,
     Review,
     Subscriber,
@@ -59,6 +60,7 @@ import {GetSingleReviewValues, ReviewValues} from "../components/rating";
 import {CampaignValues} from "../components/campaign-form-fields";
 import {MailingListSubscriberValues} from "../components/mailing-list-sign-up";
 import {ContentBlockValues} from "../components/content-block-form-fields";
+import {ProductNotificationValues} from "../components/product-notification-form-fields";
 
 
 // Define our single API slice object
@@ -748,12 +750,33 @@ export const apiSlice = createApi({
                 method: 'DELETE'
             })
         }),
+        getProductSaleNotificationSubscriptions: builder.query<ProductSaleNotificationSubscription[], string>({
+            query: (productId) => ( {url: `/admin/c/notification-subscription/product-sale`, params: {productId}}),
+            transformResponse: (response: {data: ProductSaleNotificationSubscription[]}) => response.data,
+        }),
+        createProductSaleNotification: builder.mutation<ProductSaleNotificationSubscription, ProductNotificationValues>({
+            query: (payload) => ({
+                url: `/admin/c/notification-subscription/product-sale/${payload.productId}`,
+                method: 'POST',
+                body: payload,
+                transformResponse: (response: {data: ProductSaleNotificationSubscription}) => response.data,
+            })
+        }),
+        deleteNotificationSubscription: builder.mutation<void, string>({
+            query: (id) => ({
+                url: `/admin/c/notification-subscription/${id}`,
+                method: 'DELETE'
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDeleteNotificationSubscriptionMutation,
+    useCreateProductSaleNotificationMutation,
+    useGetProductSaleNotificationSubscriptionsQuery,
     useDeleteContentBlockMutation,
     useGetContentBlockMutation,
     useUpdateContentBlockMutation,

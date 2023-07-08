@@ -50,7 +50,10 @@ export default [
         title: 'Share Revenue and Tickets Sold Details',
         description: 'Organizing an event for someone else. Easily shaer a link which gives them access to tickets sold and revenue details without logging in.'
     },
-
+    {
+        title: 'Notify Partners of Sales',
+        description: 'Manging shows for other partners? Send them order notification emails without them having to sign up for an account'
+    },
     {
         title: 'Traffic Sources',
         description: 'Promoting the event on different websites or social media? See where traffic is coming for your shows on a per-show basis.'
