@@ -6,12 +6,14 @@ import {
     AuthError,
     Campaign,
     City, ContentBlock,
+    Contest, ContestEntry, ContestGameWinner,
     Country,
     Currency,
     Customer,
     DraftOrderInvite,
     EmailContent,
     Feedback,
+    Game,
     MailingList,
     NotificationType,
     PaginatedList,
@@ -61,6 +63,8 @@ import {CampaignValues} from "../components/campaign-form-fields";
 import {MailingListSubscriberValues} from "../components/mailing-list-sign-up";
 import {ContentBlockValues} from "../components/content-block-form-fields";
 import {ProductNotificationValues} from "../components/product-notification-form-fields";
+import {ContestValues} from "../components/contest-form-fields";
+import {ContestFormValues} from "../components/contest";
 
 
 // Define our single API slice object
@@ -768,12 +772,54 @@ export const apiSlice = createApi({
                 method: 'DELETE'
             })
         }),
+        getGames: builder.query<Game[], void>({
+            query: () => ( {url: `/admin/c/games`}),
+            transformResponse: (response: {data: Game[]}) => response.data,
+        }),
+        createContest: builder.mutation<Contest, ContestValues>({
+            query: (payload) => ({
+                url: `/admin/c/contests`,
+                method: 'POST',
+                body: payload,
+                transformResponse: (response: {data: Contest}) => response.data,
+            })
+        }),
+        getContests: builder.query<Contest[], void>({
+            query: () => ( {url: `/admin/c/contests`}),
+            transformResponse: (response: {data: Contest[]}) => response.data,
+        }),
+        getContest: builder.query<Contest, string>({
+            query: (id) => ( {url: `/store/c/contests/${id}`}),
+            transformResponse: (response: {data: Contest}) => response.data,
+        }),
+        createContestEntry: builder.mutation<ContestEntry, ContestFormValues>({
+            query: (payload) => ({
+                url: `/store/c/contests/${payload.id}/contest-entry`,
+                method: 'POST',
+                body: payload,
+            }),
+            transformResponse: (response: {data: ContestEntry}) => response.data,
+        }),
+        createContestGameWinner: builder.mutation<ContestGameWinner, {contestEntryId: string, gameId: string}>({
+            query: (payload) => ({
+                url: `/store/c/contest-game-winner`,
+                method: 'POST',
+                body: payload,
+            }),
+            transformResponse: (response: {data: ContestGameWinner}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCreateContestGameWinnerMutation,
+    useCreateContestEntryMutation,
+    useGetContestQuery,
+    useGetContestsQuery,
+    useCreateContestMutation,
+    useGetGamesQuery,
     useDeleteNotificationSubscriptionMutation,
     useCreateProductSaleNotificationMutation,
     useGetProductSaleNotificationSubscriptionsQuery,

@@ -355,3 +355,35 @@ export type ProductSaleNotificationSubscription = {
     email: string
     created_at: Date
 }
+
+export type Game = {
+    id: string
+    name: string
+}
+
+export type Contest = {
+    id: string
+    name: string
+    account: Account
+    contestGames: ContestGame[]
+    mailingList: MailingList
+}
+
+export type ContestGame = {
+    contest: Contest
+    game: Contest
+    winProbability: number
+}
+
+export type ContestEntry = {
+    id: string
+    contest: Contest
+    name: string
+    email: string
+    subscribed: boolean
+}
+
+export type ContestGameWinner = {
+    contestEntry: ContestEntry
+    game: Game
+}

@@ -1,0 +1,15 @@
+import {get} from "../../../../utils/fetch";
+import Contest from "../../../../components/contest";
+
+export default async function Page({params}: any) {
+
+    const contest = await getData(params.contestId)
+
+    return <div>
+    <Contest values={ {...contest}  }/>
+    </div>
+}
+
+async function getData(contestId: string) {
+    return (await get(`/store/c/contests/${contestId}`)).data
+}
