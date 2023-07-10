@@ -38,12 +38,13 @@ export default function Contest({values}: ContestProps) {
 
     return <div>
         <PageName title={values.name} />
-        <p className={"mb-6"}>
+        {!contestEntry && <p className={"mb-6"}>
             {values.description}
-        </p>
+        </p>}
         <ToastContainer/>
         {!contestEntry && <Formik initialValues={ {
             ...values,
+            name: '',
             subscribed: false,
             termsOfService: false
         } } onSubmit={submitForm}>{props =>

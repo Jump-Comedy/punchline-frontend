@@ -784,6 +784,14 @@ export const apiSlice = createApi({
                 transformResponse: (response: {data: Contest}) => response.data,
             })
         }),
+        updateContest: builder.mutation<Contest, ContestValues>({
+            query: (payload) => ({
+                url: `/admin/c/contests/${payload.id}`,
+                method: 'PUT',
+                body: payload,
+                transformResponse: (response: {data: Contest}) => response.data,
+            })
+        }),
         getContests: builder.query<Contest[], void>({
             query: () => ( {url: `/admin/c/contests`}),
             transformResponse: (response: {data: Contest[]}) => response.data,
@@ -808,12 +816,23 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: ContestGameWinner}) => response.data,
         }),
+        getContestEntries: builder.query<ContestEntry[], string>({
+            query: (id) => ( {url: `/admin/c/contests/${id}/entries`}),
+            transformResponse: (response: {data: ContestEntry[]}) => response.data,
+        }),
+        getContestWinners: builder.query<ContestGameWinner[], string>({
+            query: (id) => ( {url: `/admin/c/contests/${id}/winners`}),
+            transformResponse: (response: {data: ContestGameWinner[]}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetContestWinnersQuery,
+    useGetContestEntriesQuery,
+    useUpdateContestMutation,
     useCreateContestGameWinnerMutation,
     useCreateContestEntryMutation,
     useGetContestQuery,

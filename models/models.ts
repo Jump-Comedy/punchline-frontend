@@ -367,6 +367,8 @@ export type Contest = {
     account: Account
     contestGames: ContestGame[]
     mailingList: MailingList
+    description: string
+    prizeDescription: string
 }
 
 export type ContestGame = {
@@ -381,9 +383,12 @@ export type ContestEntry = {
     name: string
     email: string
     subscribed: boolean
+    created_at: Date
 }
 
 export type ContestGameWinner = {
+    id: string
     contestEntry: ContestEntry
     game: Game
+    created_at: Date
 }

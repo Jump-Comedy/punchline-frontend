@@ -21,7 +21,7 @@ export type ContestValues = {
     prizeDescription: string
     accountId: string
     mailingListId: string
-    winPercentage: number
+    winProbability: number
     gameId: string
 }
 
@@ -43,14 +43,14 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                     <Form className={"flex flex-col gap-y-6"}>
                 <TextInput label={"Name"} name={"name"}/>
                 <TextInput textarea={true} label={"Description"} name={"description"}/>
-                <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account"
-                             name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
-                <SelectInput defaultDisplay={"Select a Mailing List"} defaultDisplayValue={''} label="Mailing List"
+                        {!previewValues.id && <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account"
+                             name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>}
+                        {!previewValues.id && <SelectInput defaultDisplay={"Select a Mailing List"} defaultDisplayValue={''} label="Mailing List"
                              name="mailingListId" options={mailingLists} optionValueField={"id"}
-                             optionDisplayField={(m: MailingList) => m.providerList.name}/>
-                <SelectInput defaultDisplay={"Select a Game"} defaultDisplayValue={''} label="Game" name="gameId"
-                             options={games} optionValueField={"id"} optionDisplayField={"name"}/>
-                <TextInput label={"Win Percentage"} name={"winPercentage"}/>
+                             optionDisplayField={(m: MailingList) => m.providerList.name}/>}
+                        {!previewValues.id && <SelectInput defaultDisplay={"Select a Game"} defaultDisplayValue={''} label="Game" name="gameId"
+                             options={games} optionValueField={"id"} optionDisplayField={"name"}/>}
+                        {!previewValues.id && <TextInput label={"Win Probability (%)"} name={"winProbability"}/>}
                 <TextInput label={"Guaranteed Prize Description (leave blank if none)"} name={"prizeDescription"}/>
                 <div className={"flex flex-row gap-4"}>
                     <Button

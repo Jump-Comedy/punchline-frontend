@@ -27,7 +27,7 @@ export default function Page() {
         name: "",
         gameId: "",
         mailingListId: "",
-        winPercentage: 10,
+        winProbability: 10,
         prizeDescription: "",
         description: ""
     }

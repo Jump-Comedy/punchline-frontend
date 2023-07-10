@@ -4,6 +4,7 @@ import TableColumn from "../../../../components/tables/table-column";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import {useGetContestsQuery} from "../../../../store/apiSlice";
 import EmptyListState from "../../../../components/empty-list-state";
+import TableLink from "../../../../components/tables/table-link";
 
 export default function Page() {
 
@@ -21,13 +22,17 @@ export default function Page() {
             <thead className="bg-gray-50">
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>Game</TableColumn>
+            <TableColumn heading={true}>Winners</TableColumn>
+            <TableColumn heading={true}>Entries</TableColumn>
             <TableColumn heading={true}>Account</TableColumn>
             <TableColumn heading={true}>Mailing List</TableColumn>
             </thead>
                 <tbody className="divide-y divide-gray-200 bg-white">
                 {contests.map(c => <tr key={c.id}>
-                    <TableColumn>{c.name}</TableColumn>
+                    <TableColumn><TableLink href={`/admin/contests/${c.id}/edit`}>{c.name}</TableLink></TableColumn>
                     <TableColumn>{c.contestGames.map(cg => cg.game.name)}</TableColumn>
+                    <TableColumn><TableLink href={`/admin/contests/${c.id}/winners`}>Winners</TableLink></TableColumn>
+                    <TableColumn><TableLink href={`/admin/contests/${c.id}/entries`}>Entries</TableLink></TableColumn>
                     <TableColumn>{c.account.name}</TableColumn>
                     <TableColumn>{c.mailingList?.providerList.name}</TableColumn>
                 </tr>)}
