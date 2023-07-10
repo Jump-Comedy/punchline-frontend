@@ -41,7 +41,7 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
 
     if (!accounts || !mailingLists || !games) return <div>Loading...</div>
     return <div  className={"flex flex-row gap-x-6"}>
-            <div className={"flex flex-col min-w-fit"}>
+            <div className={"flex flex-col w-1/2"}>
                 <Formik enableReinitialize={true} initialValues={formProps.initialValues}
                         onSubmit={formProps.onSubmit}>{props =>
                     <Form className={"flex flex-col gap-y-6"}>
@@ -56,10 +56,13 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                              options={games} optionValueField={"id"} optionDisplayField={"name"}/>}
                         {!previewValues.id && <TextInput label={"Win Probability (%)"} name={"winProbability"}/>}
                 <TextInput label={"Guaranteed Prize Description (leave blank if none)"} name={"prizeDescription"}/>
+                        <div className={"divider text-lg"}>Customer Messages</div>
+                        <p>The below messages are seen by the customer on the screen after they complete the contest, and is also included in the email they get.
+                        The "not subscribed and lost" case does not generate an email to the customer.</p>
                         <TextInput textarea={true} label={"Message for people who subscribed and lost the contest."} name={"subscribedLostText"}/>
                         <TextInput textarea={true} label={"Message for people who subscribed and won the contest."} name={"subscribedWonText"}/>
-                        <TextInput textarea={true} label={"Message for people who did not subscribed and lost the contest."} name={"notSubscribedLostText"}/>
-                        <TextInput textarea={true} label={"Message for people who did not subscribed and won the contest."} name={"notSubscribedWonText"}/>
+                        <TextInput textarea={true} label={"Message for people who did not subscribe and won the contest."} name={"notSubscribedWonText"}/>
+                        <TextInput textarea={true} label={"Message for people who did not subscribe and lost the contest."} name={"notSubscribedWonText"}/>
                         <div className={"flex flex-row gap-4"}>
                     <Button
                         onClick={() => preview(props.values)}
