@@ -5,6 +5,7 @@ import TableWrapper from "../../../../components/tables/table-wrapper";
 import {useGetContestsQuery} from "../../../../store/apiSlice";
 import EmptyListState from "../../../../components/empty-list-state";
 import TableLink from "../../../../components/tables/table-link";
+import QrCode from "../../../../components/qr-code";
 
 export default function Page() {
 
@@ -26,6 +27,7 @@ export default function Page() {
             <TableColumn heading={true}>Entries</TableColumn>
             <TableColumn heading={true}>Account</TableColumn>
             <TableColumn heading={true}>Mailing List</TableColumn>
+            <TableColumn heading={true}>Download QR Code</TableColumn>
             </thead>
                 <tbody className="divide-y divide-gray-200 bg-white">
                 {contests.map(c => <tr key={c.id}>
@@ -35,6 +37,7 @@ export default function Page() {
                     <TableColumn><TableLink href={`/admin/contests/${c.id}/entries`}>Entries</TableLink></TableColumn>
                     <TableColumn>{c.account.name}</TableColumn>
                     <TableColumn>{c.mailingList?.providerList.name}</TableColumn>
+                    <TableColumn><QrCode downloadLinkText={'Download'} showLinkOnly={true} data={"https://www.google.com"} fileNameWithoutExtension={"link"}/></TableColumn>
                 </tr>)}
                 </tbody>
 

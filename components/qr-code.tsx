@@ -4,7 +4,7 @@ import LinkButton from "./forms/link-button";
 
 const QRCode = require('qrcode')
 
-export default function QrCode({data, fileNameWithoutExtension}: {data: string, fileNameWithoutExtension: string}) {
+export default function QrCode({data, fileNameWithoutExtension, showLinkOnly, downloadLinkText}: {data: string, fileNameWithoutExtension: string, showLinkOnly?: boolean, downloadLinkText?: string}) {
     const qrcodeRef = useRef<any>(null)
     const downloadLinkRef = useRef<any>(null)
 
@@ -24,8 +24,8 @@ export default function QrCode({data, fileNameWithoutExtension}: {data: string, 
     }
 
     return <div className={"grid grid-cols-1 content-center"}>
-        <div className={"text-center m-auto"}><canvas ref={qrcodeRef} width={400} height={400}/></div>
-        <div className={"text-gray-500 m-auto"}><LinkButton href={"#"} onClick={download}>Download QR Code for Your Page</LinkButton>        <a ref={downloadLinkRef}></a>
+        <div className={"text-center m-auto"}><canvas ref={qrcodeRef} width={400} height={400} className={`${showLinkOnly ? 'hidden' : ''}`}/></div>
+        <div className={"text-gray-500 m-auto"}><LinkButton href={"#"} onClick={download}>{downloadLinkText ? downloadLinkText : 'Download QR Code for Your Page'}</LinkButton>        <a ref={downloadLinkRef}></a>
         </div>
 
     </div>
