@@ -2,7 +2,8 @@ import {
     Customer as MedusaCustomer,
     Order,
     Product as MedusaProduct,
-    ProductVariant as MedusaProductVariant, Region,
+    ProductVariant as MedusaProductVariant,
+    Region,
     User as MedusaUser
 } from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
@@ -369,6 +370,10 @@ export type Contest = {
     mailingList: MailingList
     description: string
     prizeDescription: string
+    subscribedLostText: string
+    subscribedWonText: string
+    notSubscribedLostText: string
+    notSubscribedWonText: string
 }
 
 export type ContestGame = {

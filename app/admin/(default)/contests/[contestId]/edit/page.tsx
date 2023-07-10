@@ -43,7 +43,11 @@ export default function Page({params}: any) {
         mailingListId: contest.mailingList.id,
         winProbability: contest.contestGames[0].winProbability,
         prizeDescription: contest.prizeDescription,
-        description: contest.description
+        description: contest.description,
+        subscribedLostText: contest.subscribedLostText,
+        subscribedWonText: contest.subscribedWonText,
+        notSubscribedLostText: contest.notSubscribedLostText,
+        notSubscribedWonText: contest.notSubscribedWonText
     }
     } onSubmit={updateContestHandler} submitButtonText={"Save Contest"} />
     </div>

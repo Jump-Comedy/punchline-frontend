@@ -23,6 +23,10 @@ export type ContestValues = {
     mailingListId: string
     winProbability: number
     gameId: string
+    subscribedLostText: string
+    subscribedWonText: string
+    notSubscribedLostText: string
+    notSubscribedWonText: string
 }
 
 export default function ContestFormFields(formProps: ContestFormFieldsProps) {
@@ -52,7 +56,11 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                              options={games} optionValueField={"id"} optionDisplayField={"name"}/>}
                         {!previewValues.id && <TextInput label={"Win Probability (%)"} name={"winProbability"}/>}
                 <TextInput label={"Guaranteed Prize Description (leave blank if none)"} name={"prizeDescription"}/>
-                <div className={"flex flex-row gap-4"}>
+                        <TextInput textarea={true} label={"Message for people who subscribed and lost the contest."} name={"subscribedLostText"}/>
+                        <TextInput textarea={true} label={"Message for people who subscribed and won the contest."} name={"subscribedWonText"}/>
+                        <TextInput textarea={true} label={"Message for people who did not subscribed and lost the contest."} name={"notSubscribedLostText"}/>
+                        <TextInput textarea={true} label={"Message for people who did not subscribed and won the contest."} name={"notSubscribedWonText"}/>
+                        <div className={"flex flex-row gap-4"}>
                     <Button
                         onClick={() => preview(props.values)}
                         type="button"
