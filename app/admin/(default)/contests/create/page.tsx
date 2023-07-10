@@ -29,7 +29,11 @@ export default function Page() {
         mailingListId: "",
         winProbability: 10,
         prizeDescription: "",
-        description: ""
+        description: "",
+        notSubscribedLostText: "",
+        notSubscribedWonText: "",
+        subscribedLostText: "",
+        subscribedWonText: ""
     }
     } onSubmit={createContestHandler} submitButtonText={"Create Contest"} />
     </div>
