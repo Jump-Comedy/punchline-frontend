@@ -1,4 +1,3 @@
-import {ContestGame} from "../models/models";
 import {useEffect, useState} from "react";
 import {Wheel} from "react-custom-roulette";
 import {WheelData} from "react-custom-roulette/dist/components/Wheel/types";
@@ -28,15 +27,14 @@ const losingOptions = [
     {option: '#20', style: { backgroundColor: 'blue', textColor: 'black' }},
 ]
 
-function randomIntFromInterval(min: number, max: number) {
-    return Math.floor(Math.random() * (max - min + 1) + min)
+function getRandomInteger(minInclusive: number, maxExclusive: number) {
+    return Math.floor(Math.random() * (maxExclusive - minInclusive) ) + minInclusive;
 }
 
-function generateData(winProbability: number) {
+function generateData(sectionCount: number) {
     const lo = structuredClone(losingOptions)
-    const numSlices = Math.floor(100 / winProbability)
     let data = []
-    for (let i=0; i<numSlices-1; i++) {
+    for (let i=0; i<sectionCount; i++) {
         data.push({
             ...lo.shift(),
         })
@@ -44,28 +42,23 @@ function generateData(winProbability: number) {
     return data
 }
 
-export default function SpinWheel({contestGame, onGameComplete}: {contestGame: ContestGame, onGameComplete: (won: boolean) => void}) {
+export default function SpinWheel({sectionCount, win, onGameComplete}: {win: boolean, sectionCount: number, onGameComplete: (won: boolean) => void}) {
     const [mustSpin, setMustSpin] = useState(false)
     const [data, setData] = useState<WheelData[]>([])
-    const [prizeNumber, setPrizeNumber] = useState<number>()
-    const [prizeDescription, setPrizeDescription] = useState<string>()
 
     useEffect(() => {
-        const data = generateData(contestGame.winProbability)
+        const data = generateData(sectionCount)
         setData(data)
-        const prizeNumber = randomIntFromInterval(0, data.length-1)
-        setPrizeNumber(prizeNumber)
-        setPrizeDescription(data[prizeNumber].option)
     }, [])
 
-    if (prizeNumber === undefined) return <div>Loading...</div>
+    if (!data || data.length === 0) return <div>Loading...</div>
     return <div className={"flex flex-col gap-8 items-center"}>
         <Wheel
             mustStartSpinning={mustSpin}
-            prizeNumber={prizeNumber}
+            prizeNumber={win ? 0 : getRandomInteger(1, data.length)}
             data={data}
             onStopSpinning={() => {
-                onGameComplete(prizeDescription === WINNER_OPTION)
+                onGameComplete(win)
                 setMustSpin(false);
             }}
 

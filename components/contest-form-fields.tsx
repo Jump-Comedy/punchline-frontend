@@ -54,7 +54,7 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                              optionDisplayField={(m: MailingList) => m.providerList.name}/>}
                         {!previewValues.id && <SelectInput defaultDisplay={"Select a Game"} defaultDisplayValue={''} label="Game" name="gameId"
                              options={games} optionValueField={"id"} optionDisplayField={"name"}/>}
-                        {!previewValues.id && <TextInput label={"Win Probability (%)"} name={"winProbability"}/>}
+                        <TextInput label={"Win Probability (%)"} name={"winProbability"}/>
                 <TextInput label={"Guaranteed Prize Description (leave blank if none)"} name={"prizeDescription"}/>
                         <div className={"divider text-lg"}>Customer Messages</div>
                         <p>The below messages are seen by the customer on the screen after they complete the contest, and is also included in the email they get.

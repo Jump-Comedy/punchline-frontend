@@ -79,7 +79,7 @@ export default function Contest({values}: ContestProps) {
             </form>
         </dialog>
 
-        {contestEntry && contestEntry.contest.contestGames.length !== 0 && <ContestGames contestEntryId={contestEntry.id} contestGames={contestEntry.contest.contestGames}/>}
+        {contestEntry && contestEntry.contest.contestGames.length !== 0 && <ContestGames contestEntry={contestEntry}/>}
     </div>
 
 

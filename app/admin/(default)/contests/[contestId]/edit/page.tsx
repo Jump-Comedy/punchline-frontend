@@ -41,7 +41,7 @@ export default function Page({params}: any) {
         name: contest.name,
         gameId: contest.contestGames[0].game.id,
         mailingListId: contest.mailingList.id,
-        winProbability: contest.contestGames[0].winProbability,
+        winProbability: contest.winProbability,
         prizeDescription: contest.prizeDescription,
         description: contest.description,
         subscribedLostText: contest.subscribedLostText,

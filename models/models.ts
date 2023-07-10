@@ -374,12 +374,12 @@ export type Contest = {
     subscribedWonText: string
     notSubscribedLostText: string
     notSubscribedWonText: string
+    winProbability: number
 }
 
 export type ContestGame = {
     contest: Contest
     game: Contest
-    winProbability: number
 }
 
 export type ContestEntry = {
@@ -389,6 +389,7 @@ export type ContestEntry = {
     email: string
     subscribed: boolean
     created_at: Date
+    projectedWinner: boolean
 }
 
 export type ContestGameWinner = {
