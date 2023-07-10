@@ -6,6 +6,9 @@ import {useGetContestsQuery} from "../../../../store/apiSlice";
 import EmptyListState from "../../../../components/empty-list-state";
 import TableLink from "../../../../components/tables/table-link";
 import QrCode from "../../../../components/qr-code";
+import {makeSlugUrl} from "../../../../utils/slug";
+import Link from "next/link";
+import {FaLink} from "react-icons/fa";
 
 export default function Page() {
 
@@ -37,7 +40,13 @@ export default function Page() {
                     <TableColumn><TableLink href={`/admin/contests/${c.id}/entries`}>Entries</TableLink></TableColumn>
                     <TableColumn>{c.account.name}</TableColumn>
                     <TableColumn>{c.mailingList?.providerList.name}</TableColumn>
-                    <TableColumn><QrCode downloadLinkText={'Download'} showLinkOnly={true} data={"https://www.google.com"} fileNameWithoutExtension={"link"}/></TableColumn>
+                    <TableColumn><div className={"flex items-center gap-x-2"}>
+                        <QrCode downloadLinkText={'Download'}
+                                         showLinkOnly={true}
+                                         data={makeSlugUrl(`play/${c.id}`)}
+                                                                 fileNameWithoutExtension={"qr-code"}/>
+                        <Link target={"_blank"} href={`/play/${c.id}`}><FaLink/></Link>
+                    </div></TableColumn>
                 </tr>)}
                 </tbody>
 

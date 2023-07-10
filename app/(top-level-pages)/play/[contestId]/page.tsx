@@ -5,8 +5,8 @@ export default async function Page({params}: any) {
 
     const contest = await getData(params.contestId)
 
-    return <div>
-    <Contest values={ {...contest}  }/>
+    return <div className={"sm:px-40"}>
+        <Contest values={ {...contest}  }/>
     </div>
 }
 
