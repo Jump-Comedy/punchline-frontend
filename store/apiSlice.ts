@@ -808,11 +808,11 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: ContestEntry}) => response.data,
         }),
-        createContestGameWinner: builder.mutation<ContestGameWinner, {contestEntryId: string, gameId: string}>({
+        completeContestEntry: builder.mutation<ContestGameWinner, {contestEntryId: string, gameId: string}>({
             query: (payload) => ({
-                url: `/store/c/contest-game-winner`,
+                url: `/store/c/contest-entry/${payload.contestEntryId}/complete`,
                 method: 'POST',
-                body: payload,
+                body: {gameId: payload.gameId},
             }),
             transformResponse: (response: {data: ContestGameWinner}) => response.data,
         }),
@@ -833,7 +833,7 @@ export const {
     useGetContestWinnersQuery,
     useGetContestEntriesQuery,
     useUpdateContestMutation,
-    useCreateContestGameWinnerMutation,
+    useCompleteContestEntryMutation,
     useCreateContestEntryMutation,
     useGetContestQuery,
     useGetContestsQuery,
