@@ -20,6 +20,10 @@ export default [
         description: 'Manage mailing lists, campaigns and send emails to your customers with full open, click and bounce tracking. '
     },
     {
+        title: 'Contests & Games',
+        description: 'Build your mailing list with in-event contests and games where audiences can win prizes like free tickets as you build your marketing list.'
+    },
+    {
       title: "Branded Native Experience",
       description: "Sell tickets to your shows without the user ever leaving your site when purchasing tickets."
     },
