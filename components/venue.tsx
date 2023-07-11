@@ -10,7 +10,7 @@ type VenueProps = {
 export function Venue({venue}: VenueProps) {
     return  <div className={"grid-cols-1  bg-gray-100 p-4"}>
         <Link className={"btn btn-accent w-full"} href={`/${venue.slug}`}>See more events at {venue.name}</Link>
-        <div className="flex flex-wrap p-4">
+        <div className="flex flex-wrap gap-4">
         <div className={"basis-1/2"}>
             <h2 className="card-title">{venue.name}</h2>
             <div className={"mb-2"}><VenueAddress venue={venue}/></div>
