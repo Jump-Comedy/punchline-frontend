@@ -30,10 +30,10 @@ export default function Page() {
         winProbability: 10,
         prizeDescription: "",
         description: "",
-        notSubscribedLostText: "",
-        notSubscribedWonText: "",
-        subscribedLostText: "",
-        subscribedWonText: ""
+        notSubscribedLostText: "Sorry, better luck next time!",
+        notSubscribedWonText: "Congrats! You've won a prize.",
+        subscribedLostText: `Thank you for playing! Though you didn't win the grand prize, you still got some free tickets to a future show.`,
+        subscribedWonText: "Congrats! Not only did you win the prize but you also are getting free tickets to an upcoming show."
     }
     } onSubmit={createContestHandler} submitButtonText={"Create Contest"} />
     </div>

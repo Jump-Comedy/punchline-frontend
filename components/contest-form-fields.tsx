@@ -74,8 +74,9 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                     </Form>}</Formik>
             </div>
         <div className={"p-5"}>
-            <div className={"font-bold text-lg text-center mb-6"}>
-                This is a preview of what the customer will see.
+            <div className={"font-bold text-sm mb-6"}>
+                This is a preview of what the customer will see. You can use the "Preview" button at the bottom of the screen
+                to refresh this view.
             </div>
 
             <div className={"bg-gray-100 p-10 rounded-xl"}>
