@@ -62,7 +62,7 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                         <TextInput textarea={true} label={"Message for people who subscribed and lost the contest."} name={"subscribedLostText"}/>
                         <TextInput textarea={true} label={"Message for people who subscribed and won the contest."} name={"subscribedWonText"}/>
                         <TextInput textarea={true} label={"Message for people who did not subscribe and won the contest."} name={"notSubscribedWonText"}/>
-                        <TextInput textarea={true} label={"Message for people who did not subscribe and lost the contest."} name={"notSubscribedWonText"}/>
+                        <TextInput textarea={true} label={"Message for people who did not subscribe and lost the contest."} name={"notSubscribedLostText"}/>
                         <div className={"flex flex-row gap-4"}>
                     <Button
                         onClick={() => preview(props.values)}
