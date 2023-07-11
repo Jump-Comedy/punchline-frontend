@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
-import {Wheel} from "react-custom-roulette";
 import {WheelData} from "react-custom-roulette/dist/components/Wheel/types";
 import Button from "./forms/button";
+import dynamic from 'next/dynamic'
 
 const WINNER_OPTION = '#1 WINNER'
 const losingOptions = [
@@ -41,6 +41,10 @@ function generateData(sectionCount: number) {
     }
     return data
 }
+
+const Wheel = dynamic(() =>
+    import('react-custom-roulette').then((mod) => mod.Wheel)
+)
 
 export default function SpinWheel({sectionCount, win, onGameComplete}: {win: boolean, sectionCount: number, onGameComplete: (won: boolean) => void}) {
     const [mustSpin, setMustSpin] = useState(false)
