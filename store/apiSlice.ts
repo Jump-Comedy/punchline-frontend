@@ -28,6 +28,7 @@ import {
     Province,
     Review,
     Subscriber,
+    Template,
     Ticket,
     TicketGroup,
     User,
@@ -824,12 +825,34 @@ export const apiSlice = createApi({
             query: (id) => ( {url: `/admin/c/contests/${id}/winners`}),
             transformResponse: (response: {data: ContestGameWinner[]}) => response.data,
         }),
+        getTemplate: builder.query<Template, string>({
+            query: (id) => ( {url: `/admin/c/templates/${id}`}),
+            transformResponse: (response: {data: Template}) => response.data,
+        }),
+        parseTemplate: builder.mutation<string, any>({
+            query: (payload) => ({
+                url: `/admin/c/templates/${payload.id}/replace-vars`,
+                method: 'POST',
+                body: payload,
+            }),
+            transformResponse: (response: {data: string}) => response.data,
+        }),
+        sendHtmlEmail: builder.mutation<void, {subject: string, email: string, content: string}>({
+            query: (payload) => ({
+                url: `/admin/c/email`,
+                method: 'POST',
+                body: payload,
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSendHtmlEmailMutation,
+    useParseTemplateMutation,
+    useGetTemplateQuery,
     useGetContestWinnersQuery,
     useGetContestEntriesQuery,
     useUpdateContestMutation,
