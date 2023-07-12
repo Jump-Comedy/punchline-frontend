@@ -75,7 +75,7 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
             </div>
         <div className={"p-5"}>
             <div className={"font-bold text-sm mb-6"}>
-                This is a preview of what the customer will see. You can use the "Preview" button at the bottom of the screen
+                This is a preview of what the customer will see. You can use the &apos;Preview&apos; button at the bottom of the screen
                 to refresh this view.
             </div>
 
