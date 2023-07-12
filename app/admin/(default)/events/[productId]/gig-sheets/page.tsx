@@ -102,7 +102,18 @@ export default function Page({params}: any) {
                                                 name={`${tv.tagName}[${idx}]`} />)
                             }
                         </div>
-
+                    }
+                    {tv.type === 'participant' &&
+                        <div className={"flex gap-x-2 items-center"}>
+                            <div>{tv.name}</div>
+                            {product.variants.map(v => v.variantParticipants.map((pv, idx) =>
+                                <CheckboxInput  key={pv.id}
+                                                label={pv.participant.name}
+                                                /* the space is important for email formatting */
+                                                value={` ${pv.participant.name}`}
+                                                name={`${tv.tagName}[${idx}]`} />))
+                            }
+                        </div>
                     }
                 </div>)}
 

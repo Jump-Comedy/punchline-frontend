@@ -90,6 +90,7 @@ export type Product = MedusaProduct & {
     gigSheetTemplates: Template[]
 }
 export type VariantParticipant = {
+    id: string
     variant: ProductVariant
     participant: Participant
     role: string
