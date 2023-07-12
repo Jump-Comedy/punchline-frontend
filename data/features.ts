@@ -79,6 +79,10 @@ export default [
     },
 
     {
+        title: 'Gig Sheets',
+        description: 'Create gig sheets in seconds - make sure comics have all the info they need to get to your show.'
+    },
+    {
         title: 'Tip Comics',
         description: 'Tip comics who made you laugh by visiting their comic profile page - the money goes directly to the comic instantly.'
     },
