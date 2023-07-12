@@ -106,7 +106,7 @@ export default function Page({params}: any) {
 
         {mode === "preview" && <div className={"flex flex-col"}>
             <div className={"flex gap-4 justify-center"}>
-                <button className={"btn btn-sm btn-primary"} onClick={() => setMode("edit-text")}>Edit</button>
+                <button className={"btn btn-sm btn-primary"} onClick={() => setMode("edit-text")}>Edit HTML</button>
                 <button onClick={() => setShowEmailModal(true)} className={"btn btn-sm btn-primary"}>Send Email</button>
                 <button className={"btn btn-sm btn-warning"} onClick={() => setMode("input-vars")}>Reset</button>
             </div>
