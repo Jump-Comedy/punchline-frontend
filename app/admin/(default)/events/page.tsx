@@ -148,11 +148,9 @@ export default function Page() {
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/draft-orders`}>Purchase Invites</TableLink>
                                 </li>
-                                {p.gigSheetTemplate &&
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/gig-sheet?templateId=${p.gigSheetTemplate.id}`}>Create Gig Sheet</TableLink>
-                                </li>
-                                }
+                                {p.gigSheetTemplates.length && <li>
+                                    <TableLink href={`/admin/events/${p.id}/gig-sheets?templateId=${p.gigSheetTemplates.map(t => t.id).join(",")}`}>Create Gig Sheet</TableLink>
+                                </li>}
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>
                                 </li>

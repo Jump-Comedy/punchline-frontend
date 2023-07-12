@@ -1,19 +1,18 @@
 "use client"
 import {
-    useLazyGetProductQuery,
+    useGetProductQuery,
     useLazyGetProductVariantQuery,
     useLazyGetTicketsForVariantQuery
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import {Product, Ticket} from "../../../../../../models/models";
+import {ReactElement, useState} from "react";
+import {Ticket} from "../../../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
 import AdminLayout from "../../../../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../../../../../pages/_app";
 import Head from "next/head";
 import Link from "next/link";
 import {SelectInput} from "../../../../../../components/forms/select-input";
-import {isProduct} from "../../../../../../guards/isProduct";
 import {Formik} from "formik";
 import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
 import TicketListGrouped from "../../../../../../components/ticket-list-grouped";
@@ -41,21 +40,10 @@ function getSummaryInfo(obj: any) {
 const Page: NextPageWithLayout = ({params}: any) => {
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [variant, setVariant] = useState<ProductVariant>()
-    const [getProduct] = useLazyGetProductQuery()
-    const [product, setProduct] = useState<Product>()
     const [getTicketsForVariant] = useLazyGetTicketsForVariantQuery()
     const [tickets, setTickets] = useState<any>()
     const [showUngrouped, setShowUngrouped] = useState(false)
-
-    useEffect(() => {
-        const load = async () => {
-            const product = (await getProduct(params.productId)).data
-            if (isProduct(product)) {
-                setProduct(product)
-            }
-        }
-        load()
-    }, [])
+    const {data: product} = useGetProductQuery(params.productId)
 
     const loadVariant = async (productVariantId: string) => {
         const variant = (await getProductVariant(productVariantId)).data as ProductVariant
@@ -69,7 +57,7 @@ const Page: NextPageWithLayout = ({params}: any) => {
         <Head>
             <title>Scan Tickets</title>
         </Head>
-        <EventTabs activeId={"tickets"} productId={params.productId}/>
+        <EventTabs activeId={"tickets"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

@@ -87,7 +87,7 @@ export type Product = MedusaProduct & {
     inactiveVariants: ProductVariant[]
     categories: ProductCategory[]
     productContentBlocks: ProductContentBlock[]
-    gigSheetTemplate: Template
+    gigSheetTemplates: Template[]
 }
 export type VariantParticipant = {
     variant: ProductVariant

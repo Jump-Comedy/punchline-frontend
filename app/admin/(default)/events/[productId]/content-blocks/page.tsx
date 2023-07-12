@@ -3,7 +3,11 @@ import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
 import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
-import {useDeleteContentBlockMutation, useGetContentBlocksForProductQuery} from "../../../../../../store/apiSlice";
+import {
+    useDeleteContentBlockMutation,
+    useGetContentBlocksForProductQuery,
+    useGetProductQuery
+} from "../../../../../../store/apiSlice";
 import TableActionHeader from "../../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
@@ -21,6 +25,7 @@ export default function Page({params}: any) {
     const [showAddModal, setShowAddModal] = useState(false)
     const [contentBlockId, setContentBlockId] = useState("")
     const [deleteProductBlock] = useDeleteContentBlockMutation()
+    const {data: product} = useGetProductQuery(params.productId)
     const deleteContentBlockHandler = async (id: string) => {
         try {
             await deleteProductBlock(id).unwrap()
@@ -31,9 +36,9 @@ export default function Page({params}: any) {
         }
 
     }
-    if (!contentBlocks) return <div>Loading...</div>
+    if (!contentBlocks || !product) return <div>Loading...</div>
     return <div>
-        <EventTabs activeId={"content-blocks"} productId={params.productId}/>
+        <EventTabs activeId={"content-blocks"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

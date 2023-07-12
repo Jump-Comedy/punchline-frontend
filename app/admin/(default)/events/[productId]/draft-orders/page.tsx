@@ -45,7 +45,7 @@ export default function Page({params}: any) {
 
     return <div>
         <ToastContainer/>
-        <EventTabs activeId={"draft-orders"} productId={params.productId}/>
+        <EventTabs activeId={"draft-orders"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

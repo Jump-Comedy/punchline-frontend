@@ -2,6 +2,7 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {
+    useGetProductQuery,
     useLazyGetEmailCountByVariantIdQuery,
     useLazyGetProductsToManageQuery,
     useSendEmailByProductVariantMutation
@@ -34,6 +35,8 @@ export default function Page({params}: any) {
     const [variants, setVariants] = useState<ProductVariant[]>()
     const [emailCount, setEmailCount] = useState()
     const dispatch = useAppDispatch();
+    const {data: product} = useGetProductQuery(params.productId)
+
 
     const sendEmail = async (values: SendEmailValues) => {
         try {
@@ -72,8 +75,9 @@ export default function Page({params}: any) {
         }
     }
 
+    if (!product) return <div>Loading...</div>
     return <>
-        <EventTabs activeId={"email"} productId={params.productId}/>
+        <EventTabs activeId={"email"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

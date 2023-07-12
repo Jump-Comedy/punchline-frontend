@@ -73,12 +73,13 @@ export default function Page ({params}: any) {
         setShowEditModal(false)
     }
 
+    if (!product) return <div>Loading...</div>
     return <>
         <Head>
             <title>Manage Promo Codes</title>
         </Head>
         <ToastContainer/>
-        <EventTabs activeId={"discounts"} productId={params.productId}/>
+        <EventTabs activeId={"discounts"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

@@ -1,11 +1,10 @@
 "use client";
 import * as React from 'react';
 import {useEffect, useState} from 'react';
-import {useLazyGetProductQuery, useUpdateEventMutation} from "../../../../../../store/apiSlice";
+import {useGetProductQuery, useUpdateEventMutation} from "../../../../../../store/apiSlice";
 import {useAppDispatch} from "../../../../../../store/store";
 import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import {useMedusa} from "../../../../../../hooks/medusa";
-import {isProduct} from "../../../../../../guards/isProduct";
 import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../../../transformers/getProduct";
 import {Product} from "../../../../../../models/models";
@@ -23,7 +22,7 @@ export default function Page({params}: any) {
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa()
 
-    const [getProduct] = useLazyGetProductQuery()
+    const {data: product} = useGetProductQuery(params.productId)
     const [initialValues, setInitialValues] = useState<EventValues>()
 
     const update = async (values: EventValues) => {
@@ -71,22 +70,19 @@ export default function Page({params}: any) {
     }
 
     useEffect(() => {
-        if (!params.productId) return;
+        if (!product) return;
         const load = async () => {
-            const result = (await getProduct(params.productId)).data
-            if (isProduct(result)) {
-                setInitialValues(productToInitialValues(result))
-            }
+            setInitialValues(productToInitialValues(product))
         }
         load()
-    }, [params.productId, getProduct])
+    }, [product])
 
-    if (!initialValues) return <>Loading...</>
+    if (!initialValues || !product) return <>Loading...</>
     return <div>
         <Head>
             <title>Edit Event</title>
         </Head>
-        <EventTabs activeId={"edit"} productId={params.productId}/>
+        <EventTabs activeId={"edit"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

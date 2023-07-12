@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {useLazyGetProductReferrersQuery} from "../../../../../../store/apiSlice";
+import {useGetProductQuery, useLazyGetProductReferrersQuery} from "../../../../../../store/apiSlice";
 import {GoogleAnalyticsTable} from "../../../../../../components/google-analytics-table";
 import Link from "next/link";
 import Head from "next/head";
@@ -11,6 +11,8 @@ import {EventTabs} from "../../../../../../components/event-tabs";
 export default function Page({params}: any) {
     const [getProductReferrers] = useLazyGetProductReferrersQuery()
     const [data, setData] = useState()
+    const {data: product} = useGetProductQuery(params.productId)
+
 
     useEffect(() => {
         const load = async () => {
@@ -19,12 +21,12 @@ export default function Page({params}: any) {
         }
         load()
     }, [getProductReferrers, params.productId])
-    if (!data) return <div>Loading...</div>
+    if (!data || !product) return <div>Loading...</div>
     return <>
         <Head>
             <title>Event Analytics</title>
         </Head>
-        <EventTabs activeId={"analytics"} productId={params.productId}/>
+        <EventTabs activeId={"analytics"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

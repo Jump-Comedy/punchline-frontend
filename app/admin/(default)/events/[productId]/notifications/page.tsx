@@ -1,6 +1,6 @@
 "use client"
 import {
-    useDeleteNotificationSubscriptionMutation,
+    useDeleteNotificationSubscriptionMutation, useGetProductQuery,
     useGetProductSaleNotificationSubscriptionsQuery
 } from "../../../../../../store/apiSlice";
 import {PageName} from "../../../../../../components/page-name";
@@ -21,6 +21,8 @@ export default function Page({params}: any) {
     const {data: items, refetch} = useGetProductSaleNotificationSubscriptionsQuery(params.productId)
     const [deleteNotificationSubscription] = useDeleteNotificationSubscriptionMutation()
     const [showAddModal, setShowAddModal] = useState(false)
+    const {data: product} = useGetProductQuery(params.productId)
+
 
     const deleteNotificationSubscriptionHandler = async (id: string) => {
         try {
@@ -32,9 +34,9 @@ export default function Page({params}: any) {
         }
 
     }
-    if (!items) return <div>Loading...</div>
+    if (!items || !product) return <div>Loading...</div>
     return <>
-        <EventTabs activeId={"notifications"} productId={params.productId}/>
+        <EventTabs activeId={"notifications"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>

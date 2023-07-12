@@ -12,11 +12,12 @@ export default function Page({params}: any) {
     const {data: reviews} = useGetReviewsQuery(params)
     const {data: product} = useGetProductQuery(params.productId)
 
+    if (!product) return <div>Loading...</div>
     return <>
         <Head>
             <title>Event Reviews</title>
         </Head>
-        <EventTabs activeId={"reviews"} productId={params.productId}/>
+        <EventTabs activeId={"reviews"} product={product}/>
 
         <div className="text-sm breadcrumbs">
             <ul>

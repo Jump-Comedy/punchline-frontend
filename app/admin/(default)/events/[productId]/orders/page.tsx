@@ -1,10 +1,14 @@
 "use client";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {useLazyEncryptStringQuery, useLazyGetOrdersByProductIdQuery} from "../../../../../../store/apiSlice";
+import {
+    useGetProductQuery,
+    useLazyEncryptStringQuery,
+    useLazyGetOrdersByProductIdQuery
+} from "../../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../../../../../../utils/date";
-import {getVariantDisplayTitle, getVariantShowtimeOnly} from "../../../../../../components/variant-info";
+import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
 import Link from "next/link";
 import Head from "next/head";
 import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
@@ -28,6 +32,8 @@ export default function Page({params}: any) {
     const [orders, setOrders] = useState<Order[]>([])
     const [encryptString] = useLazyEncryptStringQuery()
     const [encryptedProductId, setEncryptedProductId] = useState("")
+    const {data: product} = useGetProductQuery(params.productId)
+
 
     useEffect(() => {
         const load = async () => {
@@ -42,12 +48,12 @@ export default function Page({params}: any) {
         load()
     }, [getOrdersByProductId])
 
-    if (!encryptedProductId) return <div>Loading...</div>
+    if (!encryptedProductId || !product) return <div>Loading...</div>
     return <>
         <Head>
             <title>Event Orders</title>
         </Head>
-        <EventTabs activeId={"orders"} productId={params.productId}/>
+        <EventTabs activeId={"orders"} product={product}/>
 
         <div className="text-sm breadcrumbs">
             <ul>

@@ -3,34 +3,45 @@ import {useSearchParams} from "next/navigation";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {
     useGetProductQuery,
-    useGetTemplateQuery,
+    useLazyGetTemplateQuery,
     useParseTemplateMutation,
     useSendHtmlEmailMutation
 } from "../../../../../../store/apiSlice";
 import {Form, Formik} from "formik";
 import {TextInput} from "../../../../../../components/forms/text-input";
 import * as React from "react";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {PageName} from "../../../../../../components/page-name";
 import {addError, addSuccess, clearMessages} from "../../../../../../store/messages-slice";
 import {useAppDispatch} from "../../../../../../store/store";
-import {SelectInput} from "../../../../../../components/forms/select-input";
-import {ProductVariant} from "../../../../../../models/models";
-import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
+import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
 import Link from "next/link";
+import {CheckboxInput} from "../../../../../../components/forms/checkbox-input";
+import {EventTabs} from "../../../../../../components/event-tabs";
+import {Template} from "../../../../../../models/models";
 
 export default function Page({params}: any) {
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
-    const templateId = searchParams.get("templateId") as string
-    const {data: gigSheetTemplate} = useGetTemplateQuery(templateId)
+    const templateIds = searchParams.getAll("templateId")
     const {data: product} = useGetProductQuery(params.productId)
     const [parseTemplate] = useParseTemplateMutation()
     const [sendHtmlEmail] = useSendHtmlEmailMutation()
+    const [getTemplate] = useLazyGetTemplateQuery()
     const [previewText, setPreviewText] = useState("")
     const [mode, setMode] = useState("input-vars")
     const [showEmailModal, setShowEmailModal] = useState(false)
     const dispatch = useAppDispatch()
     const [sendEmailLoading, setSendEmailLoading] = useState(false)
+    const [templateId, setTemplateId] = useState(templateIds[0])
+    const [gigSheetTemplate, setGigSheetTemplate] = useState<Template>()
+
+    useEffect(() => {
+        if (!templateId) return;
+        const load = async () => {
+            setGigSheetTemplate(await getTemplate(templateId).unwrap())
+        }
+        load()
+    }, [templateId, getTemplate])
 
     const showPreview = async (values: any) => {
         try {
@@ -60,8 +71,9 @@ export default function Page({params}: any) {
         }
     }
 
-    if (!gigSheetTemplate || !product) return
+    if (!gigSheetTemplate || !product) return <div>Loading...</div>
     return <div>
+        <EventTabs activeId={"gig-sheets"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
@@ -69,16 +81,27 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={"Gig Sheet"}/>
-        {mode === "input-vars" && <Formik initialValues={ {} } onSubmit={showPreview}>
+        {templateIds.length > 1 && <div className={"flex gap-x-4"}>
+            {templateIds.map((t, idx) => <button key={t} className={"btn btn-sm btn-accent"} onClick={() => {
+                setTemplateId(t);
+                setMode("init-vars");
+            }}>Gig Sheet {idx + 1}</button>)}
+        </div>}
+        {mode === "input-vars" && <Formik enableReinitialize={true} initialValues={ {} } onSubmit={showPreview}>
             <Form className={"flex flex-col gap-y-6"}>
-                {gigSheetTemplate.templateVariables.map(tv => <div id={tv.id}>
+                {gigSheetTemplate.templateVariables.map(tv => <div key={tv.id}>
                     {tv.type === 'text' && <TextInput label={tv.name} name={tv.tagName} />}
                     {tv.type === 'showtime' &&
-                        <SelectInput label={tv.name}
-                                     name={tv.tagName} optionDisplayField={(v: ProductVariant) => getVariantDisplayTitle(v)}
-                                     optionValueField={(v: ProductVariant) => getVariantDisplayTitle(v)}
-                                     defaultDisplay="Select a Show"
-                                     options={product.variants}/>
+                        <div className={"flex gap-x-2 items-center"}>
+                            <div>{tv.name}</div>
+                            {product.variants.map((pv, idx) =>
+                                <CheckboxInput  key={pv.id}
+                                                label={getVariantShowtimeOnly(pv)}
+                                                /* the space is important for email formatting */
+                                                value={` ${getVariantShowtimeOnly(pv)}`}
+                                                name={`${tv.tagName}[${idx}]`} />)
+                            }
+                        </div>
 
                     }
                 </div>)}
