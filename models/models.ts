@@ -407,6 +407,7 @@ export type Template = {
     text: string
     account: Account
     templateVariables: TemplateVariable[]
+    dynamicTemplateVariables: TemplateVariable[]
 }
 
 export type TemplateVariable = {

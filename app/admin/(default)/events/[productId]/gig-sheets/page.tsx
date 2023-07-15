@@ -88,7 +88,7 @@ export default function Page({params}: any) {
         </div>}
         {mode === "input-vars" && <Formik enableReinitialize={true} initialValues={ {} } onSubmit={showPreview}>
             <Form className={"flex flex-col gap-y-6"}>
-                {gigSheetTemplate.templateVariables.map(tv => <div key={tv.id}>
+                {gigSheetTemplate.templateVariables.concat(gigSheetTemplate.dynamicTemplateVariables).map(tv => <div key={tv.id ? tv.id : `${Math.random()}`}>
                     {tv.type === 'text' && <TextInput label={tv.name} name={tv.tagName} />}
                     {tv.type === 'showtime' &&
                         <div className={"flex gap-x-2 items-center"}>
