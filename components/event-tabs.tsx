@@ -17,16 +17,13 @@ export function EventTabs({product, activeId}: EventTabsProps) {
         {id: 'email', href: `/admin/events/${product.id}/email`, name: 'Send Email'},
         {id: 'draft-orders', href: `/admin/events/${product.id}/draft-orders`, name: 'Purchase Invites'},
         {id: 'reviews', href: `/admin/events/${product.id}/reviews`, name: 'Reviews'},
-        {id: 'reviews', href: `/admin/events/${product.id}/discounts`, name: 'Discounts'},
         {id: 'notifications', href: `/admin/events/${product.id}/notifications`, name: 'Notifications'},
         {id: 'analytics', href: `/admin/events/${product.id}/analytics`, name: 'Analytics'},
         {id: 'scan', href: `/admin/events/${product.id}/scan`, name: 'Scan Tickets'},
     ]
     if (product.gigSheetTemplates.length) {
-        tabs.splice(4, 0, {id: 'gig-sheets', href: `/admin/events/${product.id}/gig-sheets?templateId=${product.gigSheetTemplates.map(t => t.id).join(",")}`, name: 'Gig Sheets'})
+        tabs.splice(4, 0, {id: 'gig-sheets', href: `/admin/events/${product.id}/gig-sheets?${product.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`, name: 'Gig Sheets'})
     }
     const withActive = tabs.map(t => t.id === activeId ? {...t, active: true} : t)
-    console.log("ig sheet tem ", product.gigSheetTemplates)
-
     return <Tabs tabs={withActive}/>
 }

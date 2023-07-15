@@ -66,6 +66,7 @@ import {ContentBlockValues} from "../components/content-block-form-fields";
 import {ProductNotificationValues} from "../components/product-notification-form-fields";
 import {ContestValues} from "../components/contest-form-fields";
 import {ContestFormValues} from "../components/contest";
+import {GigSheetValues} from "../components/gig-sheet-form-fields";
 
 
 // Define our single API slice object
@@ -844,15 +845,46 @@ export const apiSlice = createApi({
                 body: payload,
             })
         }),
+        getTemplates: builder.query<Template[], string>({
+            query: (type) => ( {url: `/admin/c/templates`, params: {type}}),
+            transformResponse: (response: {data: Template[]}) => response.data,
+        }),
+        createGigSheet: builder.mutation<Template, GigSheetValues>({
+            query: (payload) => ({
+                url: `/admin/c/templates`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: {data: Template}) => response.data,
+        }),
+        updateGigSheet: builder.mutation<Template, GigSheetValues>({
+            query: (payload) => ({
+                url: `/admin/c/templates/${payload.id}`,
+                method: 'PUT',
+                body: payload
+            }),
+            transformResponse: (response: {data: Template}) => response.data,
+        }),
+        deleteGigSheet: builder.mutation<void, string>({
+            query: (id) => ({
+                url: `/admin/c/templates/${id}`,
+                method: 'DELETE'
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDeleteGigSheetMutation,
+    useUpdateGigSheetMutation,
+    useCreateGigSheetMutation,
+    useGetTemplatesQuery,
     useSendHtmlEmailMutation,
     useParseTemplateMutation,
     useLazyGetTemplateQuery,
+    useGetTemplateQuery,
     useGetContestWinnersQuery,
     useGetContestEntriesQuery,
     useUpdateContestMutation,

@@ -405,6 +405,7 @@ export type Template = {
     id: string
     name: string
     text: string
+    account: Account
     templateVariables: TemplateVariable[]
 }
 

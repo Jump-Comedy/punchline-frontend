@@ -52,6 +52,7 @@ const nav: NavItem[] = [
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
+    { name: 'Gig Sheets', href: '/admin/gig-sheets', icon: FaEnvelopeSquare, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Reviews', href: '/admin/reviews', icon: FaStar, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Contests', href: '/admin/contests/', icon: FaGamepad, current: false, roles: [ROLE_ADMIN] },

@@ -2,8 +2,7 @@
 import {useSearchParams} from "next/navigation";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {
-    useGetProductQuery,
-    useLazyGetTemplateQuery,
+    useGetProductQuery, useGetTemplateQuery, useLazyGetTemplateQuery,
     useParseTemplateMutation,
     useSendHtmlEmailMutation
 } from "../../../../../../store/apiSlice";
@@ -77,14 +76,14 @@ export default function Page({params}: any) {
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
-                <li>Create Gig Sheet for {product?.title}</li>
+                <li>Generate Gig Sheet for {product?.title}</li>
             </ul>
         </div>
-        <PageName title={"Gig Sheet"}/>
+        <PageName title={"Generate Gig Sheet"}/>
         {templateIds.length > 1 && <div className={"flex gap-x-4"}>
             {templateIds.map((t, idx) => <button key={t} className={"btn btn-sm btn-accent"} onClick={() => {
+                setMode("input-vars");
                 setTemplateId(t);
-                setMode("init-vars");
             }}>Gig Sheet {idx + 1}</button>)}
         </div>}
         {mode === "input-vars" && <Formik enableReinitialize={true} initialValues={ {} } onSubmit={showPreview}>
