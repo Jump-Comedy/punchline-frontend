@@ -21,8 +21,8 @@ export function sortProductsByLocation(products: Product[]): Product[] {
         const va = a.venueArrangement.venue
         const vb = b.venueArrangement.venue
         if (va.lon && va.lat && vb.lat && vb.lon) {
-            const venueARegionCity = `${va.city}-${va.province}`.toUpperCase()
-            const venueBRegionCity = `${va.city}-${va.province}`.toUpperCase()
+            const venueARegionCity = `${va.city?.name}-${va.province}`.toUpperCase()
+            const venueBRegionCity = `${va.city?.name}-${va.province}`.toUpperCase()
             console.log(venueARegionCity, " vs ", venueBRegionCity)
             let venueA, venueB
             if (cityLocations[venueARegionCity] && cityLocations[venueBRegionCity]) {
