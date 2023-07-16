@@ -6,8 +6,6 @@ import {FormModes} from "../models/models";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import {SelectInput} from "./forms/select-input";
-import {useMemo} from "react";
-import dynamic from "next/dynamic";
 
 type GigSheetFormFieldsProps = {
     initialValues: GigSheetValues
@@ -25,30 +23,7 @@ export type GigSheetValues = {
 
 }
 
-function imageHandler() {
-    // @ts-ignore
-    const range = this.quill.getSelection();
-    const value = prompt('please copy paste the image url here.');
-    if(value){
-        // @ts-ignore
-        this.quill.insertEmbed(range.index, 'image', value, "user");
-    }
-}
-
-const toolbar= [
-    ['bold', 'italic', 'underline', 'strike'],
-    ['blockquote', 'code-block'],
-
-    [{ 'color': [] }, { 'background': [] }],
-    [{ 'font': [] }],
-    [{ 'align': [] }],
-
-    ['clean'],
-    ['image'] //add image here
-];
 export default function GigSheetFormFields({mode, onSubmit, initialValues, submitButtonText}: GigSheetFormFieldsProps) {
-    const ReactQuill = useMemo(() => dynamic(() => import('react-quill'), { ssr: false }),[]);
-
     const {data: accounts} = useGetAccountsQuery()
 
     if (!accounts) return <div>Loading...</div>
@@ -74,23 +49,7 @@ export default function GigSheetFormFields({mode, onSubmit, initialValues, submi
                                  name="accountId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Select an Account"
                                  options={accounts}/>}
-                    <div className={"flex flex-col"}>
-                        <div className={"font-semibold mb-2 text-sm"}>Content Template</div>
-                        <div>
-                            <ReactQuill
-                                modules={{
-                                    toolbar: {
-                                        container: toolbar,
-                                        handlers: {
-                                            image: imageHandler
-                                        }
-                                    }
-                                }}
-
-                                className={"h-96"} theme="snow" defaultValue={props.values.text}
-                                onChange={(value: string) => props.setFieldValue("text", value)}/>
-                        </div>
-                    </div>
+                    <TextInput textarea={true} name={"text"}/>
                     <div className="modal-action">
                         <button className="btn btn-primary">{submitButtonText}</button>
                     </div>
