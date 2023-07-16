@@ -5,6 +5,13 @@ import {useEffect, useState} from "react";
 import {LocationResult, Product, ProductsByRegion} from "../models/models";
 import {getDistance} from "geolib";
 
+type LatLon = {latitude: number, longitude: number}
+const cityLocations: {[id: string]: LatLon} = {
+    'TORONTO-ON': {latitude: 43.67095842963419, longitude: -79.38081628727689},
+    'VICTORIA-BC': {latitude: 48.42891659776248, longitude: -123.36626498793407},
+    'HALIFAX-NS': {latitude: 44.64860198331251, longitude: -63.570072271855345},
+    'MONCTON-NB': {latitude: 46.088467426326254, longitude: -64.77588412942629}
+}
 export function sortProductsByLocation(products: Product[]): Product[] {
     const userLocationString = localStorage.getItem("location")
     if (!userLocationString) return products
@@ -14,11 +21,25 @@ export function sortProductsByLocation(products: Product[]): Product[] {
         const va = a.venueArrangement.venue
         const vb = b.venueArrangement.venue
         if (va.lon && va.lat && vb.lat && vb.lon) {
-            const venueA = {latitude: va.lat, longitude: va.lon}
-            const venueB = {latitude: vb.lat, longitude: vb.lon}
+            const venueARegionCity = `${va.city}-${va.province}`.toUpperCase()
+            const venueBRegionCity = `${va.city}-${va.province}`.toUpperCase()
+            let venueA, venueB
+            if (cityLocations[venueARegionCity] && cityLocations[venueBRegionCity]) {
+                venueA = cityLocations[venueARegionCity]
+                venueB = cityLocations[venueBRegionCity]
+            } else {
+                venueA = {latitude: va.lat, longitude: va.lon}
+                venueB = {latitude: vb.lat, longitude: vb.lon}
+            }
             const resultA = getDistance(userLocation, venueA)
             const resultB = getDistance(userLocation, venueB)
-            return resultA < resultB ? -1 : 1
+            if (resultA < resultB) {
+                return -1
+            } else if (resultA > resultB) {
+                return 1
+            } else {
+                return 0
+            }
         } else {
             return 0
         }
