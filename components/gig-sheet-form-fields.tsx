@@ -49,7 +49,7 @@ export default function GigSheetFormFields({mode, onSubmit, initialValues, submi
                                  name="accountId" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Select an Account"
                                  options={accounts}/>}
-                    <TextInput textarea={true} name={"text"}/>
+                    <TextInput rows={25} textarea={true} name={"text"}/>
                     <div className="modal-action">
                         <button className="btn btn-primary">{submitButtonText}</button>
                     </div>
