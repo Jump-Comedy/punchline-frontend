@@ -1,6 +1,5 @@
 "use client"
 import * as React from "react";
-import 'react-quill/dist/quill.snow.css';
 import {useGetAccountsQuery} from "../store/apiSlice";
 import {FormModes} from "../models/models";
 import {Form, Formik} from "formik";
