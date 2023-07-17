@@ -147,7 +147,7 @@ export default function Page({params}: any) {
                 <p>This is a preview of the email that will be sent.</p>
             </div>
             <div className={"flex flex-col gap-y-6 bg-gray-100 p-10 rounded-xl"}>
-                <div dangerouslySetInnerHTML={ {__html: previewText } }/>
+                <iframe srcDoc={previewText}/>
             </div>
         </div>}
 
