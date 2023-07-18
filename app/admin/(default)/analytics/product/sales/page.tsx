@@ -5,8 +5,8 @@ import {useState} from "react";
 import ReactPaginate from "react-paginate";
 import Head from "next/head";
 import {OrderTabs} from "../../../../../../components/order-tabs";
-import ProductSalesSummaryTable from "../../../../../../components/product-sales-summary-table";
 import TableActionHeader from "../../../../../../components/tables/table-action-header";
+import SalesSummary from "../../../../../../components/sales-summary";
 
 export default function Page() {
 
@@ -29,7 +29,7 @@ export default function Page() {
         <TableActionHeader title={"Sales Summary"} description={"Tickets sold and revenue for each event."}/>
         <OrderTabs activeId={"sales-summary"}/>
         {records && records.length !== 0  ? <>
-         <ProductSalesSummaryTable items={records}/>
+            <SalesSummary items={records}/>
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
