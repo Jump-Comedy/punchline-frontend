@@ -16,7 +16,7 @@ export default function SalesSummary({items}: any) {
                 <TableColumn>Discounts</TableColumn>
                 <TableColumn>Refunds</TableColumn>
                 <TableColumn>Net Sales</TableColumn>
-                <TableColumn>Tax (Refunds not considered)</TableColumn>
+                <TableColumn>Tax Collected</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
