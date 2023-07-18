@@ -10,7 +10,7 @@ import SalesSummary from "../../../../../../components/sales-summary";
 
 export default function Page() {
 
-    const [getSalesSummary] = useLazyGetProductSalesSummaryQuery()
+    const [getSalesSummary, getSalesSummaryStatus] = useLazyGetProductSalesSummaryQuery()
     const [records, setRecords] = useState<any[]>([])
 
 
@@ -21,7 +21,7 @@ export default function Page() {
     }
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
-
+    if (getSalesSummaryStatus.isLoading) return <div>Loading...</div>
     return <>
         <Head>
             <title>Sales Summary</title>
