@@ -12,10 +12,10 @@ type ProductVariantOptionsProps = {
 }
 export default function ProductVariantOptions({product, setVariantId}: ProductVariantOptionsProps) {
     return <>{product.options.map( (o: ProductOption) => (
-        <RadioGroup defaultValue={product.activeVariants[0].id} key={o.id}>
+        <RadioGroup defaultValue={product.activeVariants.length !== 0 ? product.activeVariants[0].id : ''} key={o.id}>
             <RadioGroup.Label className="block text-sm font-medium text-gray-700">{o.title}</RadioGroup.Label>
             <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {product.activeVariants.map((v: ProductVariant) => (
+                {(product.activeVariants.length !== 0 ? product.activeVariants : product.inactiveVariants).map((v: ProductVariant) => (
                     v.options.map(o => (
                         <RadioGroup.Option
                             as="div"

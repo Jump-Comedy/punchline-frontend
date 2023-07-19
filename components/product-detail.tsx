@@ -67,7 +67,7 @@ export default function ProductDetail({product}: {product: Product}) {
     }, [product, setVariantId])
 
     if (product === undefined) return <></>;
-    return <>{product && product.activeVariants && product.activeVariants.length !== 0 && <div className="bg-white">
+    return <><div className="bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
             <div className="lg:max-w-lg lg:self-auto">
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>
@@ -122,7 +122,7 @@ export default function ProductDetail({product}: {product: Product}) {
                 </section>
             </div>
         </div>
-    </div>}
+    </div>
     <ToastContainer/>
     <AnalyticsCodeSnippet entity={product.account}/>
         </>
