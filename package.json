@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "./node_modules/.bin/next-sitemap",
     "start": "next start",
     "test": "jest",
     "export": "npm run build && next export -o _static",
