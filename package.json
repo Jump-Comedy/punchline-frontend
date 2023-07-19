@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "next-sitemap",
+    "postbuild": "./node_modules/.bin/next-sitemap",
     "start": "next start",
     "test": "jest",
     "export": "npm run build && next export -o _static",
@@ -78,6 +78,7 @@
     "chai-as-promised": "^7.1.1",
     "jest": "28.1.0",
     "jest-environment-jsdom": "28.1.0",
+    "next-sitemap": "^4.1.8",
     "postcss": "^8.4.19",
     "sinon": "^15.0.1",
     "tailwindcss": "^3.2.6"
