@@ -154,8 +154,8 @@ export const apiSlice = createApi({
         getVenues: builder.query<Venue[], void>({
             query: () => '/admin/c/venues',
         }),
-        getTickets: builder.query<Ticket[], string>({
-            query: (productVariantId) => `/admin/tickets/${productVariantId}`,
+        getTickets: builder.query<Ticket[], {productId?: string, variantId?: string}>({
+            query: (params) => ({url: `/admin/tickets`, params}),
             transformResponse: (response: any) => response,
         }),
         checkInTicket: builder.mutation<{ticket: Ticket, status: string}, {ticketId: string, scannedDeviceId: string | undefined}>({

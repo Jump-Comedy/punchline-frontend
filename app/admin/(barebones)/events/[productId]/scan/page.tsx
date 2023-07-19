@@ -13,7 +13,7 @@ import {ProductVariant} from "@medusajs/medusa";
 import Link from "next/link";
 import {isProduct} from "../../../../../../guards/isProduct";
 import {toastOptions} from "../../../../../../utils/toast-options";
-import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
+import {getVariantShowtimeOnly, getVariantsShowtimeOnly} from "../../../../../../components/variant-info";
 import {FaCheck, FaExclamation, FaQrcode} from "react-icons/fa";
 import {PageName} from "../../../../../../components/page-name";
 import QrScanner from "qr-scanner";
@@ -25,6 +25,7 @@ export default function Page({params}: any){
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [tickets, setTickets] = useState<Ticket[]>([])
     const [variant, setVariant] = useState<ProductVariant>()
+    const [scanAllVariants, setScanAllVariants] = useState(false)
     const searchTermRef = useRef(null)
     const [showScanner, setShowScanner] = useState(false)
     const scannerRef = useRef(null);
@@ -56,10 +57,23 @@ export default function Page({params}: any){
 
     const loadVariant = async (productVariantId: string) => {
         setVariant((await getProductVariant(productVariantId)).data)
-        const result = await getTickets(productVariantId)
+        const result = await getTickets({variantId: productVariantId})
         const tickets = result.data as Ticket[]
         setTickets(tickets)
     }
+
+    const loadAllVariants = async (productId: string) => {
+        setVariant(undefined)
+        const result = await getTickets({productId})
+        const tickets = result.data as Ticket[]
+        setTickets(tickets)
+    }
+
+    useEffect(() => {
+        if (!scanAllVariants) return
+        loadAllVariants(params.productId)
+
+    }, [scanAllVariants])
 
     const checkInByTicketId = async (ticketId: string, fromScanner: boolean = false) => {
             try {
@@ -92,7 +106,11 @@ export default function Page({params}: any){
 
                         });
                 }
-                setTickets((await getTickets(variant?.id as string)).data as Ticket[])
+                if (variant) {
+                    setTickets((await getTickets({variantId: variant?.id as string})).data as Ticket[])
+                } else {
+                    setTickets((await getTickets({productId: params.productId})).data as Ticket[])
+                }
             } catch (e: any) {
                 toast.error('Ticket not checked in!!! ' + e.toString(), toastOptions);
             }
@@ -148,14 +166,14 @@ export default function Page({params}: any){
 */}
 
         <ToastContainer/>
-        {variant && <div className={"scan-container"}>
+        {(variant || scanAllVariants) && <div className={"scan-container"}>
             <div className={"grid grid-cols-1 p-4 bg-accent"}>
                 <PageName title={product.title}/>
                 <div className={"flex justify-between"}>
                 <div className={"font-bold leading-7 text-gray-900 tracking-tight"}>
-                    {getVariantShowtimeOnly(variant)}
+                    {variant ? getVariantShowtimeOnly(variant) : getVariantsShowtimeOnly(product)}
                 </div>
-                    {product.variants.length > 1 && <div className={"inline-block align-baseline"}><Link className={"text-xs"} href={"#"} onClick={(e: any) => {e.preventDefault(); setVariant(undefined)}}>Change</Link></div>}
+                    {product.variants.length > 1 && <div className={"inline-block align-baseline"}><Link className={"text-xs"} href={"#"} onClick={(e: any) => {e.preventDefault(); setVariant(undefined); setScanAllVariants(false)}}>Change</Link></div>}
                 </div>
                 <div>
                     Tickets checked-in from this device: {ticketsScannedFromDevice}
@@ -206,7 +224,7 @@ export default function Page({params}: any){
             </div>}</div>}
 
 
-        <div className={`modal ${variant ? '' : 'modal-open'}`}>
+        <div className={`modal ${ (variant || scanAllVariants) ? '' : 'modal-open'}`}>
             <ul className="modal-box w-full h-full">
                 <h3 className="font-bold text-lg text-center uppercase mb-2">Select a Show</h3>
                 <p className="mt-1 text-sm text-gray-600 line-clamp-2 mb-16 text-center">{product.title}</p>
@@ -224,6 +242,17 @@ export default function Page({params}: any){
                         </div>
                     </li>
                 )}
+                    {product.variants.length > 1 &&
+                        <li key={"scan-all"} className="py-5">
+                            <div className="relative focus-within:ring-2 focus-within:ring-indigo-500 bg-gray-200  p-8">
+                                <h3 className="text-2xl font-semibold text-gray-800 my-4">
+                                    <Link href="#" className="hover:underline focus:outline-none" onClick={(e: any) => {e.preventDefault(); setScanAllVariants(true)}}>
+                                        <span className="absolute inset-0" aria-hidden="true" />
+                                        Scan All
+                                    </Link>
+                                </h3>
+                            </div>
+                        </li>}
                     </ul>
             </ul>
         </div>

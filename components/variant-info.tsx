@@ -14,6 +14,10 @@ export const getVariantShowtimeOnly = (variant: ProductVariant) => {
     return toShowtime(variant.options[0].value)
 }
 
+export const getVariantsShowtimeOnly = (product: Product) => {
+    return product.variants.map(v => getVariantShowtimeOnly(v)).join(", ")
+}
+
 export const getCondensedShowtimes = (product: Product) => {
     let result = ""
     product.variants.forEach( (value, index) => {
