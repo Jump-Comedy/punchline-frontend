@@ -2,12 +2,11 @@ import React from "react";
 import Head from "next/head";
 import {Metadata} from "next";
 import {PageName} from "../../../components/page-name";
-import {FaCalendarAlt} from "react-icons/fa";
 
 export default function Page() {
     return <>
         <Head>
-            <title>About MyComedyTickets.com</title>
+            <title>About JumpComedy.com</title>
         </Head>
             <PageName title={"About"}/>
         <div className="lg:pr-14 max-w-xl ">

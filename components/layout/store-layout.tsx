@@ -133,7 +133,7 @@ export default function StoreLayout({children}: any) {
 
                                     {/* Logo (lg-) */}
                                     <Link href="/" className="lg:hidden">
-                                        <span className="sr-only">MyComedyTickets.com</span>
+                                        <span className="sr-only">JumpComedy.com</span>
                                         <Image
                                             priority={true}
                                             className="h-10 w-auto"
