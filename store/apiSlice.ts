@@ -871,12 +871,23 @@ export const apiSlice = createApi({
                 method: 'DELETE'
             })
         }),
+        downloadPdfByOrderId: builder.mutation<string, string>({
+            query(orderId) {
+                return {
+                    url: `/store/c/customer/order/${orderId}/download-tickets`,
+                    method: "POST",
+                    responseHandler: async (response) => window.URL.createObjectURL(await response.blob()),
+                    cache: "no-cache",
+                };
+            },
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDownloadPdfByOrderIdMutation,
     useDeleteGigSheetMutation,
     useUpdateGigSheetMutation,
     useCreateGigSheetMutation,
