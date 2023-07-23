@@ -5,7 +5,7 @@ import {
     useLazyGetTicketsForVariantQuery
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
-import {ReactElement, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
 import {Ticket} from "../../../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
 import AdminLayout from "../../../../../../components/layout/admin-layout";
@@ -45,6 +45,13 @@ const Page: NextPageWithLayout = ({params}: any) => {
     const [showUngrouped, setShowUngrouped] = useState(false)
     const {data: product} = useGetProductQuery(params.productId)
 
+    useEffect(() => {
+        if (!product) return
+        if (product.variants.length === 1) {
+            loadVariant(product.variants[0].id)
+        }
+    }, [product])
+
     const loadVariant = async (productVariantId: string) => {
         const variant = (await getProductVariant(productVariantId)).data as ProductVariant
         setVariant(variant)
@@ -66,7 +73,7 @@ const Page: NextPageWithLayout = ({params}: any) => {
         </div>
         <PageName title={"Event Tickets"}/>
 
-        <div className="mb-6">
+        {product.variants.length > 1 && <div className="mb-6">
             <div className="form-control w-full max-w-xs">
                 <Formik initialValues={{}} onSubmit={e => console.log("s")}>
                     <SelectInput label="Select a Show"
@@ -75,7 +82,7 @@ const Page: NextPageWithLayout = ({params}: any) => {
                          optionValueField="id" defaultDisplay="Select a Show"
                          options={product?.variants}/></Formik>
             </div>
-        </div>
+        </div>}
         {tickets && tickets.length !== 0 && <div>
 
             Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
