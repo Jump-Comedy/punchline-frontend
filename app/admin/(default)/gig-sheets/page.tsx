@@ -29,12 +29,12 @@ export default function Page({params}: any) {
     if (!gigSheetTemplates) return <div>Loading...</div>
 
     return <>
-        <PageName title={"Manage Gig Sheets"}/>
+        <PageName title={"Manage Gig Sheet Templates"}/>
         <ToastContainer/>
-        <TableActionHeader title={"Gig Sheets"}
-                           linkText={"Add Gig Sheet"}
+        <TableActionHeader title={"Gig Sheets Templates"}
+                           linkText={"Add Gig Sheet Template"}
                            linkHref={`/admin/gig-sheets/create`}
-                           description={"Send gig sheets to comics based on a template. To customize your template, contact info@mycomedytickets.com."}/>
+                           description={"Send gig sheets to comics based on a template. On this page you can create templates, and you can use the the 'More' menu next to each event to send them to comics."}/>
 
         {gigSheetTemplates.length ? <TableWrapper>
             <thead className="bg-gray-50">
