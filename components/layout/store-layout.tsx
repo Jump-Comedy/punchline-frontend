@@ -173,6 +173,7 @@ export default function StoreLayout({children}: any) {
                     <div className="border-t border-gray-200">
                         <div className="pt-16 pb-20">
                             <div className="md:flex md:justify-center">
+                                <Link href={"/"}>
                                 <Image
                                     priority={true}
                                     width={450}
@@ -180,7 +181,7 @@ export default function StoreLayout({children}: any) {
                                     src={site.logo}
                                     alt=""
                                     className="h-8 w-auto"
-                                />
+                                /></Link>
                             </div>
                         </div>
                     </div>
