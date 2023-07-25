@@ -1,17 +1,18 @@
 "use client"
 import {useCreateGigSheetMutation} from "../../../../../store/apiSlice";
-import GigSheetFormFields, {GigSheetValues} from "../../../../../components/gig-sheet-form-fields";
+import TemplateFormFields, {TemplateValues} from "../../../../../components/template-form-fields";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {FormModes} from "../../../../../models/models";
 import {PageName} from "../../../../../components/page-name";
 import * as React from "react";
+import {GigSheetFormFieldsPreamble} from "../../../../../components/gig-sheet-form-fields-preamble";
 
 
 export default function Page() {
     const [createGigSheet] = useCreateGigSheetMutation()
 
-    const addGigSheetTemplateHandler = async (values: GigSheetValues) => {
+    const addGigSheetTemplateHandler = async (values: TemplateValues) => {
         try {
             await createGigSheet( {...values, type: 'gig-sheet'}).unwrap()
             toast.success("Successfully created gig sheet", toastOptions)
@@ -22,8 +23,9 @@ export default function Page() {
 
     return <>
         <PageName title={"Create Gig Sheet"}/>
-        <GigSheetFormFields mode={FormModes.CREATE} initialValues={ {type: 'gig-sheet', name: '', text: '', accountId: ''} }
-                                 onSubmit={addGigSheetTemplateHandler}
-                                 submitButtonText={"Add"}/><ToastContainer/>
+        <GigSheetFormFieldsPreamble/>
+        <TemplateFormFields mode={FormModes.CREATE} initialValues={ {type: 'gig-sheet', name: '', text: '', accountId: ''} }
+                            onSubmit={addGigSheetTemplateHandler}
+                            submitButtonText={"Add"}/><ToastContainer/>
     </>
 }

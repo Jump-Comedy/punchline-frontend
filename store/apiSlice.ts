@@ -66,7 +66,7 @@ import {ContentBlockValues} from "../components/content-block-form-fields";
 import {ProductNotificationValues} from "../components/product-notification-form-fields";
 import {ContestValues} from "../components/contest-form-fields";
 import {ContestFormValues} from "../components/contest";
-import {GigSheetValues} from "../components/gig-sheet-form-fields";
+import {TemplateValues} from "../components/template-form-fields";
 
 
 // Define our single API slice object
@@ -849,7 +849,7 @@ export const apiSlice = createApi({
             query: (type) => ( {url: `/admin/c/templates`, params: {type}}),
             transformResponse: (response: {data: Template[]}) => response.data,
         }),
-        createGigSheet: builder.mutation<Template, GigSheetValues>({
+        createGigSheet: builder.mutation<Template, TemplateValues>({
             query: (payload) => ({
                 url: `/admin/c/templates`,
                 method: 'POST',
@@ -857,7 +857,7 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: Template}) => response.data,
         }),
-        updateGigSheet: builder.mutation<Template, GigSheetValues>({
+        updateGigSheet: builder.mutation<Template, TemplateValues>({
             query: (payload) => ({
                 url: `/admin/c/templates/${payload.id}`,
                 method: 'PUT',
