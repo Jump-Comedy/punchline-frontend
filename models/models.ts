@@ -88,6 +88,8 @@ export type Product = MedusaProduct & {
     categories: ProductCategory[]
     productContentBlocks: ProductContentBlock[]
     gigSheetTemplates: Template[]
+    paymentStrategy: string
+    orderCount: number
 }
 export type VariantParticipant = {
     id: string

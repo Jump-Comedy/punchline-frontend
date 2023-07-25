@@ -55,6 +55,8 @@ export default function Page({params}: any) {
             participantEmail: '',
             participantName: '',
             providerPlaceId: product.venue.id,
+            paymentStrategy: product.paymentStrategy,
+            orderCount: product.orderCount,
             shows: product.variants.map(v => { return {
                 price: v.prices[0].amount/100,
                 title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',

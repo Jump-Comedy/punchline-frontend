@@ -29,7 +29,9 @@ const initialValues: EventValues = {
     productCategoryId: '',
     participantName: '',
     participantEmail: '',
-    handle: null
+    handle: null,
+    orderCount: 0,
+    paymentStrategy: 'instant-payments'
 }
 
 const Page: NextPageWithLayout = () => {

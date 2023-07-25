@@ -7,7 +7,6 @@ import {
     useGetAccountsQuery,
     useGetCurrenciesQuery,
     useGetProductCategoriesForUserQuery,
-    useGetVenueArrangementsQuery,
     useInviteParticipantMutation,
     useLazyGetParticipantsQuery
 } from "../../store/apiSlice";
@@ -58,6 +57,8 @@ export type EventValues = {
     participantName: string
     participantEmail: string
     venue?: PlaceAddress // incoming
+    orderCount?: number
+    paymentStrategy: string
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
@@ -147,6 +148,16 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
 
+                    <div className={"flex gap-x-4 items-end"}>
+                    <SelectInput label="Select a Payment Strategy"
+                                 disabled={initialValues.orderCount !== 0}
+                                 name="paymentStrategy" optionDisplayField="name"
+                                 optionValueField="id" defaultDisplay="Select a Payment Strategy"
+                                 options={ [ {id: 'instant-payments', name: 'Instant Payments to Stripe'}, {id: 'skip-destination-account', name: 'One-Time Payment'}] }/>
+                        <div className="tooltip" data-tip="You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. This setting cannot be changed once the first order has been received.">
+                            <div className={"text-xs text-gray-500 mb-3"}>What is this?</div>
+                        </div>
+                    </div>
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
 
                     {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Collection"
