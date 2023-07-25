@@ -23,7 +23,7 @@ export default function SalesSummary({items}: any) {
             {items.map((item: any) => <tr key={item.id}>
                 <TableColumn><div className={"flex flex-col"}><div>{item.productTitle}</div>
                     <div className={"text-gray-500"}>{toShowtime(item.showtime)}</div>
-                    {item.variantTitle && <div className={"text-gray-500"}>{item.variantTitle}</div>}
+                    {item.variantTitle && item.variantTitle !== toShowtime(item.showtime) && <div className={"text-gray-500"}>{item.variantTitle}</div>}
                 </div></TableColumn>
                 <TableColumn>{item.numOrders}</TableColumn>
                 <TableColumn>{item.quantity}</TableColumn>
