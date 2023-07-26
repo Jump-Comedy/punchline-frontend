@@ -10,6 +10,7 @@ import {useMemo, useState} from "react";
 import {
     useGetAccountsQuery,
     useGetMailingListsQuery,
+    useGetTemplatesQuery,
     useLazyGetCampaignHtmlPreviewQuery,
     useUpdateCampaignStatusMutation
 } from "../store/apiSlice";
@@ -27,6 +28,7 @@ export type CampaignValues = {
     fromEmailName: string
     subject: string
     accountId: string
+    templateId?: string
     status: string
 }
 
@@ -60,6 +62,7 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
 
     const {data: mailingLists, isLoading: isLoadingMailingLists} = useGetMailingListsQuery()
     const {data: accounts = []} = useGetAccountsQuery()
+    const {data: templates = []} = useGetTemplatesQuery("campaign-template")
     const [getCampaignHtmlPreview] = useLazyGetCampaignHtmlPreviewQuery()
     const [showPreviewModal, setShowPreviewModal] = useState(false)
     const [showStartCampaignModal, setShowStartCampaignModal] = useState(false)
@@ -99,6 +102,8 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
                 </div>}
                 <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account"
                              name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
+                <SelectInput defaultDisplay={"Select an Template"} defaultDisplayValue={''} label="Template"
+                             name="templateId" options={templates} optionValueField={"id"} optionDisplayField={"name"}/>
                 <SelectInput defaultDisplay={"Select a List"} defaultDisplayValue={''} label={"List"} name={"listId"}
                              options={mailingLists} optionValueField="id"
                              optionDisplayField={(o: any) => o.providerList.name}/>

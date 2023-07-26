@@ -30,7 +30,8 @@ export default function Page({params}: any) {
             replyToEmail: campaign.providerCampaign.replyToEmail,
             listId: campaign.providerCampaign.lists[0].id as unknown as string,
             accountId: campaign.account.id,
-            status: campaign.providerCampaign.status
+            status: campaign.providerCampaign.status,
+            templateId: campaign.template?.id
         })
     }, [isLoadingGetCampaign, campaign])
 

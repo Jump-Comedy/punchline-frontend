@@ -1,0 +1,35 @@
+"use client"
+import {useGetTemplateQuery, useUpdateGigSheetMutation} from "../../../../../../../store/apiSlice";
+import TemplateFormFields, {TemplateValues} from "../../../../../../../components/template-form-fields";
+import {toast, ToastContainer} from "react-toastify";
+import {toastOptions} from "../../../../../../../utils/toast-options";
+import {FormModes} from "../../../../../../../models/models";
+import {PageName} from "../../../../../../../components/page-name";
+import * as React from "react";
+import {CampaignTemplatePreamble} from "../../../../../../../components/campaign-template-preamble";
+import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
+
+export default function Page({params}: any) {
+    const [updateGigSheet] = useUpdateGigSheetMutation()
+    const {data: template} = useGetTemplateQuery(params.templateId)
+
+    const updateTemplateHandler = async (values: TemplateValues) => {
+        try {
+            await updateGigSheet( {...values, id: params.templateId, type: 'campaign-template'}).unwrap()
+            toast.success("Successfully updated template", toastOptions)
+        } catch (e: any) {
+            toast.warning(e.data.error[0], toastOptions)
+        }
+    }
+
+    if (!template) return <div>Loading...</div>
+    return <>
+        <MarketingTabs activeId={"templates"}/>
+        <PageName title={"Edit Template"}/>
+        <CampaignTemplatePreamble/>
+        <TemplateFormFields mode={FormModes.UPDATE}
+                            initialValues={ {name: template.name, text: template.text} }
+                            onSubmit={updateTemplateHandler}
+                            submitButtonText={"Update"}/><ToastContainer/>
+    </>
+}
