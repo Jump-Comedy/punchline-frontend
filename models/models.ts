@@ -309,6 +309,7 @@ export type Campaign = {
     id: string
     account: Account
     created_at: Date
+    template?: Template
 }
 
 export type Subscriber = {
