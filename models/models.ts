@@ -410,6 +410,7 @@ export type Template = {
     text: string
     account: Account
     allTemplateVariables: TemplateVariable[]
+    created_at: Date
 }
 
 export type TemplateVariable = {

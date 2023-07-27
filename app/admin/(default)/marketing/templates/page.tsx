@@ -10,6 +10,7 @@ import TableLink from "../../../../../components/tables/table-link";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
+import {formatDate} from "../../../../../utils/date";
 
 
 export default function Page() {
@@ -41,6 +42,7 @@ export default function Page() {
         {templates.length ? <TableWrapper>
             <thead className="bg-gray-50">
             <TableColumn heading={true}>Name</TableColumn>
+            <TableColumn heading={true}>Created</TableColumn>
             <TableColumn heading={true}>Delete</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -49,6 +51,9 @@ export default function Page() {
                     <TableLink href={`/admin/marketing/templates/${t.id}/edit`}>
                         {t.name}
                     </TableLink>
+                </TableColumn>
+                <TableColumn>
+                    {formatDate(t.created_at)}
                 </TableColumn>
                 <TableColumn>
                     <button onClick={() => deleteTemplateHandler(t.id)} className={"btn btn-sm btn-warning"}>Delete</button>

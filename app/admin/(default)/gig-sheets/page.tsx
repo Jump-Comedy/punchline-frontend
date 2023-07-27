@@ -9,6 +9,7 @@ import TableColumn from "../../../../components/tables/table-column";
 import TableLink from "../../../../components/tables/table-link";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
+import {formatDate} from "../../../../utils/date";
 
 
 export default function Page() {
@@ -39,6 +40,7 @@ export default function Page() {
         {gigSheetTemplates.length ? <TableWrapper>
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>Name</TableColumn>
+                <TableColumn heading={true}>Created</TableColumn>
                 <TableColumn heading={true}>Delete</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -47,6 +49,9 @@ export default function Page() {
                     <TableLink href={`/admin/gig-sheets/${t.id}/edit`}>
                         {t.name}
                     </TableLink>
+                </TableColumn>
+                <TableColumn>
+                    {formatDate(t.created_at)}
                 </TableColumn>
                 <TableColumn>
                     <button onClick={() => deleteGigSheetHandler(t.id)} className={"btn btn-sm btn-warning"}>Delete</button>
