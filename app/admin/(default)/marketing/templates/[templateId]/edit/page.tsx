@@ -17,6 +17,7 @@ export default function Page({params}: any) {
         try {
             await updateTemplate( {...values, id: params.templateId, type: 'campaign-template'}).unwrap()
             toast.success("Successfully updated template", toastOptions)
+            window.location.replace("/admin/marketing/templates/")
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
         }

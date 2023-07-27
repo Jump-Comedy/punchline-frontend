@@ -17,6 +17,7 @@ export default function Page() {
         try {
             await createGigSheet( {...values, type: 'campaign-template'}).unwrap()
             toast.success("Successfully created template", toastOptions)
+            window.location.replace("/admin/marketing/templates/")
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
         }
