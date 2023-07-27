@@ -1,5 +1,5 @@
 "use client"
-import {useDeleteGigSheetMutation, useGetTemplatesQuery} from "../../../../../store/apiSlice";
+import {useDeleteTemplateMutation, useGetTemplatesQuery} from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
 import * as React from "react";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
@@ -15,7 +15,7 @@ import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 export default function Page() {
 
     const {data: templates, refetch} = useGetTemplatesQuery("campaign-template")
-    const [deleteGigSheet] = useDeleteGigSheetMutation()
+    const [deleteGigSheet] = useDeleteTemplateMutation()
 
     const deleteTemplateHandler = async (templateId: string) => {
         try {

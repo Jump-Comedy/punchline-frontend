@@ -849,7 +849,7 @@ export const apiSlice = createApi({
             query: (type) => ( {url: `/admin/c/templates`, params: {type}}),
             transformResponse: (response: {data: Template[]}) => response.data,
         }),
-        createGigSheet: builder.mutation<Template, TemplateValues>({
+        createTemplate: builder.mutation<Template, TemplateValues>({
             query: (payload) => ({
                 url: `/admin/c/templates`,
                 method: 'POST',
@@ -857,7 +857,7 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: Template}) => response.data,
         }),
-        updateGigSheet: builder.mutation<Template, TemplateValues>({
+        updateTemplate: builder.mutation<Template, TemplateValues>({
             query: (payload) => ({
                 url: `/admin/c/templates/${payload.id}`,
                 method: 'PUT',
@@ -865,7 +865,7 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: Template}) => response.data,
         }),
-        deleteGigSheet: builder.mutation<void, string>({
+        deleteTemplate: builder.mutation<void, string>({
             query: (id) => ({
                 url: `/admin/c/templates/${id}`,
                 method: 'DELETE'
@@ -888,9 +888,9 @@ export const apiSlice = createApi({
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
     useDownloadPdfByOrderIdMutation,
-    useDeleteGigSheetMutation,
-    useUpdateGigSheetMutation,
-    useCreateGigSheetMutation,
+    useDeleteTemplateMutation,
+    useUpdateTemplateMutation,
+    useCreateTemplateMutation,
     useGetTemplatesQuery,
     useSendHtmlEmailMutation,
     useParseTemplateMutation,

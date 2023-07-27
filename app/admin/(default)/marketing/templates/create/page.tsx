@@ -1,5 +1,4 @@
 "use client"
-import {useCreateGigSheetMutation} from "../../../../../../store/apiSlice";
 import TemplateFormFields, {TemplateValues} from "../../../../../../components/template-form-fields";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../utils/toast-options";
@@ -8,10 +7,11 @@ import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
 import {CampaignTemplatePreamble} from "../../../../../../components/campaign-template-preamble";
 import {MarketingTabs} from "../../../../../../components/mailing-list-tabs";
+import {useCreateTemplateMutation} from "../../../../../../store/apiSlice";
 
 
 export default function Page() {
-    const [createGigSheet] = useCreateGigSheetMutation()
+    const [createGigSheet] = useCreateTemplateMutation()
 
     const addTemplateHandler = async (values: TemplateValues) => {
         try {

@@ -1,5 +1,5 @@
 "use client"
-import {useGetTemplateQuery, useUpdateGigSheetMutation} from "../../../../../../../store/apiSlice";
+import {useGetTemplateQuery, useUpdateTemplateMutation} from "../../../../../../../store/apiSlice";
 import TemplateFormFields, {TemplateValues} from "../../../../../../../components/template-form-fields";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../../utils/toast-options";
@@ -10,12 +10,12 @@ import {CampaignTemplatePreamble} from "../../../../../../../components/campaign
 import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
 
 export default function Page({params}: any) {
-    const [updateGigSheet] = useUpdateGigSheetMutation()
+    const [updateTemplate] = useUpdateTemplateMutation()
     const {data: template} = useGetTemplateQuery(params.templateId)
 
     const updateTemplateHandler = async (values: TemplateValues) => {
         try {
-            await updateGigSheet( {...values, id: params.templateId, type: 'campaign-template'}).unwrap()
+            await updateTemplate( {...values, id: params.templateId, type: 'campaign-template'}).unwrap()
             toast.success("Successfully updated template", toastOptions)
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)

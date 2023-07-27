@@ -1,5 +1,4 @@
 "use client"
-import {useCreateGigSheetMutation} from "../../../../../store/apiSlice";
 import TemplateFormFields, {TemplateValues} from "../../../../../components/template-form-fields";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
@@ -7,14 +6,15 @@ import {FormModes} from "../../../../../models/models";
 import {PageName} from "../../../../../components/page-name";
 import * as React from "react";
 import {GigSheetFormFieldsPreamble} from "../../../../../components/gig-sheet-form-fields-preamble";
+import {useCreateTemplateMutation} from "../../../../../store/apiSlice";
 
 
 export default function Page() {
-    const [createGigSheet] = useCreateGigSheetMutation()
+    const [createTemplate] = useCreateTemplateMutation()
 
     const addGigSheetTemplateHandler = async (values: TemplateValues) => {
         try {
-            await createGigSheet( {...values, type: 'gig-sheet'}).unwrap()
+            await createTemplate( {...values, type: 'gig-sheet'}).unwrap()
             toast.success("Successfully created gig sheet", toastOptions)
         } catch (e: any) {
             toast.warning("Could not create gig sheet", toastOptions)

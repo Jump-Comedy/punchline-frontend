@@ -1,5 +1,5 @@
 "use client"
-import {useDeleteGigSheetMutation, useGetTemplatesQuery} from "../../../../store/apiSlice";
+import {useDeleteTemplateMutation, useGetTemplatesQuery} from "../../../../store/apiSlice";
 import {PageName} from "../../../../components/page-name";
 import * as React from "react";
 import TableActionHeader from "../../../../components/tables/table-action-header";
@@ -11,14 +11,14 @@ import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
 
 
-export default function Page({params}: any) {
+export default function Page() {
 
     const {data: gigSheetTemplates, refetch} = useGetTemplatesQuery("gig-sheet")
-    const [deleteGigSheet] = useDeleteGigSheetMutation()
+    const [deleteTemplate] = useDeleteTemplateMutation()
 
     const deleteGigSheetHandler = async (templateId: string) => {
         try {
-            await deleteGigSheet(templateId).unwrap()
+            await deleteTemplate(templateId).unwrap()
             refetch()
             toast.success("Gig sheet deleted", toastOptions)
         } catch (e: any) {
