@@ -1,18 +1,26 @@
 "use client"
-import {useGetTemplateQuery, useUpdateTemplateMutation} from "../../../../../../../store/apiSlice";
+import {useLazyGetTemplateQuery, useUpdateTemplateMutation} from "../../../../../../../store/apiSlice";
 import TemplateFormFields, {TemplateValues} from "../../../../../../../components/template-form-fields";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../../utils/toast-options";
-import {FormModes} from "../../../../../../../models/models";
+import {FormModes, Template} from "../../../../../../../models/models";
 import {PageName} from "../../../../../../../components/page-name";
 import * as React from "react";
+import {useEffect, useState} from "react";
 import {CampaignTemplatePreamble} from "../../../../../../../components/campaign-template-preamble";
 import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
 
 export default function Page({params}: any) {
     const [updateTemplate] = useUpdateTemplateMutation()
-    const {data: template} = useGetTemplateQuery(params.templateId)
-
+    const [getTemplate] = useLazyGetTemplateQuery()
+    const [template, setTemplate] = useState<Template>()
+    useEffect(() => {
+        const load = async () => {
+            const t = await getTemplate(params.templateId).unwrap()
+            setTemplate(t)
+        }
+        load()
+    }, [params.templateId])
     const updateTemplateHandler = async (values: TemplateValues) => {
         try {
             await updateTemplate( {...values, id: params.templateId, type: 'campaign-template'}).unwrap()
@@ -29,7 +37,7 @@ export default function Page({params}: any) {
         <PageName title={"Edit Template"}/>
         <CampaignTemplatePreamble/>
         <TemplateFormFields mode={FormModes.UPDATE}
-                            initialValues={ {name: template.name, text: template.text} }
+                            initialValues={ {name: template.name, text: template.text ? JSON.parse(template.text) : {} } }
                             onSubmit={updateTemplateHandler}
                             submitButtonText={"Update"}/><ToastContainer/>
     </>
