@@ -1,11 +1,16 @@
 "use client"
 import * as React from "react";
+import {useState} from "react";
 import {useGetAccountsQuery} from "../store/apiSlice";
 import {FormModes} from "../models/models";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import {SelectInput} from "./forms/select-input";
-import {useState} from "react";
+import {OutputData} from '@editorjs/editorjs';
+import dynamic from "next/dynamic";
+
+const edjsHTML = require("editorjs-html");
+
 
 type TemplateSheetFormFieldsProps = {
     initialValues: TemplateValues
@@ -19,13 +24,17 @@ export type TemplateValues = {
     type?: string
     accountId?: string
     name: string
-    text: string
+    text: any
 
 }
 
+const EditorBlock = dynamic( () => import('./editor'), {
+    ssr: false,
+});
+
+
 export default function TemplateFormFields({mode, onSubmit, initialValues, submitButtonText}: TemplateSheetFormFieldsProps) {
     const {data: accounts} = useGetAccountsQuery()
-    const [preview, setPreview] = useState(false)
     if (!accounts) return <div>Loading...</div>
     return <>
         <Formik initialValues={ initialValues } onSubmit={onSubmit}>{props =>
@@ -36,16 +45,10 @@ export default function TemplateFormFields({mode, onSubmit, initialValues, submi
                                  optionValueField="id" defaultDisplay="Select an Account"
                                  options={accounts}/>}
                     <div>
-                        {preview ?
-                            <div className={"flex flex-col gap-y-4"}>
-                                <div><button type={"button"} onClick={() => setPreview(false)} className={"btn btn-secondary btn-sm"}>Edit HTML</button></div>
-                                <iframe className={"h-96"} srcDoc={ props.values.text }/>
-                            </div> :
-                            <div className={"flex flex-col gap-y-4"}>
-                                <div><button type={"button"} onClick={() => setPreview(true)} className={"btn btn-secondary btn-sm"}>Show Preview</button></div>
-                                <TextInput rows={25} textarea={true} name={"text"} label="Template Content"/>
-                            </div>
-                            }
+                                <EditorBlock data={initialValues.text} onChange={(d) => {
+                                    props.setFieldValue("text", d)
+                                    }
+                                } holder="editorjs-container" />
                     </div>
                     <div className="modal-action">
                         <button className="btn btn-primary">{submitButtonText}</button>
