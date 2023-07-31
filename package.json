@@ -50,6 +50,7 @@
     "formik": "^2.2.9",
     "geolib": "^3.3.4",
     "group-items": "^2.2.1",
+    "iframe-resizer-react": "^1.1.0",
     "next": "^13.4.4",
     "next-redux-wrapper": "^8.0.0",
     "qr-scanner": "^1.4.2",

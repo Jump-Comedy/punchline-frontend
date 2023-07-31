@@ -18,7 +18,7 @@ export default function Page() {
         <MarketingTabs activeId={"campaigns"}/>
         <PageName title={"Campaign Management"}/>
 
-        {mailingLists && mailingLists.length !== 0 && <><TableActionHeader title={"Campaigns"} description={"List of campaigns"} linkHref={"/admin/marketing/campaigns/create"} linkText={"Create Campaign"}/>
+        {mailingLists && mailingLists.length !== 0 && <><TableActionHeader title={"Campaigns"} description={"List of campaigns"} linkHref={"/admin/marketing/campaigns/select-design"} linkText={"Create Campaign"}/>
         {campaigns && campaigns.items.length !== 0 && <TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
@@ -31,11 +31,11 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {campaigns.items.map(c => <tr key={c.id}>
                         <TableColumn>
-                            <TableLink href={`/admin/marketing/campaigns/${c.id}`}>{c.providerCampaign.name}</TableLink>
+                            <TableLink href={ c.providerCampaign ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
                         </TableColumn>
-                        <TableColumn>{c.providerCampaign.status}</TableColumn>
+                        <TableColumn>{c.providerCampaign?.status}</TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
-                        <TableColumn>{c.providerCampaign.views}/{c.providerCampaign.clicks}/{c.providerCampaign.bounces}</TableColumn>
+                        <TableColumn>{c.providerCampaign ? `${c.providerCampaign.views}/${c.providerCampaign.clicks}/${c.providerCampaign.bounces}` : ''}</TableColumn>
                 </tr> )}
             </tbody>
         </TableWrapper>}

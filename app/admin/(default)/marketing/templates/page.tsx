@@ -48,7 +48,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {templates.map(t => <tr key={t.id}>
                 <TableColumn>
-                    <TableLink href={`/admin/marketing/templates/${t.id}/edit`}>
+                    <TableLink href={`/admin/marketing/campaigns/email-builder?templateId=${t.id}`}>
                         {t.name}
                     </TableLink>
                 </TableColumn>

@@ -1,6 +1,7 @@
-import BarebonesLayout from "../../../components/layout/barebones-layout";
-import RootLayout from "../../layout";
-import LinkButton from "../../../components/forms/link-button";
+import RootLayout from "../../../layout";
+import BarebonesLayout from "../../../../components/layout/barebones-layout";
+import LinkButton from "../../../../components/forms/link-button";
+
 
 export default function Layout({children}: any) {
     return <RootLayout>
@@ -9,8 +10,8 @@ export default function Layout({children}: any) {
                 <LinkButton href={"/admin/scan"}>View Event List</LinkButton>
                 <LinkButton href={"/admin"}>View Admin Section</LinkButton>
             </div>
-        {children}
-    </BarebonesLayout>
+            {children}
+        </BarebonesLayout>
 
     </RootLayout>
 }

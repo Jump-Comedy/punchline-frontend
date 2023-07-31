@@ -45,8 +45,8 @@ export default function TemplateFormFields({mode, onSubmit, initialValues, submi
                                  optionValueField="id" defaultDisplay="Select an Account"
                                  options={accounts}/>}
                     <div>
-                                <EditorBlock data={initialValues.text} onChange={(d) => {
-                                    props.setFieldValue("text", d)
+                                <EditorBlock data={JSON.parse(initialValues.text ? initialValues.text : "{}")} onChange={(d) => {
+                                    props.setFieldValue("text", JSON.stringify(d))
                                     }
                                 } holder="editorjs-container" />
                     </div>

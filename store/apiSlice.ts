@@ -656,11 +656,11 @@ export const apiSlice = createApi({
             })
         }),
         getCampaigns: builder.query<PaginatedList<Campaign>, void>({
-            query: () => ( `/admin/mailing-list/api/campaigns`)
+            query: () => ( {url: `/admin/mailing-list/api/campaigns`, params: cacheBusterQueryParams()})
         }),
 
         getCampaign: builder.query<Campaign, string>({
-            query: (campaignId) => ( `/admin/mailing-list/api/campaigns/${campaignId}`)
+            query: (campaignId) => ( {url: `/admin/mailing-list/api/campaigns/${campaignId}`, params: cacheBusterQueryParams()})
         }),
 
         createCampaign: builder.mutation<Campaign, CampaignValues>({
@@ -677,6 +677,13 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
+        updateCampaignEmailContent: builder.mutation<Campaign, {id: string, body: string, editorContent: string}>({
+            query: (payload) => ({
+                url: `/admin/mailing-list/api/campaign-email-content`,
+                method: 'POST',
+                body: payload
+            })
+        }),
         getMailingLists: builder.query<MailingList[], void>({
             query: () => ( `/admin/mailing-list/api/lists`)
         }),
@@ -686,9 +693,6 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: payload
             })
-        }),
-        getCampaignHtmlPreview: builder.query<string, string>({
-            query: (id) => ( {url: `/admin/mailing-list/api/campaigns/${id}/preview`, responseHandler: 'text' }),
         }),
         updateCampaignStatus: builder.mutation<Campaign, {id: string, status: string}>({
             query: (payload) => ({
@@ -887,6 +891,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateCampaignEmailContentMutation,
     useDownloadPdfByOrderIdMutation,
     useDeleteTemplateMutation,
     useUpdateTemplateMutation,
@@ -923,9 +928,9 @@ export const {
     useImportSubscribersIntoListMutation,
     useAddSubscriberToMailingListMutation,
     useUpdateCampaignStatusMutation,
-    useLazyGetCampaignHtmlPreviewQuery,
     useUpdateCampaignMutation,
     useGetCampaignQuery,
+    useLazyGetCampaignQuery,
     useCreateCampaignMutation,
     useCreateMailingListMutation,
     useGetMailingListsQuery,
@@ -1040,3 +1045,7 @@ export const {
     useLazyGetOrderByCartIdQuery,
     useLazyGetProductSalesSummaryQuery
 } = apiSlice
+
+function cacheBusterQueryParams() {
+    return {cache: Math.random()}
+}
