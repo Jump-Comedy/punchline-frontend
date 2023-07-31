@@ -1,12 +1,13 @@
 "use client"
 import * as React from "react";
-import {useRef} from "react";
+import {useState} from "react";
 import {useGetAccountsQuery} from "../store/apiSlice";
 import {FormModes} from "../models/models";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import {SelectInput} from "./forms/select-input";
-import EmailEditor, {HtmlExport} from 'react-email-editor';
+import {HtmlExport} from 'react-email-editor';
+import HtmlBuilder from "./html-builder";
 
 
 type TemplateSheetFormFieldsProps = {
@@ -30,17 +31,18 @@ export type TemplateValues = {
 
 export default function TemplateFormFields({mode, onSubmit, initialValues, submitButtonText}: TemplateSheetFormFieldsProps) {
     const {data: accounts} = useGetAccountsQuery()
-    const emailEditorRef = useRef(null);
+    const [editor, setEditor] = useState()
 
-    const onReady = async () => {
+    const onReady = async (editor: any) => {
+        setEditor(editor)
         if (initialValues.editorContent) {
                 // @ts-ignore
-                emailEditorRef?.current?.editor.loadDesign(JSON.parse(initialValues.editorContent))
+                editor.loadDesign(JSON.parse(initialValues.editorContent))
         }
     };
     const submit = async (values: TemplateValues) => {
         // @ts-ignore
-        emailEditorRef?.current?.editor.exportHtml(async (data: HtmlExport) => {
+        editor.exportHtml(async (data: HtmlExport) => {
             const {design, html} = data;
             values.text = html
             values.editorContent = JSON.stringify(design)
@@ -59,7 +61,7 @@ export default function TemplateFormFields({mode, onSubmit, initialValues, submi
                                  options={accounts}/>}
                     <div>
 
-                        <EmailEditor ref={emailEditorRef} onReady={onReady} />
+                        <HtmlBuilder onReady={onReady}/>
 
                     </div>
                     <div className="modal-action">

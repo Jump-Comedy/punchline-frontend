@@ -1,13 +1,15 @@
 "use client"
-import React, {useRef, useState} from 'react';
+import React, {useState} from 'react';
 
-import EmailEditor, {HtmlExport} from 'react-email-editor';
+import {HtmlExport} from 'react-email-editor';
 import {useRouter, useSearchParams} from "next/navigation";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {
     useCreateCampaignMutation,
-    useCreateTemplateMutation, useLazyGetCampaignQuery,
-    useLazyGetTemplateQuery, useUpdateCampaignEmailContentMutation
+    useCreateTemplateMutation,
+    useLazyGetCampaignQuery,
+    useLazyGetTemplateQuery,
+    useUpdateCampaignEmailContentMutation
 } from "../../../../../../store/apiSlice";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../utils/toast-options";
@@ -15,7 +17,7 @@ import TemplateFormFields2, {TemplateValues} from "../../../../../../components/
 import {Campaign, Template} from "../../../../../../models/models";
 import CampaignSteps from "../../../../../../components/campaign-steps";
 import {FaAngleDoubleRight} from "react-icons/fa";
-import ImageUploader from "../../../../../../components/image-uploader";
+import HtmlBuilder from "../../../../../../components/html-builder";
 
 
 export default function Page() {
@@ -24,18 +26,13 @@ export default function Page() {
     const [getTemplate2] = useLazyGetTemplateQuery()
     const [createCampaign] = useCreateCampaignMutation()
     const [updateCampaignEmailContent] = useUpdateCampaignEmailContentMutation()
+    const [editor, setEditor] = useState()
 
-    const onSelectHandler = (done: any, url: string) => {
-        return done({url})
-    }
-    const [showImageUploader, setShowImageUploader] = useState(false)
-    const [imageSelectedDone, setImageSelectedDone] = useState(() => onSelectHandler)
     const router = useRouter()
 
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
     const templateId = searchParams.get("templateId")
     const campaignId = searchParams.get("campaignId")
-    const emailEditorRef = useRef(null);
     const [showSaveModal, setShowSaveModal] = useState(false)
     const [template, setTemplate] = useState<Template>()
     const [campaign, setCampaign] = useState<Campaign>()
@@ -64,14 +61,14 @@ export default function Page() {
     const next = async () => {
         if (!campaignId) {
             // @ts-ignore
-            emailEditorRef?.current?.editor.exportHtml(async (data: HtmlExport) => {
+            editor.exportHtml(async (data: HtmlExport) => {
                 const {design, html} = data;
                 const result = await createCampaign({editorContent: JSON.stringify(design), body: html}).unwrap()
                 router.push(`/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`)
             });
         } else {
             // @ts-ignore
-            emailEditorRef?.current?.editor.exportHtml(async (data: HtmlExport) => {
+            editor.exportHtml(async (data: HtmlExport) => {
                 const {design, html} = data;
                 const result = await updateCampaignEmailContent({id: campaignId, editorContent: JSON.stringify(design), body: html}).unwrap()
                 router.push(`/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`)
@@ -79,19 +76,14 @@ export default function Page() {
         }
     }
 
-
-    const selectImage = (data: any, done: any) => {
-        setImageSelectedDone(() => done)
-        setShowImageUploader(true)
-    }
-
-    const onReady = async () => {
+    const onReady = async (editor: any) => {
+        setEditor(editor)
         if (templateId && !template) {
             try {
                 const t = await getTemplate2(templateId).unwrap()
                 setTemplate(t)
                 // @ts-ignore
-                emailEditorRef?.current?.editor.loadDesign(JSON.parse(t.text))
+                editor.loadDesign(JSON.parse(t.text))
 
             } catch (e: any) {
                 toast.warning("Problem creating campaign ", toastOptions)
@@ -102,20 +94,17 @@ export default function Page() {
                 const c = await getCampaign(campaignId).unwrap()
                 setCampaign(c)
                 // @ts-ignore
-                emailEditorRef?.current?.editor.loadDesign(JSON.parse(c.editorContent))
+                editor.loadDesign(JSON.parse(c.editorContent))
 
             } catch (e: any) {
                 toast.warning("Problem updating campaign ", toastOptions)
             }
         }
-        // @ts-ignore
-        emailEditorRef?.current?.editor.registerCallback('selectImage', selectImage);
     };
 
     return (
         <div>
             <CampaignSteps step={2}/>
-
 
             <div className={"flex gap-4 my-1 p-2 bg-gray-200 rounded-xl"}>
                 <div className={"grow flex gap-x-4 place-content-end"}>
@@ -125,9 +114,12 @@ export default function Page() {
                     <button className={"btn btn-primary"} onClick={next}>Next <FaAngleDoubleRight/> </button></div>
             </div>
 
+            <HtmlBuilder onReady={onReady}/>
+
+
 
             <ToastContainer/>
-            <EmailEditor ref={emailEditorRef} onReady={onReady} />
+
 
             <dialog className={`modal ${showSaveModal ? 'modal-open' : ''}`}>
                 <div className="modal-box">
@@ -140,16 +132,6 @@ export default function Page() {
                 </div>
             </dialog>
 
-            { showImageUploader && <dialog id="my_modal_1" className={`modal ${showImageUploader ? 'modal-open' : ''}`}>
-                <div className="modal-box">
-                    <h3 className="font-bold text-lg mb-2">Upload Image!</h3>
-                    <ImageUploader onSelect={imageSelectedDone} onClose={() => setShowImageUploader(false)}/>
-                    <div className="modal-action">
-                        {/* if there is a button in form, it will close the modal */}
-                        <button className="btn" onClick={() => setShowImageUploader(false)}>Close</button>
-                    </div>
-                </div>
-            </dialog>}
         </div>
     );
 };
