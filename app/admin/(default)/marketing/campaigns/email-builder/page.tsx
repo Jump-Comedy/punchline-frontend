@@ -42,7 +42,7 @@ export default function Page() {
                 try {
                     const t = await createTemplate( {...values, type: 'campaign-template'}).unwrap()
                     setShowSaveModal(false)
-                    toast.success("Successfully saved the current design as a template. You can access these templates under 'Templates' and use them to start new campaigns. Any further changes to this design will not be saved in the template (unless you hit Save Template) again.",
+                    toast.success("Successfully saved the current design as a template. You can access these templates under 'Templates' and use them to start new campaigns. Any further changes to this design will not be saved in the template (unless you hit Save Template again).",
                         {...toastOptions, autoClose: 10000})
                 } catch (e: any) {
                     toast.warning(e.data.error[0], toastOptions)
