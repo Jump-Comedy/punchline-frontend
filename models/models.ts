@@ -413,6 +413,7 @@ export type Template = {
     account: Account
     allTemplateVariables: TemplateVariable[]
     created_at: Date
+    editorContent: string
 }
 
 export type TemplateVariable = {

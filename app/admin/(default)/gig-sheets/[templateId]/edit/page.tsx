@@ -26,7 +26,7 @@ export default function Page({params}: any) {
         <PageName title={"Edit Gig Sheet"}/>
         <GigSheetFormFieldsPreamble/>
         <TemplateFormFields mode={FormModes.UPDATE}
-                            initialValues={ {name: template.name, text: template.text} }
+                            initialValues={ {editorContent: template.editorContent, name: template.name, text: template.text} }
                             onSubmit={updateGigSheetTemplateHandler}
                             submitButtonText={"Update"}/><ToastContainer/>
     </>

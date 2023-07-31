@@ -37,7 +37,7 @@ export default function Page({params}: any) {
         <PageName title={"Edit Template"}/>
         <CampaignTemplatePreamble/>
         <TemplateFormFields mode={FormModes.UPDATE}
-                            initialValues={ {name: template.name, text: template.text} }
+                            initialValues={ {name: template.name, editorContent: template.editorContent, text: template.text} }
                             onSubmit={updateTemplateHandler}
                             submitButtonText={"Update"}/><ToastContainer/>
     </>
