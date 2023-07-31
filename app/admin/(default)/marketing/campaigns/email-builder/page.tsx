@@ -78,9 +78,10 @@ export default function Page() {
                 const t = await getTemplate2(templateId).unwrap()
                 setTemplate(t)
                 // @ts-ignore
-                emailEditorRef?.current?.editor.loadDesign(JSON.parse(JSON.parse(t.text)))
+                emailEditorRef?.current?.editor.loadDesign(JSON.parse(t.text))
 
             } catch (e: any) {
+                console.log("e is ", e)
                 toast.warning("Problem creating campaign ", toastOptions)
             }
         }
