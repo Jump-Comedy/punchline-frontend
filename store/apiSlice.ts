@@ -10,6 +10,7 @@ import {
     Country,
     Currency,
     Customer,
+    CustomImage,
     DraftOrderInvite,
     EmailContent,
     Feedback,
@@ -885,12 +886,26 @@ export const apiSlice = createApi({
                 };
             },
         }),
+        uploadSingleImage: builder.mutation({
+            query: (payload) => ({
+                url: "/admin/images",
+                method: "POST",
+                body: payload,
+                formData: true
+            }),
+        }),
+        getImages: builder.query<CustomImage[], void>({
+            query: (type) => ( {url: `/admin/images`}),
+            transformResponse: (response: {data: CustomImage[]}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetImagesQuery,
+    useUploadSingleImageMutation,
     useUpdateCampaignEmailContentMutation,
     useDownloadPdfByOrderIdMutation,
     useDeleteTemplateMutation,

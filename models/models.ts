@@ -422,3 +422,7 @@ export type TemplateVariable = {
     type: string
     tagName: string
 }
+
+export type CustomImage = {
+    url: string
+}

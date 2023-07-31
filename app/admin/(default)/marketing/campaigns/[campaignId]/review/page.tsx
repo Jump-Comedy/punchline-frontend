@@ -6,7 +6,7 @@ import {useEffect, useState} from "react";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../../../../utils/toast-options";
 import Link from "next/link";
-import {FaAngleDoubleLeft} from "react-icons/all";
+import {FaAngleDoubleLeft} from "react-icons/fa";
 import {useRouter} from "next/navigation";
 import CampaignInfo from "../../../../../../../components/campaign-info";
 import {Campaign} from "../../../../../../../models/models";

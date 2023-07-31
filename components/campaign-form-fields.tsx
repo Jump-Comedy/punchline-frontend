@@ -11,7 +11,7 @@ import {toast, ToastContainer} from "react-toastify";
 import {useRouter} from "next/navigation";
 import {Campaign} from "../models/models";
 import Link from "next/link";
-import {FaAngleDoubleLeft} from "react-icons/all";
+import {FaAngleDoubleLeft} from "react-icons/fa";
 
 export type CampaignValues = {
     id?: string
