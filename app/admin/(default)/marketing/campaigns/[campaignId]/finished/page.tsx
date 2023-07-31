@@ -4,9 +4,8 @@ import {FaCheckCircle} from "react-icons/fa";
 import Link from "next/link";
 import * as React from "react";
 import CampaignSteps from "../../../../../../../components/campaign-steps";
-import IframeResizer from 'iframe-resizer-react'
-import iframeResizerScriptInjector from "../../../../../../../utils/iframe-resizer-script-injector";
 import CampaignInfo from "../../../../../../../components/campaign-info";
+import AutoResizableIframe from "../../../../../../../components/auto-resizable-iframe";
 
 export default function Page({params}: any) {
     const {data: campaign} = useGetCampaignQuery(params.campaignId)
@@ -30,7 +29,7 @@ export default function Page({params}: any) {
                 <div><CampaignInfo campaign={campaign}/></div>
             </div>
             <div className={"grow"}>
-                <IframeResizer checkOrigin={false} srcDoc={iframeResizerScriptInjector(campaign.body)} style={{ width: '1px', minWidth: '100%'}}/>
+                <AutoResizableIframe srcDoc={campaign.body}/>
             </div>
         </div>
 

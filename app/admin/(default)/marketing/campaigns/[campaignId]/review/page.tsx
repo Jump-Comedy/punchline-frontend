@@ -1,20 +1,16 @@
 "use client"
 import CampaignSteps from "../../../../../../../components/campaign-steps";
-import {
-    useLazyGetCampaignQuery,
-    useUpdateCampaignStatusMutation
-} from "../../../../../../../store/apiSlice";
+import {useLazyGetCampaignQuery, useUpdateCampaignStatusMutation} from "../../../../../../../store/apiSlice";
 import * as React from "react";
+import {useEffect, useState} from "react";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../../../../utils/toast-options";
 import Link from "next/link";
 import {FaAngleDoubleLeft} from "react-icons/all";
 import {useRouter} from "next/navigation";
-import IframeResizer from "iframe-resizer-react";
-import iframeResizerScriptInjector from "../../../../../../../utils/iframe-resizer-script-injector";
 import CampaignInfo from "../../../../../../../components/campaign-info";
-import {useEffect, useState} from "react";
 import {Campaign} from "../../../../../../../models/models";
+import AutoResizableIframe from "../../../../../../../components/auto-resizable-iframe";
 
 export default function Page({params}: any) {
     const [updateCampaignStatus] = useUpdateCampaignStatusMutation()
@@ -66,7 +62,7 @@ export default function Page({params}: any) {
             <div className={"flex gap-x-4 items-start"}>
                 <div className="grow"><CampaignInfo campaign={campaign}/></div>
                 <div className={"grow"}>
-                    <IframeResizer checkOrigin={false} srcDoc={iframeResizerScriptInjector(campaign.body)} style={{ width: '1px', minWidth: '100%'}}/>
+                    <AutoResizableIframe srcDoc={campaign.body}/>
                 </div>
             </div>
         </div>

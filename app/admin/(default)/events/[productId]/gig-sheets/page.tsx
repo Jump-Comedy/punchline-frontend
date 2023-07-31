@@ -2,7 +2,8 @@
 import {useSearchParams} from "next/navigation";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {
-    useGetProductQuery, useGetTemplateQuery, useLazyGetTemplateQuery,
+    useGetProductQuery,
+    useLazyGetTemplateQuery,
     useParseTemplateMutation,
     useSendHtmlEmailMutation
 } from "../../../../../../store/apiSlice";
@@ -18,6 +19,7 @@ import Link from "next/link";
 import {CheckboxInput} from "../../../../../../components/forms/checkbox-input";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import {Template} from "../../../../../../models/models";
+import AutoResizableIframe from "../../../../../../components/auto-resizable-iframe";
 
 export default function Page({params}: any) {
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
@@ -147,7 +149,7 @@ export default function Page({params}: any) {
                 <p>This is a preview of the email that will be sent.</p>
             </div>
             <div className={"flex flex-col gap-y-6 bg-gray-100 p-10 rounded-xl"}>
-                <iframe className="h-96" srcDoc={previewText}/>
+                <AutoResizableIframe srcDoc={previewText}/>
             </div>
         </div>}
 
