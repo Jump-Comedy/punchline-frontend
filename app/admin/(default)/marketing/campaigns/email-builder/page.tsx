@@ -40,14 +40,15 @@ export default function Page() {
     const saveAsTemplate = async (values: TemplateValues) => {
         try {
             // @ts-ignore
-            emailEditorRef?.current?.editor.exportHtml(async (data: HtmlExport) => {
+            editor.exportHtml(async (data: HtmlExport) => {
                 const { design, html } = data;
-                values.text = JSON.stringify(design)
+                values.text = html
+                values.editorContent = JSON.stringify(design)
                 try {
                     const t = await createTemplate( {...values, type: 'campaign-template'}).unwrap()
                     setShowSaveModal(false)
                     toast.success("Successfully saved the current design as a template. You can access these templates under 'Templates' and use them to start new campaigns. Any further changes to this design will not be saved in the template (unless you hit Save Template again).",
-                        {...toastOptions, autoClose: 10000})
+                        {...toastOptions, autoClose: 10000, closeButton: true})
                 } catch (e: any) {
                     toast.warning(e.data.error[0], toastOptions)
                 }
@@ -83,7 +84,7 @@ export default function Page() {
                 const t = await getTemplate2(templateId).unwrap()
                 setTemplate(t)
                 // @ts-ignore
-                editor.loadDesign(JSON.parse(t.text))
+                editor.loadDesign(JSON.parse(t.editorContent))
 
             } catch (e: any) {
                 toast.warning("Problem creating campaign ", toastOptions)

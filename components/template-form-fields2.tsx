@@ -18,6 +18,7 @@ export type TemplateValues = {
     name: string
     text: string
     nextAction?: string
+    editorContent?: string
 }
 
 export default function TemplateFormFields2({onSubmit, onClose, initialValues}: TemplateSheetFormFieldsProps) {
