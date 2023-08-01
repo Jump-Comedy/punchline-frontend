@@ -9,7 +9,8 @@ export default function useCustomerInfoValues() {
         firstName: "",
         lastName: "",
         email: "",
-        termsOfService: false
+        termsOfService: false,
+        marketing: false
 
     })
 
@@ -19,7 +20,8 @@ export default function useCustomerInfoValues() {
                 email: customer?.email as string,
                 firstName: customer?.first_name as string,
                 lastName: customer?.last_name as string,
-                termsOfService: false
+                termsOfService: false,
+                marketing: false
             })
         }
     }, [loggedIn])
