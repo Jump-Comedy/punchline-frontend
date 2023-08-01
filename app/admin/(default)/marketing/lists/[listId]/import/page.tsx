@@ -20,7 +20,7 @@ export default function Page({params}: any) {
         <MarketingTabs activeId={"lists"}/>
         <PageName title={`Import Subscribers: ${mailingList.providerList.name}`}/>
         <p className={"mb-4"}>
-            Please select a file to upload. The file must be comma-delimited and must have an 'email' and 'name' header in the first row.
+            Please select a file to upload. The file must be comma-delimited and must have an &apos;email&apos; and &apos;name&apos; header in the first row.
             Here is an example:
         </p>
         <pre className={"whitespace-pre-line bg-gray-100 p-4 max-w-fit"}>
