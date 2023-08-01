@@ -39,6 +39,7 @@ import {
     VenueNotificationSubscription
 } from "../models/models";
 import {
+    BatchJob,
     Cart,
     Discount,
     Order,
@@ -709,13 +710,13 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        importSubscribersIntoList: builder.mutation<any, any>({
+        importSubscribersIntoList: builder.mutation<BatchJob, any>({
             query: (payload) => ({
                 url: `/admin/mailing-list/api/import/subscribers`,
                 method: 'POST',
                 body: payload,
-
-            })
+            }),
+            transformResponse: (response: {data: BatchJob}) => response.data
         }),
 
         getListSubscribers: builder.query<PaginatedList<Subscriber>, {listId: string} & PaginationInput>({
@@ -898,12 +899,17 @@ export const apiSlice = createApi({
             query: (type) => ( {url: `/admin/images`}),
             transformResponse: (response: {data: CustomImage[]}) => response.data,
         }),
+        getMailingList: builder.query<MailingList, string>({
+            query: (id) => ( {url: `/store/mailing-list/api/lists/${id}`}),
+            transformResponse: (response: {data: MailingList}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetMailingListQuery,
     useLazyGetImagesQuery,
     useUploadSingleImageMutation,
     useUpdateCampaignEmailContentMutation,

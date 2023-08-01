@@ -2,7 +2,7 @@
 import {
     useCreateMailingListMutation,
     useGetAccountsQuery,
-    useGetMailingListsQuery, useImportSubscribersIntoListMutation
+    useGetMailingListsQuery
 } from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
@@ -20,7 +20,6 @@ import Button from "../../../../../components/forms/button";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import Link from "next/link";
-import {FileInput} from "../../../../../components/forms/file-input";
 import TableLink from "../../../../../components/tables/table-link";
 import {ROLE_ADMIN, useAdminUser} from "../../../../../hooks/admin-user";
 
@@ -31,9 +30,7 @@ export default function Page() {
     const {data: mailingLists, refetch: refetchMailingLists} = useGetMailingListsQuery()
     const [createMailingList] = useCreateMailingListMutation()
     const [showNewListModal, setShowNewListModal] = useState(false)
-    const [listImportingInto, setListImportingInto] = useState("")
     const {data: accounts} = useGetAccountsQuery()
-    const [importSubscribersIntoList, importStatus] = useImportSubscribersIntoListMutation()
     const {hasRole} = useAdminUser()
 
     return <>
@@ -57,7 +54,7 @@ export default function Page() {
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>{c.providerList.subscriber_count}</TableLink></TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
-                {hasRole(ROLE_ADMIN) && <TableColumn><TableLink href="#" onClick={ (e: any) => { e.preventDefault(); setListImportingInto(c.id) } }>Import</TableLink></TableColumn>}
+                <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/import`}>Import</TableLink></TableColumn>
             </tr> )}
             </tbody>
         </TableWrapper>}
@@ -93,33 +90,6 @@ export default function Page() {
 
         </Form>}
         </Formik>
-
-        <Formik initialValues={ { id: "", file: null} } onSubmit={async (values) => {
-            try {
-                const formData = new FormData()
-                formData.append("id", listImportingInto)
-                formData.append("file", values.file as unknown as Blob)
-                await importSubscribersIntoList(formData)
-            } catch (e: any) {
-                toast.warning("Could not import subscribers", toastOptions)
-            }
-        }
-        }>{props => <Form encType="multipart/form-data">
-        <div className={`modal ${listImportingInto ? 'modal-open' : ''}`}>
-            <div className="modal-box">
-                <h3 className="font-bold text-lg">Import Subscribers</h3>
-                <div className="flex flex-col gap-y-4 mt-4">
-                    <FileInput label="Name" name="file"  />
-                </div>
-                <div className="modal-action">
-                    <button type={"button"} onClick={e => setListImportingInto("")}>Cancel</button>
-                    <Button type={"submit"} >Import Subscribers</Button>
-                </div>
-            </div>
-        </div>
-        </Form>}</Formik>
-
-
         <ToastContainer/>
     </>
 }
