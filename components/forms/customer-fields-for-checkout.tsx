@@ -45,6 +45,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     }, [])
 
     const continueToPayment = async (values: CartCustomerValues) => {
+        await medusa.carts.update(cart.id, {context: {marketing: values.marketing ? true : false}})
         if (preContinueToPaymentHook) {
             preContinueToPaymentHook()
         }

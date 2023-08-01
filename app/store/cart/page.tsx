@@ -24,6 +24,7 @@ export type CartCustomerValues = {
     lastName: string
     email: string
     termsOfService: boolean
+    marketing: boolean
 }
 export default function Page() {
     const router = useRouter()
