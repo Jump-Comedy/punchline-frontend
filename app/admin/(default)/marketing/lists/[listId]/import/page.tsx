@@ -36,7 +36,6 @@ export default function Page({params}: any) {
                 formData.append("file", values.file as unknown as Blob)
                 const batchJob = await importSubscribersIntoList(formData).unwrap()
                 router.push(`/admin/marketing/lists/import/${batchJob.id}`)
-                setSubmitting(false)
             } catch (e: any) {
                 setSubmitting(false)
                 toast.warning(e.data.error[0], toastOptions)

@@ -79,10 +79,12 @@ export default function Page({params}: any) {
             </div>
         }
         {isCompleted(batchJob) && <div className={"flex gap-x-2 mt-4"}>
-            <Link className={"btn btn-primary"} href={`/admin/marketing/lists/${batchJob.context.listId}/subscribers`}>View List Subscribers</Link>
-            <Link className={"btn btn-primary"} href={`/admin/marketing/lists/${batchJob.context.listId}/import`}>Import Another File</Link>
-            <Link className={"btn btn-primary"} href={`/admin/marketing/lists`}>View Lists</Link>
-            <Link className={"btn btn-primary"} href={`/admin/marketing/campaigns`}>View Campaigns</Link>
+            <div className="join">
+                <Link className={"join-item btn input-bordered btn-primary"} href={`/admin/marketing/lists/${batchJob.context.listId}/subscribers`}>View List Subscribers</Link>
+                <Link className={"join-item btn input-bordered btn-primary"} href={`/admin/marketing/lists/${batchJob.context.listId}/import`}>Import Another File</Link>
+                <Link className={"join-item btn input-bordered btn-primary"} href={`/admin/marketing/lists`}>View Lists</Link>
+                <Link className={"join-item btn input-bordered btn-primary"} href={`/admin/marketing/campaigns`}>View Campaigns</Link>
+            </div>
         </div>}
     </div>
 }
