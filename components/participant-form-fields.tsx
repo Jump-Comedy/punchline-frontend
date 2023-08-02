@@ -50,7 +50,7 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
                     <TextInput label="Instagram Username (without @)" name="instagramProfile" type="text"/>
                     <TextInput label="Twitter Username (without @)" name="twitterProfile" type="text"/>
                     <TextInput label="TikTok Username (without @)" name="tiktokProfile" type="text"/>
-                    <button className="btn btn-active" type="submit">{submitButtonText}</button>
+                    <button className="btn btn-primary" type="submit">{submitButtonText}</button>
                 </div>
                 <div>
                     <div className="flex gap-x-6">
