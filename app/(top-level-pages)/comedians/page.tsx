@@ -4,6 +4,7 @@ import {Participant} from "../../../models/models";
 import {ParticipantSocial} from "../../../components/participant-social";
 import Image from "next/image";
 import {Metadata} from "next";
+import Link from "next/link";
 
 export default async function Page() {
     const participants = await getData()
@@ -16,9 +17,10 @@ export default async function Page() {
             <div key={p.id}
                className="grid grid-cols-1 sm:grid-cols-2 items-start">
                 <div className={"relative h-80 place-self-auto"}>
-                <Image className="grayscale object-cover h-80 w-full rounded-lg h-fit md:h-auto md:w-48"
-                       src={p.picture}
-                     fill={true} style={{objectFit: "cover"}} alt=""/>
+                    <Link href={`${p.slug}`}>
+                        <Image  className="grayscale object-cover h-80 w-full rounded-lg h-fit md:h-auto md:w-48"
+                                src={p.picture}
+                                fill={true} style={{objectFit: "cover"}} alt={p.name}/></Link>
                 </div>
                 <div className="grid grid-cols-1 p-4 self-auto max-h-80 overflow-hidden text-ellipsis">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">{p.name}</h5>
