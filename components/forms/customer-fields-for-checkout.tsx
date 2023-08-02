@@ -19,6 +19,7 @@ import {useSelector} from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
 import {selectSite} from "../../store/site-slice";
+import {Product} from "../../models/models";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -43,6 +44,10 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     useEffect(() => {
         setStoreUrl(`${window.location.protocol}//${window.location.hostname}`)
     }, [])
+
+    const showMarketingOptIn = (cart: Cart) => {
+        return cart.items.map(i => (i.variant.product as Product).account.marketingStrategy).some(s => s !== null)
+    }
 
     const continueToPayment = async (values: CartCustomerValues) => {
         await medusa.carts.update(cart.id, {context: {marketing: values.marketing ? true : false}})
@@ -123,7 +128,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     if (!site) return <></>
 
     return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}>{props => <Form>
-        <CustomerPersonalInfoFields enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
+        <CustomerPersonalInfoFields marketingOptIn={showMarketingOptIn(cart)} enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
         {!showPaymentSection && <div className="mt-4">
             <button
                 type={"submit"}

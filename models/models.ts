@@ -210,6 +210,7 @@ export type Account = {
     users: User[]
     paymentDestinations: PaymentDestination[]
     analyticsCode: string
+    marketingStrategy: string
 }
 
 export enum FormModes {

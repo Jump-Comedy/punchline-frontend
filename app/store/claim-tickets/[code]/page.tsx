@@ -103,7 +103,7 @@ export default function Page({params}: any) {
                     }
         }}>{props => <Form>
             <div className={"flex flex-col gap-y-8 max-w-2xl"}>
-            <CustomerPersonalInfoFields enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
+            <CustomerPersonalInfoFields marketingOptIn={false} enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
         {invite.variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>

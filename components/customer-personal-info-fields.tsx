@@ -10,8 +10,9 @@ type CustomerPersonalInfoFieldsProps = {
     pathname: string | null
     storeUrl: string
     enableCustomerLogin: boolean
+    marketingOptIn: boolean
 }
-export default function CustomerPersonalInfoFields({props, loggedIn, pathname, storeUrl, enableCustomerLogin}: CustomerPersonalInfoFieldsProps) {
+export default function CustomerPersonalInfoFields({props, loggedIn, pathname, storeUrl, enableCustomerLogin, marketingOptIn}: CustomerPersonalInfoFieldsProps) {
     const modalRef = useRef(null)
     return <div className="mt-4">
         <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
@@ -42,9 +43,9 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
                 }
                 }>terms of service</Link> <span className={"text-gray-500 text-xs"}>(very brief, read without leaving page)</span></span>}/>
             </div>
-            <div>
+            {marketingOptIn && <div>
                 <CheckboxInput name={"marketing"} label={<span>Notify me of comedy shows from this creator <span className={"text-gray-500 text-xs"}>(very low volume email)</span></span>}/>
-            </div>
+            </div>}
         </div>
         <dialog ref={modalRef}  className="modal modal-bottom sm:modal-middle  text-xs">
             <form method="dialog" className="modal-box">
@@ -53,11 +54,13 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
                      <button className="btn btn-secondary btn-md">Close</button>
                 </div>
                 <p className={"my-2"}>
-                    We will send you two emails:
+                    We will send you {marketingOptIn ? 'two' : 'three'} emails:
                 </p>
                 <ol className={"list-decimal ml-4"}>
                     <li className={"py-2"}>One with your tickets in them. This will contain a PDF and an invoice. You can show this email at the door.</li>
                     <li className={"py-2"}>One to ask for a review of the show you just watched.</li>
+                    {!marketingOptIn && <li className={"py-2"}>One with info about other shows <strong>very closely related</strong> to the one you purchased (usually at the same venue/city).
+                        You can click the &apos;Unsubscribe&apos; link in this email to never hear from us again. If you don&apos;t, we&apos;ll send occasional (and relevant) emails to you which you can unsubscribe from any time.</li>}
                 </ol>
                 <p className={"my-2"}>
                     Also note that:
