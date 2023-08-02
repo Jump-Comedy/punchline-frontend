@@ -12,7 +12,7 @@ export default async function Page() {
 
     return <div>
         <PageName title={"Comedians"}/>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-full place-items-stretch">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-full place-items-stretch">
         {participants.filter(p => !p.name.toLowerCase().includes("zarar")).filter(p => !!p.picture).map( (p) => (
             <div key={p.id}
                className="grid grid-cols-1 sm:grid-cols-2 items-start">
