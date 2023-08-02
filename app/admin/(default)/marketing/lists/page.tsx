@@ -45,7 +45,7 @@ export default function Page() {
                 <TableColumn heading={true}>Subscribers</TableColumn>
                 <TableColumn heading={true}>Account</TableColumn>
                 <TableColumn heading={true}>Created</TableColumn>
-                {hasRole(ROLE_ADMIN) && <TableColumn heading={true}>Import</TableColumn>}
+                <TableColumn heading={true}>Import</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
