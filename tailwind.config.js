@@ -7,7 +7,13 @@ module.exports = {
     "./components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors:{
+        okdopebg: "#FBD515",
+        okdopebtn: "#008986",
+        okdopebg2: "#FF7F7F"
+      }
+    },
   },
   plugins: [
     // ...
