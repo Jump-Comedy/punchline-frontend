@@ -28,8 +28,8 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
         <Script src={'https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.6/iframeResizer.contentWindow.js'} strategy={"afterInteractive"}/>
         <div className={`m-auto max-w-4xl flex flex-col gap-y-6`}>
             {activeProducts.map(p => <div key={p.id} className={`border bg-okdopebg border-white grid grid-cols-1 sm:grid-cols-2`}>
-                <div>
-                    <Image className={"hover:scale-105 hover:transform hover:transition hover:duration-1000 blur:scale-100 blur:transform blur:transition duration-1000"} src={p.thumbnail as string} alt={p.title} width={500} height={500}/>
+                <div className={"flex flex-grow place-content-center"}>
+                    <Image className={"w-2/3 pt-4 sm:pt-0 sm:w-full hover:scale-105 hover:transform hover:transition hover:duration-1000 blur:scale-100 blur:transform blur:transition duration-1000"} src={p.thumbnail as string} alt={p.title} width={500} height={500}/>
                 </div>
                 <div className={"grid grid-cols-1 place-content-center p-6"}>
                     <div className={"flex gap-4 flex-col text-center"}>
