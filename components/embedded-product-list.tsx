@@ -21,8 +21,7 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
 
     useEffect(() => {
         if ( (!products || products.length === 0)) return
-        let activeProducts = products.filter(p => p.activeVariants.length !== 0)
-        activeProducts = activeProducts.concat(activeProducts).concat(activeProducts)
+        const activeProducts = products.filter(p => p.activeVariants.length !== 0)
         setActiveProducts(activeProducts)
     }, [products])
     return <div className={"bg-okdopebg2"}>
