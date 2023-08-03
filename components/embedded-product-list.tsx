@@ -31,7 +31,7 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
                 <div>
                     <Image className={"hover:scale-105 hover:transform hover:transition hover:duration-1000 blur:scale-100 blur:transform blur:transition duration-1000"} src={p.thumbnail as string} alt={p.title} width={500} height={500}/>
                 </div>
-                <div className={"grid grid-cols-1 place-content-center"}>
+                <div className={"grid grid-cols-1 place-content-center px-6"}>
                     <div className={"flex gap-4 flex-col text-center"}>
                         <div className={"text-3xl font-bold"}>{p.title}</div>
                         <div>
@@ -44,7 +44,7 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
                             <VenueAddress condensed={true} venue={p.venueArrangement.venue}/>
                         </div>
                         <div>
-                            <Link target={"_top"} href={`https://www.jumpcomedy.com/e/${p.handle}`} className={"btn font-bold border-none rounded-3xl hover:bg-okdopebtn hover:text-white bg-okdopebtn"}>Get Tickets</Link>
+                            <Link target={"_top"} href={`https://www.jumpcomedy.com/e/${p.handle}`} className={"btn font-bold border-none text-white hover:text-gray-100  rounded-3xl hover:bg-okdopebtn hover:text-white bg-okdopebtn"}>Get Tickets</Link>
                         </div>
                         <div className={"w-40 m-auto"}>
                             <div className={"grid grid-cols-3 gap-4 text-center"}>
