@@ -21,13 +21,14 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
 
     useEffect(() => {
         if ( (!products || products.length === 0)) return
-        const activeProducts = products.filter(p => p.activeVariants.length !== 0)
+        let activeProducts = products.filter(p => p.activeVariants.length !== 0)
+        activeProducts = activeProducts.concat(activeProducts).concat(activeProducts)
         setActiveProducts(activeProducts)
     }, [products])
-    return <div className={"bg-pink-300"}>
+    return <div className={"bg-okdopebg2"}>
         <Script src={'https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.6/iframeResizer.contentWindow.js'} strategy={"afterInteractive"}/>
-        <div className={`m-auto bg-okdopebg max-w-4xl flex flex-col gap-y-6`}>
-            {activeProducts.map(p => <div key={p.id} className={`border border-white grid grid-cols-2 overflow-hidden`}>
+        <div className={`m-auto max-w-4xl flex flex-col gap-y-6`}>
+            {activeProducts.map(p => <div key={p.id} className={`border bg-okdopebg border-white grid grid-cols-2`}>
                 <div>
                     <Image className={"hover:scale-105 hover:transform hover:transition hover:duration-1000 blur:scale-100 blur:transform blur:transition duration-1000"} src={p.thumbnail as string} alt={p.title} width={500} height={500}/>
                 </div>
