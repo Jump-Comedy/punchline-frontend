@@ -27,16 +27,16 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
     return <div className={"bg-okdopebg2"}>
         <Script src={'https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.6/iframeResizer.contentWindow.js'} strategy={"afterInteractive"}/>
         <div className={`m-auto max-w-4xl flex flex-col gap-y-6`}>
-            {activeProducts.map(p => <div key={p.id} className={`border bg-okdopebg border-white grid grid-cols-2`}>
+            {activeProducts.map(p => <div key={p.id} className={`border bg-okdopebg border-white grid grid-cols-1 sm:grid-cols-2`}>
                 <div>
                     <Image className={"hover:scale-105 hover:transform hover:transition hover:duration-1000 blur:scale-100 blur:transform blur:transition duration-1000"} src={p.thumbnail as string} alt={p.title} width={500} height={500}/>
                 </div>
-                <div className={"grid grid-cols-1 place-content-center px-6"}>
+                <div className={"grid grid-cols-1 place-content-center p-6"}>
                     <div className={"flex gap-4 flex-col text-center"}>
                         <div className={"text-3xl font-bold"}>{p.title}</div>
                         <div>
                             {consolidatedShowtimes(p, false).map(v => (
-                                <div key={v} className="badge border-none bg-okdopebg2">{v}</div>
+                                <span key={v} className="rounded text-white p-2 my-4 border-none bg-okdopebg2">{v}</span>
                             ))}
                         </div>
                         <div>
