@@ -139,7 +139,7 @@ const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  
         thunkAPI.dispatch(regionNotAssigned())
         return undefined
     }
-    const createCartResponse = await medusa.carts.create({region_id: region.id})
+    const createCartResponse = await medusa.carts.create({region_id: region.id, context: {locationInfo: locationData}})
     localStorage.setItem("cartId", createCartResponse.cart.id)
     return createCartResponse.cart as Cart;
 }

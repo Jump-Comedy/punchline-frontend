@@ -10,8 +10,9 @@ import {useRef, useState} from "react";
 import {toast, ToastContainer} from "react-toastify";
 import {useCreateContestEntryMutation} from "../store/apiSlice";
 import {toastOptions} from "../utils/toast-options";
-import {ContestEntry} from "../models/models";
+import {ContestEntry, LocationResult} from "../models/models";
 import ContestGames from "./contest-games";
+import useLocationInfo from "../hooks/location-info";
 
 type ContestProps = {
     values: ContestValues
@@ -20,6 +21,7 @@ type ContestProps = {
 type ToSValues = {
     subscribed: boolean
     termsOfService: boolean
+    locationInfo?: LocationResult
 }
 
 export type ContestFormValues = ContestValues & ToSValues;
@@ -27,8 +29,10 @@ export default function Contest({values}: ContestProps) {
     const modalRef = useRef(null)
     const [createContestEntry] = useCreateContestEntryMutation()
     const [contestEntry, setContestEntry] = useState<ContestEntry>()
+    const locationInfo = useLocationInfo()
     const submitForm = async (values: ContestFormValues) => {
         try {
+            values.locationInfo = locationInfo
             const contestEntry = await createContestEntry(values).unwrap()
             setContestEntry(contestEntry)
         } catch (e: any) {

@@ -7,11 +7,14 @@ import {toast, ToastContainer} from "react-toastify";
 import {useState} from "react";
 import {Message} from "./message";
 import {toastOptions} from "../utils/toast-options";
+import useLocationInfo from "../hooks/location-info";
+import {LocationResult} from "../models/models";
 
 export type MailingListSubscriberValues = {
     name: string
     email: string
     id: string
+    locationInfo?: LocationResult
 }
 
 type MailingListSignUpProps = {
@@ -20,8 +23,9 @@ type MailingListSignUpProps = {
 
 export default function MailingListSignUp({mailingList}: MailingListSignUpProps) {
     const [subscribe, subscribeStatus] = useAddSubscriberToMailingListMutation()
+    const locationInfo = useLocationInfo()
     const [subscribed, setSubscribed] = useState(false)
-    return <Formik enableReinitialize={true} initialValues={ { name: '', email: '', id: mailingList.id }  }  onSubmit={
+    return <Formik enableReinitialize={true} initialValues={ { name: '', email: '', id: mailingList.id, locationInfo }  }  onSubmit={
         async (values: MailingListSubscriberValues) => {
             try {
                 await subscribe(values).unwrap()
