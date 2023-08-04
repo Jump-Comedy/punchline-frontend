@@ -149,11 +149,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
 
                     <div className={"flex gap-x-4 items-end"}>
-                    <SelectInput label="Select a Payment Strategy"
+                    <SelectInput label="How do you want to get paid?"
                                  disabled={initialValues.orderCount !== 0}
                                  name="paymentStrategy" optionDisplayField="name"
-                                 optionValueField="id" defaultDisplay="Select a Payment Strategy"
-                                 options={ [ {id: 'instant-payments', name: 'Instant Payments to Stripe'}, {id: 'skip-destination-account', name: 'One-Time Payment to Stripe'}] }/>
+                                 optionValueField="id" defaultDisplay="Select an option"
+                                 options={ [ {id: 'instant-payments', name: 'Every order is immediately paid out'}, {id: 'skip-destination-account', name: 'One-time payment at the end'}] }/>
                         <div className="tooltip" data-tip="You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. This setting cannot be changed once the first order has been received.">
                             <div className={"text-xs text-gray-500 mb-3"}>What is this?</div>
                         </div>
