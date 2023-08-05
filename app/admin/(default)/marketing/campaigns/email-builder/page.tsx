@@ -64,7 +64,7 @@ export default function Page() {
             // @ts-ignore
             editor.exportHtml(async (data: HtmlExport) => {
                 const {design, html} = data;
-                const result = await createCampaign({editorContent: JSON.stringify(design), body: html}).unwrap()
+                const result = await createCampaign({editorContent: JSON.stringify(design), body: html, subscriberFilters: []}).unwrap()
                 router.push(`/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`)
             });
         } else {
