@@ -37,11 +37,11 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
         <div>
             {atLeastOneFilterExists(campaign.subscriberFilters) ?
                 <div>
-                {campaign.subscriberFilters.map(s => <div className={"flex"}>
+                {campaign.subscriberFilters.map(s => <div key={s.label} className={"flex"}>
                     {
                         (s.includeEmptyField || filterOptionsExist(campaign.subscriberFilters, s.name)) &&
                         <div>
-                            {s.options.filter(o => o.value !== '').map(o => <div className={"badge badge-primary m-1"}>{o.name}</div>)}
+                            {s.options.filter(o => o.value !== '').map(o => <div key={o.name} className={"badge badge-primary m-1"}>{o.name}</div>)}
                             {s.includeEmptyField &&  <div className={'badge badge-primary m-1'}>Subs with no {s.name} field</div>}
                         </div>
                     }
