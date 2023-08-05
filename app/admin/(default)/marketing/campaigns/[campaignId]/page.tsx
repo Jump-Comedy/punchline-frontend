@@ -26,7 +26,8 @@ export default function Page({params}: any) {
                     mailingListId: campaign.mailingList?.id,
                     accountId: campaign.account?.id,
                     status: campaign.providerCampaign?.status,
-                    body: campaign.body
+                    body: campaign.body,
+                    subscriberFilters: campaign.subscriberFilters
                 })
 
             } catch (e: any) {

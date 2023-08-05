@@ -313,6 +313,7 @@ export type Campaign = {
     fromEmailName: string
     replyToEmail: string
     mailingList: MailingList
+    subscriberFilters: SubscriberFilter[]
 }
 
 export type Subscriber = {
@@ -426,4 +427,17 @@ export type TemplateVariable = {
 
 export type CustomImage = {
     url: string
+}
+
+
+export type SubscriberFilter = {
+    name: string
+    label: string
+    options: SubscriberFilterOption[]
+    includeEmptyField: boolean
+}
+
+export type SubscriberFilterOption = {
+    name: string
+    value: string
 }
