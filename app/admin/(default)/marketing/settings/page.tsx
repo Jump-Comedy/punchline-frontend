@@ -1,0 +1,77 @@
+"use client";
+import {PageName} from "../../../../../components/page-name";
+import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
+import {FileInput} from "../../../../../components/forms/file-input";
+import * as React from "react";
+import {useEffect, useState} from "react";
+import {TextInput} from "../../../../../components/forms/text-input";
+import {Form, Formik} from "formik";
+import Image from "next/image";
+import {useGetAccountsQuery, useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
+import {toast} from "react-toastify";
+import {toastOptions} from "../../../../../utils/toast-options";
+import {uploadImage} from "../../../../../utils/validate-image";
+import {useMedusa} from "../../../../../hooks/medusa";
+
+export type BrandSettings = {
+    id: string
+    logoImage: string
+    replyToEmail: string
+    fromEmailName: string
+}
+
+export default function Page() {
+    const {data: accounts, refetch} = useGetAccountsQuery()
+    const [initialValues, setInitialValues] = useState<BrandSettings>()
+    const [updateAccountSettings] = useUpdateAccountSettingsMutation()
+    const {medusa} = useMedusa()
+    const [render, setRender] = useState(0)
+
+    useEffect(() => {
+        if (!accounts || accounts.length === 0) return
+        setInitialValues({
+            id: accounts[0].id,
+            logoImage: accounts[0].logoImage,
+            fromEmailName: accounts[0].fromEmailName,
+            replyToEmail: accounts[0].replyToEmail
+        })
+    }, [accounts])
+
+    if (!initialValues) return <div>Loading...</div>
+    return <div>
+        <MarketingTabs activeId={"settings"}/>
+        <PageName title={"Brand Settings"}/>
+        <Formik initialValues={ initialValues } onSubmit={ async (values: BrandSettings) => {
+            try {
+                const result = await uploadImage(medusa, {thumbnail: values.logoImage})
+                if (result) {
+                    values.logoImage = result
+                }
+                await updateAccountSettings(values).unwrap()
+                toast.success("Settings updated", toastOptions)
+                refetch()
+            } catch (e: any) {
+                toast.warning(e.data.error[0], toastOptions)
+            }
+        }  }>{props =>
+            <Form>
+                <div className={"flex flex-col gap-y-6 max-w-md"}>
+                    <div className="card card-compact w-96 bg-base-100 shadow-xl">
+                        {initialValues.logoImage && <figure><Image width={300} height={150} src={initialValues.logoImage} alt="Test" /></figure>}
+                        <div className="card-body">
+                            <div className="card-actions justify-center">
+                                <FileInput label="Logo" name="logoImage"
+                                           className="file-input file-input-bordered w-full max-w-xs"/>
+                            </div>
+                        </div>
+                    </div>
+                    <TextInput label={"Default email that customer can reply to (you can change this for each email)"} name={"replyToEmail"}/>
+                    <TextInput label={"Default sender name that shows up in Customer Inbox (you can change this for each email)"} name={"fromEmailName"}/>
+                    <div>
+                        <button className={"btn btn-primary"}>Save Settings</button>
+                    </div>
+                </div>
+            </Form>
+        }</Formik>
+    </div>
+}

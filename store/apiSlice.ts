@@ -903,12 +903,21 @@ export const apiSlice = createApi({
             query: (id) => ( {url: `/store/mailing-list/api/lists/${id}`}),
             transformResponse: (response: {data: MailingList}) => response.data,
         }),
+        updateAccountSettings: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/accounts/${payload.id}/settings`,
+                method: "POST",
+                body: payload,
+                formData: true
+            }),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateAccountSettingsMutation,
     useGetMailingListQuery,
     useLazyGetImagesQuery,
     useUploadSingleImageMutation,

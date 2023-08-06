@@ -29,6 +29,7 @@ export const uploadImage = async (medusa: Medusa, values: HasThumbnail) => {
         const imageResult = await medusa.admin.uploads.create(values.thumbnail)
         if (imageResult.uploads && imageResult.uploads.length !== 0) {
             values.thumbnail = imageResult.uploads[0].url;
+            return imageResult.uploads[0].url
         }
     }
 }

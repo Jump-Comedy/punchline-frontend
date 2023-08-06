@@ -211,6 +211,9 @@ export type Account = {
     paymentDestinations: PaymentDestination[]
     analyticsCode: string
     marketingStrategy: string
+    logoImage: string
+    replyToEmail: string
+    fromEmailName: string
 }
 
 export enum FormModes {
