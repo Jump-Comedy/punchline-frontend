@@ -20,6 +20,7 @@ import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
 import {selectSite} from "../../store/site-slice";
 import {Product} from "../../models/models";
+import useLocationInfo from "../../hooks/location-info";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -39,6 +40,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     const cart = useSelector(selectCartState) as Cart;
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
     const site = useSelector(selectSite)
+    const locationInfo = useLocationInfo()
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
@@ -50,7 +52,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     }
 
     const continueToPayment = async (values: CartCustomerValues) => {
-        await medusa.carts.update(cart.id, {context: {marketing: values.marketing ? true : false}})
+        await medusa.carts.update(cart.id, {context: {locationInfo: (locationInfo ? locationInfo : {}), marketing: values.marketing ? true : false}})
         if (preContinueToPaymentHook) {
             preContinueToPaymentHook()
         }
