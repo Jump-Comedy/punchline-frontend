@@ -27,7 +27,7 @@ const accountSlice = createSlice({
     reducers: {
         setAccount(state, action) {
             state.account = action.payload
-            if (state.account) {
+            if (state.account && state.account.id) {
                 state.accountStatus = AccountStatus.ASSIGNED
                 localStorage.setItem("accountId", state.account.id)
             }
