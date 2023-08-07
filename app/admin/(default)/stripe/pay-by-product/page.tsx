@@ -16,6 +16,8 @@ import {BeatLoader} from "react-spinners";
 import {PaymentTabs} from "../../../../../components/payment-tabs";
 import {formatAmountOnly} from "../../../../../utils/price";
 import {PageName} from "../../../../../components/page-name";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../../store/account-slice";
 
 type CashOutValues = {
     productId: string
@@ -30,15 +32,17 @@ export default function Page() {
     const [cashOut] = useCashOutMutation()
     const [retrieveLoading, setRetrieveLoading] = useState(false)
     const [cashOutLoading, setCashOutLoading] = useState(false)
+    const account = useSelector(selectAccount)
 
     const dispatch = useAppDispatch()
     useEffect(() => {
+        if (!account) return
         const load = async () => {
-            const products = await getProducts({offset: 0, limit: 25})
+            const products = await getProducts({offset: 0, limit: 25, accountId: account.id})
             setProducts(products.data?.items)
         }
         load()
-    }, [getProducts])
+    }, [getProducts, account])
 
     const retrievePaymentInfo = async (values: CashOutValues) => {
         if (values.productId === 'Select an Event') return;

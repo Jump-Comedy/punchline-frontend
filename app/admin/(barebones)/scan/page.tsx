@@ -5,19 +5,22 @@ import {Product} from "../../../../models/models";
 import Image from 'next/image'
 import Link from "next/link";
 import {toShowtime} from "../../../../utils/date";
-import {defaultPaginationInput} from "../../../../hooks/pagination";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../store/account-slice";
 
 export default function Page() {
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
+    const account = useSelector(selectAccount)
 
     useEffect(() => {
+        if (!account) return
         const load = async () => {
-            const products = await getProducts({limit: 100, offset: 0})
+            const products = await getProducts({limit: 100, offset: 0, accountId: account.id})
             setProducts(products.data?.items as Product[])
         }
         load()
-    }, [getProducts])
+    }, [getProducts, account])
 
     if (!products) return <div>Loading...</div>
     return <ul role="list" className="divide-y divide-gray-100 p-4">

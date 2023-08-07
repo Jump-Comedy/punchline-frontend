@@ -18,6 +18,8 @@ import Link from "next/link";
 import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
 import {PageName} from "../../../../../../components/page-name";
 import {EventTabs} from "../../../../../../components/event-tabs";
+import {selectAccount} from "../../../../../../store/account-slice";
+import {useSelector} from "react-redux";
 
 type SendEmailValues = {
     productId: string
@@ -36,6 +38,7 @@ export default function Page({params}: any) {
     const [emailCount, setEmailCount] = useState()
     const dispatch = useAppDispatch();
     const {data: product} = useGetProductQuery(params.productId)
+    const account = useSelector(selectAccount)
 
 
     const sendEmail = async (values: SendEmailValues) => {
@@ -56,13 +59,14 @@ export default function Page({params}: any) {
     }
 
     useEffect(() => {
+        if (!account) return
         setSelectedProduct(params.productId)
         const load = async () => {
-            const products = await getProducts({offset: 0, limit: 25})
+            const products = await getProducts({offset: 0, limit: 25, accountId: account.id})
             setProducts(products.data?.items as Product[])
         }
         load()
-    }, [getProducts, params.productId, products])
+    }, [getProducts, params.productId, products, account])
 
     if (!products) return <>Loading...</>
 
