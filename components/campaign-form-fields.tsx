@@ -2,11 +2,9 @@
 import 'react-quill/dist/quill.snow.css';
 
 import {Form, Formik} from "formik";
-import {SelectInput} from "./forms/select-input";
 import {TextInput} from "./forms/text-input";
 import * as React from "react";
 import {useState} from "react";
-import {useGetAccountsQuery, useGetMailingListsQuery,} from "../store/apiSlice";
 import {toastOptions} from "../utils/toast-options";
 import {toast, ToastContainer} from "react-toastify";
 import {useRouter} from "next/navigation";
@@ -14,12 +12,13 @@ import {Campaign, SubscriberFilter} from "../models/models";
 import Link from "next/link";
 import {FaAngleDoubleLeft} from "react-icons/fa";
 import {CheckboxInput} from "./forms/checkbox-input";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../store/account-slice";
 
 export type CampaignValues = {
     id?: string
     name?: string
     body?: string
-    mailingListId?: string
     replyToEmail?: string
     fromEmailName?: string
     subject?: string
@@ -35,17 +34,16 @@ type CampaignFormFieldsProps = {
 }
 
 export default function CampaignFormFields({initialValues, onSubmit}: CampaignFormFieldsProps) {
-
-    const {data: mailingLists, isLoading: isLoadingMailingLists} = useGetMailingListsQuery()
-    const {data: accounts = []} = useGetAccountsQuery()
+    const account = useSelector(selectAccount)
     const [subscriberFilters, setSubscriberFilters] = useState<SubscriberFilter[]>(initialValues.subscriberFilters)
     const router = useRouter()
 
-    if (isLoadingMailingLists) return <div>Loading...</div>
+    if (!account) return <div>Loading...</div>
 
     async function saveChanges(values: CampaignValues, nextAction: string) {
         values.subscriberFilters = subscriberFilters
         try {
+            values.accountId = account?.id
             const campaignResult = await onSubmit(values)
             if (nextAction === 'exit') {
                 router.push("/admin/marketing/campaigns")
@@ -80,11 +78,6 @@ export default function CampaignFormFields({initialValues, onSubmit}: CampaignFo
             <div className={"bg-gray-100 p-10 rounded-xl bordered mt-4 m-auto"}>
 
             <div className={"flex flex-col gap-y-4"}>
-                <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account"
-                             name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>
-                <SelectInput defaultDisplay={"Select a List"} defaultDisplayValue={''} label={"List"} name={"mailingListId"}
-                             options={mailingLists} optionValueField="id"
-                             optionDisplayField={(o: any) => o.providerList.name}/>
                 {subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div key={`filter-${subscriberFilter.label}`}>
                     {subscriberFilter.options.length !== 0 && <div>
 

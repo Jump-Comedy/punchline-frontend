@@ -23,7 +23,6 @@ export default function Page({params}: any) {
                     subject: campaign.subject,
                     fromEmailName: campaign.fromEmailName,
                     replyToEmail: campaign.replyToEmail,
-                    mailingListId: campaign.mailingList?.id,
                     accountId: campaign.account?.id,
                     status: campaign.providerCampaign?.status,
                     body: campaign.body,
