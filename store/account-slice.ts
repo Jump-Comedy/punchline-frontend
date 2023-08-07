@@ -48,7 +48,12 @@ export const initializeAccounts = createAsyncThunk('jump/accounts/initialize', a
         const account: Account = (await axios.get(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/accounts/${accountId}`, {headers: { Authorization: `Bearer ${adminUser.api_token}` }})).data
         thunkAPI.dispatch(setAccount(account))
     } else {
-        thunkAPI.dispatch(setInitializedNotAssigned())
+        const accounts: Account[] = (await axios.get(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/accounts`, {headers: { Authorization: `Bearer ${adminUser.api_token}` }})).data
+        if (accounts.length === 1) {
+            thunkAPI.dispatch(setAccount(accounts[0]))
+        } else {
+            thunkAPI.dispatch(setInitializedNotAssigned())
+        }
     }
 })
 
