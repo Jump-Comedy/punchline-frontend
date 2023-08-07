@@ -34,6 +34,7 @@ export default function Page() {
     const account = useSelector(selectAccount)
 
     const loadItems = useCallback(async (input: PaginationInput) => {
+        if (!account) return
         const products = await getProducts({...input, accountId: account ? account.id : ''})
         setProducts(products.data?.items as Product[])
         initialize(products.data?.count as number)

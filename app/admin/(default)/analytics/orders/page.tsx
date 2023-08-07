@@ -8,22 +8,27 @@ import {defaultPaginationInput, PaginationInput, usePagination} from "../../../.
 import Head from "next/head";
 import {OrderTabs} from "../../../../../components/order-tabs";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../../store/account-slice";
 
 export default function Page(){
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
     const [orders, setOrders] = useState<Order[]>()
+    const account = useSelector(selectAccount)
 
     const loadItems = useCallback(async (input: PaginationInput) => {
-        const data = (await getOrders(input)).data
+        if (!account) return
+        const data = (await getOrders({...input, accountId: account ? account.id : 'abc'})).data
         setOrders(data?.items)
         initialize(data?.count as number)
-    }, [getOrders])
+    }, [getOrders, account])
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
     useEffect(() => {
+        if (!account) return
         loadItems(defaultPaginationInput)
-    }, [getOrders, loadItems])
+    }, [getOrders, loadItems, account])
 
     return <>
         <Head>

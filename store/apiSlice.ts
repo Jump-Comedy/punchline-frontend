@@ -121,11 +121,14 @@ export const apiSlice = createApi({
             query: () => `/admin/users`,
             transformResponse: (response: { users: [] } ) => (response.users),
         }),
-        getOrdersForLoggedInAdminUser: builder.query<PaginatedList<Order>, PaginationInput>({
-            query: (input) => `/admin/c/orders/current-user?limit=${input.limit}&offset=${input.offset}`,
+        getOrdersForLoggedInAdminUser: builder.query<PaginatedList<Order>, PaginationInput & {accountId: string}>({
+            query: (input) => ({
+                url: `/admin/c/orders/current-user`,
+                params: input
+            }),
             transformResponse: (response: { items: [] } & PaginationContext ) => ({
                 ...response,
-                items: response.items
+                items: response.items,
                 }),
         }),
         getOrdersByCustomerId: builder.query<PaginatedList<Order>, {input: PaginationInput, customerId: string}>({
