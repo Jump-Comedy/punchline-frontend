@@ -1,5 +1,5 @@
 "use client"
-import {useDeleteTemplateMutation, useGetTemplatesQuery} from "../../../../../store/apiSlice";
+import {useDeleteTemplateMutation} from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
 import * as React from "react";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
@@ -11,17 +11,18 @@ import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import {formatDate} from "../../../../../utils/date";
+import useTemplates from "../../../../../hooks/templates";
 
 
 export default function Page() {
 
-    const {data: templates, refetch} = useGetTemplatesQuery("campaign-template")
+    const {templates, fetch} = useTemplates("campaign-template")
     const [deleteGigSheet] = useDeleteTemplateMutation()
 
     const deleteTemplateHandler = async (templateId: string) => {
         try {
             await deleteGigSheet(templateId).unwrap()
-            refetch()
+            fetch()
             toast.success("Template deleted", toastOptions)
         } catch (e: any) {
             toast.warning("Could not delete template", toastOptions)

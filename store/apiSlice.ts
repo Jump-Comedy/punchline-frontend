@@ -854,8 +854,8 @@ export const apiSlice = createApi({
                 body: payload,
             })
         }),
-        getTemplates: builder.query<Template[], string>({
-            query: (type) => ( {url: `/admin/c/templates`, params: {type}}),
+        getTemplates: builder.query<Template[], {type: string, accountId: string}>({
+            query: (params) => ( {url: `/admin/c/templates`, params}),
             transformResponse: (response: {data: Template[]}) => response.data,
         }),
         createTemplate: builder.mutation<Template, TemplateValues>({
@@ -929,7 +929,7 @@ export const {
     useDeleteTemplateMutation,
     useUpdateTemplateMutation,
     useCreateTemplateMutation,
-    useGetTemplatesQuery,
+    useLazyGetTemplatesQuery,
     useSendHtmlEmailMutation,
     useParseTemplateMutation,
     useLazyGetTemplateQuery,

@@ -1,11 +1,10 @@
 "use client"
 import Link from "next/link";
-import {useGetTemplatesQuery} from "../../../../../../store/apiSlice";
 import CampaignSteps from "../../../../../../components/campaign-steps";
+import useTemplates from "../../../../../../hooks/templates";
 
 export default function Page() {
-
-    const {data: templates} = useGetTemplatesQuery("campaign-template")
+    const {templates} = useTemplates('campaign-template')
 
     if (!templates) return <div>Loading...</div>
     return <>
