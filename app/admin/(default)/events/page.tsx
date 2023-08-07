@@ -22,28 +22,31 @@ import ReactPaginate from "react-paginate";
 import EmptyListState from "../../../../components/empty-list-state";
 import {getCondensedShowtimes} from "../../../../components/variant-info";
 import {makeSlugUrl} from "../../../../utils/slug";
+import {selectAccount} from "../../../../store/account-slice";
+import {useSelector} from "react-redux";
 
 export default function Page() {
 
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
     const [render, setRender] = useState(0)
-    const [moreSelected, setMoreSelected] = useState("")
+    const dispatch = useAppDispatch()
+    const account = useSelector(selectAccount)
 
     const loadItems = useCallback(async (input: PaginationInput) => {
-        const products = await getProducts(input)
+        const products = await getProducts({...input, accountId: account ? account.id : ''})
         setProducts(products.data?.items as Product[])
         initialize(products.data?.count as number)
 
-    }, [getProducts])
+    }, [getProducts, account])
 
 
     useEffect(() => {
+        if (!account) return
         loadItems(defaultPaginationInput)
-    }, [getProducts, render])
+    }, [getProducts, render, account])
 
     const [deleteProduct] = useDeleteProductMutation();
-    const dispatch = useAppDispatch()
     const [cloneEvent] = useCloneEventMutation()
 
     const deleteProductHandler = async (e: any, id: string) => {

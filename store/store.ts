@@ -8,6 +8,7 @@ import { createWrapper } from "next-redux-wrapper";
 import {useDispatch} from "react-redux";
 import {apiSlice} from "./apiSlice";
 import userReducer from "./user-slice";
+import accountReducer from "./account-slice";
 
 export const store = configureStore({
     reducer: {
@@ -16,7 +17,8 @@ export const store = configureStore({
         'messages': messagesReducer,
         'user': userReducer,
         'region': regionReducer,
-        'site': siteReducer
+        'site': siteReducer,
+        'account': accountReducer
     },
     middleware: getDefaultMiddleware =>
     getDefaultMiddleware().concat(apiSlice.middleware),

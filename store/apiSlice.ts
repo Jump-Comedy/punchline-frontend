@@ -168,7 +168,7 @@ export const apiSlice = createApi({
             }),
             invalidatesTags: ['Product', 'Products']
         }),
-        getProductsToManage: builder.query<PaginatedList<Product>, PaginationInput>({
+        getProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string}>({
             query: (input) => ({
                     url: '/admin/events',
                     params: input

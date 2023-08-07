@@ -28,6 +28,9 @@ import {
 } from "react-icons/fa";
 import {PageName} from "../page-name";
 import FeedbackForm from "../feedback-form";
+import {useAppDispatch} from "../../store/store";
+import {initializeAccounts} from "../../store/account-slice";
+import AccountSelector from "../account-selector";
 
 type NavItem = {
     name: string
@@ -75,6 +78,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const {loggedIn, hasRole, hasPermission} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
     const pathname = usePathname() as string
+    const dispatch = useAppDispatch()
 
     useEffect(() => {
         if (!loggedIn) return;
@@ -92,6 +96,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
             return withActiveSelected
 
         })
+        dispatch(initializeAccounts())
     }, [loggedIn])
 
     const logout = async () => {
@@ -246,6 +251,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                             </div>
                             <div className="ml-4 flex items-center md:ml-6">
                                 <FeedbackForm/>
+                                <AccountSelector/>
                                 {/* Profile dropdown */}
                                 <Menu as="div" className="ml-3 relative">
                                     <div className={"flex"}>
