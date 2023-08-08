@@ -18,7 +18,7 @@ export default function Page({params}: any) {
     if (!mailingList) return <div>Loading...</div>
     return <div>
         <MarketingTabs activeId={"lists"}/>
-        <PageName title={`Import Subscribers: ${mailingList.providerList.name}`}/>
+        <PageName title={`Import Subscribers`}/>
         <p className={"mb-4"}>
             Please select a file to upload. The file must be comma-delimited and must have an &apos;email&apos; and &apos;name&apos; header in the first row.
             Here is an example:

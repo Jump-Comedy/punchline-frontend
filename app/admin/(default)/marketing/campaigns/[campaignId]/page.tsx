@@ -24,7 +24,7 @@ export default function Page({params}: any) {
                     fromEmailName: campaign.fromEmailName,
                     replyToEmail: campaign.replyToEmail,
                     accountId: campaign.account?.id,
-                    status: campaign.providerCampaign?.status,
+                    status: campaign.status,
                     body: campaign.body,
                     subscriberFilters: campaign.subscriberFilters
                 })

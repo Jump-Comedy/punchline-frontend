@@ -5,9 +5,11 @@ import {useCreateContestMutation} from "../../../../../store/apiSlice";
 import {addError, addSuccess} from "../../../../../store/messages-slice";
 import {scrollToTop} from "../../../../../utils/scroll-to-top";
 import {useAppDispatch} from "../../../../../store/store";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../../store/account-slice";
 
 export default function Page() {
-
+    const account = useSelector(selectAccount)
     const dispatch = useAppDispatch()
 
     const [createContest] = useCreateContestMutation()
@@ -22,11 +24,11 @@ export default function Page() {
             scrollToTop()
         }
     }
+    if (!account) return <div>Loading...</div>
     return <div><PageName title={"Create Contest"}/><ContestFormFields initialValues={ {
-        accountId: "",
+        accountId: account.id,
         name: "",
         gameId: "",
-        mailingListId: "",
         winProbability: 10,
         prizeDescription: "",
         description: "",

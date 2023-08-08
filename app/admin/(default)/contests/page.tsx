@@ -29,7 +29,6 @@ export default function Page() {
             <TableColumn heading={true}>Winners</TableColumn>
             <TableColumn heading={true}>Entries</TableColumn>
             <TableColumn heading={true}>Account</TableColumn>
-            <TableColumn heading={true}>Mailing List</TableColumn>
             <TableColumn heading={true}>Download QR Code</TableColumn>
             </thead>
                 <tbody className="divide-y divide-gray-200 bg-white">
@@ -39,7 +38,6 @@ export default function Page() {
                     <TableColumn><TableLink href={`/admin/contests/${c.id}/winners`}>Winners</TableLink></TableColumn>
                     <TableColumn><TableLink href={`/admin/contests/${c.id}/entries`}>Entries</TableLink></TableColumn>
                     <TableColumn>{c.account.name}</TableColumn>
-                    <TableColumn>{c.mailingList?.providerList.name}</TableColumn>
                     <TableColumn><div className={"flex items-center gap-x-2"}>
                         <QrCode downloadLinkText={'Download'}
                                          showLinkOnly={true}

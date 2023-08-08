@@ -1,12 +1,11 @@
-import {useGetAccountsQuery, useGetGamesQuery, useGetMailingListsQuery} from "../store/apiSlice";
+import {useGetGamesQuery} from "../store/apiSlice";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import Button from "./forms/button";
 import * as React from "react";
-import {SelectInput} from "./forms/select-input";
-import {MailingList} from "../models/models";
-import Contest from "./contest";
 import {useState} from "react";
+import {SelectInput} from "./forms/select-input";
+import Contest from "./contest";
 
 type ContestFormFieldsProps = {
     initialValues: ContestValues
@@ -20,7 +19,6 @@ export type ContestValues = {
     description: string
     prizeDescription: string
     accountId: string
-    mailingListId: string
     winProbability: number
     gameId: string
     subscribedLostText: string
@@ -30,8 +28,6 @@ export type ContestValues = {
 }
 
 export default function ContestFormFields(formProps: ContestFormFieldsProps) {
-    const {data: accounts} = useGetAccountsQuery()
-    const {data: mailingLists} = useGetMailingListsQuery()
     const {data: games} = useGetGamesQuery()
     const [previewValues, setPreviewValues] = useState<ContestValues>(formProps.initialValues)
 
@@ -39,7 +35,7 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
         setPreviewValues(values)
     }
 
-    if (!accounts || !mailingLists || !games) return <div>Loading...</div>
+    if (!games) return <div>Loading...</div>
     return <div  className={"flex flex-row gap-x-6"}>
             <div className={"flex flex-col w-1/2"}>
                 <Formik enableReinitialize={true} initialValues={formProps.initialValues}
@@ -47,11 +43,6 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                     <Form className={"flex flex-col gap-y-6"}>
                 <TextInput label={"Name"} name={"name"}/>
                 <TextInput textarea={true} label={"Description"} name={"description"}/>
-                        {!previewValues.id && <SelectInput defaultDisplay={"Select an Account"} defaultDisplayValue={''} label="Account"
-                             name="accountId" options={accounts} optionValueField={"id"} optionDisplayField={"name"}/>}
-                        {!previewValues.id && <SelectInput defaultDisplay={"Select a Mailing List"} defaultDisplayValue={''} label="Mailing List"
-                             name="mailingListId" options={mailingLists} optionValueField={"id"}
-                             optionDisplayField={(m: MailingList) => m.providerList.name}/>}
                         {!previewValues.id && <SelectInput defaultDisplay={"Select a Game"} defaultDisplayValue={''} label="Game" name="gameId"
                              options={games} optionValueField={"id"} optionDisplayField={"name"}/>}
                         <TextInput label={"Win Probability (%)"} name={"winProbability"}/>

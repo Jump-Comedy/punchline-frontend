@@ -8,9 +8,11 @@ import {useGetContestQuery, useUpdateContestMutation} from "../../../../../../st
 import {ContestTabs} from "../../../../../../components/contest-tabs";
 import Link from "next/link";
 import * as React from "react";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../../../store/account-slice";
 
 export default function Page({params}: any) {
-
+    const account = useSelector(selectAccount)
     const dispatch = useAppDispatch()
 
     const [updateContest] = useUpdateContestMutation()
@@ -26,7 +28,7 @@ export default function Page({params}: any) {
             scrollToTop()
         }
     }
-    if (!contest) return <div>Loading...</div>
+    if (!contest || !account) return <div>Loading...</div>
     return <div>
         <ContestTabs activeId={"edit"} contestId={params.contestId}/>
         <div className="text-sm breadcrumbs">
@@ -37,10 +39,9 @@ export default function Page({params}: any) {
         </div>
         <PageName title={"Edit Contest"}/><ContestFormFields initialValues={ {
         id: contest.id,
-        accountId: contest.account.id,
+        accountId: account.id,
         name: contest.name,
         gameId: contest.contestGames[0].game.id,
-        mailingListId: contest.mailingList.id,
         winProbability: contest.winProbability,
         prizeDescription: contest.prizeDescription,
         description: contest.description,
