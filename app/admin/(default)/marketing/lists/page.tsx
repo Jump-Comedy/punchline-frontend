@@ -1,9 +1,5 @@
 "use client"
-import {
-    useCreateMailingListMutation,
-    useGetAccountsQuery,
-    useGetMailingListsQuery
-} from "../../../../../store/apiSlice";
+import {useCreateMailingListMutation, useGetAccountsQuery} from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
@@ -21,13 +17,13 @@ import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import Link from "next/link";
 import TableLink from "../../../../../components/tables/table-link";
-import {ROLE_ADMIN, useAdminUser} from "../../../../../hooks/admin-user";
+import useMailingLists from "../../../../../hooks/mailing-lists";
 
 const listUrl = (slug: string) => {
     return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
 }
 export default function Page() {
-    const {data: mailingLists, refetch: refetchMailingLists} = useGetMailingListsQuery()
+    const {mailingLists, refetch} = useMailingLists()
     const [createMailingList] = useCreateMailingListMutation()
     const [showNewListModal, setShowNewListModal] = useState(false)
     const {data: accounts} = useGetAccountsQuery()
@@ -51,7 +47,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {mailingLists.map(c => <tr key={c.id}>
                 <TableColumn><Link target={"_blank"} href={listUrl(c.slug)}>{listUrl(c.slug)}</Link></TableColumn>
-                <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>99</TableLink></TableColumn>
+                <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>{c.subscriberCount}</TableLink></TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/import`}>Import</TableLink></TableColumn>
@@ -66,7 +62,7 @@ export default function Page() {
                 await createMailingList(values).unwrap()
                 setShowNewListModal(false)
                 toast.success("List created successfully", toastOptions)
-                refetchMailingLists()
+                refetch()
             } catch (e: any) {
                 toast.warning("Could not create list", toastOptions)
             }

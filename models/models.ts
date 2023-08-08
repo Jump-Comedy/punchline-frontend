@@ -281,7 +281,7 @@ export type MailingList = {
     id: string
     account: Account
     created_at: Date
-    subscriber_count: string
+    subscriberCount: string
     slug: string
 
 }

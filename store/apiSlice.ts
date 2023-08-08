@@ -689,8 +689,12 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        getMailingLists: builder.query<MailingList[], void>({
-            query: () => ( `/admin/mailing-list/api/lists`)
+        getMailingLists: builder.mutation<MailingList[], string>({
+            query: (accountId) => ({
+                url: `/admin/mailing-list/api/lists/account`,
+                method: 'POST',
+                body: {accountId}
+            })
         }),
         createMailingList: builder.mutation<MailingList, {name: string, accountId: string}>({
             query: (payload) => ({
@@ -975,7 +979,7 @@ export const {
     useLazyGetCampaignQuery,
     useCreateCampaignMutation,
     useCreateMailingListMutation,
-    useGetMailingListsQuery,
+    useGetMailingListsMutation,
     useGetCampaignsQuery,
     useGetCustomerReviewsQuery,
     useGetProductQuery,

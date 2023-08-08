@@ -3,16 +3,17 @@ import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
-import {useGetCampaignsQuery, useGetMailingListsQuery} from "../../../../../store/apiSlice";
+import {useGetCampaignsQuery} from "../../../../../store/apiSlice";
 import {formatDate} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableLink from "../../../../../components/tables/table-link";
 import {Message} from "../../../../../components/message";
 import Link from "next/link";
+import useMailingLists from "../../../../../hooks/mailing-lists";
 
 export default function Page() {
-    const {data: mailingLists} = useGetMailingListsQuery()
+    const {mailingLists} = useMailingLists()
     const {data: campaigns} = useGetCampaignsQuery()
     return <>
         <MarketingTabs activeId={"campaigns"}/>
