@@ -31,11 +31,11 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {campaigns.items.map(c => <tr key={c.id}>
                         <TableColumn>
-                            <TableLink href={ c.providerCampaign ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
+                            <TableLink href={ c.status === 'sent' ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
                         </TableColumn>
-                        <TableColumn>{c.providerCampaign?.status}</TableColumn>
+                        <TableColumn>{c.status}</TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
-                        <TableColumn>{c.providerCampaign ? `${c.providerCampaign.views}/${c.providerCampaign.clicks}/${c.providerCampaign.bounces}` : ''}</TableColumn>
+                        <TableColumn>soon</TableColumn>
                 </tr> )}
             </tbody>
         </TableWrapper>}

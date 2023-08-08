@@ -280,36 +280,19 @@ export type Review = {
 export type MailingList = {
     id: string
     account: Account
-    providerList: ListMonkList
     created_at: Date
     subscriber_count: string
     slug: string
 
 }
-export type ListMonkCampaign = {
-    id: number
-    created_at: Date
-    updated_at: Date
-    views: number
-    clicks: number
-    bounces: number
-    status: string
-    lists: ListMonkList[]
-}
-
-export type ListMonkList = {
-    id: number
-    name: string
-    subscriber_count: number
-}
 
 export type Campaign = {
     name: string
-    providerCampaign: ListMonkCampaign
     id: string
     account: Account
     created_at: Date
     template?: Template
+    status: string
     body: string
     subject: string
     editorContent: string

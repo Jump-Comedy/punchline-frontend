@@ -30,9 +30,6 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
         <div className={"font-bold uppercase"}>Subject</div>
         <div>{campaign.subject}</div>
 
-        <div className={"font-bold uppercase"}>Recipients</div>
-        <div>{campaign.mailingList.providerList.name}</div>
-
         <div className={"font-bold uppercase"}>Filters</div>
         <div>
             {atLeastOneFilterExists(campaign.subscriberFilters) ?

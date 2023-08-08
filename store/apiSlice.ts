@@ -914,12 +914,21 @@ export const apiSlice = createApi({
                 formData: true
             }),
         }),
+        unsubscribe: builder.mutation({
+            query: (payload) => ({
+                url: `/store/mailing-list/unsubscribe`,
+                method: "POST",
+                body: payload,
+                formData: true
+            }),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUnsubscribeMutation,
     useUpdateAccountSettingsMutation,
     useGetMailingListQuery,
     useLazyGetImagesQuery,
