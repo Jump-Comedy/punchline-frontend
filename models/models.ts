@@ -302,11 +302,21 @@ export type Campaign = {
     subscriberFilters: SubscriberFilter[]
 }
 
+export type Subscription = {
+    id: number
+    created_at: Date
+    unsubscribed_at: Date
+    subscriber: Subscriber
+}
+
 export type Subscriber = {
     id: number
     name: string
     email: string
     status: string
+    city: string
+    province: string
+    country: string
 }
 
 export type ApiError = {

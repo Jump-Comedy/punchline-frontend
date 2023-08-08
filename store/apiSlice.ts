@@ -29,7 +29,7 @@ import {
     ProductSaleNotificationSubscription,
     Province,
     Review,
-    Subscriber,
+    Subscription,
     Template,
     Ticket,
     TicketGroup,
@@ -722,7 +722,7 @@ export const apiSlice = createApi({
             transformResponse: (response: {data: BatchJob}) => response.data
         }),
 
-        getListSubscribers: builder.query<PaginatedList<Subscriber>, {listId: string} & PaginationInput>({
+        getListSubscribers: builder.query<PaginatedList<Subscription>, {listId: string} & PaginationInput>({
             query: (payload) => ( {url: `/admin/mailing-list/api/subscribers/list/${payload.listId}`, params: {offset: payload.offset, limit: payload.limit} }),
         }),
         createFeedback: builder.mutation<Feedback, Feedback>({

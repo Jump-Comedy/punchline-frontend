@@ -4,7 +4,7 @@ import TableActionHeader from "../../../../../../../components/tables/table-acti
 import TableWrapper from "../../../../../../../components/tables/table-wrapper";
 import {useState} from "react";
 import {PaginationInput, usePagination} from "../../../../../../../hooks/pagination";
-import {Subscriber} from "../../../../../../../models/models";
+import {Subscription} from "../../../../../../../models/models";
 import ReactPaginate from "react-paginate";
 import TableColumn from "../../../../../../../components/tables/table-column";
 import EmptyListState from "../../../../../../../components/empty-list-state";
@@ -14,7 +14,7 @@ import * as React from "react";
 
 export default function Page({params}: any) {
     const [getListSubscribers, status] = useLazyGetListSubscribersQuery()
-    const [subscribers, setSubscribers] = useState<Subscriber[]>()
+    const [subscribers, setSubscribers] = useState<Subscription[]>()
     const loadItems = async (input: PaginationInput) => {
         if (!params.listId) return;
         const result = await getListSubscribers( {...input, listId: params.listId as string} )
@@ -34,13 +34,17 @@ export default function Page({params}: any) {
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>Name</TableColumn>
                 <TableColumn heading={true}>Email</TableColumn>
-                <TableColumn heading={true}>Status</TableColumn>
+                <TableColumn heading={true}>City</TableColumn>
+                <TableColumn heading={true}>Province</TableColumn>
+                <TableColumn heading={true}>Country</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {subscribers.map(s => <tr key={s.id}>
-                <TableColumn>{s.name}</TableColumn>
-                <TableColumn>{s.email}</TableColumn>
-                <TableColumn>{s.status}</TableColumn>
+                <TableColumn>{s.subscriber.name}</TableColumn>
+                <TableColumn>{s.subscriber.email}</TableColumn>
+                <TableColumn>{s.subscriber.city}</TableColumn>
+                <TableColumn>{s.subscriber.province}</TableColumn>
+                <TableColumn>{s.subscriber.country}</TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>
