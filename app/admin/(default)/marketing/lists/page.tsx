@@ -31,17 +31,17 @@ export default function Page() {
     const [createMailingList] = useCreateMailingListMutation()
     const [showNewListModal, setShowNewListModal] = useState(false)
     const {data: accounts} = useGetAccountsQuery()
-    const {hasRole} = useAdminUser()
 
+    if (!mailingLists) return <div>Loading...</div>
     return <>
         <MarketingTabs activeId={"lists"}/>
         <PageName title={"Mailing Lists"}/>
 
-        <TableActionHeader title={"Mailing Lists"} description={"Mailing Lists you can send emails to."} onClick={() => setShowNewListModal(true)} linkText={"Create List"}/>
+        {mailingLists.length === 0 && <TableActionHeader title={"Mailing Lists"} description={"Mailing Lists you can send emails to."} onClick={() => setShowNewListModal(true)} linkText={"Create List"}/>}
         {mailingLists && mailingLists.length !== 0 && <TableWrapper>
             <thead className="bg-gray-50">
             <tr>
-                <TableColumn heading={true}>List Name</TableColumn>
+                <TableColumn heading={true}>URL</TableColumn>
                 <TableColumn heading={true}>Subscribers</TableColumn>
                 <TableColumn heading={true}>Account</TableColumn>
                 <TableColumn heading={true}>Created</TableColumn>
@@ -50,7 +50,7 @@ export default function Page() {
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {mailingLists.map(c => <tr key={c.id}>
-                <TableColumn>My List<br/><Link target={"_blank"} className={"text-gray-500 text-xs"} href={listUrl(c.slug)}>{listUrl(c.slug)}</Link></TableColumn>
+                <TableColumn><Link target={"_blank"} href={listUrl(c.slug)}>{listUrl(c.slug)}</Link></TableColumn>
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>99</TableLink></TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
