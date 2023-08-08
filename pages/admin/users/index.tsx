@@ -42,6 +42,7 @@ const Page: NextPageWithLayout = () => {
     const spoofUserHandler = async (userId: string) => {
         try {
             await spoofUser(userId).unwrap()
+            localStorage.removeItem("accountId")
             toast.success(`User spoofed`, toastOptions);
         } catch (e) {
             console.log(e)
@@ -52,6 +53,7 @@ const Page: NextPageWithLayout = () => {
     const deleteSpoofedUserHandler = async () => {
         try {
             await deleteSpoofedUser("none").unwrap()
+            localStorage.removeItem("accountId")
             toast.success(`Spoofed user removed`, toastOptions);
         } catch (e) {
             console.log(e)
