@@ -31,7 +31,7 @@ export function createViewCartPayload(cart: Cart) {
 }
 
 export function createAddToCartPayload(cart: Cart, variantId: string | undefined) {
-    if (!variantId) return {}
+    if (!variantId || !cart || !cart.items) return {}
     const lineItem = cart.items.find(i => i.variant.id === variantId)
     if (!lineItem) return {}
     return {
