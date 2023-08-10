@@ -18,6 +18,8 @@ import {Campaign, Template} from "../../../../../../models/models";
 import CampaignSteps from "../../../../../../components/campaign-steps";
 import {FaAngleDoubleRight} from "react-icons/fa";
 import HtmlBuilder from "../../../../../../components/html-builder";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../../../store/account-slice";
 
 
 export default function Page() {
@@ -27,6 +29,7 @@ export default function Page() {
     const [createCampaign] = useCreateCampaignMutation()
     const [updateCampaignEmailContent] = useUpdateCampaignEmailContentMutation()
     const [editor, setEditor] = useState()
+    const account = useSelector(selectAccount)
 
     const router = useRouter()
 
@@ -64,7 +67,7 @@ export default function Page() {
             // @ts-ignore
             editor.exportHtml(async (data: HtmlExport) => {
                 const {design, html} = data;
-                const result = await createCampaign({editorContent: JSON.stringify(design), body: html, subscriberFilters: []}).unwrap()
+                const result = await createCampaign({accountId: account?.id, editorContent: JSON.stringify(design), body: html, subscriberFilters: []}).unwrap()
                 router.push(`/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`)
             });
         } else {

@@ -6,6 +6,7 @@ import * as React from "react";
 import CampaignSteps from "../../../../../../../components/campaign-steps";
 import CampaignInfo from "../../../../../../../components/campaign-info";
 import AutoResizableIframe from "../../../../../../../components/auto-resizable-iframe";
+import FinishedCampaign from "../../../../../../../components/finished-campaign";
 
 export default function Page({params}: any) {
     const {data: campaign} = useGetCampaignQuery(params.campaignId)
@@ -22,16 +23,7 @@ export default function Page({params}: any) {
             </div>
         </div>
 
-        <div className={"flex max-h-full mt-4 items-start justify-center"}>
-            <div className={"grow text-center"}>
-                <FaCheckCircle className={"text-green-600 h-full w-52 h-52 m-auto"}/>
-                <div className={"text-xl p-4 font-bold"}>Campaign Successfully Sent</div>
-                <div><CampaignInfo campaign={campaign}/></div>
-            </div>
-            <div className={"grow"}>
-                <AutoResizableIframe srcDoc={campaign.body}/>
-            </div>
-        </div>
+        <FinishedCampaign campaign={campaign}/>
 
 
 

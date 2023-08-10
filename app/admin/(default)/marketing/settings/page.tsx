@@ -12,6 +12,9 @@ import {toast} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {uploadImage} from "../../../../../utils/validate-image";
 import {useMedusa} from "../../../../../hooks/medusa";
+import {useSelector} from "react-redux";
+import {selectAccount, setAccount} from "../../../../../store/account-slice";
+import {useAppDispatch} from "../../../../../store/store";
 
 export type BrandSettings = {
     id: string
@@ -21,21 +24,21 @@ export type BrandSettings = {
 }
 
 export default function Page() {
-    const {data: accounts, refetch} = useGetAccountsQuery()
+    const account = useSelector(selectAccount)
     const [initialValues, setInitialValues] = useState<BrandSettings>()
     const [updateAccountSettings] = useUpdateAccountSettingsMutation()
     const {medusa} = useMedusa()
-    const [render, setRender] = useState(0)
+    const dispatch = useAppDispatch()
 
     useEffect(() => {
-        if (!accounts || accounts.length === 0) return
+        if (!account) return
         setInitialValues({
-            id: accounts[0].id,
-            logoImage: accounts[0].logoImage,
-            fromEmailName: accounts[0].fromEmailName,
-            replyToEmail: accounts[0].replyToEmail
+            id: account.id,
+            logoImage: account.logoImage,
+            fromEmailName: account.fromEmailName,
+            replyToEmail: account.replyToEmail
         })
-    }, [accounts])
+    }, [account])
 
     if (!initialValues) return <div>Loading...</div>
     return <div>
@@ -47,9 +50,9 @@ export default function Page() {
                 if (result) {
                     values.logoImage = result
                 }
-                await updateAccountSettings(values).unwrap()
+                const account  = await updateAccountSettings(values).unwrap()
+                dispatch(setAccount(account))
                 toast.success("Settings updated", toastOptions)
-                refetch()
             } catch (e: any) {
                 toast.warning(e.data.error[0], toastOptions)
             }

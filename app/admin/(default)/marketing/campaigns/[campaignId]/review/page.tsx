@@ -11,36 +11,18 @@ import {useRouter} from "next/navigation";
 import CampaignInfo from "../../../../../../../components/campaign-info";
 import {Campaign} from "../../../../../../../models/models";
 import AutoResizableIframe from "../../../../../../../components/auto-resizable-iframe";
+import useCampaign from "../../../../../../../hooks/get-campaign";
+import usePublishCampaign from "../../../../../../../hooks/publish-campaign";
 
 export default function Page({params}: any) {
-    const [updateCampaignStatus] = useUpdateCampaignStatusMutation()
-    const [getCampaign] = useLazyGetCampaignQuery()
     const router = useRouter()
-    const [campaign, setCampaign] = useState<Campaign>()
+    const campaign = useCampaign(params.campaignId)
+    const publishCampaign = usePublishCampaign()
 
-    useEffect(() => {
-        const load = async () => {
-            try {
-                setCampaign(await getCampaign(params.campaignId).unwrap())
-            } catch (e: any) {
-                toast.warning("Could not load campaign ", toastOptions)
-            }
-        }
-        if (params.campaignId) {
-            load()
-        }
-    }, [])
-
-
-    const publishCampaign = async () => {
-        try {
-            await updateCampaignStatus({id: params.campaignId as string, status: 'running'}).unwrap()
-            router.push(`/admin/marketing/campaigns/${params.campaignId}/finished`)
-        } catch (e: any) {
-            toast.warning("Could not publish", toastOptions)
-        }
+    const publishCampaignHandler = async () => {
+        await publishCampaign(params.campaignId)
+        router.push(`/admin/marketing/campaigns/${params.campaignId}/finished`)
     }
-
 
     if (!campaign) return <div>Loading...</div>
     return <div className={"min-h-screen flex flex-col"}>
@@ -53,7 +35,7 @@ export default function Page({params}: any) {
                 <Link href={`/admin/marketing/campaigns/${campaign.id}`} className={"btn btn-ghost"}><FaAngleDoubleLeft/> Back</Link>
             </div>
             <div className={"flex grow place-content-end"}>
-                <button onClick={publishCampaign} className={"btn btn-primary"}>Publish</button>
+                <button onClick={publishCampaignHandler} className={"btn btn-primary"}>Publish</button>
             </div>
         </div>
         </div>

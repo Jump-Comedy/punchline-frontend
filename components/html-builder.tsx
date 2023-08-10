@@ -1,12 +1,13 @@
 "use client"
 import React, {useRef, useState} from "react";
-import EmailEditor from "react-email-editor";
+import EmailEditor, {UnlayerOptions} from "react-email-editor";
 import ImageUploader from "./image-uploader";
 
 type HtmlBuilderProps = {
     onReady: (editor: any) => void
+    options?: UnlayerOptions
 }
-export default function HtmlBuilder({onReady}: HtmlBuilderProps) {
+export default function HtmlBuilder({onReady, options}: HtmlBuilderProps) {
     const onSelectHandler = (done: any, url: string) => {
         return done({url})
     }
@@ -25,7 +26,7 @@ export default function HtmlBuilder({onReady}: HtmlBuilderProps) {
         onReady(emailEditorRef?.current)
     }
 
-    return <><EmailEditor ref={emailEditorRef} onReady={internalOnReady} />
+    return <><EmailEditor options={options} ref={emailEditorRef} onReady={internalOnReady} />
 
         { showImageUploader && <dialog id="my_modal_1" className={`modal ${showImageUploader ? 'modal-open' : ''}`}>
             <div className="modal-box">
