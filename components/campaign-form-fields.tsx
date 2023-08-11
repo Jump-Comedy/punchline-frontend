@@ -22,6 +22,7 @@ export type CampaignValues = {
     status?: string
     editorContent?: string
     subscriberFilters: SubscriberFilter[]
+    productId?: string
 }
 
 type CampaignFormFieldsProps = {
