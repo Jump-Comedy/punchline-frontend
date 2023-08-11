@@ -127,8 +127,8 @@ export default function Page() {
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
                     <TableColumn>
-                        <details className={`dropdown dropdown-end`}>
-                        <summary className="btn btn-ghost btn-sm m-1">More</summary>
+                        <div className={`dropdown dropdown-end`}>
+                        <label tabIndex={0} className="btn btn-ghost btn-sm m-1">More</label>
                             <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box">
                                 <li>
                                     <TableLink href={"#"} onClick={(e: any) => {
@@ -171,7 +171,7 @@ export default function Page() {
                                     <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
                                 </li>
                             </ul>
-                        </details>
+                        </div>
                     </TableColumn>
                 </tr>
                 ))}
