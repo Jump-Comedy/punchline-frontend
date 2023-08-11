@@ -90,6 +90,7 @@ export type Product = MedusaProduct & {
     gigSheetTemplates: Template[]
     paymentStrategy: string
     orderCount: number
+    campaigns: Campaign[]
 }
 export type VariantParticipant = {
     id: string
@@ -300,6 +301,7 @@ export type Campaign = {
     replyToEmail: string
     mailingList: MailingList
     subscriberFilters: SubscriberFilter[]
+    product?: Product
 }
 
 export type Subscription = {
