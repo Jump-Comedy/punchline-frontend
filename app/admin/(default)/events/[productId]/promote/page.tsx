@@ -17,6 +17,9 @@ import {toastOptions} from "../../../../../../utils/toast-options";
 import {useRouter, useSearchParams} from "next/navigation";
 import PromoteEventsHeader from "../../../../../../components/promote-event-header";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
+import CampaignSteps from "../../../../../../components/campaign-steps";
+import Link from "next/link";
+import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -87,7 +90,17 @@ export default function Page({params}: any) {
     return <div>
         <ToastContainer/>
         <PromoteEventsHeader product={product}/>
-        <button onClick={() => next()}>Save</button>
+        <CampaignSteps step={2} skipDesignSelect={true}/>
+        <div className={"flex gap-4 my-1 p-2 bg-gray-100 rounded-xl"}>
+            <div className={"grow flex gap-x-4"}>
+                <div className={"grow"}>
+                    <Link href={`/admin/events`} className={"btn btn-primary"}><FaAngleDoubleLeft/> Back</Link>
+                </div>
+                <div className={"flex grow place-content-end"}>
+                    <button onClick={() => next()} type={"button"} className={"btn btn-primary"}>Next <FaAngleDoubleRight/></button>
+                </div>
+            </div>
+        </div>
                 <HtmlBuilder options={ {
                     designTags: {
                         thumbnail: product.thumbnail as string,
