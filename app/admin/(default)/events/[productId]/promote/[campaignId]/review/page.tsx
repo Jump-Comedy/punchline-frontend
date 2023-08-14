@@ -1,6 +1,4 @@
 "use client"
-import CampaignInfo from "../../../../../../../../components/campaign-info";
-import AutoResizableIframe from "../../../../../../../../components/auto-resizable-iframe";
 import * as React from "react";
 import useCampaign from "../../../../../../../../hooks/get-campaign";
 import usePublishCampaign from "../../../../../../../../hooks/publish-campaign";
@@ -9,7 +7,8 @@ import PromoteEventsHeader from "../../../../../../../../components/promote-even
 import {useGetProductQuery} from "../../../../../../../../store/apiSlice";
 import CampaignSteps from "../../../../../../../../components/campaign-steps";
 import Link from "next/link";
-import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
+import {FaAngleDoubleLeft} from "react-icons/fa";
+import CampaignReview from "../../../../../../../../components/campaign-review";
 
 export default function Page({params}: any) {
     const campaign = useCampaign(params.campaignId)
@@ -36,12 +35,5 @@ export default function Page({params}: any) {
                 </div>
             </div>
         </div>
-        <div className={"bg-gray-100 p-10 rounded-xl bordered mt-4"}>
-        <div className={"flex gap-x-4 items-start"}>
-            <div className="grow"><CampaignInfo campaign={campaign}/></div>
-            <div className={"grow"}>
-                <AutoResizableIframe srcDoc={campaign.body}/>
-            </div>
-        </div>
-    </div></>
+        <CampaignReview campaign={campaign}/></>
 }

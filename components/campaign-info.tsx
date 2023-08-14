@@ -34,29 +34,32 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
     function isSendMultipleTimes() {
         return isSendStrategy(SendStrategy.SEND_MULTIPLE_TIMES, campaign)
     }
-    return <div className={"grid grid-cols-2 gap-4 text-left max-w-md bg-gray-50 p-6 m-auto rounded-xl"}>
-        <div className={"font-bold uppercase"}>Reply To Email</div>
-        <div>{campaign.replyToEmail}</div>
+    return <div className={"flex flex-col gap-y-4"}>
+        <div className={"text-lg font-bold"}>
+            Details
+        </div>
+        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Reply To Email</div>
+            <div className={"text-lg font-semibold"}>{campaign.replyToEmail}</div></div>
 
-        <div className={"font-bold uppercase"}>From Name</div>
-        <div>{campaign.fromEmailName}</div>
+        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>From Name</div>
+            <div className={"text-lg font-semibold"}>{campaign.fromEmailName}</div></div>
 
-        <div className={"font-bold uppercase"}>Subject</div>
-        <div>{campaign.subject}</div>
+        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Subject</div>
+            <div className={"text-lg font-semibold"}>{campaign.subject}</div></div>
 
-        <div className={"font-bold uppercase"}>Schedule</div>
+        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Schedule</div>
         <div>
-            {isSendOnceNow() && "Send Now"}
-            {isSendOnceLater() && <div>Send at <span className={"badge"}>{formatDate(fromDateStoredToDate(campaign.schedule.dates[0]).toString())}</span></div>}
+            {isSendOnceNow() && <span className={"text-lg font-semibold"}>Send Now</span>}
+            {isSendOnceLater() && <div>Send at <span  className={"text-lg font-semibold"}>{formatDate(fromDateStoredToDate(campaign.schedule.dates[0]).toString())}</span></div>}
             {isSendMultipleTimes() && <div>Send at
-                {campaign.schedule.dates.map(d => <div key={d} className={"badge mx-1"}>
+                {campaign.schedule.dates.map(d => <div key={d} className={"text-lg  font-semibold mr-2 "}>
                     {formatDate(fromDateStoredToDate(d).toString())}
                 </div>)}
             </div>}
-        </div>
+        </div></div>
 
 
-        <div className={"font-bold uppercase"}>Filters</div>
+        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Filters</div>
         <div>
             {atLeastOneFilterExists(campaign.subscriberFilters) ?
                 <div>
@@ -64,11 +67,11 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
                     {
                         (s.includeEmptyField || filterOptionsExist(campaign.subscriberFilters, s.name)) &&
                         <div>
-                            {s.options.filter(o => o.value !== '').map(o => <div key={o.name} className={"badge badge-primary m-1"}>{o.name}</div>)}
-                            {s.includeEmptyField &&  <div className={'badge badge-primary m-1'}>Subs with no {s.name} field</div>}
+                            {s.options.filter(o => o.value !== '').map(o => <span key={o.name} className={" text-lg font-semibold mr-2"}>{o.name}</span>)}
+                            {s.includeEmptyField &&  <span className={' text-lg font-semibold mr-2'}>Subs with no {s.name} field</span>}
                         </div>
                     }
                 </div>)}
                 </div> : <div className={"badge badge-primary"}>Send to Everyone</div>}
-        </div></div>
+        </div></div></div>
 }

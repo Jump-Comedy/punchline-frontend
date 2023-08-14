@@ -1,16 +1,14 @@
 "use client"
-import {useLazyGetCampaignQuery, useUpdateCampaignMutation} from "../../../../../../store/apiSlice";
+import {useUpdateCampaignMutation} from "../../../../../../store/apiSlice";
 import {toast, ToastContainer} from "react-toastify";
 import CampaignFormFields, {CampaignValues} from "../../../../../../components/campaign-form-fields";
 import * as React from "react";
-import {useEffect, useState} from "react";
 import CampaignSteps from "../../../../../../components/campaign-steps";
-import {Campaign, SubscriberFilter} from "../../../../../../models/models";
 import {toastOptions} from "../../../../../../utils/toast-options";
 import useCampaignInitialValues from "../../../../../../hooks/campaign-initial-values";
 import {Form, Formik} from "formik";
 import Link from "next/link";
-import {FaAngleDoubleLeft} from "react-icons/fa";
+import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
 import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../store/account-slice";
@@ -48,11 +46,11 @@ export default function Page({params}: any) {
             <div className={"flex gap-4 my-1 p-2 bg-gray-200 rounded-xl"}>
                 <div className={"grow flex gap-x-4"}>
                     <div className={"grow"}>
-                        <Link href={`/admin/marketing/campaigns/email-builder?campaignId=${initialValues.id}`} className={"btn btn-ghost"}><FaAngleDoubleLeft/> Back</Link>
+                        <Link href={`/admin/marketing/campaigns/email-builder?campaignId=${initialValues.id}`} className={"btn btn-primary"}><FaAngleDoubleLeft/> Back</Link>
                     </div>
                     <div className={"flex grow place-content-end"}>
                         <button onClick={() => saveChanges(props.values, 'exit')} type={"button"} className={"btn btn-ghost"}>Save Changes & Send Later</button>
-                        <button onClick={() => saveChanges(props.values, 'next')} type={"button"} className={"btn btn-primary"}>Save Changes & Review Email</button>
+                        <button onClick={() => saveChanges(props.values, 'next')} type={"button"} className={"btn btn-primary"}>Save Changes & Review Email <FaAngleDoubleRight/></button>
                     </div>
                 </div>
             </div>
