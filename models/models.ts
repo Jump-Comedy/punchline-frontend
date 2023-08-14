@@ -292,6 +292,7 @@ export type Campaign = {
     id: string
     account: Account
     created_at: Date
+    updated_at: Date
     template?: Template
     status: string
     body: string

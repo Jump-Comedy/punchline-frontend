@@ -222,20 +222,40 @@ export default function Page() {
 
 
         <dialog className={`modal ${showCampaignsModal ? 'modal-open' : ''}`}>
-            <form method="dialog" className="modal-box">
-                <h3 className="font-bold text-lg">Select Campaign</h3>
-                <p className="py-4">Select a campaign to manage.</p>
-                <ul>
-                    {product && product.campaigns.map(c => <li key={c.id}>
-                        <Link href={getCampaignLink(product?.id, c.id, c.status)}>Created on {formatDate(c.created_at)} with status: {c.status ? c.status : 'draft'}</Link>
-                    </li>)}
-                </ul>
-
-                <div className="modal-action">
-                    <button className="btn">Close</button>
-                    <Link href={`/admin/events/${product?.id}/promote`} className="btn btn-primary">Create New</Link>
+            <div className="modal-box w-full max-w-xl">
+                <div className={"flex items-center"}>
+                    <p className="py-4 grow">Select a campaign to manage.</p>
+                    <div className={"grow flex gap-x-4"}>
+                        <button onClick={() => setShowCampaignsModal(false)} className="btn btn-sm">Close</button>
+                        <Link href={`/admin/events/${product?.id}/promote`} className="btn-sm btn btn-primary">Create New</Link>
+                    </div>
                 </div>
-            </form>
+                <TableWrapper>
+                    <thead className="bg-gray-50">
+                        <TableColumn heading={true}>Created</TableColumn>
+                        <TableColumn heading={true}>Updated</TableColumn>
+                        <TableColumn heading={true}>Status</TableColumn>
+                        <TableColumn heading={true}>View</TableColumn>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200 bg-white">
+
+                    {product && product.campaigns.map(c => <tr key={c.id}>
+                        <TableColumn>
+                            {formatDate(c.created_at)}
+                        </TableColumn>
+                        <TableColumn>
+                            {formatDate(c.updated_at)}
+                        </TableColumn>
+                        <TableColumn>
+                            {c.status ? c.status : 'draft'}
+                        </TableColumn>
+                        <TableColumn>
+                            <TableLink href={getCampaignLink(product?.id, c.id, c.status)}>View</TableLink>
+                        </TableColumn>
+                    </tr>)}
+                    </tbody>
+                </TableWrapper>
+            </div>
         </dialog>
     </>
 }
