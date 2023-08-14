@@ -2,6 +2,7 @@
 import {
     useCloneEventMutation,
     useDeleteProductMutation,
+    useLazyGetProductQuery,
     useLazyGetProductsToManageQuery
 } from "../../../../store/apiSlice";
 import {useAppDispatch} from "../../../../store/store";
@@ -24,14 +25,34 @@ import {getCondensedShowtimes} from "../../../../components/variant-info";
 import {makeSlugUrl} from "../../../../utils/slug";
 import {selectAccount} from "../../../../store/account-slice";
 import {useSelector} from "react-redux";
+import {formatDate} from "../../../../utils/date";
+import Link from "next/link";
+import {useRouter} from "next/navigation";
+
+
+function getCampaignLink(productId: string, campaignId: string, status: string) {
+    if (!status) {
+        return `/admin/events/${productId}/promote?campaignId=${campaignId}`
+    } else if (status === 'scheduled') {
+        return `/admin/events/${productId}/promote/${campaignId}`
+    } else if (status === 'sent') {
+        return `/admin/events/${productId}/promote/${campaignId}/finished`
+    } else {
+        return ''
+    }
+}
 
 export default function Page() {
 
+    const [getProduct] =  useLazyGetProductQuery()
     const [getProducts] = useLazyGetProductsToManageQuery()
     const [products, setProducts] = useState<Product[]>()
     const [render, setRender] = useState(0)
     const dispatch = useAppDispatch()
     const account = useSelector(selectAccount)
+    const [product, setProduct] = useState<Product>()
+    const [showCampaignsModal, setShowCampaignsModal] = useState(false)
+    const router = useRouter()
 
     const loadItems = useCallback(async (input: PaginationInput) => {
         if (!account) return
@@ -65,6 +86,21 @@ export default function Page() {
         } catch (e: any) {
             dispatch(addError(e.data.error))
             window.scrollTo(0, 0)
+        }
+    }
+
+    const promoteHandler = async (e: any, productId: string) => {
+        e.preventDefault()
+        try {
+            const product = await getProduct(productId).unwrap()
+            if (product.campaigns.length > 0) {
+                setProduct(product)
+                setShowCampaignsModal(true)
+            } else {
+                router.push(`/admin/events/${productId}/promote`)
+            }
+        } catch (e: any) {
+            dispatch(addError(e.data.error))
         }
     }
 
@@ -156,6 +192,9 @@ export default function Page() {
                                     <TableLink href={`/admin/events/${p.id}/gig-sheets?${p.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`}>Gig Sheets</TableLink>
                                 </li>}
                                 <li>
+                                    <TableLink onClick={(e: any) => promoteHandler(e, p.id)} href={`#`}>Promote</TableLink>
+                                </li>
+                                <li>
                                     <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>
                                 </li>
                                 <li>
@@ -183,5 +222,22 @@ export default function Page() {
             pageCount={pageCount}
         /></> : <EmptyListState list={products} message={"No events found."}/>}
 
+
+        <dialog className={`modal ${showCampaignsModal ? 'modal-open' : ''}`}>
+            <form method="dialog" className="modal-box">
+                <h3 className="font-bold text-lg">Select Campaign</h3>
+                <p className="py-4">Select a campaign to manage.</p>
+                <ul>
+                    {product && product.campaigns.map(c => <li key={c.id}>
+                        <Link href={getCampaignLink(product?.id, c.id, c.status)}>Created on {formatDate(c.created_at)} with status: {c.status ? c.status : 'draft'}</Link>
+                    </li>)}
+                </ul>
+
+                <div className="modal-action">
+                    <button className="btn">Close</button>
+                    <Link href={`/admin/events/${product?.id}/promote`} className="btn btn-primary">Create New</Link>
+                </div>
+            </form>
+        </dialog>
     </>
 }

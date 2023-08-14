@@ -14,7 +14,7 @@ import {
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../utils/toast-options";
 import TemplateFormFields2, {TemplateValues} from "../../../../../../components/template-form-fields2";
-import {Campaign, Template} from "../../../../../../models/models";
+import {Campaign, SendStrategy, Template} from "../../../../../../models/models";
 import CampaignSteps from "../../../../../../components/campaign-steps";
 import {FaAngleDoubleRight} from "react-icons/fa";
 import HtmlBuilder from "../../../../../../components/html-builder";
@@ -67,7 +67,10 @@ export default function Page() {
             // @ts-ignore
             editor.exportHtml(async (data: HtmlExport) => {
                 const {design, html} = data;
-                const result = await createCampaign({accountId: account?.id, editorContent: JSON.stringify(design), body: html, subscriberFilters: []}).unwrap()
+                const result = await createCampaign({accountId: account?.id, editorContent: JSON.stringify(design), body: html, subscriberFilters: [], schedule: {
+                    sendStrategy: SendStrategy.SEND_ONCE_NOW,
+                        dates: []
+                    }}).unwrap()
                 router.push(`/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`)
             });
         } else {

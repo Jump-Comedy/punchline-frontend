@@ -302,6 +302,8 @@ export type Campaign = {
     mailingList: MailingList
     subscriberFilters: SubscriberFilter[]
     product?: Product
+    scheduledAt?: Date
+    schedule: CampaignSchedule
 }
 
 export type Subscription = {
@@ -433,6 +435,17 @@ export type SubscriberFilter = {
     label: string
     options: SubscriberFilterOption[]
     includeEmptyField: boolean
+}
+
+export enum SendStrategy {
+    SEND_ONCE_NOW,
+    SEND_ONCE_LATER,
+    SEND_MULTIPLE_TIMES
+}
+
+export type CampaignSchedule = {
+    sendStrategy: SendStrategy
+    dates: string[]
 }
 
 export type SubscriberFilterOption = {
