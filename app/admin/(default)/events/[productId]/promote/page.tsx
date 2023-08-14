@@ -22,6 +22,7 @@ import Link from "next/link";
 import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
 import {getVenueAddress} from "../../../../../../utils/venue";
 import {makeSlugUrl} from "../../../../../../utils/slug";
+import {getCondensedShowtimes} from "../../../../../../components/variant-info";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -114,8 +115,10 @@ export default function Page({params}: any) {
                         description: product.description as string,
                         venueName: product.venueArrangement.venue.name,
                         venueAddress: getVenueAddress(product.venueArrangement.venue),
-                        permalink: `${makeSlugUrl(`e/${product.handle}`)}`
-                    }
+                        permalink: `${makeSlugUrl(`e/${product.handle}`)}`,
+                        showtime: getCondensedShowtimes(product)
+                    },
+                    designTagsConfig: {delimiter: ["<<<<<", ">>>>>"]}
                 }  } onReady={onReady}/>
     </div>
 
