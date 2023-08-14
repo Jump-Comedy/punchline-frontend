@@ -215,6 +215,11 @@ export type Account = {
     logoImage: string
     replyToEmail: string
     fromEmailName: string
+    instagramUrl: string
+    facebookUrl: string
+    twitterUrl: string
+    brandColor1: string
+    brandColor2: string
 }
 
 export enum FormModes {

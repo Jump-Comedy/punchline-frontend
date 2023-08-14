@@ -7,7 +7,7 @@ import {useEffect, useState} from "react";
 import {TextInput} from "../../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import Image from "next/image";
-import {useGetAccountsQuery, useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
+import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {uploadImage} from "../../../../../utils/validate-image";
@@ -15,12 +15,18 @@ import {useMedusa} from "../../../../../hooks/medusa";
 import {useSelector} from "react-redux";
 import {selectAccount, setAccount} from "../../../../../store/account-slice";
 import {useAppDispatch} from "../../../../../store/store";
+import ColorPicker from "../../../../../components/forms/color-picker";
 
 export type BrandSettings = {
     id: string
     logoImage: string
     replyToEmail: string
     fromEmailName: string
+    instagramUrl: string
+    facebookUrl: string
+    twitterUrl: string
+    brandColor1: string
+    brandColor2: string
 }
 
 export default function Page() {
@@ -29,14 +35,18 @@ export default function Page() {
     const [updateAccountSettings] = useUpdateAccountSettingsMutation()
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
-
     useEffect(() => {
         if (!account) return
         setInitialValues({
             id: account.id,
             logoImage: account.logoImage,
             fromEmailName: account.fromEmailName,
-            replyToEmail: account.replyToEmail
+            replyToEmail: account.replyToEmail,
+            facebookUrl: account.facebookUrl,
+            instagramUrl: account.instagramUrl,
+            twitterUrl: account.twitterUrl,
+            brandColor1: account.brandColor1,
+            brandColor2: account.brandColor2
         })
     }, [account])
 
@@ -70,6 +80,11 @@ export default function Page() {
                     </div>
                     <TextInput label={"Default email that customer can reply to (you can change this for each email)"} name={"replyToEmail"}/>
                     <TextInput label={"Default sender name that shows up in Customer Inbox (you can change this for each email)"} name={"fromEmailName"}/>
+                    <TextInput label={"Instagram URL"} name={"instagramUrl"}/>
+                    <TextInput label={"Facebook URL"} name={"facebookUrl"}/>
+                    <TextInput label={"Twitter URL"} name={"twitterUrl"}/>
+                    <ColorPicker name={"brandColor1"} label={"Brand Color 1"} />
+                    <ColorPicker name={"brandColor2"} label={"Brand Color 2"} />
                     <div>
                         <button className={"btn btn-primary"}>Save Settings</button>
                     </div>

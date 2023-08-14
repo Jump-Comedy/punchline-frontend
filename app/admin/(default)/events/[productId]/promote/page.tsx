@@ -20,6 +20,8 @@ import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import CampaignSteps from "../../../../../../components/campaign-steps";
 import Link from "next/link";
 import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
+import {getVenueAddress} from "../../../../../../utils/venue";
+import {makeSlugUrl} from "../../../../../../utils/slug";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -103,8 +105,15 @@ export default function Page({params}: any) {
         </div>
                 <HtmlBuilder options={ {
                     designTags: {
+                        brandLogo: account?.logoImage ? account.logoImage : 'https://www.jumpcomedy.com/_next/image?url=https%3A%2F%2Fi.imgur.com%2FaQbAt4c.png&w=1080&q=75',
+                        brandColor1: account?.brandColor1 ? account.brandColor1 : '#ffffff',
+                        brandColor2: account?.brandColor2 ? account.brandColor2 : '#ffffff',
                         thumbnail: product.thumbnail as string,
-                        customer_name: 'arnold'
+                        title: product.title,
+                        description: product.description as string,
+                        venueName: product.venueArrangement.venue.name,
+                        venueAddress: getVenueAddress(product.venueArrangement.venue),
+                        permalink: `${makeSlugUrl(`e/${product.handle}`)}`
                     }
                 }  } onReady={onReady}/>
     </div>

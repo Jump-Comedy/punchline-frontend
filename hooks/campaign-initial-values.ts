@@ -4,22 +4,25 @@ import {toastOptions} from "../utils/toast-options";
 import {CampaignValues} from "../components/campaign-form-fields";
 import {useLazyGetCampaignQuery} from "../store/apiSlice";
 import {CampaignSchedule, SendStrategy} from "../models/models";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../store/account-slice";
 
 export default function useCampaignInitialValues(campaignId: string) {
     const [initialValues, setInitialValues] = useState<CampaignValues>()
     const [getCampaign] = useLazyGetCampaignQuery()
+    const account = useSelector(selectAccount)
 
     useEffect(() => {
+        if (!account) return
         const load = async () => {
             try {
                 const campaign = await getCampaign(campaignId).unwrap()
-                const sendLaterSchedule = getSendLaterSchedule(campaign.schedule)
                 setInitialValues({
                     id: campaign.id,
                     name: campaign.name,
                     subject: campaign.subject,
-                    fromEmailName: campaign.fromEmailName,
-                    replyToEmail: campaign.replyToEmail,
+                    fromEmailName: campaign.fromEmailName ? campaign.fromEmailName : account.fromEmailName,
+                    replyToEmail: campaign.replyToEmail ? campaign.replyToEmail : account.replyToEmail,
                     accountId: campaign.account?.id,
                     status: campaign.status,
                     body: campaign.body,
@@ -28,6 +31,7 @@ export default function useCampaignInitialValues(campaignId: string) {
                         sendStrategy: SendStrategy.SEND_ONCE_NOW,
                         dates: []
                     },
+
                 })
 
             } catch (e: any) {
@@ -35,7 +39,7 @@ export default function useCampaignInitialValues(campaignId: string) {
             }
         }
         load()
-    }, [])
+    }, [account])
 
     return initialValues
 }

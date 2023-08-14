@@ -40,7 +40,7 @@ export default function Page({params}: any) {
             <div className={"flex gap-4 my-1 p-2 bg-gray-100 rounded-xl"}>
                 <div className={"grow flex gap-x-4"}>
                     <div className={"grow"}>
-                        <Link href={`/admin/events/promote?campaignId=${params.campaignId}`} className={"btn btn-primary"}><FaAngleDoubleLeft/> Back</Link>
+                        <Link href={`/admin/events/${params.productId}/promote?campaignId=${params.campaignId}`} className={"btn btn-primary"}><FaAngleDoubleLeft/> Back</Link>
                     </div>
                     <div className={"flex grow place-content-end"}>
                         <button type={"submit"} className={"btn btn-primary"}>Next <FaAngleDoubleRight/></button>
