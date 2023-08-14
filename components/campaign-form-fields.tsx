@@ -106,8 +106,8 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                     )}
                     <TextInput label={"Campaign Name"} name={"name"}/>
                     <TextInput label={"Subject of Email Customer Sees"} name={"subject"}/>
-                    <TextInput label={"Email that customer can reply to"} name={"replyToEmail"}/>
-                    <TextInput label={"Name of Sender that shows up in Customer Inbox"} name={"fromEmailName"}/>
+                    <TextInput defaultValue={account.replyToEmail ? account.replyToEmail : ''} label={"Email that customer can reply to"} name={"replyToEmail"}/>
+                    <TextInput defaultValue={account.fromEmailName ? account.fromEmailName : ''} label={"Name of Sender that shows up in Customer Inbox"} name={"fromEmailName"}/>
 
                     <div className={"flex flex-col"}>
                         <RadioInput name={"sendStrategy"} value={SendStrategy.SEND_ONCE_NOW} label={"Send Once Now"}
