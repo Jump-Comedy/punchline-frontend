@@ -83,7 +83,9 @@ export default function Page({params}: any) {
 
     const loadTemplate = (template: Template) => {
         if (editor) {
-            editor.loadDesign(JSON.parse(template.editorContent))
+            const editorContent = JSON.parse(template.editorContent)
+            editorContent.body.values.backgroundColor = account?.brandColor1 ? account?.brandColor1 : '#fff';
+            editor.loadDesign(editorContent)
         }
     }
 
@@ -104,10 +106,9 @@ export default function Page({params}: any) {
             </div>
         </div>
                 <HtmlBuilder options={ {
+
                     designTags: {
                         brandLogo: account?.logoImage ? account.logoImage : 'https://www.jumpcomedy.com/_next/image?url=https%3A%2F%2Fi.imgur.com%2FaQbAt4c.png&w=1080&q=75',
-                        brandColor1: account?.brandColor1 ? account.brandColor1 : '#ffffff',
-                        brandColor2: account?.brandColor2 ? account.brandColor2 : '#ffffff',
                         thumbnail: product.thumbnail as string,
                         title: product.title,
                         description: product.description as string,
