@@ -12,6 +12,10 @@ import {Message} from "../../../../../components/message";
 import Link from "next/link";
 import useMailingLists from "../../../../../hooks/mailing-lists";
 
+function coerceNullToZero(value: number) {
+    if (!value) return 0
+    else return value
+}
 export default function Page() {
     const {mailingLists} = useMailingLists()
     const {data: campaigns} = useGetCampaignsQuery()
@@ -26,7 +30,7 @@ export default function Page() {
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Created</TableColumn>
-                    <TableColumn heading={true}>Views/Clicks/Bounces</TableColumn>
+                    <TableColumn heading={true}>Opens/Clicks/Bounces</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -36,7 +40,9 @@ export default function Page() {
                         </TableColumn>
                         <TableColumn>{c.status}</TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
-                        <TableColumn>soon</TableColumn>
+                        <TableColumn>
+                            {coerceNullToZero(c.opens)}/{coerceNullToZero(c.clicks)}/{coerceNullToZero(c.bounced)}
+                        </TableColumn>
                 </tr> )}
             </tbody>
         </TableWrapper>}

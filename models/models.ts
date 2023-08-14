@@ -310,6 +310,9 @@ export type Campaign = {
     product?: Product
     scheduledAt?: Date
     schedule: CampaignSchedule
+    clicks: number
+    opens: number
+    bounced: number
 }
 
 export type Subscription = {
