@@ -31,10 +31,8 @@ import {useRouter} from "next/navigation";
 
 
 function getCampaignLink(productId: string, campaignId: string, status: string) {
-    if (!status) {
+    if (!status || status === 'scheduled') {
         return `/admin/events/${productId}/promote?campaignId=${campaignId}`
-    } else if (status === 'scheduled') {
-        return `/admin/events/${productId}/promote/${campaignId}`
     } else if (status === 'sent') {
         return `/admin/events/${productId}/promote/${campaignId}/finished`
     } else {
