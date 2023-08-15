@@ -9,6 +9,7 @@ import CampaignSteps from "../../../../../../../../components/campaign-steps";
 import Link from "next/link";
 import {FaAngleDoubleLeft} from "react-icons/fa";
 import CampaignReview from "../../../../../../../../components/campaign-review";
+import SendTestEmail from "../../../../../../../../components/send-test-email";
 
 export default function Page({params}: any) {
     const campaign = useCampaign(params.campaignId)
@@ -30,7 +31,8 @@ export default function Page({params}: any) {
                 <div className={"grow"}>
                     <Link href={`/admin/events/${params.productId}/promote/${params.campaignId}`} className={"btn btn-primary"}><FaAngleDoubleLeft/> Back</Link>
                 </div>
-                <div className={"flex grow place-content-end"}>
+                <div className={"flex grow place-content-end gap-x-2"}>
+                    <SendTestEmail campaignId={campaign.id}/>
                     <button onClick={publishCampaignHandler} className={"btn btn-primary"}>Publish</button>
                 </div>
             </div>

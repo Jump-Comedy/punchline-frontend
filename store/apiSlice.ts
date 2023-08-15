@@ -915,7 +915,6 @@ export const apiSlice = createApi({
                 url: `/admin/c/accounts/${payload.id}/settings`,
                 method: "POST",
                 body: payload,
-                formData: true
             }),
         }),
         unsubscribe: builder.mutation({
@@ -923,7 +922,13 @@ export const apiSlice = createApi({
                 url: `/store/mailing-list/unsubscribe`,
                 method: "POST",
                 body: payload,
-                formData: true
+            }),
+        }),
+        sendTestEmail: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/mailing-list/campaigns/${payload.campaignId}/send-test-email`,
+                method: "POST",
+                body: {email: payload.email},
             }),
         }),
     })
@@ -932,6 +937,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSendTestEmailMutation,
     useUnsubscribeMutation,
     useUpdateAccountSettingsMutation,
     useGetMailingListQuery,
