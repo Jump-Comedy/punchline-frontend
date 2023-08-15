@@ -117,8 +117,7 @@ export default function Page({params}: any) {
                         venueAddress: getVenueAddress(product.venueArrangement.venue),
                         permalink: `${makeSlugUrl(`e/${product.handle}`)}`,
                         showtime: getCondensedShowtimes(product)
-                    },
-                    designTagsConfig: {delimiter: ["<<<<<", ">>>>>"]}
+                    }
                 }  } onReady={onReady}/>
     </div>
 
