@@ -1,7 +1,8 @@
 import {Sprite, Texture} from "pixi.js";
 import * as PIXI from "pixi.js";
-const availablePng = Texture.from('https://i.imgur.com/kCHY0kV.png')
-const occupiedPng = Texture.from('https://i.imgur.com/SvETeIl.png')
+let availablePng: Texture, occupiedPng: Texture
+//Texture.fromURL('https://i.imgur.com/kCHY0kV.png').then(value => availablePng = value) TODO: fix this
+//Texture.fromURL('https://i.imgur.com/SvETeIl.png').then(value => occupiedPng = value)
 export interface SeatProps {
     occupied: boolean
 }
