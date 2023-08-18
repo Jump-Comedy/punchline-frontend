@@ -25,6 +25,8 @@ import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../utils/toast-options";
 import Places from "../places";
 import {makeSlugUrl} from "../../utils/slug";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../store/account-slice";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -76,10 +78,10 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 }
 
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
+    const account = useSelector(selectAccount)
     const {data: currencies = []} = useGetCurrenciesQuery()
     const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
     const [getParticipants] = useLazyGetParticipantsQuery()
-    const {data: accounts = []} = useGetAccountsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
     const [participants, setParticipants] = useState<Participant[]>([])
     const [render, setRender] = useState(0)
@@ -110,14 +112,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         setLoadParticipants(p => p+1)
     }
 
-    const [accountId, setAccountId] = useState<string>("");
-
-    useEffect(() => {
-        if (accounts.length !== 0 && !initialValues.accountId) {
-            setAccountId(accounts[0]?.id)
-        }
-    }, [currencies, accountId, initialValues])
-
     useEffect(() => {
         if (!getParticipants) return
         const load = async () => {
@@ -134,6 +128,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const submitHandler = async (values: EventValues) => {
         try {
             setSubmitting(true)
+            values.accountId = account?.id as string
             await onSubmit(values)
             setSubmitting(false)
         } catch (e: any) {
@@ -141,7 +136,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             throw e
         }
     }
-
+    if (!account) return <div>Loading...</div>
     return <Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
             <ToastContainer/>
@@ -164,13 +159,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                                                                         name="productCategoryId" optionDisplayField="name"
                                                                                         optionValueField="id" defaultDisplay="Choose a Category"
                                                                                         options={productCategories}/>
-                    }
-
-                    {accounts && accounts.length > 1 &&
-                        <SelectInput label="Select an Account"
-                                     name="accountId" optionDisplayField="name"
-                                     optionValueField="id" defaultDisplay="Choose an Account"
-                                     options={accounts}/>
                     }
                     <div>
                         <div className={"block text-sm font-medium text-gray-700"}>Venue</div>
