@@ -1,34 +1,27 @@
+"use client"
 import {Sprite, Texture} from "pixi.js";
-import * as PIXI from "pixi.js";
-let availablePng: Texture, occupiedPng: Texture
-//Texture.fromURL('https://i.imgur.com/kCHY0kV.png').then(value => availablePng = value) TODO: fix this
-//Texture.fromURL('https://i.imgur.com/SvETeIl.png').then(value => occupiedPng = value)
-export interface SeatProps {
-    occupied: boolean
-}
+import {Serialized} from "./serialized";
+
 export class Seat extends Sprite {
 
-    props: SeatProps
+    static type: string = 'Seat'
 
-    constructor(props: SeatProps) {
-        super();
-        this.props = props
-        this.interactive = true
-        this.scale = {x: .15, y: .15}
-        this.texture = this.props.occupied ? occupiedPng : availablePng
-        this.on('click', this.toggleSeat)
+    static async createNonInteractiveSeat(): Promise<Seat> {
+        const seat = new Seat()
+        seat.scale = {x: .15, y: .15}
+        seat.texture = await Texture.fromURL('https://i.imgur.com/kCHY0kV.png') // occupied: https://i.imgur.com/SvETeIl.png
+        return seat
     }
 
-    private toggleSeat(e: PIXI.FederatedPointerEvent) {
-        this.props.occupied = !this.props.occupied;
-        (e.currentTarget as Sprite).texture = this.props.occupied ? occupiedPng : availablePng
-    }
-
-    toJson() {
+    toJson(): Serialized {
         return {
-            props: this.props,
+            type: Seat.type,
             x: this.x,
-            y: this.y
+            y: this.y,
+            scale: {
+                x: this.scale.x,
+                y: this.scale.y
+            }
         }
     }
 }
