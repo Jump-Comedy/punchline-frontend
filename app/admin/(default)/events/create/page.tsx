@@ -31,7 +31,8 @@ const initialValues: EventValues = {
     participantEmail: '',
     handle: null,
     orderCount: 0,
-    paymentStrategy: 'instant-payments'
+    paymentStrategy: 'instant-payments',
+    eligibleForContestGiveaway: false
 }
 
 const Page: NextPageWithLayout = () => {

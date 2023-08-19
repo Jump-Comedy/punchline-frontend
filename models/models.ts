@@ -91,6 +91,7 @@ export type Product = MedusaProduct & {
     paymentStrategy: string
     orderCount: number
     campaigns: Campaign[]
+    eligibleForContestGiveaway: boolean
 }
 export type VariantParticipant = {
     id: string
@@ -220,6 +221,7 @@ export type Account = {
     twitterUrl: string
     brandColor1: string
     brandColor2: string
+    tradableBitsAccountId: string
 }
 
 export enum FormModes {
