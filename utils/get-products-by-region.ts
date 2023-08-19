@@ -5,6 +5,9 @@ import {productsTransformer} from "../transformers/getProducts";
 import filterProductsByRegion from "../transformers/filter-products-by-region";
 
 export async function getProductsByRegion(slug: string): Promise<{ productsByRegion: ProductsByRegion[], slugEntity: ProductCategory | Participant | Venue }> {
+    if (!slug || slug === 'null') {
+        return { productsByRegion: [], slugEntity: {id: '', name: '', handle: '', created_at: new Date()} }
+    }
     const regionsData: { regions: Region[] } = await get('/store/regions')
     let products = await get(`/seo/slugs/${slug}/products`)
     const slugEntity = await get(`/seo/slugs/${slug}`);
