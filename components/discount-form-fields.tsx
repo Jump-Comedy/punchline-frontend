@@ -31,12 +31,13 @@ type DiscountFormFieldsProps = {
 }
 
 export const multiplyDiscountAmountsBy100 = (values: DiscountValues): DiscountValues => {
+    const newValues = {...values}
     if (values.rule.type === 'fixed') {
-        const newValues = {...values}
         newValues.rule.value = values.rule.value * 100
-        return newValues
+    } else {
+        newValues.rule.value = values.rule.value * 1
     }
-    return values
+    return newValues
 }
 
 
