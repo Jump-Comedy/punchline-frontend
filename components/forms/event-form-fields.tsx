@@ -4,7 +4,6 @@ import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {
-    useGetAccountsQuery,
     useGetCurrenciesQuery,
     useGetProductCategoriesForUserQuery,
     useInviteParticipantMutation,
@@ -27,6 +26,7 @@ import Places from "../places";
 import {makeSlugUrl} from "../../utils/slug";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../store/account-slice";
+import useSeatingCharts from "../../hooks/seating-charts";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -40,6 +40,7 @@ export type Show = {
     title: string
     price: number
     inventoryQuantity?: number
+    seatingChartId?: string
     variantId: string
     participants: Participant[]
     headliners: Participant[]
@@ -91,6 +92,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [newParticipantType, setNewParticipantType] = useState<string>()
     const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
     const [submitting, setSubmitting] = useState(false)
+    const seatingCharts = useSeatingCharts()
 
     const createParticipant = async (values: EventValues) => {
         let participant
@@ -218,8 +220,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 />
                             </div>
                         </div>}
+                        {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3"}>
+                            <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
+                        </div>}
                         <div className={"mb-3"}>
-                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner</div>
+                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner (optional)</div>
                             <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
                                 setNewParticipantType("headliner")
                                 setShowNewParticipantModal(true)
@@ -228,7 +233,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             }} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
                         </div>
                         <div className={"mb-3"}>
-                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics</div>
+                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics (optional)</div>
                             <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
                                 setNewParticipantType("comic")
                                 setShowNewParticipantModal(true)
