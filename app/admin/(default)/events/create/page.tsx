@@ -1,47 +1,47 @@
 "use client"
 import * as React from 'react';
-import {ReactElement, useEffect} from 'react';
-import {
-    useAddEventMutation,
-    useGetAccountsQuery,
-    useGetProductCategoriesForUserQuery
-} from "../../../../../store/apiSlice";
+import {useEffect, useState} from 'react';
+import {useAddEventMutation, useGetProductCategoriesForUserQuery} from "../../../../../store/apiSlice";
 import {useAppDispatch} from "../../../../../store/store";
 import {addError, addSuccess} from "../../../../../store/messages-slice";
 import {useMedusa} from "../../../../../hooks/medusa";
-import {NextPageWithLayout} from "../../../../../pages/_app";
-import AdminLayout from "../../../../../components/layout/admin-layout";
 import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../../components/forms/event-form-fields";
 import {useRouter} from "next/navigation";
 import Head from "next/head";
 import Link from "next/link";
 import {validateImage} from "../../../../../utils/validate-image";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../../store/account-slice";
 
 
-const initialValues: EventValues = {
-    currencyCode: 'cad',
-    title: '',
-    description: '',
-    shows: [{headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
-    thumbnail: 'https://i.imgur.com/Z4mnGwR.png',
-    status: "draft",
-    accountId: '',
-    productCategoryId: '',
-    participantName: '',
-    participantEmail: '',
-    handle: null,
-    orderCount: 0,
-    paymentStrategy: 'instant-payments',
-    eligibleForContestGiveaway: false
-}
-
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
-    const {data: accounts = []} = useGetAccountsQuery()
     const [addEvent] = useAddEventMutation();
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa();
     const router = useRouter()
+    const [initialValues, setInitialValues] = useState<EventValues>()
+    const account = useSelector(selectAccount)
+
+    useEffect(() => {
+        if (!account) return
+        setInitialValues({
+            currencyCode: 'cad',
+            title: '',
+            description: '',
+            shows: [{headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
+            thumbnail: 'https://i.imgur.com/Z4mnGwR.png',
+            status: "draft",
+            accountId: '',
+            productCategoryId: '',
+            participantName: '',
+            participantEmail: '',
+            handle: null,
+            orderCount: 0,
+            paymentStrategy: account.paymentStrategy ? account.paymentStrategy : 'instant-payments',
+            eligibleForContestGiveaway: false
+        })
+    }, [account])
 
     const createEvent = async (values: EventValues) => {
         try {
@@ -57,15 +57,14 @@ const Page: NextPageWithLayout = () => {
     }
 
     useEffect(() => {
-        if (accounts.length === 0 || productCategories.length === 0) {
+        if (productCategories.length === 0 || !initialValues) {
             return;
         }
-        initialValues.accountId = accounts[0].id
         initialValues.productCategoryId = productCategories[0].id
 
-    }, [productCategories, accounts])
+    }, [productCategories, initialValues])
 
-    if (accounts.length === 0 || productCategories.length === 0) return <div>Loading...</div>
+    if (productCategories.length === 0 || !initialValues) return <div>Loading...</div>
     return <>
         <Head>
             <title>Create Event</title>
@@ -77,14 +76,4 @@ const Page: NextPageWithLayout = () => {
             </ul>
         </div>
         <EventFormFields submitButtonText={"Create Event"} initialValues={initialValues} onSubmit={createEvent}/></>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Create Event"}>
-            {page}
-        </AdminLayout>
-    )
 }

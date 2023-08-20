@@ -27,7 +27,7 @@ import {makeSlugUrl} from "../../utils/slug";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../store/account-slice";
 import useSeatingCharts from "../../hooks/seating-charts";
-
+import {PAYMENT_STRATEGIES} from "../../utils/reference";
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
     initialValues: EventValues
@@ -151,7 +151,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                  disabled={initialValues.orderCount !== 0}
                                  name="paymentStrategy" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Select an option"
-                                 options={ [ {id: 'instant-payments', name: 'Every order is immediately paid out'}, {id: 'skip-destination-account', name: 'One-time payment at the end'}] }/>
+                                 options={ PAYMENT_STRATEGIES }/>
                         <div className="tooltip" data-tip="You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. This setting cannot be changed once the first order has been received.">
                             <div className={"text-xs text-gray-500 mb-3"}>What is this?</div>
                         </div>
