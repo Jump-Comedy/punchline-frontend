@@ -48,10 +48,6 @@ export default function Page({params}: any) {
             </tr>)}
             </tbody>
         </TableWrapper>
-        <ReactPaginate
-            onPageChange={handlePageChange}
-            pageRangeDisplayed={5}
-            pageCount={pageCount}
-        /></> : <EmptyListState list={subscribers} message={"No subscribers in this list."}/>}
+        </> : <EmptyListState list={subscribers} message={"No subscribers in this list."}/>}
     </>
 }
