@@ -1,23 +1,48 @@
 "use client"
 import {Stage} from '@pixi/react';
 import {Application} from '@pixi/app';
-import {useState} from "react";
+import {useEffect, useState} from "react";
+
+import {Form, Formik} from "formik";
+import {Container, DisplayObject} from "pixi.js";
 import {
     CreateSeatingBlockFromDimensionsInput,
     CreateSeatingBlockFromSavedStateInput,
     SeatingBlock
-} from "../../../seating-map/seating-block";
-import {Form, Formik} from "formik";
-import {TextInput} from "../../../../components/forms/text-input";
-import {Container, DisplayObject} from "pixi.js";
-import {Serializable, Serialized} from "../../../seating-map/serialized";
+} from "../app/seating-map/seating-block";
+import {Serializable, Serialized} from "../app/seating-map/serialized";
+import {TextInput} from "./forms/text-input";
+import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../store/apiSlice";
+import {SeatingChart} from "../models/models";
+import {toast, ToastContainer} from "react-toastify";
+import {toastOptions} from "../utils/toast-options";
 
-export default function Page() {
+export default function SeatingChartForm({seatingChartId}: {seatingChartId: string}) {
     const [open, setOpen] = useState(false)
     const [app, setApp] = useState<Application>()
-    const [saved, setSaved] = useState<Serialized[]>([])
-    function load() {
-        internalLoad(app?.stage as Container, saved)
+    const [getSeatingChart] = useGetSeatingChartMutation()
+    const [updateSeatingChart] = useUpdateSeatingChartMutation()
+    const [seatingChart, setSeatingChart] = useState<SeatingChart>()
+
+    useEffect(() => {
+        const load = async () => {
+            try {
+                setSeatingChart(await getSeatingChart(seatingChartId).unwrap())
+            } catch (e: any) {
+                toast.warning(e.data.error[0], toastOptions)
+            }
+        }
+        load()
+    }, [])
+
+    useEffect(() => {
+        if (!seatingChart || !app) return;
+        load(seatingChart.content)
+    }, [seatingChart, app])
+
+    function load(content?: any) {
+        if (!content) return
+        internalLoad(app?.stage as Container, content)
     }
     async function internalLoad(stage: Container, saved: Serialized[]) {
         for (const s of saved) {
@@ -40,12 +65,25 @@ export default function Page() {
         }
     }
 
-    function save(children: DisplayObject[] | undefined) {
+    async function save(children: DisplayObject[] | undefined) {
         let result: Serialized[] = []
         internalSave(children as Serializable[], result)
-        setSaved(result)
+        try {
+            await updateSeatingChart({
+                id: seatingChart?.id,
+                name: seatingChart?.name,
+                content: result
+            }).unwrap()
+        } catch (e: any) {
+            toast.warning(e.data.error[0], toastOptions)
+        }
     }
-    return <><div className={"flex"}>
+
+    if (!seatingChart) return <div>Loading...</div>
+
+    return <>
+        <ToastContainer/>
+        <div className={"flex"}>
         <div>
             <Stage options={ {backgroundColor: '#eee'} }  onMount={setApp}></Stage>
         </div>
@@ -53,7 +91,6 @@ export default function Page() {
             <button className={"btn btn-primary"} onClick={() => setOpen(true)}>Add</button>
             <button className={"btn btn-secondary"} onClick={() => save(app?.stage.children)}>Save</button>
             <button className={"btn btn-secondary"} onClick={() => app?.stage.removeChildren()}>Destroy</button>
-            <button className={"btn btn-secondary"} onClick={() => load()}>Load</button>
         </div>
     </div>
         <dialog className={`modal ${open ? 'modal-open' : ''}`}>
@@ -61,7 +98,6 @@ export default function Page() {
                 <h3 className="font-bold text-lg">Hello!</h3>
                 <div className="modal-action">
                     <Formik onSubmit={(values: CreateSeatingBlockFromDimensionsInput) => {
-                        console.log("hi there")
                         const block = SeatingBlock.createFromDimensions(values)
                         app?.stage.addChild(block)
                         setOpen(false)

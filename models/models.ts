@@ -463,3 +463,11 @@ export type SubscriberFilterOption = {
     name: string
     value: string
 }
+
+export type SeatingChart = {
+    id: string
+    name: string
+    content: any
+    created_at: Date
+    updated_at: Date
+}

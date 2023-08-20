@@ -29,6 +29,7 @@ import {
     ProductSaleNotificationSubscription,
     Province,
     Review,
+    SeatingChart,
     Subscription,
     Template,
     Ticket,
@@ -931,12 +932,43 @@ export const apiSlice = createApi({
                 body: {email: payload.email},
             }),
         }),
+        getSeatingCharts: builder.query<SeatingChart[], string>({
+            query: (accountId) => ( {url: `/admin/c/accounts/${accountId}/seating-charts`}),
+            transformResponse: (response: {data: SeatingChart[]}) => response.data,
+        }),
+        createSeatingChart: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/c/seating-charts`,
+                method: "POST",
+                body: {name: payload.name, accountId: payload.accountId},
+            }),
+            transformResponse: (response: { data: SeatingChart } ) => (response.data),
+        }),
+        getSeatingChart: builder.mutation<SeatingChart, string>({
+            query: (id) => ({
+                url: `/admin/c/seating-charts/${id}`,
+                method: "POST"
+            }),
+            transformResponse: (response: { data: SeatingChart } ) => (response.data),
+        }),
+        updateSeatingChart: builder.mutation<SeatingChart, any>({
+            query: (payload) => ({
+                url: `/admin/c/seating-charts`,
+                method: "PUT",
+                body: payload
+            }),
+            transformResponse: (response: { data: SeatingChart } ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateSeatingChartMutation,
+    useGetSeatingChartMutation,
+    useCreateSeatingChartMutation,
+    useLazyGetSeatingChartsQuery,
     useSendTestEmailMutation,
     useUnsubscribeMutation,
     useUpdateAccountSettingsMutation,
