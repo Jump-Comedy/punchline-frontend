@@ -33,7 +33,6 @@ export default function Page() {
             }
         } }>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
-
             <SelectInput label="Default settings for how you want to get paid?"
                          name="paymentStrategy" optionDisplayField="name"
                          optionValueField="id" defaultDisplay="Select an option"
