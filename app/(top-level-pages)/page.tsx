@@ -27,6 +27,7 @@ export default async function Page() {
 
 async function getProductsByRegion(): Promise<ProductsByRegion[]> {
     const regionsData: {regions: Region[]} = await get('/store/regions')
+
     if (process.env.NEXT_PUBLIC_CATEGORY_HANDLE) {
         const json = await get(`/seo/slugs/${process.env.NEXT_PUBLIC_CATEGORY_HANDLE}/products`)
         const products: Product[] = productsTransformer({products: json.items})
