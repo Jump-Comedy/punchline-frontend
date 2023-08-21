@@ -7,7 +7,7 @@ import {Participants} from "./participants";
 import {toast, ToastContainer} from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
 import React, {useCallback, useEffect, useState} from "react";
-import {addLineItemToCart} from "../store/cart-slice";
+import {addLineItemToCart, fetchCart} from "../store/cart-slice";
 import {toastOptions} from "../utils/toast-options";
 import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
 import {useAppDispatch} from "../store/store";
@@ -19,6 +19,8 @@ import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
 import {isApiError} from "../guards/isApiError";
 import {toastWarning} from "../utils/display-errors";
 import ProductContentBlocks from "./product-content-blocks";
+import {useMedusa} from "../hooks/medusa";
+import {addVariantToSeating} from "../utils/seating";
 
 
 export default function ProductDetail({product}: {product: Product}) {
@@ -27,6 +29,7 @@ export default function ProductDetail({product}: {product: Product}) {
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
     const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
     const dispatch = useAppDispatch();
+    const {medusa} = useMedusa()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
 
 
@@ -43,6 +46,12 @@ export default function ProductDetail({product}: {product: Product}) {
             toastWarning(result.payload)
         } else {
             sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariant?.id))
+            if (selectedVariant?.seatingChart) {
+                await addVariantToSeating(medusa, result.payload as Cart, selectedVariant?.id, selectedQuantity)
+                dispatch(fetchCart())
+                setLoadingAddToCartAndCheckout(false)
+                return
+            }
             if (action === 'checkout') {
                 toast.success('Tickets added to cart!', toastOptions)
                 router.push("/store/cart")

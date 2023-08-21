@@ -13,6 +13,7 @@ import Image from "next/image";
 import RegionSelector from "../region-selector";
 import {useSelector} from "react-redux";
 import {selectSite} from "../../store/site-slice";
+import SeatSelector from "../seat-selector";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -87,6 +88,7 @@ export default function StoreLayout({children}: any) {
                 <nav aria-label="Top">
                     {/* Top navigation */}
                     <RegionSelector/>
+                    <SeatSelector/>
                     {/* Secondary navigation */}
                     <div className="bg-white">
                         <div className="border-b border-gray-200">
