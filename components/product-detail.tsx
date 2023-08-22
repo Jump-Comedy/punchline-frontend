@@ -19,9 +19,6 @@ import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
 import {isApiError} from "../guards/isApiError";
 import {toastWarning} from "../utils/display-errors";
 import ProductContentBlocks from "./product-content-blocks";
-import {useMedusa} from "../hooks/medusa";
-import {addVariantToSeating} from "../utils/seating";
-
 
 export default function ProductDetail({product}: {product: Product}) {
     const router = useRouter()
@@ -29,7 +26,6 @@ export default function ProductDetail({product}: {product: Product}) {
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
     const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
     const dispatch = useAppDispatch();
-    const {medusa} = useMedusa()
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
 
 
@@ -47,8 +43,7 @@ export default function ProductDetail({product}: {product: Product}) {
         } else {
             sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariant?.id))
             if (selectedVariant?.seatingChart) {
-                await addVariantToSeating(medusa, result.payload as Cart, selectedVariant?.id, selectedQuantity)
-                dispatch(fetchCart())
+                await dispatch(fetchCart())
                 setLoadingAddToCartAndCheckout(false)
                 return
             }
