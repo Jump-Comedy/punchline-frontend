@@ -62,3 +62,15 @@ ul[role='navigation'] li.selected {
     transform: rotate(359deg);
   }
 }
+ul[role=navigation] {
+  margin-top: 5px;
+}
+ul[role=navigation] li.selected {
+  font-weight: bold;
+  background: #eee;
+  text-decoration: none;
+
+}
+ul[role=navigation] li.selected a {
+
+}
