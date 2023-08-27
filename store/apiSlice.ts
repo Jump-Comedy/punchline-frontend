@@ -29,6 +29,7 @@ import {
     ProductSaleNotificationSubscription,
     Province,
     Review,
+    SeatAllocation,
     SeatingChart,
     Subscription,
     Template,
@@ -70,6 +71,7 @@ import {ProductNotificationValues} from "../components/product-notification-form
 import {ContestValues} from "../components/contest-form-fields";
 import {ContestFormValues} from "../components/contest";
 import {TemplateValues} from "../components/template-form-fields";
+import {ReserveSeatValues} from "../components/seat-selector";
 
 
 // Define our single API slice object
@@ -946,7 +948,7 @@ export const apiSlice = createApi({
         }),
         getSeatingChart: builder.mutation<SeatingChart, string>({
             query: (id) => ({
-                url: `/admin/c/seating-charts/${id}`,
+                url: `/store/c/seating-charts/${id}`,
                 method: "POST"
             }),
             transformResponse: (response: { data: SeatingChart } ) => (response.data),
@@ -959,12 +961,30 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: SeatingChart } ) => (response.data),
         }),
+        getSeatAllocations: builder.mutation<SeatAllocation[], {cartId: string, variantId: string}>({
+            query: (payload) => ({
+                url: `/store/c/seat-allocations/variant`,
+                method: "POST",
+                body: payload
+            }),
+            transformResponse: (response: { data: SeatAllocation[] } ) => (response.data),
+        }),
+        reserveSeats: builder.mutation<Cart, ReserveSeatValues>({
+            query: (payload) => ({
+                url: `/store/c/reserve-seats`,
+                method: "POST",
+                body: payload
+            }),
+            transformResponse: (response: { data: Cart } ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useReserveSeatsMutation,
+    useGetSeatAllocationsMutation,
     useUpdateSeatingChartMutation,
     useGetSeatingChartMutation,
     useCreateSeatingChartMutation,

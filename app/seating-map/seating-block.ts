@@ -13,15 +13,12 @@ export type TwoD = {
 }
 
 export type CreateSeatingBlockFromSavedStateInput = TwoD &  {
-    children: TwoD[]
+    children: Seat[]
 }
 
-export interface CreateStaticSeatingBlock {
-
-}
 export class SeatingBlock extends Container {
     static type = "SeatingBlock"
-
+    id: string = ""
     static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput) {
         const sb = new SeatingBlock()
         sb.interactive = true
@@ -33,11 +30,28 @@ export class SeatingBlock extends Container {
     static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput) {
         const sb = new SeatingBlock()
         sb.interactive = true
+        sb.id = `${Math.random()}`
         setDraggable(sb)
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
         for (const c of seatingBlockSavedState.children) {
             const seat = await Seat.createNonInteractiveSeat()
+            seat.id = c.id
+            seat.x = c.x
+            seat.y = c.y
+            sb.addChild(seat)
+        }
+        return sb
+    }
+
+    static async createSeatingBlockFromSeatPicking(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput) {
+        const sb = new SeatingBlock()
+        sb.interactive = false
+        sb.id = `${Math.random()}`
+        sb.x = seatingBlockSavedState.x
+        sb.y = seatingBlockSavedState.y
+        for (const c of seatingBlockSavedState.children) {
+            const seat = await Seat.createInteractiveSeat(c.id, false)
             seat.x = c.x
             seat.y = c.y
             sb.addChild(seat)
@@ -63,6 +77,7 @@ export class SeatingBlock extends Container {
 
     toJson(): Serialized {
         return {
+            id: this.id,
             type: SeatingBlock.type,
             x: this.x,
             y: this.y

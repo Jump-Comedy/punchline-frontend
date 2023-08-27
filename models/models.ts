@@ -473,3 +473,9 @@ export type SeatingChart = {
     created_at: Date
     updated_at: Date
 }
+
+export type SeatAllocation = {
+    seatNumber: string
+    selectedInCart: boolean
+    status: string
+}

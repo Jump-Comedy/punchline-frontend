@@ -1,20 +1,81 @@
 "use client"
-import {Sprite, Texture} from "pixi.js";
+import {FederatedPointerEvent, Sprite, Texture} from "pixi.js";
 import {Serialized} from "./serialized";
+import {SeatingChartContainer} from "./seating-chart-container";
 
+const occupiedImageUrl = 'https://i.imgur.com/SvETeIl.png';
+const openImageUrl = 'https://i.imgur.com/kCHY0kV.png';
+const selectedImageUrl = 'https://i.imgur.com/5BmurRv.png'
+export enum SeatStatus {
+    OPEN = "open",
+    BLOCKED = "blocked",
+    TAKEN = "taken",
+    RESERVED = "reserved",
+    RESERVED_BY_CURRENT_CART = "selected"
+}
 export class Seat extends Sprite {
-
+    status: SeatStatus = SeatStatus.OPEN
     static type: string = 'Seat'
+    id: string = ""
+
+    constructor() {
+        super();
+        this.on('pointerdown', this.seatClicked)
+    }
+
+    seatClicked(e: FederatedPointerEvent) {
+        const container = this.parent?.parent as SeatingChartContainer;
+        if (container.requestToSelect(this)) {
+            console.log("request to select = true")
+            this.status = SeatStatus.RESERVED_BY_CURRENT_CART
+            container.seatModified(this, e);
+            this.setTexture();
+        } else if (container.requestToUnselect(this)) {
+            console.log("request to unselect = true")
+            this.status = SeatStatus.OPEN
+            container.seatModified(this, e);
+            this.setTexture();
+        }
+    }
 
     static async createNonInteractiveSeat(): Promise<Seat> {
         const seat = new Seat()
+        seat.status = SeatStatus.OPEN
+        seat.interactive = true
+        seat.id = `${Math.random()}`
         seat.scale = {x: .15, y: .15}
-        seat.texture = await Texture.fromURL('https://i.imgur.com/kCHY0kV.png') // occupied: https://i.imgur.com/SvETeIl.png
+        seat.texture = await Texture.fromURL(openImageUrl)
         return seat
+    }
+
+    static async createInteractiveSeat(id: string, taken: boolean): Promise<Seat> {
+        const seat = new Seat()
+        seat.status = taken ? SeatStatus.TAKEN : SeatStatus.OPEN
+        seat.interactive = true
+        seat.id = id
+        seat.scale = {x: .15, y: .15}
+        seat.setTexture()
+        return seat
+    }
+
+    setStatus(status: SeatStatus) {
+        this.status = status
+        this.setTexture()
+    }
+
+    private async setTexture() {
+        if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
+            this.texture = await Texture.fromURL(selectedImageUrl)
+        } else if (this.status === SeatStatus.OPEN) {
+            this.texture = await Texture.fromURL(openImageUrl)
+        } else {
+            this.texture = await Texture.fromURL(occupiedImageUrl)
+        }
     }
 
     toJson(): Serialized {
         return {
+            id: this.id,
             type: Seat.type,
             x: this.x,
             y: this.y,

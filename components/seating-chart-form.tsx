@@ -4,22 +4,23 @@ import {Application} from '@pixi/app';
 import {useEffect, useState} from "react";
 
 import {Form, Formik} from "formik";
-import {Container, DisplayObject} from "pixi.js";
-import {
-    CreateSeatingBlockFromDimensionsInput,
-    CreateSeatingBlockFromSavedStateInput,
-    SeatingBlock
-} from "../app/seating-map/seating-block";
-import {Serializable, Serialized} from "../app/seating-map/serialized";
+import {CreateSeatingBlockFromDimensionsInput} from "../app/seating-map/seating-block";
 import {TextInput} from "./forms/text-input";
 import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../store/apiSlice";
-import {SeatingChart} from "../models/models";
+import {SeatAllocation, SeatingChart} from "../models/models";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
+import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 
-export default function SeatingChartForm({seatingChartId}: {seatingChartId: string}) {
+export default function SeatingChartForm({seatSelectionsRequired = 0, seatingChartId, seatAllocations, onSeatingChartUpdate}:
+{numSeatsToSelect?: number,
+    seatAllocations?: SeatAllocation[],
+    seatingChartId: string,
+    seatSelectionsRequired?: number
+    onSeatingChartUpdate?: (seatsSelected: string[]) => undefined}) {
     const [open, setOpen] = useState(false)
     const [app, setApp] = useState<Application>()
+    const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer>()
     const [getSeatingChart] = useGetSeatingChartMutation()
     const [updateSeatingChart] = useUpdateSeatingChartMutation()
     const [seatingChart, setSeatingChart] = useState<SeatingChart>()
@@ -37,37 +38,21 @@ export default function SeatingChartForm({seatingChartId}: {seatingChartId: stri
 
     useEffect(() => {
         if (!seatingChart || !app) return;
-        load(seatingChart.content)
+        app?.stage.removeChildren()
+        const seatingChartContainer = new SeatingChartContainer({
+            onSeatingChartUpdate,
+            seatSelectionsRequired,
+            savedState: seatingChart.content,
+            seatAllocations
+        })
+        seatingChartContainer.load()
+        app.stage.addChild(seatingChartContainer)
+        setSeatingChartContainer(seatingChartContainer)
+
     }, [seatingChart, app])
 
-    function load(content?: any) {
-        if (!content) return
-        internalLoad(app?.stage as Container, content)
-    }
-    async function internalLoad(stage: Container, saved: Serialized[]) {
-        for (const s of saved) {
-            if (s.type && s.type === 'SeatingBlock') {
-                const newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput)
-                stage.addChild(newElement)
-            }
-        }
-    }
-
-    function internalSave(children: Serializable[] | undefined, json: Serialized[]) {
-        if (!children) return
-        for (const c of children) {
-            if (c.toJson) {
-                const j = c.toJson()
-                j.children = []
-                json.push(j)
-                internalSave(c.children, j.children)
-            }
-        }
-    }
-
-    async function save(children: DisplayObject[] | undefined) {
-        let result: Serialized[] = []
-        internalSave(children as Serializable[], result)
+    async function save() {
+        const result = seatingChartContainer?.toJson()
         try {
             await updateSeatingChart({
                 id: seatingChart?.id,
@@ -84,12 +69,12 @@ export default function SeatingChartForm({seatingChartId}: {seatingChartId: stri
     return <>
         <ToastContainer/>
         <div className={"flex"}>
-        <div>
+        <div className={"flex flex-col"}>
             <Stage options={ {backgroundColor: '#eee'} }  onMount={setApp}></Stage>
         </div>
         <div className={"flex flex-col gap-y-4"}>
             <button className={"btn btn-primary"} onClick={() => setOpen(true)}>Add</button>
-            <button className={"btn btn-secondary"} onClick={() => save(app?.stage.children)}>Save</button>
+            <button className={"btn btn-secondary"} onClick={() => save()}>Save</button>
             <button className={"btn btn-secondary"} onClick={() => app?.stage.removeChildren()}>Destroy</button>
         </div>
     </div>
@@ -98,8 +83,7 @@ export default function SeatingChartForm({seatingChartId}: {seatingChartId: stri
                 <h3 className="font-bold text-lg">Hello!</h3>
                 <div className="modal-action">
                     <Formik onSubmit={(values: CreateSeatingBlockFromDimensionsInput) => {
-                        const block = SeatingBlock.createFromDimensions(values)
-                        app?.stage.addChild(block)
+                        seatingChartContainer?.addSeatingBlock(values)
                         setOpen(false)
                     } } initialValues={ {rows: 3, columns: 2} } >{props =>
                         <Form>
