@@ -25,7 +25,7 @@ export type ReserveSeatValues = {
 }
 
 export default function SeatSelector() {
-    const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer>()
+    const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer | null>()
     const [showSeatSelector, setShowSeatSelector] = useState(false)
     const [variant, setVariant] = useState<ProductVariant>()
     const [seatsSelected, setSeatsSelected] = useState<string[]>([])
@@ -37,11 +37,11 @@ export default function SeatSelector() {
     const cart = useSelector(selectCartState) as Cart
     const dispatch = useAppDispatch()
     useEffect(() => {
-        if (!cart || !cart.context) {
+        if (!cart) {
             return
         }
         setShowSeatSelector(cartNeedsSeatsSelected(cart))
-    }, [cart?.context])
+    }, [cart])
 
     useEffect(() => {
         if (!showSeatSelector) return
@@ -66,7 +66,7 @@ export default function SeatSelector() {
 
     }, [showSeatSelector])
 
-    async function saveSeatSelection() {
+    const saveSeatSelection = async () => {
         const params = {
             cartId: cart.id,
             variantId: variant?.id as string,
@@ -74,8 +74,9 @@ export default function SeatSelector() {
         }
         try {
             const c = await reserveSeats(params).unwrap()
+            setShowSeatSelector(s => false)
+            setSeatingChartContainer(scc => null)
             await dispatch(replaceCart(c))
-            setSeatingChartContainer(undefined)
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
         }
