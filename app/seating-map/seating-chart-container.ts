@@ -17,13 +17,13 @@ export class SeatingChartContainer extends Container {
 
     onSeatingChartUpdate: (seatsSelected: string[]) => undefined
     constructor({
-                    seatSelectionsRequired,
+                    seatSelectionsRequired = 0,
                     onSeatingChartUpdate = (s: string[]) => {console.log("not implemented"); return undefined},
                     seatAllocations = [],
                     savedState = [],
     }: {
         onSeatingChartUpdate?: (seatsSelected: string[]) => undefined,
-        seatSelectionsRequired: number,
+        seatSelectionsRequired?: number,
         seatAllocations?: SeatAllocation[],
         savedState?: CreateSeatingBlockFromSavedStateInput[]
     }) {
@@ -33,6 +33,9 @@ export class SeatingChartContainer extends Container {
         this.seatSelectionsRequired = seatSelectionsRequired
         this.interactive = true
         this.onSeatingChartUpdate = onSeatingChartUpdate
+        if (this.savedState) {
+            this.load()
+        }
     }
 
 

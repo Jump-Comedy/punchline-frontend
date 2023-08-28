@@ -4,12 +4,19 @@ import {replaceCart, selectCartState} from "../store/cart-slice";
 import {useEffect, useState} from "react";
 import {cartNeedsSeatsSelected, getNumSeatsNeedingToBeSelected, Seating} from "../utils/seating";
 import {Cart} from "@medusajs/medusa";
-import {ProductVariant, SeatAllocation} from "../models/models";
-import {useGetSeatAllocationsMutation, useLazyGetProductVariantQuery, useReserveSeatsMutation} from "../store/apiSlice";
+import {ProductVariant} from "../models/models";
+import {
+    useGetSeatAllocationsMutation,
+    useGetSeatingChartMutation,
+    useLazyGetProductVariantQuery,
+    useReserveSeatsMutation
+} from "../store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {useAppDispatch} from "../store/store";
+import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
+import {getVariantDisplayTitle} from "./variant-info";
 
 export type ReserveSeatValues = {
     cartId: string,
@@ -18,14 +25,15 @@ export type ReserveSeatValues = {
 }
 
 export default function SeatSelector() {
+    const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer>()
     const [showSeatSelector, setShowSeatSelector] = useState(false)
     const [variant, setVariant] = useState<ProductVariant>()
-    const [seatAllocations, setSeatAllocations] = useState<SeatAllocation[]>()
-    const [numSeatsToSelect, setNumSeatsToSelect] = useState<number>(0)
     const [seatsSelected, setSeatsSelected] = useState<string[]>([])
     const [getVariant] = useLazyGetProductVariantQuery()
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
     const [reserveSeats] = useReserveSeatsMutation()
+    const [getSeatingChart] = useGetSeatingChartMutation()
+
     const cart = useSelector(selectCartState) as Cart
     const dispatch = useAppDispatch()
     useEffect(() => {
@@ -36,20 +44,27 @@ export default function SeatSelector() {
     }, [cart?.context])
 
     useEffect(() => {
-        if (!showSeatSelector || !cart || !cart.context || !cart.context.seating) return
-        const seating = cart.context.seating as Seating
-        const variantSeating = seating.variantSeating.find(vs => vs.seatSelections.length < vs.seatSelectionsRequired)
-        if (variantSeating) {
-            getVariant(variantSeating.variantId).then((result) => {
-                setVariant(result.data)
-                setNumSeatsToSelect(getNumSeatsNeedingToBeSelected(cart, variantSeating.variantId))
-            })
-            getSeatAllocations({cartId: cart.id, variantId: variantSeating.variantId}).then((result) => {
-                // @ts-ignore
-                setSeatAllocations(result.data)
-            })
+        if (!showSeatSelector) return
+        const load = async () => {
+            const seating = cart.context.seating as Seating
+            const variantSeating = seating.variantSeating.find(vs => vs.seatSelections.length < vs.seatSelectionsRequired)
+            if (variantSeating) {
+                const variant = await getVariant(variantSeating.variantId).unwrap();
+                setVariant(variant)
+                const seatSelectionsRequired = getNumSeatsNeedingToBeSelected(cart, variantSeating.variantId);
+                const seatAllocations = await getSeatAllocations({cartId: cart.id, variantId: variantSeating.variantId}).unwrap()
+                const seatingChart = await getSeatingChart(variant.seatingChart.id).unwrap()
+                setSeatingChartContainer(new SeatingChartContainer({
+                    onSeatingChartUpdate,
+                    seatAllocations,
+                    seatSelectionsRequired,
+                    savedState: seatingChart.content
+                }))
+            }
         }
-    }, [showSeatSelector, cart])
+        load()
+
+    }, [showSeatSelector])
 
     async function saveSeatSelection() {
         const params = {
@@ -60,10 +75,10 @@ export default function SeatSelector() {
         try {
             const c = await reserveSeats(params).unwrap()
             await dispatch(replaceCart(c))
+            setSeatingChartContainer(undefined)
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
         }
-
     }
 
     function onSeatingChartUpdate (seatsSelected: string[]): undefined {
@@ -73,6 +88,7 @@ export default function SeatSelector() {
         return undefined
     }
 
+    if (!seatingChartContainer) return <></>
     return <div>
         <ToastContainer/>
         <dialog className={`modal ${showSeatSelector ? 'modal-open' : ''}`}>
@@ -80,16 +96,14 @@ export default function SeatSelector() {
                 <h3 className="font-bold text-lg">Seat Selector</h3>
 
                 {
-                    variant && seatAllocations && <div>
-                        {numSeatsToSelect && <div className={"flex"}>
-                            <p className="py-4">Please select {numSeatsToSelect} seats.</p> {seatsSelected.length}
-                            <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={numSeatsToSelect !== seatsSelected.length}>Save Seat Selection</button>
-                        </div>}
+                    variant && <div>
+                        <div className={"flex"}>
+                            {getVariantDisplayTitle(variant, false)}
+                            <p className="py-4">Please select {seatingChartContainer.seatSelectionsRequired} seats.</p> {seatsSelected.length}
+                            <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
+                        </div>
                     <SeatingChartForm
-                        seatSelectionsRequired={numSeatsToSelect}
-                        seatingChartId={variant.seatingChart.id}
-                        onSeatingChartUpdate={onSeatingChartUpdate}
-                        seatAllocations={seatAllocations}/>
+                        seatingChartContainer={seatingChartContainer} />
                     </div>
                 }
             </div>
