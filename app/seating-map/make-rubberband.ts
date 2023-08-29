@@ -1,87 +1,77 @@
 import * as PIXI from "pixi.js";
 import {Container} from "pixi.js";
+import {Seat} from "./seat";
 
-let startMousePoint: PIXI.Point, currentMousePoint: PIXI.Point
-let mainObject: any
-let dragging = 0
-let selection: any
-export function makeRubberband(obj: any) {
-    console.log("making rubberband...", obj)
-
-
-    obj.on('pointerdown', onDragStart)
-        .on('pointerup', onDragEnd)
-        .on('pointerupoutside', onDragEnd)
-        .on('pointermove', onDragMove)
-    console.log("obj eve ", obj.eventNames())
-    mainObject = obj
-}
-
-
-function onDragStart(event: PIXI.FederatedPointerEvent) {
-    console.log("pointerdown on guy")
-    const target = event.currentTarget as Container
-    dragging = 1
-    startMousePoint = event.getLocalPosition(mainObject)
-/*    obj.dragPointerStart = event.getLocalPosition(mainObj)
-    obj.dragObjStart = new PIXI.Point()
-    obj.dragObjStart.copyFrom(obj.position)
-    obj.dragGlobalStart = new PIXI.Point()
-    obj.dragGlobalStart.copyFrom(event.data.global)*/
-}
-
-function onDragEnd(event: any) {
-    //  event.currentTarget.interactiveChildren = true
-
-    // const obj = event.currentTarget as DragObject
-    if (!dragging) return
-
-
-
-    //   snap(obj)
-
+export class Rubberband {
+    startMousePoint?: PIXI.Point
+    currentMousePoint?: PIXI.Point
+    mainObject: Container
     dragging = 0
+    selection: any
+    
+    constructor(obj: Container) {
+        this.mainObject = obj
+        this.mainObject.on('pointerdown', this.onDragStart.bind(this))
+            .on('pointerup', this.onDragEnd.bind(this))
+            .on('pointerupoutside', this.onDragEnd.bind(this))
+            .on('pointermove', this.onDragMove.bind(this))
+        console.log("in cons ", this.mainObject)
+    }
 
-    console.log("select stuff...")
 
-    if (selection) {
+    private onDragStart(event: PIXI.FederatedPointerEvent) {
+        this.dragging = 1
+        this.startMousePoint = event.getLocalPosition(this.mainObject)
+    }
 
-        const bounds = selection.geometry.bounds
-        for (const sb of mainObject.children) {
-            for (const seat of sb.children) {
-                const seatPosition = seat.toGlobal(seat)
-                const seatCenterX = seatPosition.x + seat.width/2
-                const seatCenterY = seatPosition.y + seat.height/2
-                if (seatCenterX < bounds.maxX && seatCenterX > bounds.minX &&
-                    seatCenterY < bounds.maxY && seatCenterY > bounds.minY) {
-                    console.log("IN " + seat.id)
-                } else {
-                    console.log("OUT " + seat.id)
+    private onDragEnd(event: PIXI.FederatedPointerEvent) {
+        if (!this.dragging) return
+        this.dragging = 0
+        if (this.selection) {
+            const bounds = this.selection.geometry.bounds
+            if (this.mainObject.children) {
+                for (const sb of this.mainObject.children) {
+                    if (sb.children) {
+                        for (const seat of sb.children) {
+                            if (seat instanceof Seat) {
+                                const seatPosition = seat.toGlobal(seat)
+                                const seatCenterX = seatPosition.x + seat.width / 2
+                                const seatCenterY = seatPosition.y + seat.height / 2
+                                if (seatCenterX < bounds.maxX && seatCenterX > bounds.minX &&
+                                    seatCenterY < bounds.maxY && seatCenterY > bounds.minY) {
+                                    console.log("IN " + seat.id)
+                                } else {
+                                    console.log("OUT " + seat.id)
+                                }
+                            }
+                        }
+                    }
                 }
             }
+            this.mainObject.removeChild(this.selection)
+            this.selection = null
         }
-        mainObject.removeChild(selection)
-        selection = null
+
     }
 
-}
+    private onDragMove(event: PIXI.FederatedPointerEvent) {
+        if (!this.dragging || !this.startMousePoint || !this.mainObject) return
+        this.currentMousePoint = event.getLocalPosition(this.mainObject)
+        const x = Math.min(this.startMousePoint.x, this.currentMousePoint.x)
+        const y = Math.min(this.startMousePoint.y, this.currentMousePoint.y)
+        const width = Math.max(this.startMousePoint.x, this.currentMousePoint.x) - x
+        const height = Math.max(this.startMousePoint.y, this.currentMousePoint.y) - y
 
-function onDragMove(event: PIXI.FederatedPointerEvent) {
-    if (!dragging) return
-    currentMousePoint = event.getLocalPosition(mainObject)
-    const x = Math.min(startMousePoint.x, currentMousePoint.x)
-    const y = Math.min(startMousePoint.y, currentMousePoint.y)
-    const width = Math.max(startMousePoint.x, currentMousePoint.x) - x
-    const height = Math.max(startMousePoint.y, currentMousePoint.y) - y
+        if (this.selection) {
+            this.mainObject.removeChild(this.selection)
+            this.selection = null
+        }
+        this.selection = new PIXI.Graphics();
+        this.selection.alpha = .2
+        this.selection.beginFill(0xff0000);
+        this.mainObject.addChild(this.selection)
+        this.selection.drawRect(x, y, width, height);
 
-    if (selection) {
-        mainObject.removeChild(selection)
-        selection = null
     }
-    selection = new PIXI.Graphics();
-    selection.alpha = .2
-    selection.beginFill(0xff0000);
-    mainObject.addChild(selection)
-    selection.drawRect(x, y, width, height);
 
 }
