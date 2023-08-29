@@ -5,7 +5,7 @@ import {
     SeatingBlock
 } from "./seating-block";
 import {Serialized} from "./serialized";
-import {Seat, SeatStatus} from "./seat";
+import {Seat, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
 const backgroundImageUrl = "https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8N3x8fGVufDB8fHx8fA%3D%3D&w=1000&q=80"
@@ -45,8 +45,25 @@ export class SeatingChartContainer extends Container {
         }).catch(e => console.log(e))
 
         if (selectable) {
-            new Rubberband(this)
+            new Rubberband(this, this.containsSeatsCallback.bind(this))
         }
+    }
+
+    async containsSeatsCallback(seats: Seat[]) {
+        console.log("Seats ", seats)
+        let oldTextures: Texture[] = []
+        for (const s of seats) {
+            oldTextures.push(s.texture)
+            s.texture = await Texture.fromURL(selectedImageUrl)
+        }
+
+        this.on('pointerdown', (event) => {
+            if (!oldTextures.length) return
+            for (const s of seats) {
+                s.texture = oldTextures.shift() as Texture
+            }
+        })
+
     }
 
     requestToSelect(seat: Seat): boolean {

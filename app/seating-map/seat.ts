@@ -5,7 +5,7 @@ import {SeatingChartContainer} from "./seating-chart-container";
 
 const occupiedImageUrl = 'https://i.imgur.com/SvETeIl.png';
 const openImageUrl = 'https://i.imgur.com/kCHY0kV.png';
-const selectedImageUrl = 'https://i.imgur.com/5BmurRv.png'
+export const selectedImageUrl = 'https://i.imgur.com/5BmurRv.png'
 export enum SeatStatus {
     OPEN = "open",
     BLOCKED = "blocked",

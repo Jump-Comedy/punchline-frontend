@@ -8,13 +8,15 @@ export class Rubberband {
     mainObject: Container
     dragging = 0
     selection: any
+    containsSeatsCallback: (seats: Seat[]) => void
     
-    constructor(obj: Container) {
+    constructor(obj: Container, containsSeatsCallback: (seats: Seat[]) => void) {
         this.mainObject = obj
         this.mainObject.on('pointerdown', this.onDragStart.bind(this))
             .on('pointerup', this.onDragEnd.bind(this))
             .on('pointerupoutside', this.onDragEnd.bind(this))
             .on('pointermove', this.onDragMove.bind(this))
+        this.containsSeatsCallback = containsSeatsCallback
     }
 
 
@@ -26,6 +28,7 @@ export class Rubberband {
     private onDragEnd(event: PIXI.FederatedPointerEvent) {
         if (!this.dragging) return
         this.dragging = 0
+        const seats = []
         if (this.selection) {
             const bounds = this.selection.geometry.bounds
             if (this.mainObject.children) {
@@ -38,9 +41,7 @@ export class Rubberband {
                                 const seatCenterY = seatPosition.y + seat.height / 2
                                 if (seatCenterX < bounds.maxX && seatCenterX > bounds.minX &&
                                     seatCenterY < bounds.maxY && seatCenterY > bounds.minY) {
-                                    console.log("IN " + seat.id)
-                                } else {
-                                    console.log("OUT " + seat.id)
+                                    seats.push(seat)
                                 }
                             }
                         }
@@ -50,6 +51,7 @@ export class Rubberband {
             this.mainObject.removeChild(this.selection)
             this.selection = null
         }
+        this.containsSeatsCallback(seats)
 
     }
 
