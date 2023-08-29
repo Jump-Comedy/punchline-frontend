@@ -8,6 +8,7 @@ import {Serialized} from "./serialized";
 import {Seat, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
+
 const backgroundImageUrl = "https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8N3x8fGVufDB8fHx8fA%3D%3D&w=1000&q=80"
 export class SeatingChartContainer extends Container {
 
@@ -15,6 +16,7 @@ export class SeatingChartContainer extends Container {
     seatsSelected: string[] = []
     seatAllocations: SeatAllocation[]
     savedState: CreateSeatingBlockFromSavedStateInput[]
+    onAdminSeatSelect?: (seats: Seat[]) => void
 
     onSeatingChartUpdate: (seatsSelected: string[]) => undefined
     constructor({
@@ -23,12 +25,16 @@ export class SeatingChartContainer extends Container {
                     onSeatingChartUpdate = (s: string[]) => {console.log("not implemented"); return undefined},
                     seatAllocations = [],
                     savedState = [],
-    }: {
+                    onAdminSeatSelect = (seats: Seat[]) => console.log("not implemented")
+
+}: {
         selectable?: boolean,
         onSeatingChartUpdate?: (seatsSelected: string[]) => undefined,
         seatSelectionsRequired?: number,
         seatAllocations?: SeatAllocation[],
-        savedState?: CreateSeatingBlockFromSavedStateInput[]
+        savedState?: CreateSeatingBlockFromSavedStateInput[],
+        onAdminSeatSelect?: (seats: Seat[]) => void
+
     }) {
         super();
         this.savedState = savedState
@@ -36,6 +42,7 @@ export class SeatingChartContainer extends Container {
         this.seatSelectionsRequired = seatSelectionsRequired
         this.interactive = true
         this.onSeatingChartUpdate = onSeatingChartUpdate
+        this.onAdminSeatSelect = onAdminSeatSelect
         Texture.fromURL(backgroundImageUrl).then(res => {
             const sprite = new Sprite(res)
             this.addChild(sprite)
@@ -50,19 +57,23 @@ export class SeatingChartContainer extends Container {
     }
 
     async containsSeatsCallback(seats: Seat[]) {
-        console.log("Seats ", seats)
         let oldTextures: Texture[] = []
-        for (const s of seats) {
+        const openSeats = seats.filter(s => s.status == SeatStatus.OPEN)
+        for (const s of openSeats) {
             oldTextures.push(s.texture)
             s.texture = await Texture.fromURL(selectedImageUrl)
         }
 
         this.on('pointerdown', (event) => {
             if (!oldTextures.length) return
-            for (const s of seats) {
+            for (const s of openSeats) {
                 s.texture = oldTextures.shift() as Texture
             }
         })
+
+        if (this.onAdminSeatSelect) {
+            this.onAdminSeatSelect(openSeats)
+        }
 
     }
 

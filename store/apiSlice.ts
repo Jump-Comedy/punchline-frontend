@@ -72,6 +72,7 @@ import {ContestValues} from "../components/contest-form-fields";
 import {ContestFormValues} from "../components/contest";
 import {TemplateValues} from "../components/template-form-fields";
 import {ReserveSeatValues} from "../components/seat-selector";
+import {BlockSeatsValues} from "../components/variant-seating-manager";
 
 
 // Define our single API slice object
@@ -977,12 +978,20 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: Cart } ) => (response.data),
         }),
+        blockSeats: builder.mutation<void, BlockSeatsValues>({
+            query: (payload) => ({
+                url: `/store/c/block-seats`,
+                method: "POST",
+                body: payload
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useBlockSeatsMutation,
     useReserveSeatsMutation,
     useGetSeatAllocationsMutation,
     useUpdateSeatingChartMutation,

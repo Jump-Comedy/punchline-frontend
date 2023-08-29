@@ -2,21 +2,24 @@
 import {Stage} from '@pixi/react';
 import {Application} from '@pixi/app';
 import {useEffect, useState} from "react";
-import {ToastContainer} from "react-toastify";
 import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 
 type SeatingChartFromProps = {
-    seatingChartContainer: SeatingChartContainer
+    seatingChartContainer?: SeatingChartContainer
 }
 
 export default function SeatingChartForm({seatingChartContainer}: SeatingChartFromProps) {
     const [app, setApp] = useState<Application>()
     useEffect(() => {
-        if (!app) return;
+        if (!app || !seatingChartContainer) return;
+        if (app && !seatingChartContainer) {
+            app.stage.removeChildren()
+            return
+        }
         app.stage.addChild(seatingChartContainer)
-    }, [app])
+    }, [app, seatingChartContainer])
+
     return <>
-        <ToastContainer/>
         <div className={"flex"}>
         <div className={"flex flex-col"}>
             <Stage options={ {backgroundColor: '#eee'} }  onMount={setApp}></Stage>
