@@ -961,7 +961,7 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: SeatingChart } ) => (response.data),
         }),
-        getSeatAllocations: builder.mutation<SeatAllocation[], {cartId: string, variantId: string}>({
+        getSeatAllocations: builder.mutation<SeatAllocation[], {cartId?: string, variantId: string}>({
             query: (payload) => ({
                 url: `/store/c/seat-allocations/variant`,
                 method: "POST",
