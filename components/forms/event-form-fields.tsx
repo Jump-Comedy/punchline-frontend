@@ -28,6 +28,7 @@ import {useSelector} from "react-redux";
 import {selectAccount} from "../../store/account-slice";
 import useSeatingCharts from "../../hooks/seating-charts";
 import {PAYMENT_STRATEGIES} from "../../utils/reference";
+import VariantSeatingManager from "../variant-seating-manager";
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
     initialValues: EventValues
@@ -93,6 +94,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
     const [submitting, setSubmitting] = useState(false)
     const seatingCharts = useSeatingCharts()
+    const [variantIdForSeatingChartManagement, setVariantIdForSeatingChartManagement] = useState<string>()
 
     const createParticipant = async (values: EventValues) => {
         let participant
@@ -140,7 +142,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         }
     }
     if (!account) return <div>Loading...</div>
-    return <Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
+    return <><Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
             <ToastContainer/>
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
@@ -220,8 +222,9 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 />
                             </div>
                         </div>}
-                        {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3"}>
+                        {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-center"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
+                            {show.variantId ? <button type={"button"} className={"text-sm underline"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Pricing & Seats</button> : <div className={"text-xs"}>Save show to see more options</div>}
                         </div>}
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner (optional)</div>
@@ -297,4 +300,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                 <button className="btn btn-primary w-full md:w-auto mb-40" type="submit">{submitting ? 'Submitting...' : submitButtonText}</button>
             </div>
             </Form>}</Formik>
+
+        {variantIdForSeatingChartManagement && <VariantSeatingManager variantId={variantIdForSeatingChartManagement}/>}
+
+    </>
 }

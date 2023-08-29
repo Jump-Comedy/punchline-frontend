@@ -1,4 +1,4 @@
-import {Container, FederatedPointerEvent} from "pixi.js";
+import {Container, FederatedPointerEvent, Sprite, Texture} from "pixi.js";
 import {
     CreateSeatingBlockFromDimensionsInput,
     CreateSeatingBlockFromSavedStateInput,
@@ -7,7 +7,8 @@ import {
 import {Serialized} from "./serialized";
 import {Seat, SeatStatus} from "./seat";
 import {SeatAllocation} from "../../models/models";
-
+import {makeRubberband} from "./make-rubberband";
+const backgroundImageUrl = "https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8N3x8fGVufDB8fHx8fA%3D%3D&w=1000&q=80"
 export class SeatingChartContainer extends Container {
 
     seatSelectionsRequired: number
@@ -17,11 +18,13 @@ export class SeatingChartContainer extends Container {
 
     onSeatingChartUpdate: (seatsSelected: string[]) => undefined
     constructor({
+                    selectable = false,
                     seatSelectionsRequired = 0,
                     onSeatingChartUpdate = (s: string[]) => {console.log("not implemented"); return undefined},
                     seatAllocations = [],
                     savedState = [],
     }: {
+        selectable?: boolean,
         onSeatingChartUpdate?: (seatsSelected: string[]) => undefined,
         seatSelectionsRequired?: number,
         seatAllocations?: SeatAllocation[],
@@ -33,12 +36,18 @@ export class SeatingChartContainer extends Container {
         this.seatSelectionsRequired = seatSelectionsRequired
         this.interactive = true
         this.onSeatingChartUpdate = onSeatingChartUpdate
-        if (this.savedState) {
-            this.load()
+        Texture.fromURL(backgroundImageUrl).then(res => {
+            const sprite = new Sprite(res)
+            this.addChild(sprite)
+            if (this.savedState) {
+                this.load()
+            }
+        }).catch(e => console.log(e))
+
+        if (selectable) {
+            makeRubberband(this)
         }
     }
-
-
 
     requestToSelect(seat: Seat): boolean {
         console.log("request to select")
