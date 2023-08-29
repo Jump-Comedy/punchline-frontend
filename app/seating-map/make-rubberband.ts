@@ -15,7 +15,6 @@ export class Rubberband {
             .on('pointerup', this.onDragEnd.bind(this))
             .on('pointerupoutside', this.onDragEnd.bind(this))
             .on('pointermove', this.onDragMove.bind(this))
-        console.log("in cons ", this.mainObject)
     }
 
 
