@@ -1,7 +1,8 @@
 import {Container} from "pixi.js";
-import {Seat} from "./seat";
+import {Seat, SeatStatus} from "./seat";
 import {setDraggable} from "./make-draggable";
 import {Serialized} from "./serialized";
+import {SeatAllocation} from "../../models/models";
 
 export interface CreateSeatingBlockFromDimensionsInput {
     rows: number
@@ -44,14 +45,16 @@ export class SeatingBlock extends Container {
         return sb
     }
 
-    static async createSeatingBlockFromSeatPicking(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput) {
+    static async createSeatingBlockFromSeatPicking(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput,
+                                                   seatAllocations: SeatAllocation[]) {
         const sb = new SeatingBlock()
         sb.interactive = false
         sb.id = `${Math.random()}`
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
         for (const c of seatingBlockSavedState.children) {
-            const seat = await Seat.createInteractiveSeat(c.id, false)
+            const allocation = seatAllocations.find(sa => sa.seatNumber === c.id)
+            const seat = await Seat.createInteractiveSeat(c.id, allocation ? allocation.status : SeatStatus.OPEN)
             seat.x = c.x
             seat.y = c.y
             sb.addChild(seat)

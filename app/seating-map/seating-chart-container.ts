@@ -8,7 +8,10 @@ import {Serialized} from "./serialized";
 import {Seat, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
-
+export type OnAdminSeatSelectProps = {
+    openSeats: Seat[]
+    blockedSeats: Seat[]
+}
 const backgroundImageUrl = "https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8N3x8fGVufDB8fHx8fA%3D%3D&w=1000&q=80"
 export class SeatingChartContainer extends Container {
 
@@ -16,7 +19,7 @@ export class SeatingChartContainer extends Container {
     seatsSelected: string[] = []
     seatAllocations: SeatAllocation[]
     savedState: CreateSeatingBlockFromSavedStateInput[]
-    onAdminSeatSelect?: (seats: Seat[]) => void
+    onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
     onSeatingChartUpdate: (seatsSelected: string[]) => undefined
     constructor({
@@ -25,7 +28,7 @@ export class SeatingChartContainer extends Container {
                     onSeatingChartUpdate = (s: string[]) => {console.log("not implemented"); return undefined},
                     seatAllocations = [],
                     savedState = [],
-                    onAdminSeatSelect = (seats: Seat[]) => console.log("not implemented")
+                    onAdminSeatSelect = (props: OnAdminSeatSelectProps) => console.log("not implemented")
 
 }: {
         selectable?: boolean,
@@ -33,7 +36,7 @@ export class SeatingChartContainer extends Container {
         seatSelectionsRequired?: number,
         seatAllocations?: SeatAllocation[],
         savedState?: CreateSeatingBlockFromSavedStateInput[],
-        onAdminSeatSelect?: (seats: Seat[]) => void
+        onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
     }) {
         super();
@@ -58,21 +61,25 @@ export class SeatingChartContainer extends Container {
 
     async containsSeatsCallback(seats: Seat[]) {
         let oldTextures: Texture[] = []
-        const openSeats = seats.filter(s => s.status == SeatStatus.OPEN)
-        for (const s of openSeats) {
+        const blockedAndOpenSeats = seats.filter(s => s.status === SeatStatus.OPEN || s.status === SeatStatus.BLOCKED)
+        for (const s of blockedAndOpenSeats) {
             oldTextures.push(s.texture)
             s.texture = await Texture.fromURL(selectedImageUrl)
         }
-
         this.on('pointerdown', (event) => {
             if (!oldTextures.length) return
-            for (const s of openSeats) {
+            for (const s of blockedAndOpenSeats) {
                 s.texture = oldTextures.shift() as Texture
             }
         })
 
         if (this.onAdminSeatSelect) {
-            this.onAdminSeatSelect(openSeats)
+            const openSeats = blockedAndOpenSeats.filter(s => s.status === SeatStatus.OPEN)
+            const blockedSeats = blockedAndOpenSeats.filter(s => s.status === SeatStatus.BLOCKED)
+            this.onAdminSeatSelect({
+                blockedSeats,
+                openSeats
+            })
         }
 
     }
@@ -108,38 +115,14 @@ export class SeatingChartContainer extends Container {
 
     async load() {
         console.log("loading....")
-        const seatingBlocks = []
         for (const s of this.savedState) {
             let newElement
             if (this.seatAllocations.length) {
-                newElement = await SeatingBlock.createSeatingBlockFromSeatPicking(s as CreateSeatingBlockFromSavedStateInput)
+                newElement = await SeatingBlock.createSeatingBlockFromSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations)
             } else {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput)
             }
-            seatingBlocks.push(newElement)
-        }
-        for (const sb of seatingBlocks) {
-            console.log("Going through seating block ", sb.children.length)
-            for (const ch of sb.children) {
-                const seat = ch as Seat
-                console.log("Going through seat ", seat.id)
-                const seatAllocation = this.seatAllocations.find(sa => {
-                    console.log("comparing ", sa.seatNumber, seat.id)
-                return    sa.seatNumber === seat.id
-                })
-                if (seatAllocation) {
-                    if (seatAllocation.status === SeatStatus.RESERVED && seatAllocation.selectedInCart) {
-                        seat.setStatus(SeatStatus.RESERVED_BY_CURRENT_CART)
-                        this.seatsSelected.push(seat.id)
-                        this.onSeatingChartUpdate(this.seatsSelected)
-                    } else {
-                        seat.setStatus(SeatStatus.TAKEN)
-                    }
-                } else {
-                    seat.setStatus(SeatStatus.OPEN)
-                }
-            }
-            this.addChild(sb)
+            this.addChild(newElement)
         }
     }
 

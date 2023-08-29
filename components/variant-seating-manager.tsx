@@ -2,14 +2,13 @@ import {
     useBlockSeatsMutation,
     useGetSeatAllocationsMutation,
     useGetSeatingChartMutation,
-    useLazyGetProductVariantQuery
+    useLazyGetProductVariantQuery, useUnblockSeatsMutation
 } from "../store/apiSlice";
 import {useEffect, useState} from "react";
-import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
+import {OnAdminSeatSelectProps, SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 import SeatingChartForm from "./seating-chart-form";
 import {getVariantDisplayTitle} from "./variant-info";
 import {ProductVariant} from "../models/models";
-import {Seat} from "../app/seating-map/seat";
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 export type BlockSeatsValues = {
@@ -22,21 +21,40 @@ export default function VariantSeatingManager({variantId}: {variantId: string}) 
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
     const [getSeatingChart] = useGetSeatingChartMutation()
     const [blockSeats] = useBlockSeatsMutation()
+    const [unblockSeats] = useUnblockSeatsMutation()
     const [variant, setVariant] = useState<ProductVariant>()
-    const [selectedSeats, setSelectedSeats] = useState<Seat[]>([])
+    const [selectedSeats, setSelectedSeats] = useState<OnAdminSeatSelectProps>({
+        openSeats: [],
+        blockedSeats: []
+    })
     const [render, setRender] = useState(0)
 
-    const onAdminSeatSelect = async (seats: Seat[]) => {
-        setSelectedSeats(seats)
+    const onAdminSeatSelect = async (selectedSeats: OnAdminSeatSelectProps) => {
+        setSelectedSeats(selectedSeats)
     }
 
     const blockSeatsHandler = async () => {
         try {
             await blockSeats({
-                seatNumbers: selectedSeats.map(s => s.id),
+                seatNumbers: selectedSeats.openSeats.map(s => s.id),
                 variantId: variant?.id as string
             }).unwrap()
+            setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
             toast.success("Seats blocked", toastOptions)
+            setRender(r => r + 1 )
+        } catch (e: any) {
+            toast.warning(e.data.error[0], toastOptions)
+        }
+    }
+
+    const unblockSeatsHandler = async () => {
+        try {
+            await unblockSeats({
+                seatNumbers: selectedSeats.blockedSeats.map(s => s.id),
+                variantId: variant?.id as string
+            }).unwrap()
+            setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
+            toast.success("Seats unblocked", toastOptions)
             setRender(r => r + 1 )
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
@@ -67,8 +85,9 @@ export default function VariantSeatingManager({variantId}: {variantId: string}) 
                 <h3 className="font-bold text-lg">Hello!</h3>
                 <p className="py-4">{getVariantDisplayTitle(variant)}</p>
                 <div className={"flex gap-x-2"}>
-                    <button onClick={blockSeatsHandler} disabled={!selectedSeats.length} className={"btn btn-primary"}>Block</button>
-                    <button disabled={!selectedSeats.length} className={"btn btn-primary"}>Set Price</button>
+                    <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
+                    <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
+                    <button disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Set Price</button>
                 </div>
                 <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
             </div>

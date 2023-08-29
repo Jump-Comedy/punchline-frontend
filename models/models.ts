@@ -7,6 +7,7 @@ import {
     User as MedusaUser
 } from "@medusajs/medusa";
 import {PaginationInput} from "../hooks/pagination";
+import {SeatStatus} from "../app/seating-map/seat";
 
 
 export interface SeatingGroup {
@@ -477,5 +478,5 @@ export type SeatingChart = {
 export type SeatAllocation = {
     seatNumber: string
     selectedInCart: boolean
-    status: string
+    status: SeatStatus
 }

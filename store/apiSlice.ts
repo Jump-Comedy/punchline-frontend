@@ -980,7 +980,14 @@ export const apiSlice = createApi({
         }),
         blockSeats: builder.mutation<void, BlockSeatsValues>({
             query: (payload) => ({
-                url: `/store/c/block-seats`,
+                url: `/admin/c/block-seats`,
+                method: "POST",
+                body: payload
+            })
+        }),
+        unblockSeats: builder.mutation<void, BlockSeatsValues>({
+            query: (payload) => ({
+                url: `/admin/c/unblock-seats`,
                 method: "POST",
                 body: payload
             })
@@ -991,6 +998,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUnblockSeatsMutation,
     useBlockSeatsMutation,
     useReserveSeatsMutation,
     useGetSeatAllocationsMutation,

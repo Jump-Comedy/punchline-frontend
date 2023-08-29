@@ -48,9 +48,9 @@ export class Seat extends Sprite {
         return seat
     }
 
-    static async createInteractiveSeat(id: string, taken: boolean): Promise<Seat> {
+    static async createInteractiveSeat(id: string, status: SeatStatus): Promise<Seat> {
         const seat = new Seat()
-        seat.status = taken ? SeatStatus.TAKEN : SeatStatus.OPEN
+        seat.status = status
         seat.interactive = true
         seat.id = id
         seat.scale = {x: .15, y: .15}
