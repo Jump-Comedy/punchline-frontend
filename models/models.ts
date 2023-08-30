@@ -105,6 +105,7 @@ export type ProductVariant = MedusaProductVariant & {
     orderCount?: number
     ticketsSoldCount?: number
     seatingChart: SeatingChart
+    seatPrices: SeatPrice[]
 }
 
 export type Participant = {
@@ -479,4 +480,9 @@ export type SeatAllocation = {
     seatNumber: string
     selectedInCart: boolean
     status: SeatStatus
+}
+
+export type SeatPrice = {
+    currencyCode: string
+    amount: number
 }

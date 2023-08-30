@@ -301,7 +301,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
             </Form>}</Formik>
 
-        {variantIdForSeatingChartManagement && <VariantSeatingManager variantId={variantIdForSeatingChartManagement}/>}
+        {variantIdForSeatingChartManagement && <VariantSeatingManager onClose={() => setVariantIdForSeatingChartManagement("")} variantId={variantIdForSeatingChartManagement}/>}
 
     </>
 }

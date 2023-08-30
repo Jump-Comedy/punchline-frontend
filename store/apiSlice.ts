@@ -5,8 +5,11 @@ import {
     AccountLink,
     AuthError,
     Campaign,
-    City, ContentBlock,
-    Contest, ContestEntry, ContestGameWinner,
+    City,
+    ContentBlock,
+    Contest,
+    ContestEntry,
+    ContestGameWinner,
     Country,
     Currency,
     Customer,
@@ -72,7 +75,7 @@ import {ContestValues} from "../components/contest-form-fields";
 import {ContestFormValues} from "../components/contest";
 import {TemplateValues} from "../components/template-form-fields";
 import {ReserveSeatValues} from "../components/seat-selector";
-import {BlockSeatsValues} from "../components/variant-seating-manager";
+import {BlockSeatsValues, SeatPricesValues} from "../components/variant-seating-manager";
 
 
 // Define our single API slice object
@@ -992,12 +995,20 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
+        updateSeatPrices: builder.mutation<void, SeatPricesValues>({
+            query: (payload) => ({
+                url: `/admin/c/seat-prices`,
+                method: "POST",
+                body: payload
+            })
+        })
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateSeatPricesMutation,
     useUnblockSeatsMutation,
     useBlockSeatsMutation,
     useReserveSeatsMutation,
