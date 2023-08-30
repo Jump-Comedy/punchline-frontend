@@ -6,5 +6,7 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         seatingChart: SeatingChart
         seatAllocations: SeatAllocation[]
         seatPrices: SeatPrice[]
+        startAt: Date
+        endAt: Date
     }
 }

@@ -64,6 +64,8 @@ export default function Page({params}: any) {
                 startDateTime: getShowtime(product, v),
                 startDateTimeDate: new Date(getShowtime(product, v)),
                 variantId: v.id,
+                startAt: v.startAt ? new Date(v.startAt) : undefined,
+                endAt: v.endAt ? new Date(v.endAt) : undefined,
                 inventoryQuantity: v.inventory_quantity,
                 seatingChartId: v.seatingChart ? v.seatingChart.id : undefined,
                 participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),

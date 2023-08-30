@@ -45,6 +45,8 @@ export type Show = {
     variantId: string
     participants: Participant[]
     headliners: Participant[]
+    startAt?: Date
+    endAt?: Date
 }
 export type EventValues = {
     id?: string
@@ -202,7 +204,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     <h2 className={"text-2xl p-2 bg-accent text-center"}>Show {i + 1}</h2>
 
                     <div key={i} className={"p-6"}>
-                        <div className="mb-3">
+                        <div className="mb-3 flex flex-col gap-y-3">
                             <div className="form-control w-full max-w-xs">
                                 <div className={"text-sm mb-1"}>Showtime</div>
                                 <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
@@ -211,6 +213,27 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                             onChange={(date: any) => dateTimeChanged(date, props, i)}
                                           />
                             </div>
+                            <div className="form-control w-full max-w-xs">
+                                <div className={"text-sm mb-1"}>Start Selling At (optional)</div>
+                                <DatePicker selected={props.values.shows[i].startAt} showTimeSelect autoComplete='off'
+                                            dateFormat={'MMM d, yyyy h:mm a'}
+                                            name={`shows[${i}].startAt`}
+                                            onChange={(date: any) => {
+                                                props.setFieldValue(`shows[${i}].startAt`, date)
+                                            }}
+                                />
+                            </div>
+                            <div className="form-control w-full max-w-xs">
+                                <div className={"text-sm mb-1"}>Stop Selling At (optional)</div>
+                                <DatePicker selected={props.values.shows[i].endAt} showTimeSelect autoComplete='off'
+                                            dateFormat={'MMM d, yyyy h:mm a'}
+                                            name={`shows[${i}].endAt`}
+                                            onChange={(date: any) => {
+                                                props.setFieldValue(`shows[${i}].endAt`, date)
+                                            }}
+                                />
+                            </div>
+
                         </div>
                                 <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
                                           />

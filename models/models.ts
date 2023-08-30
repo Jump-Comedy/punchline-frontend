@@ -106,6 +106,8 @@ export type ProductVariant = MedusaProductVariant & {
     ticketsSoldCount?: number
     seatingChart: SeatingChart
     seatPrices: SeatPrice[]
+    startAt: Date
+    endAt: Date
 }
 
 export type Participant = {
