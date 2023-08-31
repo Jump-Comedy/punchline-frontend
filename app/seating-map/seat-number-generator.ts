@@ -16,6 +16,9 @@ export class SeatNumberGenerator {
     currentColumn = 0
     lastResult: SeatInfo | undefined
 
+    private generatedRows: string[] = []
+    private generatedSeats: string[] = []
+
     constructor(rowPattern: RowPattern, seatPattern: ColumnPattern, rows: number, columns: number) {
         this.rowPattern = rowPattern
         this.columnPattern = seatPattern
@@ -32,7 +35,17 @@ export class SeatNumberGenerator {
         } else {
             this.currentColumn++
         }
+        this.generatedRows.push(`${rowResult}`)
+        this.generatedSeats.push(`${columnResult}`)
         return {row: `${rowResult}`, seat: `${columnResult}`}
+    }
+
+    getRowLabels() {
+        return [...new Set(this.generatedRows)]
+    }
+
+    getColumnLabels() {
+        return [...new Set(this.generatedSeats)]
     }
 
     private createRowResult() {

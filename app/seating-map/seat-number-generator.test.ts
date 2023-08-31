@@ -136,6 +136,8 @@ describe('Seat Number Generator', () => {
             expect(gen.next()).to.deep.equal({row: 'A', seat: '3'})
             expect(gen.next()).to.deep.equal({row: 'A', seat: '2'})
             expect(gen.next()).to.deep.equal({row: 'A', seat: '1'})
+            expect(gen.getRowLabels()).to.deep.equal(["D", "C", "B", "A"])
+            expect(gen.getColumnLabels()).to.deep.equal(["4", "3", "2", "1"])
 
         })
     })
