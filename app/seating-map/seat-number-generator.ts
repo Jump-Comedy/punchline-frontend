@@ -1,6 +1,11 @@
 import {RowPattern, ColumnPattern} from "./seating-block";
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+export interface SeatInfo {
+    row: string
+    seat: string
+}
 export class SeatNumberGenerator {
 
     rowPattern: RowPattern
@@ -9,6 +14,7 @@ export class SeatNumberGenerator {
     columns: number
     currentRow = 0
     currentColumn = 0
+    lastResult: SeatInfo | undefined
 
     constructor(rowPattern: RowPattern, seatPattern: ColumnPattern, rows: number, columns: number) {
         this.rowPattern = rowPattern
@@ -17,7 +23,7 @@ export class SeatNumberGenerator {
         this.columns = columns
     }
 
-    next() {
+    next(): SeatInfo {
         const rowResult = this.createRowResult();
         const columnResult = this.createColumnResult();
         if (this.currentColumn === this.columns - 1) {
@@ -26,7 +32,7 @@ export class SeatNumberGenerator {
         } else {
             this.currentColumn++
         }
-        return `${rowResult}-${columnResult}`
+        return {row: `${rowResult}`, seat: `${columnResult}`}
     }
 
     private createRowResult() {
