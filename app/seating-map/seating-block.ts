@@ -3,10 +3,30 @@ import {Seat, SeatStatus} from "./seat";
 import {setDraggable} from "./make-draggable";
 import {Serialized} from "./serialized";
 import {SeatAllocation} from "../../models/models";
+import {SeatNumberGenerator} from "./seat-number-generator";
+import {Label} from "./label";
+import {v4 as uuidv4} from 'uuid';
+
+export enum ColumnPattern {
+    A_Z = "A-Z",
+    Z_A = "Z-A",
+    NUMERIC = "1,2,3",
+    NUMERIC_REVERSE = "3,2,1"
+}
+
+export enum RowPattern {
+    A_Z = "A-Z",
+    Z_A = "Z-A",
+    NUMERIC = "1,2,3",
+    NUMERIC_REVERSE = "3,2,1"
+}
 
 export interface CreateSeatingBlockFromDimensionsInput {
     rows: number
     columns: number
+    label: string
+    columnPattern: ColumnPattern
+    rowPattern: RowPattern
 }
 export type TwoD = {
     x: number
@@ -14,60 +34,94 @@ export type TwoD = {
 }
 
 export type CreateSeatingBlockFromSavedStateInput = TwoD &  {
-    children: Seat[]
+    children: any[]
 }
 
 export class SeatingBlock extends Container {
     static type = "SeatingBlock"
     id: string = ""
+    label: string = ""
+    rows: number = 0
+    columns: number = 0
+    columnPattern: ColumnPattern = ColumnPattern.NUMERIC
+    rowPattern: RowPattern = RowPattern.A_Z
     static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput) {
         const sb = new SeatingBlock()
+        sb.label = props.label
         sb.interactive = true
+        sb.rows = props.rows
+        sb.columns = props.columns
+        sb.rowPattern = props.rowPattern
+        sb.columnPattern = props.columnPattern
         setDraggable(sb)
-        sb.drawFromDimensions(props.rows, props.columns)
+        sb.drawFromDimensions()
         return sb
     }
 
-    static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput) {
+    static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput, draggable: boolean) {
         const sb = new SeatingBlock()
         sb.interactive = true
         sb.id = `${Math.random()}`
-        setDraggable(sb)
+        if (draggable) {
+            setDraggable(sb)
+        }
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
         for (const c of seatingBlockSavedState.children) {
-            const seat = await Seat.createNonInteractiveSeat()
-            seat.id = c.id
-            seat.x = c.x
-            seat.y = c.y
-            sb.addChild(seat)
+            if (c.type === 'Seat') {
+                const seat = await Seat.createNonInteractiveSeat()
+                seat.id = c.id
+                seat.x = c.x
+                seat.y = c.y
+                sb.addChild(seat)
+            } else if (c.type === 'Label') {
+                const text = new Label(c.text, c.style)
+                text.x = c.x
+                text.y = c.y
+                sb.addChild(text)
+            }
         }
         return sb
     }
 
-    static async createSeatingBlockFromSeatPicking(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput,
-                                                   seatAllocations: SeatAllocation[]) {
+    static async createSeatingBlockForSeatPicking(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput,
+                                                  seatAllocations: SeatAllocation[]) {
         const sb = new SeatingBlock()
         sb.interactive = false
         sb.id = `${Math.random()}`
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
         for (const c of seatingBlockSavedState.children) {
-            const allocation = seatAllocations.find(sa => sa.seatNumber === c.id)
-            const seat = await Seat.createInteractiveSeat(c.id, allocation ? allocation.status : SeatStatus.OPEN)
-            seat.x = c.x
-            seat.y = c.y
-            sb.addChild(seat)
+            if (c.type === 'Seat') {
+                const allocation = seatAllocations.find(sa => sa.seatId === c.id)
+                const seat = await Seat.createInteractiveSeat(c.id,  c.seatNumber,allocation ? allocation.status : SeatStatus.OPEN)
+                seat.x = c.x
+                seat.y = c.y
+                sb.addChild(seat)
+            } else if (c.type === 'Label') {
+                const text = new Label(c.text, c.style)
+                text.x = c.x
+                text.y = c.y
+                sb.addChild(text)
+            }
         }
         return sb
     }
 
-    private async drawFromDimensions(rows: number, columns: number) {
+    private async drawFromDimensions() {
+        this.x = 50
+        this.y = 50
         let x = 0
         let y = 0
-        for (let i=0; i<rows; i++) {
-            for (let j=0; j<columns; j++) {
+        let lastResult
+        const seatNumberGenerator = new SeatNumberGenerator(this.rowPattern, this.columnPattern, this.rows, this.columns)
+        for (let i=0; i<this.rows; i++) {
+            for (let j=0; j<this.columns; j++) {
                 const s = await Seat.createNonInteractiveSeat()
+                const seatInfo = seatNumberGenerator.next()
+                lastResult = seatInfo
+                s.seatNumber = this.label + ' ' + seatInfo.row + seatInfo.seat
+                s.id = uuidv4()
                 s.x = x
                 s.y = y
                 x += 25
@@ -76,6 +130,45 @@ export class SeatingBlock extends Container {
             x = 0
             y += 25
         }
+        const columnLabels = seatNumberGenerator.getColumnLabels()
+        const rowLabels = seatNumberGenerator.getRowLabels()
+        for (let i=0; i<rowLabels.length; i++) {
+            const text = new Label(rowLabels[i], {
+                fontFamily: 'Arial',
+                fontSize: 16,
+                fill: 0x000000,
+                align: 'center',
+
+            })
+            text.x = -15
+            text.y = i*25 + 2
+            this.addChild(text)
+        }
+        for (let i=0; i<columnLabels.length; i++) {
+            const text = new Label(columnLabels[i], {
+                fontFamily: 'Arial',
+                fontSize: 16,
+                fill: 0x000000,
+                align: 'center',
+
+            })
+            text.x = i*25 + 5
+            text.y = -20
+            this.addChild(text)
+        }
+        const header = new Label(this.label, {
+            fontFamily: 'Arial',
+            fontSize: 16,
+            fill: 0x000000,
+            align: 'center',
+
+        })
+        header.x = this.width / 2 - header.width
+        header.y = this.y - this.height - 5
+        console.log("this.width ", this.width)
+        this.addChild(header)
+        console.log("this.x is ")
+
     }
 
     toJson(): Serialized {
