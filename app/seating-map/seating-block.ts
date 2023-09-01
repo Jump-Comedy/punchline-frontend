@@ -1,4 +1,4 @@
-import {Container} from "pixi.js";
+import {Container, FederatedPointerEvent} from "pixi.js";
 import {Seat, SeatStatus} from "./seat";
 import {setDraggable} from "./make-draggable";
 import {Serialized} from "./serialized";
@@ -6,6 +6,7 @@ import {SeatAllocation} from "../../models/models";
 import {SeatNumberGenerator} from "./seat-number-generator";
 import {Label} from "./label";
 import {v4 as uuidv4} from 'uuid';
+import {ActionButton} from "./action-button";
 
 export enum ColumnPattern {
     A_Z = "A-Z",
@@ -64,6 +65,7 @@ export class SeatingBlock extends Container {
         sb.id = `${Math.random()}`
         if (draggable) {
             setDraggable(sb)
+            sb.addDeleteButton()
         }
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
@@ -163,12 +165,31 @@ export class SeatingBlock extends Container {
             align: 'center',
 
         })
-        header.x = this.width / 2 - header.width
-        header.y = this.y - this.height - 5
+        header.x =
+        header.y = -45
         console.log("this.width ", this.width)
         this.addChild(header)
         console.log("this.x is ")
+        this.addDeleteButton()
 
+    }
+
+    addDeleteButton() {
+        const deleteButton = new ActionButton("Delete", {
+            fontFamily: 'Arial',
+            fontSize: 16,
+            fill: 0x000000,
+            align: 'center',
+
+        })
+        deleteButton.x = -15
+        deleteButton.y = -45
+        deleteButton.interactive = true
+        deleteButton.on('pointerdown', (e: FederatedPointerEvent) => {
+            e.stopPropagation()
+            this.parent.removeChild(this)
+        })
+        this.addChild(deleteButton)
     }
 
     toJson(): Serialized {
