@@ -8,6 +8,7 @@ import {Serialized} from "./serialized";
 import {Seat, SeatNumberAndId, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
+import GenericObject from "./generic-object";
 
 export type OnAdminSeatSelectProps = {
     openSeats: Seat[]
@@ -20,7 +21,7 @@ export class SeatingChartContainer extends Container {
     seatSelectionsRequired: number
     seatsSelected: SeatNumberAndId[] = []
     seatAllocations: SeatAllocation[]
-    savedState: CreateSeatingBlockFromSavedStateInput[]
+    savedState: any[]
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
@@ -110,6 +111,14 @@ export class SeatingChartContainer extends Container {
         }
     }
 
+    addObject(params: {type: string}) {
+        if (params.type === 'washroom') {
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/9PfVBCf.png'}, true))
+        } else if (params.type === 'stage') {
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/iFIB5c8.png'}, true))
+        }
+    }
+
     addSeatingBlock(values: CreateSeatingBlockFromDimensionsInput) {
         console.log("adding seat l")
         const block = SeatingBlock.createFromDimensions(values)
@@ -120,12 +129,16 @@ export class SeatingChartContainer extends Container {
         console.log("loading....")
         for (const s of this.savedState) {
             let newElement
-            if (this.seatAllocations.length) {
+            if (this.seatAllocations.length && s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations)
-            } else {
+            } else if (s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
+            } else if (s.type === 'GenericObject') {
+                newElement = new GenericObject(s, this.draggable)
             }
-            this.addChild(newElement)
+            if (newElement) {
+                this.addChild(newElement)
+            }
         }
     }
 

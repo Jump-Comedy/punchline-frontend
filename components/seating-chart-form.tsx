@@ -22,7 +22,7 @@ export default function SeatingChartForm({seatingChartContainer}: SeatingChartFr
     return <>
         <div className={"flex"}>
         <div className={"flex flex-col"}>
-            <Stage options={ {backgroundColor: '#eee'} }  onMount={setApp}></Stage>
+            <Stage width={1200} height={1200} options={ { width: 1200, height: 1200, backgroundColor: '#eee'} }  onMount={setApp}></Stage>
         </div>
     </div>
     </>

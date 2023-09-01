@@ -36,6 +36,7 @@ export type TwoD = {
 
 export type CreateSeatingBlockFromSavedStateInput = TwoD &  {
     children: any[]
+    type?: string
 }
 
 export class SeatingBlock extends Container {
@@ -126,35 +127,35 @@ export class SeatingBlock extends Container {
                 s.id = uuidv4()
                 s.x = x
                 s.y = y
-                x += 25
+                x += 16
                 this.addChild(s)
             }
             x = 0
-            y += 25
+            y += 16
         }
         const columnLabels = seatNumberGenerator.getColumnLabels()
         const rowLabels = seatNumberGenerator.getRowLabels()
         for (let i=0; i<rowLabels.length; i++) {
             const text = new Label(rowLabels[i], {
                 fontFamily: 'Arial',
-                fontSize: 16,
+                fontSize: 13,
                 fill: 0x000000,
                 align: 'center',
 
             })
             text.x = -15
-            text.y = i*25 + 2
+            text.y = i*16
             this.addChild(text)
         }
         for (let i=0; i<columnLabels.length; i++) {
             const text = new Label(columnLabels[i], {
                 fontFamily: 'Arial',
-                fontSize: 16,
+                fontSize: 13,
                 fill: 0x000000,
                 align: 'center',
 
             })
-            text.x = i*25 + 5
+            text.x = i*16 + 3
             text.y = -20
             this.addChild(text)
         }

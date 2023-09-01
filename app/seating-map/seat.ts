@@ -48,7 +48,7 @@ export class Seat extends Sprite {
         seat.status = SeatStatus.OPEN
         seat.interactive = true
         seat.id = `${Math.random()}`
-        seat.scale = {x: .15, y: .15}
+        seat.scale = {x: .10, y: .10}
         seat.texture = await Texture.fromURL(openImageUrl)
         return seat
     }
@@ -60,7 +60,7 @@ export class Seat extends Sprite {
         seat.interactive = true
         seat.id = id
         seat.seatNumber = seatNumber
-        seat.scale = {x: .15, y: .15}
+        seat.scale = {x: .10, y: .10}
         seat.setTexture()
         return seat
     }
