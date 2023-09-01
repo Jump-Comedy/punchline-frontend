@@ -17,18 +17,19 @@ import {toastOptions} from "../utils/toast-options";
 import {useAppDispatch} from "../store/store";
 import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 import {getVariantDisplayTitle} from "./variant-info";
+import {SeatNumberAndId} from "../app/seating-map/seat";
 
 export type ReserveSeatValues = {
     cartId: string,
     variantId: string
-    seatNumbers: string[]
+    seatNumbersAndIds: SeatNumberAndId[]
 }
 
 export default function SeatSelector() {
     const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer | null>()
     const [showSeatSelector, setShowSeatSelector] = useState(false)
     const [variant, setVariant] = useState<ProductVariant>()
-    const [seatsSelected, setSeatsSelected] = useState<string[]>([])
+    const [seatsSelected, setSeatsSelected] = useState<SeatNumberAndId[]>([])
     const [getVariant] = useLazyGetProductVariantQuery()
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
     const [reserveSeats] = useReserveSeatsMutation()
@@ -70,7 +71,7 @@ export default function SeatSelector() {
         const params = {
             cartId: cart.id,
             variantId: variant?.id as string,
-            seatNumbers: seatsSelected
+            seatNumbersAndIds: seatsSelected
         }
         try {
             const c = await reserveSeats(params).unwrap()
@@ -82,7 +83,7 @@ export default function SeatSelector() {
         }
     }
 
-    function onSeatingChartUpdate (seatsSelected: string[]): undefined {
+    function onSeatingChartUpdate (seatsSelected: SeatNumberAndId[]): undefined {
         setSeatsSelected(s => {
             return structuredClone(seatsSelected)
         })

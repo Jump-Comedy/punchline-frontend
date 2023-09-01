@@ -14,11 +14,11 @@ import {toastOptions} from "../utils/toast-options";
 import {TextInput} from "./forms/text-input";
 import {Form, Formik} from "formik";
 export type BlockSeatsValues = {
-    seatNumbers: string[]
+    seatIds: string[]
     variantId: string
 }
 export type SeatPricesValues = {
-    seatNumbers: string[]
+    seatIds: string[]
     variantId: string
     prices: {currencyCode: string, amount: number}[]
 }
@@ -46,7 +46,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
     const blockSeatsHandler = async () => {
         try {
             await blockSeats({
-                seatNumbers: selectedSeats.openSeats.map(s => s.id),
+                seatIds: selectedSeats.openSeats.map(s => s.id),
                 variantId: variant?.id as string
             }).unwrap()
             setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
@@ -60,7 +60,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
     const unblockSeatsHandler = async () => {
         try {
             await unblockSeats({
-                seatNumbers: selectedSeats.blockedSeats.map(s => s.id),
+                seatIds: selectedSeats.blockedSeats.map(s => s.id),
                 variantId: variant?.id as string
             }).unwrap()
             setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
@@ -108,7 +108,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
             <div className="modal-box w-64 max-w-5xl">
                 <Formik enableReinitialize={true} initialValues={ {
                     variantId: variant.id,
-                    seatNumbers: selectedSeats.openSeats.map(s => s.id).concat(selectedSeats.blockedSeats.map(s => s.id)),
+                    seatIds: selectedSeats.openSeats.map(s => s.id).concat(selectedSeats.blockedSeats.map(s => s.id)),
                     prices: variant.prices.map(p => ({currencyCode: p.currency_code, amount: 0}))
                 } } onSubmit={async (values: SeatPricesValues) => {
                     try {

@@ -5,9 +5,10 @@ import {
     SeatingBlock
 } from "./seating-block";
 import {Serialized} from "./serialized";
-import {Seat, SeatStatus, selectedImageUrl} from "./seat";
+import {Seat, SeatNumberAndId, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
+
 export type OnAdminSeatSelectProps = {
     openSeats: Seat[]
     blockedSeats: Seat[]
@@ -15,24 +16,25 @@ export type OnAdminSeatSelectProps = {
 const backgroundImageUrl = "https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8N3x8fGVufDB8fHx8fA%3D%3D&w=1000&q=80"
 export class SeatingChartContainer extends Container {
 
+    draggable: boolean
     seatSelectionsRequired: number
-    seatsSelected: string[] = []
+    seatsSelected: SeatNumberAndId[] = []
     seatAllocations: SeatAllocation[]
     savedState: CreateSeatingBlockFromSavedStateInput[]
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
-    onSeatingChartUpdate: (seatsSelected: string[]) => undefined
+    onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
                     selectable = false,
                     seatSelectionsRequired = 0,
-                    onSeatingChartUpdate = (s: string[]) => {console.log("not implemented"); return undefined},
+                    onSeatingChartUpdate = (s: SeatNumberAndId[]) => {console.log("not implemented"); return undefined},
                     seatAllocations = [],
                     savedState = [],
                     onAdminSeatSelect = (props: OnAdminSeatSelectProps) => console.log("not implemented")
 
 }: {
         selectable?: boolean,
-        onSeatingChartUpdate?: (seatsSelected: string[]) => undefined,
+        onSeatingChartUpdate?: (seatsSelected: SeatNumberAndId[]) => undefined,
         seatSelectionsRequired?: number,
         seatAllocations?: SeatAllocation[],
         savedState?: CreateSeatingBlockFromSavedStateInput[],
@@ -57,6 +59,7 @@ export class SeatingChartContainer extends Container {
         if (selectable) {
             new Rubberband(this, this.containsSeatsCallback.bind(this))
         }
+        this.draggable = !selectable
     }
 
     async containsSeatsCallback(seats: Seat[]) {
@@ -85,24 +88,24 @@ export class SeatingChartContainer extends Container {
     }
 
     requestToSelect(seat: Seat): boolean {
-        console.log("request to select")
-        return seat.status === SeatStatus.OPEN && !this.seatsSelected.includes(seat.id) && this.seatsSelected.length < this.seatSelectionsRequired
+        console.log("request to select", this.seatsSelected)
+        return seat.status === SeatStatus.OPEN && !this.seatsSelected.map(s => s.seatId).includes(seat.id) && this.seatsSelected.length < this.seatSelectionsRequired
     }
 
     requestToUnselect(seat: Seat): boolean {
         console.log("request to unselect")
-        return seat.status === SeatStatus.RESERVED_BY_CURRENT_CART && this.seatsSelected.includes(seat.id)
+        return seat.status === SeatStatus.RESERVED_BY_CURRENT_CART && this.seatsSelected.map(s => s.seatId).includes(seat.id)
     }
 
     seatModified(seat: Seat, e: FederatedPointerEvent) {
-        console.log("in seat modified ")
+        console.log("in seat modified ", seat)
         if (seat.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
             console.log("seat was reserved, adding to seatsSelected ", seat.id)
-            this.seatsSelected.push(seat.id)
+            this.seatsSelected.push({seatId: seat.id, seatNumber: seat.seatNumber})
             this.onSeatingChartUpdate(this.seatsSelected)
         } else if (seat.status === SeatStatus.OPEN) {
             console.log("seat was unreserved, removing from seatsSelected ", seat.id)
-            this.seatsSelected = this.seatsSelected.filter(item => item !== seat.id)
+            this.seatsSelected = this.seatsSelected.filter(item => item.seatId !== seat.id)
             this.onSeatingChartUpdate(this.seatsSelected)
         }
     }
@@ -118,9 +121,9 @@ export class SeatingChartContainer extends Container {
         for (const s of this.savedState) {
             let newElement
             if (this.seatAllocations.length) {
-                newElement = await SeatingBlock.createSeatingBlockFromSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations)
+                newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations)
             } else {
-                newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput)
+                newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
             }
             this.addChild(newElement)
         }
@@ -129,6 +132,7 @@ export class SeatingChartContainer extends Container {
     toJson(): any {
         let result: Serialized[] = []
         this.internalSave(this.children, result)
+        console.log("result is ", result)
         return result
     }
 
@@ -136,6 +140,7 @@ export class SeatingChartContainer extends Container {
         for (const c of children) {
             if (c.toJson) {
                 const j = c.toJson()
+                console.log("j is ", j)
                 j.children = []
                 json.push(j)
                 this.internalSave(c.children, j.children)

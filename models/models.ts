@@ -480,6 +480,7 @@ export type SeatingChart = {
 
 export type SeatAllocation = {
     seatNumber: string
+    seatId: string
     selectedInCart: boolean
     status: SeatStatus
 }

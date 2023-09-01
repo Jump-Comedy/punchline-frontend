@@ -5,13 +5,14 @@ import Link from "next/link";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {Form, Formik} from "formik";
-import {CreateSeatingBlockFromDimensionsInput} from "../../../../seating-map/seating-block";
+import {ColumnPattern, CreateSeatingBlockFromDimensionsInput, RowPattern} from "../../../../seating-map/seating-block";
 import {TextInput} from "../../../../../components/forms/text-input";
 import {toast} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../../../../../store/apiSlice";
 import {SeatingChartContainer} from "../../../../seating-map/seating-chart-container";
 import {SeatingChart} from "../../../../../models/models";
+import {SelectInput} from "../../../../../components/forms/select-input";
 
 export default function Page({params}: any) {
 
@@ -67,23 +68,29 @@ export default function Page({params}: any) {
 
         <dialog className={`modal ${open ? 'modal-open' : ''}`}>
             <div className={`modal-box`}>
-                <h3 className="font-bold text-lg">Hello!</h3>
-                <div className="modal-action">
+                <h3 className="font-bold text-lg">Add a Section</h3>
                     <Formik onSubmit={(values: CreateSeatingBlockFromDimensionsInput) => {
                         seatingChartContainer?.addSeatingBlock(values)
                         setOpen(false)
-                    } } initialValues={ {rows: 3, columns: 2} } >{props =>
+                    } } initialValues={ {rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
                         <Form>
-                            <div className={"w-40"}>
-                                <TextInput name={"rows"} label={"Rows"}/>
-                                <TextInput name={"columns"} label={"Columns"}/>
-                            </div>
+                            <div className={"w-64 mt-4"}>
+                                <div className={"grid grid-cols-2 gap-4"}>
+                                    <div className={"col-span-2"}><TextInput name={"label"} label={"Section Name"} placeholder={"GA"}/></div>
+                                    <div><TextInput name={"rows"} label={"Rows"}/></div>
+                                    <div><TextInput name={"columns"} label={"Seats"}/></div>
+                                    <SelectInput name={"rowPattern"} label={"Row Pattern"} options={Object.values(RowPattern)}/>
+                                    <SelectInput name={"columnPattern"} label={"Seat Pattern"} options={Object.values(ColumnPattern)}/>
 
-                            <button type={"button"} onClick={() => setOpen(false)} className="btn btn-ghost">Close</button>
-                            <button className="btn btn-primary">Add</button>
+                                </div>
+
+                            </div>
+                            <div className={"modal-action"}>
+                                <button type={"button"} onClick={() => setOpen(false)} className="btn btn-ghost">Close</button>
+                                <button className="btn btn-primary">Add</button>
+                            </div>
                         </Form>}
                     </Formik>
-                </div>
             </div>
         </dialog>
     </>

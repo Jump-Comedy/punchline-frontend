@@ -1,6 +1,5 @@
 "use client"
 import {FederatedPointerEvent, Sprite, Texture} from "pixi.js";
-import {Serialized} from "./serialized";
 import {SeatingChartContainer} from "./seating-chart-container";
 
 const occupiedImageUrl = 'https://i.imgur.com/SvETeIl.png';
@@ -13,10 +12,16 @@ export enum SeatStatus {
     RESERVED = "reserved",
     RESERVED_BY_CURRENT_CART = "selected"
 }
+
+export type SeatNumberAndId = {
+    seatNumber: string
+    seatId: string
+}
+
 export class Seat extends Sprite {
     status: SeatStatus = SeatStatus.OPEN
-    static type: string = 'Seat'
     id: string = ""
+    seatNumber: string = ""
 
     constructor() {
         super();
@@ -48,11 +53,13 @@ export class Seat extends Sprite {
         return seat
     }
 
-    static async createInteractiveSeat(id: string, status: SeatStatus): Promise<Seat> {
+    static async createInteractiveSeat(id: string, seatNumber: string, status: SeatStatus): Promise<Seat> {
+        console.log("in interactive ", status, id)
         const seat = new Seat()
         seat.status = status
         seat.interactive = true
         seat.id = id
+        seat.seatNumber = seatNumber
         seat.scale = {x: .15, y: .15}
         seat.setTexture()
         return seat
@@ -64,19 +71,23 @@ export class Seat extends Sprite {
     }
 
     private async setTexture() {
+        console.log("this.status is ", this.status)
         if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
             this.texture = await Texture.fromURL(selectedImageUrl)
         } else if (this.status === SeatStatus.OPEN) {
+            console.log("setting texture to open")
             this.texture = await Texture.fromURL(openImageUrl)
         } else {
+            console.log("setting texture to not open")
             this.texture = await Texture.fromURL(occupiedImageUrl)
         }
     }
 
-    toJson(): Serialized {
+    toJson(): any {
         return {
             id: this.id,
-            type: Seat.type,
+            seatNumber: this.seatNumber,
+            type: 'Seat',
             x: this.x,
             y: this.y,
             scale: {
