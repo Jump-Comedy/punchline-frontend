@@ -18,7 +18,7 @@ export default function Page() {
             onClick={() => setOpenAddModal(true)}
             linkText={"Create Seating Chart"}
             title={"Seating Charts"}
-            description={"You can create seating charts and then assign them to events."}/>
+            description={"You can create seating charts here and then configure them for each event while editing the event."}/>
 
         {seatingCharts.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
