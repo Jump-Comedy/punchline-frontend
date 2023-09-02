@@ -18,6 +18,7 @@ import {useAppDispatch} from "../store/store";
 import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 import {getVariantDisplayTitle} from "./variant-info";
 import {SeatNumberAndId} from "../app/seating-map/seat";
+import {useRouter} from "next/navigation";
 
 export type ReserveSeatValues = {
     cartId: string,
@@ -34,7 +35,7 @@ export default function SeatSelector() {
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
     const [reserveSeats] = useReserveSeatsMutation()
     const [getSeatingChart] = useGetSeatingChartMutation()
-
+    const router = useRouter()
     const cart = useSelector(selectCartState) as Cart
     const dispatch = useAppDispatch()
     useEffect(() => {
@@ -78,6 +79,7 @@ export default function SeatSelector() {
             setShowSeatSelector(s => false)
             setSeatingChartContainer(scc => null)
             await dispatch(replaceCart(c))
+            router.push('/store/cart')
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
         }
