@@ -94,23 +94,18 @@ export class SeatingChartContainer extends Container {
     }
 
     requestToSelect(seat: Seat): boolean {
-        console.log("request to select", this.seatsSelected)
         return seat.status === SeatStatus.OPEN && !this.seatsSelected.map(s => s.seatId).includes(seat.id) && this.seatsSelected.length < this.seatSelectionsRequired
     }
 
     requestToUnselect(seat: Seat): boolean {
-        console.log("request to unselect")
         return seat.status === SeatStatus.RESERVED_BY_CURRENT_CART && this.seatsSelected.map(s => s.seatId).includes(seat.id)
     }
 
     seatModified(seat: Seat, e: FederatedPointerEvent) {
-        console.log("in seat modified ", seat)
         if (seat.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
-            console.log("seat was reserved, adding to seatsSelected ", seat.id)
             this.seatsSelected.push({seatId: seat.id, seatNumber: seat.seatNumber})
             this.onSeatingChartUpdate(this.seatsSelected)
         } else if (seat.status === SeatStatus.OPEN) {
-            console.log("seat was unreserved, removing from seatsSelected ", seat.id)
             this.seatsSelected = this.seatsSelected.filter(item => item.seatId !== seat.id)
             this.onSeatingChartUpdate(this.seatsSelected)
         }
@@ -125,13 +120,11 @@ export class SeatingChartContainer extends Container {
     }
 
     addSeatingBlock(values: CreateSeatingBlockFromDimensionsInput) {
-        console.log("adding seat l")
         const block = SeatingBlock.createFromDimensions(values)
         this.addChild(block)
     }
 
     async load() {
-        console.log("loading....")
         for (const s of this.savedState) {
             let newElement
             if (this.seatAllocations.length && s.type === 'SeatingBlock') {
@@ -150,7 +143,6 @@ export class SeatingChartContainer extends Container {
     toJson(): any {
         let result: Serialized[] = []
         this.internalSave(this.children, result)
-        console.log("result is ", result)
         return result
     }
 
@@ -158,7 +150,6 @@ export class SeatingChartContainer extends Container {
         for (const c of children) {
             if (c.toJson) {
                 const j = c.toJson()
-                console.log("j is ", j)
                 j.children = []
                 json.push(j)
                 this.internalSave(c.children, j.children)

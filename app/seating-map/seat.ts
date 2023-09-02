@@ -33,12 +33,10 @@ export class Seat extends Sprite {
     seatClicked(e: FederatedPointerEvent) {
         const container = this.parent?.parent as SeatingChartContainer;
         if (container.requestToSelect(this)) {
-            console.log("request to select = true")
             this.status = SeatStatus.RESERVED_BY_CURRENT_CART
             container.seatModified(this, e);
             this.setTexture();
         } else if (container.requestToUnselect(this)) {
-            console.log("request to unselect = true")
             this.status = SeatStatus.OPEN
             container.seatModified(this, e);
             this.setTexture();
@@ -56,7 +54,6 @@ export class Seat extends Sprite {
     }
 
     static async createInteractiveSeat(id: string, seatNumber: string, status: SeatStatus): Promise<Seat> {
-        console.log("in interactive ", status, id)
         const seat = new Seat()
         seat.status = status
         seat.interactive = true
@@ -73,14 +70,11 @@ export class Seat extends Sprite {
     }
 
     private async setTexture() {
-        console.log("this.status is ", this.status)
         if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
             this.texture = await Texture.fromURL(selectedImageUrl)
         } else if (this.status === SeatStatus.OPEN) {
-            console.log("setting texture to open")
             this.texture = await Texture.fromURL(openImageUrl)
         } else {
-            console.log("setting texture to not open")
             this.texture = await Texture.fromURL(occupiedImageUrl)
         }
     }
