@@ -171,9 +171,7 @@ export class SeatingBlock extends Container {
         })
         header.x = -45
         header.y = -45
-        console.log("this.width ", this.width)
         this.addChild(header)
-        console.log("this.x is ")
         this.addDeleteButton()
 
     }
