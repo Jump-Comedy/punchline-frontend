@@ -13,6 +13,8 @@ import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {TextInput} from "./forms/text-input";
 import {Form, Formik} from "formik";
+import Image from "next/image";
+import {blockedImageUrl, occupiedImageUrl, openImageUrl, reservedImageUrl} from "../app/seating-map/seat";
 export type BlockSeatsValues = {
     seatIds: string[]
     variantId: string
@@ -96,11 +98,23 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
                     {variant.product.title} |  {getVariantDisplayTitle(variant, false)}</h3>
                 <div className={"divider"}/>
 
-                <div className={"flex flex-col gap-2 justify-center"}>
-                    <div className={"flex gap-x-2 justify-center"}>
+                <div className={"flex flex-col gap-2 items-center"}>
+                    <div className={"flex gap-x-2 items-center"}>
                         <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
                         <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
                         <button onClick={onClose} className={"btn btn-ghost"}>Close</button>
+                        <div className={"flex flex-col gap-1 items-center justify-items-end"}>
+                            <div className={"flex grid grid-cols-2 items-center"}>
+                                <div>
+                                    <div className={"flex items-center gap-x-1"}><Image src={openImageUrl} alt={"Open"} height={15} width={15}/><div className={"text text-xs"}>Open</div></div>
+                                    <div className={"flex items-center gap-x-1"}><Image src={occupiedImageUrl} alt={"Taken"} height={15} width={15}/><div className={"text text-xs"}>Taken</div></div>
+                                </div>
+                                <div>
+                                    <div className={"flex items-center gap-x-1"}><Image src={blockedImageUrl} alt={"Blocked"} height={15} width={15}/><div className={"text text-xs"}>Blocked</div></div>
+                                    <div className={"flex items-center gap-x-1"}><Image src={reservedImageUrl} alt={"Reserved"} height={15} width={15}/><div className={"text text-xs"}>Reserved in a Cart</div></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
                 </div>

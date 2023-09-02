@@ -1,10 +1,12 @@
 "use client"
 import {FederatedPointerEvent, Sprite, Texture} from "pixi.js";
 import {SeatingChartContainer} from "./seating-chart-container";
-
-const occupiedImageUrl = 'https://i.imgur.com/SvETeIl.png';
-const openImageUrl = 'https://i.imgur.com/kCHY0kV.png';
+import {v4 as uuidv4} from 'uuid';
+export const occupiedImageUrl = 'https://i.imgur.com/SvETeIl.png';
+export const openImageUrl = 'https://i.imgur.com/kCHY0kV.png';
 export const selectedImageUrl = 'https://i.imgur.com/5BmurRv.png'
+export const blockedImageUrl = 'https://i.imgur.com/maoMyjo.png'
+export const reservedImageUrl = 'https://i.imgur.com/EMNadzc.png'
 export enum SeatStatus {
     OPEN = "open",
     BLOCKED = "blocked",
@@ -47,7 +49,7 @@ export class Seat extends Sprite {
         const seat = new Seat()
         seat.status = SeatStatus.OPEN
         seat.interactive = true
-        seat.id = `${Math.random()}`
+        seat.id = uuidv4()
         seat.scale = {x: .10, y: .10}
         seat.texture = await Texture.fromURL(openImageUrl)
         return seat
@@ -94,6 +96,18 @@ export class Seat extends Sprite {
                 x: this.scale.x,
                 y: this.scale.y
             }
+        }
+    }
+
+    async setDetailedTextures() {
+        if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART || this.status == SeatStatus.RESERVED) {
+            this.texture = await Texture.fromURL(reservedImageUrl)
+        } else if (this.status === SeatStatus.OPEN) {
+            this.texture = await Texture.fromURL(openImageUrl)
+        } else if (this.status === SeatStatus.BLOCKED) {
+            this.texture = await Texture.fromURL(blockedImageUrl)
+        } else if (this.status === SeatStatus.TAKEN) {
+            this.texture = await Texture.fromURL(occupiedImageUrl)
         }
     }
 }

@@ -130,7 +130,7 @@ export class SeatingChartContainer extends Container {
         for (const s of this.savedState) {
             let newElement
             if (this.seatAllocations.length && s.type === 'SeatingBlock') {
-                newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations)
+                newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations, this.draggable)
             } else if (s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
             } else if (s.type === 'GenericObject') {

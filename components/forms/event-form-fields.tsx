@@ -247,7 +247,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>}
                         {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
-                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Pricing & Seats</button> : <div className={"text-xs"}>Save show to see more options</div>}
+                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save show to see more options</div>}
                         </div>}
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner (optional)</div>
