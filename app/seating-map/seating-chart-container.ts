@@ -18,6 +18,7 @@ const backgroundImageUrl = "https://i.imgur.com/mjeNKSi.png"
 export class SeatingChartContainer extends Container {
 
     draggable: boolean
+    showDeleteOptionOnObjects: boolean
     seatSelectionsRequired: number
     seatsSelected: SeatNumberAndId[] = []
     seatAllocations: SeatAllocation[]
@@ -27,6 +28,7 @@ export class SeatingChartContainer extends Container {
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
                     selectable = false,
+                    showDeleteOptionOnObjects = false,
                     seatSelectionsRequired = 0,
                     onSeatingChartUpdate = (s: SeatNumberAndId[]) => {console.log("not implemented"); return undefined},
                     seatAllocations = [],
@@ -35,6 +37,8 @@ export class SeatingChartContainer extends Container {
 
 }: {
         selectable?: boolean,
+        draggable?: boolean,
+        showDeleteOptionOnObjects?: boolean,
         onSeatingChartUpdate?: (seatsSelected: SeatNumberAndId[]) => undefined,
         seatSelectionsRequired?: number,
         seatAllocations?: SeatAllocation[],
@@ -61,6 +65,7 @@ export class SeatingChartContainer extends Container {
             new Rubberband(this, this.containsSeatsCallback.bind(this))
         }
         this.draggable = !selectable
+        this.showDeleteOptionOnObjects = showDeleteOptionOnObjects
     }
 
     async containsSeatsCallback(seats: Seat[]) {
@@ -134,7 +139,7 @@ export class SeatingChartContainer extends Container {
             } else if (s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
             } else if (s.type === 'GenericObject') {
-                newElement = new GenericObject(s, this.draggable)
+                newElement = new GenericObject(s, this.showDeleteOptionOnObjects)
             }
             if (newElement) {
                 this.addChild(newElement)

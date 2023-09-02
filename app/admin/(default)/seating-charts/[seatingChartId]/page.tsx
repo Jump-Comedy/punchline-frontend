@@ -28,7 +28,8 @@ export default function Page({params}: any) {
             try {
                 const sc = await getSeatingChart(params.seatingChartId).unwrap()
                 setSeatingChartContainer(new SeatingChartContainer({
-                    savedState: sc.content
+                    savedState: sc.content,
+                    showDeleteOptionOnObjects: true
                 }))
                 setSeatingChart(sc)
             } catch (e: any) {
@@ -62,13 +63,15 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={`Edit ${seatingChart.name}`}/>
-        <div className={"flex flex-col gap-2"}>
-            <div className={"flex gap-x-2"}>
-                <button className={"btn btn-accent"} onClick={() => setOpenAddSection(true)}>Add a Seating Section</button>
-                <button className={"btn btn-accent"} onClick={() => setOpenAddGenericObject(true)}>Add an Object</button>
+        <div className={"flex flex-col gap-2 w-fit"}>
+            <div className={"flex justify-between"}>
+                <div className={"flex gap-x-2"}>
+                    <button className={"btn btn-accent"} onClick={() => setOpenAddSection(true)}>Add a Seating Section</button>
+                    <button className={"btn btn-accent"} onClick={() => setOpenAddGenericObject(true)}>Add an Object</button>
+                </div>
                 <button className={"btn btn-primary"} onClick={() => save()}>Save Changes</button>
             </div>
-            <div>
+            <div className={"bg-okdopebtn"}>
                 <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
             </div>
         </div>
