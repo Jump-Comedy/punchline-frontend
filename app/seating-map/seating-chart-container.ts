@@ -116,6 +116,8 @@ export class SeatingChartContainer extends Container {
             this.addChild(new GenericObject({url: 'https://i.imgur.com/9PfVBCf.png'}, true))
         } else if (params.type === 'stage') {
             this.addChild(new GenericObject({url: 'https://i.imgur.com/iFIB5c8.png'}, true))
+        } else if (params.type === 'bar') {
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/lNKQiMA.png'}, true))
         }
     }
 
