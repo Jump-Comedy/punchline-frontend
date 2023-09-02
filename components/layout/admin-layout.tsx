@@ -60,7 +60,7 @@ const nav: NavItem[] = [
     { name: 'Reviews', href: '/admin/reviews', icon: FaStar, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
     { name: 'Contests', href: '/admin/contests/', icon: FaGamepad, current: false, roles: [ROLE_ADMIN, ROLE_COMIC] },
-    { name: 'Seating Charts', href: '/admin/seating-charts/', icon: FaChair, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Seating Charts', href: '/admin/seating-charts/', icon: FaChair, current: false, roles: [ROLE_ADMIN, ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
     { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
     { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN] },
