@@ -16,6 +16,14 @@ export default [
         description: 'Customers see events in their neighborhood first, then the city, then the province and then the country.',
     },
     {
+        title: 'Early Bird Specials',
+        description: 'Site prices based on dates to create early bird specials.',
+    },
+    {
+        title: 'Seating Charts',
+        description: 'Create flexible seating charts with reserved seating capabilities.',
+    },
+    {
         title: 'Campaign Management & Mailing Lists',
         description: 'Manage mailing lists, campaigns and send emails to your customers with full open, click and bounce tracking. '
     },
