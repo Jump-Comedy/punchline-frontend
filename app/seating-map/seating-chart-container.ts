@@ -14,7 +14,7 @@ export type OnAdminSeatSelectProps = {
     openSeats: Seat[]
     blockedSeats: Seat[]
 }
-const backgroundImageUrl = "https://images.unsplash.com/flagged/photo-1593005510329-8a4035a7238f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8N3x8fGVufDB8fHx8fA%3D%3D&w=1000&q=80"
+const backgroundImageUrl = "https://i.imgur.com/mjeNKSi.png"
 export class SeatingChartContainer extends Container {
 
     draggable: boolean

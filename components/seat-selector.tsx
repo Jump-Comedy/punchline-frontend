@@ -94,19 +94,27 @@ export default function SeatSelector() {
     return <div>
         <ToastContainer/>
         <dialog className={`modal ${showSeatSelector ? 'modal-open' : ''}`}>
-            <div className="modal-box w-full max-w-5xl">
-                <h3 className="font-bold text-lg">Seat Selector</h3>
-
+            <div className="modal-box w-full max-w-fit">
+                <h3 className="font-bold text-2xl text-center">
+                    Please select <span className={"font-bold"}>{seatingChartContainer.seatSelectionsRequired}</span> seats.
+                </h3>
+                <div className={"divider"}/>
                 {
-                    variant && <div>
-                        <div className={"flex"}>
-                            {getVariantDisplayTitle(variant, false)}
-                            <p className="py-4">Please select {seatingChartContainer.seatSelectionsRequired} seats.</p> {seatsSelected.length}
-                            <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
+                    variant && <><div className={"flex gap-x-4 items-center mb-4"}>
+                        <div className={"flex flex-col"}>
+                            <div className={"text text-gray-500 text-sm"}>Show Name</div>
+                            <div className={"text text-4xl font-bold"}>{variant.product.title}</div>
+                            <div className={"text text-lg font-bold"}>{getVariantDisplayTitle(variant, false)}</div>
                         </div>
-                    <SeatingChartForm
-                        seatingChartContainer={seatingChartContainer} />
+                        <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
                     </div>
+                    <div>
+
+
+                        <SeatingChartForm
+                            seatingChartContainer={seatingChartContainer} />
+                    </div>
+                    </>
                 }
             </div>
         </dialog>

@@ -91,16 +91,22 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
     if (!seatingChartContainer || !variant) return <></>
     return <div>
         <dialog id="my_modal_1" className="modal modal-open">
-            <div className="modal-box w-3/4 max-w-5xl">
-                <h3 className="font-bold text-lg">Hello!</h3>
-                <p className="py-4">{getVariantDisplayTitle(variant)}</p>
-                <div className={"flex gap-x-2"}>
-                    <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
-                    <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
-                    <button onClick={() => setShowPriceDialog(true)} disabled={!selectedSeats.openSeats.length && !selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Set Price</button>
-                    <button onClick={onClose} className={"btn btn-ghost"}>Close</button>
+            <div className="modal-box w-full max-w-fit">
+                <h3 className="text text-2xl font-bold text-center">
+                    {variant.product.title} |  {getVariantDisplayTitle(variant, false)}</h3>
+                <div className={"divider"}/>
+
+                <div className={"flex flex-col gap-2 justify-center"}>
+                    <div className={"flex gap-x-2 justify-center"}>
+                        <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
+                        <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
+                        <button onClick={onClose} className={"btn btn-ghost"}>Close</button>
+                    </div>
+                    <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
                 </div>
-                <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
+{/*
+                    <button onClick={() => setShowPriceDialog(true)} disabled={!selectedSeats.openSeats.length && !selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Set Price</button>
+*/}
             </div>
         </dialog>
 

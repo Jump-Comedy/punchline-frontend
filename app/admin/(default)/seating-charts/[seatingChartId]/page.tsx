@@ -46,28 +46,32 @@ export default function Page({params}: any) {
                 name: seatingChart?.name,
                 content: result
             }).unwrap()
+            toast.success("Seating chart updated", toastOptions)
         } catch (e: any) {
             toast.warning(e.data.error[0], toastOptions)
         }
     }
 
-    if (!seatingChartContainer) return <div>Loading...</div>
+    if (!seatingChartContainer || !seatingChart) return <div>Loading...</div>
     return <>
 
-        <PageName title={"Edit Seating Chart"}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/seating-charts"}>Manage Seating Charts</Link></li>
-                <li>Edit Seating Chart</li>
+                <li>Edit {seatingChart.name}</li>
             </ul>
         </div>
-        <button className={"btn btn-primary"} onClick={() => setOpenAddSection(true)}>Add a Seating Section</button>
-        <button className={"btn btn-primary"} onClick={() => setOpenAddGenericObject(true)}>Add an Object</button>
-        <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
-        <div className={"flex flex-col gap-y-4"}>
-            <button className={"btn btn-secondary"} onClick={() => save()}>Save</button>
+        <PageName title={`Edit ${seatingChart.name}`}/>
+        <div className={"flex flex-col gap-2"}>
+            <div className={"flex gap-x-2"}>
+                <button className={"btn btn-accent"} onClick={() => setOpenAddSection(true)}>Add a Seating Section</button>
+                <button className={"btn btn-accent"} onClick={() => setOpenAddGenericObject(true)}>Add an Object</button>
+                <button className={"btn btn-primary"} onClick={() => save()}>Save Changes</button>
+            </div>
+            <div>
+                <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
+            </div>
         </div>
-
         <dialog className={`modal ${openAddSection ? 'modal-open' : ''}`}>
             <div className={`modal-box`}>
                 <h3 className="font-bold text-lg">Add a Section</h3>
@@ -76,13 +80,13 @@ export default function Page({params}: any) {
                         setOpenAddSection(false)
                     } } initialValues={ {rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
                         <Form>
-                            <div className={"w-64 mt-4"}>
+                            <div className={"w-96 mt-4"}>
                                 <div className={"grid grid-cols-2 gap-4"}>
                                     <div className={"col-span-2"}><TextInput name={"label"} label={"Section Name"} placeholder={"GA"}/></div>
-                                    <div><TextInput name={"rows"} label={"Rows"}/></div>
-                                    <div><TextInput name={"columns"} label={"Seats"}/></div>
-                                    <SelectInput name={"rowPattern"} label={"Row Pattern"} options={Object.values(RowPattern)}/>
-                                    <SelectInput name={"columnPattern"} label={"Seat Pattern"} options={Object.values(ColumnPattern)}/>
+                                    <div><TextInput name={"rows"} label={"Number of Rows"}/></div>
+                                    <div><TextInput name={"columns"} label={"Number of Seats per Row"}/></div>
+                                    <SelectInput name={"rowPattern"} label={"Row Naming Pattern"} options={Object.values(RowPattern)}/>
+                                    <SelectInput name={"columnPattern"} label={"Seat Naming Pattern"} options={Object.values(ColumnPattern)}/>
 
                                 </div>
 
@@ -99,6 +103,9 @@ export default function Page({params}: any) {
         <dialog className={`modal ${openAddGenericObject ? 'modal-open' : ''}`}>
             <div className={`modal-box`}>
                 <h3 className="font-bold text-lg">Add Object</h3>
+                <p>
+                    Click on an item to add it to the seating chart.
+                </p>
                 <Formik onSubmit={(values: {type: string}) => {
                     console.log("adding")
                     seatingChartContainer?.addObject({type: values.type})
@@ -106,7 +113,7 @@ export default function Page({params}: any) {
                 } } initialValues={ { type: "" } } >{props =>
                     <Form>
                         <div className={"w-64 mt-4"}>
-                            <div className={"grid grid-cols-2 gap-4"}>
+                            <div className={"grid grid-cols-2 gap-4 items-center"}>
                                 <Image onClick={() => {
                                     props.values.type = 'washroom'
                                     props.submitForm()

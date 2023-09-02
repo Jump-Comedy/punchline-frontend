@@ -33,12 +33,12 @@ export default class GenericObject extends Container {
         console.log("in here ")
         const deleteButton = new ActionButton("Delete", {
             fontFamily: 'Arial',
-            fontSize: 16,
+            fontSize: 12,
             fill: 0x000000,
             align: 'center',
 
         })
-        deleteButton.x = 0
+        deleteButton.x = 8
         deleteButton.y = -15
         deleteButton.interactive = true
         deleteButton.on('pointerdown', (e: FederatedPointerEvent) => {

@@ -166,7 +166,7 @@ export class SeatingBlock extends Container {
             align: 'center',
 
         })
-        header.x =
+        header.x = -45
         header.y = -45
         console.log("this.width ", this.width)
         this.addChild(header)
@@ -178,13 +178,13 @@ export class SeatingBlock extends Container {
     addDeleteButton() {
         const deleteButton = new ActionButton("Delete", {
             fontFamily: 'Arial',
-            fontSize: 16,
+            fontSize: 12,
             fill: 0x000000,
             align: 'center',
 
         })
-        deleteButton.x = -15
-        deleteButton.y = -45
+        deleteButton.x = -45
+        deleteButton.y = -65
         deleteButton.interactive = true
         deleteButton.on('pointerdown', (e: FederatedPointerEvent) => {
             e.stopPropagation()
