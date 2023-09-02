@@ -94,17 +94,22 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
     return <div>
         <dialog id="my_modal_1" className="modal modal-open">
             <div className="modal-box w-full max-w-fit">
+                <div className={"flex justify-between items-center"}>
                 <h3 className="text text-2xl font-bold text-center">
                     {variant.product.title} |  {getVariantDisplayTitle(variant, false)}</h3>
+                <button onClick={onClose} className={"btn btn-ghost"}>Close</button>
+                </div>
+
                 <div className={"divider"}/>
 
                 <div className={"flex flex-col gap-2 items-center"}>
-                    <div className={"flex gap-x-2 items-center"}>
-                        <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
-                        <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
-                        <button onClick={onClose} className={"btn btn-ghost"}>Close</button>
-                        <div className={"flex flex-col gap-1 items-center justify-items-end"}>
-                            <div className={"flex grid grid-cols-2 items-center"}>
+                    <div className={"flex gap-x-2 items-center w-full justify-between"}>
+                        <div className={"flex gap-x-2"}>
+                            <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
+                            <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
+                        </div>
+                        <div className={"flex flex-col gap-1"}>
+                            <div className={"grid grid-cols-2"}>
                                 <div>
                                     <div className={"flex items-center gap-x-1"}><Image src={openImageUrl} alt={"Open"} height={15} width={15}/><div className={"text text-xs"}>Open</div></div>
                                     <div className={"flex items-center gap-x-1"}><Image src={occupiedImageUrl} alt={"Taken"} height={15} width={15}/><div className={"text text-xs"}>Taken</div></div>
