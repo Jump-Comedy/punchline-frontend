@@ -88,7 +88,7 @@ export class SeatingBlock extends Container {
     }
 
     static async createSeatingBlockForSeatPicking(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput,
-                                                  seatAllocations: SeatAllocation[], draggable: boolean) {
+                                                  seatAllocations: SeatAllocation[], draggable: boolean, showSeatingLabels: boolean) {
         const sb = new SeatingBlock()
         sb.interactive = false
         sb.id = `${Math.random()}`
@@ -104,7 +104,7 @@ export class SeatingBlock extends Container {
                     await seat.setDetailedTextures()
                 }
                 sb.addChild(seat)
-            } else if (c.type === 'Label') {
+            } else if (c.type === 'Label' && showSeatingLabels) {
                 const text = new Label(c.text, c.style)
                 text.x = c.x
                 text.y = c.y

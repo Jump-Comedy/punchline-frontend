@@ -24,10 +24,12 @@ export class SeatingChartContainer extends Container {
     seatsSelected: SeatNumberAndId[] = []
     seatAllocations: SeatAllocation[]
     savedState: any[]
+    showSeatingLabels: boolean
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
+                    showSeatingLabels = true,
                     selectable = false,
                     showDeleteOptionOnObjects = false,
                     seatSelectionsRequired = 0,
@@ -37,6 +39,7 @@ export class SeatingChartContainer extends Container {
                     onAdminSeatSelect = (props: OnAdminSeatSelectProps) => console.log("not implemented")
 
 }: {
+        showSeatingLabels?: boolean
         selectable?: boolean,
         draggable?: boolean,
         showDeleteOptionOnObjects?: boolean,
@@ -48,6 +51,7 @@ export class SeatingChartContainer extends Container {
 
     }) {
         super();
+        this.showSeatingLabels = showSeatingLabels
         this.savedState = savedState
         this.seatAllocations = seatAllocations
         this.seatSelectionsRequired = seatSelectionsRequired
@@ -153,7 +157,7 @@ export class SeatingChartContainer extends Container {
         for (const s of this.savedState) {
             let newElement
             if (this.seatAllocations.length && s.type === 'SeatingBlock') {
-                newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations, this.draggable)
+                newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations, this.draggable, this.showSeatingLabels)
             } else if (s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
             } else if (s.type === 'GenericObject') {

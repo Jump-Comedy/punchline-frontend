@@ -71,7 +71,10 @@ export default function Page({params}: any) {
                 </div>
                 <button className={"btn btn-primary"} onClick={() => save()}>Save Changes</button>
             </div>
-            <div className={"bg-okdopebtn"}>
+            <div>
+                <p className={"mb-2"}>
+                    The customer will see a zoomed in view of the seating chart and will not see any seating labels.
+                </p>
                 <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
             </div>
         </div>

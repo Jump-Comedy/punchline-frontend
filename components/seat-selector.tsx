@@ -60,7 +60,8 @@ export default function SeatSelector() {
                     onSeatingChartUpdate,
                     seatAllocations,
                     seatSelectionsRequired,
-                    savedState: seatingChart.content
+                    savedState: seatingChart.content,
+                    showSeatingLabels: false
                 }))
             }
         }
