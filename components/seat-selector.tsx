@@ -97,10 +97,6 @@ export default function SeatSelector() {
         <ToastContainer/>
         <dialog className={`modal ${showSeatSelector ? 'modal-open' : ''}`}>
             <div className="modal-box w-full max-w-fit">
-                <h3 className="font-bold text-2xl text-center">
-                    Please select <span className={"font-bold"}>{seatingChartContainer.seatSelectionsRequired}</span> seats.
-                </h3>
-                <div className={"divider"}/>
                 {
                     variant && <><div className={"flex gap-x-4 items-center justify-between mb-4"}>
                         <div className={"flex flex-col"}>
@@ -108,12 +104,16 @@ export default function SeatSelector() {
                             <div className={"text text-4xl font-bold"}>{variant.product.title}</div>
                             <div className={"text text-lg font-bold"}>{getVariantDisplayTitle(variant, false)}</div>
                         </div>
+                        <div className="font-bold text-2xl text-center">
+                            Please select <span className={"font-bold"}>{seatingChartContainer.seatSelectionsRequired}</span> seats.
+                        </div>
+
                         <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
                     </div>
                     <div>
 
 
-                        <SeatingChartForm
+                        <SeatingChartForm bound={true}
                             seatingChartContainer={seatingChartContainer} />
                     </div>
                     </>

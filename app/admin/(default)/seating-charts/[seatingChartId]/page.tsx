@@ -132,6 +132,11 @@ export default function Page({params}: any) {
                                     props.submitForm()
                                 }} src={'https://i.imgur.com/lNKQiMA.png'} height={100} width={100} alt={"Bar"}/>
 
+                                <Image onClick={() => {
+                                    props.values.type = 'entrance'
+                                    props.submitForm()
+                                }} src={'https://i.imgur.com/VTw1XUo.png'} height={100} width={100} alt={"Bar"}/>
+
                             </div>
 
                         </div>

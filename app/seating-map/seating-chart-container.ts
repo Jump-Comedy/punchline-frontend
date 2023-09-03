@@ -1,4 +1,4 @@
-import {Container, FederatedPointerEvent, Sprite, Texture} from "pixi.js";
+import {autoDetectRenderer, Container, FederatedPointerEvent, Sprite, Texture} from "pixi.js";
 import {
     CreateSeatingBlockFromDimensionsInput,
     CreateSeatingBlockFromSavedStateInput,
@@ -9,6 +9,7 @@ import {Seat, SeatNumberAndId, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
 import GenericObject from "./generic-object";
+import _ from "lodash";
 
 export type OnAdminSeatSelectProps = {
     openSeats: Seat[]
@@ -111,6 +112,26 @@ export class SeatingChartContainer extends Container {
         }
     }
 
+
+    boundItUp(stage: any) {
+        const allX = this.children?.filter(obj => obj.x !== 0).map(obj => obj.x)
+        const allY = this.children?.filter(obj => obj.y !== 0).map(obj => obj.y)
+        const minX = _.min(allX) as number
+        const maxX = _.max(allX) as number
+        const minY = _.min(allY) as number
+        const maxY = _.max(allY) as number
+        const oldSize = {
+            width: maxX - minX,
+            height: maxY - minY,
+            x: minX,
+            y: minY
+        }
+        const renderer = autoDetectRenderer()
+        stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
+        stage.pivot.set(oldSize.x, oldSize.y);
+        return oldSize
+    }
+
     addObject(params: {type: string}) {
         if (params.type === 'washroom') {
             this.addChild(new GenericObject({url: 'https://i.imgur.com/9PfVBCf.png'}, true))
@@ -118,6 +139,8 @@ export class SeatingChartContainer extends Container {
             this.addChild(new GenericObject({url: 'https://i.imgur.com/iFIB5c8.png'}, true))
         } else if (params.type === 'bar') {
             this.addChild(new GenericObject({url: 'https://i.imgur.com/lNKQiMA.png'}, true))
+        } else if (params.type === 'entrance') {
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/VTw1XUo.png'}, true))
         }
     }
 

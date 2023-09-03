@@ -42,7 +42,7 @@ export default function CreateSeatingChart({onClose}: CreateSeatingChartProps) {
                 }  }>{props => <Form>
                     <TextInput name={"name"} label={"Name"}/>
                     <div className="modal-action">
-                        <button type={"button"} className="btn btn-ghost">Close</button>
+                        <button type={"button"} className="btn btn-ghost" onClick={onClose}>Close</button>
                         <button className="btn btn-primary">Submit</button>
                     </div>
                 </Form>}</Formik>

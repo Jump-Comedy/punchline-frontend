@@ -6,9 +6,10 @@ import {SeatingChartContainer} from "../app/seating-map/seating-chart-container"
 
 type SeatingChartFromProps = {
     seatingChartContainer?: SeatingChartContainer
+    bound?: boolean
 }
 
-export default function SeatingChartForm({seatingChartContainer}: SeatingChartFromProps) {
+export default function SeatingChartForm({seatingChartContainer, bound}: SeatingChartFromProps) {
     const [app, setApp] = useState<Application>()
     useEffect(() => {
         if (!app || !seatingChartContainer) return;
@@ -17,6 +18,11 @@ export default function SeatingChartForm({seatingChartContainer}: SeatingChartFr
             return
         }
         app.stage.addChild(seatingChartContainer)
+        if (bound) {
+            setTimeout(() => {
+                seatingChartContainer.boundItUp(app.stage)
+            }, 2000)
+        }
     }, [app, seatingChartContainer])
 
     return <>
