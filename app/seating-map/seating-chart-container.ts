@@ -146,13 +146,13 @@ export class SeatingChartContainer extends Container {
 
     addObject(params: {type: string}) {
         if (params.type === 'washroom') {
-            this.addChild(new GenericObject({url: 'https://i.imgur.com/9PfVBCf.png'}, true))
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/AcOdn9U.png'}, true))
         } else if (params.type === 'stage') {
-            this.addChild(new GenericObject({url: 'https://i.imgur.com/iFIB5c8.png'}, true))
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/lNrGnmt.png'}, true))
         } else if (params.type === 'bar') {
-            this.addChild(new GenericObject({url: 'https://i.imgur.com/lNKQiMA.png'}, true))
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/nE9vUBM.png'}, true))
         } else if (params.type === 'entrance') {
-            this.addChild(new GenericObject({url: 'https://i.imgur.com/VTw1XUo.png'}, true))
+            this.addChild(new GenericObject({url: 'https://i.imgur.com/dmUOZx3.png'}, true))
         }
     }
 

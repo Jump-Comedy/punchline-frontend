@@ -123,22 +123,22 @@ export default function Page({params}: any) {
                                 <Image onClick={() => {
                                     props.values.type = 'washroom'
                                     props.submitForm()
-                                }} src={'https://i.imgur.com/9PfVBCf.png'} height={100} width={100} alt={"Washroom"}/>
+                                }} src={'https://i.imgur.com/AcOdn9U.png'} height={100} width={100} alt={"Washroom"}/>
 
                                 <Image onClick={() => {
                                     props.values.type = 'stage'
                                     props.submitForm()
-                                }} src={'https://i.imgur.com/iFIB5c8.png'} height={100} width={100} alt={"Stage"}/>
+                                }} src={'https://i.imgur.com/lNrGnmt.png'} height={100} width={100} alt={"Stage"}/>
 
                                 <Image onClick={() => {
                                     props.values.type = 'bar'
                                     props.submitForm()
-                                }} src={'https://i.imgur.com/lNKQiMA.png'} height={100} width={100} alt={"Bar"}/>
+                                }} src={'https://i.imgur.com/nE9vUBM.png'} height={100} width={100} alt={"Bar"}/>
 
                                 <Image onClick={() => {
                                     props.values.type = 'entrance'
                                     props.submitForm()
-                                }} src={'https://i.imgur.com/VTw1XUo.png'} height={100} width={100} alt={"Bar"}/>
+                                }} src={'https://i.imgur.com/dmUOZx3.png'} height={100} width={100} alt={"Bar"}/>
 
                             </div>
 

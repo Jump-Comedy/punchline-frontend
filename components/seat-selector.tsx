@@ -101,7 +101,6 @@ export default function SeatSelector() {
                 {
                     variant && <><div className={"flex gap-x-4 items-center justify-between mb-4"}>
                         <div className={"flex flex-col"}>
-                            <div className={"text text-gray-500 text-sm"}>Show Name</div>
                             <div className={"text text-4xl font-bold"}>{variant.product.title}</div>
                             <div className={"text text-lg font-bold"}>{getVariantDisplayTitle(variant, false)}</div>
                         </div>
