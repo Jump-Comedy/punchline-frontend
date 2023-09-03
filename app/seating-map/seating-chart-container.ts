@@ -58,13 +58,21 @@ export class SeatingChartContainer extends Container {
         this.interactive = true
         this.onSeatingChartUpdate = onSeatingChartUpdate
         this.onAdminSeatSelect = onAdminSeatSelect
-        Texture.fromURL(backgroundImageUrl).then(res => {
-            const sprite = new Sprite(res)
-            this.addChild(sprite)
+        if (selectable) {
+            // just so everything is clickable for rubberbanding
+            Texture.fromURL(backgroundImageUrl).then(res => {
+                const sprite = new Sprite(res)
+                sprite.alpha = 0
+                this.addChild(sprite)
+                if (this.savedState) {
+                    this.load()
+                }
+            }).catch(e => console.log(e))
+        } else {
             if (this.savedState) {
                 this.load()
             }
-        }).catch(e => console.log(e))
+        }
 
         if (selectable) {
             new Rubberband(this, this.containsSeatsCallback.bind(this))
@@ -118,27 +126,14 @@ export class SeatingChartContainer extends Container {
 
 
     boundItUp(stage: any) {
-        const filtered = this.children?.filter(c => (c as any).type === 'SeatingBlock' || (c as any).type === 'GenericObject')
-        const allX = filtered?.filter(obj => {
-            console.log("obj are ", obj)
-            return obj.x !== 0
-        }).map(obj => obj.x)
-        const allY = filtered?.filter(obj => obj.y !== 0).map(obj => obj.y)
-        console.log("All X ", allX)
-        console.log("All Y ", allY)
-        const minX = _.min(allX) as number
-        const maxX = _.max(allX) as number
-        const minY = _.min(allY) as number
-        const maxY = _.max(allY) as number
+        const bounds = this.getLocalBounds()
         const oldSize = {
-            width: maxX - minX,
-            height: maxY - minY,
-            x: minX,
-            y: minY
+            width: bounds.width,
+            height: bounds.height,
+            x: bounds.x,
+            y: bounds.y
         }
         const renderer = autoDetectRenderer()
-        console.log("renderer width and height ", renderer.width, renderer.height, renderer.screen.width, renderer.screen.height)
-        console.log("oldSize ", oldSize)
         stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
         stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
         return oldSize
