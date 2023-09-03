@@ -5,7 +5,7 @@ import {setDraggable} from "./make-draggable";
 export default class GenericObject extends Container {
 
     url: string
-
+    type = 'GenericObject'
     constructor(props: any, showDeleteButton: boolean = false) {
         super();
         this.url = props.url
@@ -50,7 +50,7 @@ export default class GenericObject extends Container {
 
     toJson(): any {
         return {
-            type: 'GenericObject',
+            type: this.type,
             x: this.x,
             y: this.y,
             url: this.url

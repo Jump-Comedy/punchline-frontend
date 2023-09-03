@@ -40,7 +40,7 @@ export type CreateSeatingBlockFromSavedStateInput = TwoD &  {
 }
 
 export class SeatingBlock extends Container {
-    static type = "SeatingBlock"
+    type: string = "SeatingBlock"
     id: string = ""
     label: string = ""
     rows: number = 0
@@ -197,7 +197,7 @@ export class SeatingBlock extends Container {
     toJson(): Serialized {
         return {
             id: this.id,
-            type: SeatingBlock.type,
+            type: this.type,
             x: this.x,
             y: this.y
         }

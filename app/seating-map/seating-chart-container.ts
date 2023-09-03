@@ -118,11 +118,12 @@ export class SeatingChartContainer extends Container {
 
 
     boundItUp(stage: any) {
-        const allX = this.children?.filter(obj => {
+        const filtered = this.children?.filter(c => (c as any).type === 'SeatingBlock' || (c as any).type === 'GenericObject')
+        const allX = filtered?.filter(obj => {
             console.log("obj are ", obj)
             return obj.x !== 0
         }).map(obj => obj.x)
-        const allY = this.children?.filter(obj => obj.y !== 0).map(obj => obj.y)
+        const allY = filtered?.filter(obj => obj.y !== 0).map(obj => obj.y)
         console.log("All X ", allX)
         console.log("All Y ", allY)
         const minX = _.min(allX) as number
