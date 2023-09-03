@@ -140,7 +140,7 @@ export class SeatingChartContainer extends Container {
         console.log("renderer width and height ", renderer.width, renderer.height, renderer.screen.width, renderer.screen.height)
         console.log("oldSize ", oldSize)
         stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
-        stage.pivot.set(oldSize.x, oldSize.y);
+        stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
         return oldSize
     }
 
