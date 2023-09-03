@@ -29,7 +29,9 @@ export default function Page({params}: any) {
                 const sc = await getSeatingChart(params.seatingChartId).unwrap()
                 setSeatingChartContainer(new SeatingChartContainer({
                     savedState: sc.content,
-                    showDeleteOptionOnObjects: true
+                    showDeleteOptionOnObjects: true,
+                    draggable: true,
+                    selectable: false,
                 }))
                 setSeatingChart(sc)
             } catch (e: any) {

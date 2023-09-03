@@ -83,6 +83,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
                 seatAllocations,
                 savedState: seatingChart.content,
                 selectable: true,
+                draggable: false,
                 onAdminSeatSelect
             });
             setSeatingChartContainer(seatingChartContainer1)

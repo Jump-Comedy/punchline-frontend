@@ -9,7 +9,6 @@ import {Seat, SeatNumberAndId, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
 import GenericObject from "./generic-object";
-import _ from "lodash";
 
 export type OnAdminSeatSelectProps = {
     openSeats: Seat[]
@@ -29,6 +28,7 @@ export class SeatingChartContainer extends Container {
 
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
+                    draggable = true,
                     showSeatingLabels = true,
                     selectable = false,
                     showDeleteOptionOnObjects = false,
@@ -51,6 +51,7 @@ export class SeatingChartContainer extends Container {
 
     }) {
         super();
+        this.draggable = draggable
         this.showSeatingLabels = showSeatingLabels
         this.savedState = savedState
         this.seatAllocations = seatAllocations
@@ -58,7 +59,7 @@ export class SeatingChartContainer extends Container {
         this.interactive = true
         this.onSeatingChartUpdate = onSeatingChartUpdate
         this.onAdminSeatSelect = onAdminSeatSelect
-        if (selectable) {
+        if (selectable || draggable) {
             // just so everything is clickable for rubberbanding
             Texture.fromURL(backgroundImageUrl).then(res => {
                 const sprite = new Sprite(res)
