@@ -118,7 +118,10 @@ export class SeatingChartContainer extends Container {
 
 
     boundItUp(stage: any) {
-        const allX = this.children?.filter(obj => obj.x !== 0).map(obj => obj.x)
+        const allX = this.children?.filter(obj => {
+            console.log("obj are ", obj)
+            return obj.x !== 0
+        }).map(obj => obj.x)
         const allY = this.children?.filter(obj => obj.y !== 0).map(obj => obj.y)
         console.log("All X ", allX)
         console.log("All Y ", allY)
