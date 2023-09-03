@@ -131,6 +131,7 @@ export class SeatingChartContainer extends Container {
             y: minY
         }
         const renderer = autoDetectRenderer()
+        console.log("renderer width and height ", renderer.width, renderer.height, renderer.screen.width, renderer.screen.height)
         stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
         stage.pivot.set(oldSize.x, oldSize.y);
         return oldSize
