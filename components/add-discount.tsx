@@ -15,7 +15,13 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
 
     const createDiscount = async (values: DiscountValues) => {
         try {
-            await addDiscountByProductId(multiplyDiscountAmountsBy100(values)).unwrap()
+            const newValues  = multiplyDiscountAmountsBy100(values)
+            if (!newValues.usage_limit) {
+                newValues.usage_limit = null
+            } else {
+                newValues.usage_limit = Number(newValues.usage_limit)
+            }
+            await addDiscountByProductId(multiplyDiscountAmountsBy100(newValues)).unwrap()
             toast.success(`Promo code added`, toastOptions);
             onComplete()
             onClose()
@@ -27,6 +33,7 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
         {
             code: '',
             regions: [],
+            usage_limit: null,
             rule: {
                 type: 'percentage',
                 allocation: 'item',

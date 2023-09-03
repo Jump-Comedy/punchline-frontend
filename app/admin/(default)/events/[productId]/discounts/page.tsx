@@ -106,6 +106,8 @@ export default function Page ({params}: any) {
                     <TableColumn heading={true}>Value</TableColumn>
                     <TableColumn heading={true}>Type</TableColumn>
                     <TableColumn heading={true}>Allocation</TableColumn>
+                    <TableColumn heading={true}>Usage Limit</TableColumn>
+                    <TableColumn heading={true}>Usage Count</TableColumn>
                     <TableColumn heading={true}>Date Created</TableColumn>
                     <TableColumn heading={true}>Edit</TableColumn>
                     <TableColumn heading={true}>Delete</TableColumn>
@@ -118,6 +120,8 @@ export default function Page ({params}: any) {
                     <TableColumn>{d.rule.type === 'fixed' ? d.rule.value/100 : d.rule.value}</TableColumn>
                     <TableColumn>{d.rule.type}</TableColumn>
                     <TableColumn>{d.rule.allocation}</TableColumn>
+                    <TableColumn>{d.usage_limit}</TableColumn>
+                    <TableColumn>{d.usage_count}</TableColumn>
                     <TableColumn>{formatDate(d.created_at as unknown as string)}</TableColumn>
                     <TableColumn><TableLink href={"#"} onClick={(e: any) => {e.preventDefault(); editDiscountHandler(d.id)}}>Edit</TableLink></TableColumn>
                     <TableColumn><TableLink href={"#"} onClick={(e: any) => {e.preventDefault(); deleteDiscountHandler(d.id)}}>Delete</TableLink></TableColumn>

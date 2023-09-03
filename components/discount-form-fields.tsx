@@ -9,6 +9,7 @@ export type DiscountValues = {
     regions: string[]
     code: string
     rule: Rule
+    usage_limit: number | null
 }
 type Condition = {
     operator: string
@@ -62,6 +63,10 @@ export function DiscountFormFields({onClose, onSubmit, initialValues, submitButt
                                onChange={ (v: any) => {
                                    props.setFieldValue('rule.value', v.target.value ? parseFloat(v.target.value) : '');
                                }}
+                               className="input input-bordered w-full"/>
+                </div>
+                <div className="form-control w-full">
+                    <TextInput label="Usage Limit (Leave blank for unlimited)" type="text" name={"usage_limit"}
                                className="input input-bordered w-full"/>
                 </div>
                 {FormModes.CREATE === mode && <div className="form-control w-full">

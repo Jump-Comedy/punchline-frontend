@@ -24,6 +24,7 @@ export function EditDiscount({onComplete, onClose, discountId}: EditDiscountProp
                     setInitialValues({
                         code: discount.code,
                         regions: [discount.regions[0].id],
+                        usage_limit: discount.usage_limit,
                         rule: {
                             id: discount.rule.id,
                             allocation: discount.rule.allocation,
@@ -41,6 +42,11 @@ export function EditDiscount({onComplete, onClose, discountId}: EditDiscountProp
     const updateDiscountHandler = async (values: DiscountValues) => {
         try {
             const newValues  = multiplyDiscountAmountsBy100(values)
+            if (!newValues.usage_limit) {
+                newValues.usage_limit = null
+            } else {
+                newValues.usage_limit = Number(newValues.usage_limit)
+            }
             const {type, ...ruleWithoutType} = newValues.rule
             newValues.rule = ruleWithoutType
             await updateDiscount({body: multiplyDiscountAmountsBy100(newValues), discountId}).unwrap()
