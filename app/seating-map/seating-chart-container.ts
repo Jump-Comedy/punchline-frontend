@@ -120,6 +120,8 @@ export class SeatingChartContainer extends Container {
     boundItUp(stage: any) {
         const allX = this.children?.filter(obj => obj.x !== 0).map(obj => obj.x)
         const allY = this.children?.filter(obj => obj.y !== 0).map(obj => obj.y)
+        console.log("All X ", allX)
+        console.log("All Y ", allY)
         const minX = _.min(allX) as number
         const maxX = _.max(allX) as number
         const minY = _.min(allY) as number
