@@ -1,7 +1,14 @@
 "use client";
 import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
-import {addPromoCode, fetchCart, removePromoCode, selectCartState} from "../../../store/cart-slice";
+import {
+    addGiftCardCode,
+    addPromoCode,
+    fetchCart,
+    removeGiftCardCode,
+    removePromoCode,
+    selectCartState
+} from "../../../store/cart-slice";
 import {useAppDispatch} from "../../../store/store";
 import {toast, ToastContainer} from 'react-toastify';
 import Link from "next/link";
@@ -32,7 +39,9 @@ export default function Page() {
     const cartId = searchParams.get("cartId")
     const cart = useSelector(selectCartState) as Cart;
     const [showPromoCodeForm, setShowPromoCodeForm] = useState(false)
+    const [showGiftCardForm, setShowGiftCardForm] = useState(false)
     const [promoCode, setPromoCode] = useState("")
+    const [giftCardCode, setGiftCardCode] = useState("")
     const [viewCartEventSent, setViewCartEventSent] = useState(false)
 
     useEffect(() => {
@@ -68,6 +77,18 @@ export default function Page() {
         }
     }
 
+    const applyGiftCardCode = async (e: any) =>  {
+        e.preventDefault()
+        if (giftCardCode.trim() !== '') {
+            const result = await dispatch(addGiftCardCode(giftCardCode))
+            if (!result.payload) {
+                toast.warning("Could not apply gift card", toastOptions);
+            } else {
+                toast.success('Gift card applied', toastOptions);
+            }
+        }
+    }
+
     const onSuccess = (cart: Cart) => {
         const productIds = cart.items.map(i => i.variant.product_id).join(",")
         const variantIds = cart.items.map(i => i.variant_id).join(",")
@@ -81,6 +102,17 @@ export default function Page() {
                 toast.warning("Could not remove promo code", toastOptions);
             } else {
                 toast.success('Promo code removed', toastOptions);
+            }
+        }
+    }
+
+    const removeGiftCard = async (code: string) => {
+        if (code.trim() !== '') {
+            const result = await dispatch(removeGiftCardCode(code))
+            if (!result.payload) {
+                toast.warning("Could not remove gift card", toastOptions);
+            } else {
+                toast.success('Gift card removed', toastOptions);
             }
         }
     }
@@ -125,10 +157,13 @@ export default function Page() {
                     <div className="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm">
                         <h3 className="sr-only">Items in your cart</h3>
                         <CartItems deleteLineItem={deleteLineItem} updateQuantity={updateQuantity}/>
-                        <CartTotals onRemoveDiscount={(code: string) => removeDiscount(code)}  cart={cart}/>
+                        <CartTotals onRemoveGiftCard={(code: string) => removeGiftCard(code)} onRemoveDiscount={(code: string) => removeDiscount(code)}  cart={cart}/>
                         <ul role="list" className="divide-y divide-gray-200">
                             {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowPromoCodeForm(true) }}>Have a promo code?</a></li>}
                             {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>Apply</button></li>}
+                            {!showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowGiftCardForm(true) }}>Have a gift card?</a></li>}
+                            {showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setGiftCardCode(e.target.value)}/> <button className={"ml-2"} onClick={applyGiftCardCode}>Apply</button></li>}
+
                         </ul>
                     </div>
                 </div>

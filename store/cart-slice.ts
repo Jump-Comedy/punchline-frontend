@@ -56,13 +56,36 @@ export const addPromoCode = createAsyncThunk('medusa/carts/add-promo-code', asyn
     const response = await medusa.carts.update(cartId, {
         discounts: [{code}]
     })
-    return addShippingOption(response.cart)
+    const cart = await addShippingOption(response.cart)
+    await thunkAPI.dispatch(replaceCart(cart))
+    return cart
+
+})
+
+export const addGiftCardCode = createAsyncThunk('medusa/carts/add-gift-card-code', async (code: string, thunkAPI) => {
+    const cartId = localStorage.getItem("cartId") as string;
+    const response = await medusa.carts.update(cartId, {
+        gift_cards: [{code}]
+    })
+    const cart = await addShippingOption(response.cart)
+    await thunkAPI.dispatch(replaceCart(cart))
+    return cart
 })
 
 export const removePromoCode = createAsyncThunk('medusa/carts/remove-promo-code', async (code: string, thunkAPI) => {
     const cartId = localStorage.getItem("cartId") as string;
     const response = await medusa.carts.deleteDiscount(cartId, code)
-    return addShippingOption(response.cart)
+    const cart = await addShippingOption(response.cart)
+    await thunkAPI.dispatch(replaceCart(cart))
+    return cart
+})
+
+export const removeGiftCardCode = createAsyncThunk('medusa/carts/remove-gift-card-code', async (code: string, thunkAPI) => {
+    const cartId = localStorage.getItem("cartId") as string;
+    const response = await medusa.carts.update(cartId, {gift_cards: []})
+    const cart = await addShippingOption(response.cart)
+    await thunkAPI.dispatch(replaceCart(cart))
+    return cart
 })
 
 
