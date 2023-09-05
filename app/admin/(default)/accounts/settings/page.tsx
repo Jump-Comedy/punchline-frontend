@@ -40,7 +40,7 @@ export default function Page() {
                          optionValueField="id" defaultDisplay="Select an option"
                          options={ PAYMENT_STRATEGIES }/>
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
-                <TextInput label={"Default sender name that shows up in Customer Inbox"} name={"fromEmailName"}/>
+                <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
                 <TextInput label={"Two-Digit Country Code"} name={"country"}/>
                 <TextInput label={"Two-Digit Province/State Code"} name={"province"}/>
 
