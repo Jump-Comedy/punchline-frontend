@@ -201,7 +201,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         />
                     </div>
 
-                    <TextInput label="External Order Url (leave blank if selling on JC)" name="externalOrderUrl" />
+                    <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
 
                     <SelectInput
                         label={"Select Currency"}
