@@ -228,6 +228,8 @@ export type Account = {
     brandColor2: string
     tradableBitsAccountId: string
     paymentStrategy: string
+    country: string
+    province: string
 }
 
 export enum FormModes {

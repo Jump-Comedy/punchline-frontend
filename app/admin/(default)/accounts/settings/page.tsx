@@ -23,7 +23,9 @@ export default function Page() {
         <Formik initialValues={ {
             paymentStrategy: account.paymentStrategy,
             replyToEmail: account.replyToEmail,
-            fromEmailName: account.fromEmailName
+            fromEmailName: account.fromEmailName,
+            country: account.country,
+            province: account.province
         } } onSubmit={ async (values: any) => {
             try {
                 await updateAccountSettings({id: account.id, ...values}).unwrap()
@@ -39,6 +41,8 @@ export default function Page() {
                          options={ PAYMENT_STRATEGIES }/>
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox"} name={"fromEmailName"}/>
+                <TextInput label={"Two-Digit Country Code"} name={"country"}/>
+                <TextInput label={"Two-Digit Province/State Code"} name={"province"}/>
 
 
                 <div>
