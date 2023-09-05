@@ -1004,13 +1004,20 @@ export const apiSlice = createApi({
                 method: "POST",
                 body: payload
             })
-        })
+        }),
+        getGiftCardProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string}>({
+            query: (input) => ({
+                url: '/admin/c/gift-cards',
+                params: input
+            }),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetGiftCardProductsToManageQuery,
     useLazyGetProductCategoriesForAccountQuery,
     useUpdateSeatPricesMutation,
     useUnblockSeatsMutation,

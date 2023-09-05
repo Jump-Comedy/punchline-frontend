@@ -1,3 +1,83 @@
+"use client"
+import * as React from "react";
+import {useCallback, useEffect, useState} from "react";
+import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../hooks/pagination";
+import {Product} from "../../../../models/models";
+import {useLazyGetGiftCardProductsToManageQuery} from "../../../../store/apiSlice";
+import {useSelector} from "react-redux";
+import {selectAccount} from "../../../../store/account-slice";
+import TableActionHeader from "../../../../components/tables/table-action-header";
+import TableWrapper from "../../../../components/tables/table-wrapper";
+import Image from "next/image";
+import TableLink from "../../../../components/tables/table-link";
+import ReactPaginate from "react-paginate";
+import EmptyListState from "../../../../components/empty-list-state";
+
 export default function Page() {
-    return <div></div>
+    const account = useSelector(selectAccount)
+
+    const [getGiftCardProductsToManage] = useLazyGetGiftCardProductsToManageQuery()
+    const [products, setProducts] = useState<Product[]>()
+
+    const loadItems = useCallback(async (input: PaginationInput) => {
+        if (!account) return
+        const products = await getGiftCardProductsToManage({...input, accountId: account ? account.id : ''})
+        setProducts(products.data?.items as Product[])
+        initialize(products.data?.count as number)
+
+    }, [getGiftCardProductsToManage, account])
+
+    useEffect(() => {
+        if (!account) return
+        loadItems(defaultPaginationInput)
+    }, [getGiftCardProductsToManage, account])
+
+    const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
+
+
+    if (!products) return <div>Loading...</div>
+    return <div>
+
+
+        <TableActionHeader title={"Manage Gift Cards"}
+                           description={"A list of all gift cards."}
+                           linkHref={"/admin/gift-cards/create"} linkText={"Create Gift Card"}/>
+
+        {products.length !== 0 ? <><TableWrapper>
+            <thead className="bg-gray-50">
+            <tr>
+                <th></th>
+                <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Title</th>
+            </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+            {products.map( (p) => (
+                <tr key={p.id} className={"overflow-visible"}>
+                    <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+                        <div className="flex items-center space-x-3">
+                            <div className="avatar">
+                                <div className="mask mask-squircle w-14 h-14">
+                                    {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={100} height={100}/>}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+
+                        <div className={"flex flex-col"}>
+                            <TableLink href={`/admin/events/${p.id}/edit`}><span className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
+                        </div>
+                    </td>
+                </tr>
+            ))}
+            </tbody>
+        </TableWrapper>
+            <ReactPaginate
+                onPageChange={handlePageChange}
+                pageRangeDisplayed={5}
+                pageCount={pageCount}
+            /></> : <EmptyListState list={products} message={"No events found."}/>}
+
+
+    </div>
 }
