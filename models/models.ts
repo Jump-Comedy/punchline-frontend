@@ -93,6 +93,8 @@ export type Product = MedusaProduct & {
     orderCount: number
     campaigns: Campaign[]
     eligibleForContestGiveaway: boolean
+    availableAt: Date
+    externalOrderUrl: string
 }
 export type VariantParticipant = {
     id: string

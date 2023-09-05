@@ -68,6 +68,8 @@ export type EventValues = {
     orderCount?: number
     paymentStrategy: string
     eligibleForContestGiveaway?: boolean
+    availableAt: Date
+    externalOrderUrl: string
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
@@ -187,6 +189,19 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     <TextInput label="Event Title" name="title" type="text" />
 
                     <TextInput label="Description" name="description" textarea />
+
+                    <div className="form-control w-full max-w-xs">
+                        <div className={"text-sm mb-1 font-semibold"}>Available At (leave blank if selling immediately)</div>
+                        <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
+                                    dateFormat={'MMM d, yyyy h:mm a'}
+                                    name={`availableAt`}
+                                    onChange={(date: any) => {
+                                        props.setFieldValue(`availableAt`, date)
+                                    }}
+                        />
+                    </div>
+
+                    <TextInput label="External Order Url (leave blank if selling on JC)" name="externalOrderUrl" />
 
                     <SelectInput
                         label={"Select Currency"}
