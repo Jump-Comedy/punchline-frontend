@@ -59,7 +59,7 @@ export default function ProductDetail({product}: {product: Product}) {
 
     const setVariantId = useCallback((variantId: string) => {
         setSelectedVariant(product.activeVariants.find(v => v.id === variantId))
-        const hasInventory = product.activeVariants.find(v => v.id === variantId && v.inventory_quantity != 0)
+        const hasInventory = product.activeVariants.find(v => v.id === variantId && (v.inventory_quantity != 0 || product.is_giftcard))
         setShowAddToBag(hasInventory !== undefined)
     }, [])
 
@@ -67,7 +67,7 @@ export default function ProductDetail({product}: {product: Product}) {
         if (product.activeVariants.length !== 0) {
             setVariantId(product.activeVariants[0].id as string)
         }
-        setShowAddToBag(firstVariantCanBeAddedToCart(product.activeVariants))
+        setShowAddToBag(firstVariantCanBeAddedToCart(product))
     }, [product, setVariantId])
 
     if (product === undefined) return <></>;
@@ -89,9 +89,9 @@ export default function ProductDetail({product}: {product: Product}) {
             {/* Product image */}
             <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
                 <div className="aspect-h-1 rounded-lg overflow-hidden">
-                    <CityName name={product.venueArrangement.venue.city.name}/>
+                    {!product.is_giftcard && <CityName name={product.venueArrangement.venue.city.name}/>}
                     <ProductThumbnail product={product}/>
-                    <div className={"hidden md:block mt-4"}><Venue venue={product.venueArrangement.venue}/></div>
+                    {!product.is_giftcard && <div className={"hidden md:block mt-4"}><Venue venue={product.venueArrangement.venue}/></div>}
                 </div>
             </div>
 
@@ -120,7 +120,7 @@ export default function ProductDetail({product}: {product: Product}) {
                         <Participants variantParticipants={selectedVariant?.variantParticipants}/>
                     </div>
                     <div className="mt-8">
-                        <div className={"md:hidden"}><Venue venue={product.venueArrangement.venue}/></div>
+                        {!product.is_giftcard && <div className={"md:hidden"}><Venue venue={product.venueArrangement.venue}/></div>}
                         <div className={"mt-8"}><ProductContentBlocks cards={product.productContentBlocks.map(pcb => pcb.contentBlock)}/></div>
                     </div>
                 </section>

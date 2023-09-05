@@ -11,11 +11,11 @@ export const firstVariant = (variants: ProductVariant[]): ProductVariant | undef
     return variants && variants.length !== 0 ? variants[0] : undefined
 }
 
-export function firstVariantCanBeAddedToCart(variants: ProductVariant[]) {
-    if (variants.length === 0) {
+export function firstVariantCanBeAddedToCart(product: Product) {
+    if (product.activeVariants.length === 0) {
         return false
     } else {
-        const first = variants[0];
-        return first.manage_inventory && first.inventory_quantity !== 0
+        const first = product.activeVariants[0];
+        return (first.manage_inventory && first.inventory_quantity !== 0) || product.is_giftcard
     }
 }

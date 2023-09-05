@@ -10,6 +10,9 @@ dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 
 export function productTransformer(product: Product): Product {
+    if (product.is_giftcard) {
+        return {...product, activeVariants: product.variants} as Product
+    }
     // @ts-ignore
     const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
     const activeVariants = product.variants.filter((v) => {

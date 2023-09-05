@@ -31,13 +31,13 @@ export default function ProductVariantOptions({product, setVariantId}: ProductVa
                         >
                             {({ active, checked }) => (
                                 <>
-                                    <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
-                                        <VariantInfo variant={v}/>
+                                <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
+                                    {!product.is_giftcard && <VariantInfo variant={v}/>}
                                         <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
                                     </RadioGroup.Label>
-                                    <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
+                                    {!product.is_giftcard && <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
                                         <StockIndicator inventory_quantity={v.inventory_quantity}/>
-                                    </RadioGroup.Description>
+                                    </RadioGroup.Description>}
                                     <div
                                         className={classNames(
                                             active ? 'border' : 'border-2',
