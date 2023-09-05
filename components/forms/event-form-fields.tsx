@@ -68,7 +68,7 @@ export type EventValues = {
     orderCount?: number
     paymentStrategy: string
     eligibleForContestGiveaway?: boolean
-    availableAt: Date
+    availableAt?: Date
     externalOrderUrl: string
 }
 const emptyShow: Show = {

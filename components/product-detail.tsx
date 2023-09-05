@@ -19,7 +19,13 @@ import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
 import {isApiError} from "../guards/isApiError";
 import {toastWarning} from "../utils/display-errors";
 import ProductContentBlocks from "./product-content-blocks";
-
+import dayjs from "dayjs";
+import {Message} from "./message";
+import {formatDate} from "../utils/date";
+import Link from "next/link";
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/timezone'))
+dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 export default function ProductDetail({product}: {product: Product}) {
     const router = useRouter()
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
@@ -27,7 +33,25 @@ export default function ProductDetail({product}: {product: Product}) {
     const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
     const dispatch = useAppDispatch();
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
+    const [availableForSale, setIsAvailableForSale] = useState(false)
 
+
+    const isAvailableForSale = (product: Product): boolean => {
+        if (!product.availableAt) {
+            return true
+        } else {
+            // @ts-ignore
+            const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
+            // @ts-ignore
+            const availableAt = dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone)
+            return today.isSameOrAfter(availableAt)
+        }
+    }
+
+    function formatAvailableDate(): Date {
+        // @ts-ignore
+        return formatDate(dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone).toDate())
+    }
 
     const addToCart = async (action: string) => {
         if (action === "checkout") {
@@ -67,6 +91,7 @@ export default function ProductDetail({product}: {product: Product}) {
         if (product.activeVariants.length !== 0) {
             setVariantId(product.activeVariants[0].id as string)
         }
+        setIsAvailableForSale(isAvailableForSale(product))
         setShowAddToBag(firstVariantCanBeAddedToCart(product))
     }, [product, setVariantId])
 
@@ -75,6 +100,9 @@ export default function ProductDetail({product}: {product: Product}) {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
             <div className="lg:max-w-lg lg:self-auto">
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>
+                {!availableForSale && <div className={"mt-10"}>
+                    <Message message={`This item is available for sale at ${formatAvailableDate()}`} type={"success"} title={"Availability"}/>
+                </div>}
 
                 <section aria-labelledby="information-heading" className="mt-4">
                     <h2 id="information-heading" className="sr-only">
@@ -103,18 +131,25 @@ export default function ProductDetail({product}: {product: Product}) {
                     </h2>
 
                     <form>
-                        <div className="sm:flex sm:justify-between">
-                            <ProductVariantOptions product={product} setVariantId={(variantId) => setVariantId(variantId)}/>
-                        </div>
-                        <div className={"mt-4"}>
-                            <ProductQuantitySelector setSelectedQuantity={(quantity) => setSelectedQuantity(quantity)}/>
-                        </div>
-                        <div className="mt-10">
-                            {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
+                        {availableForSale && <>
+                            <div className="sm:flex sm:justify-between">
+                                <ProductVariantOptions product={product} setVariantId={(variantId) => setVariantId(variantId)}/>
+                            </div>
 
-                            {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
+                            {product.externalOrderUrl ? <div className={"mt-10"}>
+                                <Link href={product.externalOrderUrl} className={"mb-5 btn btn-secondary btn-block"}>Click Here to Purchase Tickets for This Event</Link>
+                            </div> : <>
+                                <div className={"mt-4"}>
+                                    <ProductQuantitySelector setSelectedQuantity={(quantity) => setSelectedQuantity(quantity)}/>
+                                </div>
+                                <div className="mt-10">
+                                    {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
 
-                        </div>
+                                    {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
+                                </div>
+
+                            </>}
+                        </>}
                     </form>
                     <div className="mt-10">
                         <Participants variantParticipants={selectedVariant?.variantParticipants}/>

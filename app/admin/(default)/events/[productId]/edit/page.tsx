@@ -58,6 +58,8 @@ export default function Page({params}: any) {
             paymentStrategy: product.paymentStrategy,
             orderCount: product.orderCount,
             eligibleForContestGiveaway: product.eligibleForContestGiveaway,
+            availableAt: product.availableAt ? new Date(product.availableAt) : undefined,
+            externalOrderUrl: product.externalOrderUrl,
             shows: product.variants.map(v => { return {
                 price: v.prices[0].amount/100,
                 title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',
