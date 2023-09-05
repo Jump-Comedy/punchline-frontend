@@ -445,6 +445,9 @@ export const apiSlice = createApi({
         getProductCategoriesForUser: builder.query<ProductCategory[], {topLevel: boolean}>({
                 query: (query= {topLevel: false}) => `/admin/c/product-categories?topLevel=${query.topLevel}`,
         }),
+        getProductCategoriesForAccount: builder.query<ProductCategory[], string>({
+            query: (accountId) => `/admin/c/product-categories?accountId=${accountId}`,
+        }),
         getAccount: builder.query<Account, string>({
             query: (accountId) => `/admin/c/accounts/${accountId}`,
         }),
@@ -1008,6 +1011,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetProductCategoriesForAccountQuery,
     useUpdateSeatPricesMutation,
     useUnblockSeatsMutation,
     useBlockSeatsMutation,

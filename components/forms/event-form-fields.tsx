@@ -29,6 +29,8 @@ import {selectAccount} from "../../store/account-slice";
 import useSeatingCharts from "../../hooks/seating-charts";
 import {PAYMENT_STRATEGIES} from "../../utils/reference";
 import VariantSeatingManager from "../variant-seating-manager";
+import useProductCategories from "../../hooks/product-categories";
+import SingleImageUpload from "./single-image-upload";
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
     initialValues: EventValues
@@ -85,7 +87,7 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const account = useSelector(selectAccount)
     const {data: currencies = []} = useGetCurrenciesQuery()
-    const {data: productCategories = []} = useGetProductCategoriesForUserQuery({topLevel: false})
+    const productCategories = useProductCategories()
     const [getParticipants] = useLazyGetParticipantsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
     const [participants, setParticipants] = useState<Participant[]>([])
@@ -143,7 +145,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             throw e
         }
     }
-    if (!account) return <div>Loading...</div>
+    if (!account || !productCategories) return <div>Loading...</div>
     return <><Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
             <ToastContainer/>
@@ -305,17 +307,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             toast.success("Copied URL!", toastOptions)}}>Copy Event URL<FaCopy/>
                         </button>
                     </div>}
-                    {initialValues.thumbnail &&
-                        <div className="card card-compact w-96 bg-base-100 shadow-xl">
-                            <figure><Image width={400} height={400} src={initialValues.thumbnail} alt="Test" /></figure>
-                            <div className="card-body">
-                                <p>They must be <span className={"font-semibold"}>square and at least 400x400 pixels</span>. Formats allowed: jpg, jpeg, png, tiff, bmp. </p>
-                                <div className="card-actions justify-center">
-                                    <FileInput label="Featured Image" name="thumbnail"
-                                               className="file-input file-input-bordered w-full max-w-xs"/>
-                                </div>
-                            </div>
-                        </div>}
+                    {initialValues.thumbnail && <SingleImageUpload thumbnail={initialValues.thumbnail}/>}
                 </div>
 
             </div>
