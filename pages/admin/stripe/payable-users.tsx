@@ -2,7 +2,7 @@ import * as React from "react";
 import {ReactElement, useEffect, useState} from "react";
 import AdminLayout from "../../../components/layout/admin-layout";
 import {NextPageWithLayout} from "../../_app";
-import {useCreateTransferMutation, useGetPaymentAccountsQuery} from "../../../store/apiSlice";
+import {useCreateTransferMutation, useGetAllAccountsQuery} from "../../../store/apiSlice";
 import {TextInput} from "../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import {toast, ToastContainer} from 'react-toastify';
@@ -20,12 +20,12 @@ type PayPeopleValues = {
 const Page: NextPageWithLayout = () => {
     const [createTransfer] = useCreateTransferMutation()
     const [paymentAccountOptions, setPaymentAccountOptions] = useState<PaymentAccountOption[]>([])
-    const {data: user} = useGetPaymentAccountsQuery()
+    const {data: accounts} = useGetAllAccountsQuery()
 
     useEffect(() => {
-        if (!user) return
-        setPaymentAccountOptions(accountsToPaymentAccountOptions(user.accounts))
-    }, [user])
+        if (!accounts) return
+        setPaymentAccountOptions(accountsToPaymentAccountOptions(accounts))
+    }, [accounts])
 
     const pay = async (values: PayPeopleValues) => {
         const amount = values.amount * 100
@@ -37,7 +37,7 @@ const Page: NextPageWithLayout = () => {
         }
     }
 
-    if (!user) return <>Loading...</>
+    if (!accounts) return <>Loading...</>
     return <>
         <PaymentTabs activeId={"pay-people"}/>
         <Formik initialValues={{

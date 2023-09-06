@@ -76,6 +76,7 @@ import {ContestFormValues} from "../components/contest";
 import {TemplateValues} from "../components/template-form-fields";
 import {ReserveSeatValues} from "../components/seat-selector";
 import {BlockSeatsValues, SeatPricesValues} from "../components/variant-seating-manager";
+import {GiftCardValues} from "../components/gift-card-form-fields";
 
 
 // Define our single API slice object
@@ -513,6 +514,11 @@ export const apiSlice = createApi({
         }),
         getPaymentAccounts: builder.query<User, void>({
             query: () => `/admin/mct/payment-accounts`,
+        }),
+        getAllAccounts: builder.query<Account[], void>({
+            query: () => `/admin/c/accounts/all`,
+            transformResponse: (response: {data: Account[]}) => response.data
+
         }),
         getAccountLinksNew: builder.mutation<AccountLink, CreateAccountValues>({
             query: (payload) => ({
@@ -1011,12 +1017,31 @@ export const apiSlice = createApi({
                 params: input
             }),
         }),
+        addGiftCard: builder.mutation<Product, GiftCardValues>({
+            query: (payload) => ({
+                url: '/admin/c/gift-cards',
+                method: "POST",
+                body: payload
+            }),
+            transformResponse: (response: { data: Product } ) => (response.data),
+        }),
+        updateGiftCard: builder.mutation<Product, GiftCardValues>({
+            query: (payload) => ({
+                url: '/admin/c/gift-cards',
+                method: "PUT",
+                body: payload
+            }),
+            transformResponse: (response: { data: Product } ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetAllAccountsQuery,
+    useUpdateGiftCardMutation,
+    useAddGiftCardMutation,
     useLazyGetGiftCardProductsToManageQuery,
     useLazyGetProductCategoriesForAccountQuery,
     useUpdateSeatPricesMutation,
