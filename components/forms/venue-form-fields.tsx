@@ -11,6 +11,8 @@ import {SelectInput} from "./select-input";
 import Image from "next/image";
 import {FileInput} from "./file-input";
 import {makeSlugUrl} from "../../utils/slug";
+import CountryField from "./countries-field";
+import ProvincesField from "./provinces-field";
 
 export type VenueValues = {
     id?: string,
@@ -40,12 +42,10 @@ type VenueFormFieldsProps = {
 
 export function VenueFormFields({onSubmit, initialValues, submitButtonText}: VenueFormFieldsProps) {
 
-    const {data: countries} = useGetCountriesQuery()
-    const {data: provinces} = useGetProvincesQuery()
     const {data: timezones} = useGetTimezonesQuery()
     const {data: cities } = useGetCitiesQuery()
 
-    if (!countries || !provinces || !timezones || !cities) return <>Loading...</>
+    if (!timezones || !cities) return <>Loading...</>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form><div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
             {props.values.thumbnail && <div className="mb-6">
@@ -72,17 +72,9 @@ export function VenueFormFields({onSubmit, initialValues, submitButtonText}: Ven
                         name={`city`} optionDisplayField="name"
                         optionValueField="id"
                         defaultDisplay="Choose city" options={cities}/>
-                    <SelectInput
-                        label={"Province/State"}
-                        name={`province`} optionDisplayField="name"
-                        optionValueField="abbreviation"
-                        defaultDisplay="Choose province/state" options={provinces}/>
+                    <ProvincesField/>
                     <TextInput label="Postal Code/Zip" name="postalCode" type="text"/>
-                    <SelectInput
-                        label={"Country"}
-                        name={`country`} optionDisplayField="name"
-                        optionValueField="abbreviation"
-                        defaultDisplay="Choose country" options={countries}/>
+                    <CountryField />
                     <SelectInput
                         label={"Timezone"}
                         name={`timezone`}

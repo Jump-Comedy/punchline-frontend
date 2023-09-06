@@ -10,6 +10,8 @@ import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {TextInput} from "../../../../../components/forms/text-input";
+import CountryField from "../../../../../components/forms/countries-field";
+import ProvincesField from "../../../../../components/forms/provinces-field";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -41,10 +43,8 @@ export default function Page() {
                          options={ PAYMENT_STRATEGIES }/>
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
-                <TextInput label={"Two-Digit Country Code"} name={"country"}/>
-                <TextInput label={"Two-Digit Province/State Code"} name={"province"}/>
-
-
+                <CountryField />
+                <ProvincesField/>
                 <div>
                     <button className={"btn btn-primary"}>Save Settings</button>
                 </div>
