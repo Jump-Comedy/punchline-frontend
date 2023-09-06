@@ -191,7 +191,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     <TextInput label="Description" name="description" textarea />
 
                     <div className="form-control w-full max-w-xs">
-                        <div className={"text-sm mb-1 font-semibold"}>Available At (leave blank if selling immediately)</div>
+                        <div className={"text-sm mb-1 font-semibold"}>Make this event available on the web at (leave blank if selling immediately)</div>
                         <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
                                     dateFormat={'MMM d, yyyy h:mm a'}
                                     name={`availableAt`}
@@ -231,7 +231,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                           />
                             </div>
                             <div className="form-control w-full max-w-xs">
-                                <div className={"text-sm mb-1"}>Start Selling At (optional)</div>
+                                <div className={"text-sm mb-1"}>Start selling this price at... (optional, used for early bird)</div>
                                 <DatePicker selected={props.values.shows[i].startAt} showTimeSelect autoComplete='off'
                                             dateFormat={'MMM d, yyyy h:mm a'}
                                             name={`shows[${i}].startAt`}
@@ -241,7 +241,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 />
                             </div>
                             <div className="form-control w-full max-w-xs">
-                                <div className={"text-sm mb-1"}>Stop Selling At (optional)</div>
+                                <div className={"text-sm mb-1"}>Stop selling this price at... (optional, used for early bird)</div>
                                 <DatePicker selected={props.values.shows[i].endAt} showTimeSelect autoComplete='off'
                                             dateFormat={'MMM d, yyyy h:mm a'}
                                             name={`shows[${i}].endAt`}
