@@ -82,10 +82,7 @@ export default function ProductDetail({product}: {product: Product}) {
     }
 
     const setVariantId = useCallback((variantId: string) => {
-        console.log("set variant id called")
-        const v = product.activeVariants.find(v => v.id === variantId);
-        console.log("result was ", v)
-        setSelectedVariant(v)
+        setSelectedVariant(product.activeVariants.find(v => v.id === variantId))
         const hasInventory = product.activeVariants.find(v => v.id === variantId && (v.inventory_quantity != 0 || product.is_giftcard))
         setShowAddToBag(hasInventory !== undefined)
     }, [])
@@ -155,7 +152,7 @@ export default function ProductDetail({product}: {product: Product}) {
                         </>}
                     </form>
                     <div className="mt-10">
-                        zar<Participants variantParticipants={selectedVariant?.variantParticipants}/>
+                        <Participants variantParticipants={selectedVariant?.variantParticipants}/>
                     </div>
                     <div className="mt-8">
                         {!product.is_giftcard && <div className={"md:hidden"}><Venue venue={product.venueArrangement.venue}/></div>}
