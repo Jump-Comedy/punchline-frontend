@@ -155,7 +155,7 @@ export default function ProductDetail({product}: {product: Product}) {
                         </>}
                     </form>
                     <div className="mt-10">
-                        sel is {JSON.stringify(selectedVariant)}<Participants variantParticipants={selectedVariant?.variantParticipants}/>
+                        zar<Participants variantParticipants={selectedVariant?.variantParticipants}/>
                     </div>
                     <div className="mt-8">
                         {!product.is_giftcard && <div className={"md:hidden"}><Venue venue={product.venueArrangement.venue}/></div>}
