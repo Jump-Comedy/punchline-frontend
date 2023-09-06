@@ -31,7 +31,7 @@ export default function Places({defaultValue, onChange, name}: {defaultValue?: {
             }}
             autocompletionRequest={{
                 componentRestrictions: {
-                    country: ['ca'],
+                    country: ['ca', 'us'],
                 }
             }}
         apiKey={process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY} />
