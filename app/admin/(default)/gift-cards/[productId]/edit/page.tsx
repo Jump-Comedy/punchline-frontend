@@ -1,0 +1,44 @@
+"use client"
+import {PageName} from "../../../../../../components/page-name";
+import * as React from "react";
+import GiftCardFormFields, {GiftCardValues} from "../../../../../../components/gift-card-form-fields";
+import {toast} from "react-toastify";
+import {toastOptions} from "../../../../../../utils/toast-options";
+import {useGetProductQuery, useUpdateGiftCardMutation} from "../../../../../../store/apiSlice";
+import {useRouter} from "next/navigation";
+import {validateImage} from "../../../../../../utils/validate-image";
+import {useMedusa} from "../../../../../../hooks/medusa";
+import {useAppDispatch} from "../../../../../../store/store";
+import useProduct from "../../../../../../hooks/product";
+
+export default function Page({params}: any) {
+
+    const product = useProduct(params.productId)
+    const router = useRouter()
+    const [updateGiftCard] = useUpdateGiftCardMutation()
+    const {medusa} = useMedusa()
+    const dispatch = useAppDispatch()
+    async function updateHandler(values: GiftCardValues) {
+        try {
+            if ( !(await validateImage(dispatch, medusa, values)) ) return
+            await updateGiftCard(values).unwrap()
+            toast.success("Gift card updated", toastOptions)
+            router.push("/admin/gift-cards")
+        } catch (e: any) {
+            toast.warning(e.data.error[0], toastOptions)
+        }
+    }
+
+    if (!product) return <div>Loading...</div>
+    return <>
+        <PageName title={"Update Gift Card"}/>
+        <GiftCardFormFields submitButtonText={"Update Gift Card"} onSubmit={updateHandler} initialValues={ {
+            id: product.id,
+            status: product.status,
+            title: product.title,
+            description: product.description as string,
+            thumbnail: product.thumbnail as string,
+            denominations: product.variants.map(v => ({id: v.id, value: v.prices[0].amount})),
+        } }/>
+    </>
+}

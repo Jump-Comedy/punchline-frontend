@@ -83,7 +83,7 @@ import {GiftCardValues} from "../components/gift-card-form-fields";
 export const apiSlice = createApi({
     // The cache reducer expects to be added at `state.api` (already default - this is optional)
     reducerPath: 'api',
-    tagTypes: ['Venue', 'Products', 'Product'],
+    tagTypes: ['Venue', 'Products', 'Product', 'GiftCards'],
     // All of our requests will have URLs starting with '/fakeApi'
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
@@ -186,7 +186,7 @@ export const apiSlice = createApi({
                 })
         }),
         getProduct: builder.query<Product, string>({
-            query: (productId) => `/store/event/${productId}`,
+            query: (productId) => `/store/event/${productId}?c=${Math.random()}`,
             providesTags: ['Product'],
             transformResponse: productTransformer,
         }),
@@ -1013,9 +1013,10 @@ export const apiSlice = createApi({
         }),
         getGiftCardProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string}>({
             query: (input) => ({
-                url: '/admin/c/gift-cards',
+                url: `/admin/c/gift-cards?query=${Math.random()}`,
                 params: input
             }),
+            providesTags: ['GiftCards']
         }),
         addGiftCard: builder.mutation<Product, GiftCardValues>({
             query: (payload) => ({
@@ -1032,6 +1033,7 @@ export const apiSlice = createApi({
                 body: payload
             }),
             transformResponse: (response: { data: Product } ) => (response.data),
+            invalidatesTags: ['GiftCards']
         }),
     })
 })

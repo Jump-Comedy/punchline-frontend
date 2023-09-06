@@ -65,7 +65,7 @@ export default function Page() {
                     <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
 
                         <div className={"flex flex-col"}>
-                            <TableLink href={`/admin/events/${p.id}/edit`}><span className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
+                            <TableLink href={`/admin/gift-cards/${p.id}/edit`}><span className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
                         </div>
                     </td>
                 </tr>

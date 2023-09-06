@@ -1,0 +1,15 @@
+import {useLazyGetProductQuery} from "../store/apiSlice";
+import {useEffect, useState} from "react";
+import {Product} from "../models/models";
+
+export default function useProduct(id: string) {
+
+    const [getProduct] = useLazyGetProductQuery()
+    const [product, setProduct] = useState<Product>()
+
+    useEffect(() => {
+        getProduct(id).then(d => setProduct(d.data))
+    }, [])
+
+    return product
+}

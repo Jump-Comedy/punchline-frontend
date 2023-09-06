@@ -5,12 +5,17 @@ import {FaMinus, FaPlus} from "react-icons/fa";
 import SingleImageUpload from "./forms/single-image-upload";
 import * as React from "react";
 import {useGetCurrenciesQuery} from "../store/apiSlice";
+import useProductCategories from "../hooks/product-categories";
+import {useState} from "react";
 
 export type GiftCardValues = {
+    id?: string
     title: string
-    denominations: {value: number}[]
+    denominations: {id?: string, value: number}[]
     thumbnail: string
     status: string
+    currencyCode?: string // only during create
+    description: string
 }
 
 
@@ -21,7 +26,10 @@ type GiftCardFormFields = {
 }
 export default function GiftCardFormFields({onSubmit, initialValues, submitButtonText}: GiftCardFormFields) {
     const {data: currencies = []} = useGetCurrenciesQuery()
+    const productCategories = useProductCategories()
+    const [render, setRender] = useState(0)
 
+    if (!productCategories) return <div>Loading...</div>
     return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
         <Form className={"flex flex-col gap-y-4 max-w-fit"}>
             <div className={"flex gap-x-6"}>
@@ -29,21 +37,21 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
                     <div className={"w-96"}><TextInput name={"title"} label={"Title"}/></div>
                     <TextInput label="Description" name="description" textarea />
-                    <SelectInput
+                    {!initialValues.id && <SelectInput
                         label={"Select Currency"}
                         name={`currencyCode`} optionDisplayField="name"
                         optionValueField="code"
-                        defaultDisplay="Choose currency" options={currencies}/>
-                    {props.initialValues.denominations.map((d, i) =>
+                        defaultDisplay="Choose currency" options={currencies}/>}
+                    {props.values.denominations.map((d, i) =>
                         <div key={i} className={"flex gap-x-4 items-end"}>
                             <TextInput label={"Denomination"} name={`denominations[${i}].value`}/>
-                            <button className={"mb-3"} onClick={() => props.initialValues.denominations.splice(i, 1)}><FaMinus/></button>
-                            {i === props.initialValues.denominations.length -1 && <button className={"mb-3"} onClick={() => props.initialValues.denominations.push({value: 50})}><FaPlus/></button>}
+                            {props.values.denominations.length > 1 && <button type={"button"} className={"mb-3"} onClick={() => {props.values.denominations.splice(i, 1); setRender(r => r+1)}}><FaMinus/></button>}
+                            {i === props.values.denominations.length - 1 && <button type="button" className={"mb-3"} onClick={() => {props.values.denominations.push({value: 50}); setRender(r => r+1)}}><FaPlus/></button>}
                         </div>
                     )}
                 </div>
                 <div>
-                    {props.initialValues.thumbnail && <SingleImageUpload thumbnail={props.initialValues.thumbnail}/>}
+                    {props.values.thumbnail && <SingleImageUpload thumbnail={props.values.thumbnail}/>}
                 </div>
             </div>
             <div>
