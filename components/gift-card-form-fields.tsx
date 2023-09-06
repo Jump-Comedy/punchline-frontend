@@ -16,6 +16,7 @@ export type GiftCardValues = {
     status: string
     currencyCode?: string // only during create
     description: string
+    productCategoryIds?: string[]
 }
 
 
@@ -49,7 +50,12 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                             {i === props.values.denominations.length - 1 && <button type="button" className={"mb-3"} onClick={() => {props.values.denominations.push({value: 50}); setRender(r => r+1)}}><FaPlus/></button>}
                         </div>
                     )}
-                </div>
+
+                    <SelectInput label="Optional - select a category to restrict where card can be applied"
+                                                                                        name="productCategoryIds[0]" optionDisplayField="name"
+                                                                                        optionValueField="id" defaultDisplay="Choose a Category"
+                                                                                        options={productCategories}/>
+            </div>
                 <div>
                     {props.values.thumbnail && <SingleImageUpload thumbnail={props.values.thumbnail}/>}
                 </div>
@@ -57,6 +63,7 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
             <div>
                 <button className={"btn btn-primary"}>{submitButtonText}</button>
             </div>
+
         </Form>
     }</Formik>
 }

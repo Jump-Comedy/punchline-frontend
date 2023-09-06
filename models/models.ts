@@ -95,6 +95,8 @@ export type Product = MedusaProduct & {
     eligibleForContestGiveaway: boolean
     availableAt: Date
     externalOrderUrl: string
+    giftCardProductCategoryRestrictions: ProductCategoryRestriction[]
+
 }
 export type VariantParticipant = {
     id: string
@@ -492,4 +494,8 @@ export type SeatAllocation = {
 export type SeatPrice = {
     currencyCode: string
     amount: number
+}
+
+export type ProductCategoryRestriction = {
+    productCategory: ProductCategory
 }
