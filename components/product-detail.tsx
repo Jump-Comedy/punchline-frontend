@@ -131,11 +131,11 @@ export default function ProductDetail({product}: {product: Product}) {
                     </h2>
 
                     <form>
-                        {availableForSale && <>
+
                             <div className="sm:flex sm:justify-between">
                                 <ProductVariantOptions product={product} setVariantId={(variantId) => setVariantId(variantId)}/>
                             </div>
-
+                        {availableForSale && <>
                             {product.externalOrderUrl ? <div className={"mt-10"}>
                                 <Link href={product.externalOrderUrl} className={"mb-5 btn btn-secondary btn-block"}>Click Here to Purchase Tickets for This Event</Link>
                             </div> : <>
