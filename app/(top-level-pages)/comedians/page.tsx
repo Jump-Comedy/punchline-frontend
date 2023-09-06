@@ -25,7 +25,7 @@ export default async function Page() {
                 <div className="grid grid-cols-1 p-4 self-auto max-h-80 overflow-hidden text-ellipsis">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">{p.name}</h5>
                     <div className={"self-baseline"}><ParticipantSocial participant={p}/></div>
-                    <p className="mb-3 font-normal text-sm text-gray-700">{p.profile}</p>
+                    <p className="mb-3 font-normal text-sm text-gray-700">{p.profile}...</p>
                 </div>
             </div>
 
