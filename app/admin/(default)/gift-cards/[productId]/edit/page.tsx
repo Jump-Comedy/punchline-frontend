@@ -36,6 +36,7 @@ export default function Page({params}: any) {
             id: product.id,
             status: product.status,
             title: product.title,
+            handle: product.handle as string,
             description: product.description as string,
             thumbnail: product.thumbnail as string,
             productCategoryIds: product.giftCardProductCategoryRestrictions.map(p => p.productCategory.id),

@@ -3,27 +3,17 @@ import {TextInput} from "./text-input";
 import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {
-    useGetCurrenciesQuery,
-    useGetProductCategoriesForUserQuery,
-    useInviteParticipantMutation,
-    useLazyGetParticipantsQuery
-} from "../../store/apiSlice";
-import {FileInput} from "./file-input";
+import {useGetCurrenciesQuery, useInviteParticipantMutation, useLazyGetParticipantsQuery} from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
 import {Participant, PlaceAddress} from "../../models/models";
-import Image from "next/image";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
-import Link from "next/link";
-import {FaCopy, FaExternalLinkAlt} from "react-icons/fa";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../utils/toast-options";
 import Places from "../places";
-import {makeSlugUrl} from "../../utils/slug";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../store/account-slice";
 import useSeatingCharts from "../../hooks/seating-charts";
@@ -31,6 +21,8 @@ import {PAYMENT_STRATEGIES} from "../../utils/reference";
 import VariantSeatingManager from "../variant-seating-manager";
 import useProductCategories from "../../hooks/product-categories";
 import SingleImageUpload from "./single-image-upload";
+import EventPreviewLinks from "../event-preview-links";
+
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
     initialValues: EventValues
@@ -315,13 +307,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
 
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
-                    {initialValues.id && <div className={"flex gap-4"}>
-                        <Link  className="float-right btn btn-accent btn-xs" target={"_blank"} href={`/store/events/view/${initialValues.id}/preview`}>Preview&nbsp;&nbsp;<FaExternalLinkAlt/> </Link>
-                        <button type={"button"}  className="float-right btn btn-accent btn-xs" onClick={() => {
-                            navigator.clipboard.writeText(makeSlugUrl(`e/${initialValues.handle}`));
-                            toast.success("Copied URL!", toastOptions)}}>Copy Event URL<FaCopy/>
-                        </button>
-                    </div>}
+                    <EventPreviewLinks handle={initialValues.handle as string} id={initialValues.id}/>
                     {initialValues.thumbnail && <SingleImageUpload thumbnail={initialValues.thumbnail}/>}
                 </div>
 

@@ -7,6 +7,7 @@ import * as React from "react";
 import {useGetCurrenciesQuery} from "../store/apiSlice";
 import useProductCategories from "../hooks/product-categories";
 import {useState} from "react";
+import EventPreviewLinks from "./event-preview-links";
 
 export type GiftCardValues = {
     id?: string
@@ -17,6 +18,7 @@ export type GiftCardValues = {
     currencyCode?: string // only during create
     description: string
     productCategoryIds?: string[]
+    handle?: string
 }
 
 
@@ -56,7 +58,8 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                                                                                         optionValueField="id" defaultDisplay="Choose a Category"
                                                                                         options={productCategories}/>
             </div>
-                <div>
+                <div className={"flex flex-col gap-y-4"}>
+                    <EventPreviewLinks handle={initialValues.handle as string} id={initialValues.id}/>
                     {props.values.thumbnail && <SingleImageUpload thumbnail={props.values.thumbnail}/>}
                 </div>
             </div>
