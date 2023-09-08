@@ -11,7 +11,8 @@ module.exports = {
       colors:{
         okdopebg: "#FBD515",
         okdopebtn: "#008986",
-        okdopebg2: "#FF7F7F"
+        okdopebg2: "#FF7F7F",
+        snowedin: '#132B4A'
       }
     },
   },
