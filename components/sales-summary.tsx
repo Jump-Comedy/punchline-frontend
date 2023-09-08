@@ -12,6 +12,8 @@ export default function SalesSummary({items}: any) {
                 <TableColumn>Event</TableColumn>
                 <TableColumn>Orders Placed</TableColumn>
                 <TableColumn>Tickets Sold</TableColumn>
+                <TableColumn>Free Orders</TableColumn>
+                <TableColumn>Free Tickets</TableColumn>
                 <TableColumn>Gross Sales</TableColumn>
                 <TableColumn>Discounts</TableColumn>
                 <TableColumn>Refunds</TableColumn>
@@ -27,6 +29,8 @@ export default function SalesSummary({items}: any) {
                 </div></TableColumn>
                 <TableColumn>{item.numOrders}</TableColumn>
                 <TableColumn>{item.quantity}</TableColumn>
+                <TableColumn>{item.numDraftOrders}</TableColumn>
+                <TableColumn>{item.quantityInDraftOrders}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.amount)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.discounts)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.refunds)}</TableColumn>
