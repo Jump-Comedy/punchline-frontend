@@ -42,8 +42,8 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
 
                     </div>
                     <div className={"p-2 sm:p-0"}>
-                        {isAvailableForSale(p) && p.externalOrderUrl && <Link href={p.externalOrderUrl} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
-                        {isAvailableForSale(p) && !p.externalOrderUrl && <Link href={`/e/${p.handle}`} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
+                        {isAvailableForSale(p) && p.externalOrderUrl && <Link target={"_top"} href={p.externalOrderUrl} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
+                        {isAvailableForSale(p) && !p.externalOrderUrl && <Link target={"_top"} href={`/e/${p.handle}`} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
                         {!isAvailableForSale(p) && p.availableAt && <button className={"font-bold border border-snowedin p-2"}><>Available on {formatAvailableDate(p)}</></button>}
 
                     </div>
