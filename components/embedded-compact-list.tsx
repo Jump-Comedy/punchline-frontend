@@ -21,8 +21,8 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
         <Script src={'https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.6/iframeResizer.contentWindow.js'} strategy={"afterInteractive"}/>
         <div className={`m-auto max-w-4xl flex flex-col gap-y-6 my-2`}>
             {activeProducts.map(p => <div className={"flex flex-col gap-y-1"} key={p.id}>
-                <div className={"flex flex-col p-2 sm:flex-row justify-between items-center"}>
-                    <div className={"flex flex-col gap-y-0.5 text-center sm:text-left"}>
+                <div className={"flex flex-col p-2 md:flex-row justify-between items-center"}>
+                    <div className={"flex flex-col gap-y-0.5 text-center md:text-left"}>
                         <div>
                             {consolidatedShowtimes(p, false).map(v => (
                                 <span key={v} className="text-sm font-bold uppercase text-snowedin">{v}</span>
@@ -31,7 +31,7 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                         <div className={"text-lg font-bold text-snowedin"}>
                             {p.venueArrangement.venue.name}
                         </div>
-                        <div className={"text-gray-500 flex place-content-center sm:place-content-start gap-x-2"}>
+                        <div className={"text-gray-500 flex place-content-center md:place-content-start gap-x-2"}>
                         {p.activeVariants[0].variantParticipants.map( ({participant: p}, index,list) =>
                                 <Link target={"_top"} key={p.id} className="text-gray-500 text-sm" href={`/${p.slug}`}>{p.name}{index !== list.length - 1 && <span>,</span>}</Link>
                             )}
@@ -41,7 +41,7 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                         </div>
 
                     </div>
-                    <div className={"p-2 sm:p-0"}>
+                    <div className={"p-2 md:p-0"}>
                         {isAvailableForSale(p) && p.externalOrderUrl && <Link target={"_top"} href={p.externalOrderUrl} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
                         {isAvailableForSale(p) && !p.externalOrderUrl && <Link target={"_top"} href={`/e/${p.handle}`} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
                         {!isAvailableForSale(p) && p.availableAt && <button className={"font-bold border border-snowedin p-2"}><>Available on {formatAvailableDate(p)}</></button>}
