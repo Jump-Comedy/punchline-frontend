@@ -22,8 +22,6 @@ export function sortProductsByLocation(products: Product[]): Product[] {
             return 1
         } else if (!a.availableAt && b.availableAt) {
             return -1
-        } else if (a.availableAt && b.availableAt) {
-            return 0
         }
         const va = a.venueArrangement.venue
         const vb = b.venueArrangement.venue
