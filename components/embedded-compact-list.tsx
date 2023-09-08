@@ -22,7 +22,7 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
         <div className={`m-auto max-w-4xl flex flex-col gap-y-6 my-2`}>
             {activeProducts.map(p => <div className={"flex flex-col gap-y-1"} key={p.id}>
                 <div className={"flex flex-col p-2 sm:flex-row justify-between items-center"}>
-                    <div className={"flex flex-col gap-y-0.5"}>
+                    <div className={"flex flex-col gap-y-0.5 text-center sm:text-left"}>
                         <div>
                             {consolidatedShowtimes(p, false).map(v => (
                                 <span key={v} className="text-sm font-bold uppercase text-snowedin">{v}</span>
