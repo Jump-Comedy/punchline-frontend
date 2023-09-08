@@ -31,7 +31,7 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                         <div className={"text-lg font-bold text-snowedin"}>
                             {p.venueArrangement.venue.name}
                         </div>
-                        <div className={"text-gray-500 flex gap-x-2"}>
+                        <div className={"text-gray-500 flex place-content-center sm:place-content-start gap-x-2"}>
                         {p.activeVariants[0].variantParticipants.map( ({participant: p}, index,list) =>
                                 <Link target={"_top"} key={p.id} className="text-gray-500 text-sm" href={`/${p.slug}`}>{p.name}{index !== list.length - 1 && <span>,</span>}</Link>
                             )}
