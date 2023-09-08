@@ -15,7 +15,7 @@ import {useRouter} from 'next/navigation'
 import ProductVariantOptions from "./product-variant-options";
 import ProductQuantitySelector from "./product-quantity-selector";
 import ProductThumbnail from "./product-thumbnail";
-import {firstVariantCanBeAddedToCart} from "../utils/event-display-helpers";
+import {firstVariantCanBeAddedToCart, formatAvailableDate, isAvailableForSale} from "../utils/event-display-helpers";
 import {isApiError} from "../guards/isApiError";
 import {toastWarning} from "../utils/display-errors";
 import ProductContentBlocks from "./product-content-blocks";
@@ -34,24 +34,6 @@ export default function ProductDetail({product}: {product: Product}) {
     const dispatch = useAppDispatch();
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [availableForSale, setIsAvailableForSale] = useState(false)
-
-
-    const isAvailableForSale = (product: Product): boolean => {
-        if (!product.availableAt) {
-            return true
-        } else {
-            // @ts-ignore
-            const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
-            // @ts-ignore
-            const availableAt = dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone)
-            return today.isSameOrAfter(availableAt)
-        }
-    }
-
-    function formatAvailableDate(): Date {
-        // @ts-ignore
-        return formatDate(dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone).toDate())
-    }
 
     const addToCart = async (action: string) => {
         if (action === "checkout") {
@@ -101,7 +83,7 @@ export default function ProductDetail({product}: {product: Product}) {
             <div className="lg:max-w-lg lg:self-auto">
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>
                 {!product.is_giftcard && !availableForSale && <div className={"mt-10"}>
-                    <Message message={`This item is available for sale at ${formatAvailableDate()}`} type={"success"} title={"Availability"}/>
+                    <Message message={`This item is available for sale at ${formatAvailableDate(product)}`} type={"success"} title={"Availability"}/>
                 </div>}
 
                 <section aria-labelledby="information-heading" className="mt-4">
