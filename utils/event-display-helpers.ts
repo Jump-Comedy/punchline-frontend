@@ -1,6 +1,9 @@
 import {Product, ProductVariant} from "../models/models";
-import {toShowtime} from "./date";
-
+import {formatDate, toShowtime} from "./date";
+import dayjs from "dayjs";
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/timezone'))
+dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 export const consolidatedShowtimes = (product: Product, showPast: boolean = false) => {
     const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
         v.options.map(o => toShowtime(o.value))
@@ -18,4 +21,21 @@ export function firstVariantCanBeAddedToCart(product: Product) {
         const first = product.activeVariants[0];
         return (first.manage_inventory && first.inventory_quantity !== 0) || product.is_giftcard
     }
+}
+
+export const isAvailableForSale = (product: Product): boolean => {
+    if (!product.availableAt) {
+        return true
+    } else {
+        // @ts-ignore
+        const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
+        // @ts-ignore
+        const availableAt = dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone)
+        return today.isSameOrAfter(availableAt)
+    }
+}
+
+export function formatAvailableDate(product: Product): Date {
+    // @ts-ignore
+    return formatDate(dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone).toDate())
 }
