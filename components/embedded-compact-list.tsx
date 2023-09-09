@@ -9,7 +9,7 @@ import Script from "next/script";
 
 export default function EmbeddedCompactList({productsByRegion}: {productsByRegion: ProductsByRegion[]}) {
 
-    const products = useRegionalProducts(productsByRegion) as Product[]
+    const products = useRegionalProducts(productsByRegion, false) as Product[]
     const [activeProducts, setActiveProducts] = useState<Product[]>([])
 
     useEffect(() => {

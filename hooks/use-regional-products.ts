@@ -51,15 +51,19 @@ export function sortProductsByLocation(products: Product[]): Product[] {
     })
     return products
 }
-export function useRegionalProducts(productsByRegion: ProductsByRegion[]) {
+export function useRegionalProducts(productsByRegion: ProductsByRegion[], sortByLocation = true) {
     const cart = useSelector(selectCartState) as Cart
     const [products, setProducts] = useState<Product[]>()
     useEffect(() => {
         if (!cart || !cart.region) return
         const found = productsByRegion.find(pbr => pbr.region.id === cart.region.id)
         if (found) {
-            const products = sortProductsByLocation(found.products)
-            setProducts(products)
+            if (sortByLocation) {
+                const products = sortProductsByLocation(found.products)
+                setProducts(products)
+            } else {
+                setProducts(products)
+            }
         }
     }, [cart?.region])
 
