@@ -62,7 +62,7 @@ export function useRegionalProducts(productsByRegion: ProductsByRegion[], sortBy
                 const products = sortProductsByLocation(found.products)
                 setProducts(products)
             } else {
-                setProducts(products)
+                setProducts(found.products)
             }
         }
     }, [cart?.region])
