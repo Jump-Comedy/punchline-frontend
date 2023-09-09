@@ -24,8 +24,8 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                 <div className={"flex flex-col p-2 md:flex-row justify-between items-center"}>
                     <div className={"flex flex-col gap-y-0.5 text-center md:text-left"}>
                         <div>
-                            {consolidatedShowtimes(p, false).map(v => (
-                                <span key={v} className="text-sm font-bold uppercase text-snowedin">{v}</span>
+                            {consolidatedShowtimes(p, false).map((v, index, list) => (
+                                <span key={v} className="text-sm font-bold uppercase text-snowedin">{v}{index !== list.length - 1 && <span>,</span>}</span>
                             ))}
                         </div>
                         <div className={"text-lg font-bold text-snowedin"}>
