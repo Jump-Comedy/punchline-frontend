@@ -1,6 +1,7 @@
 import {Product, ProductVariant} from "../models/models";
-import {formatDate, toShowtime} from "./date";
+import {SHOWTIME_FORMAT_DISPLAY, toShowtime} from "./date";
 import dayjs from "dayjs";
+
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
@@ -37,5 +38,5 @@ export const isAvailableForSale = (product: Product): boolean => {
 
 export function formatAvailableDate(product: Product): Date {
     // @ts-ignore
-    return formatDate(dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone).toDate())
+    return dayjs(product.availableAt).tz(product.venueArrangement.venue.timezone, true).format(SHOWTIME_FORMAT_DISPLAY)
 }
