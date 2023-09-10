@@ -9,7 +9,7 @@ export const formatAmount = (currencyCode: string, amount: number): string => {
 }
 
 export const formatRegionAmount = (region: Region | undefined, amount: number | string | undefined | null): string => {
-    if (!region || !amount) {
+    if (!region || (amount !== 0 && !amount)) {
         return "";
     }
     return formatCurrencyAndAmount(region.currency_code, parseInt(amount as string));
