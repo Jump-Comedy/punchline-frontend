@@ -13,7 +13,7 @@ import {useSelector} from "react-redux";
 
 export type GiftCardValues = {
     id?: string
-    accountId: string
+    accountId?: string
     title: string
     denominations: {id?: string, value: number}[]
     thumbnail: string
