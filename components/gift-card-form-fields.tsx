@@ -8,9 +8,12 @@ import {useGetCurrenciesQuery} from "../store/apiSlice";
 import useProductCategories from "../hooks/product-categories";
 import {useState} from "react";
 import EventPreviewLinks from "./event-preview-links";
+import {selectAccount} from "../store/account-slice";
+import {useSelector} from "react-redux";
 
 export type GiftCardValues = {
     id?: string
+    accountId: string
     title: string
     denominations: {id?: string, value: number}[]
     thumbnail: string
@@ -28,12 +31,13 @@ type GiftCardFormFields = {
     submitButtonText: string
 }
 export default function GiftCardFormFields({onSubmit, initialValues, submitButtonText}: GiftCardFormFields) {
+    const account = useSelector(selectAccount)
     const {data: currencies = []} = useGetCurrenciesQuery()
     const productCategories = useProductCategories()
     const [render, setRender] = useState(0)
 
-    if (!productCategories) return <div>Loading...</div>
-    return <Formik initialValues={initialValues} onSubmit={onSubmit}>{props =>
+    if (!productCategories || !account) return <div>Loading...</div>
+    return <Formik initialValues={ {...initialValues, accountId: account.id}}  onSubmit={onSubmit}>{props =>
         <Form className={"flex flex-col gap-y-4 max-w-fit"}>
             <div className={"flex gap-x-6"}>
                 <div className={"flex flex-col gap-y-4"}>
