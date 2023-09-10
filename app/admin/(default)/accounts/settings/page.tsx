@@ -27,7 +27,8 @@ export default function Page() {
             replyToEmail: account.replyToEmail,
             fromEmailName: account.fromEmailName,
             country: account.country,
-            province: account.province
+            province: account.province,
+            orderCompleteMessage: account.orderCompleteMessage
         } } onSubmit={ async (values: any) => {
             try {
                 await updateAccountSettings({id: account.id, ...values}).unwrap()
@@ -43,6 +44,7 @@ export default function Page() {
                          options={ PAYMENT_STRATEGIES }/>
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
+                <TextInput label={"Message customer sees after they place an order."} name={"orderCompleteMessage"} textarea/>
                 <CountryField />
                 <ProvincesField/>
                 <div>

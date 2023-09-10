@@ -35,6 +35,9 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
             <dl className="mt-12 text-sm font-medium">
                 <dt className="text-gray-900">Order Number</dt>
                 <dd className="text-indigo-600 mt-2">{order.display_id}</dd>
+                {order.items.filter(i => !!(i.variant.product as Product).account.orderCompleteMessage).map(item => <p key={`${item.id}-message`} className={"mt-4 text-gray-500 text-sm"}>
+                    {(item.variant.product as Product).account.orderCompleteMessage}
+                </p>)}
                 <p className={"mt-4 text-gray-500 text-sm"}>
                     If you did not receive your tickets you can download them by from your account. Even if you don&apos;t
                     have an account yet, you can create one with the same email you used to order and download your tickets anytime.

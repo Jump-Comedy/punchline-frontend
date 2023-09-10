@@ -234,6 +234,7 @@ export type Account = {
     paymentStrategy: string
     country: string
     province: string
+    orderCompleteMessage: string
 }
 
 export enum FormModes {
