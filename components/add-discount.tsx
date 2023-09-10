@@ -21,7 +21,7 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
             } else {
                 newValues.usage_limit = Number(newValues.usage_limit)
             }
-            await addDiscountByProductId(multiplyDiscountAmountsBy100(newValues)).unwrap()
+            await addDiscountByProductId(newValues).unwrap()
             toast.success(`Promo code added`, toastOptions);
             onComplete()
             onClose()

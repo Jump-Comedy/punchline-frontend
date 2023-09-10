@@ -49,7 +49,7 @@ export function EditDiscount({onComplete, onClose, discountId}: EditDiscountProp
             }
             const {type, ...ruleWithoutType} = newValues.rule
             newValues.rule = ruleWithoutType
-            await updateDiscount({body: multiplyDiscountAmountsBy100(newValues), discountId}).unwrap()
+            await updateDiscount({body: newValues, discountId}).unwrap()
             toast.success(`Promo code updated`, toastOptions);
             onComplete()
             onClose()
