@@ -25,6 +25,13 @@ export default function OrderTotals({order}: OrderTotalsProps) {
             </dt>
             <dd className="text-gray-700">-{formatRegionAmount(order.region, order.discount_total)}</dd>
         </div>}
+        {order.gift_card_total && order.gift_cards && order.gift_cards.length !== 0 && <div className="flex justify-between">
+            <dt className="font-medium text-gray-900">
+                Gift Cards : {order.gift_cards.map(d => d.code).join(", ")}
+            </dt>
+            <dd className="text-gray-700">-{formatRegionAmount(order.region, order.gift_card_total)}
+            </dd>
+        </div>}
         <div className="flex justify-between">
             <dt className="font-medium text-gray-900">Total</dt>
             <dd className="text-gray-900">{formatRegionAmount(order.region, order.total)}</dd>
