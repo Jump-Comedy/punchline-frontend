@@ -26,12 +26,11 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city.name}/>
-                <div className="bg-gray-200 sm:aspect-none">
+                <div className="bg-gray-200">
                     <Image
                         priority={true}
                         src={product.thumbnail as string}
                         alt={product.title}
-                        className="w-auto h-auto"
                         width={800}
                         height={800}
                     />
