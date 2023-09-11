@@ -10,7 +10,8 @@ const cityLocations: {[id: string]: LatLon} = {
     'TORONTO-ON': {latitude: 43.67095842963419, longitude: -79.38081628727689},
     'VICTORIA-BC': {latitude: 48.42891659776248, longitude: -123.36626498793407},
     'HALIFAX-NS': {latitude: 44.64860198331251, longitude: -63.570072271855345},
-    'MONCTON-NB': {latitude: 46.088467426326254, longitude: -64.77588412942629}
+    'MONCTON-NB': {latitude: 46.088467426326254, longitude: -64.77588412942629},
+    'VANCOUVER-BC': {latitude: 49.283243781600234, longitude: -123.12699637636177}
 }
 export function sortProductsByLocation(products: Product[]): Product[] {
     const userLocationString = localStorage.getItem("location")
