@@ -21,6 +21,9 @@ export default function Page({params}: any) {
     async function updateHandler(values: GiftCardValues) {
         try {
             if ( !(await validateImage(dispatch, medusa, values)) ) return
+            if (values.isPass) {
+                values.denominations[0].value = values.price as number
+            }
             await updateGiftCard(values).unwrap()
             toast.success("Gift card updated", toastOptions)
             router.push("/admin/gift-cards")
@@ -33,6 +36,10 @@ export default function Page({params}: any) {
     return <>
         <PageName title={"Update Gift Card"}/>
         <GiftCardFormFields submitButtonText={"Update Gift Card"} onSubmit={updateHandler} initialValues={ {
+            isPass: product.isPass,
+            price: product.variants[0].prices[0].amount,
+            passStartsAt: product.passStartsAt ? new Date(product.passStartsAt) : undefined,
+            passEndsAt: product.passEndsAt ? new Date(product.passEndsAt) : undefined,
             id: product.id,
             status: product.status,
             title: product.title,

@@ -13,6 +13,11 @@ export default function Page() {
 
     async function createHandler(values: GiftCardValues) {
         try {
+            if (values.isPass) {
+                values.denominations = [{
+                    value: values.price as number
+                }]
+            }
             const product = await addGiftCard(values).unwrap()
             toast.success("Gift card added", toastOptions)
             router.push(`/admin/gift-cards/${product.id}/edit`)
@@ -25,6 +30,7 @@ export default function Page() {
         <PageName title={"Create Gift Card"}/>
         <ToastContainer/>
         <GiftCardFormFields submitButtonText={"Create Gift Card"} onSubmit={createHandler} initialValues={ {
+        isPass: false,
         status: 'draft',
         title: '',
         description: '',

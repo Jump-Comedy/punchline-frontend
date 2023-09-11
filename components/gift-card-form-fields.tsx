@@ -10,8 +10,12 @@ import {useState} from "react";
 import EventPreviewLinks from "./event-preview-links";
 import {selectAccount} from "../store/account-slice";
 import {useSelector} from "react-redux";
+import {CheckboxInput} from "./forms/checkbox-input";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 export type GiftCardValues = {
+    isPass: boolean
     id?: string
     accountId?: string
     title: string
@@ -22,6 +26,9 @@ export type GiftCardValues = {
     description: string
     productCategoryIds?: string[]
     handle?: string
+    passStartsAt?: Date
+    passEndsAt?: Date
+    price?: number
 }
 
 
@@ -49,6 +56,9 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                         name={`currencyCode`} optionDisplayField="name"
                         optionValueField="code"
                         defaultDisplay="Choose currency" options={currencies}/>}
+                    {!initialValues.id && <CheckboxInput name={"isPass"} label={"This is a pass"} checked={props.values.isPass}/>}
+
+                    {!props.values.isPass && <>
                     {props.values.denominations.map((d, i) =>
                         <div key={i} className={"flex gap-x-4 items-end"}>
                             <TextInput label={"Denomination"} name={`denominations[${i}].value`}/>
@@ -56,8 +66,34 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                             {i === props.values.denominations.length - 1 && <button type="button" className={"mb-3"} onClick={() => {props.values.denominations.push({value: 50}); setRender(r => r+1)}}><FaPlus/></button>}
                         </div>
                     )}
+                    </>}
+                    {props.values.isPass && <>
+                        <div className={"w-36"}><TextInput label="Price" name="price" /></div>
+                        <div className="form-control w-full max-w-xs">
+                            <div className={"text-sm mb-1 font-semibold"}>Pass Start Date</div>
+                            <DatePicker selected={props.values.passStartsAt} showTimeSelect autoComplete='off'
+                                        dateFormat={'MMM d, yyyy h:mm a'}
+                                        name={`passStartsAt`}
+                                        onChange={(date: any) => {
+                                            props.setFieldValue(`passStartsAt`, date)
+                                        }}
+                            />
+                        </div>
+                        <div className="form-control w-full max-w-xs">
+                            <div className={"text-sm mb-1 font-semibold"}>Pass Start Date</div>
+                            <DatePicker selected={props.values.passEndsAt} showTimeSelect autoComplete='off'
+                                        dateFormat={'MMM d, yyyy h:mm a'}
+                                        name={`passEndsAt`}
+                                        onChange={(date: any) => {
+                                            props.setFieldValue(`passEndsAt`, date)
+                                        }}
+                            />
+                        </div>
 
-                    <SelectInput label="Optional - select a category to restrict where card can be applied"
+                    </>}
+
+
+                    <SelectInput label="Optional - select a category to restrict where this can be applied"
                                                                                         name="productCategoryIds[0]" optionDisplayField="name"
                                                                                         optionValueField="id" defaultDisplay="Choose a Category"
                                                                                         options={productCategories}/>

@@ -96,6 +96,9 @@ export type Product = MedusaProduct & {
     availableAt: Date
     externalOrderUrl: string
     giftCardProductCategoryRestrictions: ProductCategoryRestriction[]
+    passStartsAt: Date
+    passEndsAt: Date
+    isPass: boolean
 
 }
 export type VariantParticipant = {
