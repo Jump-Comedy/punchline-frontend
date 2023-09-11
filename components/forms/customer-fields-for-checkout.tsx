@@ -12,7 +12,7 @@ import React, {useEffect, useState} from "react";
 import {createCustomer, validateCustomerCartFields} from "../../utils/cart";
 import {createBeginCheckoutPayload, sendGaEvent} from "../../utils/google-analytics";
 import {Cart} from "@medusajs/medusa";
-import {replaceCart, selectCartState} from "../../store/cart-slice";
+import {completeCart, replaceCart, selectCartState} from "../../store/cart-slice";
 import {useMedusa} from "../../hooks/medusa";
 import {useAppDispatch} from "../../store/store";
 import {useSelector} from "react-redux";
@@ -74,8 +74,17 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             }
         }
         sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
-        await showStripeForm()
-        setShowPaymentSection(true)
+        if (cart.total !== 0) {
+            await showStripeForm()
+            setShowPaymentSection(true)
+        } else {
+            setLoadingPaymentSection(true)
+            await dispatch(completeCart())
+            if (onSuccessCallback) {
+                onSuccessCallback(cart.id)
+            }
+            setLoadingPaymentSection(false)
+        }
     }
 
     const showStripeForm = async () => {
@@ -136,7 +145,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
                 type={"submit"}
                 className="w-full bg-indigo-600 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-indigo-500"
             >
-                Continue to Payment
+                {cart.total !== 0 ? 'Continue to Payment' : 'Confirm Order'}
             </button>
         </div>}
     </Form>}</Formik>
