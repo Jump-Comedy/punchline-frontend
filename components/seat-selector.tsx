@@ -63,7 +63,8 @@ export default function SeatSelector() {
                     savedState: seatingChart.content,
                     showSeatingLabels: false,
                     draggable: false,
-                    selectable: false
+                    selectable: false,
+                    seatPicking: true,
                 }))
             }
         }

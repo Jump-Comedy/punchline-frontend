@@ -24,10 +24,12 @@ export class SeatingChartContainer extends Container {
     seatAllocations: SeatAllocation[]
     savedState: any[]
     showSeatingLabels: boolean
+    seatPicking: boolean
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
+                    seatPicking = false,
                     draggable = true,
                     showSeatingLabels = true,
                     selectable = false,
@@ -40,6 +42,7 @@ export class SeatingChartContainer extends Container {
 
 }: {
         showSeatingLabels?: boolean
+        seatPicking?: boolean
         selectable?: boolean,
         draggable?: boolean,
         showDeleteOptionOnObjects?: boolean,
@@ -51,6 +54,7 @@ export class SeatingChartContainer extends Container {
 
     }) {
         super();
+        this.seatPicking = seatPicking
         this.draggable = draggable
         this.showSeatingLabels = showSeatingLabels
         this.savedState = savedState
@@ -160,7 +164,7 @@ export class SeatingChartContainer extends Container {
     async load() {
         for (const s of this.savedState) {
             let newElement
-            if (this.seatAllocations.length && s.type === 'SeatingBlock') {
+            if (this.seatPicking && s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations, this.draggable, this.showSeatingLabels)
             } else if (s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
