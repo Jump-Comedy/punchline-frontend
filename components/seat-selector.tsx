@@ -61,7 +61,7 @@ export default function SeatSelector() {
                     seatAllocations,
                     seatSelectionsRequired,
                     savedState: seatingChart.content,
-                    showSeatingLabels: false,
+                    showSeatingLabels: true,
                     draggable: false,
                     selectable: false,
                     seatPicking: true,
