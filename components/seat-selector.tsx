@@ -102,9 +102,9 @@ export default function SeatSelector() {
         <dialog className={`modal ${showSeatSelector ? 'modal-open' : ''}`}>
             <div className="modal-box w-full max-w-fit">
                 {
-                    variant && <><div className={"flex gap-x-4 items-center justify-between mb-4"}>
-                        <div className={"flex flex-col"}>
-                            <div className={"text text-lg font-bold"}>{variant.product.title}</div>
+                    variant && <><div className={"flex flex-col sm:flex-row gap-x-4 gap-y-2 items-center justify-between mb-4"}>
+                        <div className={"flex flex-col justify-center"}>
+                            <div className={"text text-lg font-bold text-center"}>{variant.product.title}</div>
                             <div className={"text text-sm font-bold"}>{getVariantDisplayTitle(variant, false)}</div>
                         </div>
                         <div className="font-bold text-lg text-center">
