@@ -139,8 +139,8 @@ export class SeatingChartContainer extends Container {
             y: bounds.y
         }
         const renderer = autoDetectRenderer()
-        stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
-        stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
+      //  stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
+      //  stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
         return oldSize
     }
 
