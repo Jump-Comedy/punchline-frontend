@@ -115,7 +115,6 @@ export default function Page({params}: any) {
                     Click on an item to add it to the seating chart.
                 </p>
                 <Formik onSubmit={(values: {type: string}) => {
-                    console.log("adding")
                     seatingChartContainer?.addObject({type: values.type})
                     setOpenAddGenericObject(false)
                 } } initialValues={ { type: "" } } >{props =>
