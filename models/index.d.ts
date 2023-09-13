@@ -8,5 +8,6 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         seatPrices: SeatPrice[]
         startAt: Date
         endAt: Date
+        startsAt: string
     }
 }

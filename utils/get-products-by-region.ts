@@ -15,3 +15,16 @@ export async function getProductsByRegion(slug: string): Promise<{ productsByReg
     const productsByRegion = regionsData.regions.map(r => ({region: r, products: filterProductsByRegion(products, r)}))
     return {productsByRegion, slugEntity}
 }
+
+export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
+    const regionsData: {regions: Region[]} = await get('/store/regions')
+    const productsByRegion: ProductsByRegion[] = []
+    for (const r of regionsData.regions) {
+        const ps = (await get(`/store/products?is_giftcard=false&region_id=${r.id}`))
+        productsByRegion.push({
+            products: filterProductsByRegion(productsTransformer(ps), r),
+            region: r
+        })
+    }
+    return productsByRegion
+}

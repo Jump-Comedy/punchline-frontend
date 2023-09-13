@@ -1,7 +1,7 @@
-import {ProductVariant} from "@medusajs/medusa";
 import dayjs from "dayjs";
-import {SHOWTIME_FORMAT_DISPLAY, SHOWTIME_FORMAT_STORED} from "../utils/date";
-import {Product} from "../models/models";
+import {SHOWTIME_FORMAT_STORED} from "../utils/date";
+import {Product, ProductVariant} from "../models/models";
+
 dayjs.extend(require('dayjs/plugin/customParseFormat'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 dayjs.extend(require('dayjs/plugin/isSameOrBefore'))
@@ -21,6 +21,8 @@ export function productTransformer(product: Product): Product {
             // @ts-ignore
             const eventDate = dayjs.tz(showtime, SHOWTIME_FORMAT_STORED, product.venueArrangement.venue.timezone)
             if (eventDate.isValid()) {
+                // eventually this will replace the dates being stored in variant.options
+                v.startsAt = showtime
                 // @ts-ignore
                 return eventDate.isSameOrAfter(today, 'date')
             }

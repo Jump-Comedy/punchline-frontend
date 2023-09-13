@@ -115,6 +115,7 @@ export type ProductVariant = MedusaProductVariant & {
     seatPrices: SeatPrice[]
     startAt: Date
     endAt: Date
+    startsAt: string
 }
 
 export type Participant = {
