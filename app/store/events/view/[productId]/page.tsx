@@ -1,9 +1,9 @@
 import React from 'react'
 import {productTransformer} from "../../../../../transformers/getProduct";
 import ProductDetail from "../../../../../components/product-detail";
-import {get} from "../../../../../utils/fetch";
 import {Metadata} from "next";
 import {generateProductMetadata} from "../../../../../utils/generate-metadata";
+import {getProductById} from "../../../../../utils/get-products-by-region";
 
 
 export default async function Page( {params}: any) {
@@ -12,11 +12,11 @@ export default async function Page( {params}: any) {
 }
 
 async function getData(productId: string) {
-    return productTransformer(await get(`/seo/events/${productId}`))
+    const product = await getProductById(productId)
+    return productTransformer(product)
 }
 
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-    const product = productTransformer(await get(`/seo/events/${params.productId}`))
     return await generateProductMetadata(params.productId)
 }

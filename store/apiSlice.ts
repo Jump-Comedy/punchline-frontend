@@ -77,6 +77,7 @@ import {TemplateValues} from "../components/template-form-fields";
 import {ReserveSeatValues} from "../components/seat-selector";
 import {BlockSeatsValues, SeatPricesValues} from "../components/variant-seating-manager";
 import {GiftCardValues} from "../components/gift-card-form-fields";
+import {additionalStoreProductsRelations} from "../utils/get-products-by-region";
 
 
 // Define our single API slice object
@@ -509,7 +510,7 @@ export const apiSlice = createApi({
             })
         }),
         getProductDetail: builder.query<Product, string>({
-            query: (productId) => `/store/events/${productId}`,
+            query: (productId) => `/store/products/${productId}?expand=${additionalStoreProductsRelations.join(",")}`,
             transformResponse: productTransformer,
         }),
         getPaymentAccounts: builder.query<User, void>({

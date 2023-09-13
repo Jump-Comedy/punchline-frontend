@@ -1,8 +1,22 @@
-import {Participant, ProductCategory, ProductsByRegion, Venue} from "../models/models";
+import {Participant, Product, ProductCategory, ProductsByRegion, Venue} from "../models/models";
 import {Region} from "@medusajs/medusa";
 import {get} from "./fetch";
 import {productsTransformer} from "../transformers/getProducts";
 import filterProductsByRegion from "../transformers/filter-products-by-region";
+
+export const additionalStoreProductsRelations: string[] = []
+additionalStoreProductsRelations.push("options")
+additionalStoreProductsRelations.push("variants.options")
+additionalStoreProductsRelations.push("variants.prices")
+additionalStoreProductsRelations.push("venueArrangement")
+additionalStoreProductsRelations.push("venueArrangement.venue")
+additionalStoreProductsRelations.push("venueArrangement.venue.city")
+additionalStoreProductsRelations.push("variants.variantParticipants")
+additionalStoreProductsRelations.push("variants.variantParticipants.participant")
+additionalStoreProductsRelations.push("variants.seatingChart")
+additionalStoreProductsRelations.push("account")
+additionalStoreProductsRelations.push("productContentBlocks")
+additionalStoreProductsRelations.push("productContentBlocks.contentBlock")
 
 export async function getProductsByRegion(slug: string): Promise<{ productsByRegion: ProductsByRegion[], slugEntity: ProductCategory | Participant | Venue }> {
     if (!slug || slug === 'null') {
@@ -27,4 +41,19 @@ export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
         })
     }
     return productsByRegion
+}
+
+export async function getProductById(id: string): Promise<Product> {
+    const {product} = await get(`/store/products/${id}?expand=${additionalStoreProductsRelations.join(",")}`)
+    return product
+}
+
+export async function getProductBySlug(slug: string) {
+    const productId = await getProductIdBySlug(slug)
+    return await getProductById(productId)
+}
+
+export async function getProductIdBySlug(slug: string): Promise<string> {
+    const {data} = await get(`/seo/events/slug/${slug}`)
+    return data
 }

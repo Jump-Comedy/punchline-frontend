@@ -1,9 +1,9 @@
 import {Metadata} from "next";
 import {productTransformer} from "../transformers/getProduct";
-import {get} from "./fetch";
+import {getProductById} from "./get-products-by-region";
 
 export async function generateProductMetadata(productId: string): Promise<Metadata> {
-    const product = productTransformer(await get(`/seo/events/${productId}`))
+    const product = productTransformer(await getProductById(productId))
     const comics = product.variants.flatMap(v => v.variantParticipants.flatMap(vp => vp.participant.name))
 
     return {
