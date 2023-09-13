@@ -511,7 +511,7 @@ export const apiSlice = createApi({
         }),
         getProductDetail: builder.query<Product, string>({
             query: (productId) => `/store/products/${productId}?expand=${additionalStoreProductsRelations.join(",")}`,
-            transformResponse: productTransformer,
+            transformResponse: (response: {product: Product}) => productTransformer(response.product)
         }),
         getPaymentAccounts: builder.query<User, void>({
             query: () => `/admin/mct/payment-accounts`,
