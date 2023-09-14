@@ -12,6 +12,10 @@ export default [
         description: 'Get feedback from the audience immediately after the show ends through a one-click star rating (with option to provide comments).'
     },
     {
+        title: 'Build Comic Social Following',
+        description: 'Audience members get emailed links to socials for comics who performed at the show they just saw.'
+    },
+    {
         title: 'Location Aware Events',
         description: 'Customers see events in their neighborhood first, then the city, then the province and then the country.',
     },
