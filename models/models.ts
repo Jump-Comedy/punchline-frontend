@@ -1,7 +1,7 @@
 import {
     Customer as MedusaCustomer,
     Order,
-    Product as MedusaProduct,
+    Product as MedusaProduct, ProductCollection,
     ProductVariant as MedusaProductVariant,
     Region,
     User as MedusaUser
@@ -239,6 +239,7 @@ export type Account = {
     country: string
     province: string
     orderCompleteMessage: string
+    collection: ProductCollection
 }
 
 export enum FormModes {

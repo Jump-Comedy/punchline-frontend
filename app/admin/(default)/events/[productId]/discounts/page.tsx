@@ -103,6 +103,7 @@ export default function Page ({params}: any) {
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>Code</TableColumn>
+                    <TableColumn heading={true}>All Events</TableColumn>
                     <TableColumn heading={true}>Value</TableColumn>
                     <TableColumn heading={true}>Type</TableColumn>
                     <TableColumn heading={true}>Allocation</TableColumn>
@@ -117,6 +118,8 @@ export default function Page ({params}: any) {
             {discounts.map(d => (
                 <tr key={d.id}>
                     <TableColumn><span className={"badge"}>{d.code}</span></TableColumn>
+                    <TableColumn>{d.rule.conditions.some(c => c.product_collections && c.product_collections.length !== 0) ? 'Yes' : 'No'}</TableColumn>
+
                     <TableColumn>{d.rule.type === 'fixed' ? d.rule.value/100 : d.rule.value}</TableColumn>
                     <TableColumn>{d.rule.type}</TableColumn>
                     <TableColumn>{d.rule.allocation}</TableColumn>
