@@ -93,7 +93,7 @@ export default function Page({params}: any) {
             }>Add Price List
             </button>
         </div>
-        {priceLists.length !== 0 ? priceLists.map(priceList => <div className={"mb-4 p-4 flex flex-col gap-y-2 max-w-lg bg-gray-100 rounded"}>
+        {priceLists.length !== 0 ? priceLists.map(priceList => <div key={priceList.id} className={"mb-4 p-4 flex flex-col gap-y-2 max-w-lg bg-gray-100 rounded"}>
                 <div className={"flex gap-x-2 justify-between"}>
                     <div className={"text-xl font-bold"}>{priceList.name}</div>
                     <div className={"flex justify-end"}>
@@ -104,7 +104,7 @@ export default function Page({params}: any) {
             <div>From <span className={"font-semibold"}>{formatDate(priceList.starts_at as Date)}</span><br/>
                 To <span className={"font-semibold"}>{formatDate(priceList.ends_at as Date)}</span></div>
                     <div className={"flex flex-col gap-y-2"}>
-                        {priceList.prices && priceList.prices.length !== 0 ? priceList.prices.map(price => <div>
+                        {priceList.prices && priceList.prices.length !== 0 ? priceList.prices.map(price => <div key={price.id}>
                                 <div className={"flex gap-x-2"}>
                                     <div>{formatMoneyAmount(price)}</div>
                                         <button className={"btn btn-xs btn-ghost"} onClick={() => setMoneyAmount(price)}>Edit</button>
