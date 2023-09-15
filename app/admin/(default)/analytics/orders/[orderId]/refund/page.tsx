@@ -121,9 +121,11 @@ export default function Page({params}: any) {
                         <td>{ (item.refundable !== undefined && item.refundable !== null) ? formatAmount(order?.currency_code, item.refundable) : <>Not Refundable</>}</td>
                         <td>
                             <select onChange={e => updateRefundAmount(item.id, parseInt(e.target.value))}>
+                                {item.fulfilled_quantity && <>
                                 {Array.from(Array(item.fulfilled_quantity - (item.returned_quantity ? item.returned_quantity : 0) + 1), (e, i) =>
                                     <option key={i} value={i}>{i}</option>
                                 )}
+                                </>}
                             </select>
                         </td>
                     </tr>
