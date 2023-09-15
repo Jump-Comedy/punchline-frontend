@@ -25,10 +25,12 @@ export class SeatingChartContainer extends Container {
     savedState: any[]
     showSeatingLabels: boolean
     seatPicking: boolean
+    manageSeats: boolean
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
 
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
+                    manageSeats = false,
                     seatPicking = false,
                     draggable = true,
                     showSeatingLabels = true,
@@ -41,6 +43,7 @@ export class SeatingChartContainer extends Container {
                     onAdminSeatSelect = (props: OnAdminSeatSelectProps) => console.log("not implemented")
 
 }: {
+        manageSeats?: boolean
         showSeatingLabels?: boolean
         seatPicking?: boolean
         selectable?: boolean,
@@ -54,6 +57,7 @@ export class SeatingChartContainer extends Container {
 
     }) {
         super();
+        this.manageSeats = manageSeats
         this.seatPicking = seatPicking
         this.draggable = draggable
         this.showSeatingLabels = showSeatingLabels
@@ -140,7 +144,7 @@ export class SeatingChartContainer extends Container {
         }
         const renderer = autoDetectRenderer()
       //  stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
-      //  stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
+     //   stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
         return oldSize
     }
 
@@ -164,7 +168,7 @@ export class SeatingChartContainer extends Container {
     async load() {
         for (const s of this.savedState) {
             let newElement
-            if (this.seatPicking && s.type === 'SeatingBlock') {
+            if ((this.seatPicking || this.manageSeats) && s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations, this.draggable, this.showSeatingLabels)
             } else if (s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable)
