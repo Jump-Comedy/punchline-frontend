@@ -12,6 +12,7 @@ import {toastOptions} from "../../../../../utils/toast-options";
 import {TextInput} from "../../../../../components/forms/text-input";
 import CountryField from "../../../../../components/forms/countries-field";
 import ProvincesField from "../../../../../components/forms/provinces-field";
+import CurrencyField from "../../../../../components/forms/currency-field";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -28,6 +29,7 @@ export default function Page() {
             fromEmailName: account.fromEmailName,
             country: account.country,
             province: account.province,
+            paymentCurrency: account.paymentCurrency,
             orderCompleteMessage: account.orderCompleteMessage
         } } onSubmit={ async (values: any) => {
             try {
@@ -46,6 +48,7 @@ export default function Page() {
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
                 <TextInput label={"Message customer sees after they place an order."} name={"orderCompleteMessage"} textarea/>
                 <CountryField />
+                <CurrencyField label={"Payment Currency"} name={"paymentCurrency"}/>
                 <ProvincesField/>
                 <div>
                     <button className={"btn btn-primary"}>Save Settings</button>
