@@ -240,6 +240,7 @@ export type Account = {
     province: string
     orderCompleteMessage: string
     collection: ProductCollection
+    paymentCurrency: string;
 }
 
 export enum FormModes {
