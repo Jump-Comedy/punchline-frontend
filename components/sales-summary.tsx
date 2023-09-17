@@ -16,9 +16,11 @@ export default function SalesSummary({items}: any) {
                 <TableColumn>Free Tickets</TableColumn>
                 <TableColumn>Gross Sales</TableColumn>
                 <TableColumn>Discounts</TableColumn>
+                <TableColumn>Gift Cards</TableColumn>
                 <TableColumn>Refunds</TableColumn>
                 <TableColumn>Net Sales</TableColumn>
                 <TableColumn>Tax Collected</TableColumn>
+                <TableColumn>Payable</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -33,9 +35,11 @@ export default function SalesSummary({items}: any) {
                 <TableColumn>{item.quantityInDraftOrders}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.amount)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.discounts)}</TableColumn>
+                <TableColumn>{formatAmount(item.currency, item.giftCardTotal)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.refunds)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.net - item.refunds)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.tax)}</TableColumn>
+                <TableColumn>{formatAmount(item.currency, item.payable)}</TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>
