@@ -20,7 +20,6 @@ export default function SalesSummary({items}: any) {
                 <TableColumn>Refunds</TableColumn>
                 <TableColumn>Net Sales</TableColumn>
                 <TableColumn>Tax Collected</TableColumn>
-                <TableColumn>Payable</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -39,7 +38,6 @@ export default function SalesSummary({items}: any) {
                 <TableColumn>{formatAmount(item.currency, item.refunds)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.net - item.refunds)}</TableColumn>
                 <TableColumn>{formatAmount(item.currency, item.tax)}</TableColumn>
-                <TableColumn>{formatAmount(item.currency, item.payable)}</TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>
