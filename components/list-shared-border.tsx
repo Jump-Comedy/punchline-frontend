@@ -7,7 +7,6 @@ function classNames(...classes: any) {
 export default function ListSharedBorder({items}: {items: {title: string, description: string}[]}) {
     return (
         <>
-        <PageName title={"Features"}/>
         <div className="rounded-lg bg-gray-200 overflow-hidden shadow divide-y divide-gray-200 sm:divide-y-0 sm:grid sm:grid-cols-2 sm:gap-px">
             {items.map((action, actionIdx) => (
                 <div
