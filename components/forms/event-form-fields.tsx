@@ -22,6 +22,8 @@ import VariantSeatingManager from "../variant-seating-manager";
 import useProductCategories from "../../hooks/product-categories";
 import SingleImageUpload from "./single-image-upload";
 import EventPreviewLinks from "../event-preview-links";
+import CurrencyField from "./currency-field";
+import Link from "next/link";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -80,7 +82,6 @@ export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
 
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const account = useSelector(selectAccount)
-    const {data: currencies = []} = useGetCurrenciesQuery()
     const productCategories = useProductCategories()
     const [getParticipants] = useLazyGetParticipantsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
@@ -195,11 +196,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                     <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
 
-                    <SelectInput
-                        label={"Select Currency"}
-                        name={`currencyCode`} optionDisplayField="name"
-                        optionValueField="code"
-                        defaultDisplay="Choose currency" options={currencies}/>
+                    <CurrencyField />
             <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
@@ -214,37 +211,22 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                     <div key={i} className={"p-6"}>
                         <div className="mb-3 flex flex-col gap-y-3">
-                            <div className="form-control w-full max-w-xs">
-                                <div className={"text-sm mb-1"}>Showtime</div>
-                                <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
-                                            dateFormat={'MMM d, yyyy h:mm a'}
-                                            name={`shows[${i}].startDateTime`}
-                                            onChange={(date: any) => dateTimeChanged(date, props, i)}
-                                          />
+                            <div className={"flex gap-x-2 items-end"}>
+                                <div className="flex flex-col w-full max-w-xs">
+                                    <div className={"text-sm mb-1"}>Showtime</div>
+                                    <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
+                                                dateFormat={'MMM d, yyyy h:mm a'}
+                                                name={`shows[${i}].startDateTime`}
+                                                onChange={(date: any) => dateTimeChanged(date, props, i)}
+                                              />
+                                </div>
+                                <div>
+                                    {show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize Prices</Link> : <div className={"text-xs"}>Save to see more options</div>}
+                                </div>
                             </div>
-                            <div className="form-control w-full max-w-xs">
-                                <div className={"text-sm mb-1"}>Start selling this price at... (optional, used for early bird)</div>
-                                <DatePicker selected={props.values.shows[i].startAt} showTimeSelect autoComplete='off'
-                                            dateFormat={'MMM d, yyyy h:mm a'}
-                                            name={`shows[${i}].startAt`}
-                                            onChange={(date: any) => {
-                                                props.setFieldValue(`shows[${i}].startAt`, date)
-                                            }}
-                                />
-                            </div>
-                            <div className="form-control w-full max-w-xs">
-                                <div className={"text-sm mb-1"}>Stop selling this price at... (optional, used for early bird)</div>
-                                <DatePicker selected={props.values.shows[i].endAt} showTimeSelect autoComplete='off'
-                                            dateFormat={'MMM d, yyyy h:mm a'}
-                                            name={`shows[${i}].endAt`}
-                                            onChange={(date: any) => {
-                                                props.setFieldValue(`shows[${i}].endAt`, date)
-                                            }}
-                                />
-                            </div>
-
                         </div>
-                                <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
+
+                        <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
                                           />
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text"
                                 />
@@ -256,7 +238,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>}
                         {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
-                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save show to see more options</div>}
+                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
                         </div>}
                         <div className={"mb-3"}>
                             <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner (optional)</div>

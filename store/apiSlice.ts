@@ -509,8 +509,8 @@ export const apiSlice = createApi({
                 method: 'DELETE'
             })
         }),
-        getProductDetail: builder.query<Product, string>({
-            query: (productId) => `/store/products/${productId}?expand=${additionalStoreProductsRelations.join(",")}`,
+        getProductDetail: builder.query<Product, {productId: string, regionId: string}>({
+            query: (params) => `/store/products/${params.productId}?region_id=${params.regionId}&expand=${additionalStoreProductsRelations.join(",")}`,
             transformResponse: (response: {product: Product}) => productTransformer(response.product)
         }),
         getPaymentAccounts: builder.query<User, void>({
