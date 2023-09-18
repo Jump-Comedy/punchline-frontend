@@ -6,6 +6,7 @@ import filterProductsByRegion from "../transformers/filter-products-by-region";
 
 export const additionalStoreProductsRelations: string[] = []
 additionalStoreProductsRelations.push("options")
+additionalStoreProductsRelations.push("variants")
 additionalStoreProductsRelations.push("variants.options")
 additionalStoreProductsRelations.push("variants.prices")
 additionalStoreProductsRelations.push("venueArrangement")
