@@ -2037,3 +2037,21 @@ html {
   --tw-text-opacity: 1;
   color: rgb(107 114 128 / var(--tw-text-opacity));
 }
+
+@media (min-width: 768px) {
+  .md\:jc-flex-row {
+    flex-direction: row;
+  }
+
+  .md\:jc-place-content-start {
+    place-content: start;
+  }
+
+  .md\:jc-p-0 {
+    padding: 0px;
+  }
+
+  .md\:jc-text-left {
+    text-align: left;
+  }
+}
