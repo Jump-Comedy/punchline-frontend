@@ -221,9 +221,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                               />
                                 </div>
                                 <div>
-{/*
                                     {show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize Prices</Link> : <div className={"text-xs"}>Save to see more options</div>}
-*/}
                                 </div>
                             </div>
                         </div>

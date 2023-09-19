@@ -11,18 +11,22 @@ import "react-datepicker/dist/react-datepicker.css";
 import PriceFields from "../../../../../../../components/price-fields";
 import {formatMoneyAmount} from "../../../../../../../utils/price";
 import {getVariantShowtimeOnly} from "../../../../../../../components/variant-info";
-import {ProductVariant} from "../../../../../../../models/models";
+import {Product, ProductVariant} from "../../../../../../../models/models";
 import Link from "next/link";
 import _ from "lodash";
+import {useLazyGetProductQuery} from "../../../../../../../store/apiSlice";
 
 export default function Page({params}: any) {
-    const product = useProduct(params.productId)
+    const [getProduct] = useLazyGetProductQuery()
+    const [product, setProduct] = useState<Product>()
     const {medusa} = useMedusa()
     const [priceLists, setPriceLists] = useState<PriceList[]>()
     const [priceList, setPriceList] = useState<Partial<PriceList>>()
     const [moneyAmount, setMoneyAmount] = useState<Partial<MoneyAmount>>()
     const [variant, setVariant] = useState<ProductVariant>()
     const [onSubmit, setOnSubmit] = useState<any>()
+    const [render, setRender] =useState(0)
+    const multiplyBy100 = (amount: number) => amount * 100
     useEffect(() => {
         if (!product) return
         const variant = product?.variants.find(v => v.id === params.variantId)
@@ -31,12 +35,27 @@ export default function Page({params}: any) {
         setPriceLists(priceLists as PriceList[])
     }, [product])
 
+    useEffect(() => {
+        getProduct(params.productId).then(p => setProduct(p.data))
+    }, [render])
+
+    function refresh() {
+        setRender(r => r +1 )
+        setMoneyAmount(undefined)
+        setPriceList(undefined)
+    }
+
+    async function deletePrice(priceListId: string, priceId: string) {
+        await medusa.admin.priceLists.deletePrices(priceListId, {price_ids: [priceId]})
+        refresh()
+    }
+
     async function onMoneyAmountSubmit(values: MoneyAmount) {
         if (!values.id) {
             await medusa.admin.priceLists.addPrices(values.price_list_id as string, {
                 prices: [{
                     currency_code: values.currency_code,
-                    amount: Number(values.amount),
+                    amount: multiplyBy100(Number(values.amount)),
                     variant_id: params.variantId
                 }]
             })
@@ -47,32 +66,36 @@ export default function Page({params}: any) {
                 price.amount = Number(values.amount)
                 price.currency_code = values.currency_code
                 await medusa.admin.priceLists.update(values.price_list_id, {
-                    prices: priceList.price_list.prices.map(p => ({amount: p.amount, variant_id: params.variantId, currency_code: p.currency_code}))
+                    prices: priceList.price_list.prices.map(p => ({id: p.id, amount: multiplyBy100(p.amount), variant_id: params.variantId, currency_code: p.currency_code}))
                 })
             }
         }
+        refresh()
     }
     async function onPriceListSubmit(values: PriceList) {
         if (!values.id) {
             // @ts-ignore
             await medusa.admin.priceLists.create({...values, description: values.name as string, type: "sale", status: "active", prices: [{
                         currency_code: values.prices[0].currency_code,
-                        amount: Number(values.prices[0].amount),
+                        amount: multiplyBy100(Number(values.prices[0].amount)),
                         variant_id: params.variantId
                     }
                 ]
             })
         } else {
             await medusa.admin.priceLists.update(values.id, {
-                ...values,
+                name: values.name,
+                ends_at: values.ends_at,
+                starts_at: values.starts_at,
                 description: values.name as string,
-                prices: values.prices.map(p => ( {amount: Number(p.amount), variant_id: params.variantId} ))
             })
         }
+        refresh()
     }
 
     async function deletePriceList(priceListId: string) {
         await medusa.admin.priceLists.delete(priceListId)
+        refresh()
     }
 
     if (!priceLists || !product || !variant) return <></>
@@ -108,6 +131,7 @@ export default function Page({params}: any) {
                                 <div className={"flex gap-x-2"}>
                                     <div>{formatMoneyAmount(price)}</div>
                                         <button className={"btn btn-xs btn-ghost"} onClick={() => setMoneyAmount(price)}>Edit</button>
+                                        <button className={"btn btn-xs btn-error"} onClick={() => deletePrice(priceList.id, price.id)}>Delete</button>
                                 </div>
                             </div>)
                             : <div className={"grid-cols-4"}>No prices found.</div>}

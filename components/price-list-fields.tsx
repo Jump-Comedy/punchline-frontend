@@ -12,9 +12,11 @@ type PriceListFieldsProps = {
     submitButtonText: string
 
 }
+const divideBy100 = (amount: number) => amount / 100
 export default function PriceListFields({submitButtonText, onSubmit, initialValues, onClose}: PriceListFieldsProps) {
     return <Formik initialValues={ {
         ...initialValues,
+        prices:  initialValues.prices ? initialValues.prices.map(p => ({...p, amount: divideBy100(p.amount)})) : [],
         starts_at: initialValues.starts_at ? new Date(initialValues.starts_at) : new Date(),
         ends_at: initialValues.ends_at ? new Date(initialValues.ends_at) : new Date(),
     } as PriceList } onSubmit={onSubmit}
@@ -23,8 +25,8 @@ export default function PriceListFields({submitButtonText, onSubmit, initialValu
             <TextInput name={"name"} label={"Name"}/>
             <DatePickerField label={"Start At"} selected={formProps.values.starts_at} name={"starts_at"} formProps={formProps}/>
             <DatePickerField label={"Ends At"} selected={formProps.values.ends_at} name={"ends_at"} formProps={formProps}/>
-            <TextInput name={"prices[0].amount"} label={"Amount"}/>
-            <CurrencyField name={"prices[0].currency_code"}/>
+            {!initialValues.id && <><TextInput name={"prices[0].amount"} label={"Amount"}/>
+            <CurrencyField name={"prices[0].currency_code"}/></>}
         </div>
         <div className="modal-action">
             <button type={"button"} className="btn btn-ghost" onClick={e => onClose()}>Cancel</button>

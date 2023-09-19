@@ -11,8 +11,9 @@ type PriceFieldsProps = {
     onSubmit: (values: MoneyAmount) => void
 
 }
+const divideBy100 = (amount: number) => amount / 100
 export default function PriceFields({onSubmit, submitButtonText, initialValues, onClose}: PriceFieldsProps) {
-    return <Formik initialValues={initialValues} onSubmit={onSubmit}>{formProps => <Form>
+    return <Formik initialValues={ {...initialValues, amount: divideBy100(initialValues.amount)} as MoneyAmount } onSubmit={onSubmit}>{formProps => <Form>
         <div className={"flex flex-col gap-y-4"}>
             <TextInput name={"amount"} label={"Amount"}/>
             <CurrencyField name={"currency_code"}/>
