@@ -1,0 +1,18 @@
+import {getProductsByRegion} from "../../../../utils/get-products-by-region";
+import SlugEntity from "../../../../components/slug-entity";
+import {Metadata} from "next";
+import {get} from "../../../../utils/fetch";
+
+export default async function Page({params}: any) {
+    const {productsByRegion, slugEntity} = await getProductsByRegion(params.slug, {hidePast: true})
+    return <SlugEntity productsByRegion={productsByRegion} slugEntity={slugEntity}/>
+}
+
+export async function generateMetadata({ params }: any): Promise<Metadata> {
+    const slugEntity: {name: string} = await get(`/seo/slugs/${params.slug}`);
+    return {
+        title: slugEntity.name,
+        description: slugEntity.name,
+        keywords: ["comedy", "shows", slugEntity.name]
+    }
+}

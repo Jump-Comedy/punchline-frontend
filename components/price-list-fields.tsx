@@ -23,8 +23,9 @@ export default function PriceListFields({submitButtonText, onSubmit, initialValu
             <TextInput name={"name"} label={"Name"}/>
             <DatePickerField label={"Start At"} selected={formProps.values.starts_at} name={"starts_at"} formProps={formProps}/>
             <DatePickerField label={"Ends At"} selected={formProps.values.ends_at} name={"ends_at"} formProps={formProps}/>
+            {!initialValues.id && <>
             <TextInput name={"prices[0].amount"} label={"Amount"}/>
-            <CurrencyField name={"prices[0].currency_code"}/>
+            <CurrencyField name={"prices[0].currency_code"}/></>}
         </div>
         <div className="modal-action">
             <button type={"button"} className="btn btn-ghost" onClick={e => onClose()}>Cancel</button>

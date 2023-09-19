@@ -18,13 +18,15 @@ additionalStoreProductsRelations.push("variants.seatingChart")
 additionalStoreProductsRelations.push("account")
 additionalStoreProductsRelations.push("productContentBlocks")
 additionalStoreProductsRelations.push("productContentBlocks.contentBlock")
-
-export async function getProductsByRegion(slug: string): Promise<{ productsByRegion: ProductsByRegion[], slugEntity: ProductCategory | Participant | Venue }> {
+type ProductByRegionOptions = {
+    hidePast: boolean
+}
+export async function getProductsByRegion(slug: string, options?: ProductByRegionOptions): Promise<{ productsByRegion: ProductsByRegion[], slugEntity: ProductCategory | Participant | Venue }> {
     if (!slug || slug === 'null') {
         return { productsByRegion: [], slugEntity: {id: '', name: '', handle: '', created_at: new Date()} }
     }
     const regionsData: { regions: Region[] } = await get('/store/regions')
-    let products = await get(`/seo/slugs/${slug}/products`)
+    let products = await get(`/seo/slugs/${slug}/products${options && options.hidePast ? '?hidePast=1' : ''}`)
     const slugEntity = await get(`/seo/slugs/${slug}`);
     products = productsTransformer({products: products.items})
     const productsByRegion = regionsData.regions.map(r => ({region: r, products: filterProductsByRegion(products, r)}))
