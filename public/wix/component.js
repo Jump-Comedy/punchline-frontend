@@ -1,10 +1,11 @@
 class JumpComedy extends HTMLElement {
 
     connectedCallback() {
-        var html = '<style> iframe { width: 100%; min-width: 100%; } </style><iframe style="width: 100%; height: 100%" frameBorder="0" id="myIframe" src="https://www.jumpcomedy.com/embed/ok-dope/list"></iframe>'
-        this.innerHTML = html
-        setTimeout(() => iFrameResize({ log: true }, "#myIframe"), 5000)
-
+        fetch(`https://app.jumpcomedy.com/seo/slugs/ok-dope/products?format=html`).then(r => {
+            r.text().then(t => {
+                this.innerHTML = t
+            })
+        })
     }
 }
 customElements.define('jump-comedy', JumpComedy);
