@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "../punchline-backend/src/templates/**/*.{hbs}",
+    "../punchline-backend/src/templates/**/*.hbs",
   ],
   prefix: 'jc-',
   theme: {
