@@ -1831,6 +1831,25 @@ html {
   --tw-backdrop-sepia:  ;
 }
 
+.jc-divider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: stretch;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  height: 1rem;
+  white-space: nowrap;
+}
+
+.jc-divider:before,
+  .jc-divider:after {
+  content: "";
+  flex-grow: 1;
+  height: 0.125rem;
+  width: 100%;
+}
+
 @keyframes button-pop {
   0% {
     transform: scale(var(--btn-focus-scale, 0.98));
@@ -1857,6 +1876,20 @@ html {
   100% {
     background-position-y: 0;
   }
+}
+
+.jc-divider:before {
+  background-color: hsl(var(--bc) / var(--tw-bg-opacity));
+  --tw-bg-opacity: 0.1;
+}
+
+.jc-divider:after {
+  background-color: hsl(var(--bc) / var(--tw-bg-opacity));
+  --tw-bg-opacity: 0.1;
+}
+
+.jc-divider:not(:empty) {
+  gap: 1rem;
 }
 
 @keyframes modal-pop {
@@ -1909,4 +1942,98 @@ html {
     transform: scale(1);
     opacity: 1;
   }
+}
+
+.jc-m-auto {
+  margin: auto;
+}
+
+.jc-my-2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.jc-flex {
+  display: flex;
+}
+
+.jc-max-w-4xl {
+  max-width: 56rem;
+}
+
+.jc-flex-col {
+  flex-direction: column;
+}
+
+.jc-place-content-center {
+  place-content: center;
+}
+
+.jc-items-center {
+  align-items: center;
+}
+
+.jc-justify-between {
+  justify-content: space-between;
+}
+
+.jc-gap-x-2 {
+  -moz-column-gap: 0.5rem;
+       column-gap: 0.5rem;
+}
+
+.jc-gap-y-0 {
+  row-gap: 0px;
+}
+
+.jc-gap-y-0\.5 {
+  row-gap: 0.125rem;
+}
+
+.jc-gap-y-1 {
+  row-gap: 0.25rem;
+}
+
+.jc-gap-y-6 {
+  row-gap: 1.5rem;
+}
+
+.jc-border {
+  border-width: 1px;
+}
+
+.jc-border-snowedin {
+  --tw-border-opacity: 1;
+  border-color: rgb(19 43 74 / var(--tw-border-opacity));
+}
+
+.jc-p-2 {
+  padding: 0.5rem;
+}
+
+.jc-text-center {
+  text-align: center;
+}
+
+.jc-text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.jc-text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.jc-font-bold {
+  font-weight: 700;
+}
+
+.jc-uppercase {
+  text-transform: uppercase;
+}
+
+.jc-text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity));
 }
