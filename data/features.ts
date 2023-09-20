@@ -85,7 +85,7 @@ export default [
 
     {
         title: 'Promo Codes - Per Show and Global',
-        description: 'Discount shows by reducing price per item, or a percentage amount. Choose to apply it to a single event or all your events.'
+        description: 'Discount shows by reducing price per item, or a percentage amount. Choose to apply it to a single event or all your events, or constrain them to a time period.'
     },
 
     {
