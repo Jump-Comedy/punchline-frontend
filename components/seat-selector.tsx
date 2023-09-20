@@ -107,8 +107,9 @@ export default function SeatSelector() {
                             <div className={"text text-lg font-bold text-center"}>{variant.product.title}</div>
                             <div className={"text text-sm font-bold"}>{getVariantDisplayTitle(variant, false)}</div>
                         </div>
-                        <div className="font-bold text-lg text-center">
-                            Please select <span className={"font-bold"}>{seatingChartContainer.seatSelectionsRequired}</span> seats.
+                        <div className="font-bold text-lg text-center flex flex-col gap-y-2">
+                            <div>Please select <span className={"font-bold"}>{seatingChartContainer.seatSelectionsRequired}</span> seats.</div>
+                            <div className={"text-gray-500 text-xs"}>You have 10 minutes to checkout after selecting seats.</div>
                         </div>
 
                         <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
