@@ -7,13 +7,14 @@ import {useEffect, useState} from "react";
 import {Form, Formik} from "formik";
 import {ColumnPattern, CreateSeatingBlockFromDimensionsInput, RowPattern} from "../../../../seating-map/seating-block";
 import {TextInput} from "../../../../../components/forms/text-input";
-import {toast} from "react-toastify";
+import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../utils/toast-options";
 import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../../../../../store/apiSlice";
 import {SeatingChartContainer} from "../../../../seating-map/seating-chart-container";
 import {SeatingChart} from "../../../../../models/models";
 import {SelectInput} from "../../../../../components/forms/select-input";
 import Image from "next/image";
+import {SeatNumberGenerator} from "../../../../seating-map/seat-number-generator";
 export default function Page({params}: any) {
 
     const [openAddSection, setOpenAddSection] = useState(false)
@@ -57,7 +58,7 @@ export default function Page({params}: any) {
 
     if (!seatingChartContainer || !seatingChart) return <div>Loading...</div>
     return <>
-
+        <ToastContainer/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/seating-charts"}>Manage Seating Charts</Link></li>
@@ -84,24 +85,34 @@ export default function Page({params}: any) {
             <div className={`modal-box`}>
                 <h3 className="font-bold text-lg">Add a Section</h3>
                     <Formik onSubmit={(values: CreateSeatingBlockFromDimensionsInput) => {
-                        seatingChartContainer?.addSeatingBlock(values)
-                        setOpenAddSection(false)
-                    } } initialValues={ {rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
+                        try {
+                            new SeatNumberGenerator(
+                                values.rowPattern, values.columnPattern, values.rows, values.columns, values.manualRowPattern, values.manualColumnPattern
+                            )
+                            seatingChartContainer?.addSeatingBlock(values)
+                            setOpenAddSection(false)
+                        } catch (e: any) {
+                            toast.warning(e.message, toastOptions)
+                        }
+                    } } initialValues={ { manualRowPattern: "", manualColumnPattern: "", rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
                         <Form>
                             <div className={"w-96 mt-4"}>
                                 <div className={"grid grid-cols-2 gap-4"}>
                                     <div className={"col-span-2"}><TextInput name={"label"} label={"Section Name"} placeholder={"GA"}/></div>
                                     <div><TextInput name={"rows"} label={"Number of Rows"}/></div>
                                     <div><TextInput name={"columns"} label={"Number of Seats per Row"}/></div>
-                                    <SelectInput name={"rowPattern"} label={"Row Naming Pattern"} options={Object.values(RowPattern)}/>
-                                    <SelectInput name={"columnPattern"} label={"Seat Naming Pattern"} options={Object.values(ColumnPattern)}/>
-
+                                </div>
+                                <div className={"flex flex-col"}>
+                                        <SelectInput name={"rowPattern"} label={"Row Naming Pattern"} options={Object.values(RowPattern)}/>
+                                        {props.values.rowPattern === RowPattern.MANUAL && <TextInput name={"manualRowPattern"} label={`Row Labels: Enter ${props.values.rows} values separated by commas`} />}
+                                        <SelectInput name={"columnPattern"} label={"Seat Naming Pattern"} options={Object.values(ColumnPattern)}/>
+                                        {props.values.columnPattern === ColumnPattern.MANUAL && <TextInput name={"manualColumnPattern"} label={`Seat Labels: Enter ${props.values.columns} values separated by commas`} />}
                                 </div>
 
                             </div>
                             <div className={"modal-action"}>
                                 <button type={"button"} onClick={() => setOpenAddSection(false)} className="btn btn-ghost">Close</button>
-                                <button className="btn btn-primary">Add Section</button>
+                                <button type={"submit"} className="btn btn-primary">Add Section</button>
                             </div>
                         </Form>}
                     </Formik>

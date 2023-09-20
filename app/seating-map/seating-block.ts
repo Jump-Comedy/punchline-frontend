@@ -12,14 +12,16 @@ export enum ColumnPattern {
     A_Z = "A-Z",
     Z_A = "Z-A",
     NUMERIC = "1,2,3",
-    NUMERIC_REVERSE = "3,2,1"
+    NUMERIC_REVERSE = "3,2,1",
+    MANUAL = "manual"
 }
 
 export enum RowPattern {
     A_Z = "A-Z",
     Z_A = "Z-A",
     NUMERIC = "1,2,3",
-    NUMERIC_REVERSE = "3,2,1"
+    NUMERIC_REVERSE = "3,2,1",
+    MANUAL = "manual"
 }
 
 export interface CreateSeatingBlockFromDimensionsInput {
@@ -28,6 +30,8 @@ export interface CreateSeatingBlockFromDimensionsInput {
     label: string
     columnPattern: ColumnPattern
     rowPattern: RowPattern
+    manualRowPattern: string
+    manualColumnPattern: string
 }
 export type TwoD = {
     x: number
@@ -47,6 +51,8 @@ export class SeatingBlock extends Container {
     columns: number = 0
     columnPattern: ColumnPattern = ColumnPattern.NUMERIC
     rowPattern: RowPattern = RowPattern.A_Z
+    manualRowPattern: string = ""
+    manualColumnPattern: string = ""
     static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput) {
         const sb = new SeatingBlock()
         sb.label = props.label
@@ -55,6 +61,8 @@ export class SeatingBlock extends Container {
         sb.columns = props.columns
         sb.rowPattern = props.rowPattern
         sb.columnPattern = props.columnPattern
+        sb.manualRowPattern = props.manualRowPattern
+        sb.manualColumnPattern = props.manualColumnPattern
         setDraggable(sb)
         sb.drawFromDimensions()
         return sb
@@ -120,7 +128,7 @@ export class SeatingBlock extends Container {
         let x = 0
         let y = 0
         let lastResult
-        const seatNumberGenerator = new SeatNumberGenerator(this.rowPattern, this.columnPattern, this.rows, this.columns)
+        const seatNumberGenerator = new SeatNumberGenerator(this.rowPattern, this.columnPattern, this.rows, this.columns, this.manualRowPattern, this.manualColumnPattern)
         for (let i=0; i<this.rows; i++) {
             for (let j=0; j<this.columns; j++) {
                 const s = await Seat.createNonInteractiveSeat()

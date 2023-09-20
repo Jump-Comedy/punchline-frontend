@@ -141,4 +141,40 @@ describe('Seat Number Generator', () => {
 
         })
     })
+    describe("Manual patterns", () => {
+        it ('generates manual patterns', () => {
+            const gen = new SeatNumberGenerator(RowPattern.MANUAL, ColumnPattern.MANUAL, 3, 3, "S,A,N", "N,A,S")
+            expect(gen.next()).to.deep.equal({row: 'S', seat: 'N'})
+            expect(gen.next()).to.deep.equal({row: 'S', seat: 'A'})
+            expect(gen.next()).to.deep.equal({row: 'S', seat: 'S'})
+            expect(gen.next()).to.deep.equal({row: 'A', seat: 'N'})
+            expect(gen.next()).to.deep.equal({row: 'A', seat: 'A'})
+            expect(gen.next()).to.deep.equal({row: 'A', seat: 'S'})
+            expect(gen.next()).to.deep.equal({row: 'N', seat: 'N'})
+            expect(gen.next()).to.deep.equal({row: 'N', seat: 'A'})
+            expect(gen.next()).to.deep.equal({row: 'N', seat: 'S'})
+        })
+        it ('mix and match manual', () => {
+            const gen = new SeatNumberGenerator(RowPattern.A_Z, ColumnPattern.MANUAL, 3, 3, "S,A,N", "N,A,S")
+            expect(gen.next()).to.deep.equal({row: 'A', seat: 'N'})
+            expect(gen.next()).to.deep.equal({row: 'A', seat: 'A'})
+            expect(gen.next()).to.deep.equal({row: 'A', seat: 'S'})
+            expect(gen.next()).to.deep.equal({row: 'B', seat: 'N'})
+            expect(gen.next()).to.deep.equal({row: 'B', seat: 'A'})
+            expect(gen.next()).to.deep.equal({row: 'B', seat: 'S'})
+            expect(gen.next()).to.deep.equal({row: 'C', seat: 'N'})
+            expect(gen.next()).to.deep.equal({row: 'C', seat: 'A'})
+            expect(gen.next()).to.deep.equal({row: 'C', seat: 'S'})
+        })
+        it ('when column count is wrong', () => {
+            expect(() =>
+                new SeatNumberGenerator(RowPattern.A_Z, ColumnPattern.MANUAL, 3, 3,
+                "", "N")).to.throw('Needed 3 seat labels, got 1')
+        })
+        it ('when row count is wrong', () => {
+            expect(() =>
+                new SeatNumberGenerator(RowPattern.MANUAL, ColumnPattern.A_Z, 4, 2,
+                    "A,B", "ignored")).to.throw('Needed 4 row labels, got 2')
+        })
+    })
 })
