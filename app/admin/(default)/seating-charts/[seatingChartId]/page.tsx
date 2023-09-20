@@ -143,6 +143,11 @@ export default function Page({params}: any) {
                                 }} src={'https://i.imgur.com/lNrGnmt.png'} height={100} width={100} alt={"Stage"}/>
 
                                 <Image onClick={() => {
+                                    props.values.type = 'big-stage'
+                                    props.submitForm()
+                                }} src={'https://i.imgur.com/YtM8Wkr.png'} height={57} width={200} alt={"Stage"}/>
+
+                                <Image onClick={() => {
                                     props.values.type = 'bar'
                                     props.submitForm()
                                 }} src={'https://i.imgur.com/nE9vUBM.png'} height={100} width={100} alt={"Bar"}/>

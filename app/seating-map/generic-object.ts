@@ -12,8 +12,11 @@ export default class GenericObject extends Container {
 
         Texture.fromURL(this.url).then(t => {
             const sprite = new Sprite(t)
-            sprite.width = 50
-            sprite.height = 50
+            // big stage is the right size to begin with
+            if (this.url !== 'https://i.imgur.com/YtM8Wkr.png') {
+                sprite.width = 50
+                sprite.height = 50
+            }
             this.addChild(sprite)
             if (showDeleteButton) {
                 this.addDeleteButton()
