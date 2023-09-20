@@ -93,6 +93,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
     const [submitting, setSubmitting] = useState(false)
     const seatingCharts = useSeatingCharts()
+    const [advancedOptionsClicked, setAdvancedOptionsClicked] = useState(false)
     const [variantIdForSeatingChartManagement, setVariantIdForSeatingChartManagement] = useState<string>()
 
     const createParticipant = async (values: EventValues) => {
@@ -140,6 +141,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             throw e
         }
     }
+
+    const hasAdvancedOptions = (values: EventValues): boolean => {
+        return !!values.externalOrderUrl || !!values.availableAt
+    }
     if (!account || !productCategories) return <div>Loading...</div>
     return <><Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
@@ -183,20 +188,27 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                     <TextInput label="Description" name="description" textarea />
 
-                    <div className="form-control w-full max-w-xs">
-                        <div className={"text-sm mb-1 font-semibold"}>Make this event available on the web at (leave blank if selling immediately)</div>
-                        <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
-                                    dateFormat={'MMM d, yyyy h:mm a'}
-                                    name={`availableAt`}
-                                    onChange={(date: any) => {
-                                        props.setFieldValue(`availableAt`, date)
-                                    }}
-                        />
+                    <CurrencyField />
+
+                    <div className={"flex flex-col gap-y-2"}>
+                        { (!hasAdvancedOptions(props.values) && !advancedOptionsClicked) && <button type={"button"} onClick={() => setAdvancedOptionsClicked(true)}>Show Advanced Options</button>}
+                        { (advancedOptionsClicked || hasAdvancedOptions(props.values)) &&
+                        <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}><div className="form-control w-full max-w-lg">
+                            <div className={"text-sm mb-1 font-semibold"}>Make this event available on the web at (leave blank if selling immediately)</div>
+                            <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
+                                        dateFormat={'MMM d, yyyy h:mm a'}
+                                        name={`availableAt`}
+                                        onChange={(date: any) => {
+                                            props.setFieldValue(`availableAt`, date)
+                                        }}
+                            />
+                        </div>
+                            <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" /></div>
+
+                        }
                     </div>
 
-                    <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
 
-                    <CurrencyField />
             <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
