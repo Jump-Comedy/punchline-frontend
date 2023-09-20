@@ -1,7 +1,7 @@
 import DatePicker from "react-datepicker";
 import * as React from "react";
 import {FormikProps} from "formik";
-
+import "react-datepicker/dist/react-datepicker.css";
 type DatePickerFieldProps = {
     selected: Date | undefined | null
     name: string

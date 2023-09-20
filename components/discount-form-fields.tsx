@@ -5,6 +5,7 @@ import * as React from "react";
 import {useGetRegionsQuery} from "../store/apiSlice";
 import {FormModes} from "../models/models";
 import {CheckboxInput} from "./forms/checkbox-input";
+import DatePickerField from "./date-picker-field";
 
 export type DiscountValues = {
     id?: string
@@ -13,6 +14,8 @@ export type DiscountValues = {
     rule: Rule
     usage_limit: number | null
     applyToCollection?: boolean
+    starts_at?: Date
+    ends_at?: Date
 }
 type Condition = {
     operator: string
@@ -84,6 +87,8 @@ export function DiscountFormFields({onClose, onSubmit, initialValues, submitButt
                                  name="rule.allocation"
                                  options={['total', 'item']}/>
                 </div>
+                    <DatePickerField selected={props.values.starts_at} name={"starts_at"} formProps={props} label={"Start Date (optional)"}/>
+                    <DatePickerField selected={props.values.ends_at} name={"ends_at"} formProps={props} label={"End Date (optional)"}/>
                 <div className="form-control w-full pt-9">
                     <input type={"submit"} className={"btn btn-primary"} value={submitButtonText}/>
                     <input type={"button"} className={"btn btn-ghost"} onClick={onClose} value={"Cancel"}/>

@@ -25,6 +25,8 @@ export function EditDiscount({onComplete, onClose, discountId}: EditDiscountProp
                         code: discount.code,
                         regions: [discount.regions[0].id],
                         usage_limit: discount.usage_limit,
+                        starts_at: discount.starts_at ? new Date(discount.starts_at) : undefined,
+                        ends_at: discount.ends_at ? new Date(discount.ends_at) : undefined,
                         rule: {
                             id: discount.rule.id,
                             allocation: discount.rule.allocation,
