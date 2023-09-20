@@ -53,12 +53,12 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
                     <button className="btn btn-primary" type="submit">{submitButtonText}</button>
                 </div>
                 <div>
-                    <div className="flex gap-x-6">
+                    <div className="flex items-center gap-x-6">
                         {props.values.picture &&
                             <Image className={"flex-none"} ref={pictureRef} src={props.values.picture}
                                    alt={props.values.name} width={100} height={100}/>
                         }
-                        <FileInput name="picture"
+                        <FileInput name="picture" label={"Choose your picture"}
                                    className="file-input file-input-bordered w-full max-w-xs"/>
 
                     </div>
