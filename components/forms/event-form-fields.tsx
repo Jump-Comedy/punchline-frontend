@@ -93,7 +93,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [newParticipantShowIndex, setNewParticipantShowIndex] = useState(-1)
     const [submitting, setSubmitting] = useState(false)
     const seatingCharts = useSeatingCharts()
-    const [advancedOptionsClicked, setAdvancedOptionsClicked] = useState(false)
+    const [showAdvancedOptions, setShowAdvancedOptions] = useState(false)
     const [variantIdForSeatingChartManagement, setVariantIdForSeatingChartManagement] = useState<string>()
 
     const createParticipant = async (values: EventValues) => {
@@ -141,6 +141,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             throw e
         }
     }
+
+    useEffect(() => {
+        if (initialValues.externalOrderUrl || initialValues.availableAt) {
+            setShowAdvancedOptions(true)
+        }
+    }, [initialValues.externalOrderUrl, initialValues.availableAt])
 
     const hasAdvancedOptions = (values: EventValues): boolean => {
         return !!values.externalOrderUrl || !!values.availableAt
@@ -191,8 +197,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     <CurrencyField />
 
                     <div className={"flex flex-col gap-y-2"}>
-                        { (!hasAdvancedOptions(props.values) && !advancedOptionsClicked) && <button type={"button"} onClick={() => setAdvancedOptionsClicked(true)}>Show Advanced Options</button>}
-                        { (advancedOptionsClicked || hasAdvancedOptions(props.values)) &&
+                        <button type={"button"} onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}>{showAdvancedOptions ? 'Hide' : 'Show'} Advanced Options</button>
+                        { showAdvancedOptions &&
                         <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}><div className="form-control w-full max-w-lg">
                             <div className={"text-sm mb-1 font-semibold"}>Make this event available on the web at (leave blank if selling immediately)</div>
                             <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
