@@ -24,7 +24,6 @@ export default function Page({params}: any) {
     const [priceList, setPriceList] = useState<Partial<PriceList>>()
     const [moneyAmount, setMoneyAmount] = useState<Partial<MoneyAmount>>()
     const [variant, setVariant] = useState<ProductVariant>()
-    const [onSubmit, setOnSubmit] = useState<any>()
     const [render, setRender] =useState(0)
     const multiplyBy100 = (amount: number) => amount * 100
     useEffect(() => {
