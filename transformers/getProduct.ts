@@ -21,8 +21,6 @@ export function productTransformer(product: Product): Product {
             // @ts-ignore
             const eventDate = dayjs.tz(showtime, SHOWTIME_FORMAT_STORED, product.venueArrangement.venue.timezone)
             if (eventDate.isValid()) {
-                // eventually this will replace the dates being stored in variant.options
-                v.startsAt = showtime
                 // @ts-ignore
                 return eventDate.isSameOrAfter(today, 'date')
             }
@@ -70,16 +68,5 @@ export function productTransformer(product: Product): Product {
 }
 
 export function getShowtime(product: Product, variant: ProductVariant): string {
-    const showtimeOption = product.options.find(o => o.title === 'Showtime')
-    let showtimeOptionId: string | undefined
-    if (showtimeOption) {
-        showtimeOptionId = showtimeOption.id
-    }
-    if (showtimeOptionId) {
-        const showtimeVariantOption = variant.options.find(o => o.option_id === showtimeOptionId)
-        if (showtimeVariantOption) {
-            return showtimeVariantOption.value
-        }
-    }
-    return variant.title
+    return variant.startsAt
 }
