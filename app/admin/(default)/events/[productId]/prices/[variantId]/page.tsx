@@ -148,14 +148,14 @@ export default function Page({params}: any) {
 
 
         {priceList && <div className={"modal modal-open"}>
-            <div className={"modal-box"}>
+            <div className={"modal-box md:h-2/3"}>
                 <PriceListFields onSubmit={onPriceListSubmit} submitButtonText={priceList.id ? 'Save' : 'Create'}
                                  onClose={() => setPriceList(undefined)} initialValues={priceList as PriceList}/>
             </div>
         </div>}
 
         {moneyAmount && <div className={"modal modal-open"}>
-            <div className={"modal-box"}>
+            <div className={"modal-box md:h-2/3"}>
                 <PriceFields onSubmit={onMoneyAmountSubmit} submitButtonText={moneyAmount.id ? 'Save' : 'Create'}
                              onClose={() => setMoneyAmount(undefined)} initialValues={moneyAmount as MoneyAmount}/>
             </div>
