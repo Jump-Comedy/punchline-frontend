@@ -14,6 +14,7 @@ import RegionSelector from "../region-selector";
 import {useSelector} from "react-redux";
 import {selectSite} from "../../store/site-slice";
 import SeatSelector from "../seat-selector";
+import PosActivatedMessage from "../pos-activated-message";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -87,6 +88,7 @@ export default function StoreLayout({children}: any) {
             <header className="relative z-10">
                 <nav aria-label="Top">
                     {/* Top navigation */}
+                    <PosActivatedMessage/>
                     <RegionSelector/>
                     <SeatSelector/>
                     {/* Secondary navigation */}

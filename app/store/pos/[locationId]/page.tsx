@@ -3,7 +3,8 @@ import {useSelector} from "react-redux";
 import {selectCartState} from "../../../../store/cart-slice";
 import {useEffect, useState} from "react";
 import {useMedusa} from "../../../../hooks/medusa";
-import {useRouter} from "next/router";
+import {useRouter} from "next/navigation";
+import {POS_CART_CONTEXT_KEY} from "../../../../utils/pos";
 
 
 
@@ -16,9 +17,9 @@ export default function Page({params}: any) {
 
     useEffect(() => {
         if (!cart) return
-        medusa.carts.update(cart.id as string, {context: {posLocationId: params.locationId}}).then(() => {
+        medusa.carts.update(cart.id as string, {context: {[POS_CART_CONTEXT_KEY]: {locationId: params.locationId}}}).then(() => {
             setMessage(`POS location set as ${params.locationId}, redirecting to store...`)
-            router.push("/store")
+            router.push("/")
         }).catch((e: any) => {
             setMessage(e.message)
         })
@@ -26,7 +27,4 @@ export default function Page({params}: any) {
 
     if (!message) return <>Loading...</>
     return <div>{message}</div>
-
-
-
 }

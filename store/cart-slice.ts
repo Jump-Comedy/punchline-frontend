@@ -102,7 +102,9 @@ export const completeCart = createAsyncThunk('medusa/carts/complete', async (arg
 })
 
 export const fetchCart = createAsyncThunk('medusa/carts/fetch', async (arg, thunkAPI): Promise<Cart | undefined>  => {
-    return await createOrFetchCart(thunkAPI);
+    const cart = await createOrFetchCart(thunkAPI);
+    thunkAPI.dispatch(replaceCart(cart))
+    return cart
 })
 
 export const updateCartRegion = createAsyncThunk('medusa/carts/update-region', async (regionId: string, thunkAPI): Promise<Cart | undefined>  => {
