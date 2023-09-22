@@ -7,7 +7,6 @@ import Image from "next/image";
 import {makeSlugUrl} from "../utils/slug";
 import Link from "next/link";
 import QrCode from "./qr-code";
-import {FaLink} from "react-icons/fa";
 
 export type ParticipantValues = {
     id?: string
@@ -37,16 +36,13 @@ export function ParticipantFormFields({onSubmit, initialValues, submitButtonText
 
                     <TextInput label="Name" name="name" type="text"/>
                     {!props.values.id && <TextInput label="Email" name="email" type="text"/>}
-                    <div className={"flex flex-col"}>
-                        <label htmlFor="email" className="block text-sm font-medium leading-6 text-gray-900">
-                            Your comic page
-                        </label>
-                        <div className={"join py-2 flex items-center"}>
-                            <div className={"join-item bg-gray-100 p-2"}>
-                                https://www.jumpcomedy.com/
-                            </div>
-                                <TextInput additionalClassNames={"join-item"} name="slug" type="text"/>
-                            <Link target={"_blank"} className={"p-2 underline"} href={`${makeSlugUrl(props.values.slug)}`}><FaLink/></Link>
+                    <div className={"flex gap-x-6 items-end"}>
+                        <div>
+                            <TextInput label={`Your page: ${makeSlugUrl(props.values.slug)}`} name="slug" type="text"/>
+                        </div>
+                        <div className={"text-gray-500 text-sm "}>
+                            <Link target={"_blank"} className={"underline"} href={`${makeSlugUrl(props.values.slug)}`}>Visit
+                                your page</Link> (opens in new window)
                         </div>
                     </div>
                     <TextInput textarea label="Profile" name="profile" type="text"
