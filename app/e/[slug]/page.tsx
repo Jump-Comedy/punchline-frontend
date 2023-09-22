@@ -1,3 +1,4 @@
+"use client"
 import {productTransformer} from "../../../transformers/getProduct";
 import ProductDetail from "../../../components/product-detail";
 import {Metadata} from "next";
@@ -15,6 +16,6 @@ async function getData(slug: string) {
 }
 
 
-export async function generateMetadata({ params }: any): Promise<Metadata> {
-    return await generateProductMetadata(await getProductIdBySlug(params.slug))
-}
+//export async function generateMetadata({ params }: any): Promise<Metadata> {
+//    return await generateProductMetadata(await getProductIdBySlug(params.slug))
+//}
