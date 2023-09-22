@@ -1,4 +1,3 @@
-"use client"
 import {productTransformer} from "../../../transformers/getProduct";
 import ProductDetail from "../../../components/product-detail";
 import {Metadata} from "next";
