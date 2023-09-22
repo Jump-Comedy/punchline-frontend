@@ -25,6 +25,8 @@ import {addError, clearMessages} from "../../../store/messages-slice";
 import {scrollToTop} from "../../../utils/scroll-to-top";
 import {isApiError} from "../../../guards/isApiError";
 import {toastWarning} from "../../../utils/display-errors";
+import {FaCircleNotch} from "react-icons/fa";
+import * as React from "react";
 
 export type CartCustomerValues = {
     firstName: string
@@ -43,6 +45,8 @@ export default function Page() {
     const [promoCode, setPromoCode] = useState("")
     const [giftCardCode, setGiftCardCode] = useState("")
     const [viewCartEventSent, setViewCartEventSent] = useState(false)
+    const [applyPromoCodeLoadingIndicator, setApplyPromoCodeLoadingIndicator] = useState(false)
+    const [applyGiftCardLoadingIndicator, setApplyGiftCardLoadingIndicator] = useState(false)
 
     useEffect(() => {
         if (cartId) {
@@ -66,6 +70,7 @@ export default function Page() {
     }
 
     const applyPromoCode = async (e: any) =>  {
+        setApplyPromoCodeLoadingIndicator(true)
         e.preventDefault()
         if (promoCode.trim() !== '') {
             const result = await dispatch(addPromoCode(promoCode))
@@ -75,9 +80,11 @@ export default function Page() {
                 toast.success('Promo code applied', toastOptions);
             }
         }
+        setApplyPromoCodeLoadingIndicator(false)
     }
 
     const applyGiftCardCode = async (e: any) =>  {
+        setApplyGiftCardLoadingIndicator(true)
         e.preventDefault()
         if (giftCardCode.trim() !== '') {
             const result = await dispatch(addGiftCardCode(giftCardCode))
@@ -87,6 +94,7 @@ export default function Page() {
                 toast.success('Gift card applied', toastOptions);
             }
         }
+        setApplyGiftCardLoadingIndicator(false)
     }
 
     const onSuccess = (cart: Cart) => {
@@ -160,9 +168,9 @@ export default function Page() {
                         <CartTotals onRemoveGiftCard={(code: string) => removeGiftCard(code)} onRemoveDiscount={(code: string) => removeDiscount(code)}  cart={cart}/>
                         <ul role="list" className="divide-y divide-gray-200">
                             {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowPromoCodeForm(true) }}>Have a promo code?</a></li>}
-                            {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>Apply</button></li>}
+                            {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>{applyPromoCodeLoadingIndicator ? <FaCircleNotch className={"fa-spin h-5 w-5"}/> : 'Apply Promo Code'}</button></li>}
                             {!showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowGiftCardForm(true) }}>Have a gift card?</a></li>}
-                            {showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setGiftCardCode(e.target.value)}/> <button className={"ml-2"} onClick={applyGiftCardCode}>Apply</button></li>}
+                            {showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setGiftCardCode(e.target.value)}/> <button className={"ml-2"} onClick={applyGiftCardCode}>{applyGiftCardLoadingIndicator ? <FaCircleNotch className={"fa-spin h-5 w-5"}/> : <div>Apply Gift Card</div>}</button></li>}
 
                         </ul>
                     </div>
