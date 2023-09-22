@@ -13,7 +13,7 @@ export default class GenericObject extends Container {
         Texture.fromURL(this.url).then(t => {
             const sprite = new Sprite(t)
             // big stage is the right size to begin with
-            if (this.url !== 'https://i.imgur.com/YtM8Wkr.png') {
+            if (this.url !== 'https://i.imgur.com/LLP5yJ8.png') {
                 sprite.width = 50
                 sprite.height = 50
             }

@@ -145,7 +145,7 @@ export default function Page({params}: any) {
                                 <Image onClick={() => {
                                     props.values.type = 'big-stage'
                                     props.submitForm()
-                                }} src={'https://i.imgur.com/YtM8Wkr.png'} height={57} width={200} alt={"Stage"}/>
+                                }} src={'https://i.imgur.com/LLP5yJ8.png'} height={57} width={200} alt={"Stage"}/>
 
                                 <Image onClick={() => {
                                     props.values.type = 'bar'
