@@ -19,8 +19,10 @@ import {useSelector} from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
 import {selectSite} from "../../store/site-slice";
-import {Product} from "../../models/models";
+import {CardReader, Product} from "../../models/models";
 import useLocationInfo from "../../hooks/location-info";
+import {usePosContext} from "../../hooks/pos-context";
+import {useSendPaymentPromptToPosMutation, useSimulatePaymentMutation} from "../../store/apiSlice";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -31,6 +33,7 @@ type CustomerFieldsForCheckoutProps = {
 }
 
 export default function CustomerFieldsForCheckout({preContinueToPaymentHook, customerFieldValidationHandler, paymentSessionErrorHandler, onSuccessCallback}: CustomerFieldsForCheckoutProps) {
+    const posContext = usePosContext()
     const pathname = usePathname()
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
@@ -41,11 +44,23 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
     const site = useSelector(selectSite)
     const locationInfo = useLocationInfo()
+    const [sendPaymentPromptToPos] = useSendPaymentPromptToPosMutation()
+    const [cardReader, setCardReader] = useState<CardReader>()
+    const [simulatePayment] = useSimulatePaymentMutation()
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
         setStoreUrl(`${window.location.protocol}//${window.location.hostname}`)
     }, [])
+
+    const sendToPos = async (cartId: string) => {
+        const cardReader = await sendPaymentPromptToPos(cartId).unwrap()
+        setCardReader(cardReader)
+    }
+
+    const simulatePaymentHandler = async (readerId: string) => {
+        await simulatePayment(readerId)
+    }
 
     const showMarketingOptIn = (cart: Cart) => {
         return cart.items.map(i => (i.variant.product as Product).account.marketingStrategy).some(s => s !== null)
@@ -95,6 +110,9 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             }).then(async ({cart}) => {
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 await dispatch(replaceCart(cart))
+                if (posContext) {
+                    await sendToPos(cart.id)
+                }
                 setLoadingPaymentSection(false)
             }).catch((e) => {
                 if (paymentSessionErrorHandler) {
@@ -118,9 +136,12 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
                 //select stripe payment session
                 medusa.carts.setPaymentSession(cart.id, {
                     provider_id: getStripePaymentProviderId()
-                }).then(({cart}) => {
+                }).then(async ({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
                     dispatch(replaceCart(cart))
+                    if (posContext) {
+                        await sendToPos(cart.id)
+                    }
                     setLoadingPaymentSection(false)
                 }).catch((e: any) => {
                     if (paymentSessionErrorHandler) {
@@ -165,5 +186,24 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
         </div></form>}
 
 
+        {cardReader && <dialog className="modal modal-open">
+            <div className="modal-box h-96 w-full flex flex-col gap-y-4 justify-between">
+                <div className={"flex flex-col gap-y-4"}>
+                    <div className={"flex flex-col gap"}>
+                        <div className="font-bold text-lg">Waiting for Customer</div>
+                        <div className={"text-gray-500"}>
+                            Present card reader to customer
+                        </div>
+                    </div>
+                    <div className={"text-center flex flex-col gap-y-4"}>
+                        <button type={"button"} className={"btn btn-error btn-lg"} onClick={() => setCardReader(undefined)}>Cancel</button>
+                        <button type={"button"} className={"btn btn-primary btn-lg"} onClick={() => simulatePaymentHandler(cardReader.id)}>Simulate Payment</button>
+                    </div>
+                </div>
+                <div className={"text-gray-500 text-xs"}>
+                    Card Reader ID: {cardReader.label}
+                </div>
+            </div>
+        </dialog>}
     </>
 }

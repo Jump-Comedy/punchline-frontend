@@ -5,6 +5,7 @@ import {
     AccountLink,
     AuthError,
     Campaign,
+    CardReader,
     City,
     ContentBlock,
     Contest,
@@ -26,6 +27,7 @@ import {
     ParticipantUser,
     PaymentAccount,
     PaymentDestination,
+    PosLocation,
     Product,
     ProductCategory,
     ProductPaymentInfo,
@@ -1036,12 +1038,38 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: Product } ) => (response.data),
             invalidatesTags: ['GiftCards']
         }),
+        getPosLocationByLocationIdentifier: builder.mutation<PosLocation, string>({
+            query: (identifier) => ({
+                url: '/store/c/pos/locations',
+                method: "POST",
+                body: {identifier}
+            }),
+            transformResponse: (response: { data: PosLocation } ) => (response.data),
+        }),
+        sendPaymentPromptToPos: builder.mutation<CardReader, string>({
+            query: (cartId) => ({
+                url: '/store/c/pos/send',
+                method: "POST",
+                body: {cartId}
+            }),
+            transformResponse: (response: { data: CardReader } ) => (response.data),
+        }),
+        simulatePayment: builder.mutation<any, string>({
+            query: (readerId) => ({
+                url: '/store/c/stripe/simulate-payment',
+                method: "POST",
+                body: {readerId}
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSimulatePaymentMutation,
+    useSendPaymentPromptToPosMutation,
+    useGetPosLocationByLocationIdentifierMutation,
     useGetAllAccountsQuery,
     useUpdateGiftCardMutation,
     useAddGiftCardMutation,
