@@ -506,3 +506,18 @@ export type SeatPrice = {
 export type ProductCategoryRestriction = {
     productCategory: ProductCategory
 }
+
+export type PosLocation = {
+    account: Account
+    paymentProcessorLocationId: string
+}
+
+export type PosContext = {
+    posLocation: PosLocation
+}
+
+export type CardReader = {
+    id: string
+    status: string
+    label: string
+}
