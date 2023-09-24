@@ -38,6 +38,8 @@ export default function Page({params}: any) {
     const {data: invite, isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
     const [createCustomer] = useCreateCustomerMutation()
+    const [claimTicketsLoader, setClaimTicketsLoader] = useState(false)
+    const [ticketsClaimed, setTicketsClaimed] = useState(false)
     const site = useSelector(selectSite)
 
     const [storeUrl, setStoreUrl] = useState("")
@@ -86,6 +88,8 @@ export default function Page({params}: any) {
                 }
                 onSubmit={async (values: any) => {
                     dispatch(clearMessages())
+                    setClaimTicketsLoader(true)
+                    setTicketsClaimed(false)
                     const customer = await validateCustomerFields(values)
                     if (customer) {
                         try {
@@ -97,10 +101,12 @@ export default function Page({params}: any) {
                                 regionId: values.regionId
                             }).unwrap()
                             dispatch(addSuccess("Your tickets have been claimed and emailed to you."))
+                            setTicketsClaimed(true)
                         } catch (e: any) {
                             dispatch(addError(e.data.error))
                         }
                     }
+                    setClaimTicketsLoader(false)
         }}>{props => <Form>
             <div className={"flex flex-col gap-y-8 max-w-2xl"}>
             <CustomerPersonalInfoFields marketingOptIn={false} enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
@@ -136,14 +142,15 @@ export default function Page({params}: any) {
                         </p>
                     </div>
                 </div>
-                <div className="mt-6 flex flex-row gap-x-4">
+                {!ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4 items-center">
                     <div className={"w-16"}><TextInput name={`_quantity[${idx}]`}/></div>
-                    <Button onClick={() => {
+                    <button className={`btn btn-primary ${claimTicketsLoader ? 'disabled' : ''}`} disabled={claimTicketsLoader} onClick={() => {
                         props.setFieldValue("quantity", props.values._quantity[idx])
                         props.values.variantId = v.id
                     }
-                    } type={"submit"}>Claim Tickets</Button>
-                </div>
+                    } type={"submit"}>{claimTicketsLoader ? 'Claiming...' : 'Claim Tickets'}</button>
+                </div>}
+                {ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4">Tickets emailed to you!</div>}
             </div>
         </div>)}
             </div></Form>}</Formik>
