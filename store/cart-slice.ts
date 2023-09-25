@@ -235,7 +235,6 @@ const cartSlice = createSlice({
             })
             .addCase(addLineItemToCart.rejected, (state, action: PayloadAction<any>) => {
                 state.status = 'failed'
-                console.log("action1 is ", JSON.stringify(action, null, 2))
                 state.error = action.payload
             })
             .addCase(completeCart.pending, (state, action) => {

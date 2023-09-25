@@ -9,6 +9,7 @@ import {useDispatch} from "react-redux";
 import {apiSlice} from "./apiSlice";
 import userReducer from "./user-slice";
 import accountReducer from "./account-slice";
+import posReducer from "./pos-slice";
 
 export const store = configureStore({
     reducer: {
@@ -18,7 +19,8 @@ export const store = configureStore({
         'user': userReducer,
         'region': regionReducer,
         'site': siteReducer,
-        'account': accountReducer
+        'account': accountReducer,
+        'pos': posReducer
     },
     middleware: getDefaultMiddleware =>
     getDefaultMiddleware().concat(apiSlice.middleware),

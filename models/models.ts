@@ -512,12 +512,9 @@ export type PosLocation = {
     paymentProcessorLocationId: string
 }
 
-export type PosContext = {
-    posLocation: PosLocation
-}
-
-export type CardReader = {
-    id: string
-    status: string
-    label: string
+export type PosStatus = {
+    cardReaderId: string
+    paymentStatus: string
+    cardReaderStatus: string
+    cardReaderLabel: string
 }

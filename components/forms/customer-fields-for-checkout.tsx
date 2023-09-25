@@ -19,10 +19,14 @@ import {useSelector} from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
 import {selectSite} from "../../store/site-slice";
-import {CardReader, Product} from "../../models/models";
+import {PosStatus, Product} from "../../models/models";
 import useLocationInfo from "../../hooks/location-info";
-import {usePosContext} from "../../hooks/pos-context";
-import {useSendPaymentPromptToPosMutation, useSimulatePaymentMutation} from "../../store/apiSlice";
+import {usePosLocation} from "../../hooks/pos-context";
+import {
+    useGetPosCartStatusMutation,
+    useSendPaymentPromptToPosMutation,
+    useSimulatePaymentMutation
+} from "../../store/apiSlice";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -33,7 +37,7 @@ type CustomerFieldsForCheckoutProps = {
 }
 
 export default function CustomerFieldsForCheckout({preContinueToPaymentHook, customerFieldValidationHandler, paymentSessionErrorHandler, onSuccessCallback}: CustomerFieldsForCheckoutProps) {
-    const posContext = usePosContext()
+    const posLocation = usePosLocation()
     const pathname = usePathname()
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
@@ -45,8 +49,10 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     const site = useSelector(selectSite)
     const locationInfo = useLocationInfo()
     const [sendPaymentPromptToPos] = useSendPaymentPromptToPosMutation()
-    const [cardReader, setCardReader] = useState<CardReader>()
     const [simulatePayment] = useSimulatePaymentMutation()
+    const [getPosCartStatus] = useGetPosCartStatusMutation()
+    const [posStatus, setPosStatus] = useState<PosStatus>()
+    const [intervalId, setIntervalId] = useState<any>()
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
@@ -54,8 +60,22 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     }, [])
 
     const sendToPos = async (cartId: string) => {
-        const cardReader = await sendPaymentPromptToPos(cartId).unwrap()
-        setCardReader(cardReader)
+        const posStatus = await sendPaymentPromptToPos(cartId).unwrap()
+        setPosStatus(posStatus)
+        const intervalId = setInterval(async () => {
+            const status = await getPosCartStatus(cartId).unwrap()
+            setPosStatus(status)
+            if (status.paymentStatus === 'completed') {
+                clearInterval(intervalId)
+                setIntervalId(undefined)
+                await dispatch(completeCart())
+                if (onSuccessCallback) {
+                    onSuccessCallback(cartId)
+                }
+                return
+            }
+        }, 3000)
+        setIntervalId(intervalId)
     }
 
     const simulatePaymentHandler = async (readerId: string) => {
@@ -67,7 +87,15 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     }
 
     const continueToPayment = async (values: CartCustomerValues) => {
-        await medusa.carts.update(cart.id, {context: {locationInfo: (locationInfo ? locationInfo : {}), marketing: values.marketing ? true : false}})
+        await medusa.carts.update(cart.id, {
+            context: {
+                    locationInfo: (locationInfo ? locationInfo : {}),
+                    marketing: values.marketing ? true : false,
+                    posPaymentStatus: posLocation ? 'waiting' : undefined,
+                    posLocation: posLocation ? posLocation : undefined
+                }
+            }
+         )
         if (preContinueToPaymentHook) {
             preContinueToPaymentHook()
         }
@@ -90,8 +118,10 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
         }
         sendGaEvent('begin_checkout', createBeginCheckoutPayload(cart as Cart))
         if (cart.total !== 0) {
-            await showStripeForm()
-            setShowPaymentSection(true)
+            await initializePaymentSessions()
+            if (!posLocation) {
+                setShowPaymentSection(true)
+            }
         } else {
             setLoadingPaymentSection(true)
             await dispatch(completeCart())
@@ -102,7 +132,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
         }
     }
 
-    const showStripeForm = async () => {
+    const initializePaymentSessions = async () => {
         setLoadingPaymentSection(true)
         if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
             medusa.carts.setPaymentSession(cart.id as string, {
@@ -110,7 +140,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             }).then(async ({cart}) => {
                 setClientSecret(cart.payment_session?.data.client_secret as string);
                 await dispatch(replaceCart(cart))
-                if (posContext) {
+                if (posLocation) {
                     await sendToPos(cart.id)
                 }
                 setLoadingPaymentSection(false)
@@ -138,8 +168,8 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
                     provider_id: getStripePaymentProviderId()
                 }).then(async ({cart}) => {
                     setClientSecret(cart.payment_session?.data.client_secret as string);
-                    dispatch(replaceCart(cart))
-                    if (posContext) {
+                    await dispatch(replaceCart(cart))
+                    if (posLocation) {
                         await sendToPos(cart.id)
                     }
                     setLoadingPaymentSection(false)
@@ -186,22 +216,25 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
         </div></form>}
 
 
-        {cardReader && <dialog className="modal modal-open">
+        {posStatus && <dialog className="modal modal-open">
             <div className="modal-box h-96 w-full flex flex-col gap-y-4 justify-between">
                 <div className={"flex flex-col gap-y-4"}>
                     <div className={"flex flex-col gap"}>
-                        <div className="font-bold text-lg">Waiting for Customer</div>
-                        <div className={"text-gray-500"}>
-                            Present card reader to customer
+                        <div className="font-bold text-lg">
+                            {posStatus.paymentStatus === 'waiting' && <div>Waiting for customer</div>}
+                            {posStatus.paymentStatus === 'completed' && <div>Transaction complete, redirecting...</div>}
                         </div>
                     </div>
                     <div className={"text-center flex flex-col gap-y-4"}>
-                        <button type={"button"} className={"btn btn-error btn-lg"} onClick={() => setCardReader(undefined)}>Cancel</button>
-                        <button type={"button"} className={"btn btn-primary btn-lg"} onClick={() => simulatePaymentHandler(cardReader.id)}>Simulate Payment</button>
+                        <button type={"button"} className={"btn btn-error btn-lg"} onClick={() => {
+                            setPosStatus(undefined)
+                            clearInterval(intervalId)
+                        }}>Cancel</button>
+                        <button type={"button"} className={"btn btn-primary btn-lg"} onClick={() => simulatePaymentHandler(posStatus.cardReaderId)}>Simulate Payment</button>
                     </div>
                 </div>
                 <div className={"text-gray-500 text-xs"}>
-                    Card Reader ID: {cardReader.label}
+                    Card Reader ID: {posStatus.cardReaderLabel}
                 </div>
             </div>
         </dialog>}

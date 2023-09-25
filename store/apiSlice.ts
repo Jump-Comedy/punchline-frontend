@@ -5,7 +5,7 @@ import {
     AccountLink,
     AuthError,
     Campaign,
-    CardReader,
+    PosStatus,
     City,
     ContentBlock,
     Contest,
@@ -1046,13 +1046,13 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: PosLocation } ) => (response.data),
         }),
-        sendPaymentPromptToPos: builder.mutation<CardReader, string>({
+        sendPaymentPromptToPos: builder.mutation<PosStatus, string>({
             query: (cartId) => ({
                 url: '/store/c/pos/send',
                 method: "POST",
                 body: {cartId}
             }),
-            transformResponse: (response: { data: CardReader } ) => (response.data),
+            transformResponse: (response: { data: PosStatus } ) => (response.data),
         }),
         simulatePayment: builder.mutation<any, string>({
             query: (readerId) => ({
@@ -1061,12 +1061,22 @@ export const apiSlice = createApi({
                 body: {readerId}
             })
         }),
+        getPosCartStatus: builder.mutation<PosStatus, string>({
+            query: (cartId) => ({
+                url: '/store/c/pos/cart-status',
+                method: "POST",
+                body: {cartId}
+            }),
+            transformResponse: (response: { data: PosStatus } ) => (response.data),
+        }),
+
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetPosCartStatusMutation,
     useSimulatePaymentMutation,
     useSendPaymentPromptToPosMutation,
     useGetPosLocationByLocationIdentifierMutation,
