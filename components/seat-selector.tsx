@@ -1,6 +1,6 @@
 "use client"
 import {useSelector} from "react-redux";
-import {replaceCart, selectCartState} from "../store/cart-slice";
+import {deleteLineItemFromCart, replaceCart, selectCartState} from "../store/cart-slice";
 import {useEffect, useState} from "react";
 import {cartNeedsSeatsSelected, getNumSeatsNeedingToBeSelected, Seating} from "../utils/seating";
 import {Cart} from "@medusajs/medusa";
@@ -35,6 +35,7 @@ export default function SeatSelector() {
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
     const [reserveSeats] = useReserveSeatsMutation()
     const [getSeatingChart] = useGetSeatingChartMutation()
+    const [lineItemId, setLineItemId] = useState<string>()
     const router = useRouter()
     const cart = useSelector(selectCartState) as Cart
     const dispatch = useAppDispatch()
@@ -56,6 +57,8 @@ export default function SeatSelector() {
                 const seatSelectionsRequired = getNumSeatsNeedingToBeSelected(cart, variantSeating.variantId);
                 const seatAllocations = await getSeatAllocations({cartId: cart.id, variantId: variantSeating.variantId}).unwrap()
                 const seatingChart = await getSeatingChart(variant.seatingChart.id).unwrap()
+                const lineItemId = cart.items.find(i => i.variant_id === variant.id)
+                setLineItemId(lineItemId ? lineItemId.id : undefined)
                 setSeatingChartContainer(new SeatingChartContainer({
                     onSeatingChartUpdate,
                     seatAllocations,
@@ -89,6 +92,12 @@ export default function SeatSelector() {
         }
     }
 
+    const cancelSeatSelection = async () => {
+        if (lineItemId) {
+            await dispatch(deleteLineItemFromCart(lineItemId))
+        }
+    }
+
     function onSeatingChartUpdate (seatsSelected: SeatNumberAndId[]): undefined {
         setSeatsSelected(s => {
             return structuredClone(seatsSelected)
@@ -112,7 +121,10 @@ export default function SeatSelector() {
                             <div className={"text-gray-500 text-xs"}>You have 10 minutes to checkout after selecting seats.</div>
                         </div>
 
+                    <div className={"flex gap-x-2"}>
+                        <button className={"btn btn-ghost"} onClick={cancelSeatSelection}>Cancel</button>
                         <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
+                    </div>
                     </div>
                     <div>
 
