@@ -27,6 +27,7 @@ import {
     useSendPaymentPromptToPosMutation,
     useSimulatePaymentMutation
 } from "../../store/apiSlice";
+import {selectPosCardReader} from "../../store/pos-slice";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -38,6 +39,7 @@ type CustomerFieldsForCheckoutProps = {
 
 export default function CustomerFieldsForCheckout({preContinueToPaymentHook, customerFieldValidationHandler, paymentSessionErrorHandler, onSuccessCallback}: CustomerFieldsForCheckoutProps) {
     const posLocation = usePosLocation()
+    const cardReader = useSelector(selectPosCardReader)
     const pathname = usePathname()
     const [showPaymentSection, setShowPaymentSection] = useState(false);
     const [clientSecret, setClientSecret] = useState<string>()
@@ -92,7 +94,8 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
                     locationInfo: (locationInfo ? locationInfo : {}),
                     marketing: values.marketing ? true : false,
                     posPaymentStatus: posLocation ? 'waiting' : undefined,
-                    posLocation: posLocation ? posLocation : undefined
+                    posLocation: posLocation ? posLocation : undefined,
+                    posCardReaderId: cardReader ? cardReader?.id : undefined
                 }
             }
          )

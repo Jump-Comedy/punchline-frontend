@@ -510,6 +510,12 @@ export type ProductCategoryRestriction = {
 export type PosLocation = {
     account: Account
     paymentProcessorLocationId: string
+    readers: CardReader[]
+}
+
+export type CardReader = {
+    id: string
+    label: string
 }
 
 export type PosStatus = {
