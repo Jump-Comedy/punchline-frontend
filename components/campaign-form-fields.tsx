@@ -28,9 +28,9 @@ export type CampaignValues = {
     productId?: string
     schedule: CampaignSchedule
     filterStrategy: string
-    sendToSubscriberStartPosition: number
-    sendToSubscriberEndPosition: number
-    subscriberCount: number
+    sendToSubscriberStartPosition?: number
+    sendToSubscriberEndPosition?: number
+    subscriberCount?: number
 }
 
 type CampaignFormFieldsProps = {

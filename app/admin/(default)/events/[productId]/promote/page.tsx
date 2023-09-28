@@ -10,7 +10,7 @@ import {selectAccount} from "../../../../../../store/account-slice";
 import useTemplates from "../../../../../../hooks/templates";
 import HtmlBuilder from "../../../../../../components/html-builder";
 import React, {useEffect, useState} from "react";
-import {Campaign, SendStrategy, Template} from "../../../../../../models/models";
+import {Campaign, FilterStrategy, SendStrategy, Template} from "../../../../../../models/models";
 import {HtmlExport} from "react-email-editor";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../utils/toast-options";
@@ -47,9 +47,11 @@ export default function Page({params}: any) {
                 if (campaignId) {
                     campaign = await updateCampaignEmailContent({id: campaignId, body: html, editorContent: JSON.stringify(design)}).unwrap()
                 } else {
-                    campaign = await createCampaign({ productId: product?.id, accountId: account?.id, name: product?.title, editorContent: JSON.stringify(design), body: html, schedule: {
+                    campaign = await createCampaign({ productId: product?.id, accountId: account?.id, name: product?.title, editorContent: JSON.stringify(design), body: html,
+                        filterStrategy: FilterStrategy.SEND_TO_ALL,
+                        schedule: {
                             dates: [],
-                            sendStrategy: SendStrategy.SEND_ONCE_NOW
+                            sendStrategy: SendStrategy.SEND_ONCE_NOW,
                         } , subscriberFilters: []}).unwrap()
                 }
                 router.push(`/admin/events/${product?.id}/promote/${campaign.id}`)
