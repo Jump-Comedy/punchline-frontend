@@ -1,4 +1,4 @@
-import {Campaign, SendStrategy, SubscriberFilter} from "../models/models";
+import {Campaign, FilterStrategy, SendStrategy, SubscriberFilter} from "../models/models";
 import * as React from "react";
 import {formatDate, fromDateStoredToDate} from "../utils/date";
 
@@ -59,19 +59,28 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
         </div></div>
 
 
-        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Filters</div>
-        <div>
-            {atLeastOneFilterExists(campaign.subscriberFilters) ?
-                <div>
-                {campaign.subscriberFilters.map(s => <div key={s.label} className={"flex"}>
-                    {
-                        (s.includeEmptyField || filterOptionsExist(campaign.subscriberFilters, s.name)) &&
-                        <div>
-                            {s.options.filter(o => o.value !== '').map(o => <span key={o.name} className={" text-lg font-semibold mr-2"}>{o.name}</span>)}
-                            {s.includeEmptyField &&  <span className={' text-lg font-semibold mr-2'}>Subs with no {s.name} field</span>}
-                        </div>
-                    }
-                </div>)}
-                </div> : <div className={"badge badge-primary"}>Send to Everyone</div>}
-        </div></div></div>
+            <div className={"flex flex-col"}>
+                {campaign.filterStrategy === FilterStrategy.APPLY_FILTERS && <><div className={"text-gray-500 text-xs"}>Filters</div>
+                    <div>
+                        {atLeastOneFilterExists(campaign.subscriberFilters) &&
+                            <div>
+                            {campaign.subscriberFilters.map(s => <div key={s.label} className={"flex"}>
+                                {
+                                    (s.includeEmptyField || filterOptionsExist(campaign.subscriberFilters, s.name)) &&
+                                    <div>
+                                        {s.options.filter(o => o.value !== '').map(o => <span key={o.name} className={" text-lg font-semibold mr-2"}>{o.name}</span>)}
+                                        {s.includeEmptyField &&  <span className={' text-lg font-semibold mr-2'}>Subs with no {s.name} field</span>}
+                                    </div>
+                                }
+                            </div>)}
+                            </div>}
+                    </div></>}
+
+                {campaign.filterStrategy === FilterStrategy.APPLY_INDEX && <><div className={"text-gray-500 text-xs"}>Subscriber Subset</div>
+                    <div>
+                        From Subscriber Number {campaign.sendToSubscriberStartPosition} to {campaign.sendToSubscriberEndPosition}
+                    </div></>}
+                </div>
+
+    </div>
 }

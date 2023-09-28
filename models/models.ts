@@ -308,7 +308,7 @@ export type MailingList = {
     id: string
     account: Account
     created_at: Date
-    subscriberCount: string
+    subscriberCount: number
     slug: string
 
 }
@@ -334,6 +334,9 @@ export type Campaign = {
     clicks: number
     opens: number
     bounced: number
+    filterStrategy: FilterStrategy
+    sendToSubscriberStartPosition: number
+    sendToSubscriberEndPosition: number
 }
 
 export type Subscription = {
@@ -523,4 +526,10 @@ export type PosStatus = {
     paymentStatus: string
     cardReaderStatus: string
     cardReaderLabel: string
+}
+
+export enum FilterStrategy {
+    SEND_TO_ALL = "send-to-all",
+    APPLY_FILTERS = "apply-filters",
+    APPLY_INDEX = "apply-index",
 }

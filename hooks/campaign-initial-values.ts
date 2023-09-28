@@ -31,7 +31,10 @@ export default function useCampaignInitialValues(campaignId: string) {
                         sendStrategy: SendStrategy.SEND_ONCE_NOW,
                         dates: []
                     },
-
+                    subscriberCount: campaign.mailingList.subscriberCount,
+                    filterStrategy: campaign.filterStrategy,
+                    sendToSubscriberStartPosition: campaign.sendToSubscriberStartPosition,
+                    sendToSubscriberEndPosition: campaign.sendToSubscriberEndPosition
                 })
 
             } catch (e: any) {

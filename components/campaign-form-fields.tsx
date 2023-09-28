@@ -6,7 +6,7 @@ import {TextInput} from "./forms/text-input";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {ToastContainer} from "react-toastify";
-import {CampaignSchedule, SendStrategy, SubscriberFilter} from "../models/models";
+import {CampaignSchedule, FilterStrategy, SendStrategy, SubscriberFilter} from "../models/models";
 import {CheckboxInput} from "./forms/checkbox-input";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
@@ -27,6 +27,10 @@ export type CampaignValues = {
     subscriberFilters: SubscriberFilter[]
     productId?: string
     schedule: CampaignSchedule
+    filterStrategy: string
+    sendToSubscriberStartPosition: number
+    sendToSubscriberEndPosition: number
+    subscriberCount: number
 }
 
 type CampaignFormFieldsProps = {
@@ -54,10 +58,16 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
             <div className={"bg-gray-100 p-10 rounded-xl bordered mt-4 m-auto"}>
 
                 <div className={"flex flex-col gap-y-4"}>
-                    {subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
+                    <div className={"bg-gray-200 p-4 rounded"}>
+                    <div className={"flex gap-x-2"}>
+                    <RadioInput name={"filterStrategy"} value={"send-to-all"} checked={formProps.values.filterStrategy === 'send-to-all' || !formProps.values.filterStrategy} label={"Send to All"}/>
+                    <RadioInput name={"filterStrategy"} value={"apply-filters"} checked={formProps.values.filterStrategy === 'apply-filters'} label={"Apply Filters"}/>
+                    <RadioInput name={"filterStrategy"} value={"apply-index"} checked={formProps.values.filterStrategy === 'apply-index'} label={"Subscriber Index"}/>
+                    </div>
+
+                    {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
                             key={`filter-${subscriberFilter.label}`}>
                             {subscriberFilter.options.length !== 0 && <div>
-
                                 <CheckboxInput onClick={(e: any) => {
                                     setSubscriberFilters(filters => {
                                         const newFilters = structuredClone(filters)
@@ -104,6 +114,17 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
 
                         </div>
                     )}
+
+                    {formProps.values.filterStrategy === FilterStrategy.APPLY_INDEX && <div className={"flex flex-col"}>
+                        <div className={"text-gray-500 text-sm"}>
+                            Subscriber Count: {formProps.values.subscriberCount}
+                        </div>
+                        <div className={"flex"}>
+                            <TextInput label={"Subscriber From"} name={"sendToSubscriberStartPosition"}/>
+                            <TextInput label={"Subscriber To"} name={"sendToSubscriberEndPosition"}/>
+                        </div>
+                    </div>}
+                    </div>
                     <TextInput label={"Campaign Name"} name={"name"}/>
                     <TextInput label={"Subject of Email Customer Sees"} name={"subject"}/>
                     <TextInput label={"Email that customer can reply to"} name={"replyToEmail"}/>
