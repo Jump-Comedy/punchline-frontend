@@ -18,6 +18,10 @@ export default function PriceFields({onSubmit, submitButtonText, initialValues, 
             <TextInput name={"amount"} label={"Amount"}/>
             <CurrencyField name={"currency_code"}/>
         </div>
+        <div className={"flex flex-col gap-y-4"}>
+            <TextInput name={"min_quantity"} label={"Min Qty"}/>
+            <TextInput name={"max_quantity"} label={"Max Qty"}/>
+        </div>
         <div className="modal-action">
             <button type={"button"} className="btn btn-ghost" onClick={e => onClose()}>Cancel</button>
             <button className={"btn btn-primary"}>{submitButtonText}</button>

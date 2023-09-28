@@ -55,7 +55,9 @@ export default function Page({params}: any) {
                 prices: [{
                     currency_code: values.currency_code,
                     amount: multiplyBy100(Number(values.amount)),
-                    variant_id: params.variantId
+                    variant_id: params.variantId,
+                    min_quantity: values.min_quantity ? Number(values.min_quantity) : undefined,
+                    max_quantity: values.max_quantity ? Number(values.max_quantity) : undefined,
                 }]
             })
         } else if (values.price_list_id) {
@@ -65,7 +67,14 @@ export default function Page({params}: any) {
                 price.amount = Number(values.amount)
                 price.currency_code = values.currency_code
                 await medusa.admin.priceLists.update(values.price_list_id, {
-                    prices: priceList.price_list.prices.map(p => ({id: p.id, amount: multiplyBy100(p.amount), variant_id: params.variantId, currency_code: p.currency_code}))
+                    prices: priceList.price_list.prices.map(p => ({
+                        id: p.id,
+                        amount: multiplyBy100(p.amount),
+                        variant_id: params.variantId,
+                        currency_code: p.currency_code,
+                        min_quantity: p.min_quantity ? p.min_quantity : undefined,
+                        max_quantity: p.max_quantity ? p.max_quantity : undefined,
+                    }))
                 })
             }
         }
@@ -77,7 +86,9 @@ export default function Page({params}: any) {
             await medusa.admin.priceLists.create({...values, description: values.name as string, type: "sale", status: "active", prices: [{
                         currency_code: values.prices[0].currency_code,
                         amount: multiplyBy100(Number(values.prices[0].amount)),
-                        variant_id: params.variantId
+                        variant_id: params.variantId,
+                        min_quantity: values.prices[0].min_quantity ? Number(values.prices[0].min_quantity) : undefined,
+                        max_quantity: values.prices[0].max_quantity ? Number(values.prices[0].max_quantity) : undefined,
                     }
                 ]
             })
@@ -123,12 +134,20 @@ export default function Page({params}: any) {
                         <button className={"btn btn-xs bg-error"} onClick={() => deletePriceList(priceList.id)}>Delete</button>
                     </div>
                 </div>
-            <div>From <span className={"font-semibold"}>{formatDate(priceList.starts_at as Date)}</span><br/>
-                To <span className={"font-semibold"}>{formatDate(priceList.ends_at as Date)}</span></div>
+            <div>{priceList.starts_at && <>From <span className={"font-semibold"}>{formatDate(priceList.starts_at as Date)}</span><br/></>}
+                {priceList.ends_at && <>To <span className={"font-semibold"}>{formatDate(priceList.ends_at as Date)}</span></>}</div>
                     <div className={"flex flex-col gap-y-2"}>
                         {priceList.prices && priceList.prices.length !== 0 ? priceList.prices.map(price => <div key={price.id}>
                                 <div className={"flex gap-x-2"}>
-                                    <div>{formatMoneyAmount(price)}</div>
+                                    <div className={"flex gap-x-2"}>
+                                        <div>{formatMoneyAmount(price)}</div>
+
+                                        {price.min_quantity && <div>Min Qty: {price.min_quantity}</div>}
+                                        {price.max_quantity && <div>Max Qty: {price.max_quantity}</div>}
+
+
+
+                                    </div>
                                         <button className={"btn btn-xs btn-ghost"} onClick={() => setMoneyAmount(price)}>Edit</button>
                                         <button className={"btn btn-xs btn-error"} onClick={() => deletePrice(priceList.id, price.id)}>Delete</button>
                                 </div>
