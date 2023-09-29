@@ -87,6 +87,10 @@ export default [
         title: 'Promo Codes - Per Show and Global',
         description: 'Discount shows by reducing price per item, or a percentage amount. Choose to apply it to a single event or all your events, or constrain them to a time period.'
     },
+    {
+        title: 'Partnership Messaging',
+        description: 'Send your customers customized emails when they use certain promo codes. This is useful if you partner with other companies who want to promote their offerings alongside your shows.'
+    },
 
     {
         title: 'Scan Tickets',
