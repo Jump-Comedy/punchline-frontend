@@ -24,6 +24,10 @@ export default [
         description: 'Site prices based on dates to create early bird specials.',
     },
     {
+        title: 'Group Pricing',
+        description: 'Offer different prices when customers buy more than a certain amount of tickets.',
+    },
+    {
         title: 'Make Tickets Available Later',
         description: 'Publish your event but prevent tickets from being sold until a certain date.',
     },
