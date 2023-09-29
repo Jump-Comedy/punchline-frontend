@@ -43,7 +43,8 @@ import {
     User,
     Venue,
     VenueArrangement,
-    VenueNotificationSubscription
+    VenueNotificationSubscription,
+    DiscountEmailAction
 } from "../models/models";
 import {
     BatchJob,
@@ -80,6 +81,7 @@ import {ReserveSeatValues} from "../components/seat-selector";
 import {BlockSeatsValues, SeatPricesValues} from "../components/variant-seating-manager";
 import {GiftCardValues} from "../components/gift-card-form-fields";
 import {additionalStoreProductsRelations} from "../utils/get-products-by-region";
+import {DiscountEmailActionValues} from "../components/discount-email-action-form-fields";
 
 
 // Define our single API slice object
@@ -1069,13 +1071,42 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: PosStatus } ) => (response.data),
         }),
-
+        getDiscountCodeEmailActions: builder.query<DiscountEmailAction[], string>({
+            query: (discountId) => ( {url: `/admin/c/actions/discounts/${discountId}`}),
+            transformResponse: (response: {data: DiscountEmailAction[]}) => response.data,
+        }),
+        createDiscountCodeEmailAction: builder.mutation<DiscountEmailAction, DiscountEmailActionValues>({
+            query: (payload) => ({
+                url: '/admin/c/actions/discounts',
+                method: "POST",
+                body: payload
+            }),
+            transformResponse: (response: { data: DiscountEmailAction } ) => (response.data),
+        }),
+        saveDiscountCodeEmailAction: builder.mutation<DiscountEmailAction, DiscountEmailActionValues>({
+            query: (payload) => ({
+                url: `/admin/c/actions/discounts/${payload.id}`,
+                method: "PUT",
+                body: payload
+            }),
+            transformResponse: (response: { data: DiscountEmailAction } ) => (response.data),
+        }),
+        deleteDiscountCodeEmailAction: builder.mutation<void, string>({
+            query: (id) => ({
+                url: `/admin/c/actions/discounts/${id}`,
+                method: "DELETE",
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDeleteDiscountCodeEmailActionMutation,
+    useSaveDiscountCodeEmailActionMutation,
+    useCreateDiscountCodeEmailActionMutation,
+    useGetDiscountCodeEmailActionsQuery,
     useGetPosCartStatusMutation,
     useSimulatePaymentMutation,
     useSendPaymentPromptToPosMutation,

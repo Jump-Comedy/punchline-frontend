@@ -1,7 +1,8 @@
 import {
     Customer as MedusaCustomer,
     Order,
-    Product as MedusaProduct, ProductCollection,
+    Product as MedusaProduct,
+    ProductCollection,
     ProductVariant as MedusaProductVariant,
     Region,
     User as MedusaUser
@@ -532,4 +533,14 @@ export enum FilterStrategy {
     SEND_TO_ALL = "send-to-all",
     APPLY_FILTERS = "apply-filters",
     APPLY_INDEX = "apply-index",
+}
+
+export type DiscountEmailAction = {
+    id?: string
+    name: string
+    subject: string
+    content: string
+    format: string
+    enabled: boolean
+    created_at: Date
 }
