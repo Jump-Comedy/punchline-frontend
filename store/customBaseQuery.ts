@@ -6,11 +6,11 @@ const baseQuery = fetchBaseQuery({
     prepareHeaders: (headers, { getState, endpoint }) => {
         const adminUser = (getState() as any).user.admin;
         if (adminUser) {
-            headers.set('Authorization', `Bearer ${adminUser.api_token}`)
+            headers.set('x-medusa-access-token', `${adminUser.api_token}`)
         }
         const customer = (getState() as any).user.customer;
         if (customer && customer.metadata) {
-            headers.set('Authorization', `Bearer ${customer.metadata.api_token}`)
+            headers.set('x-medusa-access-token', `${customer.metadata.api_token}`)
         }
         return headers
     },
