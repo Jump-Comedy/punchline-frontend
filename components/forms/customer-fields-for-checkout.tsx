@@ -233,7 +233,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
                             setPosStatus(undefined)
                             clearInterval(intervalId)
                         }}>Cancel</button>
-                        <button type={"button"} className={"btn btn-primary btn-lg"} onClick={() => simulatePaymentHandler(posStatus.cardReaderId)}>Simulate Payment</button>
+                        {process.env.NODE_ENV === "development" && <button type={"button"} className={"btn btn-primary btn-lg"} onClick={() => simulatePaymentHandler(posStatus.cardReaderId)}>Simulate Payment</button>}
                     </div>
                 </div>
                 <div className={"text-gray-500 text-xs"}>
