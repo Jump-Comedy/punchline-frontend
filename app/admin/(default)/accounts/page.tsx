@@ -6,11 +6,11 @@ import {TextInput} from "../../../../components/forms/text-input";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import Link from "next/link";
-import {toastOptions} from "../../../../utils/toast-options";
-import {toast, ToastContainer} from "react-toastify";
+import {ToastContainer} from "react-toastify";
 import {PageName} from "../../../../components/page-name";
 import AddAccount from "../../../../components/add-account";
 import EditAccount from "../../../../components/edit-account";
+import {useToastErrorHandler} from "../../../../hooks/toast-error-handler";
 
 export default function Page() {
 
@@ -89,16 +89,11 @@ export default function Page() {
 
         <div className={`modal ${showCreateCategoryModal ? 'modal-open' : ''}`}>
             <Formik enableReinitialize={true} initialValues={{name: '', accountId: accountId, handle: 'example'}}
-                    onSubmit={async (values) =>  {
-                        try {
+                    onSubmit={useToastErrorHandler(async (values) =>  {
                             await addProductCategoryToAccount(values).unwrap()
                             setShowCreateCategoryModal(false)
                             setRender(r => r + 1)
-                            toast.success("Category added", toastOptions)
-                        } catch (e: any) {
-                            toast.warning(e.data.error[0], toastOptions)
-                        }
-                    } }>{props =>
+                    }, "Category added") }>{props =>
                 <Form className={"grid grid-cols-1 gap-8"}>
                     <div className="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                         <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>

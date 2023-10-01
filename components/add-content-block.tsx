@@ -1,10 +1,9 @@
 import {useCreateContentBlockForProductMutation} from "../store/apiSlice";
 import ContentBlockFormFields, {ContentBlockValues} from "./content-block-form-fields";
-import {toast} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
 import {FormModes} from "../models/models";
 import {uploadImage} from "../utils/validate-image";
 import {useMedusa} from "../hooks/medusa";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type AddContentBlockProps = {
     onClose: () => void
@@ -16,16 +15,11 @@ export default function AddContentBlock(props: AddContentBlockProps) {
     const {medusa} = useMedusa()
     const [createContentBlockForProduct] = useCreateContentBlockForProductMutation()
 
-    const createHandler = async (values: ContentBlockValues) => {
-        try {
+    const createHandler = useToastErrorHandler(async (values: ContentBlockValues) => {
             await uploadImage(medusa, values)
             await createContentBlockForProduct(values).unwrap()
-            toast.success("Content block created", toastOptions)
             props.onComplete()
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, "Content block created")
 
     return <dialog className="modal modal-open">
         <div className="modal-box">

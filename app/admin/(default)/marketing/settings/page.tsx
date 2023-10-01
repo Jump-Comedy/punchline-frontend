@@ -8,14 +8,13 @@ import {TextInput} from "../../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import Image from "next/image";
 import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
-import {toast} from "react-toastify";
-import {toastOptions} from "../../../../../utils/toast-options";
 import {uploadImage} from "../../../../../utils/validate-image";
 import {useMedusa} from "../../../../../hooks/medusa";
 import {useSelector} from "react-redux";
 import {selectAccount, setAccount} from "../../../../../store/account-slice";
 import {useAppDispatch} from "../../../../../store/store";
 import ColorPicker from "../../../../../components/forms/color-picker";
+import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 
 export type BrandSettings = {
     id: string
@@ -54,19 +53,14 @@ export default function Page() {
     return <div>
         <MarketingTabs activeId={"settings"}/>
         <PageName title={"Brand Settings"}/>
-        <Formik initialValues={ initialValues } onSubmit={ async (values: BrandSettings) => {
-            try {
+        <Formik initialValues={ initialValues } onSubmit={ useToastErrorHandler(async (values: BrandSettings) => {
                 const result = await uploadImage(medusa, {thumbnail: values.logoImage})
                 if (result) {
                     values.logoImage = result
                 }
                 const account  = await updateAccountSettings(values).unwrap()
                 dispatch(setAccount(account))
-                toast.success("Settings updated", toastOptions)
-            } catch (e: any) {
-                toast.warning(e.data.error[0], toastOptions)
-            }
-        }  }>{props =>
+        }, "Settings updated")  }>{props =>
             <Form>
                 <div className={"flex flex-col gap-y-6 max-w-md"}>
                     <div className="card card-compact w-96 bg-base-100 shadow-xl">

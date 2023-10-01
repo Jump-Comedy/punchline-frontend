@@ -1,8 +1,7 @@
 import {useCreateProductSaleNotificationMutation} from "../store/apiSlice";
-import {toast} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
 import {FormModes} from "../models/models";
 import ProductNotificationFormFields, {ProductNotificationValues} from "./product-notification-form-fields";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type AddProductNotificationProps = {
     onClose: () => void
@@ -13,15 +12,10 @@ type AddProductNotificationProps = {
 export default function AddProductNotification(props: AddProductNotificationProps) {
     const [createProductSaleNotification] = useCreateProductSaleNotificationMutation()
 
-    const createHandler = async (values: ProductNotificationValues) => {
-        try {
+    const createHandler = useToastErrorHandler(async (values: ProductNotificationValues) => {
             await createProductSaleNotification(values).unwrap()
-            toast.success("Event notification created", toastOptions)
             props.onComplete()
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, 'Event notification created')
 
     return <dialog className="modal modal-open">
         <div className="modal-box">

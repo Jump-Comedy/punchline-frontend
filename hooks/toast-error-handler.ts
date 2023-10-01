@@ -1,12 +1,14 @@
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 
-export function useToastErrorHandler<T extends (...args: any[]) => Promise<any>>(originalFunction: T, successMessage: string): (...args: Parameters<T>) => Promise<ReturnType<T>> {
+export function useToastErrorHandler<T extends (...args: any[]) => Promise<any>>(originalFunction: T, successMessage?: string): (...args: Parameters<T>) => Promise<ReturnType<T>> {
     return async (...args: Parameters<T>): Promise<ReturnType<T>> => {
         let result
         try {
             result = await originalFunction(...args);
-            toast.success(successMessage, toastOptions)
+            if (successMessage) {
+                toast.success(successMessage, toastOptions)
+            }
         } catch (e: any) {
             if (e.data.message) {
                 toast.warning(e.data.message, toastOptions)

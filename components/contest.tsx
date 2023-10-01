@@ -7,12 +7,12 @@ import {CheckboxInput} from "./forms/checkbox-input";
 import Link from "next/link";
 import Button from "./forms/button";
 import {useRef, useState} from "react";
-import {toast, ToastContainer} from "react-toastify";
+import {ToastContainer} from "react-toastify";
 import {useCreateContestEntryMutation} from "../store/apiSlice";
-import {toastOptions} from "../utils/toast-options";
 import {ContestEntry, LocationResult} from "../models/models";
 import ContestGames from "./contest-games";
 import useLocationInfo from "../hooks/location-info";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type ContestProps = {
     values: ContestValues
@@ -30,15 +30,11 @@ export default function Contest({values}: ContestProps) {
     const [createContestEntry] = useCreateContestEntryMutation()
     const [contestEntry, setContestEntry] = useState<ContestEntry>()
     const locationInfo = useLocationInfo()
-    const submitForm = async (values: ContestFormValues) => {
-        try {
+    const submitForm = useToastErrorHandler(async (values: ContestFormValues) => {
             values.locationInfo = locationInfo
             const contestEntry = await createContestEntry(values).unwrap()
             setContestEntry(contestEntry)
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions);
-        }
-    }
+    })
 
     return <div>
         <PageName title={values.name} />

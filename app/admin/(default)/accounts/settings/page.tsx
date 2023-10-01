@@ -7,12 +7,12 @@ import {SelectInput} from "../../../../../components/forms/select-input";
 import {PAYMENT_STRATEGIES} from "../../../../../utils/reference";
 import * as React from "react";
 import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../../../../../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {TextInput} from "../../../../../components/forms/text-input";
 import CountryField from "../../../../../components/forms/countries-field";
 import ProvincesField from "../../../../../components/forms/provinces-field";
 import CurrencyField from "../../../../../components/forms/currency-field";
+import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -31,14 +31,9 @@ export default function Page() {
             province: account.province,
             paymentCurrency: account.paymentCurrency,
             orderCompleteMessage: account.orderCompleteMessage
-        } } onSubmit={ async (values: any) => {
-            try {
+        } } onSubmit={ useToastErrorHandler(async (values: any) => {
                 await updateAccountSettings({id: account.id, ...values}).unwrap()
-                toast.success("Settings updated", toastOptions)
-            } catch (e: any) {
-                toast.warning(e.data.error[0], toastOptions)
-            }
-        } }>{props => <Form>
+        }, "Settings updated") }>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
             <SelectInput label="Default settings for how you want to get paid?"
                          name="paymentStrategy" optionDisplayField="name"

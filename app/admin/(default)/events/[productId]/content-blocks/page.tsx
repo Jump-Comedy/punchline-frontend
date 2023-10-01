@@ -3,6 +3,7 @@ import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
 import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
+import {useState} from "react";
 import {
     useDeleteContentBlockMutation,
     useGetContentBlocksForProductQuery,
@@ -12,13 +13,11 @@ import TableActionHeader from "../../../../../../components/tables/table-action-
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import EmptyListState from "../../../../../../components/empty-list-state";
-import {useState} from "react";
 import AddContentBlock from "../../../../../../components/add-content-block";
 import {formatDate} from "../../../../../../utils/date";
 import EditContentBlock from "../../../../../../components/edit-content-block";
 import TableLink from "../../../../../../components/tables/table-link";
-import {toast} from "react-toastify";
-import {toastOptions} from "../../../../../../utils/toast-options";
+import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 
 export default function Page({params}: any) {
     const {data: contentBlocks, refetch: contentBlocksRefetch} = useGetContentBlocksForProductQuery(params.productId)
@@ -26,16 +25,10 @@ export default function Page({params}: any) {
     const [contentBlockId, setContentBlockId] = useState("")
     const [deleteProductBlock] = useDeleteContentBlockMutation()
     const {data: product} = useGetProductQuery(params.productId)
-    const deleteContentBlockHandler = async (id: string) => {
-        try {
+    const deleteContentBlockHandler = useToastErrorHandler(async (id: string) => {
             await deleteProductBlock(id).unwrap()
-            toast.success("Successfully deleted", toastOptions)
             contentBlocksRefetch()
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-
-    }
+    }, "Successfully deleted")
     if (!contentBlocks || !product) return <div>Loading...</div>
     return <div>
         <EventTabs activeId={"content-blocks"} product={product}/>
