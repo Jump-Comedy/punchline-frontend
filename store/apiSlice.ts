@@ -191,7 +191,7 @@ export const apiSlice = createApi({
                 })
         }),
         getProduct: builder.query<Product, string>({
-            query: (productId) => `/store/event/${productId}?c=${Math.random()}`,
+            query: (productId) => `/admin/c/products/${productId}?c=${Math.random()}`,
             providesTags: ['Product'],
             transformResponse: productTransformer,
         }),
@@ -243,7 +243,7 @@ export const apiSlice = createApi({
         }),
         updateEvent: builder.mutation({
             query: ( {productId, product}) => ({
-                url: `/store/event/${productId}`,
+                url: `/admin/c/products/${productId}`,
                 method: 'PUT',
                 body: product
             }),
