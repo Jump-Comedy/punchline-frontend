@@ -12,6 +12,7 @@ import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
 import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../store/account-slice";
+import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 
 export default function Page({params}: any) {
     const [updateCampaign] = useUpdateCampaignMutation()
@@ -19,8 +20,7 @@ export default function Page({params}: any) {
     const initialValues = useCampaignInitialValues(params.campaignId)
     const router = useRouter()
 
-    async function saveChanges(values: CampaignValues, nextAction: string) {
-        try {
+    const saveChanges = useToastErrorHandler(async (values: CampaignValues, nextAction: string) => {
             values.accountId = account?.id
             const campaignResult = await updateCampaign(values).unwrap()
             if (nextAction === 'exit') {
@@ -32,11 +32,7 @@ export default function Page({params}: any) {
             } else if (nextAction === 'product-promo') {
                 router.push(`/admin/events/`)
             }
-
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    });
 
     if (!initialValues) return <div>Loading...</div>
     return <div>

@@ -3,9 +3,9 @@ import {selectAccount} from "../store/account-slice";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import {useCreateSeatingChartMutation} from "../store/apiSlice";
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {useRouter} from "next/navigation";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type SeatingChartValues = {
     accountId: string
@@ -29,17 +29,11 @@ export default function CreateSeatingChart({onClose}: CreateSeatingChartProps) {
             <div className="modal-box">
                 <h3 className="font-bold text-lg">Create Seating Chart</h3>
                 <p className="py-4">Enter a Name</p>
-                <Formik initialValues={ {name: '', accountId: account.id} } onSubmit={ async (values: SeatingChartValues) => {
-                    try {
-                        console.log("submit..")
+                <Formik initialValues={ {name: '', accountId: account.id} } onSubmit={ useToastErrorHandler(async (values: SeatingChartValues) => {
                         const seatingChart = await createSeatingChart(values).unwrap()
-                        toast.success("Successfully created seating chart.", toastOptions)
                         onClose()
                         router.push(`/admin/seating-charts/${seatingChart.id}`)
-                    } catch (e: any) {
-                        toast.warning(e.data.error[0], toastOptions)
-                    }
-                }  }>{props => <Form>
+                }, "Successfully created seating chart.")  }>{props => <Form>
                     <TextInput name={"name"} label={"Name"}/>
                     <div className="modal-action">
                         <button type={"button"} className="btn btn-ghost" onClick={onClose}>Close</button>

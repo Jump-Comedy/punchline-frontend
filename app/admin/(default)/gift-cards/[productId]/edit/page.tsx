@@ -2,14 +2,13 @@
 import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
 import GiftCardFormFields, {GiftCardValues} from "../../../../../../components/gift-card-form-fields";
-import {toast} from "react-toastify";
-import {toastOptions} from "../../../../../../utils/toast-options";
-import {useGetProductQuery, useUpdateGiftCardMutation} from "../../../../../../store/apiSlice";
+import {useUpdateGiftCardMutation} from "../../../../../../store/apiSlice";
 import {useRouter} from "next/navigation";
 import {validateImage} from "../../../../../../utils/validate-image";
 import {useMedusa} from "../../../../../../hooks/medusa";
 import {useAppDispatch} from "../../../../../../store/store";
 import useProduct from "../../../../../../hooks/product";
+import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 
 export default function Page({params}: any) {
 
@@ -18,19 +17,14 @@ export default function Page({params}: any) {
     const [updateGiftCard] = useUpdateGiftCardMutation()
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
-    async function updateHandler(values: GiftCardValues) {
-        try {
+    const updateHandler = useToastErrorHandler(async (values: GiftCardValues) => {
             if ( !(await validateImage(dispatch, medusa, values)) ) return
             if (values.isPass) {
                 values.denominations[0].value = values.price as number
             }
             await updateGiftCard(values).unwrap()
-            toast.success("Gift card updated", toastOptions)
             router.push("/admin/gift-cards")
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, 'Gift card updated')
 
     if (!product) return <div>Loading...</div>
     return <>

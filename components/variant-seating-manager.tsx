@@ -2,19 +2,21 @@ import {
     useBlockSeatsMutation,
     useGetSeatAllocationsMutation,
     useGetSeatingChartMutation,
-    useLazyGetProductVariantQuery, useUnblockSeatsMutation, useUpdateSeatPricesMutation
+    useLazyGetProductVariantQuery,
+    useUnblockSeatsMutation,
+    useUpdateSeatPricesMutation
 } from "../store/apiSlice";
 import {useEffect, useState} from "react";
 import {OnAdminSeatSelectProps, SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 import SeatingChartForm from "./seating-chart-form";
 import {getVariantDisplayTitle} from "./variant-info";
 import {ProductVariant} from "../models/models";
-import {toast} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
 import {TextInput} from "./forms/text-input";
 import {Form, Formik} from "formik";
 import Image from "next/image";
 import {blockedImageUrl, occupiedImageUrl, openImageUrl, reservedImageUrl} from "../app/seating-map/seat";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
+
 export type BlockSeatsValues = {
     seatIds: string[]
     variantId: string
@@ -45,33 +47,23 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
         setSelectedSeats(selectedSeats)
     }
 
-    const blockSeatsHandler = async () => {
-        try {
+    const blockSeatsHandler = useToastErrorHandler(async () => {
             await blockSeats({
                 seatIds: selectedSeats.openSeats.map(s => s.id),
                 variantId: variant?.id as string
             }).unwrap()
             setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
-            toast.success("Seats blocked", toastOptions)
             setRender(r => r + 1 )
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, "Seats blocked")
 
-    const unblockSeatsHandler = async () => {
-        try {
+    const unblockSeatsHandler = useToastErrorHandler(async () => {
             await unblockSeats({
                 seatIds: selectedSeats.blockedSeats.map(s => s.id),
                 variantId: variant?.id as string
             }).unwrap()
             setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
-            toast.success("Seats unblocked", toastOptions)
             setRender(r => r + 1 )
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, "Seats unblocked")
 
     useEffect(() => {
         const load = async () => {
@@ -137,20 +129,14 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
                     variantId: variant.id,
                     seatIds: selectedSeats.openSeats.map(s => s.id).concat(selectedSeats.blockedSeats.map(s => s.id)),
                     prices: variant.prices.map(p => ({currencyCode: p.currency_code, amount: 0}))
-                } } onSubmit={async (values: SeatPricesValues) => {
-                    try {
+                } } onSubmit={useToastErrorHandler(async (values: SeatPricesValues) => {
                         const newValues = structuredClone(values)
                         newValues.prices = newValues.prices.map(p => ({...p, amount: p.amount * 100}))
                         await updateSeatPrices(newValues).unwrap()
-                        toast.success("Prices updated", toastOptions)
                         setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
                         setShowPriceDialog(false)
                         setRender(r => r + 1 )
-
-                    } catch (e: any) {
-                        toast.warning(e.data.error[0], toastOptions)
-                    }
-                }}>{props => <Form>
+                }, 'Prices updated')}>{props => <Form>
                     {variant.prices.map((p, i) => (<div key={p.id} className={"grid grid-cols-2"}>
                         <TextInput name={`prices[${i}].amount`} label={`${p.currency_code.toUpperCase()} Price`}/>
                     </div>))}

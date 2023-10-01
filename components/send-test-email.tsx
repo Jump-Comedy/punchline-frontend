@@ -1,11 +1,10 @@
 "use client"
-import {useGetCampaignQuery, useSendTestEmailMutation} from "../store/apiSlice";
+import {useSendTestEmailMutation} from "../store/apiSlice";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import {useState} from "react";
 import {useAdminUser} from "../hooks/admin-user";
-import {toast} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 export default function SendTestEmail({campaignId}: {campaignId: string}) {
     const [open, setOpen] = useState(false)
@@ -18,15 +17,10 @@ export default function SendTestEmail({campaignId}: {campaignId: string}) {
 
         <dialog className={`modal ${open ? 'modal-open' : ''}`}>
             <div className="modal-box">
-            <Formik initialValues={ {email} } onSubmit={async (values) => {
-                try {
+            <Formik initialValues={ {email} } onSubmit={useToastErrorHandler(async (values) => {
                     await sendTestEmail({campaignId, email: values.email}).unwrap()
-                    toast.success("Test email successfully sent", toastOptions)
                     setOpen(false)
-                } catch (e: any) {
-                    toast.warning(e.data.error[0], toastOptions)
-                }
-            }
+            }, "Test email successfully sent")
             }>{props => <Form>
                 <h3 className="font-bold text-lg">Send Test Email</h3>
                 <TextInput name={"email"} label={"Enter email to receive a test email"}/>

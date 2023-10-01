@@ -12,13 +12,13 @@ import {
     useReserveSeatsMutation
 } from "../store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {useAppDispatch} from "../store/store";
 import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 import {getVariantDisplayTitle} from "./variant-info";
 import {SeatNumberAndId} from "../app/seating-map/seat";
 import {useRouter} from "next/navigation";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 export type ReserveSeatValues = {
     cartId: string,
@@ -75,22 +75,18 @@ export default function SeatSelector() {
 
     }, [showSeatSelector])
 
-    const saveSeatSelection = async () => {
+    const saveSeatSelection = useToastErrorHandler(async () => {
         const params = {
             cartId: cart.id,
             variantId: variant?.id as string,
             seatNumbersAndIds: seatsSelected
         }
-        try {
             const c = await reserveSeats(params).unwrap()
             setShowSeatSelector(s => false)
             setSeatingChartContainer(scc => null)
             await dispatch(replaceCart(c))
             router.push('/store/cart')
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    })
 
     const cancelSeatSelection = async () => {
         if (lineItemId) {

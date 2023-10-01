@@ -1,6 +1,7 @@
 "use client"
 import {
-    useDeleteNotificationSubscriptionMutation, useGetProductQuery,
+    useDeleteNotificationSubscriptionMutation,
+    useGetProductQuery,
     useGetProductSaleNotificationSubscriptionsQuery
 } from "../../../../../../store/apiSlice";
 import {PageName} from "../../../../../../components/page-name";
@@ -14,8 +15,7 @@ import TableColumn from "../../../../../../components/tables/table-column";
 import {formatDate} from "../../../../../../utils/date";
 import AddProductNotification from "../../../../../../components/add-product-notification";
 import TableActionHeader from "../../../../../../components/tables/table-action-header";
-import {toast} from "react-toastify";
-import {toastOptions} from "../../../../../../utils/toast-options";
+import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 
 export default function Page({params}: any) {
     const {data: items, refetch} = useGetProductSaleNotificationSubscriptionsQuery(params.productId)
@@ -24,16 +24,10 @@ export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
 
 
-    const deleteNotificationSubscriptionHandler = async (id: string) => {
-        try {
+    const deleteNotificationSubscriptionHandler = useToastErrorHandler(async (id: string) => {
             await deleteNotificationSubscription(id).unwrap()
-            toast.success("Successfully deleted", toastOptions)
             refetch()
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-
-    }
+    }, 'Successfully deleted')
     if (!items || !product) return <div>Loading...</div>
     return <>
         <EventTabs activeId={"notifications"} product={product}/>

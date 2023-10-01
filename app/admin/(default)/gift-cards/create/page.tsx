@@ -3,28 +3,23 @@ import {PageName} from "../../../../../components/page-name";
 import * as React from "react";
 import GiftCardFormFields, {GiftCardValues} from "../../../../../components/gift-card-form-fields";
 import {useAddGiftCardMutation} from "../../../../../store/apiSlice";
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../../../../../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {useRouter} from "next/navigation";
+import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 
 export default function Page() {
     const [addGiftCard] = useAddGiftCardMutation()
     const router = useRouter()
 
-    async function createHandler(values: GiftCardValues) {
-        try {
+    const createHandler = useToastErrorHandler(async (values: GiftCardValues) => {
             if (values.isPass) {
                 values.denominations = [{
                     value: values.price as number
                 }]
             }
             const product = await addGiftCard(values).unwrap()
-            toast.success("Gift card added", toastOptions)
             router.push(`/admin/gift-cards/${product.id}/edit`)
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, 'Gift card added')
 
     return <>
         <PageName title={"Create Gift Card"}/>
