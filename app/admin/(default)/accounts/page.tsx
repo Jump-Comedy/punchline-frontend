@@ -22,6 +22,12 @@ export default function Page() {
         paymentAccountsRefetch()
     }, [render, paymentAccountsRefetch])
 
+    const submit = useToastErrorHandler(async (values) =>  {
+        await addProductCategoryToAccount(values).unwrap()
+        setShowCreateCategoryModal(false)
+        setRender(r => r + 1)
+    }, "Category added")
+
     const [showCreateAccountModal, setShowCreateAccountModal] = useState(false)
     const [showCreateCategoryModal, setShowCreateCategoryModal] = useState(false)
     const [accountId, setAccountId] = useState("")
@@ -89,11 +95,7 @@ export default function Page() {
 
         <div className={`modal ${showCreateCategoryModal ? 'modal-open' : ''}`}>
             <Formik enableReinitialize={true} initialValues={{name: '', accountId: accountId, handle: 'example'}}
-                    onSubmit={useToastErrorHandler(async (values) =>  {
-                            await addProductCategoryToAccount(values).unwrap()
-                            setShowCreateCategoryModal(false)
-                            setRender(r => r + 1)
-                    }, "Category added") }>{props =>
+                    onSubmit={submit}>{props =>
                 <Form className={"grid grid-cols-1 gap-8"}>
                     <div className="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                         <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>

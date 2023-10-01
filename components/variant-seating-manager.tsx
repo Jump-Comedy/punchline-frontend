@@ -47,6 +47,15 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
         setSelectedSeats(selectedSeats)
     }
 
+    const updatePrices = useToastErrorHandler(async (values: SeatPricesValues) => {
+        const newValues = structuredClone(values)
+        newValues.prices = newValues.prices.map(p => ({...p, amount: p.amount * 100}))
+        await updateSeatPrices(newValues).unwrap()
+        setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
+        setShowPriceDialog(false)
+        setRender(r => r + 1 )
+    }, 'Prices updated')
+
     const blockSeatsHandler = useToastErrorHandler(async () => {
             await blockSeats({
                 seatIds: selectedSeats.openSeats.map(s => s.id),
@@ -129,14 +138,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
                     variantId: variant.id,
                     seatIds: selectedSeats.openSeats.map(s => s.id).concat(selectedSeats.blockedSeats.map(s => s.id)),
                     prices: variant.prices.map(p => ({currencyCode: p.currency_code, amount: 0}))
-                } } onSubmit={useToastErrorHandler(async (values: SeatPricesValues) => {
-                        const newValues = structuredClone(values)
-                        newValues.prices = newValues.prices.map(p => ({...p, amount: p.amount * 100}))
-                        await updateSeatPrices(newValues).unwrap()
-                        setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
-                        setShowPriceDialog(false)
-                        setRender(r => r + 1 )
-                }, 'Prices updated')}>{props => <Form>
+                } } onSubmit={updatePrices}>{props => <Form>
                     {variant.prices.map((p, i) => (<div key={p.id} className={"grid grid-cols-2"}>
                         <TextInput name={`prices[${i}].amount`} label={`${p.currency_code.toUpperCase()} Price`}/>
                     </div>))}

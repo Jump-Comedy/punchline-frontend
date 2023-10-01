@@ -34,6 +34,15 @@ export default function Page() {
     const [updateAccountSettings] = useUpdateAccountSettingsMutation()
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
+
+    const submit = useToastErrorHandler(async (values: BrandSettings) => {
+        const result = await uploadImage(medusa, {thumbnail: values.logoImage})
+        if (result) {
+            values.logoImage = result
+        }
+        const account  = await updateAccountSettings(values).unwrap()
+        dispatch(setAccount(account))
+    }, "Settings updated")
     useEffect(() => {
         if (!account) return
         setInitialValues({
@@ -53,14 +62,7 @@ export default function Page() {
     return <div>
         <MarketingTabs activeId={"settings"}/>
         <PageName title={"Brand Settings"}/>
-        <Formik initialValues={ initialValues } onSubmit={ useToastErrorHandler(async (values: BrandSettings) => {
-                const result = await uploadImage(medusa, {thumbnail: values.logoImage})
-                if (result) {
-                    values.logoImage = result
-                }
-                const account  = await updateAccountSettings(values).unwrap()
-                dispatch(setAccount(account))
-        }, "Settings updated")  }>{props =>
+        <Formik initialValues={ initialValues } onSubmit={ submit }>{props =>
             <Form>
                 <div className={"flex flex-col gap-y-6 max-w-md"}>
                     <div className="card card-compact w-96 bg-base-100 shadow-xl">

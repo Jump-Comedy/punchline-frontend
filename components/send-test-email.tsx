@@ -11,17 +11,19 @@ export default function SendTestEmail({campaignId}: {campaignId: string}) {
     const {email} = useAdminUser()
     const [sendTestEmail] = useSendTestEmailMutation()
 
+    const submit = useToastErrorHandler(async (values) => {
+        await sendTestEmail({campaignId, email: values.email}).unwrap()
+        setOpen(false)
+    }, "Test email successfully sent")
+
+
     if (!email) return <div>Loading...</div>
     return <div>
         <button onClick={() => setOpen(true)} className={"btn btn-secondary"}>Send Test Email</button>
 
         <dialog className={`modal ${open ? 'modal-open' : ''}`}>
             <div className="modal-box">
-            <Formik initialValues={ {email} } onSubmit={useToastErrorHandler(async (values) => {
-                    await sendTestEmail({campaignId, email: values.email}).unwrap()
-                    setOpen(false)
-            }, "Test email successfully sent")
-            }>{props => <Form>
+            <Formik initialValues={ {email} } onSubmit={submit}>{props => <Form>
                 <h3 className="font-bold text-lg">Send Test Email</h3>
                 <TextInput name={"email"} label={"Enter email to receive a test email"}/>
                 <div className="modal-action">

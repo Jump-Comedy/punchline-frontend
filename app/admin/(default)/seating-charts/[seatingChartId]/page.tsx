@@ -7,8 +7,7 @@ import {useEffect, useState} from "react";
 import {Form, Formik} from "formik";
 import {ColumnPattern, CreateSeatingBlockFromDimensionsInput, RowPattern} from "../../../../seating-map/seating-block";
 import {TextInput} from "../../../../../components/forms/text-input";
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../../../../../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../../../../../store/apiSlice";
 import {SeatingChartContainer} from "../../../../seating-map/seating-chart-container";
 import {SeatingChart} from "../../../../../models/models";
@@ -26,19 +25,28 @@ export default function Page({params}: any) {
     const [seatingChart, setSeatingChart] = useState<SeatingChart>()
     const [getSeatingChart] = useGetSeatingChartMutation()
 
+    const load = useToastErrorHandler(async () => {
+        const sc = await getSeatingChart(params.seatingChartId).unwrap()
+        setSeatingChartContainer(new SeatingChartContainer({
+            savedState: sc.content,
+            showDeleteOptionOnObjects: true,
+            draggable: true,
+            selectable: false,
+        }))
+        setSeatingChart(sc)
+    })
+
     useEffect(() => {
-        const load = useToastErrorHandler(async () => {
-                const sc = await getSeatingChart(params.seatingChartId).unwrap()
-                setSeatingChartContainer(new SeatingChartContainer({
-                    savedState: sc.content,
-                    showDeleteOptionOnObjects: true,
-                    draggable: true,
-                    selectable: false,
-                }))
-                setSeatingChart(sc)
-        })
         load()
     }, [])
+
+    const addSection = (values: CreateSeatingBlockFromDimensionsInput) => {
+            new SeatNumberGenerator(
+                values.rowPattern, values.columnPattern, values.rows, values.columns, values.manualRowPattern, values.manualColumnPattern
+            )
+            seatingChartContainer?.addSeatingBlock(values)
+            setOpenAddSection(false)
+    }
 
     const save = useToastErrorHandler(async () => {
         const result = seatingChartContainer?.toJson()
@@ -77,17 +85,7 @@ export default function Page({params}: any) {
         <dialog className={`modal ${openAddSection ? 'modal-open' : ''}`}>
             <div className={`modal-box`}>
                 <h3 className="font-bold text-lg">Add a Section</h3>
-                    <Formik onSubmit={(values: CreateSeatingBlockFromDimensionsInput) => {
-                        try {
-                            new SeatNumberGenerator(
-                                values.rowPattern, values.columnPattern, values.rows, values.columns, values.manualRowPattern, values.manualColumnPattern
-                            )
-                            seatingChartContainer?.addSeatingBlock(values)
-                            setOpenAddSection(false)
-                        } catch (e: any) {
-                            toast.warning(e.message, toastOptions)
-                        }
-                    } } initialValues={ { manualRowPattern: "", manualColumnPattern: "", rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
+                    <Formik onSubmit={ addSection } initialValues={ { manualRowPattern: "", manualColumnPattern: "", rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
                         <Form>
                             <div className={"w-96 mt-4"}>
                                 <div className={"grid grid-cols-2 gap-4"}>

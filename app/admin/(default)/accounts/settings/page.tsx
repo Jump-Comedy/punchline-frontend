@@ -18,6 +18,10 @@ export default function Page() {
     const account = useSelector(selectAccount)
     const [updateAccountSettings] = useUpdateAccountSettingsMutation()
 
+    const submit = useToastErrorHandler(async (values: any) => {
+        await updateAccountSettings({id: account?.id, ...values}).unwrap()
+    }, "Settings updated")
+
     if (!account) return <div>Loading...</div>
     return <>
         <ToastContainer/>
@@ -31,9 +35,7 @@ export default function Page() {
             province: account.province,
             paymentCurrency: account.paymentCurrency,
             orderCompleteMessage: account.orderCompleteMessage
-        } } onSubmit={ useToastErrorHandler(async (values: any) => {
-                await updateAccountSettings({id: account.id, ...values}).unwrap()
-        }, "Settings updated") }>{props => <Form>
+        } } onSubmit={submit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
             <SelectInput label="Default settings for how you want to get paid?"
                          name="paymentStrategy" optionDisplayField="name"
