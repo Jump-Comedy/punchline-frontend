@@ -15,6 +15,8 @@ import {SeatingChart} from "../../../../../models/models";
 import {SelectInput} from "../../../../../components/forms/select-input";
 import Image from "next/image";
 import {SeatNumberGenerator} from "../../../../seating-map/seat-number-generator";
+import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+
 export default function Page({params}: any) {
 
     const [openAddSection, setOpenAddSection] = useState(false)
@@ -25,8 +27,7 @@ export default function Page({params}: any) {
     const [getSeatingChart] = useGetSeatingChartMutation()
 
     useEffect(() => {
-        const load = async () => {
-            try {
+        const load = useToastErrorHandler(async () => {
                 const sc = await getSeatingChart(params.seatingChartId).unwrap()
                 setSeatingChartContainer(new SeatingChartContainer({
                     savedState: sc.content,
@@ -35,26 +36,18 @@ export default function Page({params}: any) {
                     selectable: false,
                 }))
                 setSeatingChart(sc)
-            } catch (e: any) {
-                toast.warning(e.data.error[0], toastOptions)
-            }
-        }
+        })
         load()
     }, [])
 
-    async function save() {
+    const save = useToastErrorHandler(async () => {
         const result = seatingChartContainer?.toJson()
-        try {
             await updateSeatingChart({
                 id: seatingChart?.id,
                 name: seatingChart?.name,
                 content: result
             }).unwrap()
-            toast.success("Seating chart updated", toastOptions)
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, "Seating chart updated")
 
     if (!seatingChartContainer || !seatingChart) return <div>Loading...</div>
     return <>

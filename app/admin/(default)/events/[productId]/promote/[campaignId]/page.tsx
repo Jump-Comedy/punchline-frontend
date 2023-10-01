@@ -5,14 +5,13 @@ import * as React from "react";
 import useCampaignInitialValues from "../../../../../../../hooks/campaign-initial-values";
 import {Form, Formik} from "formik";
 import {useRouter} from "next/navigation";
-import {toast} from "react-toastify";
-import {toastOptions} from "../../../../../../../utils/toast-options";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../../store/account-slice";
 import Link from "next/link";
 import {FaAngleDoubleLeft, FaAngleDoubleRight} from "react-icons/fa";
 import PromoteEventsHeader from "../../../../../../../components/promote-event-header";
 import CampaignSteps from "../../../../../../../components/campaign-steps";
+import {useToastErrorHandler} from "../../../../../../../hooks/toast-error-handler";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -22,15 +21,11 @@ export default function Page({params}: any) {
     const account = useSelector(selectAccount)
 
 
-    const update = async (values: CampaignValues) => {
+    const update = useToastErrorHandler(async (values: CampaignValues) => {
         values.accountId = account?.id
-        try {
             const campaign = await updateCampaign(values).unwrap()
             router.push(`/admin/events/${product?.id}/promote/${campaign.id}/review`)
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    })
 
     if (!initialValues || !product) return <div>Loading...</div>
     return <>

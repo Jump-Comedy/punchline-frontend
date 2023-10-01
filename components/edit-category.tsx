@@ -1,9 +1,9 @@
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {useGetProductCategoryQuery, useUpdateProductCategoryMutation} from "../store/apiSlice";
 import {FormModes} from "../models/models";
 import * as React from "react";
 import CategoryFormFields from "./category-form-fields";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type EditCategoryProps = {
     categoryId: string
@@ -14,15 +14,10 @@ export default function EditCategory(props: EditCategoryProps) {
     const [updateProductCategory] = useUpdateProductCategoryMutation()
     const {data: category} = useGetProductCategoryQuery(props.categoryId)
 
-    const updateCategoryHandler = async (values: any) => {
-        try {
+    const updateCategoryHandler = useToastErrorHandler(async (values: any) => {
             await updateProductCategory({...values, productCategoryId: props.categoryId}).unwrap()
-            toast.success("Collection updated", toastOptions)
             props.onComplete()
-        } catch (e: any) {
-            toast.warning(e.data.message, toastOptions)
-        }
-    }
+    }, "Collection updated")
 
     if (!category) return <div>Loading...</div>
     return   <div className={`modal modal-open`}>
