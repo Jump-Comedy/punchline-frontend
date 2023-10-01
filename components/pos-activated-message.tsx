@@ -1,5 +1,5 @@
 import {usePosLocation} from "../hooks/pos-context";
-import {FaStopCircle} from "react-icons/all";
+import {FaStopCircle} from "react-icons/fa";
 import {useAppDispatch} from "../store/store";
 import {clearPosLocation, initializePos} from "../store/pos-slice";
 import {useEffect} from "react";
