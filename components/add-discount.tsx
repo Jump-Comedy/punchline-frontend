@@ -31,7 +31,6 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
             }
             newValues.applyToCollection = undefined
             await addDiscountByProductId(newValues).unwrap()
-            toast.success(`Promo code added`, toastOptions);
             onComplete()
             onClose()
     }, "Promo code added")
