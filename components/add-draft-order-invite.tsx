@@ -10,21 +10,17 @@ import {Product} from "../models/models";
 import {useCreateDraftOrderInviteMutation} from "../store/apiSlice";
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 export default function AddDraftOrderInvite({product, onClose, onComplete}: {product: Product, onClose: () => void, onComplete: () => void}) {
     const [createDraftOrderInvite] = useCreateDraftOrderInviteMutation();
 
 
-    const createLink = async (values: CreateLinkValues) => {
-        try {
+    const createLink = useToastErrorHandler(async (values: CreateLinkValues) => {
             await createDraftOrderInvite(values).unwrap();
-            toast.success("Link created successfully", toastOptions)
             onComplete()
             onClose()
-        } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
-        }
-    }
+    }, "Link created successfully")
 
     const [initialValues, setInitialValues] = useState<CreateLinkValues>({
         maxTicketsPerShowPerEmail: 4,

@@ -8,7 +8,11 @@ export function useToastErrorHandler<T extends (...args: any[]) => Promise<any>>
             result = await originalFunction(...args);
             toast.success(successMessage, toastOptions)
         } catch (e: any) {
-            toast.warning(e.data.error[0], toastOptions)
+            if (e.data.message) {
+                toast.warning(e.data.message, toastOptions)
+            } else if (e.data.error) {
+                toast.warning(e.data.error[0], toastOptions)
+            }
         }
         return result;
     };

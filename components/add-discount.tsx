@@ -7,6 +7,7 @@ import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
+import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type AddDiscountProps = {
     productId: string
@@ -17,8 +18,7 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
     const account = useSelector(selectAccount)
     const [addDiscountByProductId] = useAddDiscountByProductIdMutation()
 
-    const createDiscount = async (values: DiscountValues) => {
-        try {
+    const createDiscount = useToastErrorHandler(async (values: DiscountValues) => {
             if (values.applyToCollection && account?.collection.id && values.rule.conditions && values.rule.conditions.length !== 0) {
                 values.rule.conditions[0].products = undefined
                 values.rule.conditions[0].product_collections = [account?.collection.id]
@@ -34,10 +34,7 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
             toast.success(`Promo code added`, toastOptions);
             onComplete()
             onClose()
-        } catch (e: any) {
-            toast.warning(e.data.message, toastOptions)
-        }
-    }
+    }, "Promo code added")
     if (!account) return <></>
     return <DiscountFormFields mode={FormModes.CREATE} onClose={onClose} onSubmit={createDiscount} initialValues={
         {
