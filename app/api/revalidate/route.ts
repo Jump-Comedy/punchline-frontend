@@ -2,9 +2,13 @@ import { revalidateTag, revalidatePath } from 'next/cache';
 import {NextResponse} from "next/server";
 
 export async function POST(req: any) {
-    let {paths, token} = req.body
-    console.log("in revalidate ", req.body, )
-    console.log("tok ", process.env.ISR_REVALIDATE_TOKEN)
+    const body = req.json()
+    console.log("body is ", body)
+    let {paths, token} = body
+    console.log("paths ", paths)
+    console.log("token ", token)
+    console.log("in revalidate ")
+    console.log("tokenv ", process.env.ISR_REVALIDATE_TOKEN)
     if (token !== process.env.ISR_REVALIDATE_TOKEN) {
      //   return NextResponse.json({ message: 'Invalid token' });
     }
