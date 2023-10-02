@@ -52,7 +52,7 @@ async function getIpToLocation(): Promise<LocationResult> {
 
 async function initializeLocation() {
     let locationData: LocationResult
-    let locationDataString = null; // localStorage.getItem("location") TODO: Disable location caching
+    let locationDataString = localStorage.getItem("location")
     if (!locationDataString) {
         locationData = await getIpToLocation()
         if (locationData) {
