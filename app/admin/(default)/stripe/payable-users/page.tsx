@@ -1,23 +1,22 @@
+"use client"
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../_app";
-import {useCreateTransferMutation, useGetAllAccountsQuery} from "../../../store/apiSlice";
-import {TextInput} from "../../../components/forms/text-input";
+import {useEffect, useState} from "react";
+import {useCreateTransferMutation, useGetAllAccountsQuery} from "../../../../../store/apiSlice";
+import {TextInput} from "../../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import {toast, ToastContainer} from 'react-toastify';
-import {toastOptions} from "../../../utils/toast-options";
-import {PaymentTabs} from "../../../components/payment-tabs";
-import {SelectInput} from "../../../components/forms/select-input";
+import {toastOptions} from "../../../../../utils/toast-options";
+import {PaymentTabs} from "../../../../../components/payment-tabs";
+import {SelectInput} from "../../../../../components/forms/select-input";
 import accountsToPaymentAccountOptions, {
     PaymentAccountOption
-} from "../../../utils/accounts-to-payment-account-options";
+} from "../../../../../utils/accounts-to-payment-account-options";
 
 type PayPeopleValues = {
     paymentDestinationId: string
     amount: number
 }
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     const [createTransfer] = useCreateTransferMutation()
     const [paymentAccountOptions, setPaymentAccountOptions] = useState<PaymentAccountOption[]>([])
     const {data: accounts} = useGetAllAccountsQuery()
@@ -65,14 +64,4 @@ const Page: NextPageWithLayout = () => {
         </Form>}</Formik>
         <ToastContainer/>
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Pay People"}>
-            {page}
-        </AdminLayout>
-    )
 }

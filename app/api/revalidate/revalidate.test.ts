@@ -1,4 +1,4 @@
-import revalidatePaths from "./revalidate";
+import revalidatePaths from "./route";
 const sinon = require("sinon");
 const expect = require('chai').expect
 const token = "myToken"

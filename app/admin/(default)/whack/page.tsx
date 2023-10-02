@@ -1,23 +1,21 @@
+"use client"
 import {
     useDeleteSpoofedUserMutation,
     useGetAdminUsersQuery,
     useResetConnectedAccountMutation,
     useSpoofUserMutation
-} from "../../../store/apiSlice";
+} from "../../../../store/apiSlice";
 import {User} from "@medusajs/medusa";
 import Link from "next/link";
-import {useRouter} from "next/router";
-import {ReactElement} from "react";
-import AdminLayout from "../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../_app";
-import {addError, addSuccess} from "../../../store/messages-slice";
-import {useAppDispatch} from "../../../store/store";
+import {useRouter} from "next/navigation";
+import {addError, addSuccess} from "../../../../store/messages-slice";
+import {useAppDispatch} from "../../../../store/store";
 import Head from "next/head";
 import * as React from "react";
 import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../../../utils/toast-options";
+import {toastOptions} from "../../../../utils/toast-options";
 
-const Page: NextPageWithLayout = () => {
+export default function Page() {
     const router = useRouter()
     const {
         data: users = [],
@@ -93,14 +91,4 @@ const Page: NextPageWithLayout = () => {
             </tr>)}
             </tbody>
         </table>}</>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"Admin User List"}>
-            {page}
-        </AdminLayout>
-    )
 }

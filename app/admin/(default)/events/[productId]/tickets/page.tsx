@@ -5,11 +5,9 @@ import {
     useLazyGetTicketsForVariantQuery
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
-import {ReactElement, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {Ticket} from "../../../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
-import AdminLayout from "../../../../../../components/layout/admin-layout";
-import {NextPageWithLayout} from "../../../../../../pages/_app";
 import Head from "next/head";
 import Link from "next/link";
 import {SelectInput} from "../../../../../../components/forms/select-input";
@@ -37,7 +35,7 @@ function getSummaryInfo(obj: any) {
     }
 }
 
-const Page: NextPageWithLayout = ({params}: any) => {
+export default function Page({params}: any) {
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [variant, setVariant] = useState<ProductVariant>()
     const [getTicketsForVariant] = useLazyGetTicketsForVariantQuery()
@@ -137,14 +135,4 @@ const Page: NextPageWithLayout = ({params}: any) => {
 
 
     </>
-}
-
-export default Page
-
-Page.getLayout = function getLayout(page: ReactElement) {
-    return (
-        <AdminLayout pageName={"View Tickets"}>
-            {page}
-        </AdminLayout>
-    )
 }

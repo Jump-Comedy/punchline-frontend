@@ -67,12 +67,10 @@ const nav: NavItem[] = [
     { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL, Privileges.SCANNER]},
     { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN]},
-    { name: 'Old Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Categories', href: '/admin/product-categories', icon: FaUsers, current: false, roles: [ROLE_ADMIN]},
     { name: 'Cities', href: '/admin/cities', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
     { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Users', href: '/admin/users', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Users', href: '/admin/whack', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
 
 ]
 

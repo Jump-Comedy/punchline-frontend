@@ -1,8 +1,9 @@
-import {useRouter} from "next/router";
+"use client"
+import {useRouter} from "next/navigation";
 import Head from "next/head";
 import * as React from "react";
 
-export default function NotLoggedIn() {
+export default function Page() {
     const router = useRouter()
     const navigateToAdminLogin = () => {
         router.push(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin`)

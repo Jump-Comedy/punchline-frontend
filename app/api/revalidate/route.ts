@@ -1,6 +1,6 @@
 import { revalidateTag, revalidatePath } from 'next/cache';
 
-const handler = async (req: any, res: any) => {
+export async function POST(req: any, res: any) {
     let {paths, token} = req.body
     console.log("in revalidaet")
     if (token !== process.env.ISR_REVALIDATE_TOKEN) {
@@ -33,5 +33,3 @@ const handler = async (req: any, res: any) => {
     }
     return res.json({ revalidated: atLeastOneRevalidated });
 }
-
-export default handler

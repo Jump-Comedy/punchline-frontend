@@ -2,6 +2,7 @@ import {Cart, LineItem, Order} from "@medusajs/medusa";
 import {Product} from "../models/models";
 
 export function sendGaEvent(eventName: string, rest: {}) {
+    // @ts-ignore
     window.dataLayer.push({
         event: eventName,
         ...rest,
