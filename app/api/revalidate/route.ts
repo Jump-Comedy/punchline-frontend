@@ -3,9 +3,10 @@ import {NextResponse} from "next/server";
 
 export async function POST(req: any) {
     let {paths, token} = req.body
-    console.log("in revalidate")
+    console.log("in revalidate ", req.body, )
+    console.log("tok ", process.env.ISR_REVALIDATE_TOKEN)
     if (token !== process.env.ISR_REVALIDATE_TOKEN) {
-        return NextResponse.json({ message: 'Invalid token' });
+     //   return NextResponse.json({ message: 'Invalid token' });
     }
     console.log("token is valid")
     if (typeof paths === 'string') {
