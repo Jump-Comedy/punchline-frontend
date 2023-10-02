@@ -545,7 +545,7 @@ export type DiscountEmailAction = {
     created_at: Date
 }
 
-export type AccountPrivilege = {
+export type AccountPrivilegesBare = {
     accountId: string
     privileges: string[]
 }

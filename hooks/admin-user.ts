@@ -6,7 +6,7 @@ import {useLazyGetAdminUserQuery} from "../store/apiSlice";
 import {useAppDispatch} from "../store/store";
 import {useRouter} from "next/navigation";
 import {User} from "@medusajs/medusa";
-import {AccountPrivilege, AuthError} from "../models/models";
+import {AccountPrivilegesBare, AuthError} from "../models/models";
 import {selectAccount} from "../store/account-slice";
 import _ from "lodash";
 
@@ -36,7 +36,7 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
     const [picture, setPicture] = useState<string | undefined>()
     const [email, setEmail] = useState<string>()
     const [roles, setRoles] = useState<string[]>([])
-    const [accountPrivileges, setAccountPrivileges] = useState<AccountPrivilege[]>([])
+    const [accountPrivileges, setAccountPrivileges] = useState<AccountPrivilegesBare[]>([])
     const [getAdminUser] = useLazyGetAdminUserQuery()
     const dispatch = useAppDispatch();
     const router = useRouter()
