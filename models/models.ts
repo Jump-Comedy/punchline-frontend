@@ -544,3 +544,8 @@ export type DiscountEmailAction = {
     enabled: boolean
     created_at: Date
 }
+
+export type AccountPrivilege = {
+    accountId: string
+    privileges: string[]
+}

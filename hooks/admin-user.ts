@@ -6,7 +6,9 @@ import {useLazyGetAdminUserQuery} from "../store/apiSlice";
 import {useAppDispatch} from "../store/store";
 import {useRouter} from "next/navigation";
 import {User} from "@medusajs/medusa";
-import {AuthError} from "../models/models";
+import {AccountPrivilege, AuthError} from "../models/models";
+import {selectAccount} from "../store/account-slice";
+import _ from "lodash";
 
 
 export const ROLE_ADMIN = "admin"
@@ -21,6 +23,12 @@ export function isAdminUser(obj: User | AuthError | undefined): obj is User {
 type UseAdminUserProps = {
     redirectIfLoggedOut: boolean
 }
+
+export enum Privileges {
+    FULL = "full",
+    SCANNER = "scanner",
+}
+
 export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirectIfLoggedOut: true}) {
     const adminUser = useSelector(selectAdmin)
     const [loggedIn, setLoggedIn] = useState(false)
@@ -28,10 +36,11 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
     const [picture, setPicture] = useState<string | undefined>()
     const [email, setEmail] = useState<string>()
     const [roles, setRoles] = useState<string[]>([])
-    const [permissions, setPermissions] = useState<string[]>([])
+    const [accountPrivileges, setAccountPrivileges] = useState<AccountPrivilege[]>([])
     const [getAdminUser] = useLazyGetAdminUserQuery()
     const dispatch = useAppDispatch();
     const router = useRouter()
+    const account = useSelector(selectAccount)
 
     useEffect(() => {
         const load = async () => {
@@ -66,10 +75,9 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
             setRoles(profile[rolesNamespace])
         }
 
-        const permissionsNamespace = "permissions"
         const access = adminUser.metadata?.access as any
-        if (access && access[permissionsNamespace]) {
-            setPermissions(access[permissionsNamespace])
+        if (access?.accountPrivileges) {
+            setAccountPrivileges(access.accountPrivileges)
         }
 
         setPicture(picture)
@@ -84,14 +92,12 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         }
     }
 
-    const hasPermission = (permission: string | string[] | undefined) => {
-        if (!permission) return false
-        if (Array.isArray(permission)) {
-            return permission.some(p => permissions.includes(p))
-        } else {
-            return permissions.includes(permission)
-        }
+    const hasPrivilege = (requiredPrivileges?: string[]) => {
+        if (!requiredPrivileges) return false
+        const privileges = accountPrivileges.filter(ap => ap.accountId === account?.id).flatMap(ap => ap.privileges).flat()
+        const hasFull = privileges.some(p => p === 'full')
+        return hasFull || _.intersection(privileges, requiredPrivileges).length !== 0
     }
 
-    return {loggedIn, apiToken, email, picture, hasRole, hasPermission}
+    return {loggedIn, apiToken, email, picture, hasRole, hasPrivilege}
 }

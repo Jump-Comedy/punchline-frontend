@@ -2,13 +2,13 @@
 
 import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Menu, Transition} from '@headlessui/react'
-import {BellIcon, CalendarIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/outline'
+import {CalendarIcon, MenuAlt2Icon, XIcon,} from '@heroicons/react/outline'
 import Messages from "../messages";
 import Link from "next/link";
 import {useLogoutAdminUserMutation} from "../../store/apiSlice";
 import {usePathname, useRouter} from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
-import {ROLE_ADMIN, ROLE_CLUB_MANAGER, ROLE_COMIC, ROLE_ORGANIZER, useAdminUser} from "../../hooks/admin-user";
+import {Privileges, ROLE_ADMIN, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 import {CurrencyDollarIcon} from "@heroicons/react/solid";
 import Head from "next/head";
@@ -31,8 +31,9 @@ import {
 import {PageName} from "../page-name";
 import FeedbackForm from "../feedback-form";
 import {useAppDispatch} from "../../store/store";
-import {initializeAccounts} from "../../store/account-slice";
+import {initializeAccounts, selectAccount} from "../../store/account-slice";
 import AccountSelector from "../account-selector";
+import {useSelector} from "react-redux";
 
 type NavItem = {
     name: string
@@ -40,7 +41,7 @@ type NavItem = {
     icon: any
     current: boolean
     roles?: string[]
-    permissions?: string[]
+    privileges?: string[]
     classNames?: string
 }
 
@@ -50,24 +51,24 @@ type AdminLayoutProps = {
 }
 
 const nav: NavItem[] = [
-    { name: 'Create Event', href: '/admin/events/create', classNames: 'bg-red-800 hover:bg-red-900', icon: FaRegCalendarPlus, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Collections', href: '/admin/collections', icon: FaTh, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN] },
-    { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Gift Cards', href: '/admin/gift-cards', icon: FaGift, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Gig Sheets', href: '/admin/gig-sheets', icon: FaEnvelopeSquare, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Reviews', href: '/admin/reviews', icon: FaStar, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_COMIC, ROLE_ADMIN] },
-    { name: 'Contests', href: '/admin/contests/', icon: FaGamepad, current: false, roles: [ROLE_ADMIN, ROLE_COMIC] },
-    { name: 'Seating Charts', href: '/admin/seating-charts/', icon: FaChair, current: false, roles: [ROLE_ADMIN, ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_COMIC, ROLE_ADMIN, ROLE_ORGANIZER, ROLE_CLUB_MANAGER] },
-    { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_COMIC, ROLE_ORGANIZER, ROLE_CLUB_MANAGER, ROLE_ADMIN]},
-    { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Create Event', href: '/admin/events/create', classNames: 'bg-red-800 hover:bg-red-900', icon: FaRegCalendarPlus, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
+    { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
+    { name: 'Collections', href: '/admin/collections', icon: FaTh, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
+    { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
+    { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Gift Cards', href: '/admin/gift-cards', icon: FaGift, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Gig Sheets', href: '/admin/gig-sheets', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Reviews', href: '/admin/reviews', icon: FaStar, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Contests', href: '/admin/contests/', icon: FaGamepad, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Seating Charts', href: '/admin/seating-charts/', icon: FaChair, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Abandoned Carts', href: '/admin/carts/abandoned', icon: FaShoppingCart, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Scan Tickets', href: '/admin/scan', icon: FaQrcode, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL, Privileges.SCANNER]},
+    { name: 'Accounts', href: '/admin/accounts/', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN]},
     { name: 'Old Accounts', href: '/admin/accounts/', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
-    { name: 'Categories', href: '/admin/product-categories', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
+    { name: 'Categories', href: '/admin/product-categories', icon: FaUsers, current: false, roles: [ROLE_ADMIN]},
     { name: 'Cities', href: '/admin/cities', icon: FaUsers, current: false, roles: [ROLE_ADMIN] },
     { name: 'Comics', href: '/admin/participants', icon: FaMicrophone, current: false, roles: [ROLE_ADMIN] },
     { name: 'Manage Venues', href: '/admin/venues', icon: FaStore, current: false, roles: [ROLE_ADMIN] },
@@ -79,15 +80,21 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
     const [navigation, setNavigation] = useState<NavItem[]>([])
-    const {loggedIn, hasRole, hasPermission} = useAdminUser()
+    const {loggedIn, hasRole, hasPrivilege} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
     const pathname = usePathname() as string
     const dispatch = useAppDispatch()
+    const account = useSelector(selectAccount)
 
     useEffect(() => {
         if (!loggedIn) return;
+        dispatch(initializeAccounts())
+    }, [loggedIn])
+
+    useEffect(() => {
+        if (!account) return
         setNavigation(() => {
-            const filteredNav = nav.filter(item => hasRole(item.roles) || hasPermission(item.permissions))
+            const filteredNav = nav.filter(item => hasRole(item.roles) || hasPrivilege(item.privileges))
             const withActiveSelected = filteredNav.map(fn =>  {
                 if (pathname === '/admin/events/create') {
                     return fn
@@ -100,8 +107,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
             return withActiveSelected
 
         })
-        dispatch(initializeAccounts())
-    }, [loggedIn])
+    }, [account])
 
     const logout = async () => {
         await logoutAdminUser()
@@ -173,7 +179,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                 </div>
                                 <div className="mt-5 flex-1 h-0 overflow-y-auto">
                                     <nav className="px-2 space-y-1">
-                                        {navigation.map((item) => (
+                                        {account && navigation.map((item) => (
                                             <Link
                                                 key={item.name}
                                                 href={item.href}
@@ -216,7 +222,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                         </div>
                         <div className="flex-1 flex flex-col overflow-y-auto">
                             <nav className="flex-1 px-2 py-4 space-y-1">
-                                {navigation.map((item) => (
+                                {account && navigation.map((item) => (
                                     <a
                                         key={item.name}
                                         href={item.href}
