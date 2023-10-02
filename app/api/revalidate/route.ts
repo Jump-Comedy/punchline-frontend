@@ -2,7 +2,7 @@ import { revalidateTag, revalidatePath } from 'next/cache';
 import {NextResponse} from "next/server";
 
 export async function POST(req: any) {
-    const body = req.json()
+    const body = await req.json()
     console.log("body is ", body)
     let {paths, token} = body
     console.log("paths ", paths)
