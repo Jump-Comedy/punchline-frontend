@@ -150,7 +150,7 @@ const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> =>  
     if (locationDataString) {
         locationData = JSON.parse(locationDataString)
     }
-    const regionString = localStorage.getItem("region")
+    const regionString = null; // TODO: disable region caching localStorage.getItem("region")
     let region: Region | undefined
     if (regionString) {
         region = JSON.parse(regionString)
