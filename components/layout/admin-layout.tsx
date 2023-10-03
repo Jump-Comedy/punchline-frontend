@@ -288,6 +288,19 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                                     </Link>
                                                 )}
                                             </Menu.Item>
+                                            <Menu.Item key="acccountUsers">
+                                                {({ active }) => (
+                                                    <Link
+                                                        href="/admin/accounts/users"
+                                                        className={classNames(
+                                                            active ? 'bg-gray-100' : '',
+                                                            'block px-4 py-2 text-sm text-gray-700'
+                                                        )}
+                                                    >
+                                                        Users
+                                                    </Link>
+                                                )}
+                                            </Menu.Item>
                                                 <Menu.Item key="logout">
                                                     {({ active }) => (
                                                         <a
