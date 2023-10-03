@@ -78,7 +78,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const router = useRouter()
     const [navigation, setNavigation] = useState<NavItem[]>([])
-    const {loggedIn, hasRole, hasPrivilege} = useAdminUser()
+    const {loggedIn, hasRole, hasPrivilege, hasFullPrivilege} = useAdminUser()
     const [logoutAdminUser] = useLogoutAdminUserMutation()
     const pathname = usePathname() as string
     const dispatch = useAppDispatch()
@@ -288,7 +288,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                                     </Link>
                                                 )}
                                             </Menu.Item>
-                                            <Menu.Item key="acccountUsers">
+                                            {hasFullPrivilege() && <Menu.Item key="acccountUsers">
                                                 {({ active }) => (
                                                     <Link
                                                         href="/admin/accounts/users"
@@ -300,7 +300,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                                         Users
                                                     </Link>
                                                 )}
-                                            </Menu.Item>
+                                            </Menu.Item>}
                                                 <Menu.Item key="logout">
                                                     {({ active }) => (
                                                         <a

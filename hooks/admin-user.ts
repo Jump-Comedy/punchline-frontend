@@ -92,6 +92,11 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         }
     }
 
+    const hasFullPrivilege = () => {
+        const privileges = accountPrivileges.filter(ap => ap.accountId === account?.id).flatMap(ap => ap.privileges).flat()
+        return privileges.some(p => p === 'full')
+    }
+
     const hasPrivilege = (requiredPrivileges?: string[]) => {
         if (!requiredPrivileges) return false
         const privileges = accountPrivileges.filter(ap => ap.accountId === account?.id).flatMap(ap => ap.privileges).flat()
@@ -99,5 +104,5 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         return hasFull || _.intersection(privileges, requiredPrivileges).length !== 0
     }
 
-    return {loggedIn, apiToken, email, picture, hasRole, hasPrivilege}
+    return {loggedIn, apiToken, email, picture, hasRole, hasPrivilege, hasFullPrivilege}
 }
