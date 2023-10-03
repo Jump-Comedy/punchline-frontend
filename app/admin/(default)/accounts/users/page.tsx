@@ -91,7 +91,7 @@ export default function Page() {
                                 email: accountPrivilege.user.email, // display only
                                 privilegeId: accountPrivilege.id,
                                 permissionId: accountPrivilege.permission.id } }
-            submitButtonText="Add Access" mode={FormModes.UPDATE} />}
+            submitButtonText="Update Access" mode={FormModes.UPDATE} />}
 
     </div>
 }
