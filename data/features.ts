@@ -56,6 +56,10 @@ export default [
         description: "Partnering with someone and want to promote their content on your event pages, or just want to run custom ads? Do it easily with the Cards feature."
     },
     {
+        title: "Manage Access for Users",
+        description: "Give a user limited access to your account, e.g., to only scan tickets for an event without them seeing your order and sales data."
+    },
+    {
         title: 'Calendar Invites',
         description: 'Send automatic calendar invites to people who purchased tickets with event details right in the calendar event.'
     },
