@@ -562,4 +562,5 @@ export type AccountPrivilege = {
     user: User
     account: Account
     permission: Permission
+    updated_at: Date
 }

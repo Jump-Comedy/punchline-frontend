@@ -17,6 +17,7 @@ import {
     useUpdateAccountPrivilegeMutation
 } from "../../../../../store/apiSlice";
 import {ToastContainer} from "react-toastify";
+import {formatDate} from "../../../../../utils/date";
 
 export default function Page() {
     const {accountPrivileges, refetch} = useAccountPrivileges()
@@ -58,6 +59,7 @@ export default function Page() {
                     <tr>
                         <TableColumn heading={true}>Name</TableColumn>
                         <TableColumn heading={true}>Role</TableColumn>
+                        <TableColumn heading={true}>Updated</TableColumn>
                         <TableColumn heading={true}>Delete</TableColumn>
                     </tr>
                 </thead>
@@ -65,6 +67,7 @@ export default function Page() {
             {accountPrivileges?.map(ap => <tr key={ap.id}>
                 <TableColumn><button className={"btn-link"} onClick={() => setAccountPrivilege(ap)}>{ap.user.email}</button></TableColumn>
                 <TableColumn>{ap.permission.name}</TableColumn>
+                <TableColumn>{formatDate(ap.updated_at)}</TableColumn>
                 <TableColumn>
                     <button onClick={() => deleteHandler(ap.id)} className={"btn btn-error btn-sm"}>Remove</button>
                 </TableColumn>
