@@ -549,3 +549,17 @@ export type AccountPrivilegesBare = {
     accountId: string
     privileges: string[]
 }
+
+export type Permission = {
+    id: string
+    name: string
+    description: string
+    identifier: string
+}
+
+export type AccountPrivilege = {
+    id: string
+    user: User
+    account: Account
+    permission: Permission
+}

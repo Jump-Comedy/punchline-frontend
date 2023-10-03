@@ -3,9 +3,9 @@ import {createApi} from '@reduxjs/toolkit/query/react'
 import {
     Account,
     AccountLink,
+    AccountPrivilege,
     AuthError,
     Campaign,
-    PosStatus,
     City,
     ContentBlock,
     Contest,
@@ -15,6 +15,7 @@ import {
     Currency,
     Customer,
     CustomImage,
+    DiscountEmailAction,
     DraftOrderInvite,
     EmailContent,
     Feedback,
@@ -27,7 +28,9 @@ import {
     ParticipantUser,
     PaymentAccount,
     PaymentDestination,
+    Permission,
     PosLocation,
+    PosStatus,
     Product,
     ProductCategory,
     ProductPaymentInfo,
@@ -43,8 +46,7 @@ import {
     User,
     Venue,
     VenueArrangement,
-    VenueNotificationSubscription,
-    DiscountEmailAction
+    VenueNotificationSubscription
 } from "../models/models";
 import {
     BatchJob,
@@ -82,6 +84,7 @@ import {BlockSeatsValues, SeatPricesValues} from "../components/variant-seating-
 import {GiftCardValues} from "../components/gift-card-form-fields";
 import {additionalStoreProductsRelations} from "../utils/get-products-by-region";
 import {DiscountEmailActionValues} from "../components/discount-email-action-form-fields";
+import {AccountPrivilegeValues} from "../components/account-privilege-form-fields";
 
 
 // Define our single API slice object
@@ -1097,12 +1100,47 @@ export const apiSlice = createApi({
                 method: "DELETE",
             })
         }),
+        getAccountPrivileges: builder.query<AccountPrivilege[], string>({
+            query: (accountId) => ( {url: `/admin/c/accounts/${accountId}/privileges`}),
+            transformResponse: (response: {data: AccountPrivilege[]}) => response.data,
+        }),
+        getPermissions: builder.query<Permission[], void>({
+            query: (accountId) => ( {url: `/admin/c/permissions`}),
+            transformResponse: (response: {data: Permission[]}) => response.data,
+        }),
+        deleteAccountPrivilege: builder.mutation<void, string>({
+            query: (id) => ({
+                url: `/admin/c/privileges/${id}`,
+                method: "DELETE",
+            })
+        }),
+        updateAccountPrivilege: builder.mutation<AccountPrivilege, AccountPrivilegeValues>({
+            query: (payload) => ({
+                url: `/admin/c/privileges/${payload.privilegeId}`,
+                method: "PUT",
+                body: {permissionId: payload.permissionId}
+            }),
+            transformResponse: (response: { data: AccountPrivilege } ) => (response.data),
+        }),
+        addAccountPrivilege: builder.mutation<AccountPrivilege, AccountPrivilegeValues>({
+            query: (payload) => ({
+                url: `/admin/c/privileges`,
+                method: "POST",
+                body: {email: payload.email, accountId: payload.accountId, permissionId: payload.permissionId}
+            }),
+            transformResponse: (response: { data: AccountPrivilege } ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateAccountPrivilegeMutation,
+    useAddAccountPrivilegeMutation,
+    useDeleteAccountPrivilegeMutation,
+    useGetPermissionsQuery,
+    useLazyGetAccountPrivilegesQuery,
     useDeleteDiscountCodeEmailActionMutation,
     useSaveDiscountCodeEmailActionMutation,
     useCreateDiscountCodeEmailActionMutation,
