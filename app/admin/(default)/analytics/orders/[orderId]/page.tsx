@@ -1,33 +1,24 @@
 "use client"
 import {useEffect, useState} from 'react'
-import {useLazyGetOrderDetailQuery} from "../../../../../../store/apiSlice";
-import {Order} from "@medusajs/medusa";
+import {useGetOrderDetailQuery} from "../../../../../../store/apiSlice";
 import Head from "next/head";
 import {ViewOrder} from "../../../../../../components/view-order";
 import Link from 'next/link';
-import {isOrder} from "../../../../../../guards/isOrder";
 import {PageName} from "../../../../../../components/page-name";
 
 
 export default function Page({params}: any) {
 
-    const [getOrder] = useLazyGetOrderDetailQuery()
-    const [order, setOrder] = useState<Order | undefined>();
+    const {data: order} = useGetOrderDetailQuery(params.orderId)
     const [isRefundable, setIsRefundable] = useState(false)
 
     useEffect(() => {
-        const load = async () => {
-            const orderByCardIdResult = await getOrder(params.orderId)
-            if (isOrder(orderByCardIdResult.data)) {
-                setOrder(orderByCardIdResult.data)
-                setIsRefundable(
-                    !orderByCardIdResult.data.items.some(i => i.fulfilled_quantity === null)
-                )
-            }
-        }
-        load()
-    }, [getOrder, params.orderId])
-    if (order === undefined) return <></>;
+        if (!order) return
+        setIsRefundable(
+            !order.items.some(i => i.fulfilled_quantity === null)
+        )
+    }, [order, params.orderId])
+    if (!order) return <></>;
     return <>
         <Head>
             <title>Order #{order.id}</title>
