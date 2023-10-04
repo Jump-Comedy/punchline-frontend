@@ -1,5 +1,3 @@
-import TableWrapper from "./tables/table-wrapper";
-import TableColumn from "./tables/table-column";
 import {toShowtime} from "../utils/date";
 import {formatAmount} from "../utils/price";
 import EmptyListState from "./empty-list-state";
@@ -7,7 +5,7 @@ import {FaCircleMinus, FaCirclePlus} from "react-icons/fa6";
 import {FaCheckCircle} from "react-icons/fa";
 
 export default function SalesSummary({items}: any) {
-    return <>{items.length !== 0 ? <div className={"flex flex-col sm:flex-row gap-4"}>
+    return <>{items.length !== 0 ? <div className={"flex flex-col sm:flex-row flex-wrap gap-4"}>
             {items.map((item: any) => <div className={"flex bordered border-2 rounded-xl p-4 max-w-sm flex-col"} key={item.id}>
                 <div className={"flex flex-col mb-2"}>
                     <div className={"text-lg font-bold"}>{item.productTitle}</div>
