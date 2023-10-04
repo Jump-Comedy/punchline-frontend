@@ -33,7 +33,7 @@ export default function Page() {
             thumbnail: 'https://i.imgur.com/Z4mnGwR.png',
             status: "draft",
             accountId: '',
-            productCategoryId: '',
+            productCategoryId: [],
             participantName: '',
             participantEmail: '',
             handle: null,
@@ -60,7 +60,7 @@ export default function Page() {
         if (productCategories.length === 0 || !initialValues) {
             return;
         }
-        initialValues.productCategoryId = productCategories[0].id
+        initialValues.productCategoryId = productCategories.map(p => p.id)
 
     }, [productCategories, initialValues])
 
