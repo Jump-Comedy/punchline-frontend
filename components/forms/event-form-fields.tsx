@@ -180,7 +180,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     {productCategories && productCategories.length > 1 &&
                         <div>
                             <div className={"text-sm"}>Categories</div>
-                            {productCategories.map(pc => <CheckboxInput defaultChecked={
+                            {productCategories.map(pc => <CheckboxInput key={pc.id} defaultChecked={
                                 props.initialValues.productCategoryId.includes(pc.id)
                             } label={pc.name} name="productCategoryId" value={pc.id}/>)}
                         </div>
