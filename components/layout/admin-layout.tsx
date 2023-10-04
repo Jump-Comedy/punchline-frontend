@@ -275,7 +275,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                         leaveTo="transform opacity-0 scale-95"
                                     >
                                         <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
-                                            <Menu.Item key="accountSettings">
+                                            {hasFullPrivilege() && <Menu.Item key="accountSettings">
                                                 {({ active }) => (
                                                     <Link
                                                         href="/admin/accounts/settings"
@@ -287,7 +287,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                                         Settings
                                                     </Link>
                                                 )}
-                                            </Menu.Item>
+                                            </Menu.Item>}
                                             {hasFullPrivilege() && <Menu.Item key="acccountUsers">
                                                 {({ active }) => (
                                                     <Link
