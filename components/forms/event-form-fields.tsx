@@ -24,6 +24,7 @@ import SingleImageUpload from "./single-image-upload";
 import EventPreviewLinks from "../event-preview-links";
 import CurrencyField from "./currency-field";
 import Link from "next/link";
+import {CheckboxInput} from "./checkbox-input";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -54,7 +55,7 @@ export type EventValues = {
     shows: Show[]
     thumbnail: any;
     status: string
-    productCategoryId: string
+    productCategoryId: string[]
     accountId: string
     participantName: string
     participantEmail: string
@@ -176,10 +177,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                    }
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
 
-                    {productCategories && productCategories.length > 1 &&  <SelectInput label="Select a Collection"
-                                                                                        name="productCategoryId" optionDisplayField="name"
-                                                                                        optionValueField="id" defaultDisplay="Choose a Category"
-                                                                                        options={productCategories}/>
+                    {productCategories && productCategories.length > 1 &&
+                        <div>
+                            <div className={"text-sm"}>Categories</div>
+                            {productCategories.map(pc => <CheckboxInput defaultChecked={
+                                props.initialValues.productCategoryId.includes(pc.id)
+                            } label={pc.name} name="productCategoryId" value={pc.id}/>)}
+                        </div>
                     }
                     <div>
                         <div className={"block text-sm font-medium text-gray-700"}>Venue</div>
