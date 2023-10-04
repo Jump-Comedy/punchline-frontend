@@ -17,8 +17,8 @@ export default function PriceListFields({submitButtonText, onSubmit, initialValu
     return <Formik initialValues={ {
         ...initialValues,
         prices:  initialValues.prices ? initialValues.prices.map(p => ({...p, amount: divideBy100(p.amount)})) : [],
-        starts_at: initialValues.starts_at ? new Date(initialValues.starts_at) : new Date(),
-        ends_at: initialValues.ends_at ? new Date(initialValues.ends_at) : new Date(),
+        starts_at: initialValues.starts_at ? new Date(initialValues.starts_at) : undefined,
+        ends_at: initialValues.ends_at ? new Date(initialValues.ends_at) : undefined,
     } as PriceList } onSubmit={onSubmit}
     >{formProps => <Form>
         <div className={"flex flex-col gap-y-4"}>
