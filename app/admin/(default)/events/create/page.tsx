@@ -60,7 +60,7 @@ export default function Page() {
         if (productCategories.length === 0 || !initialValues) {
             return;
         }
-        initialValues.productCategoryId = productCategories.map(p => p.id)
+        initialValues.productCategoryId = [productCategories[0].id]
 
     }, [productCategories, initialValues])
 
