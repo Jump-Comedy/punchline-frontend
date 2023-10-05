@@ -21,14 +21,14 @@ type EventListProps = {
 export function EventList({productsByRegion, showPast = false, id, name}: EventListProps) {
     const products = useRegionalProducts(productsByRegion)
 
-    return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+    return <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
         {products && products.length !== 0 && products.map((product, index) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName name={product.venueArrangement.venue.city.name}/>
                 <div className="bg-gray-200">
                     <Image
-                        priority={index < 10}
+                        priority={index < 12}
                         src={product.thumbnail as string}
                         alt={product.title}
                         width={500}
