@@ -28,6 +28,7 @@ import {useSelector} from "react-redux";
 import {formatDate} from "../../../../utils/date";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
+import {scrollToTop} from "../../../../utils/scroll-to-top";
 
 
 function getCampaignLink(productId: string, campaignId: string, status: string) {
@@ -51,6 +52,10 @@ export default function Page() {
     const [product, setProduct] = useState<Product>()
     const [showCampaignsModal, setShowCampaignsModal] = useState(false)
     const router = useRouter()
+
+    useEffect(()=>{
+        scrollToTop()
+    }, [products])
 
     const loadItems = useCallback(async (input: PaginationInput) => {
         if (!account) return
