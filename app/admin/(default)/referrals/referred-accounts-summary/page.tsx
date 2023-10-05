@@ -27,7 +27,7 @@ export default function Page() {
                         {rat.account.name}
                     </TableColumn>
                     <TableColumn>
-                        {rat.amounts.map(a => <div className={"badge"}>
+                        {rat.amounts.map(a => <div key={a.currency} className={"badge"}>
                             {formatAmount(a.currency, a.amount)}
                         </div>)}
                     </TableColumn>
