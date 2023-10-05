@@ -3,6 +3,8 @@ import {useReferredAccountSummary} from "../../../../../hooks/referred-accounts-
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {formatAmount} from "../../../../../utils/price";
+import {ReferralTabs} from "../../../../../components/referral-tabs";
+import {PageName} from "../../../../../components/page-name";
 
 export default function Page() {
     const {referredAccountTotals} = useReferredAccountSummary()
@@ -10,6 +12,8 @@ export default function Page() {
     if (!referredAccountTotals) return <></>
 
     return <div>
+        <ReferralTabs activeId={'summary'}/>
+        <PageName title={"Referred Accounts"}/>
         <TableWrapper>
             <thead>
                 <tr>

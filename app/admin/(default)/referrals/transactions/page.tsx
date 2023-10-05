@@ -11,6 +11,8 @@ import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {formatAmount} from "../../../../../utils/price";
 import Link from "next/link";
+import {ReferralTabs} from "../../../../../components/referral-tabs";
+import {PageName} from "../../../../../components/page-name";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -34,7 +36,8 @@ export default function Page() {
 
     if (!referralTransactions) return <div>Loading...</div>
     return <>
-
+        <ReferralTabs activeId={'transactions'}/>
+        <PageName title={"Transactions"}/>
         <TableWrapper>
             <thead className="bg-gray-50">
             <tr>
@@ -49,7 +52,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {referralTransactions?.map( t => <tr key={t.id}>
                 <TableColumn>{formatAmount(t.currency, t.payableAmount)}</TableColumn>
-                <TableColumn><Link className={"btn-link"} href={ '' }>View Order</Link></TableColumn>
+                <TableColumn><Link className={"btn-link"} href={ `/admin/analytics/orders/${t.lineItem.order_id}` }>View Order</Link></TableColumn>
             </tr>)}
 
             </tbody>

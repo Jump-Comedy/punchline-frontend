@@ -35,7 +35,10 @@ import {
     ProductCategory,
     ProductPaymentInfo,
     ProductSaleNotificationSubscription,
-    Province, ReferralAmount, ReferralTransaction, ReferredAccountTotal,
+    Province,
+    ReferralFeeAmounts,
+    ReferralTransaction,
+    ReferredAccountTotal,
     Review,
     SeatAllocation,
     SeatingChart,
@@ -1130,13 +1133,13 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: AccountPrivilege } ) => (response.data),
         }),
-        getPayableReferralFeeAmounts: builder.mutation<ReferralAmount[], string>({
+        getPayableReferralFeeAmounts: builder.mutation<ReferralFeeAmounts[], string>({
             query: (accountId) => ({
                 url: `/admin/c/referrals/payable-amounts`,
                 method: "POST",
                 body: {accountId}
             }),
-            transformResponse: (response: { data: ReferralAmount[] } ) => (response.data),
+            transformResponse: (response: { data: ReferralFeeAmounts[] } ) => (response.data),
         }),
         getReferralTransactions: builder.mutation<PaginatedList<ReferralTransaction>, PaginationInput & {accountId: string}>({
             query: (payload) => ({

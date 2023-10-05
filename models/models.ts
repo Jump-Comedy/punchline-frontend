@@ -586,3 +586,13 @@ export type ReferredAccountTotal = {
     account: Account
     amounts: Money[]
 }
+
+export enum PaymentTransactionStatus {
+    settled= "settled",
+    unsettled = "unsettled"
+}
+
+export type ReferralFeeAmounts = {
+    type: PaymentTransactionStatus
+    amounts: Money[]
+}

@@ -61,6 +61,7 @@ const nav: NavItem[] = [
     { name: 'Gift Cards', href: '/admin/gift-cards', icon: FaGift, current: false, roles: [ROLE_ADMIN], privileges: [] },
     { name: 'Gig Sheets', href: '/admin/gig-sheets', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Reviews', href: '/admin/reviews', icon: FaStar, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Referrals', href: '/admin/referrals/payable-amounts', icon: FaStar, current: false, roles: [ROLE_ADMIN], privileges: [] },
     { name: 'Comic Profile', href: '/admin/comic/profile', icon: FaAddressCard, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Contests', href: '/admin/contests/', icon: FaGamepad, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Seating Charts', href: '/admin/seating-charts/', icon: FaChair, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
