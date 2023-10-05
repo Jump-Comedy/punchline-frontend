@@ -564,3 +564,8 @@ export type AccountPrivilege = {
     permission: Permission
     updated_at: Date
 }
+
+export type ReferralAmount = {
+    currency: string
+    amount: number
+}
