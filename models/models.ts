@@ -1,5 +1,6 @@
 import {
     Customer as MedusaCustomer,
+    LineItem,
     Order,
     Product as MedusaProduct,
     ProductCollection,
@@ -568,4 +569,20 @@ export type AccountPrivilege = {
 export type ReferralAmount = {
     currency: string
     amount: number
+}
+
+export type ReferralTransaction = {
+    id: string
+    lineItem: LineItem
+    payableAmount: number
+    currency: string
+}
+export type Money = {
+    amount: number
+    currency: string
+}
+
+export type ReferredAccountTotal = {
+    account: Account
+    amounts: Money[]
 }

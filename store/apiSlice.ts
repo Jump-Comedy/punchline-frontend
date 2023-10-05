@@ -35,7 +35,7 @@ import {
     ProductCategory,
     ProductPaymentInfo,
     ProductSaleNotificationSubscription,
-    Province,
+    Province, ReferralAmount, ReferralTransaction, ReferredAccountTotal,
     Review,
     SeatAllocation,
     SeatingChart,
@@ -1130,12 +1130,39 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: AccountPrivilege } ) => (response.data),
         }),
+        getPayableReferralFeeAmounts: builder.mutation<ReferralAmount[], string>({
+            query: (accountId) => ({
+                url: `/admin/c/referrals/payable-amounts`,
+                method: "POST",
+                body: {accountId}
+            }),
+            transformResponse: (response: { data: ReferralAmount[] } ) => (response.data),
+        }),
+        getReferralTransactions: builder.mutation<PaginatedList<ReferralTransaction>, PaginationInput & {accountId: string}>({
+            query: (payload) => ({
+                url: `/admin/c/referrals/transactions`,
+                method: "POST",
+                body: payload
+            }),
+            transformResponse: (response: { data: PaginatedList<ReferralTransaction> } ) => (response.data),
+        }),
+        getReferredAccountsSummary: builder.mutation<ReferredAccountTotal[], string>({
+            query: (accountId) => ({
+                url: `/admin/c/referrals/referred-account-summary`,
+                method: "POST",
+                body: {accountId}
+            }),
+            transformResponse: (response: { data: ReferredAccountTotal[]} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetReferredAccountsSummaryMutation,
+    useGetReferralTransactionsMutation,
+    useGetPayableReferralFeeAmountsMutation,
     useUpdateAccountPrivilegeMutation,
     useAddAccountPrivilegeMutation,
     useDeleteAccountPrivilegeMutation,
