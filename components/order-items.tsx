@@ -1,6 +1,7 @@
 import {formatRegionAmount} from "../utils/price";
 import Image from "next/image";
 import {Order} from "@medusajs/medusa";
+import Link from "next/link";
 
 type OrderItemsProps = {
     order: Partial<Order>
@@ -20,7 +21,7 @@ export default function OrderItems({order}: OrderItemsProps) {
             <div className="flex-auto flex flex-col">
                 <div>
                     <h4 className="font-medium text-gray-900">
-                        <a href={item.variant.product.id}>{item.variant.product.title}</a>
+                        <Link href={`/e/${item.variant.product.handle}`}>{item.variant.product.title}</Link>
                     </h4>
                     <p className="mt-2 text-sm text-gray-600">{item.variant.product.description}</p>
                 </div>
