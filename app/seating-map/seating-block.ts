@@ -69,22 +69,24 @@ function addSeatEditOption(s: Seat, parent: any, onSeatEditHandler: any) {
 }
 
 function addSeatHoverLabels(s: Seat, parent: any) {
-    const radius = s.width * 1.2
+    const rectangleHeight = 20
+    const textToShow = s.rowLabel + s.seatLabel
     s.onpointerover = (e) => {
         if (seatMarker) parent.removeChild(seatMarker)
         seatMarker = new Container()
         const gr = new Graphics()
         gr.beginFill(0x000000)
-        gr.drawCircle(s.x, s.y - radius, radius)
+        gr.drawRect(s.x, s.y - rectangleHeight * 1.5, textToShow.length * 12, rectangleHeight)
         gr.endFill()
-        const text = new Label(s.rowLabel + s.seatLabel, {
+        const text = new Label(textToShow, {
             fontFamily: 'Arial',
-            fontSize: 14,
+            fontSize: 12,
             fill: 0xffffff,
             align: 'center',
         })
-        text.x = s.x - radius/2
-        text.y = s.y - radius * 1.4
+        text.x = s.x + 5
+        text.y = s.y - rectangleHeight*1.3
+
         gr.addChild(text)
         seatMarker.addChild(gr)
     parent.addChild(seatMarker)
