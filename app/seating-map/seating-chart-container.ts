@@ -28,6 +28,7 @@ export class SeatingChartContainer extends Container {
     manageSeats: boolean
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void
     onSeatEditHandler: (seat: Seat, cb: any) => void
+    onSeatingBlockEditHandler: (seatingBlock: SeatingBlock, cb: any) => void
 
     onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined
     constructor({
@@ -37,6 +38,7 @@ export class SeatingChartContainer extends Container {
                     showSeatingLabels = true,
                     selectable = false,
                     onSeatEditHandler = (s: Seat, cb: any) => "",
+                    onSeatingBlockEditHandler = (s: SeatingBlock, cb: any) => "",
                     showDeleteOptionOnObjects = false,
                     seatSelectionsRequired = 0,
                     onSeatingChartUpdate = (s: SeatNumberAndId[]) => {console.log("not implemented"); return undefined},
@@ -46,6 +48,7 @@ export class SeatingChartContainer extends Container {
 
 }: {
         onSeatEditHandler?: (seat: Seat, cb: any) => void,
+        onSeatingBlockEditHandler?:  (s: SeatingBlock, cb: any) => void,
         manageSeats?: boolean
         showSeatingLabels?: boolean
         seatPicking?: boolean
@@ -61,6 +64,7 @@ export class SeatingChartContainer extends Container {
     }) {
         super();
         this.onSeatEditHandler = onSeatEditHandler
+        this.onSeatingBlockEditHandler = onSeatingBlockEditHandler
         this.manageSeats = manageSeats
         this.seatPicking = seatPicking
         this.draggable = draggable
@@ -167,7 +171,7 @@ export class SeatingChartContainer extends Container {
     }
 
     addSeatingBlock(values: CreateSeatingBlockFromDimensionsInput) {
-        const block = SeatingBlock.createFromDimensions(values, this.onSeatEditHandler)
+        const block = SeatingBlock.createFromDimensions(values, this.onSeatEditHandler, this.onSeatingBlockEditHandler)
         this.addChild(block)
     }
 
@@ -177,7 +181,7 @@ export class SeatingChartContainer extends Container {
             if ((this.seatPicking || this.manageSeats) && s.type === 'SeatingBlock') {
                 newElement = await SeatingBlock.createSeatingBlockForSeatPicking(s as CreateSeatingBlockFromSavedStateInput, this.seatAllocations, this.draggable, this.showSeatingLabels)
             } else if (s.type === 'SeatingBlock') {
-                newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable, this.onSeatEditHandler)
+                newElement = await SeatingBlock.createSeatingBlockFromSavedState(s as CreateSeatingBlockFromSavedStateInput, this.draggable, this.onSeatEditHandler, this.onSeatingBlockEditHandler)
             } else if (s.type === 'GenericObject') {
                 newElement = new GenericObject(s, this.showDeleteOptionOnObjects)
             }

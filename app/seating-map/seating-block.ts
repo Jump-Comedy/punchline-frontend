@@ -110,7 +110,7 @@ function createHeader(label: string, x: number, y: number) {
 
 }
 
-function createRowMarker(label: string, x: number, y: number) {
+function createRowMarker(label: string, x: number, y: number, onSeatingBlockEditHandler?: any, seatingBlock?: SeatingBlock) {
     const rowMarker = new Label(label, {
         fontFamily: 'Arial',
         fontSize: 10,
@@ -119,6 +119,22 @@ function createRowMarker(label: string, x: number, y: number) {
     })
     rowMarker.x = x
     rowMarker.y = y
+    rowMarker.interactive = true
+    if (onSeatingBlockEditHandler && seatingBlock) {
+        rowMarker.onpointerup = (e) => {
+            onSeatingBlockEditHandler(seatingBlock, (payload: any) => {
+                if (payload.action === 'rotate') {
+                    seatingBlock.angle = payload.values.angle
+                }
+                if (payload.action === 'delete') {
+                    seatingBlock.destroy()
+                }
+                if (payload.action === 'setLabelSide') {
+                    seatingBlock.rowPatternLabelSide = payload.values.labelSide
+                }
+            })
+        }
+    }
     return rowMarker
 }
 
@@ -129,6 +145,7 @@ export type CreateSeatingBlockFromSavedStateInput = TwoD &  {
     rowPatternLabelSide: string
     rows: number
     columns: number
+    angle: number
 }
 let seatMarker: any
 export class SeatingBlock extends Container {
@@ -142,7 +159,7 @@ export class SeatingBlock extends Container {
     manualRowPattern: string = ""
     manualColumnPattern: string = ""
     rowPatternLabelSide: string = ""
-    static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput, onSeatEditHandler: any) {
+    static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput, onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
         const sb = new SeatingBlock()
         sb.label = props.label
         sb.interactive = true
@@ -154,17 +171,16 @@ export class SeatingBlock extends Container {
         sb.manualColumnPattern = props.manualColumnPattern
         sb.rowPatternLabelSide = props.rowPatternLabelSide
         setDraggable(sb)
-        sb.drawFromDimensions(onSeatEditHandler)
+        sb.drawFromDimensions(onSeatEditHandler, onSeatingBlockEditHandler)
         return sb
     }
 
-    static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput, draggable: boolean, onSeatEditHandler: any) {
+    static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput, draggable: boolean, onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
         const sb = new SeatingBlock()
         sb.interactive = true
         sb.id = `${Math.random()}`
         if (draggable) {
             setDraggable(sb)
-            sb.addDeleteButton()
         }
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
@@ -172,6 +188,9 @@ export class SeatingBlock extends Container {
         sb.rowPatternLabelSide = seatingBlockSavedState.rowPatternLabelSide
         sb.rows = seatingBlockSavedState.rows
         sb.columns = seatingBlockSavedState.columns
+        if (seatingBlockSavedState.angle) {
+            sb.angle = seatingBlockSavedState.angle
+        }
         let seatHeight = 0
         let seatWidth = 0
         for (const c of seatingBlockSavedState.children) {
@@ -182,7 +201,7 @@ export class SeatingBlock extends Container {
                 addSeatHoverLabels(seat, sb)
                 addSeatEditOption(seat, sb, onSeatEditHandler)
                 if (seat.xIndex === 0) {
-                    sb.addChild(createRowMarker(seat.originalRowLabel, sb.rowPatternLabelSide === "left" ? (-1 * seat.width) :  sb.columns * seat.width + 10, c.y + 2))
+                    sb.addChild(createRowMarker(seat.originalRowLabel, sb.rowPatternLabelSide === "left" ? (-1 * seat.width) :  sb.columns * seat.width + 15, c.y + 2, onSeatingBlockEditHandler, sb))
 
                 }
                 seatHeight = seat.height
@@ -200,9 +219,14 @@ export class SeatingBlock extends Container {
         sb.id = `${Math.random()}`
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
+        sb.columns = seatingBlockSavedState.columns
         sb.label = seatingBlockSavedState.label
+        if (seatingBlockSavedState.angle) {
+            sb.angle = seatingBlockSavedState.angle
+        }
         sb.rowPatternLabelSide = seatingBlockSavedState.rowPatternLabelSide
         let seatHeight = 0
+        let seatWidth = 0
         for (const c of seatingBlockSavedState.children) {
             if (c.type === 'Seat') {
                 const allocation = seatAllocations.find(sa => sa.seatId === c.id)
@@ -213,9 +237,10 @@ export class SeatingBlock extends Container {
                 }
                 sb.addChild(seat)
                 seatHeight = seat.height
+                seatWidth = seat.width
                 addSeatHoverLabels(seat, sb)
                 if (seat.xIndex === 0) {
-                    sb.addChild(createRowMarker(seat.originalRowLabel, -1 * seat.width, c.y + 7))
+                    sb.addChild(createRowMarker(seat.originalRowLabel, sb.rowPatternLabelSide === "left" ? -1 * seatWidth :  (Number(sb.columns) * seatWidth) + 10, c.y + 2))
                 }
             }
         }
@@ -223,7 +248,7 @@ export class SeatingBlock extends Container {
         return sb
     }
 
-    private async drawFromDimensions(onSeatEditHandler: any) {
+    private async drawFromDimensions(onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
         this.x = 50
         this.y = 50
         let x = 0
@@ -254,32 +279,13 @@ export class SeatingBlock extends Container {
                 addSeatEditOption(s, this, onSeatEditHandler)
                 x += s.width + 1
             }
-            this.addChild(createRowMarker(rowLabel, this.rowPatternLabelSide === "left" ? -1 * seatWidth :  this.columns * seatWidth + 10, y + 2))
+            this.addChild(createRowMarker(rowLabel, this.rowPatternLabelSide === "left" ? -1 * seatWidth :  this.columns * seatWidth + 10, y + 2, onSeatingBlockEditHandler, this))
 
             x = 0
             y += seatHeight + 1
         }
         this.addChild(createHeader(this.label, 0, -1 * seatHeight))
-        this.addDeleteButton()
 
-    }
-
-    addDeleteButton() {
-        const deleteButton = new ActionButton("X", {
-            fontFamily: 'Arial',
-            fontSize: 10,
-            fill: 0x000000,
-            align: 'center',
-
-        })
-        deleteButton.x = -10
-        deleteButton.y = -14
-        deleteButton.interactive = true
-        deleteButton.on('pointerdown', (e: FederatedPointerEvent) => {
-            e.stopPropagation()
-            this.parent.removeChild(this)
-        })
-        this.addChild(deleteButton)
     }
 
     toJson(): any {
@@ -287,6 +293,7 @@ export class SeatingBlock extends Container {
             id: this.id,
             type: this.type,
             label: this.label,
+            angle: this.angle,
             rowPatternLabelSide: this.rowPatternLabelSide,
             columns: this.columns,
             rows: this.rows,

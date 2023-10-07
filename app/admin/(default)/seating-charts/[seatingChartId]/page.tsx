@@ -5,7 +5,12 @@ import Link from "next/link";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {Form, Formik} from "formik";
-import {ColumnPattern, CreateSeatingBlockFromDimensionsInput, RowPattern} from "../../../../seating-map/seating-block";
+import {
+    ColumnPattern,
+    CreateSeatingBlockFromDimensionsInput,
+    RowPattern,
+    SeatingBlock
+} from "../../../../seating-map/seating-block";
 import {TextInput} from "../../../../../components/forms/text-input";
 import {ToastContainer} from "react-toastify";
 import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../../../../../store/apiSlice";
@@ -27,7 +32,9 @@ export default function Page({params}: any) {
     const [seatingChart, setSeatingChart] = useState<SeatingChart>()
     const [getSeatingChart] = useGetSeatingChartMutation()
     const [seat, setSeat] = useState<Seat>()
+    const [seatingBlock, setSeatingBlock] = useState<SeatingBlock>()
     const [editSeatCallback, setEditSeatCallback] = useState<any>()
+    const [editSeatingBlockCallback, setEditSeatingBlockCallback] = useState<any>()
 
     const load = useToastErrorHandler(async () => {
         const sc = await getSeatingChart(params.seatingChartId).unwrap()
@@ -37,6 +44,7 @@ export default function Page({params}: any) {
             draggable: true,
             selectable: false,
             onSeatEditHandler,
+            onSeatingBlockEditHandler,
         }))
         setSeatingChart(sc)
     })
@@ -48,6 +56,12 @@ export default function Page({params}: any) {
     const onSeatEditHandler = (seat: Seat, cb: any) => {
         setSeat(seat)
         setEditSeatCallback({fn: cb})
+
+    }
+
+    const onSeatingBlockEditHandler = (seatingBlock: SeatingBlock, cb: any) => {
+        setSeatingBlock(seatingBlock)
+        setEditSeatingBlockCallback({fn: cb})
 
     }
 
@@ -79,21 +93,68 @@ export default function Page({params}: any) {
         </div>
         <PageName title={`Edit ${seatingChart.name}`}/>
         <div className={"flex flex-col gap-2 w-fit"}>
-            <div className={"flex justify-between"}>
+            <div>
+                <ul className={"mb-2 text-sm"}>
+                    <li>Drag a section around to where you would like it appear.</li>
+                    <li>Click on a seat to edit its details.</li>
+                    <li>Click the row label to rotate or delete a section.</li>
+                </ul>
+            </div>
+            <div className={"flex justify-between items-center h-20 mb-4"}>
                 <div className={"flex gap-x-2"}>
                     <button className={"btn btn-accent"} onClick={() => setOpenAddSection(true)}>Add a Seating Section</button>
                     <button className={"btn btn-accent"} onClick={() => setOpenAddGenericObject(true)}>Add an Object</button>
                 </div>
+                <div className={"flex gap-x-2"}>
+                    {seatingBlock && <div className={`bg-gray-200 rounded p-2`}>
+                        <Formik onSubmit={(values: {value: number}) => {
+                            /// asd
+                        } } initialValues={ {
+                            value: seatingBlock.angle ? seatingBlock.angle : 0,
+                            rowPatternLabelSide: seatingBlock.rowPatternLabelSide
+                        } } >{props =>
+                            <Form>
+                                <div className={"flex flex-col"}>
+                                    <div className={"flex gap-x-2"}>
+                                        <div>Rotate</div>
+                                        <div>
+                                            <input type="range" onChange={ (e) => {
+                                                editSeatingBlockCallback.fn({action: 'rotate', values: {angle: e.target.value}})
+                                            }
+                                            } min={-360} max="360" className="range" />
+                                        </div>
+                                    </div>
+                                    <div className={"flex items-center"}>
+                                        <div className={"text-sm text-gray-700 font-medium"}>
+                                            <div>Row Pattern Label Side</div>
+                                            <div className={"text-xs text-gray-500"}>(changing this requires save and refresh)</div>
+                                        </div>
+                                        <div className={"flex items-center"}>
+                                            <RadioInput onClick={() => {
+                                                editSeatingBlockCallback.fn({action: 'setLabelSide', values: {labelSide: 'left'}})
+                                            }} checked={props.values.rowPatternLabelSide === "left"} name={"rowPatternLabelSide"} value="left" label={"Left"}/>
+                                            <RadioInput  onClick={() => {
+                                                editSeatingBlockCallback.fn({action: 'setLabelSide', values: {labelSide: 'right'}})
+                                            }}  checked={props.values.rowPatternLabelSide === "right"} name={"rowPatternLabelSide"} value="right" label={"Right"}/>
+                                        </div>
+                                    </div>
+                                    <div className={"flex justify-end"}>
+                                    <button onClick={() => {
+                                        editSeatingBlockCallback.fn({action: 'delete'})
+                                        setSeatingBlock(undefined)
+                                    }
+                                    } className={"btn btn-error btn-xs"}>Delete Block</button>
+                                    </div>
+
+                                </div>
+                            </Form>}
+                        </Formik>
+                    </div>}
+                </div>
                 <button className={"btn btn-primary"} onClick={() => save()}>Save Changes</button>
+
             </div>
-            <div>
-                <ul className={"mb-2"}>
-                    <li>Drag a section around to where you would like it appear.</li>
-                    <li>Click on a seat to edit its details.</li>
-                    <li>Click on the X next to each section to delete it.</li>
-                </ul>
-                <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
-            </div>
+            <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
         </div>
         <dialog className={`modal ${openAddSection ? 'modal-open' : ''}`}>
             <div className={`modal-box`}>
