@@ -1,4 +1,4 @@
-import {Container, FederatedPointerEvent, Graphics, Sprite, Texture} from "pixi.js";
+import {Container, FederatedPointerEvent, Graphics, Point, Sprite, Texture} from "pixi.js";
 import {reservedImageUrl, Seat, SeatStatus} from "./seat";
 import {setDraggable} from "./make-draggable";
 import {SeatAllocation} from "../../models/models";
@@ -6,7 +6,6 @@ import {SeatNumberGenerator} from "./seat-number-generator";
 import {Label} from "./label";
 import {v4 as uuidv4} from 'uuid';
 import {ActionButton} from "./action-button";
-const moveIconUrl = "https://i.imgur.com/Byn0d4q.png"
 export enum ColumnPattern {
     A_Z = "A-Z",
     Z_A = "Z-A",
@@ -45,17 +44,27 @@ export type TwoD = {
 
 
 function addSeatEditOption(s: Seat, parent: any, onSeatEditHandler: any) {
-    s.onclick = (e) => {
-        onSeatEditHandler(s, (payload: any) => {
-            if (payload.action === 'delete') {
-                s.visible = false
-            }
-            if (payload.action === 'save') {
-                s.rowLabel = payload.values.rowLabel
-                s.seatLabel = payload.values.seatLabel
-                s.seatNumber = payload.values.seatNumber
-            }
-        })
+    let pointerDownPoint: Point
+    let pointerUpPoint: Point
+    s.onpointerdown = (e: FederatedPointerEvent) => {
+        pointerDownPoint = new Point(e.globalX, e.globalY)
+    }
+    s.onpointerup = (e: FederatedPointerEvent) => {
+        pointerUpPoint = new Point(e.globalX, e.globalY)
+
+        if (pointerUpPoint && pointerDownPoint && pointerUpPoint.x === pointerDownPoint.x && pointerUpPoint.y === pointerDownPoint.y) {
+            onSeatEditHandler(s, (payload: any) => {
+                if (payload.action === 'delete') {
+                    s.visible = false
+                }
+                if (payload.action === 'save') {
+                    s.rowLabel = payload.values.rowLabel
+                    s.seatLabel = payload.values.seatLabel
+                    s.seatNumber = payload.values.seatNumber
+                }
+            })
+
+        }
     }
 }
 
@@ -97,15 +106,6 @@ function createHeader(label: string, x: number, y: number) {
     header.y = y
     return header
 
-}
-
-async function createMoveIcon(x: number, y: number) {
-    const moveIconTexture = await Texture.fromURL(moveIconUrl)
-    const moveIconSprite = new Sprite(moveIconTexture)
-    moveIconSprite.interactive = true
-    moveIconSprite.x = x
-    moveIconSprite.y = y
-    return moveIconSprite
 }
 
 function createRowMarker(label: string, x: number, y: number) {
@@ -188,7 +188,6 @@ export class SeatingBlock extends Container {
             }
         }
         sb.addChild(createHeader(sb.label, 0, -1 * seatHeight))
-        sb.addChild(await createMoveIcon(sb.columns * seatWidth, -1 * seatHeight))
         return sb
     }
 
@@ -254,7 +253,6 @@ export class SeatingBlock extends Container {
                 x += s.width + 1
             }
             this.addChild(createRowMarker(rowLabel, this.rowPatternLabelSide === "left" ? -1 * seatWidth :  this.columns * seatWidth + 10, y + 2))
-            this.addChild(await createMoveIcon(this.columns * seatWidth, -1 * seatHeight))
 
             x = 0
             y += seatHeight + 1
