@@ -33,16 +33,15 @@ export default class GenericObject extends Container {
     }
 
     addDeleteButton() {
-        console.log("in here ")
-        const deleteButton = new ActionButton("Delete", {
+        const deleteButton = new ActionButton("X", {
             fontFamily: 'Arial',
-            fontSize: 12,
+            fontSize: 10,
             fill: 0x000000,
             align: 'center',
 
         })
-        deleteButton.x = 8
-        deleteButton.y = -15
+        deleteButton.x = 0
+        deleteButton.y = -10
         deleteButton.interactive = true
         deleteButton.on('pointerdown', (e: FederatedPointerEvent) => {
             e.stopPropagation()

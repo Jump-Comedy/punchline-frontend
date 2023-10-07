@@ -1,16 +1,17 @@
-import {Container, FederatedPointerEvent} from "pixi.js";
-import {Seat, SeatStatus} from "./seat";
+import {Container, FederatedPointerEvent, Graphics, Sprite, Texture} from "pixi.js";
+import {reservedImageUrl, Seat, SeatStatus} from "./seat";
 import {setDraggable} from "./make-draggable";
-import {Serialized} from "./serialized";
 import {SeatAllocation} from "../../models/models";
 import {SeatNumberGenerator} from "./seat-number-generator";
 import {Label} from "./label";
 import {v4 as uuidv4} from 'uuid';
 import {ActionButton} from "./action-button";
-
+const moveIconUrl = "https://i.imgur.com/Byn0d4q.png"
 export enum ColumnPattern {
     A_Z = "A-Z",
     Z_A = "Z-A",
+    A_Z_WITHOUT_I = "A-Z-WITHOUT-I",
+    Z_A_WITHOUT_I = "Z-A-WITHOUT-I",
     NUMERIC = "1,2,3",
     NUMERIC_REVERSE = "3,2,1",
     MANUAL = "manual"
@@ -19,6 +20,8 @@ export enum ColumnPattern {
 export enum RowPattern {
     A_Z = "A-Z",
     Z_A = "Z-A",
+    A_Z_WITHOUT_I = "A-Z-WITHOUT-I",
+    Z_A_WITHOUT_I = "Z-A-WITHOUT-I",
     NUMERIC = "1,2,3",
     NUMERIC_REVERSE = "3,2,1",
     MANUAL = "manual"
@@ -32,17 +35,100 @@ export interface CreateSeatingBlockFromDimensionsInput {
     rowPattern: RowPattern
     manualRowPattern: string
     manualColumnPattern: string
+    rowPatternLabelSide: string
 }
 export type TwoD = {
     x: number
     y: number
 }
 
+
+
+function addSeatEditOption(s: Seat, parent: any, onSeatEditHandler: any) {
+    s.onclick = (e) => {
+        onSeatEditHandler(s, (payload: any) => {
+            if (payload.action === 'delete') {
+                s.visible = false
+            }
+            if (payload.action === 'save') {
+                s.rowLabel = payload.values.rowLabel
+                s.seatLabel = payload.values.seatLabel
+                s.seatNumber = payload.values.seatNumber
+            }
+        })
+    }
+}
+
+function addSeatHoverLabels(s: Seat, parent: any) {
+    const radius = s.width * 1.2
+    s.onpointerover = (e) => {
+        if (seatMarker) parent.removeChild(seatMarker)
+        seatMarker = new Container()
+        const gr = new Graphics()
+        gr.beginFill(0x000000)
+        gr.drawCircle(s.x, s.y - radius, radius)
+        gr.endFill()
+        const text = new Label(s.rowLabel + s.seatLabel, {
+            fontFamily: 'Arial',
+            fontSize: 14,
+            fill: 0xffffff,
+            align: 'center',
+        })
+        text.x = s.x - radius/2
+        text.y = s.y - radius * 1.4
+        gr.addChild(text)
+        seatMarker.addChild(gr)
+    parent.addChild(seatMarker)
+    }
+    s.onpointerleave = (e) => {
+        if (seatMarker) {
+            parent.removeChild(seatMarker);
+        }
+    }
+}
+function createHeader(label: string, x: number, y: number) {
+    const header = new Label(label, {
+        fontFamily: 'Arial',
+        fontSize: 10,
+        fill: 0x000000,
+        align: 'center',
+    })
+    header.x = x
+    header.y = y
+    return header
+
+}
+
+async function createMoveIcon(x: number, y: number) {
+    const moveIconTexture = await Texture.fromURL(moveIconUrl)
+    const moveIconSprite = new Sprite(moveIconTexture)
+    moveIconSprite.interactive = true
+    moveIconSprite.x = x
+    moveIconSprite.y = y
+    return moveIconSprite
+}
+
+function createRowMarker(label: string, x: number, y: number) {
+    const rowMarker = new Label(label, {
+        fontFamily: 'Arial',
+        fontSize: 10,
+        fill: 0x000000,
+        align: 'center',
+    })
+    rowMarker.x = x
+    rowMarker.y = y
+    return rowMarker
+}
+
 export type CreateSeatingBlockFromSavedStateInput = TwoD &  {
     children: any[]
     type?: string
+    label: string
+    rowPatternLabelSide: string
+    rows: number
+    columns: number
 }
-
+let seatMarker: any
 export class SeatingBlock extends Container {
     type: string = "SeatingBlock"
     id: string = ""
@@ -53,7 +139,8 @@ export class SeatingBlock extends Container {
     rowPattern: RowPattern = RowPattern.A_Z
     manualRowPattern: string = ""
     manualColumnPattern: string = ""
-    static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput) {
+    rowPatternLabelSide: string = ""
+    static createFromDimensions(props: CreateSeatingBlockFromDimensionsInput, onSeatEditHandler: any) {
         const sb = new SeatingBlock()
         sb.label = props.label
         sb.interactive = true
@@ -63,12 +150,13 @@ export class SeatingBlock extends Container {
         sb.columnPattern = props.columnPattern
         sb.manualRowPattern = props.manualRowPattern
         sb.manualColumnPattern = props.manualColumnPattern
+        sb.rowPatternLabelSide = props.rowPatternLabelSide
         setDraggable(sb)
-        sb.drawFromDimensions()
+        sb.drawFromDimensions(onSeatEditHandler)
         return sb
     }
 
-    static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput, draggable: boolean) {
+    static async createSeatingBlockFromSavedState(seatingBlockSavedState: CreateSeatingBlockFromSavedStateInput, draggable: boolean, onSeatEditHandler: any) {
         const sb = new SeatingBlock()
         sb.interactive = true
         sb.id = `${Math.random()}`
@@ -78,20 +166,29 @@ export class SeatingBlock extends Container {
         }
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
+        sb.label = seatingBlockSavedState.label
+        sb.rowPatternLabelSide = seatingBlockSavedState.rowPatternLabelSide
+        sb.rows = seatingBlockSavedState.rows
+        sb.columns = seatingBlockSavedState.columns
+        let seatHeight = 0
+        let seatWidth = 0
         for (const c of seatingBlockSavedState.children) {
             if (c.type === 'Seat') {
                 const seat = await Seat.createNonInteractiveSeat()
-                seat.id = c.id
-                seat.x = c.x
-                seat.y = c.y
+                Object.assign(seat, c);
                 sb.addChild(seat)
-            } else if (c.type === 'Label') {
-                const text = new Label(c.text, c.style)
-                text.x = c.x
-                text.y = c.y
-                sb.addChild(text)
+                addSeatHoverLabels(seat, sb)
+                addSeatEditOption(seat, sb, onSeatEditHandler)
+                if (seat.xIndex === 0) {
+                    sb.addChild(createRowMarker(seat.originalRowLabel, sb.rowPatternLabelSide === "left" ? (-1 * seat.width) :  sb.columns * seat.width + 10, c.y + 2))
+
+                }
+                seatHeight = seat.height
+                seatWidth = seat.width
             }
         }
+        sb.addChild(createHeader(sb.label, 0, -1 * seatHeight))
+        sb.addChild(await createMoveIcon(sb.columns * seatWidth, -1 * seatHeight))
         return sb
     }
 
@@ -102,98 +199,81 @@ export class SeatingBlock extends Container {
         sb.id = `${Math.random()}`
         sb.x = seatingBlockSavedState.x
         sb.y = seatingBlockSavedState.y
+        sb.label = seatingBlockSavedState.label
+        sb.rowPatternLabelSide = seatingBlockSavedState.rowPatternLabelSide
+        let seatHeight = 0
         for (const c of seatingBlockSavedState.children) {
             if (c.type === 'Seat') {
                 const allocation = seatAllocations.find(sa => sa.seatId === c.id)
                 const seat = await Seat.createInteractiveSeat(c.id,  c.seatNumber,allocation ? allocation.status : SeatStatus.OPEN)
-                seat.x = c.x
-                seat.y = c.y
+                Object.assign(seat, c);
                 if (!draggable) {
                     await seat.setDetailedTextures()
                 }
                 sb.addChild(seat)
-            } else if (c.type === 'Label' && showSeatingLabels) {
-                const text = new Label(c.text, c.style)
-                text.x = c.x
-                text.y = c.y
-                sb.addChild(text)
+                seatHeight = seat.height
+                addSeatHoverLabels(seat, sb)
+                if (seat.xIndex === 0) {
+                    sb.addChild(createRowMarker(seat.originalRowLabel, -1 * seat.width, c.y + 7))
+                }
             }
         }
+        sb.addChild(createHeader(sb.label, 0, -1 * seatHeight))
         return sb
     }
 
-    private async drawFromDimensions() {
+    private async drawFromDimensions(onSeatEditHandler: any) {
         this.x = 50
         this.y = 50
         let x = 0
         let y = 0
-        let lastResult
         const seatNumberGenerator = new SeatNumberGenerator(this.rowPattern, this.columnPattern, this.rows, this.columns, this.manualRowPattern, this.manualColumnPattern)
+        let rowLabel = ''
+        let seatHeight = 0
+        let seatWidth = 0
         for (let i=0; i<this.rows; i++) {
             for (let j=0; j<this.columns; j++) {
                 const s = await Seat.createNonInteractiveSeat()
                 const seatInfo = seatNumberGenerator.next()
-                lastResult = seatInfo
+                s.xIndex = j
+                s.yIndex = i
                 s.seatNumber = this.label + ' ' + seatInfo.row + seatInfo.seat
+                s.rowLabel = seatInfo.row
+                s.seatLabel = seatInfo.seat
+                s.originalRowLabel = seatInfo.row
+                s.originalSeatLabel = seatInfo.seat
+                rowLabel = s.originalRowLabel
                 s.id = uuidv4()
                 s.x = x
                 s.y = y
-                x += 16
+                seatHeight = s.height
+                seatWidth = s.width
                 this.addChild(s)
+                addSeatHoverLabels(s, this)
+                addSeatEditOption(s, this, onSeatEditHandler)
+                x += s.width + 1
             }
+            this.addChild(createRowMarker(rowLabel, this.rowPatternLabelSide === "left" ? -1 * seatWidth :  this.columns * seatWidth + 10, y + 2))
+            this.addChild(await createMoveIcon(this.columns * seatWidth, -1 * seatHeight))
+
             x = 0
-            y += 16
+            y += seatHeight + 1
         }
-        const columnLabels = seatNumberGenerator.getColumnLabels()
-        const rowLabels = seatNumberGenerator.getRowLabels()
-        for (let i=0; i<rowLabels.length; i++) {
-            const text = new Label(rowLabels[i], {
-                fontFamily: 'Arial',
-                fontSize: 13,
-                fill: 0x000000,
-                align: 'center',
-
-            })
-            text.x = -15
-            text.y = i*16
-            this.addChild(text)
-        }
-        for (let i=0; i<columnLabels.length; i++) {
-            const text = new Label(columnLabels[i], {
-                fontFamily: 'Arial',
-                fontSize: 13,
-                fill: 0x000000,
-                align: 'center',
-
-            })
-            text.x = i*16 + 3
-            text.y = -20
-            this.addChild(text)
-        }
-        const header = new Label(this.label, {
-            fontFamily: 'Arial',
-            fontSize: 16,
-            fill: 0x000000,
-            align: 'center',
-
-        })
-        header.x = -45
-        header.y = -45
-        this.addChild(header)
+        this.addChild(createHeader(this.label, 0, -1 * seatHeight))
         this.addDeleteButton()
 
     }
 
     addDeleteButton() {
-        const deleteButton = new ActionButton("Delete", {
+        const deleteButton = new ActionButton("X", {
             fontFamily: 'Arial',
-            fontSize: 12,
+            fontSize: 10,
             fill: 0x000000,
             align: 'center',
 
         })
-        deleteButton.x = -45
-        deleteButton.y = -65
+        deleteButton.x = -10
+        deleteButton.y = -14
         deleteButton.interactive = true
         deleteButton.on('pointerdown', (e: FederatedPointerEvent) => {
             e.stopPropagation()
@@ -202,10 +282,14 @@ export class SeatingBlock extends Container {
         this.addChild(deleteButton)
     }
 
-    toJson(): Serialized {
+    toJson(): any {
         return {
             id: this.id,
             type: this.type,
+            label: this.label,
+            rowPatternLabelSide: this.rowPatternLabelSide,
+            columns: this.columns,
+            rows: this.rows,
             x: this.x,
             y: this.y
         }

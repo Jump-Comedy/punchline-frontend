@@ -15,6 +15,8 @@ import {SelectInput} from "../../../../../components/forms/select-input";
 import Image from "next/image";
 import {SeatNumberGenerator} from "../../../../seating-map/seat-number-generator";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+import {Seat} from "../../../../seating-map/seat";
+import {RadioInput} from "../../../../../components/forms/radio-input";
 
 export default function Page({params}: any) {
 
@@ -24,6 +26,8 @@ export default function Page({params}: any) {
     const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer>()
     const [seatingChart, setSeatingChart] = useState<SeatingChart>()
     const [getSeatingChart] = useGetSeatingChartMutation()
+    const [seat, setSeat] = useState<Seat>()
+    const [editSeatCallback, setEditSeatCallback] = useState<any>()
 
     const load = useToastErrorHandler(async () => {
         const sc = await getSeatingChart(params.seatingChartId).unwrap()
@@ -32,6 +36,7 @@ export default function Page({params}: any) {
             showDeleteOptionOnObjects: true,
             draggable: true,
             selectable: false,
+            onSeatEditHandler,
         }))
         setSeatingChart(sc)
     })
@@ -39,6 +44,12 @@ export default function Page({params}: any) {
     useEffect(() => {
         load()
     }, [])
+
+    const onSeatEditHandler = (seat: Seat, cb: any) => {
+        setSeat(seat)
+        setEditSeatCallback({fn: cb})
+
+    }
 
     const addSection = (values: CreateSeatingBlockFromDimensionsInput) => {
             new SeatNumberGenerator(
@@ -85,7 +96,7 @@ export default function Page({params}: any) {
         <dialog className={`modal ${openAddSection ? 'modal-open' : ''}`}>
             <div className={`modal-box`}>
                 <h3 className="font-bold text-lg">Add a Section</h3>
-                    <Formik onSubmit={ addSection } initialValues={ { manualRowPattern: "", manualColumnPattern: "", rows: 3, columns: 2, columnPattern: ColumnPattern.A_Z, rowPattern: RowPattern.NUMERIC, label: 'GA' } } >{props =>
+                    <Formik onSubmit={ addSection } initialValues={ { rowPatternLabelSide: "left", manualRowPattern: "", manualColumnPattern: "", rows: 3, columns: 2, columnPattern: ColumnPattern.NUMERIC, rowPattern: RowPattern.A_Z, label: 'GA' } } >{props =>
                         <Form>
                             <div className={"w-96 mt-4"}>
                                 <div className={"grid grid-cols-2 gap-4"}>
@@ -96,7 +107,13 @@ export default function Page({params}: any) {
                                 <div className={"flex flex-col"}>
                                         <SelectInput name={"rowPattern"} label={"Row Naming Pattern"} options={Object.values(RowPattern)}/>
                                         {props.values.rowPattern === RowPattern.MANUAL && <TextInput name={"manualRowPattern"} label={`Row Labels: Enter ${props.values.rows} values separated by commas`} />}
-                                        <SelectInput name={"columnPattern"} label={"Seat Naming Pattern"} options={Object.values(ColumnPattern)}/>
+                                        <div className={"flex gap-x-2 items-center"}>
+                                            <div className={"text-sm text-gray-700 font-medium"}>Row Pattern Label Side</div>
+                                            <RadioInput checked={props.values.rowPatternLabelSide === "left"} name={"rowPatternLabelSide"} value="left" label={"Left"}/>
+                                            <RadioInput checked={props.values.rowPatternLabelSide === "right"} name={"rowPatternLabelSide"} value="right" label={"Right"}/>
+                                        </div>
+
+                                    <SelectInput name={"columnPattern"} label={"Seat Naming Pattern"} options={Object.values(ColumnPattern)}/>
                                         {props.values.columnPattern === ColumnPattern.MANUAL && <TextInput name={"manualColumnPattern"} label={`Seat Labels: Enter ${props.values.columns} values separated by commas`} />}
                                 </div>
 
@@ -158,5 +175,54 @@ export default function Page({params}: any) {
                 </Formik>
             </div>
         </dialog>
+
+        {seat && <dialog className="modal modal-open">
+            <div className="modal-box">
+                <Formik initialValues={ {
+                    seatNumber: seat.seatNumber,
+                    seatLabel: seat.seatLabel,
+                    rowLabel: seat.rowLabel
+                } } onSubmit={ (values) => {
+                    editSeatCallback.fn({action: 'save', values})
+                    setSeat(undefined)
+                } }>{ props =>
+                    <Form>
+                <h3 className="font-bold text-lg">{seat.seatNumber}</h3>
+                <div className="py-4 flex flex-col gap-y-2">
+                    <div className={"flex gap-y-2 flex-col bg-gray-200 rounded p-2"}>
+                        <div>Only applicable for numeric seat numbers.</div>
+                        <div className={"flex gap-x-2"}>
+                            <button className={"btn btn-primary btn-sm"} type={"button"} onClick={() => {
+                                props.setFieldValue("seatLabel", Number(props.values.seatLabel) + 1)
+                                props.setFieldValue("seatNumber", props.values.rowLabel + (Number(props.values.seatLabel) + 1))
+                            }
+                            }>Increment</button>
+                            <button className={"btn btn-primary btn-sm"} type={"button"} onClick={() => {
+                                props.setFieldValue("seatLabel", Number(props.values.seatLabel) - 1)
+                                props.setFieldValue("seatNumber", props.values.rowLabel + (Number(props.values.seatLabel) - 1))
+                            }
+                            }>Decrement</button>
+                        </div>
+                    </div>
+
+                    <TextInput name={"seatNumber"} label={"Seat Number (displayed on ticket)"}/>
+                    <TextInput name={"seatLabel"} label={"Seat Label (displayed when user hovers over seat)"}/>
+                    <TextInput name={"rowLabel"} label={"Row Label (displayed when user hovers over seat)"}/>
+                </div>
+                <div className="modal-action flex justify-between">
+                    <button type={"button"} onClick={() => {
+                        editSeatCallback.fn({action: 'delete', seat});
+                        setSeat(undefined)
+                    }} className="btn btn-error">Delete Seat</button>
+                    <div className={"flex gap-x-2"}>
+                    <button type={"button"} onClick={() => setSeat(undefined)} className="btn">Close</button>
+
+                        <button className="btn btn-primary">Save Seat</button>
+                    </div>
+
+                </div>
+                </Form>}</Formik>
+            </div>
+        </dialog>}
     </>
 }

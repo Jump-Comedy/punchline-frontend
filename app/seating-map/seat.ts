@@ -24,6 +24,13 @@ export class Seat extends Sprite {
     status: SeatStatus = SeatStatus.OPEN
     id: string = ""
     seatNumber: string = ""
+    rowLabel: string = ""
+    seatLabel: string = ""
+    originalRowLabel: string = ""
+    originalSeatLabel: string = ""
+    xIndex = 0
+    yIndex = 0
+    editing = false
 
     constructor() {
         super();
@@ -83,6 +90,13 @@ export class Seat extends Sprite {
         return {
             id: this.id,
             seatNumber: this.seatNumber,
+            rowLabel: this.rowLabel,
+            seatLabel: this.seatLabel,
+            originalRowLabel: this.originalRowLabel,
+            originalSeatLabel: this.originalSeatLabel,
+            xIndex: this.xIndex,
+            yIndex: this.yIndex,
+            visible: this.visible,
             type: 'Seat',
             x: this.x,
             y: this.y,

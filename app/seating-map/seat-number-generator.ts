@@ -1,6 +1,7 @@
 import {ColumnPattern, RowPattern} from "./seating-block";
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+const alphabetWithoutI = "ABCDEFGHJKLMNOPQRSTUVWXYZ"
 
 export interface SeatInfo {
     row: string
@@ -78,8 +79,12 @@ export class SeatNumberGenerator {
             return this.rows - this.currentRow
         } else if (this.rowPattern === RowPattern.A_Z) {
             return alphabet.substring(this.currentRow, this.currentRow+1)
+        } else if (this.rowPattern === RowPattern.A_Z_WITHOUT_I) {
+            return alphabetWithoutI.substring(this.currentRow, this.currentRow+1)
         } else if (this.rowPattern === RowPattern.Z_A) {
             return alphabet.substring(this.rows - this.currentRow - 1, this.rows - this.currentRow)
+        } else if (this.rowPattern === RowPattern.Z_A_WITHOUT_I) {
+            return alphabetWithoutI.substring(this.rows - this.currentRow - 1, this.rows - this.currentRow)
         } else if (this.rowPattern === RowPattern.MANUAL) {
             return this.manualRowPatternSegments[this.currentRow]
         }
@@ -93,8 +98,12 @@ export class SeatNumberGenerator {
             return this.columns - this.currentColumn
         } else if (this.columnPattern === ColumnPattern.A_Z) {
             return alphabet.substring(this.currentColumn, this.currentColumn + 1)
+        } else if (this.columnPattern === ColumnPattern.A_Z_WITHOUT_I) {
+            return alphabetWithoutI.substring(this.currentColumn, this.currentColumn + 1)
         } else if (this.columnPattern === ColumnPattern.Z_A) {
             return alphabet.substring(this.columns - this.currentColumn - 1, this.columns - this.currentColumn)
+        } else if (this.columnPattern === ColumnPattern.Z_A_WITHOUT_I) {
+            return alphabetWithoutI.substring(this.columns - this.currentColumn - 1, this.columns - this.currentColumn)
         } else if (this.columnPattern === ColumnPattern.MANUAL) {
             return this.manualColumnPatternSegments[this.currentColumn]
         }
