@@ -90,7 +90,7 @@ export default function Page({params}: any) {
                 <ul className={"mb-2"}>
                     <li>Drag a section around to where you would like it appear.</li>
                     <li>Click on a seat to edit its details.</li>
-                    <li>CLick on the X next to each section to delete it.</li>
+                    <li>Click on the X next to each section to delete it.</li>
                 </ul>
                 <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
             </div>
