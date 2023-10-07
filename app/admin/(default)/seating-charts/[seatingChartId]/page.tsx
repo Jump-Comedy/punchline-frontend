@@ -138,13 +138,18 @@ export default function Page({params}: any) {
                                             }}  checked={props.values.rowPatternLabelSide === "right"} name={"rowPatternLabelSide"} value="right" label={"Right"}/>
                                         </div>
                                     </div>
-                                    <div className={"flex justify-end"}>
+                                    <div className={"flex justify-end gap-x-2"}>
+                                        <button type="button" onClick={() => setSeatingBlock(undefined)} className={"btn btn-ghost btn-xs"}>
+                                            Cancel
+                                        </button>
                                     <button onClick={() => {
                                         editSeatingBlockCallback.fn({action: 'delete'})
                                         setSeatingBlock(undefined)
                                     }
                                     } className={"btn btn-error btn-xs"}>Delete Block</button>
+
                                     </div>
+
 
                                 </div>
                             </Form>}
