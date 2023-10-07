@@ -10,10 +10,14 @@ export function useToastErrorHandler<T extends (...args: any[]) => Promise<any>>
                 toast.success(successMessage, toastOptions)
             }
         } catch (e: any) {
-            if (e.data.message) {
+            if (e.data?.message) {
                 toast.warning(e.data.message, toastOptions)
-            } else if (e.data.error) {
+            } else if (e.data?.error) {
                 toast.warning(e.data.error[0], toastOptions)
+            } else if (e.message) {
+                toast.warning(e.message, toastOptions)
+            } else {
+                toast.warning(e, toastOptions)
             }
         }
         return result;

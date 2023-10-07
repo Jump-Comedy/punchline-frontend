@@ -51,13 +51,13 @@ export default function Page({params}: any) {
 
     }
 
-    const addSection = (values: CreateSeatingBlockFromDimensionsInput) => {
+    const addSection = useToastErrorHandler(async (values: CreateSeatingBlockFromDimensionsInput) => {
             new SeatNumberGenerator(
                 values.rowPattern, values.columnPattern, values.rows, values.columns, values.manualRowPattern, values.manualColumnPattern
             )
             seatingChartContainer?.addSeatingBlock(values)
             setOpenAddSection(false)
-    }
+    })
 
     const save = useToastErrorHandler(async () => {
         const result = seatingChartContainer?.toJson()
