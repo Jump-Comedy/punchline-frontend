@@ -30,8 +30,6 @@ export default function Page({params}: any) {
 
     const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery()
     const [orders, setOrders] = useState<Order[]>([])
-    const [encryptString] = useLazyEncryptStringQuery()
-    const [encryptedProductId, setEncryptedProductId] = useState("")
     const {data: product} = useGetProductQuery(params.productId)
 
 
@@ -39,16 +37,12 @@ export default function Page({params}: any) {
         const load = async () => {
             const orders = (await getOrdersByProductId(params.productId)).data
             setOrders(orders as Order[])
-
-            const result = (await encryptString(params.productId)).data?.value
-            setEncryptedProductId(result as string)
-
         }
 
         load()
     }, [getOrdersByProductId])
 
-    if (!encryptedProductId || !product) return <div>Loading...</div>
+    if (!product) return <div>Loading...</div>
     return <>
         <Head>
             <title>Event Orders</title>
@@ -62,13 +56,6 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={"Event Orders"}/>
-
-        Public Sales Link:
-        <Formik initialValues={{
-            url: `${window.location.protocol}//${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`
-        }} onSubmit={() => {}}><Form>
-            <TextInput name={"url"} onClick={(e: any) => e.target.select()}/>
-        </Form></Formik>
 
         <TableActionHeader title={"Orders"} description={"Orders for a single event"}/>
         {orders && orders.length !== 0 ? <TableWrapper>

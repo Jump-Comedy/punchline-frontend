@@ -621,6 +621,10 @@ export const apiSlice = createApi({
         getPublicProductSalesSummary: builder.query<any, string>({
             query: (encryptedProductId) => `/store/analytics/product/${encryptedProductId}/summary`,
         }),
+        getSingleProductSalesSummary: builder.query<any, string>({
+            query: (productId) => `/admin/c/products/${productId}/sales-summary`,
+            transformResponse: (response: {data: any[]}) => response.data,
+        }),
         encryptString: builder.query<{value: string}, string>({
             query: (str) => `/admin/encrypt/${str}`,
         }),
@@ -1163,6 +1167,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetSingleProductSalesSummaryQuery,
     useGetReferredAccountsSummaryMutation,
     useGetReferralTransactionsMutation,
     useGetPayableReferralFeeAmountsMutation,

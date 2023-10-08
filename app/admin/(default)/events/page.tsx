@@ -181,6 +181,9 @@ export default function Page() {
                                     }>Copy Event URL</TableLink>
                                 </li>
                                 <li>
+                                    <TableLink href={`/admin/events/${p.id}/sales-summary`}>Sales Summary</TableLink>
+                                </li>
+                                <li>
                                     <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
                                 </li>
                                 <li>
