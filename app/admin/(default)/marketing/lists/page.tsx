@@ -1,5 +1,9 @@
 "use client"
-import {useCreateMailingListMutation, useGetAccountsQuery} from "../../../../../store/apiSlice";
+import {
+    useCreateMailingListMutation,
+    useDownloadSubscribersByMailingListIdMutation,
+    useGetAccountsQuery
+} from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
@@ -9,7 +13,7 @@ import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
 import {TextInput} from "../../../../../components/forms/text-input";
 import * as React from "react";
-import {useState} from "react";
+import {useRef, useState} from "react";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
 import Button from "../../../../../components/forms/button";
@@ -18,6 +22,7 @@ import {toastOptions} from "../../../../../utils/toast-options";
 import Link from "next/link";
 import TableLink from "../../../../../components/tables/table-link";
 import useMailingLists from "../../../../../hooks/mailing-lists";
+import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 
 const listUrl = (slug: string) => {
     return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
@@ -27,6 +32,21 @@ export default function Page() {
     const [createMailingList] = useCreateMailingListMutation()
     const [showNewListModal, setShowNewListModal] = useState(false)
     const {data: accounts} = useGetAccountsQuery()
+    const [downloadSubscribersByMailingListId] = useDownloadSubscribersByMailingListIdMutation()
+
+    const download = async (url: string, fileName: string) => {
+        const link = downloadLinkRef.current;
+        link.setAttribute('download', fileName);
+        link.setAttribute('href', url);
+        link.click();
+    }
+    const downloadLinkRef = useRef<any>(null)
+
+    const downloadCsv = useToastErrorHandler(async (mailingListId: string) => {
+        const blobUrl = await downloadSubscribersByMailingListId(mailingListId).unwrap()
+        await download(blobUrl, `subscribers-${mailingListId}.csv`)
+    }, 'CSV downloaded');
+
 
     if (!mailingLists) return <div>Loading...</div>
     return <>
@@ -42,6 +62,7 @@ export default function Page() {
                 <TableColumn heading={true}>Account</TableColumn>
                 <TableColumn heading={true}>Created</TableColumn>
                 <TableColumn heading={true}>Import</TableColumn>
+                <TableColumn heading={true}>Download</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -51,6 +72,7 @@ export default function Page() {
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/import`}>Import</TableLink></TableColumn>
+                <TableColumn><TableLink href={'#'} onClick={() => {downloadCsv(c.id); return false}}>Download</TableLink></TableColumn>
             </tr> )}
             </tbody>
         </TableWrapper>}
@@ -83,9 +105,10 @@ export default function Page() {
                 </div>
             </div>
         </div>}
-
+            <a ref={downloadLinkRef}></a>
         </Form>}
         </Formik>
+
         <ToastContainer/>
     </>
 }

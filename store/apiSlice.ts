@@ -1169,12 +1169,24 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
+        downloadSubscribersByMailingListId: builder.mutation<string, string>({
+            query(mailingListId) {
+                return {
+                    url: `/admin/c/mailing-lists/download-subscribers`,
+                    method: "POST",
+                    responseHandler: async (response) => window.URL.createObjectURL(await response.blob()),
+                    cache: "no-cache",
+                    body: {mailingListId}
+                };
+            },
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDownloadSubscribersByMailingListIdMutation,
     useCreateProductAvailableNotificationMutation,
     useGetSingleProductSalesSummaryQuery,
     useGetReferredAccountsSummaryMutation,
