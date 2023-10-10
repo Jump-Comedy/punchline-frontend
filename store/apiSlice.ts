@@ -88,6 +88,7 @@ import {GiftCardValues} from "../components/gift-card-form-fields";
 import {additionalStoreProductsRelations} from "../utils/get-products-by-region";
 import {DiscountEmailActionValues} from "../components/discount-email-action-form-fields";
 import {AccountPrivilegeValues} from "../components/account-privilege-form-fields";
+import {NotifyWhenProductAvailableValues} from "../components/notify-when-product-available-form";
 
 
 // Define our single API slice object
@@ -1161,12 +1162,20 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: ReferredAccountTotal[]} ) => (response.data),
         }),
+        createProductAvailableNotification: builder.mutation<void, NotifyWhenProductAvailableValues>({
+            query: (payload) => ({
+                url: `/store/c/notifications/product-available`,
+                method: "POST",
+                body: payload
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCreateProductAvailableNotificationMutation,
     useGetSingleProductSalesSummaryQuery,
     useGetReferredAccountsSummaryMutation,
     useGetReferralTransactionsMutation,
