@@ -29,7 +29,7 @@ export default [
     },
     {
         title: 'Make Tickets Available Later',
-        description: 'Publish your event but prevent tickets from being sold until a certain date.',
+        description: 'Publish your event but prevent tickets from being sold until a certain date. Customers have an option to get notified.',
     },
     {
         title: 'Link to Non-Jump Site for Orders',
@@ -62,6 +62,10 @@ export default [
     {
         title: 'Calendar Invites',
         description: 'Send automatic calendar invites to people who purchased tickets with event details right in the calendar event.'
+    },
+    {
+        title: 'Add to Apple Wallet',
+        description: 'Add tickets to your Apple Wallet from your email or from the order confirmation page.'
     },
     {
         title: 'One-Click Ticket Claims',
