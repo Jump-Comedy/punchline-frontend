@@ -31,7 +31,7 @@ export const isAvailableForSale = (product: Product): boolean => {
         // @ts-ignore
         const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
         // @ts-ignore
-        const availableAt = dayjs.tz(product.availableAt, product.venueArrangement.venue.timezone)
+        const availableAt = dayjs(product.availableAt).tz(product.venueArrangement.venue.timezone)
         return today.isSameOrAfter(availableAt)
     }
 }
