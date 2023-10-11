@@ -256,6 +256,7 @@ export default function Page({params}: any) {
                 } }>{ props =>
                     <Form>
                 <h3 className="font-bold text-lg">{seat.seatNumber}</h3>
+                        <div className={"text-gray-300 text-xs"}>Seat ID: {seat?.id}</div>
                 <div className="py-4 flex flex-col gap-y-2">
                     <div className={"flex gap-y-2 flex-col bg-gray-200 rounded p-2"}>
                         <div>Only applicable for numeric seat numbers.</div>
