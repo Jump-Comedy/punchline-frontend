@@ -1,6 +1,6 @@
 "use client"
 import {useSelector} from "react-redux";
-import {deleteLineItemFromCart, replaceCart, selectCartState} from "../store/cart-slice";
+import {replaceCart, selectCartState} from "../store/cart-slice";
 import {useEffect, useState} from "react";
 import {cartNeedsSeatsSelected, getNumSeatsNeedingToBeSelected, Seating} from "../utils/seating";
 import {Cart} from "@medusajs/medusa";
@@ -89,9 +89,9 @@ export default function SeatSelector() {
     })
 
     const cancelSeatSelection = async () => {
-        if (lineItemId) {
-            await dispatch(deleteLineItemFromCart(lineItemId))
-        }
+        localStorage.removeItem("cartId")
+        setShowSeatSelector(false)
+        window.location.href = '/'
     }
 
     function onSeatingChartUpdate (seatsSelected: SeatNumberAndId[]): undefined {
@@ -114,11 +114,11 @@ export default function SeatSelector() {
                         </div>
                         <div className="font-bold text-lg text-center flex flex-col gap-y-2">
                             <div>Please select <span className={"font-bold"}>{seatingChartContainer.seatSelectionsRequired}</span> seats.</div>
-                            <div className={"text-gray-500 text-xs"}>You have 10 minutes to checkout after selecting seats.</div>
+                            <div className={"text-gray-500 text-xs"}>You have 10 minutes to checkout after selecting seats. For support, contact info@mycomedytickets.com</div>
                         </div>
 
                     <div className={"flex gap-x-2"}>
-                        <button className={"btn btn-ghost"} onClick={cancelSeatSelection}>Cancel</button>
+                        <button className={"btn btn-error"} onClick={cancelSeatSelection}>Cancel and Start Over</button>
                         <button className={"btn btn-primary"} onClick={saveSeatSelection} disabled={seatingChartContainer.seatSelectionsRequired !== seatsSelected.length}>Save Seat Selection</button>
                     </div>
                     </div>
