@@ -30,10 +30,12 @@ export default function Page() {
         <OrderTabs activeId={"sales-summary"}/>
         {records && records.length !== 0  ? <>
             <SalesSummary items={records}/>
+        </> : <div className={"mt-2"}>No orders found.</div>}
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
             pageCount={pageCount}
         />
-        </> : <div className={"mt-2"}>No orders found.</div>}</>
+
+    </>
 }
