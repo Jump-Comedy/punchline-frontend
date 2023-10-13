@@ -96,7 +96,7 @@ export default function SeatSelector() {
     const cancelSeatSelection = async () => {
         localStorage.removeItem("cartId")
         setShowSeatSelector(false)
-        window.location.href = '/'
+        window.location.reload()
     }
 
     function onSeatingChartUpdate (seatsSelected: SeatNumberAndId[]): undefined {
