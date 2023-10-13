@@ -926,6 +926,16 @@ export const apiSlice = createApi({
                 };
             },
         }),
+        publicDownloadPdfByOrderId: builder.mutation<string, string>({
+            query(orderId) {
+                return {
+                    url: `/store/c/order/${orderId}/download-tickets`,
+                    method: "POST",
+                    responseHandler: async (response) => window.URL.createObjectURL(await response.blob()),
+                    cache: "no-cache",
+                };
+            },
+        }),
         uploadSingleImage: builder.mutation({
             query: (payload) => ({
                 url: "/admin/images",
@@ -1186,6 +1196,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    usePublicDownloadPdfByOrderIdMutation,
     useDownloadSubscribersByMailingListIdMutation,
     useCreateProductAvailableNotificationMutation,
     useGetSingleProductSalesSummaryQuery,
