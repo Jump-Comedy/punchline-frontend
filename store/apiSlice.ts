@@ -164,8 +164,8 @@ export const apiSlice = createApi({
                 items: response.items
             }),
         }),
-        getProductSalesSummary: builder.query<PaginatedList<any>, PaginationInput>({
-            query: (input) => `/admin/analytics/product/sales/summary?limit=${input.limit}&offset=${input.offset}`,
+        getProductSalesSummary: builder.query<PaginatedList<any>, PaginationInput & {accountId: string}>({
+            query: (input) => `/admin/analytics/product/sales/summary?accountId=${input.accountId}&limit=${input.limit}&offset=${input.offset}`,
         }),
         getCurrencies: builder.query<Currency[], void>({
             query: () => '/admin/currencies',
