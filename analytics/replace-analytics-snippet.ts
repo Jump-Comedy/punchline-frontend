@@ -9,6 +9,10 @@ export function replaceAnalyticsCode(code: string, order: Order | undefined) {
         code = code.replaceAll("ORDER_ID", order.id)
         code = code.replaceAll("AMOUNT", `${order.subtotal/100}`)
         code = code.replaceAll("CURRENCY", order.currency_code.toUpperCase())
+    } else {
+        code = code.replaceAll("ORDER_ID", 'ignore')
+        code = code.replaceAll("AMOUNT", '0')
+        code = code.replaceAll("CURRENCY", 'NOTACURRENCY')
     }
     return code.replaceAll("FBQ_REPLACEMENT_TOKEN", fbqReplacementValue)
 }
