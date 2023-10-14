@@ -1190,12 +1190,20 @@ export const apiSlice = createApi({
                 };
             },
         }),
+        resendVerificationEmail: builder.mutation<any, string>({
+            query: (sub) => ({
+                url: `/store/c/auth/resend-verification-email`,
+                method: "POST",
+                body: {sub}
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useResendVerificationEmailMutation,
     usePublicDownloadPdfByOrderIdMutation,
     useDownloadSubscribersByMailingListIdMutation,
     useCreateProductAvailableNotificationMutation,
