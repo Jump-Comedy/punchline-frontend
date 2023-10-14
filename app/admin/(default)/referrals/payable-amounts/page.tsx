@@ -12,7 +12,7 @@ export default function Page() {
         <ReferralTabs activeId={'payable-amounts'}/>
         <PageName title={"Payable"}/>
         <div className={"flex gap-4"}>
-        {referrals?.map(r =>
+        {referrals.map(r =>
             <div key={r.type}>
                 {r.amounts.map(a => <div key={a.currency}>
                     <div className="stats shadow">
@@ -26,6 +26,8 @@ export default function Page() {
             </div>
         )}
         </div>
+        {referrals.length === 0 && <div>You have no referrals right now - you get paid per ticket sale for anyone you
+            refer to JumpComedy.com. Email info@mycomedytickets.com for more.</div>}
 
     </>
 }

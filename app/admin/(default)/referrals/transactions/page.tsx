@@ -13,6 +13,7 @@ import {formatAmount} from "../../../../../utils/price";
 import Link from "next/link";
 import {ReferralTabs} from "../../../../../components/referral-tabs";
 import {PageName} from "../../../../../components/page-name";
+import EmptyListState from "../../../../../components/empty-list-state";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -38,7 +39,7 @@ export default function Page() {
     return <>
         <ReferralTabs activeId={'transactions'}/>
         <PageName title={"Transactions"}/>
-        <TableWrapper>
+        {referralTransactions.length ? <TableWrapper>
             <thead className="bg-gray-50">
             <tr>
                 <TableColumn heading={true}>
@@ -56,7 +57,7 @@ export default function Page() {
             </tr>)}
 
             </tbody>
-        </TableWrapper>
+        </TableWrapper> : <EmptyListState list={referralTransactions} message={'No earnings from referrals'}/>}
 
 
         <ReactPaginate

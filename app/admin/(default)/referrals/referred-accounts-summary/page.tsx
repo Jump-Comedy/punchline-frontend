@@ -5,6 +5,7 @@ import TableColumn from "../../../../../components/tables/table-column";
 import {formatAmount} from "../../../../../utils/price";
 import {ReferralTabs} from "../../../../../components/referral-tabs";
 import {PageName} from "../../../../../components/page-name";
+import EmptyListState from "../../../../../components/empty-list-state";
 
 export default function Page() {
     const {referredAccountTotals} = useReferredAccountSummary()
@@ -14,7 +15,7 @@ export default function Page() {
     return <div>
         <ReferralTabs activeId={'summary'}/>
         <PageName title={"Referred Accounts"}/>
-        <TableWrapper>
+        {referredAccountTotals.length ? <TableWrapper>
             <thead>
                 <tr>
                     <TableColumn heading={true}>
@@ -37,7 +38,7 @@ export default function Page() {
                     </TableColumn>
                 </tr>)}
             </tbody>
-        </TableWrapper>
+        </TableWrapper> : <EmptyListState list={referredAccountTotals} message={'You have no referrals.'}/>}
     </div>
 
 
