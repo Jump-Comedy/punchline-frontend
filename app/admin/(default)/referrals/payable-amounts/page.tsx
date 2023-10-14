@@ -2,9 +2,12 @@
 import {useReferralAmounts} from "../../../../../hooks/referral-amounts";
 import {PageName} from "../../../../../components/page-name";
 import {ReferralTabs} from "../../../../../components/referral-tabs";
-import {PaymentTransactionStatus} from "../../../../../models/models";
+import {PaymentTransactionStatus, ReferralFeeAmounts} from "../../../../../models/models";
 import {formatAmount} from "../../../../../utils/price";
 
+function hasReferrals(referrals: ReferralFeeAmounts[]): boolean {
+    return referrals.some(r => r.amounts.length !== 0)
+}
 export default function Page() {
     const referrals = useReferralAmounts()
     if (!referrals) return <div></div>
@@ -26,7 +29,7 @@ export default function Page() {
             </div>
         )}
         </div>
-        {referrals.length === 0 && <div>You have no referrals right now - you get paid per ticket sale for anyone you
+        {!hasReferrals(referrals) && <div>You have no referrals right now - you get paid per ticket sale for anyone you
             refer to JumpComedy.com. Email info@mycomedytickets.com for more.</div>}
 
     </>
