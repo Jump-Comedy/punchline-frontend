@@ -27,6 +27,8 @@ import {isApiError} from "../../../guards/isApiError";
 import {toastWarning} from "../../../utils/display-errors";
 import {FaCircleNotch} from "react-icons/fa";
 import * as React from "react";
+import {Product} from "../../../models/models";
+import slugify from "slugify";
 
 export type CartCustomerValues = {
     firstName: string
@@ -100,7 +102,8 @@ export default function Page() {
     const onSuccess = (cart: Cart) => {
         const productIds = cart.items.map(i => i.variant.product_id).join(",")
         const variantIds = cart.items.map(i => i.variant_id).join(",")
-        router.push(`/store/order/complete/${cart.id}?pid=${productIds}&vid=${variantIds}&content_id=${productIds}|${variantIds}`)
+        const accountNames = encodeURIComponent(slugify(cart.items.map(i => (i.variant.product as Product).account.name).join(","), {strict: true}).toLowerCase())
+        router.push(`/store/order/complete/${cart.id}?pid=${productIds}&vid=${variantIds}&content_id=${productIds}|${variantIds}|${accountNames}`)
     }
 
     const removeDiscount = async (code: string) => {
