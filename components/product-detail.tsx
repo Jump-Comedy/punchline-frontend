@@ -23,11 +23,13 @@ import dayjs from "dayjs";
 import {Message} from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
+import {useCart} from "../hooks/cart";
 
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 export default function ProductDetail({product}: {product: Product}) {
+    const cart = useCart()
     const router = useRouter()
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
@@ -35,6 +37,16 @@ export default function ProductDetail({product}: {product: Product}) {
     const dispatch = useAppDispatch();
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [availableForSale, setIsAvailableForSale] = useState(false)
+    const [hasPricesForCartRegion, setHasPricesForCartRegion] = useState<boolean>()
+
+    useEffect(() => {
+        if (!cart?.region?.currency_code) return
+        const cartCurrency = cart.region.currency_code
+        const productCurrencies = product.variants.flatMap(v => v.prices.map(p => p.currency_code))
+        setHasPricesForCartRegion(
+            productCurrencies.includes(cartCurrency)
+        )
+    }, [cart, product])
 
     const addToCart = async (action: string) => {
         if (action === "checkout") {
@@ -78,7 +90,7 @@ export default function ProductDetail({product}: {product: Product}) {
         setShowAddToBag(firstVariantCanBeAddedToCart(product))
     }, [product, setVariantId])
 
-    if (product === undefined) return <></>;
+    if (product === undefined || hasPricesForCartRegion === undefined) return <></>;
     return <><div className="bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
             <div className="lg:max-w-lg lg:self-auto">
@@ -110,11 +122,7 @@ export default function ProductDetail({product}: {product: Product}) {
             {/* Product form */}
             <div className="mt-10">
                 <section aria-labelledby="options-heading">
-                    <h2 id="options-heading" className="sr-only">
-                        Product options
-                    </h2>
-
-                    <form>
+                    {hasPricesForCartRegion ? <form>
 
                             <div className="sm:flex sm:justify-between">
                                 <ProductVariantOptions product={product} setVariantId={(variantId) => setVariantId(variantId)}/>
@@ -134,7 +142,8 @@ export default function ProductDetail({product}: {product: Product}) {
 
                             </>}
                         </>}
-                    </form>
+                    </form> : <Message message={"There are no prices for this country. Try changing the country in the top-left corner by clicking on the flag."} title={"No Prices for Country"} type={"warning"}/>}
+
                     <div className="mt-10">
                         <Participants variantParticipants={selectedVariant?.variantParticipants}/>
                     </div>
