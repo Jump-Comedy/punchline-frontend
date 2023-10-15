@@ -16,7 +16,6 @@ export default function ProductVariantOptions({product, setVariantId}: ProductVa
             <RadioGroup.Label className="block text-sm font-medium text-gray-700">{product.isPass ? 'Price' : o.title}</RadioGroup.Label>
             <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {(product.activeVariants.length !== 0 ? product.activeVariants : product.inactiveVariants).map((v: ProductVariant) => (
-                    v.options.map(o => (
                         <RadioGroup.Option
                             as="div"
                             onClick={() => setVariantId(v.id)}
@@ -33,7 +32,7 @@ export default function ProductVariantOptions({product, setVariantId}: ProductVa
                                 <>
                                 <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
                                     {!product.is_giftcard && <VariantInfo variant={v}/>}
-                                        <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
+                                    <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
                                     </RadioGroup.Label>
                                     {!product.is_giftcard && <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
                                         <StockIndicator inventory_quantity={v.inventory_quantity}/>
@@ -48,8 +47,8 @@ export default function ProductVariantOptions({product, setVariantId}: ProductVa
                                     />
                                 </>
                             )}
-                        </RadioGroup.Option>)
-                    )))}
+                        </RadioGroup.Option>
+                    ))}
             </div>
         </RadioGroup>
     ))}</>
