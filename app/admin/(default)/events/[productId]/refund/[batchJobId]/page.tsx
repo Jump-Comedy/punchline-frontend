@@ -1,0 +1,59 @@
+"use client"
+import * as React from "react";
+import {useEffect, useState} from "react";
+import {BatchJob} from "@medusajs/medusa";
+import {FaCircleNotch} from "react-icons/fa";
+import {formatAsPercentage, getErrorMessage, isError} from "../../../../../../../utils/batch-job";
+import {useMedusa} from "../../../../../../../hooks/medusa";
+import {PageName} from "../../../../../../../components/page-name";
+import {Message} from "../../../../../../../components/message";
+
+function getPercentageComplete(batchJob: BatchJob): string | React.ReactNode {
+    if (batchJob.result) {
+        return formatAsPercentage(batchJob.result.progress as number)
+    } else {
+        return <FaCircleNotch className={"fa-spin h-8 w-8"}/>
+    }
+}
+
+export default function Page({params}: any) {
+
+    const [batchJob, setBatchJob] = useState<BatchJob>()
+    const {medusa} = useMedusa()
+    const [refresh, setRefresh] = useState(0)
+
+    useEffect(() => {
+        setTimeout(() => setRefresh(r => r + 1), 5000)
+    }, [refresh])
+
+    useEffect(() => {
+        const load = async () => {
+            setBatchJob((await medusa.admin.batchJobs.retrieve(params.batchJobId)).batch_job)
+        }
+        load()
+    }, [refresh])
+
+    if (!batchJob) return <div>Loading...</div>
+    return <div>
+        <PageName title={`Mass Refund Status For for ${batchJob.context.productTitle}`}/>
+        <p className={"mb-4"}>This page refreshes automatically and shows the latest status of the mass refund.</p>
+        {isError(batchJob) &&
+            <Message title={"Error Processing Mass Refund"} message={getErrorMessage(batchJob)} type={"warning"}/>}
+        {!isError(batchJob) &&
+            <div className="stats shadow">
+                <div className="stat place-items-center">
+                    <div className="stat-title">Total Records</div>
+                    <div className="stat-value">{batchJob.result ? batchJob.result.count : <FaCircleNotch className={"fa-spin h-8 w-8"}/>}</div>
+                </div>
+                <div className="stat place-items-center">
+                    <div className="stat-title">Records Processed</div>
+                    <div className="stat-value">{batchJob.result ? batchJob.result.advancement_count : <FaCircleNotch className={"fa-spin h-8 w-8"}/>}</div>
+                </div>
+                <div className="stat place-items-center">
+                    <div className="stat-title">Percentage Complete</div>
+                    <div className="stat-value">{getPercentageComplete(batchJob)}</div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,4 +1,5 @@
 "use client"
+import * as React from "react";
 import {useEffect, useState} from "react";
 import {useMedusa} from "../../../../../../../hooks/medusa";
 import {BatchJob} from "@medusajs/medusa";
@@ -7,26 +8,7 @@ import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
 import {Message} from "../../../../../../../components/message";
 import Link from "next/link";
 import {FaCircleNotch} from "react-icons/fa";
-import * as React from "react";
-
-function formatAsPercentage(n: number): string {
-    return Number(n).toLocaleString(undefined,{style: 'percent', minimumFractionDigits:0});
-}
-function isError(batchJob: BatchJob): boolean {
-    return batchJob.status === "failed" && batchJob.result && (batchJob.result as any).errors && (batchJob.result as any).errors.length
-}
-
-function getErrorMessage(batchJob: BatchJob): string {
-    if (isError(batchJob)) {
-        return (batchJob.result as any).errors[0]
-    } else {
-        return ""
-    }
-}
-
-function isCompleted(batchJob: BatchJob): boolean {
-    return batchJob.status === "completed"
-}
+import {formatAsPercentage, getErrorMessage, isCompleted, isError} from "../../../../../../../utils/batch-job";
 
 function getPercentageComplete(batchJob: BatchJob): string | React.ReactNode {
     if (batchJob.result) {

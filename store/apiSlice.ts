@@ -1197,6 +1197,13 @@ export const apiSlice = createApi({
                 body: {sub}
             })
         }),
+        createMassRefundForProduct: builder.mutation<any, string>({
+            query: (productId) => ({
+                url: `/admin/c/products/mass-refund`,
+                method: "POST",
+                body: {productId}
+            })
+        }),
         checkInventory: builder.mutation<boolean, string>({
             query: (cartId) => ({
                 url: `/store/c/carts/check-inventory`,
@@ -1212,6 +1219,7 @@ export const apiSlice = createApi({
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
     useCheckInventoryMutation,
+    useCreateMassRefundForProductMutation,
     useResendVerificationEmailMutation,
     usePublicDownloadPdfByOrderIdMutation,
     useDownloadSubscribersByMailingListIdMutation,
