@@ -41,7 +41,7 @@ export default function AddDraftOrderInvite({product, onClose, onComplete}: {pro
                 </div>
                 <TextInput label={"Maximum Tickets per Showtime per Email"} name={"maxTicketsPerShowPerEmail"}/>
                 <TextInput label={"Maximum Tickets Overall"} name={"maxTickets"}/>
-                <TextInput label={"Default Value of Tickets"} name={"defaultTicketsPerShowPerEmail"}/>
+                <TextInput label={"Default Value of Tickets Input Box Customer Sees"} name={"defaultTicketsPerShowPerEmail"}/>
                 <div className="modal-action">
                     <button className={"btn btn-sm btn-ghost"} onClick={() => onClose()}>Cancel</button>
                     <button className={"btn btn-primary btn-sm"} type={"submit"}>Create Link</button>
