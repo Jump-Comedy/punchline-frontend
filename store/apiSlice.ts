@@ -1197,12 +1197,21 @@ export const apiSlice = createApi({
                 body: {sub}
             })
         }),
+        checkInventory: builder.mutation<boolean, string>({
+            query: (cartId) => ({
+                url: `/store/c/carts/check-inventory`,
+                method: "POST",
+                body: {cartId},
+            }),
+            transformResponse: (response: { data: boolean} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCheckInventoryMutation,
     useResendVerificationEmailMutation,
     usePublicDownloadPdfByOrderIdMutation,
     useDownloadSubscribersByMailingListIdMutation,

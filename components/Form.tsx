@@ -17,6 +17,7 @@ import {ToastContainer, toast} from 'react-toastify';
 import {useFeatureFlag} from "../hooks/feature-flag";
 import {CartCustomerValues} from "../app/store/cart/page";
 import {Cart} from "@medusajs/medusa";
+import {useCheckInventoryMutation} from "../store/apiSlice";
 
 type FormProps = {
     clientSecret: string;
@@ -32,6 +33,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
     const router = useRouter()
     const {flagValue: enableThirdPartyPayments} = useFeatureFlag("third_party_payments")
     const [submittingPayment, setSubmittingPayment] = useState(false);
+    const [checkInventory] = useCheckInventoryMutation()
 
     useEffect(() => {
         elements?.update({appearance: {theme: "flat"}})
@@ -41,6 +43,23 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
         e.preventDefault()
         try {
             setSubmittingPayment(true)
+            // check if inventory for any item is low
+            const remainingInventory = cart.items.map(i => i.variant.inventory_quantity);
+            const doInventoryCheck = remainingInventory.some(n => n < 10)
+            if (doInventoryCheck) {
+                try {
+                    const result = await checkInventory(cart.id).unwrap()
+                    if (!result) {
+                        toast.warning("Not enough inventory for some of the items in your cart.")
+                        setSubmittingPayment(false)
+                        return
+                    }
+                } catch (e: any) {
+                    setSubmittingPayment(false)
+                    toast.warning(e.message)
+                    return
+                }
+            }
             let result
             if (enableThirdPartyPayments) {
                 result = await stripe?.confirmPayment({
