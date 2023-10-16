@@ -115,6 +115,10 @@ export default function Page({params}: any) {
                 dispatch(addError(e.data.error))
             }
         }
+        setSelectedSeats(undefined)
+        setClaimTicketsLoader(false)
+        setVariantSeating(undefined)
+        setVariantIdsWhereSeatingHasBeenSelected([])
         setClaimTicketsLoader(false)
     }
     if (!site) return <></>
@@ -185,8 +189,10 @@ export default function Page({params}: any) {
             })
             setClaimTicketsLoader(false)
         }} onCancel={() => {
+            setSelectedSeats(undefined)
             setClaimTicketsLoader(false)
             setVariantSeating(undefined)
+            setVariantIdsWhereSeatingHasBeenSelected([])
         }
         }
 
