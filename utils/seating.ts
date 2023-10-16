@@ -13,9 +13,12 @@ export type VariantSeating = {
 }
 
 export function getNumSeatsNeedingToBeSelected(cart: Cart, variantId: string) {
-    const seating = cart.context.seating as Seating
-    const found = seating.variantSeating.find(vs => vs.variantId === variantId)
-    return found ? found.seatSelectionsRequired : 0
+    const seating = cart.context?.seating as Seating
+    if (seating) {
+        const found = seating.variantSeating.find(vs => vs.variantId === variantId)
+        return found ? found.seatSelectionsRequired : 0
+    }
+    return 0
 }
 
 export function cartNeedsSeatsSelected(cart: Cart): boolean {
@@ -23,5 +26,8 @@ export function cartNeedsSeatsSelected(cart: Cart): boolean {
         return false
     }
     const seating = cart.context.seating as Seating
+    if (!seating.variantSeating) {
+        return false
+    }
     return seating.variantSeating.some(vs => vs.seatSelectionsRequired !== vs.seatSelections.length)
 }
