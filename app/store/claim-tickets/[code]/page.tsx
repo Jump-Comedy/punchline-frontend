@@ -8,7 +8,6 @@ import {
 import {toShowtimeShort} from "../../../../utils/date";
 import {TextInput} from "../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
-import Button from "../../../../components/forms/button";
 import CustomerPersonalInfoFields from "../../../../components/customer-personal-info-fields";
 import useCustomerInfoValues from "../../../../hooks/customer-info-values";
 import {usePathname} from "next/navigation";
@@ -21,8 +20,12 @@ import Image from 'next/image'
 import React, {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {selectSite} from "../../../../store/site-slice";
+import SeatSelectorForCompTickets from "../../../../components/seat-selector-for-comp-tickets";
+import {VariantSeating} from "../../../../utils/seating";
+import {ReserveSeatValues} from "../../../../components/seat-selector";
 
 export type CreateDraftOrderValues = {
+    selectedSeats?: ReserveSeatValues
     email: string
     code: string
     variantId: string
@@ -41,6 +44,9 @@ export default function Page({params}: any) {
     const [claimTicketsLoader, setClaimTicketsLoader] = useState(false)
     const [ticketsClaimed, setTicketsClaimed] = useState(false)
     const site = useSelector(selectSite)
+    const [variantIdsWhereSeatingHasBeenSelected, setVariantIdsWhereSeatingHasBeenSelected] = useState<string[]>([])
+    const [variantSeating, setVariantSeating] = useState<VariantSeating>()
+    const [selectedSeats, setSelectedSeats] = useState<ReserveSeatValues>()
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
@@ -76,6 +82,41 @@ export default function Page({params}: any) {
         }
         return true;
     }
+
+    const onSubmit = async (values: any) => {
+        dispatch(clearMessages())
+        setClaimTicketsLoader(true)
+        setTicketsClaimed(false)
+        const customer = await validateCustomerFields(values)
+        if (customer) {
+            try {
+                const variant = invite?.variants.find(v => values.variantId === v.id)
+                if (!variant) {
+                    throw new Error("Could not find variant")
+                } else if (variant.seatingChart && !variantIdsWhereSeatingHasBeenSelected.includes(variant.id)) {
+                    setVariantSeating( {
+                        seatSelectionsRequired: Number(values.quantity),
+                        variantId: variant.id,
+                        seatSelections: []
+                    } )
+                    return
+                }
+                await createDraftOrder({
+                    selectedSeats,
+                    email: values.email,
+                    variantId: values.variantId,
+                    code: params.code,
+                    quantity: values.quantity,
+                    regionId: values.regionId
+                }).unwrap()
+                dispatch(addSuccess("Your tickets have been claimed and emailed to you."))
+                setTicketsClaimed(true)
+            } catch (e: any) {
+                dispatch(addError(e.data.error))
+            }
+        }
+        setClaimTicketsLoader(false)
+    }
     if (!site) return <></>
     if (isLoading || !invite) return <div>Loading...</div>
     return <>
@@ -86,34 +127,12 @@ export default function Page({params}: any) {
                     _quantity: invite.variants.map(() => invite.defaultTicketsPerShowPerEmail),
                     regionId: localStorage.getItem("regionId"), quantity: 0, variantId: '', code: params.code}
                 }
-                onSubmit={async (values: any) => {
-                    dispatch(clearMessages())
-                    setClaimTicketsLoader(true)
-                    setTicketsClaimed(false)
-                    const customer = await validateCustomerFields(values)
-                    if (customer) {
-                        try {
-                            await createDraftOrder({
-                                email: values.email,
-                                variantId: values.variantId,
-                                code: params.code,
-                                quantity: values.quantity,
-                                regionId: values.regionId
-                            }).unwrap()
-                            dispatch(addSuccess("Your tickets have been claimed and emailed to you."))
-                            setTicketsClaimed(true)
-                        } catch (e: any) {
-                            dispatch(addError(e.data.error))
-                        }
-                    }
-                    setClaimTicketsLoader(false)
-        }}>{props => <Form>
+                onSubmit={(values) => undefined}>{props => <Form>
             <div className={"flex flex-col gap-y-8 max-w-2xl"}>
             <CustomerPersonalInfoFields marketingOptIn={false} enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
 
 
         {invite.variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>
-
 
             <div className="md:flex md:items-center md:justify-between md:space-x-5">
                 <div className="flex items-start space-x-5">
@@ -129,10 +148,6 @@ export default function Page({params}: any) {
                             <span className="absolute inset-0 shadow-inner rounded-full" aria-hidden="true" />
                         </div>
                     </div>
-                    {/*
-          Use vertical padding to simulate center alignment when both lines of text are one line,
-          but preserve the same layout if the text wraps without making the image jump around.
-        */}
                     <div className="pt-1.5">
                         <h1 className="text-xl font-bold text-gray-900">{v.product.title}</h1>
                         <p className="text-sm font-medium text-gray-500">
@@ -144,16 +159,38 @@ export default function Page({params}: any) {
                 </div>
                 {!ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4 items-center">
                     <div className={"w-16"}><TextInput name={`_quantity[${idx}]`}/></div>
-                    <button className={`btn btn-primary ${claimTicketsLoader ? 'disabled' : ''}`} disabled={claimTicketsLoader} onClick={() => {
-                        props.setFieldValue("quantity", props.values._quantity[idx])
+                    <button className={`btn btn-primary ${claimTicketsLoader ? 'disabled' : ''}`} disabled={claimTicketsLoader} onClick={async () => {
+                        props.values.quantity = props.values._quantity[idx] as number
                         props.values.variantId = v.id
+                        await onSubmit(props.values)
                     }
-                    } type={"submit"}>{claimTicketsLoader ? 'Claiming...' : 'Claim Tickets'}</button>
+                    } type={"button"}>
+                        {claimTicketsLoader ? 'Claiming...' : <>
+                            {v.seatingChart && !selectedSeats && 'Select Seats'}
+                            { ((v.seatingChart && selectedSeats) || (!v.seatingChart)) && 'Claim Tickets '}
+                        </>}
+                    </button>
                 </div>}
                 {ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4">Tickets emailed to you!</div>}
             </div>
         </div>)}
             </div></Form>}</Formik>
+
+        {variantSeating && <SeatSelectorForCompTickets variantSeating={ variantSeating  } onSeatsSelected={ (values) => {
+            setSelectedSeats(values)
+            setVariantIdsWhereSeatingHasBeenSelected(v => {
+                const newOne = structuredClone(v)
+                newOne.push(variantSeating.variantId)
+                return newOne
+            })
+            setClaimTicketsLoader(false)
+        }} onCancel={() => {
+            setClaimTicketsLoader(false)
+            setVariantSeating(undefined)
+        }
+        }
+
+        />}
     </>
 }
 

@@ -21,7 +21,7 @@ import {useRouter} from "next/navigation";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 export type ReserveSeatValues = {
-    cartId: string,
+    cartId?: string,
     variantId: string
     seatNumbersAndIds: SeatNumberAndId[]
 }
@@ -51,16 +51,11 @@ export default function SeatSelector() {
         const load = async () => {
             const seating = cart.context.seating as Seating
             const variantSeating = seating.variantSeating.find(vs => vs.seatSelections.length < vs.seatSelectionsRequired)
-            console.log("variant seating ", variantSeating)
             if (variantSeating) {
-                console.log("variantSeating.variantId = ", variantSeating.variantId)
                 const variant = await getVariant(variantSeating.variantId).unwrap();
-                console.log("Variant is ", JSON.stringify(variant, null, 2))
-                console.log("variant id ", variant.id)
                 setVariant(variant)
                 const seatSelectionsRequired = getNumSeatsNeedingToBeSelected(cart, variantSeating.variantId);
                 const seatAllocations = await getSeatAllocations({cartId: cart.id, variantId: variantSeating.variantId}).unwrap()
-                console.log("seating chart is ", variant.seatingChart)
                 const seatingChart = await getSeatingChart(variant.seatingChart.id).unwrap()
                 const lineItemId = cart.items.find(i => i.variant_id === variant.id)
                 setLineItemId(lineItemId ? lineItemId.id : undefined)

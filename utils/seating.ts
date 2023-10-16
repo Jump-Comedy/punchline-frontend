@@ -4,7 +4,7 @@ export type Seating = {
     variantSeating: VariantSeating[]
 }
 
-type VariantSeating = {
+export type VariantSeating = {
     variantId: string
     seatSelectionsRequired: number
     seatSelections: {
