@@ -120,7 +120,7 @@ export default function Page({params}: any) {
     if (!site) return <></>
     if (isLoading || !invite) return <div>Loading...</div>
     return <>
-        <PageName title={"Claim Tickets"}/>
+        <PageName title={"Comp Tickets"}/>
         <Formik enableReinitialize={true}
                 initialValues={ {
                     ...customerInfoInitialValues,

@@ -49,10 +49,10 @@ export default function Page({params}: any) {
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
-                <li>Purchase Invites</li>
+                <li>Comp Tickets</li>
             </ul>
         </div>
-        <PageName title={`Create Purchase Invites for ${product.title}`}/>
+        <PageName title={`Create Tickets for ${product.title}`}/>
 
         <TableActionHeader title={"Invites"}
                            description={"List of invites created for this event."}
@@ -88,7 +88,7 @@ export default function Page({params}: any) {
                 </tr>
             ))}
             </tbody>
-        </TableWrapper> : <EmptyListState list={invites} message="No purchase invites exist."/>}
+        </TableWrapper> : <EmptyListState list={invites} message="No comp invites exist."/>}
 
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
             <AddDraftOrderInvite onComplete={() => refetch()} onClose={() => setShowAddModal(false)} product={product}/>

@@ -72,8 +72,8 @@ export default [
         description: 'Add tickets to your Apple Wallet from your email or from the order confirmation page.'
     },
     {
-        title: 'One-Click Ticket Claims',
-        description: 'Want to offer free tickets to your mailing list for a show that&pos;s slow in selling out? Customers can claim tickets with one click'
+        title: 'One-Click Comp Tickets',
+        description: 'Want to offer free tickets to a partner business, a mailing list for a show that&pos;s slow in selling out? Customers can claim tickets with one click.'
     },
 
     {
