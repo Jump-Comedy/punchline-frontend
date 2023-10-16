@@ -125,8 +125,8 @@ export default function Page() {
                     <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Title</th>
                     <TableColumn heading={true} hideOnMobile={true}>Orders</TableColumn>
                     <TableColumn heading={true} hideOnMobile={true}>Tickets</TableColumn>
-                    <TableColumn heading={true} hideOnMobile={true}>City</TableColumn>
-                    <TableColumn heading={true}>More Options</TableColumn>
+                    <TableColumn heading={true}>More</TableColumn>
+                    <TableColumn heading={true}>City</TableColumn>
                 </tr>
                 </thead>
                             <tbody className="divide-y divide-gray-200 bg-white">
@@ -165,9 +165,6 @@ export default function Page() {
                     <TableColumn hideOnMobile={true}>
                         <TableLink href={`/admin/events/${p.id}/tickets`}>
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                        <span className={"text-gray-500 font-normal"}>{p.venueArrangement.venue.city.name}, {p.venueArrangement.venue.province}</span>
                     </TableColumn>
                     <TableColumn>
                         <div className={`dropdown dropdown-end`}>
@@ -221,6 +218,9 @@ export default function Page() {
                                 </li>
                             </ul>
                         </div>
+                    </TableColumn>
+                    <TableColumn>
+                        <span className={"text-gray-500 font-normal"}>{p.venueArrangement.venue.city.name}, {p.venueArrangement.venue.province}</span>
                     </TableColumn>
                 </tr>
                 ))}
