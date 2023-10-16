@@ -52,7 +52,7 @@ export default function Page({params}: any) {
                 <li>Comp Tickets</li>
             </ul>
         </div>
-        <PageName title={`Create Tickets for ${product.title}`}/>
+        <PageName title={`Comp Tickets for ${product.title}`}/>
 
         <TableActionHeader title={"Invites"}
                            description={"List of invites created for this event."}
