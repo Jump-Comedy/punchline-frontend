@@ -85,6 +85,10 @@ export default [
         title: 'Hassle-free Refunds',
         description: 'With just a couple clicks you can effortlessly issue refunds for any shows.'
     },
+    {
+        title: 'Mass Refunds',
+        description: 'Cancelling an event? Issue refunds for all orders with one click.'
+    },
 
     {
         title: 'Share Revenue and Tickets Sold Details',
