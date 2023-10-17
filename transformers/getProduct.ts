@@ -64,11 +64,13 @@ export function productTransformer(product: Product): Product {
         }
     })
     for (const a of activeVariants) {
-        a.variantParticipants.sort((a, b) => {
-            if (a.role === "headliner") return -1
-            else if (b.role === "headliner") return 1
-            else return 0
-        })
+        if (a.variantParticipants) {
+            a.variantParticipants.sort((a, b) => {
+                if (a.role === "headliner") return -1
+                else if (b.role === "headliner") return 1
+                else return 0
+            })
+        }
     }
     const inactiveVariants = product.variants.filter(v => !activeVariants.some(av => av.id === v.id))
     return {...product, activeVariants, inactiveVariants} as Product
