@@ -56,8 +56,8 @@ export function productTransformer(product: Product): Product {
         } else if (priceA > priceB) {
             return 1
         } else {
-            const timeA = a.options[0].value
-            const timeB = b.options[0].value
+            const timeA = a.startsAt
+            const timeB = b.startsAt
             if (timeA < timeB) return -1
             else if (timeA > timeB) return 1
             else return 0
