@@ -5,6 +5,7 @@ import {
     AccountLink,
     AccountPrivilege,
     AuthError,
+    BatchJobLog,
     Campaign,
     City,
     ContentBlock,
@@ -1212,12 +1213,17 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: boolean} ) => (response.data),
         }),
+        getBatchJobLogs: builder.query<BatchJobLog[], string>({
+            query: (batchJobId) => ( {url: `/admin/c/batch-jobs/${batchJobId}/logs`}),
+            transformResponse: (response: {data: BatchJobLog[]}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetBatchJobLogsQuery,
     useCheckInventoryMutation,
     useCreateMassRefundForProductMutation,
     useResendVerificationEmailMutation,

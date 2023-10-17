@@ -169,7 +169,7 @@ export default function Page() {
                     <TableColumn>
                         <div className={`dropdown dropdown-end`}>
                         <label tabIndex={0} className="btn btn-ghost btn-sm m-1">More</label>
-                            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box">
+                            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box w-48">
                                 <li>
                                     <TableLink href={"#"} onClick={(e: any) => {
                                         e.preventDefault();
@@ -203,6 +203,9 @@ export default function Page() {
                                 </li>
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>
+                                </li>
+                                <li>
+                                    <TableLink href={`/admin/events/${p.id}/refund`}>Mass Refund</TableLink>
                                 </li>
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>

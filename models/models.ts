@@ -602,3 +602,8 @@ export enum SendSaleNotificationsStrategy {
     DO_NOT_SEND = "do-not-send",
     SEND = "send"
 }
+
+export type BatchJobLog = {
+    created_at: Date
+    text: string
+}

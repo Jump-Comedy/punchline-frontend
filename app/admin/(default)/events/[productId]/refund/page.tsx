@@ -4,6 +4,8 @@ import {PageName} from "../../../../../../components/page-name";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 import {useRouter} from "next/navigation";
 import {ToastContainer} from "react-toastify";
+import Link from "next/link";
+import * as React from "react";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -15,6 +17,12 @@ export default function Page({params}: any) {
     }, "Mass refund initiated")
     if (!product) return <div>Loading...</div>
     return <>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/events"}>Manage Events</Link></li>
+                <li>Mass Refund</li>
+            </ul>
+        </div>
         <PageName title={`Mass Refund for ${product.title}`}/>
         <ToastContainer/>
         <p className={"mb-4"}>

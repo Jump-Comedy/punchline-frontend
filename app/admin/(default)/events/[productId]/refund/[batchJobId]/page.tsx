@@ -7,6 +7,9 @@ import {formatAsPercentage, getErrorMessage, isError} from "../../../../../../..
 import {useMedusa} from "../../../../../../../hooks/medusa";
 import {PageName} from "../../../../../../../components/page-name";
 import {Message} from "../../../../../../../components/message";
+import {useLazyGetBatchJobLogsQuery} from "../../../../../../../store/apiSlice";
+import {BatchJobLog} from "../../../../../../../models/models";
+import {formatDate} from "../../../../../../../utils/date";
 
 function getPercentageComplete(batchJob: BatchJob): string | React.ReactNode {
     if (batchJob.result) {
@@ -19,6 +22,8 @@ function getPercentageComplete(batchJob: BatchJob): string | React.ReactNode {
 export default function Page({params}: any) {
 
     const [batchJob, setBatchJob] = useState<BatchJob>()
+    const [getBatchJobLogs] = useLazyGetBatchJobLogsQuery()
+    const [batchJobLogs, setBatchJobLogs] = useState<BatchJobLog[]>([])
     const {medusa} = useMedusa()
     const [refresh, setRefresh] = useState(0)
 
@@ -28,7 +33,11 @@ export default function Page({params}: any) {
 
     useEffect(() => {
         const load = async () => {
-            setBatchJob((await medusa.admin.batchJobs.retrieve(params.batchJobId)).batch_job)
+            const batchJob = (await medusa.admin.batchJobs.retrieve(params.batchJobId)).batch_job;
+            setBatchJob(batchJob)
+            if (batchJob) {
+                setBatchJobLogs(await getBatchJobLogs(batchJob.id as string).unwrap())
+            }
         }
         load()
     }, [refresh])
@@ -55,5 +64,10 @@ export default function Page({params}: any) {
                 </div>
             </div>
         }
+        <pre className={"mt-4"}>
+            {batchJobLogs.map(l => <React.Fragment key={l.created_at.toString()}>
+                {formatDate(l.created_at)}: {l.text}<br/>
+            </React.Fragment>)}
+        </pre>
     </div>
 }
