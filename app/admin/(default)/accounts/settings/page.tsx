@@ -4,7 +4,7 @@ import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
-import {PAYMENT_STRATEGIES} from "../../../../../utils/reference";
+import {PAYMENT_STRATEGIES, SEND_SALE_NOTIFICATIONS_STRATEGIES} from "../../../../../utils/reference";
 import * as React from "react";
 import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
 import {ToastContainer} from "react-toastify";
@@ -33,6 +33,7 @@ export default function Page() {
             fromEmailName: account.fromEmailName,
             country: account.country,
             province: account.province,
+            sendSaleNotificationsStrategy: account.sendSaleNotificationsStrategy,
             paymentCurrency: account.paymentCurrency,
             orderCompleteMessage: account.orderCompleteMessage
         } } onSubmit={submit}>{props => <Form>
@@ -41,6 +42,10 @@ export default function Page() {
                          name="paymentStrategy" optionDisplayField="name"
                          optionValueField="id" defaultDisplay="Select an option"
                          options={ PAYMENT_STRATEGIES }/>
+                <SelectInput label="Send order sale notification to user who created the event?"
+                             name="sendSaleNotificationsStrategy" optionDisplayField="name"
+                             optionValueField="id" defaultDisplay="Select an option"
+                             options={ SEND_SALE_NOTIFICATIONS_STRATEGIES }/>
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
                 <TextInput label={"Message customer sees after they place an order."} name={"orderCompleteMessage"} textarea/>

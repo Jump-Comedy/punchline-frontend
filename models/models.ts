@@ -243,6 +243,7 @@ export type Account = {
     orderCompleteMessage: string
     collection: ProductCollection
     paymentCurrency: string;
+    sendSaleNotificationsStrategy: SendSaleNotificationsStrategy
 }
 
 export enum FormModes {
@@ -595,4 +596,9 @@ export enum PaymentTransactionStatus {
 export type ReferralFeeAmounts = {
     type: PaymentTransactionStatus
     amounts: Money[]
+}
+
+export enum SendSaleNotificationsStrategy {
+    DO_NOT_SEND = "do-not-send",
+    SEND = "send"
 }
