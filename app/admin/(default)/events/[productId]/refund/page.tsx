@@ -1,18 +1,24 @@
 "use client"
-import {useCreateMassRefundForProductMutation, useGetProductQuery} from "../../../../../../store/apiSlice";
+import {
+    useCreateMassRefundForProductVariantMutation,
+    useGetProductQuery
+} from "../../../../../../store/apiSlice";
 import {PageName} from "../../../../../../components/page-name";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 import {useRouter} from "next/navigation";
 import {ToastContainer} from "react-toastify";
 import Link from "next/link";
 import * as React from "react";
+import {Form, Formik} from "formik";
+import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
+import {SelectInput} from "../../../../../../components/forms/select-input";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
-    const [createMassRefundForProduct] = useCreateMassRefundForProductMutation()
+    const [createMassRefundForProductVariant] = useCreateMassRefundForProductVariantMutation()
     const router = useRouter()
-    const handler = useToastErrorHandler(async () => {
-        const batchJob = await createMassRefundForProduct(product?.id as string).unwrap()
+    const handler = useToastErrorHandler(async (values) => {
+        const batchJob = await createMassRefundForProductVariant(values.variantId).unwrap()
         router.push(`/admin/events/${product?.id}/refund/${batchJob.id}`)
     }, "Mass refund initiated")
     if (!product) return <div>Loading...</div>
@@ -28,7 +34,17 @@ export default function Page({params}: any) {
         <p className={"mb-4"}>
             You are about to refund all orders for this event. This cannot be undone. If you are sure, click the button below.
         </p>
-        <button className={"btn btn-primary"} onClick={handler}>Create Mass Refund</button>
+
+        <Formik initialValues={ { variantId: product.variants[0].id} } onSubmit={handler}><Form>
+            <div className={"flex flex-col gap-y-4 max-w-md"}>
+            <SelectInput label="Select a Show"
+                         name="variantId" optionDisplayField={(v: any) => getVariantDisplayTitle(v, false)}
+                         optionValueField="id" defaultDisplay="Select a Show"
+                         options={product.variants}/>
+            <button className={"btn btn-primary"}>Create Mass Refund</button>
+            </div>
+
+        </Form></Formik>
 
     </>
 }

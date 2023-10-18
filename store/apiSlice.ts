@@ -1198,11 +1198,11 @@ export const apiSlice = createApi({
                 body: {sub}
             })
         }),
-        createMassRefundForProduct: builder.mutation<any, string>({
-            query: (productId) => ({
+        createMassRefundForProductVariant: builder.mutation<any, string>({
+            query: (variantId) => ({
                 url: `/admin/c/products/mass-refund`,
                 method: "POST",
-                body: {productId}
+                body: {variantId}
             })
         }),
         checkInventory: builder.mutation<boolean, string>({
@@ -1225,7 +1225,7 @@ export const apiSlice = createApi({
 export const {
     useLazyGetBatchJobLogsQuery,
     useCheckInventoryMutation,
-    useCreateMassRefundForProductMutation,
+    useCreateMassRefundForProductVariantMutation,
     useResendVerificationEmailMutation,
     usePublicDownloadPdfByOrderIdMutation,
     useDownloadSubscribersByMailingListIdMutation,
