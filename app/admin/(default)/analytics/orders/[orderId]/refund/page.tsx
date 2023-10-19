@@ -47,7 +47,7 @@ export default function Page({params}: any) {
         }} )
         try {
             await refundOrderItems({orderId: params.orderId, claimItems, refundAmount}).unwrap()
-            await returnOrderItems({orderId: params.orderId, returnItems}).unwrap()
+            await returnOrderItems({orderId: params.orderId, returnItems, no_notification: true}).unwrap()
             setIssuingRefundIndicator(false)
             dispatch(addSuccess("Refund successfully processed."))
         } catch (e: any) {

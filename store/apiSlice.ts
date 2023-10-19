@@ -375,7 +375,8 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: {
                     receive_now: true,
-                    items: payload.returnItems
+                    items: payload.returnItems,
+                    no_notification: payload.no_notification ? payload.no_notification : undefined
                 }
             }),
         }),
