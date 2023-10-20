@@ -32,7 +32,7 @@ export const getCondensedShowtimes = (product: Product) => {
 export const getVariantDisplayTitle = (variant: ProductVariant, withFormatting: boolean = true) => {
     const showtime = toShowtime(variant.startsAt)
     const title = variant.title
-    if (!title || title.trim() === '') {
+    if (!title || title.trim() === '' || title === showtime) {
         return withFormatting === true ? <div className={"text-lg text-accent"}>{showtime}</div> : <>{showtime}</>
     } else if (showtime && title) {
         return withFormatting === true ? <><div className={"text-lg text-accent"}>{showtime}</div>
