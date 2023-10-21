@@ -340,6 +340,7 @@ export type Campaign = {
     filterStrategy: FilterStrategy
     sendToSubscriberStartPosition: number
     sendToSubscriberEndPosition: number
+    sentToCount: number
 }
 
 export type Subscription = {

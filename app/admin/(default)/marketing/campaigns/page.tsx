@@ -31,6 +31,7 @@ export default function Page() {
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Created</TableColumn>
                     <TableColumn heading={true}>Opens/Clicks/Bounces</TableColumn>
+                    <TableColumn heading={true}>Sent To</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -42,6 +43,17 @@ export default function Page() {
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
                         <TableColumn>
                             {coerceNullToZero(c.opens)}/{coerceNullToZero(c.clicks)}/{coerceNullToZero(c.bounced)}
+                        </TableColumn>
+                        <TableColumn>
+                            {c.sentToCount === null ? <div className={"flex gap-x-2"}>
+                                <div>Unavailable</div>
+                                <div>
+                                    <div className="tooltip" data-tip="Feature implemented after campaign sent.">
+                                        <button className={"text-gray-500 text-xs"}>Why</button>
+                                    </div>
+                                </div>
+
+                            </div> : c.sentToCount}
                         </TableColumn>
                 </tr> )}
             </tbody>
