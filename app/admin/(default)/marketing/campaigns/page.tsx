@@ -42,7 +42,7 @@ export default function Page() {
                         <TableColumn>{c.status}</TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
                         <TableColumn>
-                            {coerceNullToZero(c.opens)}/{coerceNullToZero(c.clicks)}/{coerceNullToZero(c.bounced)}
+                            {coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}
                         </TableColumn>
                         <TableColumn>
                             {c.sentToCount === null ? <div className={"flex gap-x-2"}>
