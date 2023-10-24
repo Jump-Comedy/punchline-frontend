@@ -169,7 +169,7 @@ export default function Page() {
                     <TableColumn>
                         <div className={`dropdown dropdown-end`}>
                         <label tabIndex={0} className="btn btn-ghost btn-sm m-1">More</label>
-                            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-100 rounded-box w-48">
+                            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64">
                                 <li>
                                     <TableLink href={"#"} onClick={(e: any) => {
                                         e.preventDefault();
@@ -199,7 +199,7 @@ export default function Page() {
                                     <TableLink href={`/admin/events/${p.id}/gig-sheets?${p.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`}>Gig Sheets</TableLink>
                                 </li>}
                                 <li>
-                                    <TableLink onClick={(e: any) => promoteHandler(e, p.id)} href={`#`}>Promote</TableLink>
+                                    <TableLink onClick={(e: any) => promoteHandler(e, p.id)} href={`#`}>Create Email Campaign</TableLink>
                                 </li>
                                 <li>
                                     <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>

@@ -1,4 +1,4 @@
-import Tabs, {Tab} from "./tabs";
+import {Tab} from "./tabs";
 import {Product} from "../models/models";
 import Link from "next/link";
 
@@ -19,7 +19,7 @@ export function EventTabs({product, activeId}: EventTabsProps) {
         {id: 'email', href: `/admin/events/${product.id}/email`, name: 'Send Email'},
         {id: 'draft-orders', href: `/admin/events/${product.id}/draft-orders`, name: 'Comp Tickets'},
         {id: 'reviews', href: `/admin/events/${product.id}/reviews`, name: 'Reviews'},
-        {id: 'promote', href: `/admin/events/${product.id}/promote`, name: 'Promote'},
+        {id: 'promote', href: `/admin/events/${product.id}/promote`, name: 'Create Email Campaign'},
         {id: 'notifications', href: `/admin/events/${product.id}/notifications`, name: 'Notifications'},
         {id: 'mass-refund', href: `/admin/events/${product.id}/refund`, name: 'Mass Refund'},
         {id: 'analytics', href: `/admin/events/${product.id}/analytics`, name: 'Analytics'},
@@ -28,9 +28,9 @@ export function EventTabs({product, activeId}: EventTabsProps) {
     if (product.gigSheetTemplates.length) {
         tabs.splice(4, 0, {id: 'gig-sheets', href: `/admin/events/${product.id}/gig-sheets?${product.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`, name: 'Gig Sheets'})
     }
-    return <div className={"flex just justify-end pr-2"}><div className="dropdown">
+    return <div className={"flex just justify-end pr-2"}><div className="dropdown dropdown-end">
             <label tabIndex={0} className="m-1 btn">More Options</label>
-            <ul tabIndex={0} className="p-2 shadow menu dropdown-content z-[1] bg-base-100 rounded-box w-64">
+            <ul tabIndex={0} className="p-2 shadow menu dropdown-content z-[1] bg-base-200 rounded-box w-64">
                 {tabs.map(t => <li key={t.id}>
                     <Link href={t.href}>{t.name}</Link>
                 </li>)}
