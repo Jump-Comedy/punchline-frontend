@@ -25,7 +25,7 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
         {products && products.length !== 0 && products.map((product, index) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
-            >   <CityName name={product.venueArrangement.venue.city.name}/>
+            >   <CityName venue={product.venueArrangement.venue}/>
                 <div className="bg-gray-200">
                     <Image
                         priority={index < 12}

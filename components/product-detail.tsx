@@ -113,7 +113,7 @@ export default function ProductDetail({product}: {product: Product}) {
             {/* Product image */}
             <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
                 <div className="aspect-h-1 rounded-lg overflow-hidden">
-                    {!product.is_giftcard && <CityName name={product.venueArrangement.venue.city.name}/>}
+                    {!product.is_giftcard && <CityName venue={product.venueArrangement.venue}/>}
                     <ProductThumbnail product={product}/>
                     {!product.is_giftcard && <div className={"hidden md:block mt-4"}><Venue venue={product.venueArrangement.venue}/></div>}
                 </div>
