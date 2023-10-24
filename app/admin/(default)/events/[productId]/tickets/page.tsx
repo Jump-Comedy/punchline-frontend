@@ -82,8 +82,15 @@ export default function Page({params}: any) {
             </div>
         </div>}
         {tickets && tickets.length !== 0 && <div>
+            <div className={"flex gap-x-4 items-center"}>
+                <div>
+                    Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
+                </div>
+                <div className={"flex just justify-end pr-2"}>
+                    {variant && <button className={"btn btn-sm btn-primary"} onClick={() => window.print()}>Print</button>}
+                </div>
 
-            Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
+            </div>
 
             <div>
                 <dl className="my-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
