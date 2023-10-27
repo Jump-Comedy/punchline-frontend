@@ -9,6 +9,7 @@ export function replaceAnalyticsCode(code: string, order: Order | undefined) {
         code = code.replaceAll("ORDER_ID", order.id)
         code = code.replaceAll("AMOUNT", `${order.subtotal/100}`)
         code = code.replaceAll("CURRENCY", order.currency_code.toUpperCase())
+        code = code.replaceAll("EMAIL", order.email)
     } else {
         code = code.replaceAll("ORDER_ID", 'ignore')
         code = code.replaceAll("AMOUNT", '0')
