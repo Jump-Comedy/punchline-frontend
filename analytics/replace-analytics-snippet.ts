@@ -14,6 +14,7 @@ export function replaceAnalyticsCode(code: string, order: Order | undefined) {
         code = code.replaceAll("ORDER_ID", 'ignore')
         code = code.replaceAll("AMOUNT", '0')
         code = code.replaceAll("CURRENCY", 'NOTACURRENCY')
+        code = code.replaceAll("EMAIL", 'noemail@example.com')
     }
     return code.replaceAll("FBQ_REPLACEMENT_TOKEN", fbqReplacementValue)
 }
