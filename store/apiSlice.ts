@@ -1218,12 +1218,22 @@ export const apiSlice = createApi({
             query: (batchJobId) => ( {url: `/admin/c/batch-jobs/${batchJobId}/logs`}),
             transformResponse: (response: {data: BatchJobLog[]}) => response.data,
         }),
+        submitSurvey: builder.mutation<any, any>({
+            query: (payload) => ({
+                url: `/store/c/surveys/${payload.surveyId}`,
+                method: "POST",
+                body: payload,
+            }),
+            transformResponse: (response: { data: boolean} ) => (response.data),
+        }),
+
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSubmitSurveyMutation,
     useLazyGetBatchJobLogsQuery,
     useCheckInventoryMutation,
     useCreateMassRefundForProductVariantMutation,

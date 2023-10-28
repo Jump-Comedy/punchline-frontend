@@ -608,3 +608,15 @@ export type BatchJobLog = {
     created_at: Date
     text: string
 }
+
+export type Question = {
+    id: string
+    text: string
+}
+
+export type Survey = {
+    id: string
+    title: string
+    introText: string
+    questions: Question[]
+}
