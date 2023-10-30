@@ -422,7 +422,7 @@ export const apiSlice = createApi({
             }),
         }),
         getAccounts: builder.query<Account[], void>({
-            query: () => `/admin/c/accounts`,
+            query: () => `/admin/accounts`,
         }),
         getTimezones: builder.query<string[], void>({
             query: () => `/admin/mct/reference/timezones`,
@@ -464,29 +464,7 @@ export const apiSlice = createApi({
             query: (accountId) => `/admin/c/product-categories?accountId=${accountId}`,
         }),
         getAccount: builder.query<Account, string>({
-            query: (accountId) => `/admin/c/accounts/${accountId}`,
-        }),
-        updateAccount: builder.mutation({
-            query: (payload) => ({
-                url: `/admin/c/accounts/${payload.accountId}`,
-                method: 'POST',
-                body: {...payload}
-            }),
-        }),
-        updateAccountV2: builder.mutation({
-            query: (payload) => ({
-                url: `/admin/c/v2/accounts/${payload.accountId}`,
-                method: 'POST',
-                body: {...payload}
-            }),
-        }),
-        addAccount: builder.mutation({
-            query: (payload) => ({
-                url: `/admin/c/accounts`,
-                method: 'POST',
-                body: {...payload, params: undefined},
-                params: payload.params
-            }),
+            query: (accountId) => `/admin/accounts/${accountId}`,
         }),
         getProductCategory: builder.query<ProductCategory, string>({
             query: (productCategoryId) => `/admin/product-categories/${productCategoryId}`,
@@ -956,7 +934,7 @@ export const apiSlice = createApi({
         }),
         updateAccountSettings: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/accounts/${payload.id}/settings`,
+                url: `/admin/accounts/${payload.id}/settings`,
                 method: "POST",
                 body: payload,
             }),
@@ -976,7 +954,7 @@ export const apiSlice = createApi({
             }),
         }),
         getSeatingCharts: builder.query<SeatingChart[], string>({
-            query: (accountId) => ( {url: `/admin/c/accounts/${accountId}/seating-charts`}),
+            query: (accountId) => ( {url: `/admin/accounts/${accountId}/seating-charts`}),
             transformResponse: (response: {data: SeatingChart[]}) => response.data,
         }),
         createSeatingChart: builder.mutation({
@@ -1121,7 +1099,7 @@ export const apiSlice = createApi({
             })
         }),
         getAccountPrivileges: builder.query<AccountPrivilege[], string>({
-            query: (accountId) => ( {url: `/admin/c/accounts/${accountId}/privileges`}),
+            query: (accountId) => ( {url: `/admin/accounts/${accountId}/privileges`}),
             transformResponse: (response: {data: AccountPrivilege[]}) => response.data,
         }),
         getPermissions: builder.query<Permission[], void>({
@@ -1309,7 +1287,6 @@ export const {
     useCreateFeedbackMutation,
     useDeletePaymentDestinationMutation,
     useGetAccountQuery,
-    useUpdateAccountV2Mutation,
     useGetReviewsByUserQuery,
     useLazyGetListSubscribersQuery,
     useImportSubscribersIntoListMutation,
@@ -1361,13 +1338,8 @@ export const {
     useLazyGetProductDetailQuery,
     useDeleteSpoofedUserMutation,
     useSpoofUserMutation,
-    useAddProductCategoryMutation,
     useUpdateProductCategoryMutation,
     useGetProductCategoryQuery,
-    useLazyGetProductCategoryQuery,
-    useAddAccountMutation,
-    useUpdateAccountMutation,
-    useLazyGetAccountQuery,
     useGetProductCategoriesForUserQuery,
     useLazyGetDiscountQuery,
     useGetRegionsQuery,
