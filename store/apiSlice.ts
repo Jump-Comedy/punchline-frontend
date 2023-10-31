@@ -119,7 +119,7 @@ export const apiSlice = createApi({
             query: (id) => `/admin/c/users/${id}`,
         }),
         getCustomerUser: builder.query<Customer | AuthError, void>({
-            query: () => `/store/auth`,
+            query: () => `/store/c/auth`,
             transformResponse: (response: any) => (response.customer ? response.customer as Customer : response as AuthError),
         }),
         getAdminUser: builder.query<User | undefined | AuthError, void>({
