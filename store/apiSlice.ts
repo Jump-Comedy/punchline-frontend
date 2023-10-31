@@ -166,7 +166,7 @@ export const apiSlice = createApi({
             }),
         }),
         getProductSalesSummary: builder.query<PaginatedList<any>, PaginationInput & {accountId: string}>({
-            query: (input) => `/admin/analytics/products/sales/summary?accountId=${input.accountId}&limit=${input.limit}&offset=${input.offset}`,
+            query: (input) => `/admin/analytics/product/sales/summary?accountId=${input.accountId}&limit=${input.limit}&offset=${input.offset}`,
         }),
         getCurrencies: builder.query<Currency[], void>({
             query: () => '/admin/currencies',
@@ -600,7 +600,7 @@ export const apiSlice = createApi({
             })
         }),
         getPublicProductSalesSummary: builder.query<any, string>({
-            query: (encryptedProductId) => `/store/analytics/products/${encryptedProductId}/summary`,
+            query: (encryptedProductId) => `/store/analytics/product/${encryptedProductId}/summary`,
         }),
         getSingleProductSalesSummary: builder.query<any, string>({
             query: (productId) => `/admin/c/products/${productId}/sales-summary`,
