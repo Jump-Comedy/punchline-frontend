@@ -1,6 +1,6 @@
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
-import {useGetAccountQuery} from "../store/apiSlice";
+import {useGetAccountQuery, useUpdateAccountV2Mutation} from "../store/apiSlice";
 import AccountFormFields2 from "./account-form-fields2";
 import {FormModes} from "../models/models";
 import * as React from "react";
@@ -11,12 +11,12 @@ type EditAccountProps = {
     onComplete: () => void
 }
 export default function EditAccount(props: EditAccountProps) {
-   // const [updateAccount] = useUpdateAccountV2Mutation()
+    const [updateAccount] = useUpdateAccountV2Mutation()
     const {data: account} = useGetAccountQuery(props.accountId);
 
     const saveAccountHandler = async (values: any) => {
         try {
-            //await updateAccount({...values, accountId: props.accountId}).unwrap()
+            await updateAccount({...values, accountId: props.accountId}).unwrap()
             props.onComplete()
             toast.success("Account successfully updated", toastOptions)
         } catch (e: any) {
