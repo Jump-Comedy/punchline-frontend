@@ -159,7 +159,7 @@ export const apiSlice = createApi({
             query: (obj) => `/store/c/customer/orders?limit=${obj.input.limit}&offset=${obj.input.offset}`
         }),
         getCustomers: builder.query<PaginatedList<Customer>, PaginationInput>({
-            query: (input) => `/admin/c/customers/current-user?limit=${input.limit}&offset=${input.offset}`,
+            query: (input) => `/admin/customers/current-user?limit=${input.limit}&offset=${input.offset}`,
             transformResponse: (response: { items: [] } & PaginationContext ) => ({
                 ...response,
                 items: response.items
@@ -290,7 +290,7 @@ export const apiSlice = createApi({
         }),
         resetCustomerStripe: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/customers/reset-stripe`,
+                url: `/admin/customers/reset-stripe`,
                 method: 'POST',
                 body: payload
             }),
