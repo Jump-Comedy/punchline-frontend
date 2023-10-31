@@ -752,12 +752,12 @@ export const apiSlice = createApi({
             query: (id) => ( {url: `/store/c/sites/${id}`}),
         }),
         getContentBlocksForProduct: builder.query<ContentBlock[], string>({
-            query: (productId) => ( {url: `/admin/c/cms/content-blocks/product/${productId}`}),
+            query: (productId) => ( {url: `/admin/cms/content-blocks/products/${productId}`}),
             transformResponse: (response: {data: ContentBlock[]}) => response.data,
         }),
         createContentBlockForProduct: builder.mutation<ContentBlock, ContentBlockValues>({
             query: (payload) => ({
-                url: `/admin/c/cms/content-blocks/product/${payload.productId}`,
+                url: `/admin/cms/content-blocks/products/${payload.productId}`,
                 method: 'POST',
                 body: payload,
                 transformResponse: (response: {data: ContentBlock}) => response.data,
@@ -765,19 +765,19 @@ export const apiSlice = createApi({
         }),
         updateContentBlock: builder.mutation<ContentBlock, ContentBlockValues>({
             query: (payload) => ({
-                url: `/admin/c/cms/content-blocks/${payload.id}`,
+                url: `/admin/cms/content-blocks/${payload.id}`,
                 method: 'PUT',
                 body: payload,
                 transformResponse: (response: {data: ContentBlock}) => response.data,
             })
         }),
         getContentBlock: builder.mutation<ContentBlock, string>({
-            query: (id) => ( {url: `/admin/c/cms/content-blocks/${id}`}),
+            query: (id) => ( {url: `/admin/cms/content-blocks/${id}`}),
             transformResponse: (response: {data: ContentBlock}) => response.data,
         }),
         deleteContentBlock: builder.mutation<void, string>({
             query: (id) => ( {
-                url: `/admin/c/cms/content-blocks/${id}`,
+                url: `/admin/cms/content-blocks/${id}`,
                 method: 'DELETE'
             })
         }),
