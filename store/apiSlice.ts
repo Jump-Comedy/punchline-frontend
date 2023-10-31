@@ -353,7 +353,7 @@ export const apiSlice = createApi({
         }),
         sendEmailByProductVariant: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/email/send-by-product-variant`,
+                url: `/admin/email/send-by-product-variant`,
                 method: 'POST',
                 body: payload
             }),
@@ -865,7 +865,7 @@ export const apiSlice = createApi({
         }),
         sendHtmlEmail: builder.mutation<void, {subject: string, email: string, content: string}>({
             query: (payload) => ({
-                url: `/admin/c/email`,
+                url: `/admin/email`,
                 method: 'POST',
                 body: payload,
             })
