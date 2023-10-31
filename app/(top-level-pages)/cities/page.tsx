@@ -34,7 +34,7 @@ export default async function Page() {
 }
 
 async function getData() {
-    return await get(`/seo/cities`)
+    return await get(`/store/cities`)
 }
 
 export const metadata: Metadata = {
