@@ -45,10 +45,10 @@ export const initializeAccounts = createAsyncThunk('jump/accounts/initialize', a
     }
     const accountId = localStorage.getItem("accountId")
     if (accountId) {
-        const account: Account = (await axios.get(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/accounts/${accountId}`, {withCredentials: true, headers: { Authorization: `Bearer ${adminUser.api_token}` }})).data
+        const account: Account = (await axios.get(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/accounts/${accountId}`, {withCredentials: true, headers: { Authorization: `Bearer ${adminUser.api_token}` }})).data
         thunkAPI.dispatch(setAccount(account))
     } else {
-        const accounts: Account[] = (await axios.get(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/accounts`, { withCredentials: true, headers: { Authorization: `Bearer ${adminUser.api_token}` }})).data
+        const accounts: Account[] = (await axios.get(`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/c/accounts`, { withCredentials: true, headers: { Authorization: `Bearer ${adminUser.api_token}` }})).data
         if (accounts.length === 1) {
             thunkAPI.dispatch(setAccount(accounts[0]))
         } else {
