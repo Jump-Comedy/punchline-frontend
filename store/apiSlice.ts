@@ -243,7 +243,7 @@ export const apiSlice = createApi({
         }),
         addEvent: builder.mutation<Product, EventValues>({
             query: eventInfo => ({
-                url: '/store/event',
+                url: '/admin/products',
                 method: 'POST',
                 body: eventInfo
             }),
@@ -251,7 +251,7 @@ export const apiSlice = createApi({
         }),
         updateEvent: builder.mutation({
             query: ( {productId, product}) => ({
-                url: `/admin/c/products/${productId}`,
+                url: `/admin/products/${productId}`,
                 method: 'PUT',
                 body: product
             }),
@@ -542,7 +542,7 @@ export const apiSlice = createApi({
         }),
         cloneEvent: builder.mutation<Product, string>({
             query: (productId) => ({
-                url: `/admin/event/${productId}/clone`,
+                url: `/admin/products/${productId}/clone`,
                 method: 'POST',
             })
         }),
@@ -603,7 +603,7 @@ export const apiSlice = createApi({
             query: (encryptedProductId) => `/store/analytics/products/${encryptedProductId}/summary`,
         }),
         getSingleProductSalesSummary: builder.query<any, string>({
-            query: (productId) => `/admin/c/products/${productId}/sales-summary`,
+            query: (productId) => `/admin/products/${productId}/sales-summary`,
             transformResponse: (response: {data: any[]}) => response.data,
         }),
         encryptString: builder.query<{value: string}, string>({
