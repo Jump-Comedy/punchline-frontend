@@ -194,12 +194,12 @@ export const apiSlice = createApi({
         }),
         getProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string}>({
             query: (input) => ({
-                    url: '/admin/events',
+                    url: '/admin/products',
                     params: input
                 })
         }),
         getProduct: builder.query<Product, string>({
-            query: (productId) => `/admin/c/products/${productId}?c=${Math.random()}`,
+            query: (productId) => `/admin/products/${productId}`,
             providesTags: ['Product'],
             transformResponse: productTransformer,
         }),
@@ -252,7 +252,7 @@ export const apiSlice = createApi({
         updateEvent: builder.mutation({
             query: ( {productId, product}) => ({
                 url: `/admin/products/${productId}`,
-                method: 'PUT',
+                method: 'POST',
                 body: product
             }),
             invalidatesTags: ['Product', 'Products']
