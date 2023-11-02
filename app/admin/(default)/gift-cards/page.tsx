@@ -12,6 +12,7 @@ import Image from "next/image";
 import TableLink from "../../../../components/tables/table-link";
 import ReactPaginate from "react-paginate";
 import EmptyListState from "../../../../components/empty-list-state";
+import TableColumn from "../../../../components/tables/table-column";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -47,13 +48,14 @@ export default function Page() {
             <thead className="bg-gray-50">
             <tr>
                 <th></th>
-                <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Title</th>
+                <TableColumn heading={true}>Name</TableColumn>
+                <TableColumn heading={true}>Sales</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {products.map( (p) => (
                 <tr key={p.id} className={"overflow-visible"}>
-                    <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+                    <TableColumn>
                         <div className="flex items-center space-x-3">
                             <div className="avatar">
                                 <div className="mask mask-squircle w-14 h-14">
@@ -61,13 +63,18 @@ export default function Page() {
                                 </div>
                             </div>
                         </div>
-                    </td>
-                    <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+                    </TableColumn>
+                    <TableColumn>
 
                         <div className={"flex flex-col"}>
                             <TableLink href={`/admin/gift-cards/${p.id}/edit`}><span className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
                         </div>
-                    </td>
+                    </TableColumn>
+                    <TableColumn>
+                        <div className={"flex flex-col"}>
+                            <TableLink href={`/admin/events/${p.id}/sales-summary`}>Sales Summary</TableLink>
+                        </div>
+                    </TableColumn>
                 </tr>
             ))}
             </tbody>
