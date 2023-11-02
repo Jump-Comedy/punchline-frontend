@@ -5,10 +5,10 @@ type StockIndicatorProps = {
 }
 export default function StockIndicator(props: StockIndicatorProps) {
     const isInStock = (props: StockIndicatorProps) => {
-        return props.inStock || (props.inStock === undefined && props.inventory_quantity !== undefined && props.inventory_quantity > 5)
+        return props.inStock || (props.inStock === undefined && props.inventory_quantity !== undefined && props.inventory_quantity >= 10)
     }
     const isLowInStock = (props: StockIndicatorProps) => {
-        return props.inStock === undefined && props.inventory_quantity !== undefined && props.inventory_quantity < 5 && props.inventory_quantity !== 0
+        return props.inStock === undefined && props.inventory_quantity !== undefined && props.inventory_quantity <= 10 && props.inventory_quantity !== 0
     }
     const isOutOfStock = (props: StockIndicatorProps) => {
         return props.inStock === false || (props.inventory_quantity !== undefined && props.inventory_quantity === 0)
