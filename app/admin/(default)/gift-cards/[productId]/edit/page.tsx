@@ -3,17 +3,16 @@ import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
 import GiftCardFormFields, {GiftCardValues} from "../../../../../../components/gift-card-form-fields";
 import {useUpdateGiftCardMutation} from "../../../../../../store/apiSlice";
-import {useRouter} from "next/navigation";
 import {validateImage} from "../../../../../../utils/validate-image";
 import {useMedusa} from "../../../../../../hooks/medusa";
 import {useAppDispatch} from "../../../../../../store/store";
 import useProduct from "../../../../../../hooks/product";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
+import {ToastContainer} from "react-toastify";
 
 export default function Page({params}: any) {
 
     const product = useProduct(params.productId)
-    const router = useRouter()
     const [updateGiftCard] = useUpdateGiftCardMutation()
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
@@ -23,12 +22,12 @@ export default function Page({params}: any) {
                 values.denominations[0].value = values.price as number
             }
             await updateGiftCard(values).unwrap()
-            router.push("/admin/gift-cards")
     }, 'Gift card updated')
 
     if (!product) return <div>Loading...</div>
     return <>
         <PageName title={"Update Gift Card"}/>
+        <ToastContainer/>
         <GiftCardFormFields submitButtonText={"Update Gift Card"} onSubmit={updateHandler} initialValues={ {
             isPass: product.isPass,
             price: product.variants[0].prices[0].amount,
