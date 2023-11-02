@@ -29,7 +29,7 @@ export default function Page() {
             currencyCode: 'cad',
             title: '',
             description: '',
-            shows: [{headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
+            shows: [{lowInventoryWarningThreshold: 10, headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
             thumbnail: 'https://i.imgur.com/Z4mnGwR.png',
             status: "draft",
             accountId: '',
