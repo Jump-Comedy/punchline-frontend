@@ -24,11 +24,11 @@ export default function AccountSelector() {
     }, [accountStatus])
 
     return <>
-                {account && <button onClick={() => {
-                    if (accounts.length > 1) {
+        <div className={"ml-2 flex gap-x-1"}><div className={"text-sm"}>{account && account.name}</div>
+            {accounts.length > 1 && <button onClick={() => {
                         setShowAccountModal(true)
-                    }
-                }} className={"mx-2 btn btn-accent btn-xs"}>{account.name}</button>}
+                }} className={"mr-2 text-xs text-gray-500"}>Change</button>}
+        </div>
                 <Formik initialValues={{id: ''}} onSubmit={(values: AccountSelectorValues) => {
                     const account = accounts.find(a => a.id === values.id)
                     if (!account) return
@@ -45,8 +45,9 @@ export default function AccountSelector() {
                                                      options={accounts}/>
                                 </div>
                             </div>
-                            <div>
-                                <button type={"submit"} className={"btn btn-primary w-full"}>Select</button>
+                            <div className={"flex gap-x-2 justify-items-end"}>
+                                <button type={"button"}  onClick={() => setShowAccountModal(false)} className={"btn btn-ghost"}>Cancel</button>
+                                <button type={"submit"} className={"btn btn-primary"}>Select</button>
                             </div>
                         </div>
                     </div>
