@@ -431,7 +431,7 @@ export const apiSlice = createApi({
             query: (productId) => `/admin/c/orders?productId=${productId}`,
         }),
         getDiscountsByProductId: builder.query<Discount[], string>({
-            query: (productId) => `/admin/c/events/${productId}/discounts`,
+            query: (productId) => `/admin/products/${productId}/discounts`,
         }),
         addDiscountByProductId: builder.mutation({
             query: (payload) => ({
