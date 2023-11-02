@@ -172,8 +172,8 @@ export default function Page() {
                         <ul role="list" className="divide-y divide-gray-200">
                             {!showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowPromoCodeForm(true) }}>Have a promo code?</a></li>}
                             {showPromoCodeForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setPromoCode(e.target.value)}/> <button className={"ml-2"} onClick={applyPromoCode}>{applyPromoCodeLoadingIndicator ? <FaCircleNotch className={"fa-spin h-5 w-5"}/> : 'Apply Promo Code'}</button></li>}
-                            {false && !showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowGiftCardForm(true) }}>Have a gift card?</a></li>}
-                            {false && showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setGiftCardCode(e.target.value)}/> <button className={"ml-2"} onClick={applyGiftCardCode}>{applyGiftCardLoadingIndicator ? <FaCircleNotch className={"fa-spin h-5 w-5"}/> : <div>Apply Gift Card</div>}</button></li>}
+                            {!showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><a href={"#"} onClick={(e: any) => { e.preventDefault(); setShowGiftCardForm(true) }}>Have a gift card?</a></li>}
+                            {showGiftCardForm && <li className={"flex py-6 px-4 sm:px-6"}><input type={"text"} className={"border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"} onChange={e => setGiftCardCode(e.target.value)}/> <button className={"ml-2"} onClick={applyGiftCardCode}>{applyGiftCardLoadingIndicator ? <FaCircleNotch className={"fa-spin h-5 w-5"}/> : <div>Apply Gift Card</div>}</button></li>}
 
                         </ul>
                     </div>
