@@ -62,6 +62,7 @@ export default function Page({params}: any) {
             externalOrderUrl: product.externalOrderUrl,
             shows: product.variants.map(v => { return {
                 price: v.prices[0].amount/100,
+                lowInventoryWarningThreshold: v.lowInventoryWarningThreshold ? v.lowInventoryWarningThreshold : 10,
                 prices: v.prices,
                 title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',
                 startDateTime: getShowtime(product, v),

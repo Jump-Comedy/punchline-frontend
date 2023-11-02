@@ -38,6 +38,7 @@ export type Show = {
     title: string
     price: number
     inventoryQuantity?: number
+    lowInventoryWarningThreshold: number
     seatingChartId?: string
     variantId: string
     participants: Participant[]
@@ -72,7 +73,8 @@ const emptyShow: Show = {
     price: 0,
     variantId: "",
     participants: [],
-    headliners: []
+    headliners: [],
+    lowInventoryWarningThreshold: 10
 };
 
 export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
@@ -253,8 +255,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text"
                                 />
                         {props.values.shows[i].inventoryQuantity !== undefined && <div className="mb-3">
-                            <div className="form-control w-36 max-w-xs">
+                            <div className="form-control w-42 max-w-xs">
                                 <TextInput label="Tickets Remaining" name={`shows[${i}].inventoryQuantity`} type="text"
+                                />
+                            </div>
+                            <div className="form-control w-42 max-w-xs">
+                                <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text"
                                 />
                             </div>
                         </div>}

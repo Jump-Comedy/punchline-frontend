@@ -118,6 +118,7 @@ export type ProductVariant = MedusaProductVariant & {
     startAt: Date
     endAt: Date
     startsAt: string
+    lowInventoryWarningThreshold: number
 }
 
 export type Participant = {

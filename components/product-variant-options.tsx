@@ -35,7 +35,7 @@ export default function ProductVariantOptions({product, setVariantId}: ProductVa
                                     <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
                                     </RadioGroup.Label>
                                     {!product.is_giftcard && <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
-                                        <StockIndicator inventory_quantity={v.inventory_quantity}/>
+                                        <StockIndicator inventory_quantity={v.inventory_quantity} lowInventoryWarningThreshold={v.lowInventoryWarningThreshold}/>
                                     </RadioGroup.Description>}
                                     <div
                                         className={classNames(

@@ -1,14 +1,16 @@
 import {CheckIcon, ExclamationCircleIcon, XCircleIcon,} from "@heroicons/react/solid";
 type StockIndicatorProps = {
     inventory_quantity?: number
+    lowInventoryWarningThreshold?: number
     inStock?: boolean
 }
 export default function StockIndicator(props: StockIndicatorProps) {
     const isInStock = (props: StockIndicatorProps) => {
-        return props.inStock || (props.inStock === undefined && props.inventory_quantity !== undefined && props.inventory_quantity >= 10)
+        return !isOutOfStock(props)
     }
     const isLowInStock = (props: StockIndicatorProps) => {
-        return props.inStock === undefined && props.inventory_quantity !== undefined && props.inventory_quantity <= 10 && props.inventory_quantity !== 0
+        return props.inStock === undefined && props.inventory_quantity !== undefined && props.lowInventoryWarningThreshold !== undefined
+            && props.inventory_quantity <= props.lowInventoryWarningThreshold && props.inventory_quantity !== 0
     }
     const isOutOfStock = (props: StockIndicatorProps) => {
         return props.inStock === false || (props.inventory_quantity !== undefined && props.inventory_quantity === 0)
