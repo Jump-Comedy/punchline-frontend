@@ -17,7 +17,9 @@ export default function Page() {
                     value: values.price as number
                 }]
             }
-            const product = await addGiftCard(values).unwrap()
+            const newValues = structuredClone(values)
+            newValues.denominations = newValues.denominations.map(d => ({...d, value: d.value * 100}))
+            const product = await addGiftCard(newValues).unwrap()
             router.push(`/admin/gift-cards/${product.id}/edit`)
     }, 'Gift card added')
 

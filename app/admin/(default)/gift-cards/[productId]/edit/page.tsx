@@ -21,7 +21,9 @@ export default function Page({params}: any) {
             if (values.isPass) {
                 values.denominations[0].value = values.price as number
             }
-            await updateGiftCard(values).unwrap()
+            const newValues = structuredClone(values)
+            newValues.denominations = newValues.denominations.map(d => ({...d, value: d.value * 100}))
+            await updateGiftCard(newValues).unwrap()
     }, 'Gift card updated')
 
     if (!product) return <div>Loading...</div>
@@ -30,7 +32,7 @@ export default function Page({params}: any) {
         <ToastContainer/>
         <GiftCardFormFields submitButtonText={"Update Gift Card"} onSubmit={updateHandler} initialValues={ {
             isPass: product.isPass,
-            price: product.variants[0].prices[0].amount,
+            price: product.variants[0].prices[0].amount/100,
             passStartsAt: product.passStartsAt ? new Date(product.passStartsAt) : undefined,
             passEndsAt: product.passEndsAt ? new Date(product.passEndsAt) : undefined,
             id: product.id,
@@ -40,7 +42,7 @@ export default function Page({params}: any) {
             description: product.description as string,
             thumbnail: product.thumbnail as string,
             productCategoryIds: product.giftCardProductCategoryRestrictions.map(p => p.productCategory.id),
-            denominations: product.variants.map(v => ({id: v.id, value: v.prices[0].amount})),
+            denominations: product.variants.map(v => ({id: v.id, value: v.prices[0].amount/100})),
         } }/>
     </>
 }
