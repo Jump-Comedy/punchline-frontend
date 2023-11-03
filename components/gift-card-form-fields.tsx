@@ -80,7 +80,7 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                             />
                         </div>
                         <div className="form-control w-full max-w-xs">
-                            <div className={"text-sm mb-1 font-semibold"}>Pass Start Date</div>
+                            <div className={"text-sm mb-1 font-semibold"}>Pass End Date</div>
                             <DatePicker selected={props.values.passEndsAt} showTimeSelect autoComplete='off'
                                         dateFormat={'MMM d, yyyy h:mm a'}
                                         name={`passEndsAt`}
@@ -99,7 +99,7 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
                                                                                         options={productCategories}/>
             </div>
                 <div className={"flex flex-col gap-y-4"}>
-                    <EventPreviewLinks handle={initialValues.handle as string} id={initialValues.id}/>
+                    <EventPreviewLinks isGiftCard={true} handle={initialValues.handle as string} id={initialValues.id}/>
                     {props.values.thumbnail && <SingleImageUpload thumbnail={props.values.thumbnail}/>}
                 </div>
             </div>
