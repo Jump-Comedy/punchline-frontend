@@ -11,6 +11,7 @@ import Image from "next/image";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
+import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 
 
 
@@ -57,10 +58,11 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                 <dt className="text-gray-900">Order Number</dt>
                 <dd className="text-indigo-600 mt-2 text-3xl">{order.display_id}</dd>
             </dl>
+            {!isGiftCardOnlyOrder(order) && <>
             <div className={"my-2"}><a href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/c/orders/${order.id}/download-apple-passes`}><Image src={'https://i.imgur.com/Ku8sg0u.png'} alt={'Add to Apple Wallet'} width={125} height={39}/></a></div>
             <div className={"my-2"}>
                 <button onClick={() => downloadTicketsHandler(order?.id)} className={"btn btn-md btn-primary"}>Download Tickets</button>
-            </div>
+            </div></>}
 
             {order.items.filter(i => !!(i.variant.product as Product).account.orderCompleteMessage).map(item => <p key={`${item.id}-message`} className={"mt-4 text-gray-500 text-sm"}>
                 {(item.variant.product as Product).account.orderCompleteMessage}

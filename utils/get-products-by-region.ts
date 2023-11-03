@@ -44,6 +44,19 @@ export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
     return productsByRegion
 }
 
+export async function getAllGiftCardsByRegion(): Promise<ProductsByRegion[]> {
+    const regionsData: {regions: Region[]} = await get('/store/regions')
+    const productsByRegion: ProductsByRegion[] = []
+    for (const r of regionsData.regions) {
+        const ps = (await get(`/store/products?is_giftcard=true&limit=500&region_id=${r.id}`))
+        productsByRegion.push({
+            products: filterProductsByRegion(productsTransformer(ps), r),
+            region: r
+        })
+    }
+    return productsByRegion
+}
+
 export async function getProductById(id: string): Promise<Product> {
     const {product} = await get(`/store/products/${id}?expand=${additionalStoreProductsRelations.join(",")}`)
     return product
