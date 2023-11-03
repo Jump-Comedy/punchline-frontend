@@ -32,6 +32,10 @@ export default [
         description: 'Publish your event but prevent tickets from being sold until a certain date. Customers have an option to get notified.',
     },
     {
+        title: 'Control Low Inventory Thresholds',
+        description: 'Control at which level you want to display "low inventory" messages.',
+    },
+    {
         title: 'Link to Non-Jump Site for Orders',
         description: 'Host some of your shows on other sites? You can still keep your show listings together and we will link to the order page on the external site',
     },
