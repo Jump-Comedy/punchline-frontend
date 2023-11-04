@@ -36,7 +36,7 @@ export default function Page({params}: any) {
         </div>
         <PageName title={"Sales Summary"}/>
         <ToastContainer/>
-        <div className={"flex justify-end"}>
+        <div className={"flex justify-end mb-2"}>
         <button className={"btn btn-primary btn-sm"} onClick={(e: any) => {
             e.preventDefault();
             navigator.clipboard.writeText(`${window.location.protocol}//${window.location.hostname}/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`);
