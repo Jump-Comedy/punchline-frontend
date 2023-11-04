@@ -389,7 +389,7 @@ export const apiSlice = createApi({
         }),
         followVenue: builder.mutation({
             query: (venueId) => ({
-                url: `/store/c/follow/venue`,
+                url: `/store/follow/venue`,
                 method: 'POST',
                 body: {
                     venueId
@@ -398,8 +398,8 @@ export const apiSlice = createApi({
         }),
         unfollowVenue: builder.mutation({
             query: (venueId) => ({
-                url: `/store/c/unfollow/venue`,
-                method: 'POST',
+                url: `/store/follow/venue`,
+                method: 'DELETE',
                 body: {
                     venueId
                 }
