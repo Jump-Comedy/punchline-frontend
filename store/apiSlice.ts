@@ -564,7 +564,7 @@ export const apiSlice = createApi({
             })
         }),
         getTicketsForVariant: builder.query<any, string>({
-            query: (variantId) => `/admin/c/product-variant/${variantId}/tickets`,
+            query: (variantId) => `/admin/variants/${variantId}/tickets`,
         }),
         getCities: builder.query<City[], void>({
             query: () => `/store/cities`,
