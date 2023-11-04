@@ -68,6 +68,6 @@ export async function getProductBySlug(slug: string) {
 }
 
 export async function getProductIdBySlug(slug: string): Promise<string> {
-    const {data} = await get(`/seo/events/slug/${slug}`)
+    const {data} = await get(`/store/product-ids/handle/${slug}`)
     return data
 }
