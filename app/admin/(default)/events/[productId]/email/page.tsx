@@ -3,7 +3,7 @@ import * as React from "react";
 import {useEffect, useState} from "react";
 import {
     useGetProductQuery,
-    useLazyGetEmailCountByVariantIdQuery,
+    useLazyGetCustomerCountByVariantIdQuery,
     useLazyGetProductsToManageQuery,
     useSendEmailByProductVariantMutation
 } from "../../../../../../store/apiSlice";
@@ -31,7 +31,7 @@ type SendEmailValues = {
 }
 export default function Page({params}: any) {
     const [getProducts] = useLazyGetProductsToManageQuery()
-    const [getEmailCountByVariantId] = useLazyGetEmailCountByVariantIdQuery()
+    const [getEmailCountByVariantId] = useLazyGetCustomerCountByVariantIdQuery()
     const [sendEmailByProductVariant] = useSendEmailByProductVariantMutation()
     const [products, setProducts] = useState<Product[]>([])
     const [variants, setVariants] = useState<ProductVariant[]>()

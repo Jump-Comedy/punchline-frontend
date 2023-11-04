@@ -380,8 +380,8 @@ export const apiSlice = createApi({
                 }
             }),
         }),
-        getEmailCountByVariantId: builder.query<any, string>({
-            query: (variantId) => `/admin/mct/get-email-count/${variantId}`,
+        getCustomerCountByVariantId: builder.query<any, string>({
+            query: (variantId) => `/admin/variants/${variantId}/customers/count`,
         }),
         getRegions: builder.query<Region[], void>({
             query: () => `/store/regions`,
@@ -1355,7 +1355,7 @@ export const {
     useGetVenueNotificationSettingsQuery,
     useUnfollowVenueMutation,
     useFollowVenueMutation,
-    useLazyGetEmailCountByVariantIdQuery,
+    useLazyGetCustomerCountByVariantIdQuery,
     useGetCountriesQuery,
     useGetProvincesQuery,
     useReturnOrderItemsMutation,
