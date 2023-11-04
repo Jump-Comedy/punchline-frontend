@@ -743,7 +743,7 @@ export const apiSlice = createApi({
         }),
         createFeedback: builder.mutation<Feedback, Feedback>({
             query: (payload) => ({
-                url: `/admin/c/feedback`,
+                url: `/admin/feedback`,
                 method: 'POST',
                 body: payload,
             })
