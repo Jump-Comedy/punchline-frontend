@@ -53,5 +53,5 @@ export default async function Page({params}: any) {
 }
 
 async function getData(variantId: string): Promise<ProductVariant> {
-    return await get(`/store/c/product-variant/${variantId}`) as ProductVariant
+    return await get(`/store/variants/${variantId}?expand=options,reviews,product,variantParticipants,variantParticipants.participant`) as ProductVariant
 }
