@@ -684,8 +684,8 @@ export const apiSlice = createApi({
         }),
         updateCampaignStatus: builder.mutation<Campaign, {id: string, status: string}>({
             query: (payload) => ({
-                url: `/admin/mailing-list/api/campaigns/${payload.id}/status`,
-                method: 'PUT',
+                url: `/admin/campaigns/${payload.id}/publish`,
+                method: 'POST',
                 body: {status: payload.status}
             })
         }),
