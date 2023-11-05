@@ -696,11 +696,11 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        importSubscribersIntoList: builder.mutation<BatchJob, any>({
+        importSubscribersIntoList: builder.mutation<BatchJob, {mailingListId: string, formData: any}>({
             query: (payload) => ({
-                url: `/admin/mailing-list/api/import/subscribers`,
+                url: `/admin/mailing-lists/${payload.mailingListId}/import`,
                 method: 'POST',
-                body: payload,
+                body: payload.formData,
             }),
             transformResponse: (response: {data: BatchJob}) => response.data
         }),

@@ -11,7 +11,7 @@ import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
 import {useRouter} from "next/navigation";
 
 export default function Page({params}: any) {
-    const [importSubscribersIntoList, importStatus] = useImportSubscribersIntoListMutation()
+    const [importSubscribersIntoList] = useImportSubscribersIntoListMutation()
     const router = useRouter()
     const {data: mailingList} = useGetMailingListQuery(params.listId)
     const [submitting, setSubmitting] = useState(false)
@@ -32,9 +32,8 @@ export default function Page({params}: any) {
             try {
                 setSubmitting(true)
                 const formData = new FormData()
-                formData.append("id", mailingList.id)
                 formData.append("file", values.file as unknown as Blob)
-                const batchJob = await importSubscribersIntoList(formData).unwrap()
+                const batchJob = await importSubscribersIntoList({mailingListId: mailingList.id, formData}).unwrap()
                 router.push(`/admin/marketing/lists/import/${batchJob.id}`)
             } catch (e: any) {
                 setSubmitting(false)
