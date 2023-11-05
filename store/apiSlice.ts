@@ -380,7 +380,7 @@ export const apiSlice = createApi({
             query: () => `/store/c/customer/settings/notification/venue`,
         }),
         getVenueNotificationTypes: builder.query<NotificationType[], void>({
-                query: () => `/store/c/notification-types/venue`,
+                query: () => `/store/notification-types?category=venue`,
         }),
         updateVenueSubscription: builder.mutation({
             query: (payload) => ({
