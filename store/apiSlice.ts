@@ -101,23 +101,6 @@ export const apiSlice = createApi({
     baseQuery: baseQueryWithReauth,
     // The "endpoints" represent operations and requests for this server
     endpoints: builder => ({
-        addAdminUser: builder.mutation<User, {email: string}>({
-            query: (payload) => ({
-                url: `/admin/c/users`,
-                method: 'POST',
-                body: payload
-            })
-        }),
-        updateAdminUser: builder.mutation<User, {id: string}>({
-            query: (payload) => ({
-                url: `/admin/c/users`,
-                method: 'PUT',
-                body: payload
-            })
-        }),
-        getUser: builder.query<User, string>({
-            query: (id) => `/admin/c/users/${id}`,
-        }),
         getCustomerUser: builder.query<Customer | AuthError, void>({
             query: () => `/store/auth`,
             transformResponse: (response: any) => (response.customer ? response.customer as Customer : response as AuthError),
@@ -1365,13 +1348,10 @@ export const {
     useLazyGetPaymentInfoByProductIdQuery,
     useResetCustomerStripeMutation,
     useResetConnectedAccountMutation,
-    useLazyGetUserQuery,
     useCreateTransferMutation,
     useLazyGetAccountLinksQuery,
     useLazyGetProductsToManageQuery,
-    useUpdateAdminUserMutation,
     useDeleteProductMutation,
-    useAddAdminUserMutation,
     useGetAdminUsersQuery,
     useLogoutCustomerMutation,
     useLazyGetCustomerUserQuery,
