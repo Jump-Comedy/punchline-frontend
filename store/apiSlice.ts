@@ -990,14 +990,14 @@ export const apiSlice = createApi({
         }),
         getGiftCardProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string}>({
             query: (input) => ({
-                url: `/admin/c/gift-cards?query=${Math.random()}`,
+                url: `/admin/gift-card-products?query=${Math.random()}`,
                 params: input
             }),
             providesTags: ['GiftCards']
         }),
         addGiftCard: builder.mutation<Product, GiftCardValues>({
             query: (payload) => ({
-                url: '/admin/c/gift-cards',
+                url: '/admin/gift-card-products',
                 method: "POST",
                 body: payload
             }),
@@ -1005,8 +1005,8 @@ export const apiSlice = createApi({
         }),
         updateGiftCard: builder.mutation<Product, GiftCardValues>({
             query: (payload) => ({
-                url: '/admin/c/gift-cards',
-                method: "PUT",
+                url: `/admin/gift-card-products/${payload.id}`,
+                method: "POST",
                 body: payload
             }),
             transformResponse: (response: { data: Product } ) => (response.data),
