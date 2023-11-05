@@ -915,7 +915,7 @@ export const apiSlice = createApi({
         }),
         sendTestEmail: builder.mutation({
             query: (payload) => ({
-                url: `/admin/mailing-list/campaigns/${payload.campaignId}/send-test-email`,
+                url: `/admin/campaigns/${payload.campaignId}/send-test-email`,
                 method: "POST",
                 body: {email: payload.email},
             }),
