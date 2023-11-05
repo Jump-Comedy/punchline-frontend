@@ -749,12 +749,12 @@ export const apiSlice = createApi({
             })
         }),
         getProductSaleNotificationSubscriptions: builder.query<ProductSaleNotificationSubscription[], string>({
-            query: (productId) => ( {url: `/admin/c/notification-subscription/product-sale`, params: {productId}}),
+            query: (productId) => ( {url: `/admin/notification-subscriptions/product-sales/${productId}`}),
             transformResponse: (response: {data: ProductSaleNotificationSubscription[]}) => response.data,
         }),
         createProductSaleNotification: builder.mutation<ProductSaleNotificationSubscription, ProductNotificationValues>({
             query: (payload) => ({
-                url: `/admin/c/notification-subscription/product-sale/${payload.productId}`,
+                url: `/admin/notification-subscriptions/product-sales/${payload.productId}`,
                 method: 'POST',
                 body: payload,
                 transformResponse: (response: {data: ProductSaleNotificationSubscription}) => response.data,
