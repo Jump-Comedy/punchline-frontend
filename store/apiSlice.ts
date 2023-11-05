@@ -691,7 +691,7 @@ export const apiSlice = createApi({
         }),
         addSubscriberToMailingList: builder.mutation<void, MailingListSubscriberValues>({
             query: (payload) => ({
-                url: `/store/mailing-list/api/subscribers`,
+                url: `/store/subscribers`,
                 method: 'POST',
                 body: payload
             })
