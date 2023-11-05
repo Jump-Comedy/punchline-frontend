@@ -706,7 +706,7 @@ export const apiSlice = createApi({
         }),
 
         getListSubscribers: builder.query<PaginatedList<Subscription>, {listId: string} & PaginationInput>({
-            query: (payload) => ( {url: `/admin/mailing-list/api/subscribers/list/${payload.listId}`, params: {offset: payload.offset, limit: payload.limit} }),
+            query: (payload) => ( {url: `/admin/mailing-lists/${payload.listId}/subscribers`, params: {offset: payload.offset, limit: payload.limit} }),
         }),
         createFeedback: builder.mutation<Feedback, Feedback>({
             query: (payload) => ({
