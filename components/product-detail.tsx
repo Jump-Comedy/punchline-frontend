@@ -96,7 +96,7 @@ export default function ProductDetail({product}: {product: Product}) {
             <div className="lg:max-w-lg lg:self-auto">
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{product.title}</h1>
                 {!product.is_giftcard && !availableForSale && <div className={"mt-10"}>
-                    <Message message={`This item is available for sale at ${formatAvailableDate(product)}`} type={"success"} title={"Availability"}/>
+                    <Message message={`This item is available for sale on ${formatAvailableDate(product)}`} type={"success"} title={"Availability"}/>
                     <NotifyWhenProductAvailableForm productId={product.id}/>
                 </div>}
 
