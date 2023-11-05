@@ -896,7 +896,7 @@ export const apiSlice = createApi({
             transformResponse: (response: {data: CustomImage[]}) => response.data,
         }),
         getMailingList: builder.query<MailingList, string>({
-            query: (id) => ( {url: `/store/mailing-list/api/lists/${id}`}),
+            query: (id) => ( {url: `/store/mailing-lists/${id}`}),
             transformResponse: (response: {data: MailingList}) => response.data,
         }),
         updateAccountSettings: builder.mutation({
