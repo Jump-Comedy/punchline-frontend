@@ -672,16 +672,12 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        getMailingLists: builder.mutation<MailingList[], string>({
-            query: (accountId) => ({
-                url: `/admin/mailing-lists`,
-                method: 'POST',
-                body: {accountId}
-            })
+        getMailingLists: builder.query<MailingList[], string>({
+            query: (accountId) => ( {url: `/admin/mailing-lists/accounts/${accountId}`, params: cacheBusterQueryParams()})
         }),
         createMailingList: builder.mutation<MailingList, {name: string, accountId: string}>({
             query: (payload) => ({
-                url: `/admin/mailing-list/api/lists`,
+                url: `/admin/mailing-lists`,
                 method: 'POST',
                 body: payload
             })
@@ -1268,7 +1264,7 @@ export const {
     useLazyGetCampaignQuery,
     useCreateCampaignMutation,
     useCreateMailingListMutation,
-    useGetMailingListsMutation,
+    useLazyGetMailingListsQuery,
     useGetCampaignsQuery,
     useGetCustomerReviewsQuery,
     useGetProductQuery,
