@@ -314,10 +314,10 @@ export const apiSlice = createApi({
             }),
         }),
         getCountries: builder.query<Country[], void>({
-            query: (id) => `/admin/mct/reference/countries`,
+            query: (id) => `/admin/countries`,
         }),
         getProvinces: builder.query<Province[], void>({
-            query: (id) => `/admin/mct/reference/provinces`,
+            query: (id) => `/admin/provinces`,
         }),
         getTransfersForConnectedAccount: builder.query<UnknownCountList<any>, UnknownCountInput & any>({
             query: (input) => `/admin/c/stripe/transfer/${input.paymentDestinationId}` + (input.offset ? `?offset=${input.offset}` : ''),
@@ -396,7 +396,7 @@ export const apiSlice = createApi({
             query: () => `/admin/accounts`,
         }),
         getTimezones: builder.query<string[], void>({
-            query: () => `/admin/mct/reference/timezones`,
+            query: () => `/admin/timezones`,
         }),
         getOrdersByProductId: builder.query<Order[], string>({
             query: (productId) => `/admin/c/orders?productId=${productId}`,
