@@ -26,5 +26,5 @@ async function getEvents() {
 }
 
 async function getVenues(): Promise<any[]> {
-    return await get(`/seo/venues`)
+    return await get(`/store/venues/visible`)
 }

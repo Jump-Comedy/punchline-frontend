@@ -36,7 +36,7 @@ export default async function Page() {
 }
 
 async function getData(): Promise<Venue[]> {
-    return await get(`/seo/venues`)
+    return await get(`/store/venues/visible`)
 }
 
 export const metadata: Metadata = {

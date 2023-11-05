@@ -157,7 +157,7 @@ export const apiSlice = createApi({
 
         }),
         getVenues: builder.query<Venue[], void>({
-            query: () => '/admin/c/venues',
+            query: () => '/admin/venues',
         }),
         getTickets: builder.query<Ticket[], {productId?: string, variantId?: string}>({
             query: (params) => ({url: `/admin/tickets`, params}),
@@ -202,11 +202,11 @@ export const apiSlice = createApi({
             transformResponse: (response: { order: Order }) => response.order,
         }),
         getVenue: builder.query<Venue, string>({
-            query: (venueId) => `/store/venue/${venueId}`,
+            query: (venueId) => `/store/venues/${venueId}`,
         }),
         updateVenue: builder.mutation<Venue, VenueValues>({
             query: venueValues => ({
-                url: `/admin/c/venues/${venueValues.id}`,
+                url: `/admin/venues/${venueValues.id}`,
                 method: 'POST',
                 body: venueValues
             }),
