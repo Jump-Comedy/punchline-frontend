@@ -644,16 +644,16 @@ export const apiSlice = createApi({
             })
         }),
         getCampaigns: builder.query<PaginatedList<Campaign>, void>({
-            query: () => ( {url: `/admin/mailing-list/api/campaigns`, params: cacheBusterQueryParams()})
+            query: () => ( {url: `/admin/campaigns`, params: cacheBusterQueryParams()})
         }),
 
         getCampaign: builder.query<Campaign, string>({
-            query: (campaignId) => ( {url: `/admin/mailing-list/api/campaigns/${campaignId}`, params: cacheBusterQueryParams()})
+            query: (campaignId) => ( {url: `/admin/campaigns/${campaignId}`, params: cacheBusterQueryParams()})
         }),
 
         createCampaign: builder.mutation<Campaign, CampaignValues>({
             query: (payload) => ({
-                url: `/admin/mailing-list/api/campaigns`,
+                url: `/admin/campaigns`,
                 method: 'POST',
                 body: payload
             })
@@ -674,7 +674,7 @@ export const apiSlice = createApi({
         }),
         getMailingLists: builder.mutation<MailingList[], string>({
             query: (accountId) => ({
-                url: `/admin/mailing-list/api/lists/account`,
+                url: `/admin/mailing-lists`,
                 method: 'POST',
                 body: {accountId}
             })
