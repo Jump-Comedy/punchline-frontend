@@ -173,10 +173,6 @@ export const apiSlice = createApi({
             transformResponse: (response: { currencies: any }) => response.currencies,
 
         }),
-        getVenueArrangements: builder.query<VenueArrangement[], void>({
-            query: () => '/store/venue-arrangement',
-            providesTags: ['Venue']
-        }),
         getVenues: builder.query<Venue[], void>({
             query: () => '/admin/c/venues',
         }),
@@ -224,14 +220,6 @@ export const apiSlice = createApi({
         }),
         getVenue: builder.query<Venue, string>({
             query: (venueId) => `/store/venue/${venueId}`,
-        }),
-        addVenue: builder.mutation({
-            query: venueInfo => ({
-                url: '/admin/c/venues',
-                method: 'POST',
-                body: venueInfo
-            }),
-            invalidatesTags: ['Venue']
         }),
         updateVenue: builder.mutation<Venue, VenueValues>({
             query: venueValues => ({
@@ -1390,8 +1378,6 @@ export const {
     useLogoutAdminUserMutation,
     useLazyGetAdminUserQuery,
     useGetCurrenciesQuery,
-    useGetVenueArrangementsQuery,
-    useAddVenueMutation,
     useLazyGetOrdersForLoggedInAdminUserQuery,
     useLazyGetCustomersQuery,
     useLazyGetOrdersByCustomerIdQuery,

@@ -48,7 +48,7 @@ export default function Page({params}: any) {
     const venueToInitialValues = (venue: Venue): VenueValues => {
         return {
             slug: venue.slug,
-            capacity: venue.arrangements[0].sections[0].seatingGroups[0].capacity,
+            capacity: venue.arrangements[0].capacity,
             address: venue.address,
             phone: venue.phone,
             postalCode: venue.postalCode,

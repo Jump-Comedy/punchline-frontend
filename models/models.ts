@@ -11,19 +11,11 @@ import {
 import {PaginationInput} from "../hooks/pagination";
 import {SeatStatus} from "../app/seating-map/seat";
 
-
-export interface SeatingGroup {
-    capacity: number
-}
-export interface VenueSection {
-    seatingGroups: SeatingGroup[]
-}
-
 export interface VenueArrangement {
     id: string
     name: string
     venue: Venue
-    sections: VenueSection[]
+    capacity: number
 }
 
 export interface Venue {
