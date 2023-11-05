@@ -12,8 +12,8 @@ export default function Page() {
     const [problem, setProblem] = useState("")
     useEffect(() => {
         const load = async () => {
-            const subscriberId = searchParams.get("subscriberId")
-            const mailingListId = searchParams.get("mailingListId")
+            const subscriberId = searchParams.get("subscriberId") as string
+            const mailingListId = searchParams.get("mailingListId") as string
             try {
                 await unsubscribe({subscriberId, mailingListId}).unwrap()
                 setUnsubscribed(true)
