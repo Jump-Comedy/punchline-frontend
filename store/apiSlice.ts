@@ -762,7 +762,7 @@ export const apiSlice = createApi({
         }),
         deleteNotificationSubscription: builder.mutation<void, string>({
             query: (id) => ({
-                url: `/admin/c/notification-subscription/${id}`,
+                url: `/admin/notification-subscriptions/${id}`,
                 method: 'DELETE'
             })
         }),
