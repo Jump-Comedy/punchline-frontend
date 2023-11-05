@@ -377,14 +377,14 @@ export const apiSlice = createApi({
             }),
         }),
         getVenueNotificationSettings: builder.query<VenueNotificationSubscription[], void>({
-            query: () => `/store/c/customer/settings/notification/venue`,
+            query: () => `/store/authenticated/notification-subscriptions/venue-events`,
         }),
         getVenueNotificationTypes: builder.query<NotificationType[], void>({
                 query: () => `/store/notification-types?category=venue`,
         }),
         updateVenueSubscription: builder.mutation({
             query: (payload) => ({
-                url: `/store/c/customer/settings/notification/venue/${payload.venueId}`,
+                url: `/store/authenticated/notification-subscriptions/venue-events/${payload.venueId}`,
                 method: 'POST',
                 body: {
                     notificationTypeId: payload.notificationTypeId,
