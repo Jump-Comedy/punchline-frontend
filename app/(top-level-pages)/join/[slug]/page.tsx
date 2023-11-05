@@ -14,5 +14,5 @@ export default async function Page({params}: any) {
 }
 
 async function getData(slug: string): Promise<{name: string, id: string}> {
-    return get(`/store/mailing-list/api/lists?slug=${slug}`)
+    return get(`/store/mailing-lists/slug/${slug}`)
 }
