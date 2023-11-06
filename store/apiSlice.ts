@@ -420,10 +420,10 @@ export const apiSlice = createApi({
             transformResponse: (response: { discount: Discount }) => (response.discount),
         }),
         getProductCategoriesForUser: builder.query<ProductCategory[], {topLevel: boolean}>({
-                query: (query= {topLevel: false}) => `/admin/c/product-categories?topLevel=${query.topLevel}`,
+                query: (query= {topLevel: false}) => `/admin/product-categories?topLevel=${query.topLevel}`,
         }),
         getProductCategoriesForAccount: builder.query<ProductCategory[], string>({
-            query: (accountId) => `/admin/c/product-categories?accountId=${accountId}`,
+            query: (accountId) => `/admin/product-categories?accountId=${accountId}`,
         }),
         getAccount: builder.query<Account, string>({
             query: (accountId) => `/admin/accounts/${accountId}`,
