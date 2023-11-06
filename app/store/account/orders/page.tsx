@@ -23,7 +23,7 @@ export default function Page() {
     const loadItems = async (input: PaginationInput) => {
         if (!customer) return;
         const result = await getOrdersByCustomerId( {input} )
-        setOrders(result.data?.items)
+        setOrders(result.data?.orders)
         initialize(result.data?.count as number)
     }
     const downloadLinkRef = useRef<any>(null)

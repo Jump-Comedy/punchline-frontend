@@ -138,8 +138,9 @@ export const apiSlice = createApi({
         getOrdersByCustomerId: builder.query<PaginatedList<Order>, {input: PaginationInput, customerId: string}>({
             query: (obj) => `/admin/c/public/orders-by-customer?customerId=${obj.customerId}&limit=${obj.input.limit}&offset=${obj.input.offset}`
         }),
-        getCustomerOrders: builder.query<PaginatedList<Order>, {input: PaginationInput}>({
-            query: (obj) => `/store/c/customer/orders?limit=${obj.input.limit}&offset=${obj.input.offset}`
+        getCustomerOrders: builder.query<{orders: Order[], count: number}, {input: PaginationInput}>({
+            query: (obj) => `/store/customers/me/orders?limit=${obj.input.limit}&offset=${obj.input.offset}`,
+
         }),
         getCustomers: builder.query<PaginatedList<Customer>, PaginationInput>({
             query: (input) => `/admin/customers/current-user?limit=${input.limit}&offset=${input.offset}`,
