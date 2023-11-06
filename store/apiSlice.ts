@@ -1001,7 +1001,7 @@ export const apiSlice = createApi({
         }),
         getPosLocationByLocationIdentifier: builder.mutation<PosLocation, string>({
             query: (identifier) => ({
-                url: '/store/c/pos/locations',
+                url: '/store/pos/locations',
                 method: "POST",
                 body: {identifier}
             }),
@@ -1009,7 +1009,7 @@ export const apiSlice = createApi({
         }),
         sendPaymentPromptToPos: builder.mutation<PosStatus, string>({
             query: (cartId) => ({
-                url: '/store/c/pos/send',
+                url: '/store/pos/send',
                 method: "POST",
                 body: {cartId}
             }),
@@ -1024,7 +1024,7 @@ export const apiSlice = createApi({
         }),
         getPosCartStatus: builder.mutation<PosStatus, string>({
             query: (cartId) => ({
-                url: '/store/c/pos/cart-status',
+                url: '/store/pos/cart-status',
                 method: "POST",
                 body: {cartId}
             }),
