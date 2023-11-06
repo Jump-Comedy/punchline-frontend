@@ -42,7 +42,7 @@ export default async function Page({params}: any) {
 
 
 async function getData(slug: string) {
-    const slugEntity = await get(`/seo/slugs/${slug}`);
+    const slugEntity = await get(`/store/slugs/${slug}`);
     if (isParticipantUser(slugEntity)) {
         return slugEntity
     } else {

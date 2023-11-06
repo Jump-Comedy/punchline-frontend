@@ -10,7 +10,7 @@ export default async function Page({params}: any) {
 }
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-    const slugEntity: {name: string} = await get(`/seo/slugs/${params.slug}`);
+    const slugEntity: {name: string} = await get(`/store/slugs/${params.slug}`);
     return {
         title: slugEntity.name,
         description: slugEntity.name,

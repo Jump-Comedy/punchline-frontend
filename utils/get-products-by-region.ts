@@ -24,8 +24,8 @@ export async function getProductsByRegion(slug: string): Promise<{ productsByReg
         return { productsByRegion: [], slugEntity: {id: '', name: '', handle: '', created_at: new Date()} }
     }
     const regionsData: { regions: Region[] } = await get('/store/regions')
-    let products = await get(`/seo/slugs/${slug}/products`)
-    const slugEntity = await get(`/seo/slugs/${slug}`);
+    let products = await get(`/store/products/slug/${slug}`)
+    const slugEntity = await get(`/store/slugs/${slug}`);
     products = productsTransformer({products: products.items})
     const productsByRegion = regionsData.regions.map(r => ({region: r, products: filterProductsByRegion(products, r)}))
     return {productsByRegion, slugEntity}
