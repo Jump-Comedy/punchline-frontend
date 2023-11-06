@@ -955,14 +955,14 @@ export const apiSlice = createApi({
         }),
         blockSeats: builder.mutation<void, BlockSeatsValues>({
             query: (payload) => ({
-                url: `/admin/c/block-seats`,
+                url: `/admin/seats/block`,
                 method: "POST",
                 body: payload
             })
         }),
         unblockSeats: builder.mutation<void, BlockSeatsValues>({
             query: (payload) => ({
-                url: `/admin/c/unblock-seats`,
+                url: `/admin/seats/unblock`,
                 method: "POST",
                 body: payload
             })
