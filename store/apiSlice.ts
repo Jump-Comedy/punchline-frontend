@@ -810,12 +810,12 @@ export const apiSlice = createApi({
             transformResponse: (response: {data: ContestGameWinner[]}) => response.data,
         }),
         getTemplate: builder.query<Template, string>({
-            query: (id) => ( {url: `/admin/c/templates/${id}`}),
+            query: (id) => ( {url: `/admin/templates/${id}`}),
             transformResponse: (response: {data: Template}) => response.data,
         }),
         parseTemplate: builder.mutation<string, any>({
             query: (payload) => ({
-                url: `/admin/c/templates/${payload.id}/replace-vars`,
+                url: `/admin/templates/${payload.id}/replace-vars`,
                 method: 'POST',
                 body: payload,
             }),
@@ -829,12 +829,12 @@ export const apiSlice = createApi({
             })
         }),
         getTemplates: builder.query<Template[], {type: string, accountId: string}>({
-            query: (params) => ( {url: `/admin/c/templates`, params}),
+            query: (params) => ( {url: `/admin/templates`, params}),
             transformResponse: (response: {data: Template[]}) => response.data,
         }),
         createTemplate: builder.mutation<Template, TemplateValues>({
             query: (payload) => ({
-                url: `/admin/c/templates`,
+                url: `/admin/templates`,
                 method: 'POST',
                 body: payload
             }),
@@ -842,7 +842,7 @@ export const apiSlice = createApi({
         }),
         updateTemplate: builder.mutation<Template, TemplateValues>({
             query: (payload) => ({
-                url: `/admin/c/templates/${payload.id}`,
+                url: `/admin/templates/${payload.id}`,
                 method: 'PUT',
                 body: payload
             }),
@@ -850,7 +850,7 @@ export const apiSlice = createApi({
         }),
         deleteTemplate: builder.mutation<void, string>({
             query: (id) => ({
-                url: `/admin/c/templates/${id}`,
+                url: `/admin/templates/${id}`,
                 method: 'DELETE'
             })
         }),
