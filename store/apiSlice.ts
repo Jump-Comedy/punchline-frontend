@@ -516,11 +516,11 @@ export const apiSlice = createApi({
             })
         }),
         getTicketGroup: builder.query<TicketGroup, string>({
-            query: (id) => `/store/ticket-group/${id}`,
+            query: (id) => `/store/ticket-groups/${id}`,
         }),
         joinTicketGroup: builder.mutation<any, JoinTicketGroupValues>({
             query: (payload) => ({
-                url: `/store/ticket-group/${payload.ticketGroupId}/join`,
+                url: `/store/ticket-groups/${payload.ticketGroupId}/join`,
                 method: 'POST',
                 body: payload
             })
@@ -857,7 +857,7 @@ export const apiSlice = createApi({
         downloadPdfByOrderId: builder.mutation<string, string>({
             query(orderId) {
                 return {
-                    url: `/store/c/customer/order/${orderId}/download-tickets`,
+                    url: `/store/authenticated/orders/${orderId}/download-tickets`,
                     method: "POST",
                     responseHandler: async (response) => window.URL.createObjectURL(await response.blob()),
                     cache: "no-cache",
@@ -867,7 +867,7 @@ export const apiSlice = createApi({
         publicDownloadPdfByOrderId: builder.mutation<string, string>({
             query(orderId) {
                 return {
-                    url: `/store/c/order/${orderId}/download-tickets`,
+                    url: `/store/orders/${orderId}/download-tickets`,
                     method: "POST",
                     responseHandler: async (response) => window.URL.createObjectURL(await response.blob()),
                     cache: "no-cache",
