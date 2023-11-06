@@ -467,7 +467,7 @@ export const apiSlice = createApi({
             transformResponse: (response: {product: Product}) => productTransformer(response.product)
         }),
         getPaymentAccounts: builder.query<User, void>({
-            query: () => `/admin/mct/payment-accounts`,
+            query: () => `/admin/users/current`,
         }),
         getAllAccounts: builder.query<Account[], void>({
             query: () => `/admin/c/accounts/all`,
@@ -483,19 +483,19 @@ export const apiSlice = createApi({
         }),
         enablePaymentDestination: builder.mutation<PaymentDestination, string>({
             query: (paymentDestinationId) => ({
-                url: `/admin/mct/payment-destination/${paymentDestinationId}`,
+                url: `/admin/payment-destinations/${paymentDestinationId}/enable`,
                 method: 'POST',
             })
         }),
         deletePaymentDestination: builder.mutation<PaymentDestination, string>({
             query: (paymentDestinationId) => ({
-                url: `/admin/mct/payment-destination/${paymentDestinationId}`,
+                url: `/admin/payment-destinations/${paymentDestinationId}`,
                 method: 'DELETE',
             })
         }),
         markAsTippingPaymentDestination: builder.mutation<PaymentDestination, string>({
             query: (paymentDestinationId) => ({
-                url: `/admin/mct/payment-destination/${paymentDestinationId}/tipping`,
+                url: `/admin/payment-destinations/${paymentDestinationId}/mark-for-tipping`,
                 method: 'POST',
             })
         }),
