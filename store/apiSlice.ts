@@ -268,27 +268,27 @@ export const apiSlice = createApi({
             }),
         }),
         getParticipants: builder.query<Participant[], void>({
-            query: () => `/admin/c/participant`,
+            query: () => `/admin/participants`,
         }),
         createParticipant: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/participant`,
+                url: `/admin/participants`,
                 method: 'POST',
                 body: payload
             }),
         }),
         updateParticipant: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/participant/${payload.id}`,
+                url: `/admin/participants/${payload.id}`,
                 method: 'POST',
                 body: payload
             }),
         }),
         getParticipant: builder.query<Participant, string>({
-            query: (id) => `/admin/c/participant/${id}`,
+            query: (id) => `/admin/participants/${id}`,
         }),
         getParticipantUser: builder.query<ParticipantUser, void>({
-            query: () => `/admin/c/participant-user`,
+            query: () => `/admin/participants/current-user`,
         }),
         createTipPaymentIntent: builder.mutation({
             query: (payload) => ({
@@ -510,7 +510,7 @@ export const apiSlice = createApi({
         }),
         inviteParticipant: builder.mutation<Participant, {participantName: string, participantEmail: string}>({
             query: (payload) => ({
-                url: `/admin/c/participant/invite`,
+                url: `/admin/participants/invite`,
                 method: 'POST',
                 body: payload
             })

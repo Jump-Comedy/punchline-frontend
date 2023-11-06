@@ -35,7 +35,7 @@ export default async function Page() {
 }
 
 async function getData(): Promise<Participant[]> {
-    return await get('/public/participant')
+    return await get('/store/participants')
 }
 
 export const metadata: Metadata = {
