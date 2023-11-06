@@ -389,7 +389,7 @@ export const apiSlice = createApi({
             query: () => `/admin/timezones`,
         }),
         getOrdersByProductId: builder.query<Order[], string>({
-            query: (productId) => `/admin/c/orders?productId=${productId}`,
+            query: (productId) => `/admin/products/${productId}/orders`,
         }),
         getDiscountsByProductId: builder.query<Discount[], string>({
             query: (productId) => `/admin/products/${productId}/discounts`,
