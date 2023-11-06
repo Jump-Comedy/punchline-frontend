@@ -583,23 +583,23 @@ export const apiSlice = createApi({
         }),
         createDraftOrderInvite: builder.mutation<{code: string}, CreateLinkValues>({
             query: (payload) => ({
-                url: `/admin/c/draft-order-invite`,
+                url: `/admin/comp-ticket-invites`,
                 method: 'POST',
                 body: payload
             })
         }),
         getDraftOrderInviteVariants: builder.query<{variants: ProductVariant[], defaultTicketsPerShowPerEmail: number | undefined}, string>({
-            query: (code) =>  { return { url: `/store/c/draft-order-invite/${code}`} },
+            query: (code) =>  { return { url: `/store/comp-ticket-invites/code/${code}`} },
         }),
         createDraftOrder: builder.mutation<any, CreateDraftOrderValues>({
             query: (payload) => ({
-                url: `/store/c/draft-order`,
+                url: `/store/comp-ticket-claims`,
                 method: 'POST',
                 body: payload
             })
         }),
         getDraftOrderInvites: builder.query<DraftOrderInvite[], string>({
-            query: (productId) =>  { return { url: `/admin/c/draft-order-invite/${productId}`} },
+            query: (productId) =>  { return { url: `/admin/products/${productId}/comp-ticket-invites`} },
         }),
         createCustomer: builder.mutation<StoreCustomersRes, StorePostCustomersReq>({
             query: (payload) => ({
