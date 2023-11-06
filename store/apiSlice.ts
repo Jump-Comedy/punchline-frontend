@@ -609,7 +609,7 @@ export const apiSlice = createApi({
             })
         }),
         getReturns: builder.query<PaginatedList<Return>, string>({
-            query: (status) => `/admin/c/returns?status=${status}`
+            query: (status) => `/admin/returns?status=${status}`
         }),
         getReviews: builder.query<PaginatedList<Review>, any>({
             query: (params) => ( {url: `/store/c/reviews`, params} )
