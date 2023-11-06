@@ -13,7 +13,10 @@ import {
 } from "../../../../seating-map/seating-block";
 import {TextInput} from "../../../../../components/forms/text-input";
 import {ToastContainer} from "react-toastify";
-import {useGetSeatingChartMutation, useUpdateSeatingChartMutation} from "../../../../../store/apiSlice";
+import {
+    useLazyGetSeatingChartQuery,
+    useUpdateSeatingChartMutation
+} from "../../../../../store/apiSlice";
 import {SeatingChartContainer} from "../../../../seating-map/seating-chart-container";
 import {SeatingChart} from "../../../../../models/models";
 import {SelectInput} from "../../../../../components/forms/select-input";
@@ -30,7 +33,7 @@ export default function Page({params}: any) {
     const [updateSeatingChart] = useUpdateSeatingChartMutation()
     const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer>()
     const [seatingChart, setSeatingChart] = useState<SeatingChart>()
-    const [getSeatingChart] = useGetSeatingChartMutation()
+    const [getSeatingChart] = useLazyGetSeatingChartQuery()
     const [seat, setSeat] = useState<Seat>()
     const [seatingBlock, setSeatingBlock] = useState<SeatingBlock>()
     const [editSeatCallback, setEditSeatCallback] = useState<any>()

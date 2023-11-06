@@ -7,8 +7,7 @@ import {Cart} from "@medusajs/medusa";
 import {ProductVariant} from "../models/models";
 import {
     useGetSeatAllocationsMutation,
-    useGetSeatingChartMutation,
-    useLazyGetProductVariantQuery,
+    useLazyGetProductVariantQuery, useLazyGetSeatingChartQuery,
     useReserveSeatsMutation
 } from "../store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
@@ -34,7 +33,7 @@ export default function SeatSelector() {
     const [getVariant] = useLazyGetProductVariantQuery()
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
     const [reserveSeats] = useReserveSeatsMutation()
-    const [getSeatingChart] = useGetSeatingChartMutation()
+    const [getSeatingChart] = useLazyGetSeatingChartQuery()
     const [lineItemId, setLineItemId] = useState<string>()
     const router = useRouter()
     const cart = useSelector(selectCartState) as Cart

@@ -1,8 +1,7 @@
 import {
     useBlockSeatsMutation,
     useGetSeatAllocationsMutation,
-    useGetSeatingChartMutation,
-    useLazyGetProductVariantQuery,
+    useLazyGetProductVariantQuery, useLazyGetSeatingChartQuery,
     useUnblockSeatsMutation,
     useUpdateSeatPricesMutation
 } from "../store/apiSlice";
@@ -31,7 +30,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
     const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer | null>()
     const [getVariant] = useLazyGetProductVariantQuery()
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
-    const [getSeatingChart] = useGetSeatingChartMutation()
+    const [getSeatingChart] = useLazyGetSeatingChartQuery()
     const [blockSeats] = useBlockSeatsMutation()
     const [unblockSeats] = useUnblockSeatsMutation()
     const [updateSeatPrices] = useUpdateSeatPricesMutation()

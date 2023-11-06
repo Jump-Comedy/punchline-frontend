@@ -917,23 +917,22 @@ export const apiSlice = createApi({
         }),
         createSeatingChart: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/seating-charts`,
+                url: `/admin/seating-charts`,
                 method: "POST",
                 body: {name: payload.name, accountId: payload.accountId},
             }),
             transformResponse: (response: { data: SeatingChart } ) => (response.data),
         }),
-        getSeatingChart: builder.mutation<SeatingChart, string>({
+        getSeatingChart: builder.query<SeatingChart, string>({
             query: (id) => ({
-                url: `/store/c/seating-charts/${id}`,
-                method: "POST"
+                url: `/store/seating-charts/${id}?c=${Math.random()}`,
             }),
             transformResponse: (response: { data: SeatingChart } ) => (response.data),
         }),
         updateSeatingChart: builder.mutation<SeatingChart, any>({
             query: (payload) => ({
-                url: `/admin/c/seating-charts`,
-                method: "PUT",
+                url: `/admin/seating-charts/${payload.id}`,
+                method: "POST",
                 body: payload
             }),
             transformResponse: (response: { data: SeatingChart } ) => (response.data),
@@ -1205,7 +1204,7 @@ export const {
     useReserveSeatsMutation,
     useGetSeatAllocationsMutation,
     useUpdateSeatingChartMutation,
-    useGetSeatingChartMutation,
+    useLazyGetSeatingChartQuery,
     useCreateSeatingChartMutation,
     useLazyGetSeatingChartsQuery,
     useSendTestEmailMutation,

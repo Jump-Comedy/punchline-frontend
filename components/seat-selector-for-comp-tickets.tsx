@@ -4,8 +4,7 @@ import {VariantSeating} from "../utils/seating";
 import {ProductVariant} from "../models/models";
 import {
     useGetSeatAllocationsMutation,
-    useGetSeatingChartMutation,
-    useLazyGetProductVariantQuery,
+    useLazyGetProductVariantQuery, useLazyGetSeatingChartQuery,
 } from "../store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
 import {ToastContainer} from "react-toastify";
@@ -23,7 +22,7 @@ export default function SeatSelectorForCompTickets({variantSeating, onSeatsSelec
     const [seatsSelected, setSeatsSelected] = useState<SeatNumberAndId[]>([])
     const [getVariant] = useLazyGetProductVariantQuery()
     const [getSeatAllocations] = useGetSeatAllocationsMutation()
-    const [getSeatingChart] = useGetSeatingChartMutation()
+    const [getSeatingChart] = useLazyGetSeatingChartQuery()
 
     useEffect(() => {
         if (variantSeating) setShowSeatSelector(true)
