@@ -80,7 +80,20 @@ function AppWrapper({children}: {children: React.ReactNode}) {
     useEffect(() => {
         const load = async () => {
             await initializeLocation()
-            const site = await getSite(window.location.host).unwrap()
+            const site = {
+                logo: 'https://i.imgur.com/aQbAt4c.png',
+                enableCustomerLogin: true,
+                menu: {
+                    main: [
+                        {title: 'Events', path: '/'},
+                        {title: 'Gift Cards', path: '/gift-cards'},
+                        {title: 'About', path: '/features'},
+                        {title: 'Comedians', path: '/comedians'},
+                        {title: 'Sign Up', path: `${process.env.BASE_URL}/mct/signup/comics`},
+                        {title: 'Manage Events', path: '/admin'},
+                    ]
+                }
+            }
             dispatch(setSite(site))
             dispatch(fetchCart())
         }
