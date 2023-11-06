@@ -9,7 +9,7 @@ import ReviewList from "../../../../../../components/review-list";
 
 export default function Page({params}: any) {
 
-    const {data: reviews} = useGetReviewsQuery(params)
+    const {data: reviews} = useGetReviewsQuery(params.productId)
     const {data: product} = useGetProductQuery(params.productId)
 
     if (!product) return <div>Loading...</div>

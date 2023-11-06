@@ -611,25 +611,25 @@ export const apiSlice = createApi({
         getReturns: builder.query<PaginatedList<Return>, string>({
             query: (status) => `/admin/returns?status=${status}`
         }),
-        getReviews: builder.query<PaginatedList<Review>, any>({
-            query: (params) => ( {url: `/store/c/reviews`, params} )
+        getReviews: builder.query<PaginatedList<Review>, string>({
+            query: (productId) => ( {url: `/admin/products/${productId}/reviews`} )
         }),
         getReviewsByUser: builder.query<PaginatedList<Review>, void>({
-            query: () => ( {url: `/admin/c/reviews`} )
+            query: () => ( {url: `/admin/reviews`} )
         }),
         getCustomerReviews: builder.query<PaginatedList<Review>, void>({
-            query: () => ( `/store/c/customer/reviews`)
+            query: () => ( `/store/authenticated/reviews`)
         }),
         postReview: builder.mutation<Review, ReviewValues>({
             query: (payload) => ({
-                url: `/store/c/reviews`,
+                url: `/store/reviews`,
                 method: 'POST',
                 body: payload
             })
         }),
         getSingleReview: builder.mutation<Review, GetSingleReviewValues>({
             query: (payload) => ({
-                url: `/store/c/reviews/single`,
+                url: `/store/reviews/lookup`,
                 method: 'POST',
                 body: payload
             })

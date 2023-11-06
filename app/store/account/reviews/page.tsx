@@ -3,7 +3,7 @@ import Head from "next/head";
 import * as React from "react";
 import {Review} from "../../../../models/models";
 import {PageName} from "../../../../components/page-name";
-import {useGetCustomerReviewsQuery, useGetReviewsQuery} from "../../../../store/apiSlice";
+import {useGetCustomerReviewsQuery} from "../../../../store/apiSlice";
 import TableColumn from "../../../../components/tables/table-column";
 import RatingStars from "../../../../components/rating-stars";
 import TableWrapper from "../../../../components/tables/table-wrapper";
