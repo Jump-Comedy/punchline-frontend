@@ -266,16 +266,6 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
-        getPaymentInfoByProductId: builder.query<ProductPaymentInfo, string>({
-            query: (productId) => `/admin/c/stripe/product/${productId}`,
-        }),
-        cashOut: builder.mutation({
-            query: (payload) => ({
-                url: `/admin/c/stripe/cash-out/product`,
-                method: 'POST',
-                body: payload
-            }),
-        }),
         getParticipants: builder.query<Participant[], void>({
             query: () => `/admin/c/participant`,
         }),
@@ -1340,8 +1330,6 @@ export const {
     useCreateParticipantMutation,
     useLazyGetParticipantsQuery,
     useGetParticipantsQuery,
-    useCashOutMutation,
-    useLazyGetPaymentInfoByProductIdQuery,
     useResetCustomerStripeMutation,
     useResetConnectedAccountMutation,
     useCreateTransferMutation,

@@ -12,7 +12,6 @@ export function PaymentTabs({activeId}: PaymentTabsProps) {
     const {hasRole} = useAdminUser()
 
     if (hasRole(ROLE_ADMIN) && !tabs.find(t => t.id === 'pay-people')) {
-        tabs.push({id: 'cash-out', href: '/admin/stripe/pay-by-product', name: 'Cash Out'})
         tabs.push({id: 'pay-people', href: '/admin/stripe/payable-users', name: 'Pay People'})
     }
 
