@@ -549,14 +549,14 @@ export const apiSlice = createApi({
             })
         }),
         getAbandonedCarts: builder.query<Cart[], void>({
-            query: () => `/admin/c/carts/abandoned`,
+            query: () => `/admin/abandoned-carts`,
         }),
         getAbandonedCartEmail: builder.query<EmailContent, string>({
-            query: (cartId) => `/admin/c/carts/abandoned/${cartId}/email`,
+            query: (cartId) => `/admin/abandoned-carts/${cartId}/email`,
         }),
         sendAbandonedCartEmail: builder.mutation<{status: string}, EmailContent & {cartId: string}>({
             query: (payload) => ({
-                url: `/admin/c/carts/abandoned/${payload.cartId}/email`,
+                url: `/admin/abandoned-carts/${payload.cartId}/email`,
                 method: 'POST',
                 body: {subject: payload.subject, body: payload.body}
             })
