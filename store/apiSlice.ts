@@ -939,7 +939,7 @@ export const apiSlice = createApi({
         }),
         getSeatAllocations: builder.mutation<SeatAllocation[], {cartId?: string, variantId: string}>({
             query: (payload) => ({
-                url: `/store/c/seat-allocations/variant`,
+                url: `/store/seats/allocations`,
                 method: "POST",
                 body: payload
             }),
@@ -947,7 +947,7 @@ export const apiSlice = createApi({
         }),
         reserveSeats: builder.mutation<Cart, ReserveSeatValues>({
             query: (payload) => ({
-                url: `/store/c/reserve-seats`,
+                url: `/store/seats/reserve`,
                 method: "POST",
                 body: payload
             }),
@@ -969,7 +969,7 @@ export const apiSlice = createApi({
         }),
         updateSeatPrices: builder.mutation<void, SeatPricesValues>({
             query: (payload) => ({
-                url: `/admin/c/seat-prices`,
+                url: `/admin/seats/prices`,
                 method: "POST",
                 body: payload
             })
