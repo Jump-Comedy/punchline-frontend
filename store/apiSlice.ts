@@ -127,7 +127,7 @@ export const apiSlice = createApi({
         }),
         getOrdersForLoggedInAdminUser: builder.query<PaginatedList<Order>, PaginationInput & {accountId: string}>({
             query: (input) => ({
-                url: `/admin/c/orders/current-user`,
+                url: `/admin/orders`,
                 params: input
             }),
             transformResponse: (response: { items: [] } & PaginationContext ) => ({
@@ -572,7 +572,7 @@ export const apiSlice = createApi({
             query: (str) => `/admin/encrypt/${str}`,
         }),
         findOrders: builder.query<PaginatedList<Order>, FindOrderValues>({
-            query: (values) =>  { return { url: `/admin/c/orders/find`, params: values } },
+            query: (values) =>  { return { url: `/admin/orders`, params: values } },
         }),
         addProductCategoryToAccount: builder.mutation<ProductCategory, {name: string, accountId: string, handle: string}>({
             query: (payload) => ({
