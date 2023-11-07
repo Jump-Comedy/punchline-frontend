@@ -1,7 +1,7 @@
 "use client"
 import {
     useCreateMailingListMutation,
-    useDownloadSubscribersByMailingListIdMutation,
+    useLazyDownloadSubscribersByMailingListIdQuery,
     useGetAccountsQuery
 } from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
@@ -32,7 +32,7 @@ export default function Page() {
     const [createMailingList] = useCreateMailingListMutation()
     const [showNewListModal, setShowNewListModal] = useState(false)
     const {data: accounts} = useGetAccountsQuery()
-    const [downloadSubscribersByMailingListId] = useDownloadSubscribersByMailingListIdMutation()
+    const [downloadSubscribersByMailingListId] = useLazyDownloadSubscribersByMailingListIdQuery()
 
     const download = async (url: string, fileName: string) => {
         const link = downloadLinkRef.current;
