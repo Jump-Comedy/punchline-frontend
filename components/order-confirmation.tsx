@@ -59,7 +59,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                 <dd className="text-indigo-600 mt-2 text-3xl">{order.display_id}</dd>
             </dl>
             {!isGiftCardOnlyOrder(order) && <>
-            <div className={"my-2"}><a href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/c/orders/${order.id}/download-apple-passes`}><Image src={'https://i.imgur.com/Ku8sg0u.png'} alt={'Add to Apple Wallet'} width={125} height={39}/></a></div>
+            <div className={"my-2"}><a href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/orders/${order.id}/download-apple-passes`}><Image src={'https://i.imgur.com/Ku8sg0u.png'} alt={'Add to Apple Wallet'} width={125} height={39}/></a></div>
             <div className={"my-2"}>
                 <button onClick={() => downloadTicketsHandler(order?.id)} className={"btn btn-md btn-primary"}>Download Tickets</button>
             </div></>}
