@@ -1103,7 +1103,7 @@ export const apiSlice = createApi({
         }),
         createProductAvailableNotification: builder.mutation<void, NotifyWhenProductAvailableValues>({
             query: (payload) => ({
-                url: `/store/c/notifications/product-available`,
+                url: `/store/notifications/product-available`,
                 method: "POST",
                 body: payload
             })
