@@ -292,15 +292,15 @@ export const apiSlice = createApi({
         }),
         createTipPaymentIntent: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/stripe/tip/create-payment-intent`,
+                url: `/admin/stripe/tips/payment-intent`,
                 method: 'POST',
                 body: payload
             }),
         }),
         cancelTipPaymentIntent: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/stripe/tip/cancel-payment-intent`,
-                method: 'POST',
+                url: `/admin/stripe/tips/payment-intent`,
+                method: 'DELETE',
                 body: payload
             }),
         }),
