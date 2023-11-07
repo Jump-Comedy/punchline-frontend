@@ -17,7 +17,7 @@ import {ToastContainer, toast} from 'react-toastify';
 import {useFeatureFlag} from "../hooks/feature-flag";
 import {CartCustomerValues} from "../app/store/cart/page";
 import {Cart} from "@medusajs/medusa";
-import {useCheckInventoryMutation} from "../store/apiSlice";
+import {useLazyCheckInventoryQuery} from "../store/apiSlice";
 
 type FormProps = {
     clientSecret: string;
@@ -33,7 +33,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
     const router = useRouter()
     const {flagValue: enableThirdPartyPayments} = useFeatureFlag("third_party_payments")
     const [submittingPayment, setSubmittingPayment] = useState(false);
-    const [checkInventory] = useCheckInventoryMutation()
+    const [checkInventory] = useLazyCheckInventoryQuery()
 
     useEffect(() => {
         elements?.update({appearance: {theme: "flat"}})

@@ -1133,11 +1133,9 @@ export const apiSlice = createApi({
                 body: {variantId}
             })
         }),
-        checkInventory: builder.mutation<boolean, string>({
+        checkInventory: builder.query<boolean, string>({
             query: (cartId) => ({
-                url: `/store/c/carts/check-inventory`,
-                method: "POST",
-                body: {cartId},
+                url: `/store/carts/${cartId}/check-inventory?c=${Math.random()}`,
             }),
             transformResponse: (response: { data: boolean} ) => (response.data),
         }),
@@ -1162,7 +1160,7 @@ export const apiSlice = createApi({
 export const {
     useSubmitSurveyMutation,
     useLazyGetBatchJobLogsQuery,
-    useCheckInventoryMutation,
+    useLazyCheckInventoryQuery,
     useCreateMassRefundForProductVariantMutation,
     useResendVerificationEmailMutation,
     usePublicDownloadPdfByOrderIdMutation,
