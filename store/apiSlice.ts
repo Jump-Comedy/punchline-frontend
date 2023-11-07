@@ -451,14 +451,14 @@ export const apiSlice = createApi({
         }),
         spoofUser: builder.mutation({
             query: (userId) => ({
-                url: `/admin/c/users/spoof`,
+                url: `/admin/users/spoof`,
                 method: 'POST',
                 body: {spoofedUserId: userId}
             })
         }),
         deleteSpoofedUser: builder.mutation({
             query: () => ({
-                url: `/admin/c/users/spoof`,
+                url: `/admin/users/spoof`,
                 method: 'DELETE'
             })
         }),
