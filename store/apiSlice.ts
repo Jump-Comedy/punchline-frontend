@@ -1126,7 +1126,7 @@ export const apiSlice = createApi({
         }),
         createMassRefundForProductVariant: builder.mutation<any, string>({
             query: (variantId) => ({
-                url: `/admin/c/products/mass-refund`,
+                url: `/admin/variants/mass-refund`,
                 method: "POST",
                 body: {variantId}
             })
