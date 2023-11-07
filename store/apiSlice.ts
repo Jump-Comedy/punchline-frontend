@@ -234,7 +234,7 @@ export const apiSlice = createApi({
         }),
         getAccountLinks: builder.query<AccountLink, CreateAccountValues>({
             query: ( payload ) => ({
-                url: `/admin/c/stripe/account-links`,
+                url: `/admin/stripe/account-links`,
                 method: 'POST',
                 body: payload
             }),
@@ -248,7 +248,7 @@ export const apiSlice = createApi({
         }),
         createTransfer: builder.mutation({
             query: (payload) => ({
-                url: `/admin/c/stripe/transfer`,
+                url: `/admin/stripe/transfer`,
                 method: 'POST',
                 body: payload
             }),
@@ -311,7 +311,7 @@ export const apiSlice = createApi({
             query: (id) => `/admin/provinces`,
         }),
         getTransfersForConnectedAccount: builder.query<UnknownCountList<any>, UnknownCountInput & any>({
-            query: (input) => `/admin/c/stripe/transfer/${input.paymentDestinationId}` + (input.offset ? `?offset=${input.offset}` : ''),
+            query: (input) => `/admin/payment-destinations/${input.paymentDestinationId}/transfers` + (input.offset ? `?offset=${input.offset}` : ''),
         }),
         sendEmailByProductVariant: builder.mutation({
             query: (payload) => ({
