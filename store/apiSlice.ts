@@ -1121,7 +1121,7 @@ export const apiSlice = createApi({
         }),
         resendVerificationEmail: builder.mutation<any, string>({
             query: (sub) => ({
-                url: `/store/c/auth/resend-verification-email`,
+                url: `/store/auth/resend-verification-email`,
                 method: "POST",
                 body: {sub}
             })
