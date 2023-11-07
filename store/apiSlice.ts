@@ -12,7 +12,7 @@ import {
     Contest,
     ContestEntry,
     ContestGameWinner,
-    Country,
+    Country, CreateAccountValues,
     Currency,
     Customer,
     CustomImage,
@@ -66,7 +66,6 @@ import {
 import {baseQueryWithReauth} from "./customBaseQuery";
 import {PaginationInput} from "../hooks/pagination";
 import {productTransformer} from "../transformers/getProduct";
-import {CreateAccountValues} from "../components/resume-stripe-payment-account-button";
 import {EventValues} from "../components/forms/event-form-fields";
 import {VenueValues} from "../components/forms/venue-form-fields";
 import {UnknownCountInput, UnknownCountList} from "../hooks/unknown-count-list";
@@ -231,13 +230,6 @@ export const apiSlice = createApi({
         }),
         getPaymentAccount: builder.query<PaymentAccount, void>({
             query: () => `/admin/c/stripe/payment-account`,
-        }),
-        getAccountLinks: builder.query<AccountLink, CreateAccountValues>({
-            query: ( payload ) => ({
-                url: `/admin/stripe/account-links`,
-                method: 'POST',
-                body: payload
-            }),
         }),
         savePaymentAccount: builder.mutation({
             query: ( paymentAccount: PaymentAccount) => ({
@@ -476,7 +468,7 @@ export const apiSlice = createApi({
         }),
         getAccountLinksNew: builder.mutation<AccountLink, CreateAccountValues>({
             query: (payload) => ({
-                url: `/admin/mct/payment-accounts/${payload.accountId}/account-links`,
+                url: `/admin/stripe/accounts/${payload.accountId}/account-links`,
                 method: 'POST',
                 body: payload
             })
@@ -1333,7 +1325,6 @@ export const {
     useResetCustomerStripeMutation,
     useResetConnectedAccountMutation,
     useCreateTransferMutation,
-    useLazyGetAccountLinksQuery,
     useLazyGetProductsToManageQuery,
     useDeleteProductMutation,
     useGetAdminUsersQuery,

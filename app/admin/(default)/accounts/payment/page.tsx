@@ -10,11 +10,10 @@ import {
     useMarkAsTippingPaymentDestinationMutation
 } from "../../../../../store/apiSlice";
 import {addError} from "../../../../../store/messages-slice";
-import {PaymentDestination, User} from "../../../../../models/models";
+import {CreateAccountValues, PaymentDestination, User} from "../../../../../models/models";
 import Head from "next/head";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
-import {CreateAccountValues} from "../../../../../components/resume-stripe-payment-account-button";
 import {ReadonlyURLSearchParams, useRouter, useSearchParams} from "next/navigation";
 import {FaCheckCircle, FaExclamation} from "react-icons/fa";
 import {toast, ToastContainer} from "react-toastify";

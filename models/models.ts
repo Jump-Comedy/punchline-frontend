@@ -613,3 +613,9 @@ export type Survey = {
     introText: string
     questions: Question[]
 }
+
+export interface CreateAccountValues {
+    currencyCode: string
+    countryCode: string
+    accountId?: string
+}
