@@ -89,7 +89,7 @@ function AppWrapper({children}: {children: React.ReactNode}) {
                         {title: 'Gift Cards', path: '/gift-cards'},
                         {title: 'About', path: '/features'},
                         {title: 'Comedians', path: '/comedians'},
-                        {title: 'Sign Up', path: `/mct/signup/comics`},
+                        {title: 'Sign Up', path: `https://app.jumpcomedy.com/mct/signup/comics`},
                         {title: 'Manage Events', path: '/admin'},
                     ]
                 }
