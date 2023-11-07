@@ -1079,7 +1079,7 @@ export const apiSlice = createApi({
         }),
         getPayableReferralFeeAmounts: builder.mutation<ReferralFeeAmounts[], string>({
             query: (accountId) => ({
-                url: `/admin/c/referrals/payable-amounts`,
+                url: `/admin/referrals/payable-amounts`,
                 method: "POST",
                 body: {accountId}
             }),
@@ -1087,7 +1087,7 @@ export const apiSlice = createApi({
         }),
         getReferralTransactions: builder.mutation<PaginatedList<ReferralTransaction>, PaginationInput & {accountId: string}>({
             query: (payload) => ({
-                url: `/admin/c/referrals/transactions`,
+                url: `/admin/referrals/transactions`,
                 method: "POST",
                 body: payload
             }),
@@ -1095,7 +1095,7 @@ export const apiSlice = createApi({
         }),
         getReferredAccountsSummary: builder.mutation<ReferredAccountTotal[], string>({
             query: (accountId) => ({
-                url: `/admin/c/referrals/referred-account-summary`,
+                url: `/admin/referrals/referred-account-summary`,
                 method: "POST",
                 body: {accountId}
             }),
