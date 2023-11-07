@@ -9,12 +9,12 @@ export default async function Page({params}: any) {
 }
 
 async function getData(surveyId: string): Promise<Survey> {
-    const surveyData: {data: Survey} = await get(`/store/c/surveys/${surveyId}`)
+    const surveyData: {data: Survey} = await get(`/store/surveys/${surveyId}`)
     return surveyData.data
 }
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-    const surveyData: {data: Survey} = await get(`/store/c/surveys/${params.surveyId}`)
+    const surveyData: {data: Survey} = await get(`/store/surveys/${params.surveyId}`)
     return {
         title: surveyData.data.title,
         description: surveyData.data.introText,

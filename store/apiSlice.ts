@@ -1143,7 +1143,7 @@ export const apiSlice = createApi({
         }),
         submitSurvey: builder.mutation<any, any>({
             query: (payload) => ({
-                url: `/store/c/surveys/${payload.surveyId}`,
+                url: `/store/surveys/${payload.surveyId}`,
                 method: "POST",
                 body: payload,
             }),
