@@ -1057,21 +1057,21 @@ export const apiSlice = createApi({
         }),
         deleteAccountPrivilege: builder.mutation<void, string>({
             query: (id) => ({
-                url: `/admin/c/privileges/${id}`,
+                url: `/admin/privileges/${id}`,
                 method: "DELETE",
             })
         }),
         updateAccountPrivilege: builder.mutation<AccountPrivilege, AccountPrivilegeValues>({
             query: (payload) => ({
-                url: `/admin/c/privileges/${payload.privilegeId}`,
-                method: "PUT",
+                url: `/admin/privileges/${payload.privilegeId}`,
+                method: "POST",
                 body: {permissionId: payload.permissionId}
             }),
             transformResponse: (response: { data: AccountPrivilege } ) => (response.data),
         }),
         addAccountPrivilege: builder.mutation<AccountPrivilege, AccountPrivilegeValues>({
             query: (payload) => ({
-                url: `/admin/c/privileges`,
+                url: `/admin/privileges`,
                 method: "POST",
                 body: {email: payload.email, accountId: payload.accountId, permissionId: payload.permissionId}
             }),
