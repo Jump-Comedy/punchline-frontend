@@ -1008,7 +1008,7 @@ export const apiSlice = createApi({
         }),
         simulatePayment: builder.mutation<any, string>({
             query: (readerId) => ({
-                url: '/store/c/stripe/simulate-payment',
+                url: '/store/stripe/simulate-payment',
                 method: "POST",
                 body: {readerId}
             })
