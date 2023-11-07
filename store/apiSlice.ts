@@ -1022,12 +1022,12 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: PosStatus } ) => (response.data),
         }),
         getDiscountCodeEmailActions: builder.query<DiscountEmailAction[], string>({
-            query: (discountId) => ( {url: `/admin/c/actions/discounts/${discountId}`}),
+            query: (discountId) => ( {url: `/admin/actions/discounts/${discountId}`}),
             transformResponse: (response: {data: DiscountEmailAction[]}) => response.data,
         }),
         createDiscountCodeEmailAction: builder.mutation<DiscountEmailAction, DiscountEmailActionValues>({
             query: (payload) => ({
-                url: '/admin/c/actions/discounts',
+                url: '/admin/actions/discounts',
                 method: "POST",
                 body: payload
             }),
@@ -1035,15 +1035,15 @@ export const apiSlice = createApi({
         }),
         saveDiscountCodeEmailAction: builder.mutation<DiscountEmailAction, DiscountEmailActionValues>({
             query: (payload) => ({
-                url: `/admin/c/actions/discounts/${payload.id}`,
-                method: "PUT",
+                url: `/admin/actions/discounts/${payload.discountId}`,
+                method: "POST",
                 body: payload
             }),
             transformResponse: (response: { data: DiscountEmailAction } ) => (response.data),
         }),
         deleteDiscountCodeEmailAction: builder.mutation<void, string>({
             query: (id) => ({
-                url: `/admin/c/actions/discounts/${id}`,
+                url: `/admin/actions/${id}`,
                 method: "DELETE",
             })
         }),
