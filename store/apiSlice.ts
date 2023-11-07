@@ -1138,7 +1138,7 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: boolean} ) => (response.data),
         }),
         getBatchJobLogs: builder.query<BatchJobLog[], string>({
-            query: (batchJobId) => ( {url: `/admin/c/batch-jobs/${batchJobId}/logs`}),
+            query: (batchJobId) => ( {url: `/admin/batch-jobs/${batchJobId}/logs`}),
             transformResponse: (response: {data: BatchJobLog[]}) => response.data,
         }),
         submitSurvey: builder.mutation<any, any>({
