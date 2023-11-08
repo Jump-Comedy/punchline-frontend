@@ -11,7 +11,7 @@ import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {StripeCardElement, StripeElements} from "@stripe/stripe-js";
-import {addError} from "../store/messages-slice";
+import {addError, clearMessages} from "../store/messages-slice";
 import {BeatLoader} from "react-spinners";
 import {ToastContainer, toast} from 'react-toastify';
 import {useFeatureFlag} from "../hooks/feature-flag";
@@ -40,6 +40,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
     }, [elements])
 
     async function handlePayment(e: any) {
+        await dispatch(clearMessages())
         e.preventDefault()
         try {
             setSubmittingPayment(true)

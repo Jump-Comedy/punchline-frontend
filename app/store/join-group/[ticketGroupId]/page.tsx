@@ -8,7 +8,7 @@ import {Form, Formik} from "formik";
 import Image from "next/image";
 import {getVariantDisplayTitle} from "../../../../components/variant-info";
 import {Ticket, TicketGroup} from "../../../../models/models";
-import {addError} from "../../../../store/messages-slice";
+import {addError, clearMessages} from "../../../../store/messages-slice";
 import {useAppDispatch} from "../../../../store/store";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import CustomerBasicInfo from "../../../../components/customer-basic-info";
@@ -74,6 +74,7 @@ export default function Page({params}: any) {
         </p>
         <Formik initialValues={{ticketGroupId: params.ticketGroupId, email: '', displayOrderId: ''}} onSubmit={async (values: JoinTicketGroupValues) => {
             try {
+                await dispatch(clearMessages())
                 values.ticketGroupId = ticketGroup.id
                 await joinTicketGroup(values).unwrap()
                 setJoinedSuccessfully(true)
