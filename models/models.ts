@@ -208,6 +208,7 @@ export type PaymentDestination = {
     paymentAccountMetadata: Record<string, unknown>
     paymentAccount: PaymentAccount
     enabled: boolean
+    created_at: Date
 }
 
 export type Account = {

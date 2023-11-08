@@ -27,6 +27,7 @@ import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {selectAccount} from "../../../../../store/account-slice";
 import {useSelector} from "react-redux";
+import {formatDate} from "../../../../../utils/date";
 
 const currencies = [{label: "Canadian Dollars", value: "cad"}, {label: "US Dollars", value: "usd"}]
 const countries = [{label: "Canada", value: "CA"}, {label: "USA", value: "US"}]
@@ -56,6 +57,9 @@ export default function Page() {
             } else {
                 const user = structuredClone(result.data) as User
                 user.accounts = user.accounts.filter(a => a.id === account.id)
+                user.accounts[0].paymentDestinations.sort( (a, b) =>
+                    b.created_at.toString().localeCompare(a.created_at.toString())
+                )
                 setUser(user)
             }
         }
@@ -130,6 +134,7 @@ export default function Page() {
                         <TableColumn heading={true}>Account ID</TableColumn>
                         <TableColumn heading={true}>Used for Sales</TableColumn>
                         <TableColumn heading={true}>Used for Tipping</TableColumn>
+                        <TableColumn heading={true}>Created</TableColumn>
                         <TableColumn heading={true}>Remove</TableColumn>
                     </thead>
                     <tbody className="divide-y divide-gray-200 bg-white">
@@ -152,6 +157,9 @@ export default function Page() {
                                 <FaCheckCircle className={"text-green-700 text-xl"}/>}
                             {isPaymentDestinationSetup(pd) && user?.participant && user?.paymentDestination?.id !== pd.id && <button onClick={() => markAsTippingPaymentDestinationHandler(pd.id)} className={"btn btn-accent btn-xs"}>Use for Tipping</button>}
 
+                        </TableColumn>
+                        <TableColumn>
+                            {formatDate(pd.created_at)}
                         </TableColumn>
                         <TableColumn>
                             <button onClick={() => deletePaymentDestinationHandler(pd.id)} className={"btn btn-warning btn-xs"}>Remove</button>
