@@ -25,12 +25,15 @@ import ComicProfileNotSetupMessage from "../../../../../components/comic-profile
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
+import {selectAccount} from "../../../../../store/account-slice";
+import {useSelector} from "react-redux";
 
 const currencies = [{label: "Canadian Dollars", value: "cad"}, {label: "US Dollars", value: "usd"}]
 const countries = [{label: "Canada", value: "CA"}, {label: "USA", value: "US"}]
 
 export default function Page() {
     const router = useRouter()
+    const account = useSelector(selectAccount)
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
     const status = searchParams.get("status")
     const [getPaymentAccounts] = useLazyGetPaymentAccountsQuery()
@@ -45,16 +48,19 @@ export default function Page() {
     const [redirectingToStripe, setRedirectingToStripe] = useState(false)
 
     useEffect(() => {
+        if (!account) return
         const load = async () => {
             const result = await getPaymentAccounts()
             if (result.error) {
                 dispatch(addError(result.error))
             } else {
-                setUser(result.data)
+                const user = structuredClone(result.data) as User
+                user.accounts = user.accounts.filter(a => a.id === account.id)
+                setUser(user)
             }
         }
         load();
-    }, [dispatch, render])
+    }, [dispatch, render, account])
 
     const deletePaymentDestinationHandler = async (id: string) => {
         try {
@@ -94,7 +100,7 @@ export default function Page() {
         return pd.paymentAccount && pd.paymentAccount.details_submitted && pd.paymentAccount.charges_enabled
     }
 
-    if (!user) return <>Loading...</>
+    if (!user || !account) return <>Loading...</>
     return <>
         <Head>
             <title>Payment Accounts</title>
