@@ -3,7 +3,7 @@ import * as React from "react";
 import {useEffect, useState} from "react";
 import {isProduct} from "../../../../../../guards/isProduct";
 import {useGetDraftOrderInvitesQuery, useLazyGetProductQuery} from "../../../../../../store/apiSlice";
-import {Product} from "../../../../../../models/models";
+import {DraftOrderInvite, Product} from "../../../../../../models/models";
 import {Form, Formik} from "formik";
 import {TextInput} from "../../../../../../components/forms/text-input";
 import {PageName} from "../../../../../../components/page-name";
@@ -16,6 +16,7 @@ import {getVariantShowtimeOnly} from "../../../../../../components/variant-info"
 import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
 import EmptyListState from "../../../../../../components/empty-list-state";
+import EditDraftOrderInvite from "../../../../../../components/edit-draft-order-invite";
 
 export type CreateLinkValues = {
     maxTicketsPerShowPerEmail: number
@@ -23,8 +24,17 @@ export type CreateLinkValues = {
     maxTickets: number
     variantIds: string[]
 }
+
+export type UpdateLinkValues = {
+    id: string
+    maxTicketsPerShowPerEmail: number
+    defaultTicketsPerShowPerEmail: number
+    maxTickets: number
+}
+
 export default function Page({params}: any) {
     const [showAddModal, setShowAddModal] = useState(false)
+    const [draftOrderInvite, setDraftOrderInvite] = useState<DraftOrderInvite>()
 
     const [getProduct] = useLazyGetProductQuery()
     const {data: invites, refetch} = useGetDraftOrderInvitesQuery(params.productId)
@@ -73,7 +83,11 @@ export default function Page({params}: any) {
             <tbody className="divide-y divide-gray-200 bg-white">
             {invites.map(d => (
                 <tr key={d.id}>
-                    <TableColumn>{d.draftOrderInviteVariants.map(v => getVariantShowtimeOnly(v.variant))}</TableColumn>
+                    <TableColumn>
+                        <button className={"link-primary"} onClick={() => setDraftOrderInvite(d)}>
+                            {d.draftOrderInviteVariants.map(v => getVariantShowtimeOnly(v.variant))}</button>
+                        </TableColumn>
+
                     <TableColumn>
                         <div className={"w-64"}><Formik initialValues={{
                             url: `${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`
@@ -92,6 +106,10 @@ export default function Page({params}: any) {
 
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
             <AddDraftOrderInvite onComplete={() => refetch()} onClose={() => setShowAddModal(false)} product={product}/>
+        </div>}
+
+        {draftOrderInvite && <div className={`modal cursor-pointer w-full max-w-full modal-open`}>
+            <EditDraftOrderInvite onComplete={() => refetch()} onClose={() => setDraftOrderInvite(undefined)} draftOrderInvite={draftOrderInvite}/>
         </div>}
     </div>
 }

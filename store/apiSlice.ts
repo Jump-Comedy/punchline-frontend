@@ -72,7 +72,7 @@ import {UnknownCountInput, UnknownCountList} from "../hooks/unknown-count-list";
 import {JoinTicketGroupValues} from "../app/store/join-group/[ticketGroupId]/page";
 import {CityValues} from "../components/city-form-fields";
 import {FindOrderValues} from "../app/admin/(default)/analytics/orders/find/page";
-import {CreateLinkValues} from "../app/admin/(default)/events/[productId]/draft-orders/page";
+import {CreateLinkValues, UpdateLinkValues} from "../app/admin/(default)/events/[productId]/draft-orders/page";
 import {CreateDraftOrderValues} from "../app/store/claim-tickets/[code]/page";
 import {GetSingleReviewValues, ReviewValues} from "../components/rating";
 import {CampaignValues} from "../components/campaign-form-fields";
@@ -576,6 +576,13 @@ export const apiSlice = createApi({
         createDraftOrderInvite: builder.mutation<{code: string}, CreateLinkValues>({
             query: (payload) => ({
                 url: `/admin/comp-ticket-invites`,
+                method: 'POST',
+                body: payload
+            })
+        }),
+        updateDraftOrderInvite: builder.mutation<DraftOrderInvite, UpdateLinkValues>({
+            query: (payload) => ({
+                url: `/admin/comp-ticket-invites/${payload.id}`,
                 method: 'POST',
                 body: payload
             })
@@ -1258,6 +1265,7 @@ export const {
     useCreateDraftOrderMutation,
     useGetDraftOrderInviteVariantsQuery,
     useCreateDraftOrderInviteMutation,
+    useUpdateDraftOrderInviteMutation,
     useAddProductCategoryToAccountMutation,
     useLazyFindOrdersQuery,
     useLazyEncryptStringQuery,
