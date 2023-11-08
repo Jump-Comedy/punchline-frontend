@@ -34,7 +34,6 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
     const downloadTicketsHandler = useToastErrorHandler(async (orderId: string) => {
         const blobUrl = await publicDownloadPdfByOrderId(orderId).unwrap()
         await download(blobUrl, `jump-comedy-tickets.pdf`)
-        toast.success("PDF downloaded", toastOptions)
     }, 'Tickets Downloaded')
 
     useEffect(() => {
