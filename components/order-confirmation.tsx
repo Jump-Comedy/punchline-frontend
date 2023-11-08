@@ -12,6 +12,7 @@ import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
+import {FaCircleNotch} from "react-icons/fa";
 
 
 
@@ -21,6 +22,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
     const [order, setOrder] = useState<Order | undefined>();
     const [publicDownloadPdfByOrderId] = usePublicDownloadPdfByOrderIdMutation()
     const downloadLinkRef = useRef<any>(null)
+    const [generatingTicketsIndicator, setGeneratingTicketsIndicator] = useState(true)
 
     const download = async (url: string, fileName: string) => {
         const link = downloadLinkRef.current;
@@ -40,6 +42,9 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
             const load = async () => {
                 const orderByCardIdResult = await getOrderByCartId(cartId)
                 setOrder(orderByCardIdResult.data)
+                setTimeout(() => {
+                    setGeneratingTicketsIndicator(false)
+                }, 5000)
             }
             load()
         }
@@ -59,10 +64,14 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                 <dd className="text-indigo-600 mt-2 text-3xl">{order.display_id}</dd>
             </dl>
             {!isGiftCardOnlyOrder(order) && <>
+                {generatingTicketsIndicator && <div className={"flex gap-x-2 items-center"}><div>Generating Tickets</div><FaCircleNotch className={"fa-spin h-8 w-8"}/></div>}
+            {!generatingTicketsIndicator && <>
             <div className={"my-2"}><a href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/orders/${order.id}/download-apple-passes`}><Image src={'https://i.imgur.com/Ku8sg0u.png'} alt={'Add to Apple Wallet'} width={125} height={39}/></a></div>
             <div className={"my-2"}>
                 <button onClick={() => downloadTicketsHandler(order?.id)} className={"btn btn-md btn-primary"}>Download Tickets</button>
-            </div></>}
+            </div>
+               </>}
+            </>}
 
             {order.items.filter(i => !!(i.variant.product as Product).account.orderCompleteMessage).map(item => <p key={`${item.id}-message`} className={"mt-4 text-gray-500 text-sm"}>
                 {(item.variant.product as Product).account.orderCompleteMessage}
