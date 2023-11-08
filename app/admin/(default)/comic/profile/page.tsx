@@ -5,7 +5,7 @@ import {
 } from "../../../../../store/apiSlice";
 import {useAppDispatch} from "../../../../../store/store";
 import {useMedusa} from "../../../../../hooks/medusa";
-import {addError, addSuccess} from "../../../../../store/messages-slice";
+import {addError, addSuccess, clearMessages} from "../../../../../store/messages-slice";
 import {scrollToTop} from "../../../../../utils/scroll-to-top";
 import Head from "next/head";
 import {ParticipantFormFields, ParticipantValues} from "../../../../../components/participant-form-fields";
@@ -33,6 +33,7 @@ export default function Page() {
 
     const submit = async (values: any) => {
         try {
+            dispatch(clearMessages())
             if ( !(typeof values.picture === 'string') && values.picture !== null ) {
                 const imageResult = await medusa.admin.uploads.create(values.picture)
                 if (imageResult.uploads && imageResult.uploads.length !== 0) {
