@@ -10,7 +10,7 @@ export default async function Page() {
                 Made by comedians for comedians. Get in touch at info@mycomedytickets.com. Main features of the site
                 are listed below, and we are always adding more depending on what comedians and promoters want.
             </p>
-            <Link className={"my-4 btn btn-primary"} href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/comics`}>Sign Up (takes 30 seconds)</Link>
+            <Link className={"my-4 btn btn-primary"} href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/admin`}>Sign Up (takes 30 seconds)</Link>
         </div>
         <ListSharedBorder items={features}/>
     </>
