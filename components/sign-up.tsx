@@ -1,12 +1,6 @@
-"use client"
-import {useEffect, useState} from "react";
 import ActionCard, {BrandColor} from "./action-card";
 
 export default function SignUp() {
-    const [homePage, setHomePage] = useState("")
-    useEffect(() => {
-        setHomePage(`${window.location.protocol}//${window.location.hostname}`)
-    }, [])
     return <>
         <div className={"p-4 m-auto max-w-2xl flex gap-x-6"}>
             <ActionCard headline={"Customer"}
