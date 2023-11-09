@@ -8,7 +8,7 @@ export default function SignUp() {
         setHomePage(`${window.location.protocol}//${window.location.hostname}`)
     }, [])
     return <>
-        <div className={"flex gap-x-4"}>
+        <div className={"p-4 m-auto max-w-2xl flex gap-x-6"}>
             <ActionCard headline={"Customer"}
                         headlineColor={BrandColor.RED}
                         subtitle={'You buy tickets to comedy shows.'}
