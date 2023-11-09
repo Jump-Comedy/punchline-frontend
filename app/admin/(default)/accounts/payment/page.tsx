@@ -57,9 +57,11 @@ export default function Page() {
             } else {
                 const user = structuredClone(result.data) as User
                 user.accounts = user.accounts.filter(a => a.id === account.id)
-                user.accounts[0].paymentDestinations.sort( (a, b) =>
-                    b.created_at.toString().localeCompare(a.created_at.toString())
-                )
+                if (user.accounts[0].paymentDestinations && user.accounts[0].paymentDestinations.length) {
+                    user.accounts[0].paymentDestinations.sort( (a, b) =>
+                        b.created_at.toString().localeCompare(a.created_at.toString())
+                    )
+                }
                 setUser(user)
             }
         }
