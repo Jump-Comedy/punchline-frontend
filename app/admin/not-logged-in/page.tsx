@@ -3,11 +3,11 @@ import ActionCard, {BrandColor} from "../../../components/action-card";
 import {Metadata} from "next";
 
 export default function Page() {
-    return <ActionCard headline={"Not Logged In"}
+    return <div className={"p-4 m-auto max-w-md"}><ActionCard headline={"Not Logged In"}
                     headlineColor={BrandColor.BLACK}
                     subtitle={"You must be logged in to view the admin section."}
                     actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin`}
-                    actionText={"Login to Admin Section"}/>
+                            actionText={"Login to Admin Section"}/></div>
 }
 
 
