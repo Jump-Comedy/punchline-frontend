@@ -1156,13 +1156,21 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: boolean} ) => (response.data),
         }),
-
+        saveReviewEmail: builder.mutation<Account, any>({
+            query: (payload) => ({
+                url: `/admin/accounts/${payload.accountId}/review-email`,
+                method: "POST",
+                body: payload,
+            }),
+            transformResponse: (response: { data: Account} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSaveReviewEmailMutation,
     useSubmitSurveyMutation,
     useLazyGetBatchJobLogsQuery,
     useLazyCheckInventoryQuery,
@@ -1239,6 +1247,7 @@ export const {
     useCreateFeedbackMutation,
     useDeletePaymentDestinationMutation,
     useGetAccountQuery,
+    useLazyGetAccountQuery,
     useGetReviewsByUserQuery,
     useLazyGetListSubscribersQuery,
     useImportSubscribersIntoListMutation,

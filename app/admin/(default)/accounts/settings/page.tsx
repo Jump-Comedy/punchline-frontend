@@ -13,6 +13,7 @@ import CountryField from "../../../../../components/forms/countries-field";
 import ProvincesField from "../../../../../components/forms/provinces-field";
 import CurrencyField from "../../../../../components/forms/currency-field";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+import {AccountSettingsTab} from "../../../../../components/account-settings-tab";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -25,6 +26,7 @@ export default function Page() {
     if (!account) return <div>Loading...</div>
     return <>
         <ToastContainer/>
+        <AccountSettingsTab activeId={"basic"}/>
         <PageName title={"Account Settings"}/>
 
         <Formik initialValues={ {

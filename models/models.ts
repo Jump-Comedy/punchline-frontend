@@ -238,6 +238,16 @@ export type Account = {
     collection: ProductCollection
     paymentCurrency: string;
     sendSaleNotificationsStrategy: SendSaleNotificationsStrategy
+    reviewEmailSubject: string
+    reviewEmailEditorContent: string
+    reviewEmailBody: string
+    reviewEmailStrategy: ReviewEmailStrategy
+}
+
+export enum ReviewEmailStrategy {
+    SEND_DEFAULT = "send-default",
+    SEND_CUSTOM = "send-custom",
+    DO_NOT_SEND = "do-not-send"
 }
 
 export enum FormModes {
