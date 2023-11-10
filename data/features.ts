@@ -52,6 +52,14 @@ export default [
         description: 'Never get tied down - full import and export subscriber features.'
     },
     {
+        title: 'Gift Cards',
+        description: 'Create and sell gift cards which people can use to buy tickets to your shows.'
+    },
+    {
+        title: 'Passes',
+        description: 'Create and sell passes which are valid between certain dates which allow your customers to get tickets at no additional charge.'
+    },
+    {
         title: 'Contests & Games',
         description: 'Build your mailing list with in-event contests and games where audiences can win prizes like free tickets as you build your marketing list.'
     },
