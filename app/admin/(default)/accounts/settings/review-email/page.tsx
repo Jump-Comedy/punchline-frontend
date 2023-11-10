@@ -72,7 +72,7 @@ export default function Page() {
         <PageName title={"Review Email Settings"}/>
         <p className={"mb-2"}>
             Please enter the following code somewhere in
-            your email: <strong>RATINGS_WIDGET</strong> (that's where the rating widget will appear along with
+            your email: <strong>RATINGS_WIDGET</strong> (that is where the rating widget will appear along with
             links to any comic socials).
         </p>
         <Formik initialValues={ {
