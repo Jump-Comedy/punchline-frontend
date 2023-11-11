@@ -3,8 +3,8 @@ import {createApi} from '@reduxjs/toolkit/query/react'
 import {
     Account,
     AccountLink,
-    AccountPrivilege,
-    AuthError,
+    AccountPrivilege, ActionType,
+    AuthError, Automation,
     BatchJobLog,
     Campaign,
     City,
@@ -46,7 +46,7 @@ import {
     Subscription,
     Template,
     Ticket,
-    TicketGroup,
+    TicketGroup, TriggerType,
     User,
     Venue,
     VenueArrangement,
@@ -1164,12 +1164,53 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: Account} ) => (response.data),
         }),
+        getTriggerTypes: builder.query<TriggerType[], void>({
+            query: () => ( {url: `/admin/trigger-types`}),
+            transformResponse: (response: {data: TriggerType[]}) => response.data,
+        }),
+        createAutomation: builder.mutation<Automation, {accountId: string, name: string}>({
+            query: (payload) => ({
+                url: `/admin/automations`,
+                method: "POST",
+                body: payload,
+            }),
+            transformResponse: (response: { data: Automation} ) => (response.data),
+        }),
+        getAutomation: builder.query<Automation, string>({
+            query: (automationId) => ( {url: `/admin/automations/${automationId}`}),
+            transformResponse: (response: {data: Automation}) => response.data,
+        }),
+        getTriggerType: builder.query<TriggerType, string>({
+            query: (triggerTypeId) => ( {url: `/admin/trigger-types/${triggerTypeId}`}),
+            transformResponse: (response: {data: TriggerType}) => response.data,
+        }),
+        addTradableBitsGamePlayedTriggerToAutomation: builder.mutation<Automation, {
+            accountId: string
+            automationId: string
+        }>({
+            query: (payload) => ({
+                url: `/admin/automations/${payload.automationId}/triggers/tradable-bits-game-played`,
+                method: "POST",
+                body: {accountId: payload.accountId},
+            }),
+            transformResponse: (response: { data: Automation} ) => (response.data),
+        }),
+        getActionTypes: builder.query<ActionType[], void>({
+            query: () => ( {url: `/admin/action-types`}),
+            transformResponse: (response: {data: ActionType[]}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetActionTypesQuery,
+    useAddTradableBitsGamePlayedTriggerToAutomationMutation,
+    useGetTriggerTypeQuery,
+    useGetAutomationQuery,
+    useCreateAutomationMutation,
+    useGetTriggerTypesQuery,
     useSaveReviewEmailMutation,
     useSubmitSurveyMutation,
     useLazyGetBatchJobLogsQuery,

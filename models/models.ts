@@ -630,3 +630,30 @@ export interface CreateAccountValues {
     countryCode: string
     accountId?: string
 }
+
+export interface TriggerType {
+    id: string
+    name: string
+    identifier: string
+}
+
+export interface Automation {
+    id: string
+    name: string
+    trigger: Trigger
+    action: ActionNew
+}
+
+export interface Trigger {
+    type: TriggerType
+}
+
+export interface ActionType {
+    id: string
+    name: string
+    identifer: string
+}
+
+export interface ActionNew {
+    type: ActionType
+}

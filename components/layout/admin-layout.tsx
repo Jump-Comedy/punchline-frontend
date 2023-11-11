@@ -59,6 +59,7 @@ const nav: NavItem[] = [
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Gift Cards', href: '/admin/gift-cards', icon: FaGift, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Automations', href: '/admin/automations', icon: FaTh, current: false, roles: [ROLE_ADMIN], privileges: [] },
     { name: 'Gig Sheets', href: '/admin/gig-sheets', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Reviews', href: '/admin/reviews', icon: FaStar, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Referrals', href: '/admin/referrals/payable-amounts', icon: FaStar, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
