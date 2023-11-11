@@ -9,15 +9,14 @@ import {useRouter} from "next/navigation";
 
 export default function TradableBitsGamePlayedTriggerDetails({automationId}: {automationId: string}) {
     const account = useSelector(selectAccount)
-    if (!account) return <div>Loading...</div>
     const [addTradableBitsGamePlayedTriggerToAutomation] = useAddTradableBitsGamePlayedTriggerToAutomationMutation()
     const router = useRouter()
 
     const save = useToastErrorHandler(async () => {
-        await addTradableBitsGamePlayedTriggerToAutomation({accountId: account?.id, automationId})
+        await addTradableBitsGamePlayedTriggerToAutomation({accountId: account?.id as string, automationId})
         router.push(`/admin/automations/${automationId}/select-action`)
     })
-
+    if (!account) return <div>Loading...</div>
     return <>
         <ToastContainer/>
         {!account.tradableBitsAccountId &&
