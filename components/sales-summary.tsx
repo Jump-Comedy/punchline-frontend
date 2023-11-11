@@ -43,6 +43,10 @@ export default function SalesSummary({items}: any) {
                             <td className={"flex gap-x-2 items-center"}><FaCircleMinus className={"text-red-400"}/> <div>Discounts</div></td>
                             <td>{formatAmount(item.currency, item.discounts)}</td>
                         </tr>}
+                        {item.payoutFees !== 0 && <tr>
+                            <td className={"flex gap-x-2 items-center"}><FaCircleMinus className={"text-red-400"}/> <div>Payout Fees</div></td>
+                            <td>{formatAmount(item.currency, item.payoutFees)}</td>
+                        </tr>}
                         <tr className={"bg-green-200"}>
                             <td className={"flex gap-x-2 items-center font-bold"}><FaCheckCircle className={"text-green-700 font-bold"}/> <div>Payable</div></td>
                             <td className={"font-bold"}>{formatAmount(item.currency, item.payable)}</td>
