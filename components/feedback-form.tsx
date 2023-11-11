@@ -23,7 +23,7 @@ export default function FeedbackForm() {
             <Formik initialValues={ { text: ''  }}  onSubmit={sendFeedback}>{props =>
                 <Form>
             <div className="modal-box">
-                <h3 className="font-bold text-lg">Send Feedback</h3>
+                <h3 className="font-bold text-lg">Talk to Human</h3>
                 <p>
                     Need a feature? See a bug? Tell us and we&apos;ll get on it.
                 </p>
