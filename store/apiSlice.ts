@@ -89,6 +89,8 @@ import {additionalStoreProductsRelations} from "../utils/get-products-by-region"
 import {DiscountEmailActionValues} from "../components/discount-email-action-form-fields";
 import {AccountPrivilegeValues} from "../components/account-privilege-form-fields";
 import {NotifyWhenProductAvailableValues} from "../components/notify-when-product-available-form";
+import {AddTradableBitsGamePlayedToAutomationValues} from "../components/tradable-bits-game-played-trigger-details";
+import {AddEmailActionValues} from "../components/send-email-action-details";
 
 
 // Define our single API slice object
@@ -1184,14 +1186,11 @@ export const apiSlice = createApi({
             query: (triggerTypeId) => ( {url: `/admin/trigger-types/${triggerTypeId}`}),
             transformResponse: (response: {data: TriggerType}) => response.data,
         }),
-        addTradableBitsGamePlayedTriggerToAutomation: builder.mutation<Automation, {
-            accountId: string
-            automationId: string
-        }>({
+        addTradableBitsGamePlayedTriggerToAutomation: builder.mutation<Automation, AddTradableBitsGamePlayedToAutomationValues>({
             query: (payload) => ({
                 url: `/admin/automations/${payload.automationId}/triggers/tradable-bits-game-played`,
                 method: "POST",
-                body: {accountId: payload.accountId},
+                body: {...payload, automationId: undefined},
             }),
             transformResponse: (response: { data: Automation} ) => (response.data),
         }),
@@ -1199,12 +1198,31 @@ export const apiSlice = createApi({
             query: () => ( {url: `/admin/action-types`}),
             transformResponse: (response: {data: ActionType[]}) => response.data,
         }),
+        getAutomations: builder.query<Automation[], string>({
+            query: (accountId) => ( {url: `/admin/automations?accountId=${accountId}`}),
+            transformResponse: (response: {data: Automation[]}) => response.data,
+        }),
+        getActionType: builder.query<ActionType, string>({
+            query: (actionTypeId) => ( {url: `/admin/action-types/${actionTypeId}`}),
+            transformResponse: (response: {data: ActionType}) => response.data,
+        }),
+        addEmailActionToAutomation: builder.mutation<Automation, AddEmailActionValues>({
+            query: (payload) => ({
+                url: `/admin/automations/${payload.automationId}/actions/send-email`,
+                method: "POST",
+                body: {...payload, automationId: undefined},
+            }),
+            transformResponse: (response: { data: Automation} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useAddEmailActionToAutomationMutation,
+    useGetActionTypeQuery,
+    useLazyGetAutomationsQuery,
     useGetActionTypesQuery,
     useAddTradableBitsGamePlayedTriggerToAutomationMutation,
     useGetTriggerTypeQuery,

@@ -642,18 +642,31 @@ export interface Automation {
     name: string
     trigger: Trigger
     action: ActionNew
+    enabled: boolean
 }
 
 export interface Trigger {
     type: TriggerType
+    values: TriggerValues[]
 }
 
 export interface ActionType {
     id: string
     name: string
-    identifer: string
+    identifier: string
 }
 
 export interface ActionNew {
     type: ActionType
+    values: ActionValues[]
+}
+
+export interface TriggerValues {
+    fieldName: string
+    fieldValue: string
+}
+
+export interface ActionValues {
+    fieldName: string
+    fieldValue: string
 }
