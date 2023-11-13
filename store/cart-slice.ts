@@ -92,9 +92,12 @@ export const removeGiftCardCode = createAsyncThunk('medusa/carts/remove-gift-car
 export const completeCart = createAsyncThunk('medusa/carts/complete', async (arg, thunkAPI): Promise<Cart | undefined> => {
     const cartId = localStorage.getItem("cartId") as string;
     try {
-        await medusa.carts.complete(cartId)
+        const {type, data} = await medusa.carts.complete(cartId)
+        if (type !== "order") {
+            thunkAPI.dispatch(setCartCompleteError(data))
+        }
     } catch (e) {
-        console.log("e is ", e)
+        thunkAPI.dispatch(setCartCompleteError(e))
     }
     localStorage.removeItem("cartId")
 
@@ -177,6 +180,7 @@ export enum RegionStatus {
 
 export interface CartState {
     cart: Partial<Cart> | undefined;
+    cartCompleteError: any
     regionStatus: RegionStatus
     stripeSecretKey: string | undefined
     status: 'idle' | 'loading' | 'succeeded' | 'failed',
@@ -185,6 +189,7 @@ export interface CartState {
 
 const initialState: CartState = {
     cart: {items: [], total: 0, subtotal: 0},
+    cartCompleteError: undefined,
     regionStatus: RegionStatus.NOT_INITIALIZED,
     stripeSecretKey: undefined,
     status: 'idle',
@@ -209,6 +214,12 @@ const cartSlice = createSlice({
             localStorage.setItem("regionId", action.payload.id)
             // used only in load-stripe.ts to figure out which provider to load
             localStorage.setItem("region", JSON.stringify(action.payload))
+        },
+        setCartCompleteError(state, action) {
+            state.cartCompleteError = action.payload
+        },
+        clearCartCompleteError(state) {
+            state.cartCompleteError = undefined
         }
     },
     extraReducers(builder) {
@@ -327,10 +338,11 @@ const cartSlice = createSlice({
 export const selectCartState = (state: AppState): Partial<Cart | undefined> => state.cart.cart;
 export const selectCartId = (state: AppState): string | undefined => state.cart.cart?.id;
 export const selectRegionStatus = (state: AppState): RegionStatus => state.cart.regionStatus
+export const selectCartCompleteError = (state: AppState): any => state.cart.cartCompleteError
 
 export default cartSlice.reducer
 
-export const {replaceCart, regionNotAssigned, assignRegion} = cartSlice.actions;
+export const {replaceCart, regionNotAssigned, assignRegion, clearCartCompleteError, setCartCompleteError} = cartSlice.actions;
 
 
 

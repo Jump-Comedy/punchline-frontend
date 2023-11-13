@@ -15,6 +15,7 @@ import {useSelector} from "react-redux";
 import {selectSite} from "../../store/site-slice";
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
+import CartCompleteError from "../cart-complete-error";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -91,6 +92,7 @@ export default function StoreLayout({children}: any) {
                     <PosActivatedMessage/>
                     <RegionSelector/>
                     <SeatSelector/>
+                    <CartCompleteError/>
                     {/* Secondary navigation */}
                     <div className="bg-white">
                         <div className="border-b border-gray-200">
