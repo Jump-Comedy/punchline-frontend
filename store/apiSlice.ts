@@ -1199,7 +1199,7 @@ export const apiSlice = createApi({
             transformResponse: (response: {data: ActionType[]}) => response.data,
         }),
         getAutomations: builder.query<Automation[], string>({
-            query: (accountId) => ( {url: `/admin/automations?accountId=${accountId}`}),
+            query: (accountId) => ( {url: `/admin/automations?accountId=${accountId}?c=${Math.random()}`}),
             transformResponse: (response: {data: Automation[]}) => response.data,
         }),
         getActionType: builder.query<ActionType, string>({
