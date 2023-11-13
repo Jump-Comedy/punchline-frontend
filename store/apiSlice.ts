@@ -1182,10 +1182,6 @@ export const apiSlice = createApi({
             query: (automationId) => ( {url: `/admin/automations/${automationId}`}),
             transformResponse: (response: {data: Automation}) => response.data,
         }),
-        getTriggerType: builder.query<TriggerType, string>({
-            query: (triggerTypeId) => ( {url: `/admin/trigger-types/${triggerTypeId}`}),
-            transformResponse: (response: {data: TriggerType}) => response.data,
-        }),
         addTriggerToAutomation: builder.mutation<Automation, any>({
             query: (payload) => ({
                 url: `/admin/automations/${payload.automationId}/triggers`,
@@ -1201,10 +1197,6 @@ export const apiSlice = createApi({
         getAutomations: builder.query<Automation[], string>({
             query: (accountId) => ( {url: `/admin/automations?accountId=${accountId}&c=${Math.random()}`}),
             transformResponse: (response: {data: Automation[]}) => response.data,
-        }),
-        getActionType: builder.query<ActionType, string>({
-            query: (actionTypeId) => ( {url: `/admin/action-types/${actionTypeId}`}),
-            transformResponse: (response: {data: ActionType}) => response.data,
         }),
         addActionToAutomation: builder.mutation<Automation, any>({
             query: (payload) => ({
@@ -1230,11 +1222,9 @@ export const apiSlice = createApi({
 export const {
     useSetAutomationStatusMutation,
     useAddActionToAutomationMutation,
-    useGetActionTypeQuery,
     useLazyGetAutomationsQuery,
     useGetActionTypesQuery,
     useAddTriggerToAutomationMutation,
-    useGetTriggerTypeQuery,
     useGetAutomationQuery,
     useCreateAutomationMutation,
     useGetTriggerTypesQuery,

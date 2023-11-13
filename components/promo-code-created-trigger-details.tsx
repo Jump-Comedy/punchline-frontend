@@ -37,7 +37,7 @@ export default function PromoCodeCreatedTriggerDetails({automationId}: {automati
 
     const save = useToastErrorHandler(async (values: AddPromoCodeCreatedToAutomationValues) => {
         await addTriggerToAutomation(values).unwrap()
-        router.push(`/admin/automations/${automationId}/select-action`)
+        router.push(`/admin/automations/${automationId}/action-details`)
     })
     if (!account || !automation) return <div>Loading...</div>
     return <>

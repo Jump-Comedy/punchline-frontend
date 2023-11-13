@@ -21,7 +21,7 @@ export default function TradableBitsGamePlayedTriggerDetails({automationId}: {au
 
     const save = useToastErrorHandler(async (values: AddTradableBitsGamePlayedToAutomationValues) => {
         await addTriggerToAutomation(values).unwrap()
-        router.push(`/admin/automations/${automationId}/select-action`)
+        router.push(`/admin/automations/${automationId}/action-details`)
     })
     if (!account) return <div>Loading...</div>
     return <>

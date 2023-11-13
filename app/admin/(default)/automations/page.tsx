@@ -12,6 +12,7 @@ import Link from "next/link";
 import {useToastErrorHandler} from "../../../../hooks/toast-error-handler";
 import {useSetAutomationStatusMutation} from "../../../../store/apiSlice";
 import {FaCheckCircle, FaTimesCircle} from "react-icons/fa";
+import {formatDate} from "../../../../utils/date";
 
 export default function Page() {
     const [openAddModal, setOpenAddModal] = useState(false)
@@ -41,11 +42,12 @@ export default function Page() {
                     <TableColumn heading={true}>Trigger</TableColumn>
                     <TableColumn heading={true}>Action</TableColumn>
                     <TableColumn heading={true}>Enabled</TableColumn>
+                    <TableColumn heading={true}>Created</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
                 {automations.map(a => (<tr key={a.id}>
-                    <TableColumn><Link className={"link"} href={`/admin/automations/${a.id}/select-trigger`}>{a.name}</Link></TableColumn>
+                    <TableColumn><Link className={"link"} href={`/admin/automations/${a.id}/trigger-details`}>{a.name}</Link></TableColumn>
                     <TableColumn>{a.trigger?.type?.name}</TableColumn>
                     <TableColumn>{a.action?.type?.name}</TableColumn>
                     <TableColumn>
@@ -54,6 +56,7 @@ export default function Page() {
                         <button onClick={() => updateStatusHandler(a.id, !a.enabled)} className={"btn btn-xs"}>{a.enabled ? 'Turn Off' : 'Turn On'}</button>
                         </div>
                     </TableColumn>
+                    <TableColumn>{formatDate(a.created_at)}</TableColumn>
                     </tr>))}
             </tbody>
         </TableWrapper> : <EmptyListState list={automations} message={"No automations exist."}/>}

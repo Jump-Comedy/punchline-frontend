@@ -643,6 +643,7 @@ export interface Automation {
     trigger: Trigger
     action: ActionNew
     enabled: boolean
+    created_at: Date
 }
 
 export interface Trigger {
