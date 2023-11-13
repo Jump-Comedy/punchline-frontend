@@ -1186,9 +1186,9 @@ export const apiSlice = createApi({
             query: (triggerTypeId) => ( {url: `/admin/trigger-types/${triggerTypeId}`}),
             transformResponse: (response: {data: TriggerType}) => response.data,
         }),
-        addTradableBitsGamePlayedTriggerToAutomation: builder.mutation<Automation, AddTradableBitsGamePlayedToAutomationValues>({
+        addTriggerToAutomation: builder.mutation<Automation, any>({
             query: (payload) => ({
-                url: `/admin/automations/${payload.automationId}/triggers/tradable-bits-game-played`,
+                url: `/admin/automations/${payload.automationId}/triggers`,
                 method: "POST",
                 body: {...payload, automationId: undefined},
             }),
@@ -1206,9 +1206,9 @@ export const apiSlice = createApi({
             query: (actionTypeId) => ( {url: `/admin/action-types/${actionTypeId}`}),
             transformResponse: (response: {data: ActionType}) => response.data,
         }),
-        addEmailActionToAutomation: builder.mutation<Automation, AddEmailActionValues>({
+        addActionToAutomation: builder.mutation<Automation, any>({
             query: (payload) => ({
-                url: `/admin/automations/${payload.automationId}/actions/send-email`,
+                url: `/admin/automations/${payload.automationId}/actions`,
                 method: "POST",
                 body: {...payload, automationId: undefined},
             }),
@@ -1220,11 +1220,11 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-    useAddEmailActionToAutomationMutation,
+    useAddActionToAutomationMutation,
     useGetActionTypeQuery,
     useLazyGetAutomationsQuery,
     useGetActionTypesQuery,
-    useAddTradableBitsGamePlayedTriggerToAutomationMutation,
+    useAddTriggerToAutomationMutation,
     useGetTriggerTypeQuery,
     useGetAutomationQuery,
     useCreateAutomationMutation,

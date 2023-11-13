@@ -17,13 +17,12 @@ export default function Page({params}: any) {
     if (!triggerTypes || !automation) return <div>Loading...</div>
     return <>
         <AutomationSteps step={1}/>
+        <div className={"max-w-md"}>
+
         <Formik initialValues={ {
             triggerTypeId: automation.trigger ? automation.trigger.type.id : ''
         } } onSubmit={submit}>{
             props => <Form>
-        <div className={"flex place-content-end w-full"}>
-            <button type={"submit"} className={"btn btn-primary"}>Next</button>
-        </div>
         <SelectInput options={triggerTypes}
                      key={"my-select"}
                      name={"triggerTypeId"}
@@ -31,7 +30,13 @@ export default function Page({params}: any) {
                      defaultDisplayValue={""}
                      label={"Trigger Type"}
                      optionValueField={"id"}
-                     optionDisplayField={"name"} />    </Form>}</Formik>
+                     optionDisplayField={"name"} />
+
+            <div className={"flex place-content-end w-full mt-4"}>
+                <button type={"submit"} className={"btn btn-primary"}>Next</button>
+            </div>
+            </Form>}</Formik>
+        </div>
 
     </>
 }

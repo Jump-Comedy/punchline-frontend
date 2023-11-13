@@ -1,6 +1,9 @@
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
-import {useAddEmailActionToAutomationMutation, useGetAutomationQuery} from "../store/apiSlice";
+import {
+    useAddActionToAutomationMutation,
+    useGetAutomationQuery
+} from "../store/apiSlice";
 import HtmlBuilder from "./html-builder";
 import {useCallback, useState} from "react";
 import {Form, Formik} from "formik";
@@ -15,6 +18,7 @@ type SendEmailActionDetailsProps = {
 }
 
 export type AddEmailActionValues = {
+    type: string
     accountId: string
     automationId: string
     emailFromName: string
@@ -23,11 +27,16 @@ export type AddEmailActionValues = {
     emailBody?: string
 }
 
+
+const dynamicFields = (automation: Automation) => {
+    return automation.trigger?.values.filter(t => t.fieldValue === null)
+}
+
 export default function SendEmailActionDetails({automationId}: SendEmailActionDetailsProps) {
     const account = useSelector(selectAccount)
     const {data: automation} = useGetAutomationQuery(automationId)
     const [editor, setEditor] = useState()
-    const [addEmailActionToAutomation] = useAddEmailActionToAutomationMutation()
+    const [addActionToAutomation] = useAddActionToAutomationMutation()
     const router = useRouter()
 
     const save = useToastErrorHandler(async (values: AddEmailActionValues) => {
@@ -36,7 +45,7 @@ export default function SendEmailActionDetails({automationId}: SendEmailActionDe
             const {design, html} = data;
             values.emailBody = html
             values.emailEditorContent = JSON.stringify(design)
-            await addEmailActionToAutomation(values).unwrap()
+            await addActionToAutomation(values).unwrap()
             router.push("/admin/automations")
 
         });
@@ -65,9 +74,15 @@ export default function SendEmailActionDetails({automationId}: SendEmailActionDe
     return <div>
         <p>
             The below email is what will get sent when the trigger you specified happens.
+            {dynamicFields(automation).length !== 0 && <>
+                You can use the following tags in your email and they will be replaced with the appropriate values
+                when the email is sent: {dynamicFields(automation).map(v => <div className={"badge mx-1"} key={v.id}>&#123;{v.fieldName}&#125;</div>)}
+            </>}
+
         </p>
         <Formik initialValues={
             {
+                type: "send-email",
                 accountId: account.id,
                 emailSubject: getActionValue(automation, "emailSubject"),
                 emailFromName: getActionValue(automation, "emailFromName"),

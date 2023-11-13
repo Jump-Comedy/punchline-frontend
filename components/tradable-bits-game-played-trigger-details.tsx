@@ -3,23 +3,24 @@ import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
 import {Message} from "./message";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
-import {useAddTradableBitsGamePlayedTriggerToAutomationMutation} from "../store/apiSlice";
 import {ToastContainer} from "react-toastify";
 import {useRouter} from "next/navigation";
 import {Form, Formik} from "formik";
+import {useAddTriggerToAutomationMutation} from "../store/apiSlice";
 
 export type AddTradableBitsGamePlayedToAutomationValues = {
+    type: string
     accountId: string
     automationId: string
     tradableBitsBusinessId: string
 }
 export default function TradableBitsGamePlayedTriggerDetails({automationId}: {automationId: string}) {
     const account = useSelector(selectAccount)
-    const [addTradableBitsGamePlayedTriggerToAutomation] = useAddTradableBitsGamePlayedTriggerToAutomationMutation()
+    const [addTriggerToAutomation] = useAddTriggerToAutomationMutation()
     const router = useRouter()
 
     const save = useToastErrorHandler(async (values: AddTradableBitsGamePlayedToAutomationValues) => {
-        await addTradableBitsGamePlayedTriggerToAutomation(values).unwrap()
+        await addTriggerToAutomation(values).unwrap()
         router.push(`/admin/automations/${automationId}/select-action`)
     })
     if (!account) return <div>Loading...</div>
@@ -30,6 +31,7 @@ export default function TradableBitsGamePlayedTriggerDetails({automationId}: {au
 
         {account.tradableBitsAccountId && <div>
             <Formik initialValues={ {
+                type: "tradable-bits-game-played",
                 automationId,
                 accountId: account.id,
                 tradableBitsBusinessId: account.tradableBitsAccountId

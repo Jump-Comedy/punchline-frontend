@@ -662,6 +662,7 @@ export interface ActionNew {
 }
 
 export interface TriggerValues {
+    id: string
     fieldName: string
     fieldValue: string
 }
