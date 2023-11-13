@@ -9,11 +9,14 @@ export const useAutomations = () => {
 
     const [automations, setAutomations] = useState<Automation[]>()
     const [getAutomations] = useLazyGetAutomationsQuery()
+    const [render, setRender] = useState(0)
     useEffect(() => {
         if (!account) return
         getAutomations(account.id).then(r => setAutomations(r.data))
-    }, [account])
+    }, [account, render])
 
-    return automations
+    const refresh = () => setRender(r => r + 1)
+
+    return {automations, refresh}
 
 }

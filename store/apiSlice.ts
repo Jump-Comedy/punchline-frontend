@@ -1199,7 +1199,7 @@ export const apiSlice = createApi({
             transformResponse: (response: {data: ActionType[]}) => response.data,
         }),
         getAutomations: builder.query<Automation[], string>({
-            query: (accountId) => ( {url: `/admin/automations?accountId=${accountId}?c=${Math.random()}`}),
+            query: (accountId) => ( {url: `/admin/automations?accountId=${accountId}&c=${Math.random()}`}),
             transformResponse: (response: {data: Automation[]}) => response.data,
         }),
         getActionType: builder.query<ActionType, string>({
@@ -1214,12 +1214,21 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: Automation} ) => (response.data),
         }),
+        setAutomationStatus: builder.mutation<Automation, {enabled: boolean, automationId: string}>({
+            query: (payload) => ({
+                url: `/admin/automations/${payload.automationId}/status`,
+                method: "POST",
+                body: {enabled: payload.enabled}
+            }),
+            transformResponse: (response: { data: Automation} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSetAutomationStatusMutation,
     useAddActionToAutomationMutation,
     useGetActionTypeQuery,
     useLazyGetAutomationsQuery,
