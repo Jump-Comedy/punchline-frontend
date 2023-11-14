@@ -1,7 +1,7 @@
 "use client"
 import {useLazyGetProductsToManageQuery} from "../../../../store/apiSlice";
 import {useEffect, useState} from "react";
-import {Product} from "../../../../models/models";
+import {EventListFilterTypes, Product} from "../../../../models/models";
 import Image from 'next/image'
 import Link from "next/link";
 import {toShowtime} from "../../../../utils/date";
@@ -16,7 +16,7 @@ export default function Page() {
     useEffect(() => {
         if (!account) return
         const load = async () => {
-            const products = await getProducts({limit: 100, offset: 0, accountId: account.id})
+            const products = await getProducts({limit: 100, offset: 0, accountId: account.id, filterType: EventListFilterTypes.SHOW_ALL})
             setProducts(products.data?.items as Product[])
         }
         load()
