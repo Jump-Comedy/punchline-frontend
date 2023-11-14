@@ -127,6 +127,15 @@ export default function Page({params}: any) {
                                             } min={-360} max="360" className="range" />
                                         </div>
                                     </div>
+                                    <div className={"flex gap-x-2"}>
+                                        <div>Skew</div>
+                                        <div>
+                                            <input type="range" onChange={ (e) => {
+                                                editSeatingBlockCallback.fn({action: 'skew', values: {skew: Number(e.target.value)}})
+                                            }
+                                            } min={-10} max={10} className="range" />
+                                        </div>
+                                    </div>
                                     <div className={"flex items-center"}>
                                         <div className={"text-sm text-gray-700 font-medium"}>
                                             <div>Row Pattern Label Side</div>

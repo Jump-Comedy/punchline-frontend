@@ -117,6 +117,16 @@ function createRowMarker(label: string, x: number, y: number, onSeatingBlockEdit
         fill: 0x000000,
         align: 'center',
     })
+    const positions = new Map<string, number[]>()
+    if (seatingBlock) {
+        console.log("WE DOING IT")
+        for (const c of seatingBlock.children) {
+            const seat = c as any
+            if (seat.type === 'Seat') {
+                positions.set(seat.id, [seat.x, seat.y])
+            }
+        }
+    }
     rowMarker.x = x
     rowMarker.y = y
     rowMarker.interactive = true
@@ -125,6 +135,43 @@ function createRowMarker(label: string, x: number, y: number, onSeatingBlockEdit
             onSeatingBlockEditHandler(seatingBlock, (payload: any) => {
                 if (payload.action === 'rotate') {
                     seatingBlock.angle = payload.values.angle
+                }
+                if (payload.action === 'skew') {
+                    console.log("cols ", seatingBlock.columns)
+                    if (seatingBlock.columns === 1) {
+                        return
+                    }
+                    for (const c of seatingBlock.children) {
+                        const seat = c as any
+                        if (seat.type === 'Seat') {
+                            positions.set(seat.id, [seat.x, seat.y])
+                        }
+                    }
+                    const leftMax = Math.floor(seatingBlock.columns/2)
+                    const rightMax = seatingBlock.columns
+                    console.log("left max is ", leftMax, seatingBlock.columns)
+                    for (const c of seatingBlock.children) {
+                        if ((c as any).type === 'Seat') {
+                            console.log("skew: ", typeof payload.values.skew)
+                            const seat = c as Seat
+                            const p = positions.get(seat.id)
+                            if (p) {
+                                if (seat.xIndex < leftMax) {
+                                    console.log("if y, p, skew", seat.y, p[1], payload.values.skew)
+                                    seat.y = p[1] - payload.values.skew
+                                    console.log("new y ", seat.y)
+
+                                } else {
+                                    console.log("else y, p, skew", seat.y, p[1], payload.values.skew)
+                                    seat.y = p[1] + payload.values.skew
+                                    console.log("new y ", seat.y)
+                                }
+                            }
+                            console.log("is a seat with ", seat.id)
+                        }
+                    }
+
+                    console.log("seating ", seatingBlock.rows, seatingBlock.columns)
                 }
                 if (payload.action === 'delete') {
                     seatingBlock.destroy()
