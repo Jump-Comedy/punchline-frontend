@@ -11,7 +11,7 @@ import {Product} from "@medusajs/medusa";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../../components/forms/select-input";
 import {useAppDispatch} from "../../../../../../store/store";
-import {ProductVariant} from "../../../../../../models/models";
+import {EventListFilterTypes, ProductVariant} from "../../../../../../models/models";
 import {TextInput} from "../../../../../../components/forms/text-input";
 import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import Link from "next/link";
@@ -62,7 +62,7 @@ export default function Page({params}: any) {
         if (!account) return
         setSelectedProduct(params.productId)
         const load = async () => {
-            const products = await getProducts({offset: 0, limit: 25, accountId: account.id})
+            const products = await getProducts({offset: 0, limit: 25, accountId: account.id, filterType: EventListFilterTypes.SHOW_ALL})
             setProducts(products.data?.items as Product[])
         }
         load()
