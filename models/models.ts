@@ -672,3 +672,9 @@ export interface ActionValues {
     fieldName: string
     fieldValue: string
 }
+
+export enum EventListFilterTypes {
+    SHOW_PAST = "show-past",
+    SHOW_UPCOMING = "show-upcoming",
+    SHOW_ALL = "show-all"
+}

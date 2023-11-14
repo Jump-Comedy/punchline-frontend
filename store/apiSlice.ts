@@ -19,6 +19,7 @@ import {
     DiscountEmailAction,
     DraftOrderInvite,
     EmailContent,
+    EventListFilterTypes,
     Feedback,
     Game,
     MailingList,
@@ -173,7 +174,7 @@ export const apiSlice = createApi({
             }),
             invalidatesTags: ['Product', 'Products']
         }),
-        getProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string}>({
+        getProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string, filterType: EventListFilterTypes}>({
             query: (input) => ({
                     url: '/admin/products',
                     params: input
