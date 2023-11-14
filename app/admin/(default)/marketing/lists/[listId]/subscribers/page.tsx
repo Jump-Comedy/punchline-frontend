@@ -50,7 +50,7 @@ export default function Page({params}: any) {
             </tr>)}
             </tbody>
         </TableWrapper>
-        </> : <EmptyListState list={subscribers} message={"No subscribers in this list."}/>}
+        </> : <EmptyListState list={subscribers} message={"There are no subscribers in this list."}/>}
 
         <ReactPaginate
             onPageChange={handlePageChange}
