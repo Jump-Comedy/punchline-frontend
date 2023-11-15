@@ -15,7 +15,7 @@ export default function AddCategory(props: AddCategoryProps) {
     const createCategoryHandler = useToastErrorHandler(async (values: any) => {
             await addProductCategoryToAccount(values).unwrap()
             props.onComplete()
-    }, "Collection added")
+    }, "Category added")
 
     return   <div className={`modal modal-open`}>
         <ToastContainer/>
@@ -26,7 +26,7 @@ export default function AddCategory(props: AddCategoryProps) {
                 name: '',
                 accountId: '',
                 handle: 'example'
-            } } submitButtonText={"Create Collection"}/>
+            } } submitButtonText={"Create Category"}/>
         </div>
     </div>
 }

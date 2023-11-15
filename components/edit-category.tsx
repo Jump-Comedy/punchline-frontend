@@ -17,7 +17,7 @@ export default function EditCategory(props: EditCategoryProps) {
     const updateCategoryHandler = useToastErrorHandler(async (values: any) => {
             await updateProductCategory({...values, productCategoryId: props.categoryId}).unwrap()
             props.onComplete()
-    }, "Collection updated")
+    }, "Category updated")
 
     if (!category) return <div>Loading...</div>
     return   <div className={`modal modal-open`}>
@@ -29,7 +29,7 @@ export default function EditCategory(props: EditCategoryProps) {
                 name: category.name,
                 accountId: '',
                 handle: category.handle
-            } } submitButtonText={"Update Collection"}/>
+            } } submitButtonText={"Update Category"}/>
         </div>
     </div>
 }

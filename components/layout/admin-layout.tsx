@@ -53,7 +53,7 @@ type AdminLayoutProps = {
 const nav: NavItem[] = [
     { name: 'Create Event', href: '/admin/events/create', classNames: 'bg-red-800 hover:bg-red-900', icon: FaRegCalendarPlus, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
     { name: 'Manage Events', href: '/admin/events', icon: CalendarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
-    { name: 'Collections', href: '/admin/collections', icon: FaTh, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
+    { name: 'Categories', href: '/admin/collections', icon: FaTh, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },

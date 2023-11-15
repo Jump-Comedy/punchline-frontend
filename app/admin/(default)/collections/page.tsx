@@ -29,8 +29,8 @@ export default function Page() {
     }, [user])
     if (!categories) return <div>Loading...</div>
     return <>
-        <TableActionHeader linkText={"Add Collection"} onClick={() => setShowCreateCategoryModal(true)} title={"Collections"} description={"Collections are groups of events. " +
-            "They have a dedicated page which is customizable. You can add events to collections from the event detail page."}/>
+        <TableActionHeader linkText={"Add Category"} onClick={() => setShowCreateCategoryModal(true)} title={"Categories"} description={"Categories are groups of events. " +
+            "They have a dedicated page which is customizable. You can add events to categories from the event detail page."}/>
         {categories.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>Name</TableColumn>
@@ -48,7 +48,7 @@ export default function Page() {
                 </TableColumn>
                 </tr>)}
             </tbody>
-        </TableWrapper> : <EmptyListState list={categories} message={"No collections found"}/>}
+        </TableWrapper> : <EmptyListState list={categories} message={"No categories found"}/>}
 
         {showCreateCategoryModal && <AddCategory onClose={() => setShowCreateCategoryModal(false)} onComplete={() => { setShowCreateCategoryModal(false); paymentAccountsRefetch()}}/>}
         {categoryId && <EditCategory categoryId={categoryId} onClose={() => setCategoryId("")} onComplete={() => { setCategoryId(""); paymentAccountsRefetch()}}/>}
