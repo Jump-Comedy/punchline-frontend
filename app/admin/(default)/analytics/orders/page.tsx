@@ -10,6 +10,7 @@ import {OrderTabs} from "../../../../../components/order-tabs";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
+import {PageNameNew} from "../../../../../components/page-name-new";
 
 export default function Page(){
     const [getOrders]  = useLazyGetOrdersForLoggedInAdminUserQuery()
@@ -31,10 +32,7 @@ export default function Page(){
     }, [getOrders, loadItems, account])
 
     return <>
-        <Head>
-            <title>Order List</title>
-        </Head>
-        <TableActionHeader title={"Orders"} description={"Orders placed for events you manage."}/>
+        <PageNameNew title={"Orders"}/>
         <OrderTabs activeId={"orders"}/>
         <OrderList orders={orders}/>
         <ReactPaginate
