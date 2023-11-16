@@ -14,6 +14,7 @@ import Script from "next/script";
 import {useLazyGetSiteQuery} from "../store/apiSlice";
 import {setSite} from "../store/site-slice";
 import {LocationResult} from "../models/models";
+import Spinner from "../components/spinner";
 
 export default function RootLayout({ children }: {
     children: React.ReactNode;
@@ -44,7 +45,10 @@ export default function RootLayout({ children }: {
             </Script>
         <html lang="en">
         <body>
-        <Providers><AppWrapper>{children}</AppWrapper></Providers>
+        <Providers><AppWrapper>
+            <Spinner/>
+            {children}
+        </AppWrapper></Providers>
         </body>
         </html>
             </>
