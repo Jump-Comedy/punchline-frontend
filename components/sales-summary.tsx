@@ -5,7 +5,7 @@ import {FaCircleMinus, FaCirclePlus} from "react-icons/fa6";
 import {FaCheckCircle} from "react-icons/fa";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
-import React from "react";
+import React, {useState} from "react";
 
 const itemName = (item: any) => <div className={"flex flex-col"}>
     <div className={"text-lg font-bold"}>{item.productTitle}</div>
@@ -60,6 +60,7 @@ const summary = (item: any) => <div className={"flex bordered border-2 rounded-x
 </div>
 
 export default function SalesSummary({items, condensed = false}: {items: any, condensed?: boolean}) {
+    const [currentItem, setCurrentItem] = useState<any>()
     return <>{items.length !== 0 ? (!condensed ? <div className={"flex flex-col sm:flex-row flex-wrap gap-4"}>
             {items.map((item: any) => <React.Fragment key={item.id}>{summary(item)}</React.Fragment>)}
     </div> : <div>
@@ -69,6 +70,7 @@ export default function SalesSummary({items, condensed = false}: {items: any, co
                 <TableColumn heading={true}>Payable</TableColumn>
                 <TableColumn heading={true}>Orders</TableColumn>
                 <TableColumn heading={true}>Tickets</TableColumn>
+                <TableColumn heading={true}>Detail</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {items.map((item: any) => <tr key={item.id}>
@@ -76,8 +78,22 @@ export default function SalesSummary({items, condensed = false}: {items: any, co
             <TableColumn>{formatAmount(item.currency, item.payable)}</TableColumn>
             <TableColumn>{item.numOrders}</TableColumn>
             <TableColumn>{item.quantity}</TableColumn>
+            <TableColumn><button className={"btn btn-xs btn-primary"} onClick={() => setCurrentItem(item)}>View Detail</button></TableColumn>
         </tr>)}
             </tbody>
         </TableWrapper>
-    </div>) : <EmptyListState list={items} message={"There are no orders yet. As soon as one comes in, you'll see information here."}/>}</>
+    </div>) : <EmptyListState list={items} message={"There are no orders yet. As soon as one comes in, you'll see information here."}/>}
+
+        {currentItem && <dialog className="modal modal-open">
+            <div className="modal-box max-w-sm">
+                <div className={"flex flex-col gap-y-2"}>
+                    <div>{summary(currentItem)}</div>
+                    <button className="btn" onClick={() => setCurrentItem(undefined)}>Close</button>
+                </div>
+
+            </div>
+        </dialog>}
+    </>
+
+
 }
