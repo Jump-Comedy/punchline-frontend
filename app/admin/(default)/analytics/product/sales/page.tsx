@@ -41,7 +41,7 @@ export default function Page() {
         <TableActionHeader title={"Sales Summary"} description={"Tickets sold and revenue for each event."}/>
         <OrderTabs activeId={"sales-summary"}/>
         {records && records.length !== 0  ? <>
-            <SalesSummary condensed={true} items={records}/>
+            <SalesSummary condensed={false} items={records}/>
         </> : <div className={"mt-2"}>No orders found.</div>}
         <ReactPaginate
             onPageChange={handlePageChange}
