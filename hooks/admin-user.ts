@@ -71,7 +71,7 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
             picture = profile.picture;
         }
         const rolesNamespace = 'https://mycomedytickets.com/roles';
-        if (profile[rolesNamespace]) {
+        if (profile && profile[rolesNamespace]) {
             setRoles(profile[rolesNamespace])
         }
 
