@@ -65,6 +65,8 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                     <RadioInput name={"filterStrategy"} value={"apply-index"} checked={formProps.values.filterStrategy === 'apply-index'} label={"Subscriber Index"}/>
                     </div>
 
+
+                        <div className={"flex gap-x-2"}>
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
                             key={`filter-${subscriberFilter.label}`}>
                             {subscriberFilter.options.length !== 0 && <div>
@@ -73,19 +75,19 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                                         const newFilters = structuredClone(filters)
                                         newFilters[subscriberFilterIndex].options = newFilters[subscriberFilterIndex].options.map(o => ({
                                             ...o,
-                                            value: e.target.checked ? 'enabled' : ''
+                                            selected: e.target.checked
                                         }))
                                         return newFilters
                                     })
                                 }}
-                                               checked={!subscriberFilters[subscriberFilterIndex].options.some(o => o.value === '')}
+                                               checked={subscriberFilters[subscriberFilterIndex].options.every(o => o.selected)}
                                                name={`all-${subscriberFilter.name}`}
                                                label={`All ${subscriberFilter.label}`}/>
 
                                 {<div>
 
-                                    {subscriberFilter.options &&
-                                        <CheckboxInput label={`${subscriberFilter.label} field empty`}
+                                    {subscriberFilter.hasEmptyField && subscriberFilter.options &&
+                                        <CheckboxInput label={`No ${subscriberFilter.label} value`}
                                                        onClick={(e: any) => {
                                                            setSubscriberFilters(filters => {
                                                                const newFilters = structuredClone(filters)
@@ -98,22 +100,23 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                                     }
                                     {subscriberFilter.options.map((subscriberFilterOption, subscriberFilterOptionIndex) =>
                                         <div key={`option-${subscriberFilterOption.name}`}>
-                                            <CheckboxInput checked={subscriberFilterOption.value !== ''}
+                                            <CheckboxInput checked={subscriberFilterOption.selected}
                                                            onClick={(e: any) => {
                                                                setSubscriberFilters(filters => {
                                                                    const newFilters = structuredClone(filters)
-                                                                   newFilters[subscriberFilterIndex].options[subscriberFilterOptionIndex].value = e.target.checked ? 'enabled' : ''
+                                                                   newFilters[subscriberFilterIndex].options[subscriberFilterOptionIndex].selected = e.target.checked
                                                                    return newFilters
                                                                })
                                                            }}
                                                            name={`subscriberFilters[${subscriberFilterIndex}].options[${subscriberFilterOptionIndex}]`}
-                                                           value={subscriberFilterOption.name}
+                                                           value={subscriberFilterOption.value}
                                                            label={subscriberFilterOption.name}/>
                                         </div>)}</div>}
                             </div>}
 
                         </div>
                     )}
+                        </div>
 
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_INDEX && <div className={"flex flex-col"}>
                         <div className={"text-gray-500 text-sm"}>

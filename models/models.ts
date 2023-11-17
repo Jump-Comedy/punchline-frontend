@@ -476,6 +476,7 @@ export type SubscriberFilter = {
     label: string
     options: SubscriberFilterOption[]
     includeEmptyField: boolean
+    hasEmptyField: boolean
 }
 
 export enum SendStrategy {
@@ -492,6 +493,7 @@ export type CampaignSchedule = {
 export type SubscriberFilterOption = {
     name: string
     value: string
+    selected: boolean
 }
 
 export type SeatingChart = {
