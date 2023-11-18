@@ -14,6 +14,7 @@ import ProvincesField from "../../../../../components/forms/provinces-field";
 import CurrencyField from "../../../../../components/forms/currency-field";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 import {AccountSettingsTab} from "../../../../../components/account-settings-tab";
+import {CheckboxInput} from "../../../../../components/forms/checkbox-input";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -34,6 +35,7 @@ export default function Page() {
             replyToEmail: account.replyToEmail,
             fromEmailName: account.fromEmailName,
             country: account.country,
+            chargeTaxesByDefault: account.chargeTaxesByDefault,
             province: account.province,
             sendSaleNotificationsStrategy: account.sendSaleNotificationsStrategy,
             paymentCurrency: account.paymentCurrency,
@@ -51,6 +53,7 @@ export default function Page() {
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
                 <TextInput label={"Message customer sees after they place an order."} name={"orderCompleteMessage"} textarea/>
+                <CheckboxInput defaultChecked={props.values.chargeTaxesByDefault} value={true} label={"Charge Taxes by Default (can be overridden at event level)"} name={`chargeTaxesByDefault`} />
                 <CountryField />
                 <CurrencyField label={"Payment Currency"} name={"paymentCurrency"}/>
                 <ProvincesField/>

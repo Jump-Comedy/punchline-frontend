@@ -38,6 +38,7 @@ export default function Page() {
             participantEmail: '',
             handle: null,
             orderCount: 0,
+            isTaxable: account.chargeTaxesByDefault,
             paymentStrategy: account.paymentStrategy ? account.paymentStrategy : 'instant-payments',
             eligibleForContestGiveaway: false
         })

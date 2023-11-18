@@ -93,6 +93,7 @@ export type Product = MedusaProduct & {
     passStartsAt: Date
     passEndsAt: Date
     isPass: boolean
+    isTaxable: boolean
 
 }
 export type VariantParticipant = {
@@ -242,6 +243,7 @@ export type Account = {
     reviewEmailEditorContent: string
     reviewEmailBody: string
     reviewEmailStrategy: ReviewEmailStrategy
+    chargeTaxesByDefault: boolean
 }
 
 export enum ReviewEmailStrategy {

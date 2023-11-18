@@ -3,7 +3,7 @@ import {TextInput} from "./text-input";
 import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {useGetCurrenciesQuery, useInviteParticipantMutation, useLazyGetParticipantsQuery} from "../../store/apiSlice";
+import {useInviteParticipantMutation, useLazyGetParticipantsQuery} from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
@@ -66,6 +66,7 @@ export type EventValues = {
     eligibleForContestGiveaway?: boolean
     availableAt?: Date
     externalOrderUrl?: string
+    isTaxable: boolean
 }
 const emptyShow: Show = {
     startDateTime: '', title: '',
@@ -215,7 +216,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                         }}
                             />
                         </div>
-                            <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" /></div>
+                            <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
+                            <CheckboxInput defaultChecked={props.values.isTaxable} value={true} label={"Is Taxable?"} name={`isTaxable`} />
+
+
+                        </div>
+
 
                         }
                     </div>

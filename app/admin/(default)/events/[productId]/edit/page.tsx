@@ -57,6 +57,7 @@ export default function Page({params}: any) {
             providerPlaceId: product.venue.id,
             paymentStrategy: product.paymentStrategy,
             orderCount: product.orderCount,
+            isTaxable: product.isTaxable,
             eligibleForContestGiveaway: product.eligibleForContestGiveaway,
             availableAt: product.availableAt ? new Date(product.availableAt) : undefined,
             externalOrderUrl: product.externalOrderUrl,
