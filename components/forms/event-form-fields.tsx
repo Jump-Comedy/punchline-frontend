@@ -217,7 +217,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             />
                         </div>
                             <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
-                            <CheckboxInput defaultChecked={props.values.isTaxable} value={true} label={"Is Taxable?"} name={`isTaxable`} />
+                            <CheckboxInput defaultChecked={props.values.isTaxable} label={"Is Taxable?"} name={`isTaxable`} />
 
 
                         </div>

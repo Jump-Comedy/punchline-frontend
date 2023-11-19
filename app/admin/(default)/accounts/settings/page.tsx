@@ -1,7 +1,7 @@
 "use client"
 import {PageName} from "../../../../../components/page-name";
 import {useSelector} from "react-redux";
-import {selectAccount} from "../../../../../store/account-slice";
+import {selectAccount, setAccount} from "../../../../../store/account-slice";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
 import {PAYMENT_STRATEGIES, SEND_SALE_NOTIFICATIONS_STRATEGIES} from "../../../../../utils/reference";
@@ -15,13 +15,16 @@ import CurrencyField from "../../../../../components/forms/currency-field";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 import {AccountSettingsTab} from "../../../../../components/account-settings-tab";
 import {CheckboxInput} from "../../../../../components/forms/checkbox-input";
+import {useAppDispatch} from "../../../../../store/store";
 
 export default function Page() {
     const account = useSelector(selectAccount)
     const [updateAccountSettings] = useUpdateAccountSettingsMutation()
+    const dispatch = useAppDispatch()
 
     const submit = useToastErrorHandler(async (values: any) => {
-        await updateAccountSettings({id: account?.id, ...values}).unwrap()
+        const updated = await updateAccountSettings({id: account?.id, ...values}).unwrap()
+        dispatch(setAccount(updated))
     }, "Settings updated")
 
     if (!account) return <div>Loading...</div>

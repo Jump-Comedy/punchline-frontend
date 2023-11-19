@@ -892,12 +892,14 @@ export const apiSlice = createApi({
             query: (id) => ( {url: `/store/mailing-lists/${id}`}),
             transformResponse: (response: {data: MailingList}) => response.data,
         }),
-        updateAccountSettings: builder.mutation({
+        updateAccountSettings: builder.mutation<Account, any>({
             query: (payload) => ({
                 url: `/admin/accounts/${payload.id}/settings`,
                 method: "POST",
                 body: payload,
             }),
+            transformResponse: (response: { data: Account } ) => (response.data),
+
         }),
         unsubscribe: builder.mutation<any, {mailingListId: string, subscriberId: string}>({
             query: (payload) => ({
