@@ -44,6 +44,7 @@
     "axios": "^1.4.0",
     "daisyui": "3.5.0",
     "dayjs": "^1.11.7",
+    "debounce": "^2.0.0",
     "editorjs-button": "^1.0.4",
     "editorjs-html": "^3.4.3",
     "eslint": "8.28.0",
