@@ -4,8 +4,6 @@ import {Product, ProductVariant} from "../models/models";
 
 dayjs.extend(require('dayjs/plugin/customParseFormat'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
-dayjs.extend(require('dayjs/plugin/isSameOrBefore'))
-dayjs.extend(require('dayjs/plugin/isBetween'))
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 
@@ -29,24 +27,6 @@ export function productTransformer(product: Product): Product {
             console.log("Threw timezone parsing exception ", product.title, e)
             return false;
         }
-    }).filter(v => {
-        let start, end
-        if (v.startAt) {
-            // @ts-ignore
-            start = dayjs.tz(v.startAt, product.venueArrangement.venue.timezone)
-        }
-        if (v.endAt) {
-            // @ts-ignore
-            end = dayjs.tz(v.endAt, product.venueArrangement.venue.timezone)
-        }
-        if (start && end) {
-            return today.isBetween(start, end)
-        } else if (start) {
-            return today.isSameOrAfter(start)
-        } else if (end) {
-            return today.isSameOrBefore(end)
-        }
-        return true
     })
     activeVariants.sort((a, b) => {
         const timeA = a.startsAt
