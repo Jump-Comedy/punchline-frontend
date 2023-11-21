@@ -9,7 +9,9 @@ export const consolidatedShowtimes = (product: Product, showPast: boolean = fals
     const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
         v.options.map(o => toShowtime(o.value))
     )).flat()
-    if (showPast && showtimes.length > 2) {
+    if (!showPast && showtimes.length > 2) {
+        return showtimes.slice(0, 2).concat("More...")
+    } else if (showPast && showtimes.length > 2) {
         return [`${showtimes.length} shows`]
     }
     return [...new Set(showtimes)];
