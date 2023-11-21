@@ -17,7 +17,7 @@ export const REVIEW_EMAIL_STRATEGIES = [
 ]
 
 export enum ReportingTimeIntervalValues {
-    DAILY = "day",
+    DAILY = "daily",
     WEEKLY = "weekly",
     MONTHLY = "monthly",
     QUARTERLY = "quarterly"
