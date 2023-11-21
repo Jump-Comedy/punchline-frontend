@@ -23,3 +23,8 @@ export const baseQueryWithReauth: BaseQueryFn<
     > = async (args, api, extraOptions) => {
     return baseQuery(args, api, extraOptions)
 }
+
+export const reportingBaseQuery = fetchBaseQuery({
+    baseUrl: process.env.NEXT_PUBLIC_REPORTING_SERVICE_BASE_URL as string,
+    credentials: 'include', // This allows server to set cookies
+})

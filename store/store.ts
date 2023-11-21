@@ -7,6 +7,7 @@ import siteReducer from "./site-slice";
 import { createWrapper } from "next-redux-wrapper";
 import {useDispatch} from "react-redux";
 import {apiSlice} from "./apiSlice";
+import {reportingSlice} from "./reportingSlice";
 import userReducer from "./user-slice";
 import accountReducer from "./account-slice";
 import posReducer from "./pos-slice";
@@ -15,6 +16,7 @@ export const store = configureStore({
     reducer: {
         'cart': cartReducer,
         [apiSlice.reducerPath]: apiSlice.reducer,
+        [reportingSlice.reducerPath]: reportingSlice.reducer,
         'messages': messagesReducer,
         'user': userReducer,
         'region': regionReducer,
@@ -23,7 +25,7 @@ export const store = configureStore({
         'pos': posReducer
     },
     middleware: getDefaultMiddleware =>
-    getDefaultMiddleware().concat(apiSlice.middleware),
+    getDefaultMiddleware().concat(apiSlice.middleware).concat(reportingSlice.middleware),
     devTools: true,
 })
 const makeStore = () => store;

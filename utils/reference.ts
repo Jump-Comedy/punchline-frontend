@@ -15,3 +15,18 @@ export const REVIEW_EMAIL_STRATEGIES = [
     {id: ReviewEmailStrategy.SEND_CUSTOM, name: "Send Custom Email"},
     {id: ReviewEmailStrategy.DO_NOT_SEND, name: "Do Not Send "},
 ]
+
+export enum ReportingTimeIntervalValues {
+    DAILY = "day",
+    WEEKLY = "weekly",
+    MONTHLY = "monthly",
+    QUARTERLY = "quarterly"
+}
+
+export const REPORTING_TIME_INTERVALS = [
+    {id: ReportingTimeIntervalValues.DAILY , name: "Daily"},
+    {id: ReportingTimeIntervalValues.WEEKLY, name: "Weekly"},
+    {id: ReportingTimeIntervalValues.MONTHLY, name: "Monthly"},
+    {id: ReportingTimeIntervalValues.QUARTERLY, name: "Quarterly"}
+]
+
