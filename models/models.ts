@@ -346,7 +346,8 @@ export type Campaign = {
     filterStrategy: FilterStrategy
     sendToSubscriberStartPosition: number
     sendToSubscriberEndPosition: number
-    sentToCount: number
+    sentToCount: number // stored in DB after campaign is sent
+    targetSubscriberCount: number // temporary field when creating campaign
 }
 
 export type Subscription = {

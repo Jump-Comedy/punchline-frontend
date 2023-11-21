@@ -38,6 +38,24 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
         <div className={"text-lg font-bold"}>
             Details
         </div>
+        {campaign.status === 'sent' && <div className="stats shadow">
+
+            <div className="stat">
+                <div className="stat-title">Sent To</div>
+                <div className="stat-value">{campaign.sentToCount}</div>
+                <div className="stat-desc">Emails this campaign was sent to</div>
+            </div>
+
+        </div>}
+        {campaign.status !== 'sent' && <div className="stats shadow">
+
+            <div className="stat">
+                <div className="stat-title">Target Count</div>
+                <div className="stat-value">{campaign.targetSubscriberCount}</div>
+                <div className="stat-desc">Emails this campaign will be sent to</div>
+            </div>
+
+        </div>}
         <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Reply To Email</div>
             <div className={"text-lg font-semibold"}>{campaign.replyToEmail}</div></div>
 

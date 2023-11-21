@@ -30,7 +30,8 @@ export type CampaignValues = {
     filterStrategy: string
     sendToSubscriberStartPosition?: number
     sendToSubscriberEndPosition?: number
-    subscriberCount?: number
+    subscriberCount?: number // mailing list's total count
+    targetSubscriberCount?: number // count after filters are applied
 }
 
 type CampaignFormFieldsProps = {
