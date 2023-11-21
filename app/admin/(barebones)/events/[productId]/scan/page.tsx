@@ -7,7 +7,7 @@ import {
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
 import {useEffect, useRef, useState} from "react";
-import {Product, Ticket} from "../../../../../../models/models";
+import {Product, Ticket, TicketStatus} from "../../../../../../models/models";
 import {toast, ToastContainer} from "react-toastify";
 import {ProductVariant} from "@medusajs/medusa";
 import Link from "next/link";
@@ -83,7 +83,7 @@ export default function Page({params}: any){
                     localStorage.setItem("deviceId", scannedDeviceId)
                 }
                 const ticketAndStatus = await checkIn({ticketId, scannedDeviceId}).unwrap()
-                if (fromScanner && ticketAndStatus.status === "checked") {
+                if (fromScanner && ticketAndStatus.status === TicketStatus.CHECKED.toString()) {
                     toast(<div className={"flex place-content-center h-screen w-screen items-center bg-green-600 text-center"}>
                             <FaCheck className={"text-9xl text-white"}/>
                         </div>,
@@ -201,7 +201,7 @@ export default function Page({params}: any){
                                     <span className={"font-bold"}>{t.order.customer.first_name} {t.order.customer.last_name}</span> <br/>
                                     <span className={"text-sm text-gray-400"}>{t.order.email}</span>
                                 </div>
-                                <div className={"text-right"}>{t.status !== "checked" ?
+                                <div className={"text-right"}>{t.status !== TicketStatus.CHECKED.toString() ?
                                     <button
                                         className="w-32 inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
                                         onClick={e => checkInByTicketId(t.id)}>Check In</button> :

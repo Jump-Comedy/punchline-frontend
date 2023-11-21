@@ -682,3 +682,9 @@ export enum EventListFilterTypes {
     SHOW_UPCOMING = "show-upcoming",
     SHOW_ALL = "show-all"
 }
+
+export enum TicketStatus {
+    CREATED = "created",
+    REFUNDED = "refunded",
+    CHECKED = "checked"
+}
