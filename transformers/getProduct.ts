@@ -49,17 +49,17 @@ export function productTransformer(product: Product): Product {
         return true
     })
     activeVariants.sort((a, b) => {
-        const priceA = a.prices[0].amount
-        const priceB = b.prices[0].amount
-        if (priceA < priceB) {
+        const timeA = a.startsAt
+        const timeB = b.startsAt
+        if (timeA < timeB) {
             return -1
-        } else if (priceA > priceB) {
+        } else if (timeA > timeB) {
             return 1
         } else {
-            const timeA = a.startsAt
-            const timeB = b.startsAt
-            if (timeA < timeB) return -1
-            else if (timeA > timeB) return 1
+            const priceA = a.prices[0].amount
+            const priceB = b.prices[0].amount
+            if (priceA < priceB) return -1
+            else if (priceA > priceB) return 1
             else return 0
         }
     })
