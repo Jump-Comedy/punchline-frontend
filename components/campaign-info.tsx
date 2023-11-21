@@ -68,7 +68,7 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
                                 {
                                     (s.includeEmptyField || filterOptionsExist(campaign.subscriberFilters, s.name)) &&
                                     <div>
-                                        {s.options.filter(o => o.value !== '').map(o => <span key={o.name} className={" text-lg font-semibold mr-2"}>{o.name}</span>)}
+                                        {s.options.filter(o => o.selected).map(o => <span key={o.name} className={" text-lg font-semibold mr-2"}>{o.name}</span>)}
                                         {s.includeEmptyField &&  <span className={' text-lg font-semibold mr-2'}>Subs with no {s.name} field</span>}
                                     </div>
                                 }
