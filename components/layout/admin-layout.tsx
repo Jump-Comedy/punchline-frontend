@@ -291,7 +291,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                                     </Link>
                                                 )}
                                             </Menu.Item>
-                                            {hasFullPrivilege() && <Menu.Item key="accountSettings">
+                                            {(hasFullPrivilege() || hasRole(ROLE_ADMIN)) && <Menu.Item key="accountSettings">
                                                 {({ active }) => (
                                                     <Link
                                                         href="/admin/accounts/settings"
