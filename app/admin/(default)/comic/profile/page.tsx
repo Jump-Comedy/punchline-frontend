@@ -24,6 +24,7 @@ export default function Page() {
     useEffect(() => {
         const load = async () => {
             const result = await getParticipantUser().unwrap()
+            console.log("result is ", result)
             if (isParticipant(result)) {
                 setInitialValues({...result })
             }
