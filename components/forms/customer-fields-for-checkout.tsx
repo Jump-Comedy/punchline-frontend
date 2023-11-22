@@ -19,7 +19,7 @@ import {useSelector} from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
 import {selectSite} from "../../store/site-slice";
-import {PosStatus, Product} from "../../models/models";
+import {MarketingStrategy, PosStatus, Product} from "../../models/models";
 import useLocationInfo from "../../hooks/location-info";
 import {usePosLocation} from "../../hooks/pos-context";
 import {
@@ -85,7 +85,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
     }
 
     const showMarketingOptIn = (cart: Cart) => {
-        return cart.items.map(i => (i.variant.product as Product).account.marketingStrategy).some(s => s !== null)
+        return cart.items.map(i => (i.variant.product as Product).account.marketingStrategy).some(s => s === MarketingStrategy.OPT_IN.toString())
     }
 
     const continueToPayment = async (values: CartCustomerValues) => {
