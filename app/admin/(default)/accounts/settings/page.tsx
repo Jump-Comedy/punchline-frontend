@@ -4,7 +4,11 @@ import {useSelector} from "react-redux";
 import {selectAccount, setAccount} from "../../../../../store/account-slice";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
-import {PAYMENT_STRATEGIES, SEND_SALE_NOTIFICATIONS_STRATEGIES} from "../../../../../utils/reference";
+import {
+    MARKETING_STRATEGIES,
+    PAYMENT_STRATEGIES,
+    SEND_SALE_NOTIFICATIONS_STRATEGIES
+} from "../../../../../utils/reference";
 import * as React from "react";
 import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
 import {ToastContainer} from "react-toastify";
@@ -42,7 +46,8 @@ export default function Page() {
             province: account.province,
             sendSaleNotificationsStrategy: account.sendSaleNotificationsStrategy,
             paymentCurrency: account.paymentCurrency,
-            orderCompleteMessage: account.orderCompleteMessage
+            orderCompleteMessage: account.orderCompleteMessage,
+            marketingStrategy: account.marketingStrategy.toString()
         } } onSubmit={submit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
             <SelectInput label="Default settings for how you want to get paid?"
@@ -53,6 +58,10 @@ export default function Page() {
                              name="sendSaleNotificationsStrategy" optionDisplayField="name"
                              optionValueField="id" defaultDisplay="Select an option"
                              options={ SEND_SALE_NOTIFICATIONS_STRATEGIES }/>
+                <SelectInput label="When does customer get added to mailing list?"
+                             name="marketingStrategy" optionDisplayField="name"
+                             optionValueField="id" defaultDisplay="Select an option"
+                             options={ MARKETING_STRATEGIES }/>
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
                 <TextInput label={"Message customer sees after they place an order."} name={"orderCompleteMessage"} textarea/>

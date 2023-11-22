@@ -689,3 +689,8 @@ export enum TicketStatus {
     REFUNDED = "refunded",
     CHECKED = "checked"
 }
+
+export enum MarketingStrategy {
+    OPT_IN = "opt-in",
+    ADD_AUTOMATICALLY = "add-automatically"
+}

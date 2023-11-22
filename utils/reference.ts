@@ -1,4 +1,4 @@
-import {ReviewEmailStrategy, SendSaleNotificationsStrategy} from "../models/models";
+import {MarketingStrategy, ReviewEmailStrategy, SendSaleNotificationsStrategy} from "../models/models";
 
 export const PAYMENT_STRATEGIES = [{
     id: 'instant-payments',
@@ -14,6 +14,11 @@ export const REVIEW_EMAIL_STRATEGIES = [
     {id: ReviewEmailStrategy.SEND_DEFAULT, name: "Send Default Email"},
     {id: ReviewEmailStrategy.SEND_CUSTOM, name: "Send Custom Email"},
     {id: ReviewEmailStrategy.DO_NOT_SEND, name: "Do Not Send "},
+]
+
+export const MARKETING_STRATEGIES = [
+    {id: MarketingStrategy.OPT_IN, name: "Customer has to opt-in during checkout"},
+    {id: MarketingStrategy.ADD_AUTOMATICALLY, name: "Automatically add to mailing list"},
 ]
 
 export enum ReportingTimeIntervalValues {
