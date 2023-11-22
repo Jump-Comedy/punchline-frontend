@@ -61,7 +61,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                 <div className={"flex flex-col gap-y-4"}>
                     <div className={"bg-gray-200 p-4 rounded"}>
                     <div className={"flex gap-x-2"}>
-                    <RadioInput name={"filterStrategy"} value={"send-to-all"} checked={formProps.values.filterStrategy === 'send-to-all' || !formProps.values.filterStrategy} label={"Send to All"}/>
+                    <RadioInput name={"filterStrategy"} value={"send-to-all"} checked={formProps.values.filterStrategy === 'send-to-all'} label={"Send to All"}/>
                     <RadioInput name={"filterStrategy"} value={"apply-filters"} checked={formProps.values.filterStrategy === 'apply-filters'} label={"Apply Filters"}/>
                     <RadioInput name={"filterStrategy"} value={"apply-index"} checked={formProps.values.filterStrategy === 'apply-index'} label={"Subscriber Index"}/>
                     </div>
