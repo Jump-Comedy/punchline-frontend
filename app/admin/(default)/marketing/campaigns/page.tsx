@@ -45,7 +45,7 @@ export default function Page() {
                             {coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}
                         </TableColumn>
                         <TableColumn>
-                            {c.sentToCount === null ? <div className={"flex gap-x-2"}>
+                            {(c.status === 'sent' && c.sentToCount === null) ? <div className={"flex gap-x-2"}>
                                 <div>Unavailable</div>
                                 <div>
                                     <div className="tooltip" data-tip="Feature implemented after campaign sent.">
