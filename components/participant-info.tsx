@@ -6,12 +6,7 @@ type ParticipantProps = {
 
 export function ParticipantInfo({participant}: ParticipantProps) {
     return <div className={"flex flex-wrap flex-col"}>
-        <div className="avatar">
-            <div className="rounded">
-                <Image height={500} width={500} alt={participant.name} src={participant.picture} className="w-full max-w-xl xs:w-full rounded-lg shadow-2xl"/>
-            </div>
-        </div>
-
+            <Image height={500} width={500} alt={participant.name} src={participant.picture} className="w-full"/>
         <div>
             {participant.profile && <p className="py-6">{participant.profile}</p>}
         </div>

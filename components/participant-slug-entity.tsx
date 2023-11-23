@@ -7,6 +7,7 @@ import {Participant, ParticipantUser, ProductsByRegion} from "../models/models";
 import {ParticipantSocial} from "./participant-social";
 import {RecentTips} from "./recent-tips";
 import {EventListWithTabs} from "./event-list-with-tabs";
+import {PageNameNew} from "./page-name-new";
 
 type ParticipantSlugEntityProps = {
     participant: Participant | ParticipantUser
@@ -14,7 +15,7 @@ type ParticipantSlugEntityProps = {
 }
 
 export default function ParticipantSlugEntity({participant, productsByRegion}: ParticipantSlugEntityProps) {
-    return <><h1 className="text-5xl font-bold">{participant.name}</h1>
+    return <><PageNameNew title={participant.name}/>
     <ParticipantSocial participant={participant}/>
     <div className={"grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4"}>
         <div>
