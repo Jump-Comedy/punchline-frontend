@@ -47,7 +47,9 @@ import {
     Subscription,
     Template,
     Ticket,
-    TicketGroup, TriggerType,
+    TicketGroup,
+    TriggerType,
+    UnsubscribeStats,
     User,
     Venue,
     VenueArrangement,
@@ -1217,12 +1219,17 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: Automation} ) => (response.data),
         }),
+        getUnsubscribeStats: builder.query<UnsubscribeStats, string>({
+            query: (mailingListId) => ( {url: `/admin/mailing-lists/${mailingListId}/unsubscribe-metrics`}),
+            transformResponse: (response: {data: UnsubscribeStats}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetUnsubscribeStatsQuery,
     useSetAutomationStatusMutation,
     useAddActionToAutomationMutation,
     useLazyGetAutomationsQuery,

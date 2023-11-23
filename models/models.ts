@@ -694,3 +694,9 @@ export enum MarketingStrategy {
     OPT_IN = "opt-in",
     ADD_AUTOMATICALLY = "add-automatically"
 }
+
+export type UnsubscribeStats = {
+    total: number
+    inLastWeek: number
+    inLastMonth: number
+}

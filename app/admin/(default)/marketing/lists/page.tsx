@@ -59,6 +59,7 @@ export default function Page() {
             <tr>
                 <TableColumn heading={true}>URL</TableColumn>
                 <TableColumn heading={true}>Subscribers</TableColumn>
+                <TableColumn heading={true}>Unsubscribe Stats</TableColumn>
                 <TableColumn heading={true}>Account</TableColumn>
                 <TableColumn heading={true}>Created</TableColumn>
                 <TableColumn heading={true}>Import</TableColumn>
@@ -69,6 +70,7 @@ export default function Page() {
             {mailingLists.map(c => <tr key={c.id}>
                 <TableColumn><Link target={"_blank"} href={listUrl(c.slug)}>{listUrl(c.slug)}</Link></TableColumn>
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/subscribers`}>{c.subscriberCount}</TableLink></TableColumn>
+                <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/unsubscribes`}>Unsubscribe Stats</TableLink></TableColumn>
                 <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>{formatDate(c.created_at)}</TableColumn>
                 <TableColumn><TableLink href={`/admin/marketing/lists/${c.id}/import`}>Import</TableLink></TableColumn>
