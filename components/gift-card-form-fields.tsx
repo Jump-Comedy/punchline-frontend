@@ -100,7 +100,7 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
             </div>
                 <div className={"flex flex-col gap-y-4"}>
                     <EventPreviewLinks isGiftCard={true} handle={initialValues.handle as string} id={initialValues.id}/>
-                    {props.values.thumbnail && <SingleImageUpload thumbnail={props.values.thumbnail}/>}
+                    {initialValues.thumbnail && <SingleImageUpload thumbnail={initialValues.thumbnail}/>}
                 </div>
             </div>
             <div>
