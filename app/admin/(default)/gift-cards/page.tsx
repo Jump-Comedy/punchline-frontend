@@ -83,7 +83,7 @@ export default function Page() {
                 onPageChange={handlePageChange}
                 pageRangeDisplayed={5}
                 pageCount={pageCount}
-            /></> : <EmptyListState list={products} message={"No events found."}/>}
+            /></> : <EmptyListState list={products} message={"No gift cards found."}/>}
 
 
     </div>
