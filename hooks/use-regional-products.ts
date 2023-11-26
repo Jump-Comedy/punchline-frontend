@@ -19,9 +19,9 @@ export function sortProductsByLocation(products: Product[]): Product[] {
     const location = JSON.parse(userLocationString) as LocationResult
     const userLocation = {latitude: location.lat, longitude: location.lon}
     products.sort( (a, b) => {
-        if (a.availableAt && !b.availableAt) {
+        if (a.externalOrderUrl && !b.externalOrderUrl) {
             return 1
-        } else if (!a.availableAt && b.availableAt) {
+        } else if (!a.externalOrderUrl && b.externalOrderUrl) {
             return -1
         }
         const va = a.venueArrangement.venue
