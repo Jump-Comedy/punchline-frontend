@@ -29,7 +29,7 @@ export default function Page({params}: any) {
                 <li>View Charts</li>
             </ul>
         </div>
-        <PageName title={"Charts"}/>
+        <PageName title={`Sales & Order Charts: ${product.title}`}/>
 
         <div className={"flex gap-x-6"}>
             <div className={"w-full flex flex-col"}>
