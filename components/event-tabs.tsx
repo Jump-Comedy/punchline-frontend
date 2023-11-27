@@ -22,7 +22,7 @@ export function EventTabs({product, activeId}: EventTabsProps) {
         {id: 'promote', href: `/admin/events/${product.id}/promote`, name: 'Create Email Campaign'},
         {id: 'notifications', href: `/admin/events/${product.id}/notifications`, name: 'Notifications'},
         {id: 'mass-refund', href: `/admin/events/${product.id}/refund`, name: 'Mass Refund'},
-        {id: 'analytics', href: `/admin/events/${product.id}/analytics`, name: 'Analytics'},
+        {id: 'analytics', href: `/admin/events/${product.id}/referrers`, name: 'Traffic Sources'},
         {id: 'scan', href: `/admin/events/${product.id}/scan`, name: 'Scan Tickets'},
     ]
     if (product.gigSheetTemplates.length) {
