@@ -1,11 +1,12 @@
 "use client"
-import {PageNameNew} from "../../../../../../components/page-name-new";
+import {PageNameNew} from "../../../../../components/page-name-new";
 import React, {useState} from "react";
-import ReportSelectionOptions from "../../../../../../components/date-range-picker";
-import {useGetOrderCountMutation, useGetRevenueAnalyticsMutation} from "../../../../../../store/reportingSlice";
+import ReportSelectionOptions from "../../../../../components/date-range-picker";
+import {useGetOrderCountMutation, useGetRevenueAnalyticsMutation} from "../../../../../store/reportingSlice";
 import {useSelector} from "react-redux";
-import {selectAccount} from "../../../../../../store/account-slice";
-import BarChart from "../../../../../../components/charts/bar-chart";
+import {selectAccount} from "../../../../../store/account-slice";
+import BarChart from "../../../../../components/charts/bar-chart";
+import {OrderTabs} from "../../../../../components/order-tabs";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -17,7 +18,8 @@ export default function Page() {
     if (!account) return <div>Loading...</div>
     return (
         <>
-        <PageNameNew title={"Revenue"}/>
+             <PageNameNew title={"Charts"}/>
+            <OrderTabs activeId={"charts"}/>
         <div className={"flex gap-x-6"}>
             <div className={"w-full flex flex-col"}>
                 <BarChart title={"Sales Revenue"} data={revenueData}/>
