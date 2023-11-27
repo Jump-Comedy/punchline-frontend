@@ -216,6 +216,9 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                                     <TableLink href={`/admin/events/${p.id}/referrers`}>Traffic Sources</TableLink>
                                 </li>
                                 <li>
+                                    <TableLink href={`/admin/events/${p.id}/charts`}>Charts</TableLink>
+                                </li>
+                                <li>
                                     <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
                                 </li>
                                 <li>
