@@ -50,7 +50,7 @@ export default function Page() {
             marketingStrategy: account.marketingStrategy.toString()
         } } onSubmit={submit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
-            <SelectInput label="Default settings for how you want to get paid?"
+            <SelectInput label="How you want to get paid? (can be overridden at event level)"
                          name="paymentStrategy" optionDisplayField="name"
                          optionValueField="id" defaultDisplay="Select an option"
                          options={ PAYMENT_STRATEGIES }/>
