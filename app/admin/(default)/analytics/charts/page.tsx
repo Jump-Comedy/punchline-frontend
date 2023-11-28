@@ -20,7 +20,7 @@ export default function Page() {
         <>
              <PageNameNew title={"Charts"}/>
             <OrderTabs activeId={"charts"}/>
-        <div className={"flex gap-x-6"}>
+        <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
             <div className={"w-full flex flex-col"}>
                 <BarChart title={"Sales Revenue"} data={revenueData}/>
                 <BarChart title={"Order Volume"} data={orderTotalData}/>

@@ -31,7 +31,7 @@ export default function Page({params}: any) {
         </div>
         <PageName title={`Sales & Order Charts: ${product.title}`}/>
 
-        <div className={"flex gap-x-6"}>
+        <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
             <div className={"w-full flex flex-col"}>
                 <BarChart title={"Sales Revenue"} data={revenueData}/>
                 <BarChart title={"Order Volume"} data={orderTotalData}/>
