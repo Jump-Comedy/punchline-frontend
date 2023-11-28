@@ -8,7 +8,11 @@ import BarChart from "../../../../../../components/charts/bar-chart";
 import ReportSelectionOptions from "../../../../../../components/date-range-picker";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../store/account-slice";
-import {useGetOrderCountMutation, useGetRevenueAnalyticsMutation} from "../../../../../../store/reportingSlice";
+import {
+    useGetOrderCountMutation,
+    useGetRevenueAnalyticsMutation,
+    useGetTicketsSoldCountMutation
+} from "../../../../../../store/reportingSlice";
 import {useState} from "react";
 
 export default function Page({params}: any) {
@@ -16,8 +20,10 @@ export default function Page({params}: any) {
     const account = useSelector(selectAccount)
     const [getRevenueAnalytics] = useGetRevenueAnalyticsMutation()
     const [getOrderCount] = useGetOrderCountMutation()
+    const [getTicketsSoldCount] = useGetTicketsSoldCountMutation()
     const [revenueData, setRevenueData] = useState([])
     const [orderTotalData, setOrderTotalData] = useState([])
+    const [ticketsSoldData, setTicketsSoldData] = useState([])
 
 
     if (!product || !account) return <div>Loading...</div>
@@ -35,11 +41,13 @@ export default function Page({params}: any) {
             <div className={"w-full flex flex-col"}>
                 <BarChart title={"Sales Revenue"} data={revenueData}/>
                 <BarChart title={"Order Volume"} data={orderTotalData}/>
+                <BarChart title={"Tickets Sold"} data={ticketsSoldData}/>
             </div>
             <div>
                 <ReportSelectionOptions onChange={async (values) => {
                     setRevenueData(await getRevenueAnalytics({...values, productId: product.id, accountId: account.id}).unwrap())
                     setOrderTotalData(await getOrderCount({...values, productId: product.id, accountId: account.id}).unwrap())
+                    setTicketsSoldData(await getTicketsSoldCount({...values, productId: product.id, accountId: account.id}).unwrap())
                 }}/>
             </div>
         </div>
