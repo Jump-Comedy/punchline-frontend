@@ -4,9 +4,8 @@ import {useEffect, useState} from "react";
 import {useGetProductQuery, useLazyGetProductReferrersQuery} from "../../../../../../store/apiSlice";
 import {GoogleAnalyticsTable} from "../../../../../../components/google-analytics-table";
 import Link from "next/link";
-import Head from "next/head";
-import {PageName} from "../../../../../../components/page-name";
 import {EventTabs} from "../../../../../../components/event-tabs";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
     const [getProductReferrers] = useLazyGetProductReferrersQuery()
@@ -23,17 +22,13 @@ export default function Page({params}: any) {
     }, [getProductReferrers, params.productId])
     if (!data || !product) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Event Analytics</title>
-        </Head>
-        <EventTabs activeId={"analytics"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
-                <li>Analytics</li>
+                <li>Traffic Sources</li>
             </ul>
         </div>
-        <PageName title={"Event Analytics"}/>
+        <PageNameNew title={"Traffic Sources"}><EventTabs activeId={"analytics"} product={product}/></PageNameNew>
 
         <div className={"bg-gray-100 p-3 mb-6"}>Information on this page is updated approximately daily.</div>
         <h2 className={"text-2xl pb-8"}>Traffic Sources for Event Page (Last 30 days)</h2>

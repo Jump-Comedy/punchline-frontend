@@ -2,8 +2,8 @@
 import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
 import * as React from "react";
+import {useState} from "react";
 import {useGetProductQuery} from "../../../../../../store/apiSlice";
-import {PageName} from "../../../../../../components/page-name";
 import BarChart from "../../../../../../components/charts/bar-chart";
 import ReportSelectionOptions from "../../../../../../components/date-range-picker";
 import {useSelector} from "react-redux";
@@ -13,7 +13,7 @@ import {
     useGetRevenueAnalyticsMutation,
     useGetTicketsSoldCountMutation
 } from "../../../../../../store/reportingSlice";
-import {useState} from "react";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -28,14 +28,13 @@ export default function Page({params}: any) {
 
     if (!product || !account) return <div>Loading...</div>
     return <>
-        <EventTabs activeId={"charts"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>View Charts</li>
             </ul>
         </div>
-        <PageName title={`Sales & Order Charts: ${product.title}`}/>
+        <PageNameNew title={`Sales & Order Charts: ${product.title}`}><EventTabs activeId={"charts"} product={product}/></PageNameNew>
 
         <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
             <div className={"w-full flex flex-col"}>

@@ -1,7 +1,6 @@
 "use client"
 import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
-import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import useProduct from "../../../../../../hooks/product";
@@ -9,6 +8,7 @@ import {useGetSingleProductSalesSummaryQuery, useLazyEncryptStringQuery} from ".
 import SalesSummary from "../../../../../../components/sales-summary";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../../../utils/toast-options";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
     const product = useProduct(params.productId)
@@ -26,15 +26,13 @@ export default function Page({params}: any) {
 
     if (!product || !items) return <div>Loading...</div>
     return <>
-        <EventTabs activeId={"sales-summary"} product={product}/>
-
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Sales Summary</li>
             </ul>
         </div>
-        <PageName title={"Sales Summary"}/>
+        <PageNameNew title={"Sales Summary"}><EventTabs activeId={"sales-summary"} product={product}/></PageNameNew>
         <ToastContainer/>
         <div className={"flex justify-end mb-2"}>
         <button className={"btn btn-primary btn-sm"} onClick={(e: any) => {

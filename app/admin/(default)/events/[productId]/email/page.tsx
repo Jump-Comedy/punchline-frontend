@@ -16,10 +16,10 @@ import {TextInput} from "../../../../../../components/forms/text-input";
 import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import Link from "next/link";
 import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
-import {PageName} from "../../../../../../components/page-name";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import {selectAccount} from "../../../../../../store/account-slice";
 import {useSelector} from "react-redux";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 type SendEmailValues = {
     productId: string
@@ -81,14 +81,13 @@ export default function Page({params}: any) {
 
     if (!product) return <div>Loading...</div>
     return <>
-        <EventTabs activeId={"email"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Send Email</li>
             </ul>
         </div>
-        <PageName title={"Send Email"}/>
+        <PageNameNew title={"Send Email"}><EventTabs activeId={"email"} product={product}/></PageNameNew>
 
         <Formik initialValues={{
         body: '',

@@ -16,6 +16,7 @@ import {formatDate} from "../../../../../../utils/date";
 import AddProductNotification from "../../../../../../components/add-product-notification";
 import TableActionHeader from "../../../../../../components/tables/table-action-header";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
     const {data: items, refetch} = useGetProductSaleNotificationSubscriptionsQuery(params.productId)
@@ -30,14 +31,13 @@ export default function Page({params}: any) {
     }, 'Successfully deleted')
     if (!items || !product) return <div>Loading...</div>
     return <>
-        <EventTabs activeId={"notifications"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Notifications</li>
             </ul>
         </div>
-        <PageName title={"Notifications"}/>
+        <PageNameNew title={"Notifications"}><EventTabs activeId={"notifications"} product={product}/></PageNameNew>
         <TableActionHeader  onClick={() => setShowAddModal(true)}
                             linkText={"Add Email"}
                             title={"Notifications"}

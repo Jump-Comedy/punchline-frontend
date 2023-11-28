@@ -1,9 +1,5 @@
 "use client"
-import {
-    useCreateMassRefundForProductVariantMutation,
-    useGetProductQuery
-} from "../../../../../../store/apiSlice";
-import {PageName} from "../../../../../../components/page-name";
+import {useCreateMassRefundForProductVariantMutation, useGetProductQuery} from "../../../../../../store/apiSlice";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 import {useRouter} from "next/navigation";
 import {ToastContainer} from "react-toastify";
@@ -12,6 +8,8 @@ import * as React from "react";
 import {Form, Formik} from "formik";
 import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
 import {SelectInput} from "../../../../../../components/forms/select-input";
+import {PageNameNew} from "../../../../../../components/page-name-new";
+import {EventTabs} from "../../../../../../components/event-tabs";
 
 export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
@@ -29,7 +27,7 @@ export default function Page({params}: any) {
                 <li>Mass Refund</li>
             </ul>
         </div>
-        <PageName title={`Mass Refund for ${product.title}`}/>
+        <PageNameNew title={`Mass Refund for ${product.title}`}><EventTabs activeId={"mass-refund"} product={product}/></PageNameNew>
         <ToastContainer/>
         <p className={"mb-4"}>
             You are about to refund all orders for this event. This cannot be undone. If you are sure, click the button below.

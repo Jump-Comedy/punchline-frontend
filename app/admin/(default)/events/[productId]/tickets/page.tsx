@@ -8,7 +8,6 @@ import * as React from "react";
 import {useEffect, useState} from "react";
 import {Ticket} from "../../../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
-import Head from "next/head";
 import Link from "next/link";
 import {SelectInput} from "../../../../../../components/forms/select-input";
 import {Formik} from "formik";
@@ -16,8 +15,8 @@ import {getVariantDisplayTitle} from "../../../../../../components/variant-info"
 import TicketListGrouped from "../../../../../../components/ticket-list-grouped";
 import TicketListUngrouped from "../../../../../../components/ticket-list-ungrouped";
 import {EventTabs} from "../../../../../../components/event-tabs";
-import {PageName} from "../../../../../../components/page-name";
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 function getTotalTicketsSold(tickets: Ticket[]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -59,17 +58,13 @@ export default function Page({params}: any) {
 
     if (!product) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Scan Tickets</title>
-        </Head>
-        <EventTabs activeId={"tickets"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>View Tickets for {product.title}</li>
             </ul>
         </div>
-        <PageName title={"Event Tickets"}/>
+        <PageNameNew title={"Event Tickets"}><EventTabs activeId={"tickets"} product={product}/></PageNameNew>
 
         {product.variants.length > 1 && <div className="mb-6">
             <div className="form-control w-full max-w-xs">

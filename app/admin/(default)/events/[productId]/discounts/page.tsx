@@ -8,7 +8,6 @@ import {
 } from "../../../../../../store/apiSlice";
 import {isProduct} from "../../../../../../guards/isProduct";
 import {Product} from "../../../../../../models/models";
-import Head from "next/head";
 import Link from "next/link";
 import {Discount} from "@medusajs/medusa";
 import {formatDate} from "../../../../../../utils/date";
@@ -21,7 +20,7 @@ import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import TableLink from "../../../../../../components/tables/table-link";
 import {EventTabs} from "../../../../../../components/event-tabs";
-import {PageName} from "../../../../../../components/page-name";
+import {PageNameNew} from '../../../../../../components/page-name-new';
 
 export default function Page ({params}: any) {
     const [product, setProduct] = useState<Product>()
@@ -75,18 +74,14 @@ export default function Page ({params}: any) {
 
     if (!product) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Manage Promo Codes</title>
-        </Head>
         <ToastContainer/>
-        <EventTabs activeId={"discounts"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Promo Codes for {product?.title}</li>
             </ul>
         </div>
-        <PageName title={"Promo Codes"}/>
+        <PageNameNew title={"Promo Codes"}><EventTabs activeId={"discounts"} product={product}/></PageNameNew>
         <TableActionHeader linkText={"Create Promo Code"}
                            title={"Promo Codes"}
                            onClick={(e: any) => setShowAddModal(true)}

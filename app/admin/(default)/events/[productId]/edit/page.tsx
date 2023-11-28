@@ -8,14 +8,13 @@ import {useMedusa} from "../../../../../../hooks/medusa";
 import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../../../transformers/getProduct";
 import {Product} from "../../../../../../models/models";
-import Head from "next/head";
 import {scrollToTop} from "../../../../../../utils/scroll-to-top";
 import Link from "next/link";
 import {formatDate} from "../../../../../../utils/date";
 import dayjs from "dayjs";
 import {validateImage} from "../../../../../../utils/validate-image";
 import {EventTabs} from "../../../../../../components/event-tabs";
-import {PageName} from "../../../../../../components/page-name";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
     const [updateEvent] = useUpdateEventMutation();
@@ -90,16 +89,13 @@ export default function Page({params}: any) {
 
     if (!initialValues || !product) return <>Loading...</>
     return <div>
-        <Head>
-            <title>Edit Event</title>
-        </Head>
-        <EventTabs activeId={"edit"} product={product}/>
+
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Edit {initialValues.title}</li>
             </ul>
         </div>
-        <PageName title={"Edit Event"}/>
+        <PageNameNew title={"Edit Event"}><EventTabs activeId={"edit"} product={product}/></PageNameNew>
         <EventFormFields onSubmit={update} submitButtonText={"Update Event"} initialValues={initialValues}/></div>
 }

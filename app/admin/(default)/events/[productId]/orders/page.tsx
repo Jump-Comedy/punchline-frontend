@@ -1,25 +1,18 @@
 "use client";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {
-    useGetProductQuery,
-    useLazyEncryptStringQuery,
-    useLazyGetOrdersByProductIdQuery
-} from "../../../../../../store/apiSlice";
+import {useGetProductQuery, useLazyGetOrdersByProductIdQuery} from "../../../../../../store/apiSlice";
 import {Order} from "@medusajs/medusa";
 import {formatDate} from "../../../../../../utils/date";
 import {getVariantShowtimeOnly} from "../../../../../../components/variant-info";
 import Link from "next/link";
-import Head from "next/head";
 import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
 import TableActionHeader from "../../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import TableLink from "../../../../../../components/tables/table-link";
-import {TextInput} from "../../../../../../components/forms/text-input";
-import {Form, Formik} from "formik";
 import {EventTabs} from "../../../../../../components/event-tabs";
-import {PageName} from "../../../../../../components/page-name";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 
 const itemsInfo = (order: Order) => {
@@ -44,18 +37,13 @@ export default function Page({params}: any) {
 
     if (!product) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Event Orders</title>
-        </Head>
-        <EventTabs activeId={"orders"} product={product}/>
-
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Event Orders</li>
             </ul>
         </div>
-        <PageName title={"Event Orders"}/>
+        <PageNameNew title={"Event Orders"}><EventTabs activeId={"orders"} product={product}/></PageNameNew>
 
         <TableActionHeader title={"Orders"} description={"Orders for a single event"}/>
         {orders && orders.length !== 0 ? <TableWrapper>

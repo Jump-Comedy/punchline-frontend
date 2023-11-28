@@ -1,11 +1,10 @@
 "use client"
 import {useGetProductQuery, useGetReviewsQuery} from "../../../../../../store/apiSlice";
-import Head from "next/head";
 import Link from "next/link";
-import {PageName} from "../../../../../../components/page-name";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import * as React from "react";
 import ReviewList from "../../../../../../components/review-list";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
 
@@ -14,18 +13,13 @@ export default function Page({params}: any) {
 
     if (!product) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Event Reviews</title>
-        </Head>
-        <EventTabs activeId={"reviews"} product={product}/>
-
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 {product && <li>Reviews for {product.title}</li>}
             </ul>
         </div>
-        <PageName title={"Reviews"}/>
+        <PageNameNew title={"Reviews"}><EventTabs activeId={"reviews"} product={product}/></PageNameNew>
         {reviews && reviews.items && <ReviewList reviews={reviews.items}/>}
     </>
 

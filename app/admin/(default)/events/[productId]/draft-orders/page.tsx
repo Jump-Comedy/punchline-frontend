@@ -17,6 +17,7 @@ import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
 import EmptyListState from "../../../../../../components/empty-list-state";
 import EditDraftOrderInvite from "../../../../../../components/edit-draft-order-invite";
+import { PageNameNew } from "../../../../../../components/page-name-new";
 
 export type CreateLinkValues = {
     maxTicketsPerShowPerEmail: number
@@ -55,14 +56,13 @@ export default function Page({params}: any) {
 
     return <div>
         <ToastContainer/>
-        <EventTabs activeId={"draft-orders"} product={product}/>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Comp Tickets</li>
             </ul>
         </div>
-        <PageName title={`Comp Tickets for ${product.title}`}/>
+        <PageNameNew title={`Comp Tickets for ${product.title}`}><EventTabs activeId={"draft-orders"} product={product}/></PageNameNew>
 
         <TableActionHeader title={"Invites"}
                            description={"List of invites created for this event."}

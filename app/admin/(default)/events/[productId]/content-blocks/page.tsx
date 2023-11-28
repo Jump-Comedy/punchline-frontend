@@ -1,7 +1,6 @@
 "use client"
 import {EventTabs} from "../../../../../../components/event-tabs";
 import Link from "next/link";
-import {PageName} from "../../../../../../components/page-name";
 import * as React from "react";
 import {useState} from "react";
 import {
@@ -18,6 +17,7 @@ import {formatDate} from "../../../../../../utils/date";
 import EditContentBlock from "../../../../../../components/edit-content-block";
 import TableLink from "../../../../../../components/tables/table-link";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export default function Page({params}: any) {
     const {data: contentBlocks, refetch: contentBlocksRefetch} = useGetContentBlocksForProductQuery(params.productId)
@@ -31,14 +31,13 @@ export default function Page({params}: any) {
     }, "Successfully deleted")
     if (!contentBlocks || !product) return <div>Loading...</div>
     return <div>
-        <EventTabs activeId={"content-blocks"} product={product}/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>View Cards</li>
             </ul>
         </div>
-        <PageName title={"Cards"}/>
+        <PageNameNew title={"Cards"}><EventTabs activeId={"content-blocks"} product={product}/></PageNameNew>
         <TableActionHeader onClick={() => setShowAddModal(true)} linkText={"Add Card"} title={"Cards"} description={"Cards allow you to add information to your event detail pages."}/>
         {contentBlocks.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
