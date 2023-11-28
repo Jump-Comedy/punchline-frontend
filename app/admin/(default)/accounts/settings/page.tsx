@@ -38,6 +38,7 @@ export default function Page() {
         <PageName title={"Account Settings"}/>
 
         <Formik initialValues={ {
+            name: account.name,
             paymentStrategy: account.paymentStrategy,
             replyToEmail: account.replyToEmail,
             fromEmailName: account.fromEmailName,
@@ -50,7 +51,8 @@ export default function Page() {
             marketingStrategy: account.marketingStrategy.toString()
         } } onSubmit={submit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
-            <SelectInput label="How you want to get paid? (can be overridden at event level)"
+                <TextInput label={"Account Name (shows in top right)"} name={"name"}/>
+                <SelectInput label="How you want to get paid? (can be overridden at event level)"
                          name="paymentStrategy" optionDisplayField="name"
                          optionValueField="id" defaultDisplay="Select an option"
                          options={ PAYMENT_STRATEGIES }/>
