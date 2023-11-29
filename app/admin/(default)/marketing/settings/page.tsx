@@ -40,8 +40,8 @@ export default function Page() {
         if (result) {
             values.logoImage = result
         }
-        const account  = await updateAccountSettings(values).unwrap()
-        dispatch(setAccount(account))
+        const acc  = await updateAccountSettings({...account, ...values}).unwrap()
+        dispatch(setAccount(acc))
     }, "Settings updated")
     useEffect(() => {
         if (!account) return
