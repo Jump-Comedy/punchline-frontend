@@ -1,6 +1,4 @@
 "use client"
-import {PageName} from "../../../../../components/page-name";
-import TableActionHeader from "../../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {useLazyGetCampaignsQuery} from "../../../../../store/apiSlice";
@@ -11,10 +9,10 @@ import TableLink from "../../../../../components/tables/table-link";
 import {Message} from "../../../../../components/message";
 import Link from "next/link";
 import useMailingLists from "../../../../../hooks/mailing-lists";
-import {useCallback, useEffect, useState} from "react";
-import {Campaign, Product} from "../../../../../models/models";
-import ReactPaginate from "react-paginate";
 import * as React from "react";
+import {useCallback, useEffect, useState} from "react";
+import {Campaign, CampaignStatus} from "../../../../../models/models";
+import ReactPaginate from "react-paginate";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../../hooks/pagination";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
@@ -28,21 +26,22 @@ export default function Page() {
     const account = useSelector(selectAccount)
     const {mailingLists} = useMailingLists()
     const [getCampaigns] = useLazyGetCampaignsQuery()
+    const [status, setStatus] = useState<CampaignStatus>()
     const [campaigns, setCampaigns] = useState<Campaign[]>()
 
 
     const loadItems = useCallback(async (input: PaginationInput) => {
         if (!account) return
-        const campaigns = await getCampaigns({...input, accountId: account.id, status: undefined}).unwrap()
+        const campaigns = await getCampaigns({...input, accountId: account.id, status: status ? status.toString() : undefined}).unwrap()
         setCampaigns(campaigns.items)
         initialize(campaigns.count)
 
-    }, [getCampaigns, account])
+    }, [getCampaigns, account, status])
 
     useEffect(() => {
         if (!account) return
         loadItems(defaultPaginationInput)
-    }, [account])
+    }, [account, status])
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
@@ -53,7 +52,15 @@ export default function Page() {
         <PageNameNew title={"Campaigns"}>
             { (mailingLists && mailingLists.length !== 0) && <Link className={"btn btn-primary"} href={"/admin/marketing/campaigns/select-design"}>Create Campaign</Link>}
         </PageNameNew>
-        { (campaigns && campaigns.length !== 0) ? <><TableWrapper>
+        <div className="join flex place-content-end">
+            <button onClick={() => setStatus(undefined)} className={`btn btn-sm join-item ${!status && 'btn-accent'}`}>All</button>
+            <button onClick={() => setStatus(CampaignStatus.SENT)} className={`btn btn-sm join-item ${status === CampaignStatus.SENT ? 'btn-accent' : ''}`}>Sent</button>
+            <button onClick={() => setStatus(CampaignStatus.SCHEDULED)}  className={`btn btn-sm join-item ${status === CampaignStatus.SCHEDULED ? 'btn-accent' : ''}`}>Scheduled</button>
+            <button onClick={() => setStatus(CampaignStatus.DRAFT)}  className={`btn btn-sm join-item ${status === CampaignStatus.DRAFT ? 'btn-accent' : ''}`}>Draft</button>
+        </div>
+
+        { (campaigns && campaigns.length !== 0) ? <>
+            <TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>Name</TableColumn>

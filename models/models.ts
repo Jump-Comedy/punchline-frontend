@@ -700,3 +700,9 @@ export type UnsubscribeStats = {
     inLastWeek: number
     inLastMonth: number
 }
+
+export enum CampaignStatus {
+    SENT = "sent",
+    DRAFT = "draft",
+    SCHEDULED = "scheduled"
+}
