@@ -160,11 +160,11 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                             </dd>
                         </dl>
                     </td>
-                    <TableColumn hideOnMobile={true}>
+                    <TableColumn hideOnMobile={true} classnames={'whitespace-nowrap'}>
                         <TableLink href={`/admin/events/${p.id}/orders`}>
                             {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
                     </TableColumn>
-                    <TableColumn hideOnMobile={true}>
+                    <TableColumn hideOnMobile={true} classnames={'whitespace-nowrap'}>
                         <TableLink href={`/admin/events/${p.id}/tickets`}>
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
