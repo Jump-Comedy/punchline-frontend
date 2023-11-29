@@ -9,6 +9,7 @@ import usePublishCampaign from "../../../../../../../hooks/publish-campaign";
 import CampaignReview from "../../../../../../../components/campaign-review";
 import SendTestEmail from "../../../../../../../components/send-test-email";
 import {useState} from "react";
+import {CampaignStatus} from "../../../../../../../models/models";
 
 export default function Page({params}: any) {
     const router = useRouter()
@@ -35,8 +36,10 @@ export default function Page({params}: any) {
             </div>
             <div className={"flex items-center grow place-content-end gap-x-2"}>
                 <SendTestEmail campaignId={campaign.id}/>
+                {campaign.status === CampaignStatus.DRAFT.toString() && <>
                 {!publishing && <button onClick={publishCampaignHandler} className={"btn btn-primary"}>Publish</button>}
                 {publishing && <FaCircleNotch className={"fa-spin h-8 w-8"}/>}
+                </>}
             </div>
         </div>
         </div>
