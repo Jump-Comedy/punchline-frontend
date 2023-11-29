@@ -18,6 +18,7 @@ import * as React from "react";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../../../../../hooks/pagination";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
+import {PageNameNew} from "../../../../../components/page-name-new";
 
 function coerceNullToZero(value: number) {
     if (!value) return 0
@@ -49,10 +50,10 @@ export default function Page() {
     if (!campaigns || !account) return <div>Loading...</div>
     return <>
         <MarketingTabs activeId={"campaigns"}/>
-        <PageName title={"Campaign Management"}/>
-
-        {mailingLists && mailingLists.length !== 0 && <><TableActionHeader title={"Campaigns"} description={"List of campaigns"} linkHref={"/admin/marketing/campaigns/select-design"} linkText={"Create Campaign"}/>
-        {campaigns && campaigns.length !== 0 && <><TableWrapper>
+        <PageNameNew title={"Campaigns"}>
+            { (mailingLists && mailingLists.length !== 0) && <Link className={"btn btn-primary"} href={"/admin/marketing/campaigns/select-design"}>Create Campaign</Link>}
+        </PageNameNew>
+        { (campaigns && campaigns.length !== 0) ? <><TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>Name</TableColumn>
@@ -90,11 +91,8 @@ export default function Page() {
             onPageChange={handlePageChange}
         pageRangeDisplayed={5}
         pageCount={pageCount}
-        /></>
+        /></> : <EmptyListState list={campaigns} message={"No campaigns found."}/>}
 
-        }
-        <EmptyListState list={campaigns} message={"No campaigns found."}/>
-            </>}
         {mailingLists && mailingLists.length === 0 && <Message message={<div>You don&apos;t have any lists to create campaigns for. <Link className={"underline font-semibold"} href={"/admin/marketing/lists"}>Create a list to get started.</Link></div>} title={"No Lists Exist"} type={"warning"}/>}
     </>
 }
