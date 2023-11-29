@@ -66,8 +66,8 @@ export default function Page() {
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Created</TableColumn>
+                    <TableColumn heading={true}>Updated</TableColumn>
                     <TableColumn heading={true}>Opens/Clicks/Bounces</TableColumn>
-                    <TableColumn heading={true}>Sent To</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -76,23 +76,15 @@ export default function Page() {
                             <TableLink href={ c.status === 'sent' ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
                         </TableColumn>
                         <TableColumn>
-                            {c.status === CampaignStatus.SCHEDULED.toString() ? <span>Scheduled for {formatDate(c.scheduledAt as Date)}</span> : <span>{c.status}</span>}
+                            {c.status === CampaignStatus.SCHEDULED.toString() && <span>Scheduled for {formatDate(c.scheduledAt as Date)}</span>}
+                            {c.status === CampaignStatus.SENT.toString() && <span>Sent to {c.sentToCount}</span>}
+                            {c.status === CampaignStatus.DRAFT.toString() && <span>Draft</span>}
 
                         </TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
+                        <TableColumn>{formatDate(c.updated_at)}</TableColumn>
                         <TableColumn>
                             {coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}
-                        </TableColumn>
-                        <TableColumn>
-                            {(c.status === 'sent' && c.sentToCount === null) ? <div className={"flex gap-x-2"}>
-                                <div>Unavailable</div>
-                                <div>
-                                    <div className="tooltip" data-tip="Feature implemented after campaign sent.">
-                                        <button className={"text-gray-500 text-xs"}>Why</button>
-                                    </div>
-                                </div>
-
-                            </div> : c.sentToCount}
                         </TableColumn>
                 </tr> )}
             </tbody>
