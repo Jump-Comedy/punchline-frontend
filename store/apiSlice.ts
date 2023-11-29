@@ -638,8 +638,8 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
-        getCampaigns: builder.query<PaginatedList<Campaign>, void>({
-            query: () => ( {url: `/admin/campaigns`, params: cacheBusterQueryParams()})
+        getCampaigns: builder.query<PaginatedList<Campaign>, {accountId: string, status?: string} & PaginationInput>({
+            query: (params) => ( {url: `/admin/campaigns`, params: {...params, ...cacheBusterQueryParams()} })
         }),
 
         getCampaign: builder.query<Campaign, string>({
@@ -1327,7 +1327,7 @@ export const {
     useCreateCampaignMutation,
     useCreateMailingListMutation,
     useLazyGetMailingListsQuery,
-    useGetCampaignsQuery,
+    useLazyGetCampaignsQuery,
     useGetCustomerReviewsQuery,
     useGetProductQuery,
     useGetReviewsQuery,
@@ -1427,6 +1427,6 @@ export const {
     useLazyGetProductSalesSummaryQuery
 } = apiSlice
 
-function cacheBusterQueryParams() {
+function cacheBusterQueryParams(): {cache: number} {
     return {cache: Math.random()}
 }
