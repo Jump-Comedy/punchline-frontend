@@ -1,5 +1,5 @@
 "use client"
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import {HtmlExport} from 'react-email-editor';
 import {useRouter, useSearchParams} from "next/navigation";
@@ -20,6 +20,9 @@ import {FaAngleDoubleRight} from "react-icons/fa";
 import HtmlBuilder from "../../../../../../components/html-builder";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../store/account-slice";
+import {useApp} from "@pixi/react";
+import {useAppDispatch} from "../../../../../../store/store";
+import {setIsLoading} from "../../../../../../store/site-slice";
 
 
 export default function Page() {
@@ -30,7 +33,7 @@ export default function Page() {
     const [updateCampaignEmailContent] = useUpdateCampaignEmailContentMutation()
     const [editor, setEditor] = useState()
     const account = useSelector(selectAccount)
-
+    const dispatch = useAppDispatch()
     const router = useRouter()
 
     const searchParams = useSearchParams() as ReadonlyURLSearchParams
@@ -60,6 +63,10 @@ export default function Page() {
             toast.warning(e.data.error[0], toastOptions)
         }
     };
+
+    useEffect(() => {
+        dispatch(setIsLoading(true))
+    }, []);
 
 
     const next = async () => {
@@ -109,6 +116,8 @@ export default function Page() {
                 toast.warning("Problem updating campaign ", toastOptions)
             }
         }
+        dispatch(setIsLoading(false))
+
     };
 
     return (
