@@ -2,7 +2,7 @@
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {useLazyGetCampaignsQuery} from "../../../../../store/apiSlice";
-import {formatDate} from "../../../../../utils/date";
+import {formatDate, formatDateStored} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableLink from "../../../../../components/tables/table-link";
@@ -75,7 +75,10 @@ export default function Page() {
                         <TableColumn>
                             <TableLink href={ c.status === 'sent' ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
                         </TableColumn>
-                        <TableColumn>{c.status}</TableColumn>
+                        <TableColumn>
+                            {c.status === CampaignStatus.SCHEDULED.toString() ? <span>Scheduled for {formatDate(c.scheduledAt as Date)}</span> : <span>{c.status}</span>}
+
+                        </TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
                         <TableColumn>
                             {coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}
