@@ -202,7 +202,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                                                                         setSchedule(s => {
                                                                             const newSchedule = structuredClone(s)
                                                                             newSchedule.dates[i] = formatDateStored(date.toString())
-                                                                            return s
+                                                                            return newSchedule
                                                                         })
                                                                     }}
                                 />
