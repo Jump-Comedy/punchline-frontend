@@ -49,9 +49,9 @@ export default function Page({params}: any) {
                 } else {
                     campaign = await createCampaign({ productId: product?.id, accountId: account?.id, name: product?.title, editorContent: JSON.stringify(design), body: html,
                         filterStrategy: FilterStrategy.SEND_TO_ALL,
+                        sendStrategy: SendStrategy.SEND_NOW,
                         schedule: {
-                            dates: [],
-                            sendStrategy: SendStrategy.SEND_ONCE_NOW,
+                            payloads: [],
                         } , subscriberFilters: []}).unwrap()
                 }
                 router.push(`/admin/events/${product?.id}/promote/${campaign.id}`)

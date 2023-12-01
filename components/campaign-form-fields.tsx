@@ -1,18 +1,18 @@
 "use client"
-import 'react-quill/dist/quill.snow.css';
 import "react-datepicker/dist/react-datepicker.css";
 import {FormikProps} from "formik";
 import {TextInput} from "./forms/text-input";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {ToastContainer} from "react-toastify";
-import {CampaignSchedule, FilterStrategy, SendStrategy, SubscriberFilter} from "../models/models";
+import {CampaignSchedule, CampaignStatus, FilterStrategy, SendStrategy, SubscriberFilter} from "../models/models";
 import {CheckboxInput} from "./forms/checkbox-input";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
 import {RadioInput} from "./forms/radio-input";
 import DatePicker from "react-datepicker";
-import {formatDateStored, fromDateStoredToDate} from "../utils/date";
+import dayjs from "dayjs";
+import {FaPlusCircle, FaTimes} from "react-icons/fa";
 
 export type CampaignValues = {
     id?: string
@@ -28,6 +28,7 @@ export type CampaignValues = {
     productId?: string
     schedule: CampaignSchedule
     filterStrategy: string
+    sendStrategy: string
     sendToSubscriberStartPosition?: number
     sendToSubscriberEndPosition?: number
     subscriberCount?: number // mailing list's total count
@@ -42,25 +43,27 @@ type CampaignFormFieldsProps = {
 export default function CampaignFormFields({initialValues, formProps}: CampaignFormFieldsProps) {
     const account = useSelector(selectAccount)
     const [subscriberFilters, setSubscriberFilters] = useState<SubscriberFilter[]>(initialValues.subscriberFilters)
-    const [schedule, setSchedule] = useState<CampaignSchedule>(initialValues.schedule)
 
     function isStrategy(strategy: SendStrategy): boolean {
-        return strategy.toString() === schedule.sendStrategy.toString()
+        return strategy.toString() === formProps.values.sendStrategy?.toString()
     }
 
     useEffect(() => {
         formProps.values.subscriberFilters = subscriberFilters
-        formProps.values.schedule = schedule
-    }, [subscriberFilters, schedule])
+    }, [subscriberFilters])
     if (!account) return <div>Loading...</div>
     return <>
         <ToastContainer/>
         <div className={"flex gap-4"}>
-            <div className={"bg-gray-100 p-10 rounded-xl bordered mt-4 m-auto"}>
+            <div className={"mt-4 max-w-3xl w-full"}>
 
                 <div className={"flex flex-col gap-y-4"}>
-                    <div className={"bg-gray-200 p-4 rounded"}>
-                    <div className={"flex gap-x-2"}>
+                    <div>
+                        <div className={"block text-sm font-medium leading-6 text-gray-900"}>
+                            Select Audience
+                        </div>
+
+                        <div className={"flex gap-x-2"}>
                     <RadioInput name={"filterStrategy"} value={"send-to-all"} checked={formProps.values.filterStrategy === 'send-to-all'} label={"Send to All"}/>
                     <RadioInput name={"filterStrategy"} value={"apply-filters"} checked={formProps.values.filterStrategy === 'apply-filters'} label={"Apply Filters"}/>
                     <RadioInput name={"filterStrategy"} value={"apply-index"} checked={formProps.values.filterStrategy === 'apply-index'} label={"Subscriber Index"}/>
@@ -129,105 +132,74 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                         </div>
                     </div>}
                     </div>
+                    <div className={"flex flex-col gap-y-4 w-96"}>
                     <TextInput label={"Campaign Name"} name={"name"}/>
-                    <TextInput label={"Subject of Email Customer Sees"} name={"subject"}/>
+                    <TextInput disabled={formProps.values.sendStrategy === SendStrategy.SEND_LATER && formProps.values.status === CampaignStatus.DRAFT} label={"Subject of Email Customer Sees"} name={"subject"}/>
                     <TextInput label={"Email that customer can reply to"} name={"replyToEmail"}/>
                     <TextInput label={"Name of Sender that shows up in Customer Inbox"} name={"fromEmailName"}/>
+                    </div>
 
-                    <div className={"flex flex-col"}>
-                        <RadioInput name={"sendStrategy"} value={SendStrategy.SEND_ONCE_NOW} label={"Send Once Now"}
-                                    checked={isStrategy(SendStrategy.SEND_ONCE_NOW)} onClick={() => {
-                            setSchedule(s => {
-                                const newSchedule = structuredClone(s)
-                                newSchedule.sendStrategy = SendStrategy.SEND_ONCE_NOW
-                                return newSchedule
-                            })
-                        }
-                        }/>
-
-                        <RadioInput checked={isStrategy(SendStrategy.SEND_ONCE_LATER)}
-                                    name={"sendStrategy"}
-                                    value={SendStrategy.SEND_ONCE_LATER}
-                                    label={"Send Once Later"}
-                                    onClick={() => {
-                                        setSchedule(s => {
-                                            const newSchedule = structuredClone(s)
-                                            newSchedule.sendStrategy = SendStrategy.SEND_ONCE_LATER
-                                            if (newSchedule.dates.length === 0) {
-                                                newSchedule.dates.push(formatDateStored(new Date().toString()))
-                                            }
-                                            return newSchedule
-                                        })
-                                    }}
-                        />
-                        {isStrategy(SendStrategy.SEND_ONCE_LATER) && <DatePicker showTimeSelect autoComplete='off'
-                                                                                 dateFormat={'MMM d, yyyy h:mm a'}
-                                                                                 name={`scheduledAt`}
-                                                                                 selected={schedule.dates.length === 0 ? new Date() : fromDateStoredToDate(schedule.dates[0])}
-                                                                                 onChange={(date: any) => {
-                                                                                     setSchedule(s => {
-                                                                                         const newSchedule = structuredClone(s)
-                                                                                         if (newSchedule.dates.length !== 0) {
-                                                                                             newSchedule.dates[0] = formatDateStored(date.toString())
-                                                                                         }
-                                                                                         return newSchedule
-                                                                                     })
-                                                                                 }}
-                        />}
-
+                    {initialValues.status === CampaignStatus.DRAFT.toString() && <div className={"flex flex-col"}>
+                        <RadioInput name={"sendStrategy"} value={SendStrategy.SEND_NOW} label={"Send Once Now"}
+                                    checked={isStrategy(SendStrategy.SEND_NOW)} />
                         <RadioInput name={"sendStrategy"}
-                                    checked={isStrategy(SendStrategy.SEND_MULTIPLE_TIMES)}
-                                    value={SendStrategy.SEND_MULTIPLE_TIMES} label={"Send Multiple Times"}
+                                    checked={isStrategy(SendStrategy.SEND_LATER)}
+                                    value={SendStrategy.SEND_LATER} label={"Send Multiple Times"}
                                     onClick={() => {
-                                        setSchedule(s => {
-                                            const newSchedule = structuredClone(s)
-                                            newSchedule.sendStrategy = SendStrategy.SEND_MULTIPLE_TIMES
-                                            if (newSchedule.dates.length === 0) {
-                                                newSchedule.dates.push(formatDateStored(new Date().toString()))
-                                            } else if (newSchedule.dates.length === 1) {
-                                                newSchedule.dates.push(formatDateStored(new Date().toString()))
-                                            }
-                                            return newSchedule
-                                        })
+                                        if (formProps.values.schedule?.payloads.length === 0) {
+                                            formProps.setFieldValue(`schedule.payloads`,
+                                                [{
+                                                    date: new Date(),
+                                                    overrides: {subject: formProps.values.subject as string}
+                                                }])
+                                        }
+                                    }}/>
+                        {isStrategy(SendStrategy.SEND_LATER) && <div className={"flex flex-col gap-4"}>{
+                            formProps.values.schedule.payloads.map((s, i) => <div key={i} className={"flex flex-col"}>
+                                <div className={"flex grow gap-x-2 items-center"}>
 
-                                    }
-                                    }/>
-                        {isStrategy(SendStrategy.SEND_MULTIPLE_TIMES) && <>{
-                            schedule.dates.map((s, i) => <div key={i} className={"flex flex-col"}>
-                                <div className={"flex"}><DatePicker showTimeSelect autoComplete='off'
+
+                                    <div className={"flex flex-col w-full"}>
+                                        <div className={"block text-sm font-medium leading-6 text-gray-900"}>Date</div>
+                                        <DatePicker showTimeSelect autoComplete='off'
+                                                    className={`pl-2 block w-full border rounded-md py-1.5 text-gray-800 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6`}
                                                                     dateFormat={'MMM d, yyyy h:mm a'}
-                                                                    name={`sendLaterSchedule[${i}]`}
-                                                                    selected={fromDateStoredToDate(schedule.dates[i])}
+                                                                    name={`schedule.payloads[${i}].date`}
+                                                                    selected={dayjs(s?.date ? s.date : new Date()).toDate()}
                                                                     onChange={(date: any) => {
-                                                                        setSchedule(s => {
-                                                                            const newSchedule = structuredClone(s)
-                                                                            newSchedule.dates[i] = formatDateStored(date.toString())
-                                                                            return newSchedule
-                                                                        })
+                                                                        const payloads = structuredClone(formProps.values.schedule.payloads)
+                                                                        payloads[i].date = date
+                                                                        formProps.setFieldValue(`schedule.payloads`, payloads)
                                                                     }}
-                                />
-                                    <button type={"button"} onClick={() => {
-                                        setSchedule(s => {
-                                            const newSchedule = structuredClone(s)
-                                            newSchedule.dates.splice(i, 1)
-                                            return newSchedule
-                                        })
-                                    }}>X
-                                    </button>
+                                    /></div>
+                                    <div className={"w-full"}>
+                                        <TextInput label={"Subject"} name={`schedule.payloads[${i}].overrides.subject`}/>
+                                    </div>
+                                    <div className={"pt-6"}>{formProps.values.schedule.payloads?.length > 1 && <button type={"button"} onClick={() => {
+                                        const payloads = structuredClone(formProps.values.schedule.payloads)
+                                        payloads.splice(i, 1)
+                                        formProps.setFieldValue(`schedule.payloads`, payloads)
+                                        }}>
+                                        <FaTimes/>
+                                    </button>}</div>
                                 </div>
                             </div>)}
 
-                            <button type={"button"} onClick={() => {
-                                setSchedule(s => {
-                                    const newSchedule = structuredClone(s)
-                                    newSchedule.dates.push(formatDateStored(new Date().toString()))
-                                    return newSchedule
+                            <div className={"flex items-center place-content-center"}>
+                                <button className={"btn btn-accent btn-xs"} type={"button"} onClick={() => {
+                                const payloads = structuredClone(formProps.values.schedule.payloads)
+                                payloads.push({
+                                    date: new Date(),
+                                    overrides: {subject: formProps.values.subject as string}
                                 })
-                            }}>Add More
-                            </button>
-                        </>}
+                                formProps.setFieldValue(`schedule.payloads`, payloads)
 
-                    </div>
+
+                            }}><FaPlusCircle/> Add More
+                            </button></div>
+                        </div>}
+
+                    </div>}
                     <div></div>
 
                 </div>

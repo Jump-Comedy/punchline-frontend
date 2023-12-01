@@ -3,18 +3,14 @@ import {FaCheckCircle} from "react-icons/fa";
 import CampaignInfo from "./campaign-info";
 import AutoResizableIframe from "./auto-resizable-iframe";
 import * as React from "react";
+import {Message} from "./message";
 
 export default function FinishedCampaign({campaign}: {campaign: Campaign}) {
     return <div className={"flex flex-col"}>
-        <div className={"grow text-center flex"}>
-            <div>
-                <div className={"text-xl p-4 font-bold"}>Campaign Successfully Sent</div>
-                <FaCheckCircle className={"text-green-600 h-full w-52 h-52 m-auto"}/>
-            </div>
-            <div><CampaignInfo campaign={campaign}/></div>
-        </div>
-        <div className={"grow"}>
+            <Message message={"This campaign has been successfully sent!"} type={"success"}/>
+        <div className={"flex flex-col md:flex-row gap-x-4 mt-4"}>
+        <div className={"w-full md:w-1/3"}><CampaignInfo campaign={campaign}/></div>
+        <div className={"w-full md:w-2/3"}>
             <AutoResizableIframe srcDoc={campaign.body}/>
-        </div>
-    </div>
+        </div></div></div>
 }

@@ -76,9 +76,9 @@ export default function Page() {
                 const {design, html} = data;
                 const result = await createCampaign({
                     filterStrategy: FilterStrategy.SEND_TO_ALL,
+                    sendStrategy: SendStrategy.SEND_NOW,
                     accountId: account?.id, editorContent: JSON.stringify(design), body: html, subscriberFilters: [], schedule: {
-                    sendStrategy: SendStrategy.SEND_ONCE_NOW,
-                        dates: []
+                        payloads: []
                     }}).unwrap()
                 router.push(`/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`)
             });

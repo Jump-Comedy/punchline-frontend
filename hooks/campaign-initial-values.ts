@@ -3,7 +3,6 @@ import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {CampaignValues} from "../components/campaign-form-fields";
 import {useLazyGetCampaignQuery} from "../store/apiSlice";
-import {CampaignSchedule, SendStrategy} from "../models/models";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
 
@@ -27,12 +26,12 @@ export default function useCampaignInitialValues(campaignId: string) {
                     status: campaign.status,
                     body: campaign.body,
                     subscriberFilters: campaign.subscriberFilters,
-                    schedule: campaign.schedule ? campaign.schedule : {
-                        sendStrategy: SendStrategy.SEND_ONCE_NOW,
-                        dates: []
+                    schedule: campaign.schedule?.payloads ? campaign.schedule : {
+                        payloads: []
                     },
                     subscriberCount: campaign.mailingList.subscriberCount,
                     filterStrategy: campaign.filterStrategy,
+                    sendStrategy: campaign.sendStrategy,
                     sendToSubscriberStartPosition: campaign.sendToSubscriberStartPosition,
                     sendToSubscriberEndPosition: campaign.sendToSubscriberEndPosition
                 })
@@ -45,8 +44,4 @@ export default function useCampaignInitialValues(campaignId: string) {
     }, [account])
 
     return initialValues
-}
-function getSendLaterSchedule(schedule: CampaignSchedule): string[] {
-    if (!schedule || schedule.sendStrategy.toString() !== SendStrategy.SEND_MULTIPLE_TIMES.toString() || !schedule.dates || schedule.dates.length === 0) return []
-    return schedule.dates
 }

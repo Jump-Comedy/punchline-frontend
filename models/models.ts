@@ -344,6 +344,7 @@ export type Campaign = {
     opens: number
     bounced: number
     filterStrategy: FilterStrategy
+    sendStrategy: SendStrategy
     sendToSubscriberStartPosition: number
     sendToSubscriberEndPosition: number
     sentToCount: number // stored in DB after campaign is sent
@@ -483,15 +484,22 @@ export type SubscriberFilter = {
 }
 
 export enum SendStrategy {
-    SEND_ONCE_NOW,
-    SEND_ONCE_LATER,
-    SEND_MULTIPLE_TIMES
+    SEND_NOW = "send-now",
+    SEND_LATER = "send-later",
 }
 
 export type CampaignSchedule = {
-    sendStrategy: SendStrategy
-    dates: string[]
+    dates?: string[] // deprecated
+    payloads: CampaignSchedulePayload[]
 }
+
+export type CampaignSchedulePayload = {
+    date: Date,
+    overrides: {
+        subject: string
+    }
+}
+
 
 export type SubscriberFilterOption = {
     name: string

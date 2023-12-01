@@ -21,29 +21,15 @@ function filterOptionsExist(filters: SubscriberFilter[], name: string): boolean 
     }
 }
 
-function isSendStrategy(strategy: SendStrategy, campaign: Campaign): boolean {
-    return campaign && strategy.toString() === campaign.schedule.sendStrategy.toString()
-}
+
 export default function CampaignInfo({campaign}: {campaign: Campaign}) {
-    function isSendOnceNow() {
-        return !campaign.schedule || isSendStrategy(SendStrategy.SEND_ONCE_NOW, campaign)
-    }
-    function isSendOnceLater() {
-        return isSendStrategy(SendStrategy.SEND_ONCE_LATER, campaign)
-    }
-    function isSendMultipleTimes() {
-        return isSendStrategy(SendStrategy.SEND_MULTIPLE_TIMES, campaign)
-    }
+
     return <div className={"flex flex-col gap-y-4"}>
-        <div className={"text-lg font-bold"}>
-            Details
-        </div>
-        {campaign.status === 'sent' && <div className="stats shadow">
+        {campaign.status === 'sent' && <div className="stats shadow w-40">
 
             <div className="stat">
                 <div className="stat-title">Sent To</div>
                 <div className="stat-value">{campaign.sentToCount}</div>
-                <div className="stat-desc">Emails this campaign was sent to</div>
             </div>
 
         </div>}
@@ -67,13 +53,18 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
 
         <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Schedule</div>
         <div>
-            {isSendOnceNow() && <span className={"text-lg font-semibold"}>Send Now</span>}
-            {isSendOnceLater() && <div>Send at <span  className={"text-lg font-semibold"}>{formatDate(fromDateStoredToDate(campaign.schedule.dates[0]).toString())}</span></div>}
-            {isSendMultipleTimes() && <div>Send at
+            {campaign.sendStrategy === SendStrategy.SEND_NOW && <span className={"text-lg font-semibold"}>Send Now</span>}
+            {campaign.sendStrategy === SendStrategy.SEND_LATER && campaign.schedule.dates && <div>Send at
                 {campaign.schedule.dates.map(d => <div key={d} className={"text-lg  font-semibold mr-2 "}>
                     {formatDate(fromDateStoredToDate(d).toString())}
                 </div>)}
             </div>}
+            {campaign.sendStrategy === SendStrategy.SEND_LATER && campaign.schedule.payloads && <div>Send at
+                {campaign.schedule.payloads.map((p, i) => <div key={i} className={"text-lg  font-semibold mr-2 "}>
+                    {formatDate(p.date)} / {p.overrides.subject}
+                </div>)}
+            </div>}
+
         </div></div>
 
 
