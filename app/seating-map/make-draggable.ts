@@ -22,7 +22,6 @@ interface DragObject extends DisplayObject {
 }
 
 function onDragStart(event: PIXI.FederatedPointerEvent) {
-    console.log("pointerdown on container")
     const obj = event.currentTarget as DragObject
     obj.dragData = event.data
     obj.dragging = 1

@@ -11,7 +11,6 @@ type EditAccountProps = {
     onComplete: () => void
 }
 export default function EditAccount(props: EditAccountProps) {
-   // const [updateAccount] = useUpdateAccountV2Mutation()
     const {data: account} = useGetAccountQuery(props.accountId);
 
     const saveAccountHandler = async (values: any) => {
@@ -20,7 +19,6 @@ export default function EditAccount(props: EditAccountProps) {
             props.onComplete()
             toast.success("Account successfully updated", toastOptions)
         } catch (e: any) {
-            console.log("ex is ", JSON.stringify(e, null, 2))
             toast.warning(e.data.error[0], toastOptions)
         }
     }

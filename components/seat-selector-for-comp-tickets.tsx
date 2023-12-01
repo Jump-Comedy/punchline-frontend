@@ -65,7 +65,6 @@ export default function SeatSelectorForCompTickets({variantSeating, onSeatsSelec
 
     function onSeatingChartUpdate (seatsSelected: SeatNumberAndId[]): undefined {
         setSeatsSelected(s => {
-            console.log("seats sele ", seatsSelected)
             return structuredClone(seatsSelected)
         })
         return undefined

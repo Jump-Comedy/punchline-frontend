@@ -11,7 +11,5 @@ export default async function Page({params}: any) {
 }
 
 async function getData(contestId: string) {
-    const x = (await get(`/store/contests/${contestId}`)).data
-    console.log('x is ', x)
-    return x
+    return (await get(`/store/contests/${contestId}`)).data
 }

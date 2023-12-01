@@ -7,7 +7,6 @@ export async function POST(req: any) {
     if (token !== process.env.ISR_REVALIDATE_TOKEN) {
         return NextResponse.json({ message: 'Invalid token' });
     }
-    console.log("token is valid")
     if (typeof paths === 'string') {
         paths = [paths]
     }

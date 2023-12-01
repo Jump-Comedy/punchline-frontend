@@ -23,9 +23,7 @@ export default function ImageUploader({onClose, onSelect}: ImageUploaderProps) {
     }, [render])
 
     const selectImage = (index: number) => {
-        console.log("here...", onSelect, images)
         if (onSelect && images) {
-            console.log("url is ", images[index].url)
             onSelect({url: images[index].url})
         }
         onClose()
