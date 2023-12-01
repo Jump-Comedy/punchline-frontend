@@ -32,6 +32,11 @@ export async function getProductsByRegion(slug: string): Promise<{ productsByReg
 }
 
 export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
+    const config = JSON.parse(process.env.NEXT_PUBLIC_STORE_CONFIG as string)
+    if (config.slug) {
+        const  {productsByRegion} = await getProductsByRegion(config.slug)
+        return productsByRegion
+    }
     const regionsData: {regions: Region[]} = await get('/store/regions')
     const productsByRegion: ProductsByRegion[] = []
     for (const r of regionsData.regions) {
