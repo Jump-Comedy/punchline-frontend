@@ -84,19 +84,7 @@ function AppWrapper({children}: {children: React.ReactNode}) {
     useEffect(() => {
         const load = async () => {
             await initializeLocation()
-            const site = {
-                logo: 'https://i.imgur.com/aQbAt4c.png',
-                enableCustomerLogin: true,
-                menu: {
-                    main: [
-                        {title: 'Events', path: '/'},
-                        {title: 'Gift Cards', path: '/gift-cards'},
-                        {title: 'About', path: '/features'},
-                        {title: 'Comedians', path: '/comedians'},
-                        {title: 'Create Account', path: `/signup`}
-                    ]
-                }
-            }
+            const site = JSON.parse(process.env.NEXT_PUBLIC_STORE_CONFIG as string)
             dispatch(setSite(site))
             dispatch(fetchCart())
         }
