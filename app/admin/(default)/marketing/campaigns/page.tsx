@@ -77,7 +77,7 @@ export default function Page() {
                         </TableColumn>
                         <TableColumn>
                             {c.status === CampaignStatus.SCHEDULED.toString() && <span>Scheduled for {formatDate(c.scheduledAt as Date)}</span>}
-                            {c.status === CampaignStatus.SENT.toString() && <span>Sent to {c.sentToCount}</span>}
+                            {c.status === CampaignStatus.SENT.toString() && <span>Sent to {c.sentToCount} at {formatDate(c.sentAt)}</span>}
                             {c.status === CampaignStatus.DRAFT.toString() && <span>Draft</span>}
 
                         </TableColumn>
