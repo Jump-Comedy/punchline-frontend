@@ -44,7 +44,7 @@ import {
     Review,
     SeatAllocation,
     SeatingChart,
-    Subscription,
+    Subscription, Survey, SurveyResult,
     Template,
     Ticket,
     TicketGroup,
@@ -1163,6 +1163,18 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: { data: boolean} ) => (response.data),
         }),
+        getSurveys: builder.query<PaginatedList<Survey>, string>({
+            query: (accountId) => ( {url: `/admin/surveys?accountId=${accountId}`}),
+            transformResponse: (response: {data: PaginatedList<Survey>}) => response.data,
+        }),
+        getSurvey: builder.query<Survey, string>({
+            query: (surveyId) => ( {url: `/store/surveys/${surveyId}`}),
+            transformResponse: (response: {data: Survey}) => response.data,
+        }),
+        getSurveyResults: builder.query<SurveyResult[], string>({
+            query: (surveyId) => ( {url: `/admin/surveys/${surveyId}/results`}),
+            transformResponse: (response: {data: SurveyResult[]}) => response.data,
+        }),
         saveReviewEmail: builder.mutation<Account, any>({
             query: (payload) => ({
                 url: `/admin/accounts/${payload.accountId}/review-email`,
@@ -1229,6 +1241,9 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetSurveyQuery,
+    useLazyGetSurveysQuery,
+    useGetSurveyResultsQuery,
     useGetUnsubscribeStatsQuery,
     useSetAutomationStatusMutation,
     useAddActionToAutomationMutation,

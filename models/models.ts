@@ -715,3 +715,20 @@ export enum CampaignStatus {
     DRAFT = "draft",
     SCHEDULED = "scheduled"
 }
+
+export interface Respondent {
+    email: string
+}
+export interface Answer {
+    respondent: Respondent
+    question: Question
+    text: string
+}
+export interface SurveyResult {
+    respondent: Respondent
+    respondedAt: Date
+    responses: {
+        question: Question,
+        answer: Answer
+    }[]
+}
