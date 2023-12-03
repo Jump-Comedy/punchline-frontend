@@ -1,4 +1,4 @@
-import {Fragment, useEffect, useState} from 'react'
+import {Fragment, useCallback, useEffect, useState} from 'react'
 import {Dialog, Transition} from '@headlessui/react'
 import {MenuIcon, XIcon} from '@heroicons/react/outline'
 import StoreNav from "../store-nav";
@@ -16,6 +16,7 @@ import {selectSite} from "../../store/site-slice";
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
 import CartCompleteError from "../cart-complete-error";
+import SearchBox from "../search-box";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -165,6 +166,8 @@ export default function StoreLayout({children}: any) {
             </header>
 
             <main>
+                <SearchBox/>
+
                 <Messages/>
 
                 {children}
