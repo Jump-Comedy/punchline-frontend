@@ -166,7 +166,6 @@ export default function StoreLayout({children}: any) {
             </header>
 
             <main>
-                <SearchBox/>
 
                 <Messages/>
 
