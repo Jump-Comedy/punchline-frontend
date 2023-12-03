@@ -19,7 +19,7 @@ const Autocomplete = (props: Props) => {
         <div
             // use classnames here to easily toggle dropdown open
             className={classNames({
-                "dropdown w-full": true,
+                "dropdown w-full z-10": true,
                 "dropdown-open": open,
             })}
             ref={ref}
@@ -33,7 +33,7 @@ const Autocomplete = (props: Props) => {
                 tabIndex={0}
             />
             {/* add this part */}
-            <div className="dropdown-content bg-base-200 top-14 max-h-96 overflow-auto flex-col">
+            <div className="dropdown-content bg-white border-solid border-l-2 border-r-2 border-b-2 border-t-0 jc-border-gray-600 rounded max-h-96 overflow-auto flex-col">
                 <ul
                     className="menu menu-compact "
                     // use ref to calculate the width of parent
@@ -48,7 +48,7 @@ const Autocomplete = (props: Props) => {
                                     onSelect(item);
                                     setOpen(false);
                                 }}
-                                className="border-b border-b-base-content/10 w-full"
+                                className="w-full"
                             >
                                 <button>{item.title}</button>
                             </li>
