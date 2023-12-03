@@ -903,11 +903,11 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: Account } ) => (response.data),
 
         }),
-        unsubscribe: builder.mutation<any, {mailingListId: string, subscriberId: string}>({
+        unsubscribe: builder.mutation<any, {mailingListId: string, subscriberId: string, campaignId: string}>({
             query: (payload) => ({
                 url: `/store/mailing-lists/${payload.mailingListId}/unsubscribe`,
                 method: "POST",
-                body: {subscriberId: payload.subscriberId},
+                body: {subscriberId: payload.subscriberId, campaignId: payload.campaignId},
             }),
         }),
         sendTestEmail: builder.mutation({

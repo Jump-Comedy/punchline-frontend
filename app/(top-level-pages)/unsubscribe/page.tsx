@@ -14,8 +14,9 @@ export default function Page() {
         const load = async () => {
             const subscriberId = searchParams.get("subscriberId") as string
             const mailingListId = searchParams.get("mailingListId") as string
+            const campaignId = searchParams.get("campaignId") as string
             try {
-                await unsubscribe({subscriberId, mailingListId}).unwrap()
+                await unsubscribe({subscriberId, mailingListId, campaignId}).unwrap()
                 setUnsubscribed(true)
             } catch (e: any) {
                 setProblem("Problem unsubscribing.")
