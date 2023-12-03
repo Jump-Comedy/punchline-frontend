@@ -32,8 +32,7 @@ const Autocomplete = (props: Props) => {
                 placeholder="Search for events"
                 tabIndex={0}
             />
-            {/* add this part */}
-            <div className="dropdown-content bg-white border-solid border-l-2 border-r-2 border-b-2 border-t-0 jc-border-gray-600 rounded max-h-96 overflow-auto flex-col">
+            {items.length !== 0 && <div className="dropdown-content bg-white border-solid border-l-2 border-r-2 border-b-2 border-t-0 jc-border-gray-600 rounded max-h-96 overflow-auto flex-col">
                 <ul
                     className="menu menu-compact "
                     // use ref to calculate the width of parent
@@ -56,7 +55,7 @@ const Autocomplete = (props: Props) => {
                     })}
                 </ul>
                 {/* add this part */}
-            </div>
+            </div>}
         </div>
     );
 };
