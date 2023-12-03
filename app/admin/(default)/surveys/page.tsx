@@ -5,15 +5,32 @@ import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import Link from "next/link";
 import EmptyListState from "../../../../components/empty-list-state";
+import {useRef} from "react";
+import {useToastErrorHandler} from "../../../../hooks/toast-error-handler";
+import {useLazyDownloadSurveyResultsQuery} from "../../../../store/apiSlice";
+import {ToastContainer} from "react-toastify";
+import * as React from "react";
 
 export default function Page() {
     const surveys = useSurveys()
+    const [downloadSurveyResults] = useLazyDownloadSurveyResultsQuery()
+    const download = async (url: string, fileName: string) => {
+        const link = downloadLinkRef.current;
+        link.setAttribute('download', fileName);
+        link.setAttribute('href', url);
+        link.click();
+    }
+    const downloadLinkRef = useRef<any>(null)
+
+    const downloadCsv = useToastErrorHandler(async (id: string) => {
+        const blobUrl = await downloadSurveyResults(id).unwrap()
+        await download(blobUrl, `survey-results.csv`)
+    }, 'CSV downloaded');
 
     if (!surveys) return <div>Loading...</div>
     return <>
-    <PageNameNew title={"Surveys"}>
-        <button className={"btn btn-primary disabled"}>Create Survey</button>
-    </PageNameNew>
+        <ToastContainer/>
+    <PageNameNew title={"Surveys"}/>
         {surveys.length !== 0 ? <TableWrapper>
         <thead className="bg-gray-50">
             <TableColumn heading={true}>
@@ -24,6 +41,9 @@ export default function Page() {
             </TableColumn>
             <TableColumn heading={true}>
                 Results
+            </TableColumn>
+            <TableColumn heading={true}>
+                Download
             </TableColumn>
         </thead>
         <tbody className="divide-y divide-gray-200 bg-white">
@@ -37,10 +57,13 @@ export default function Page() {
             <TableColumn>
                 <Link className={"link"} href={`/admin/surveys/${s.id}/results`}>View Results</Link>
             </TableColumn>
+            <TableColumn>
+                <button className={"link"} onClick={() => downloadCsv(s.id)}>Download</button>
+            </TableColumn>
         </tr>)}
         </tbody>
     </TableWrapper> : <EmptyListState list={surveys} message={"No surveys exist"}/>}
-
+        <a ref={downloadLinkRef}></a>
     </>
 
 

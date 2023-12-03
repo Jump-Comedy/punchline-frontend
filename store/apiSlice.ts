@@ -1175,6 +1175,15 @@ export const apiSlice = createApi({
             query: (surveyId) => ( {url: `/admin/surveys/${surveyId}/results`}),
             transformResponse: (response: {data: SurveyResult[]}) => response.data,
         }),
+        downloadSurveyResults: builder.query<string, string>({
+            query(surveyId) {
+                return {
+                    url: `/admin/surveys/${surveyId}/results/download`,
+                    responseHandler: async (response) => window.URL.createObjectURL(await response.blob()),
+                    cache: "no-cache"
+                };
+            },
+        }),
         saveReviewEmail: builder.mutation<Account, any>({
             query: (payload) => ({
                 url: `/admin/accounts/${payload.accountId}/review-email`,
@@ -1241,6 +1250,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyDownloadSurveyResultsQuery,
     useGetSurveyQuery,
     useLazyGetSurveysQuery,
     useGetSurveyResultsQuery,
