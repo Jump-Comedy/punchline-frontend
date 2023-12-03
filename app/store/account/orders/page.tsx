@@ -12,6 +12,7 @@ import LinkButton from "../../../../components/forms/link-button";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../../../utils/toast-options";
 import * as React from "react";
+import downloadFile from "../../../../utils/download-file";
 
 export default function Page() {
 
@@ -28,18 +29,10 @@ export default function Page() {
     }
     const downloadLinkRef = useRef<any>(null)
 
-
-    const download = async (url: string, fileName: string) => {
-        const link = downloadLinkRef.current;
-        link.setAttribute('download', fileName);
-        link.setAttribute('href', url);
-        link.click();
-    }
-
     const downloadTickets = async (orderId: string) => {
         try {
             const blobUrl = await downloadPdfByOrderId(orderId).unwrap()
-            await download(blobUrl, `comedy-tickets.pdf`)
+            await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef)
             toast.success("PDF downloaded", toastOptions)
         } catch (e: any) {
             toast.warning("Could not download PDF", toastOptions)

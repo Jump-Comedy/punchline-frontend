@@ -10,21 +10,17 @@ import {useToastErrorHandler} from "../../../../hooks/toast-error-handler";
 import {useLazyDownloadSurveyResultsQuery} from "../../../../store/apiSlice";
 import {ToastContainer} from "react-toastify";
 import * as React from "react";
+import downloadFile from "../../../../utils/download-file";
 
 export default function Page() {
     const surveys = useSurveys()
     const [downloadSurveyResults] = useLazyDownloadSurveyResultsQuery()
-    const download = async (url: string, fileName: string) => {
-        const link = downloadLinkRef.current;
-        link.setAttribute('download', fileName);
-        link.setAttribute('href', url);
-        link.click();
-    }
+
     const downloadLinkRef = useRef<any>(null)
 
     const downloadCsv = useToastErrorHandler(async (id: string) => {
         const blobUrl = await downloadSurveyResults(id).unwrap()
-        await download(blobUrl, `survey-results.csv`)
+        await downloadFile(blobUrl, `survey-results.csv`, downloadLinkRef)
     }, 'CSV downloaded');
 
     if (!surveys) return <div>Loading...</div>

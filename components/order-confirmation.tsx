@@ -8,12 +8,11 @@ import {OrderCompleteTracker} from "./order-complete-tracker";
 import AnalyticsCodeSnippet from "./analytics-code";
 import {Product} from "../models/models";
 import Image from "next/image";
-import {toast, ToastContainer} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
+import {ToastContainer} from "react-toastify";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import {FaCircleNotch} from "react-icons/fa";
-
+import downloadFile from "../utils/download-file";
 
 
 export default function OrderConfirmation({cartId}: {cartId: string}) {
@@ -24,16 +23,9 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
     const downloadLinkRef = useRef<any>(null)
     const [generatingTicketsIndicator, setGeneratingTicketsIndicator] = useState(true)
 
-    const download = async (url: string, fileName: string) => {
-        const link = downloadLinkRef.current;
-        link.setAttribute('download', fileName);
-        link.setAttribute('href', url);
-        link.click();
-    }
-
     const downloadTicketsHandler = useToastErrorHandler(async (orderId: string) => {
         const blobUrl = await publicDownloadPdfByOrderId(orderId).unwrap()
-        await download(blobUrl, `jump-comedy-tickets.pdf`)
+        await downloadFile(blobUrl, `jump-comedy-tickets.pdf`, downloadLinkRef)
     }, 'Tickets Downloaded')
 
     useEffect(() => {

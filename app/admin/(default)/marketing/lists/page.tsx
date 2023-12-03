@@ -1,8 +1,8 @@
 "use client"
 import {
     useCreateMailingListMutation,
-    useLazyDownloadSubscribersByMailingListIdQuery,
-    useGetAccountsQuery
+    useGetAccountsQuery,
+    useLazyDownloadSubscribersByMailingListIdQuery
 } from "../../../../../store/apiSlice";
 import {PageName} from "../../../../../components/page-name";
 import TableActionHeader from "../../../../../components/tables/table-action-header";
@@ -23,6 +23,7 @@ import Link from "next/link";
 import TableLink from "../../../../../components/tables/table-link";
 import useMailingLists from "../../../../../hooks/mailing-lists";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+import downloadFile from "../../../../../utils/download-file";
 
 const listUrl = (slug: string) => {
     return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
@@ -34,17 +35,11 @@ export default function Page() {
     const {data: accounts} = useGetAccountsQuery()
     const [downloadSubscribersByMailingListId] = useLazyDownloadSubscribersByMailingListIdQuery()
 
-    const download = async (url: string, fileName: string) => {
-        const link = downloadLinkRef.current;
-        link.setAttribute('download', fileName);
-        link.setAttribute('href', url);
-        link.click();
-    }
     const downloadLinkRef = useRef<any>(null)
 
     const downloadCsv = useToastErrorHandler(async (mailingListId: string) => {
         const blobUrl = await downloadSubscribersByMailingListId(mailingListId).unwrap()
-        await download(blobUrl, `subscribers-${mailingListId}.csv`)
+        await downloadFile(blobUrl, `subscribers-${mailingListId}.csv`, downloadLinkRef)
     }, 'CSV downloaded');
 
 
