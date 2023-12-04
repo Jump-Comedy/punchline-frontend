@@ -49,7 +49,12 @@ const Autocomplete = (props: Props) => {
                                 }}
                                 className="w-full"
                             >
-                                <button>{item.title}</button>
+                                <button>
+                                    <div className={"flex flex-col"}>
+                                        <div>{item.title}</div>
+                                        <div className={"text-xs text-gray-800"}>{item.dates}</div>
+                                    </div>
+                                </button>
                             </li>
                         );
                     })}
