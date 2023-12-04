@@ -34,9 +34,9 @@ export default function EmbeddedProductList({productsByRegion}: {productsByRegio
                 <div className={"grid grid-cols-1 place-content-center p-6"}>
                     <div className={"flex gap-4 flex-col text-center"}>
                         <div className={"text-3xl font-bold"}>{p.title}</div>
-                        <div>
+                        <div className={"flex"}>
                             {consolidatedShowtimes(p, false).map(v => (
-                                <span key={v} className="rounded text-white p-2 my-4 border-none bg-okdopebg2">{v}</span>
+                                <span key={v} className="rounded text-white p-2 my-4 gap-x-2 border-none bg-okdopebg2">{v}</span>
                             ))}
                         </div>
                         <div>
