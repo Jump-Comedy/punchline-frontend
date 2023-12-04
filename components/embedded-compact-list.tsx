@@ -29,7 +29,7 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                             ))}
                         </div>
                         <div className={"text-lg font-bold text-snowedin"}>
-                            {p.venueArrangement.venue.name}
+                            {p.title}
                         </div>
                         <div className={"text-gray-500 flex place-content-center md:place-content-start gap-x-2"}>
                         {p.activeVariants[0].variantParticipants.map( ({participant: p}, index,list) =>
