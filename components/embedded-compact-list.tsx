@@ -25,10 +25,10 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                     <div className={"flex flex-col gap-y-0.5 text-center md:text-left"}>
                         <div>
                             {consolidatedShowtimes(p, false).map((v, index, list) => (
-                                <span key={v} className="text-sm font-bold uppercase text-snowedin">{v}{index !== list.length - 1 && <span>,</span>}</span>
+                                <span key={v} className="text-sm font-bold uppercase text-black">{v}{index !== list.length - 1 && <span>,</span>}</span>
                             ))}
                         </div>
-                        <div className={"text-lg font-bold text-snowedin"}>
+                        <div className={"text-lg font-bold text-black"}>
                             {p.title}
                         </div>
                         <div className={"text-gray-500 flex place-content-center md:place-content-start gap-x-2"}>
@@ -36,15 +36,15 @@ export default function EmbeddedCompactList({productsByRegion}: {productsByRegio
                                 <Link target={"_top"} key={p.id} className="text-gray-500 text-sm" href={`/${p.slug}`}>{p.name}{index !== list.length - 1 && <span>,</span>}</Link>
                             )}
                         </div>
-                        <div className={"text-lg text-snowedin font-bold"}>
+                        <div className={"text-lg text-black font-bold"}>
                             {p.venueArrangement.venue.city.name}, {p.venueArrangement.venue.province}
                         </div>
 
                     </div>
                     <div className={"p-2 md:p-0"}>
-                        {isAvailableForSale(p) && p.externalOrderUrl && <Link target={"_top"} href={p.externalOrderUrl} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
-                        {isAvailableForSale(p) && !p.externalOrderUrl && <Link target={"_top"} href={`/e/${p.handle}`} className={"hover:bg-snowedin hover:text-white font-bold border border-snowedin p-2"}>Buy Tickets</Link>}
-                        {!isAvailableForSale(p) && p.availableAt && <button className={"font-bold border border-snowedin p-2"}><>Available on {formatAvailableDate(p)}</></button>}
+                        {isAvailableForSale(p) && p.externalOrderUrl && <Link target={"_top"} href={p.externalOrderUrl} className={"hover:bg-black hover:text-white font-bold border border-black p-2"}>Buy Tickets</Link>}
+                        {isAvailableForSale(p) && !p.externalOrderUrl && <Link target={"_top"} href={`/e/${p.handle}`} className={"hover:bg-black hover:text-white font-bold border border-black p-2"}>Buy Tickets</Link>}
+                        {!isAvailableForSale(p) && p.availableAt && <button className={"font-bold border border-black p-2"}><>Available on {formatAvailableDate(p)}</></button>}
 
                     </div>
                 </div>
