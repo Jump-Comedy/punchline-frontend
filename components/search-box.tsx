@@ -2,6 +2,11 @@ import {useCallback, useState} from "react";
 import {Hit, MeiliSearch} from "meilisearch";
 import {useRouter} from "next/navigation";
 import Autocomplete from "./auto-complete";
+const client = new MeiliSearch({
+    host: process.env.NEXT_PUBLIC_MEILISEARCH_HOST as string,
+    apiKey: process.env.NEXT_PUBLIC_MEILISEARCH_API_KEY as string,
+})
+
 export default function SearchBox() {
     const router = useRouter()
     const [value, setValue] = useState("");
@@ -10,21 +15,20 @@ export default function SearchBox() {
         router.push(selected.relativePermalink)
     }, [])
     const updateSearchResults = useCallback(async (v: string) => {
-        const client = new MeiliSearch({
-            host: process.env.NEXT_PUBLIC_MEILISEARCH_HOST as string,
-            apiKey: process.env.NEXT_PUBLIC_MEILISEARCH_API_KEY as string,
-        })
-        const result = await client.multiSearch({
-            queries: [
-                {
-                    indexUid: "products",
-                    q: v
-                }
-            ]
-        })
-        if (v && v.length > 3) {
+        const minCharsBeforeSearching = 3
+        if (v && v.length >= minCharsBeforeSearching) {
+            const result = await client.multiSearch({
+                queries: [
+                    {
+                        indexUid: "products",
+                        q: v,
+                    }
+                ]
+            })
             const searchResults = result.results.flatMap(r => r.hits)
             setSearchResults(searchResults)
+        } else {
+            setSearchResults([])
         }
         setValue(v)
 
