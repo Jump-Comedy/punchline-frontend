@@ -12,9 +12,6 @@ import _ from "lodash";
 
 
 export const ROLE_ADMIN = "admin"
-export const ROLE_ORGANIZER = "organizer"
-export const ROLE_COMIC = "comic"
-export const ROLE_CLUB_MANAGER = "club-manager"
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
     return obj !== undefined && (obj as User).api_token !== undefined;
@@ -31,10 +28,7 @@ export enum Privileges {
 
 export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirectIfLoggedOut: true}) {
     const adminUser = useSelector(selectAdmin)
-    const [loggedIn, setLoggedIn] = useState(false)
-    const [apiToken, setApiToken] = useState<string | undefined>()
     const [picture, setPicture] = useState<string | undefined>()
-    const [email, setEmail] = useState<string>()
     const [roles, setRoles] = useState<string[]>([])
     const [accountPrivileges, setAccountPrivileges] = useState<AccountPrivilegesBare[]>([])
     const [getAdminUser] = useLazyGetAdminUserQuery()
@@ -46,25 +40,22 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         const load = async () => {
             const { data, isError } = await getAdminUser()
             if (!isError && isAdminUser(data)) {
-                await dispatch(setAdmin(data))
+                dispatch(setAdmin(data))
                 setLoggedInFields(data)
             } else if (redirectIfLoggedOut) {
                 router.push("/admin/not-logged-in")
             }
         }
-        if (!loggedIn) {
+        if (!adminUser) {
             load()
         } else if (isAdminUser(adminUser)) {
             setLoggedInFields(adminUser)
         } else {
             console.log("Not logged in and not admin")
         }
-    }, [loggedIn])
+    }, [adminUser])
 
     const setLoggedInFields = (adminUser: User) => {
-        setLoggedIn(true)
-        setApiToken(adminUser.api_token)
-        setEmail(adminUser.email)
         let picture = 'https://images.unsplash.com/photo-1586374579358-9d19d632b6df?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&q=80'
         const profile = adminUser.metadata?.profile as any
         if (profile && profile.picture) {
@@ -104,5 +95,12 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         return hasFull || _.intersection(privileges, requiredPrivileges).length !== 0
     }
 
-    return {loggedIn, apiToken, email, picture, hasRole, hasPrivilege, hasFullPrivilege}
+    return {
+        loggedIn: adminUser !== undefined,
+        apiToken: adminUser?.api_token,
+        email: adminUser?.email,
+        picture,
+        hasRole,
+        hasPrivilege,
+        hasFullPrivilege}
 }
