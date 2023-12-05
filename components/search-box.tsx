@@ -22,9 +22,10 @@ export default function SearchBox() {
                 }
             ]
         })
-
-        const searchResults = result.results.flatMap(r => r.hits)
-        setSearchResults(searchResults)
+        if (v && v.length > 3) {
+            const searchResults = result.results.flatMap(r => r.hits)
+            setSearchResults(searchResults)
+        }
         setValue(v)
 
     }, [])
