@@ -2,9 +2,9 @@ import Tabs, {Tab} from "./tabs";
 import {EventListFilterTypes} from "../models/models";
 
 const tabs: Tab[] = [
-    {id: EventListFilterTypes.SHOW_ALL, href: '/admin/events', name: 'All'},
     {id: EventListFilterTypes.SHOW_UPCOMING, href: '/admin/events/upcoming', name: 'Upcoming'},
     {id: EventListFilterTypes.SHOW_PAST, href: '/admin/events/past', name: 'Past'},
+    {id: EventListFilterTypes.SHOW_ALL, href: '/admin/events', name: 'All'}
 ]
 
 export function EventFilterTabs({activeId}: {activeId: EventListFilterTypes}) {
