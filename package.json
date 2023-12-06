@@ -12,7 +12,7 @@
   },
   "engines" : {
     "npm" : ">=9.6.7",
-    "node" : ">=v18.7.1"
+    "node" : ">=v18.7.1 <=v18.9.0"
   },
   "dependencies": {
     "@auth0/auth0-react": "^1.12.1",
