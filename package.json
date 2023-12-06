@@ -11,8 +11,8 @@
     "lint": "next lint"
   },
   "engines" : {
-    "npm" : "10.2.3",
-    "node" : "18.19.0"
+    "npm" : ">=9.6.7",
+    "node" : ">=v18.7.1"
   },
   "dependencies": {
     "@auth0/auth0-react": "^1.12.1",
