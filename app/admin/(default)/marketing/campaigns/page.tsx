@@ -67,6 +67,7 @@ export default function Page() {
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Created</TableColumn>
                     <TableColumn heading={true}>Updated</TableColumn>
+                    <TableColumn heading={true}>Unsubscribes</TableColumn>
                     <TableColumn heading={true}>Opens/Clicks/Bounces</TableColumn>
                 </tr>
             </thead>
@@ -83,6 +84,7 @@ export default function Page() {
                         </TableColumn>
                         <TableColumn>{formatDate(c.created_at)}</TableColumn>
                         <TableColumn>{formatDate(c.updated_at)}</TableColumn>
+                        <TableColumn>{c.unsubscribeCount}</TableColumn>
                         <TableColumn>
                             {coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}
                         </TableColumn>

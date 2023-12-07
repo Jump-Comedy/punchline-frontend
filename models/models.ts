@@ -350,6 +350,7 @@ export type Campaign = {
     sendToSubscriberEndPosition: number
     sentToCount: number // stored in DB after campaign is sent
     targetSubscriberCount: number // temporary field when creating campaign
+    unsubscribeCount: number
 }
 
 export type Subscription = {
