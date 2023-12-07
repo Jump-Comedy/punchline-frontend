@@ -178,6 +178,9 @@ export default function Page({params}: any){
                 <div>
                     Tickets checked-in from this device: {ticketsScannedFromDevice}
                 </div>
+                <div>
+                    Total Tickets Sold: {tickets.length}
+                </div>
             </div>
             <div className="grid grid-cols-5 gap-4 p-4">
                 <div className={"col-span-4"}>
