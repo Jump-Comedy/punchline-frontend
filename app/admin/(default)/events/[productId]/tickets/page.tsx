@@ -109,7 +109,7 @@ export default function Page({params}: any) {
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                 </tr>
                 </thead>
-                <tbody>{tickets.flatMap( (t: any) => t[1]).sort( (a: Ticket, b: Ticket) => {
+                <tbody className="divide-y divide-gray-200 bg-white">{tickets.flatMap( (t: any) => t[1]).sort( (a: Ticket, b: Ticket) => {
                     if (a.order.customer.last_name && b.order.customer.last_name) {
                         return a.order.customer.last_name.localeCompare(b.order.customer.last_name)
                     } else {
