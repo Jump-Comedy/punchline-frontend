@@ -5,7 +5,7 @@ import {useAddEventMutation, useGetProductCategoriesForUserQuery} from "../../..
 import {useAppDispatch} from "../../../../../store/store";
 import {addError, addSuccess} from "../../../../../store/messages-slice";
 import {useMedusa} from "../../../../../hooks/medusa";
-import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../../components/forms/event-form-fields";
+import {EventFormFields, EventValues, multiplyAmountsBy100AndConvertNumbers} from "../../../../../components/forms/event-form-fields";
 import {useRouter} from "next/navigation";
 import Head from "next/head";
 import Link from "next/link";
@@ -29,7 +29,7 @@ export default function Page() {
             currencyCode: 'cad',
             title: '',
             description: '',
-            shows: [{lowInventoryWarningThreshold: 10, headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
+            shows: [{ticketsSoldCount: 0, originalInventoryQuantity: 100, lowInventoryWarningThreshold: 10, headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
             thumbnail: 'https://i.imgur.com/Z4mnGwR.png',
             status: "draft",
             accountId: '',
@@ -47,7 +47,7 @@ export default function Page() {
     const createEvent = async (values: EventValues) => {
         try {
             if ( !(await validateImage(dispatch, medusa, values)) ) return
-            const event = await addEvent(multiplyAmountsBy100(values)).unwrap()
+            const event = await addEvent(multiplyAmountsBy100AndConvertNumbers(values)).unwrap()
             router.push(`/admin/events/${event.id}/edit`);
             dispatch(addSuccess("Event successfully created"))
 

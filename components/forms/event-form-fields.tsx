@@ -37,7 +37,8 @@ export type Show = {
     startDateTimeDate: Date
     title: string
     price: number
-    inventoryQuantity?: number
+    originalInventoryQuantity: number
+    ticketsSoldCount?: number
     lowInventoryWarningThreshold: number
     seatingChartId?: string
     variantId: string
@@ -75,12 +76,13 @@ const emptyShow: Show = {
     variantId: "",
     participants: [],
     headliners: [],
+    originalInventoryQuantity: 100,
     lowInventoryWarningThreshold: 10
 };
 
-export const multiplyAmountsBy100 = (values: EventValues): EventValues => {
+export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): EventValues => {
     const newValues = {...values}
-    newValues.shows = values.shows.map(s => ( {...s, price: s.price*100} ))
+    newValues.shows = values.shows.map(s => ( {...s, price: s.price*100, originalInventoryQuantity: Number(s.originalInventoryQuantity)} ))
     return newValues
 }
 
@@ -230,11 +232,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className={"mb-3"}>
                 <a className={"btn btn-accent"} href={"#"} onClick={(e) => {
                     e.preventDefault();
-                    let inventoryQuantity
-                    if (props.values.shows.length !== 0 && props.values.shows[props.values.shows.length-1].inventoryQuantity) {
-                        inventoryQuantity = props.values.shows[props.values.shows.length-1].inventoryQuantity
-                    }
-                    props.values.shows.push({...emptyShow, inventoryQuantity});
+                    props.values.shows.push({...emptyShow});
                     setTimeout(() => window.location.href = `#show-${props.values.shows.length - 1}`, 300)
                     setRender(r => r+1)
 
@@ -244,8 +242,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             {props.values.shows.map((show, i) => (
                 <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md  overflow-hidden"}>
                     <a id={`show-${i}`}><h2 className={"text-2xl p-2 bg-accent text-center"}>Show {i + 1}</h2></a>
-                    <div key={i} className={"p-6"}>
-                        <div className="mb-3 flex flex-col gap-y-3">
+                    <div key={i} className={"p-6 flex flex-col gap-y-3"}>
+                        <div className="mb-3 flex flex-col gap-y-6">
                             <div className={"flex gap-x-2 items-end"}>
                                 <div className="flex flex-col w-full max-w-xs">
                                     <div className={"text-sm mb-1"}>Showtime</div>
@@ -265,16 +263,9 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                           />
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text"
                                 />
-                        {props.values.shows[i].inventoryQuantity !== undefined && <div className="mb-3">
-                            <div className="form-control w-42 max-w-xs">
-                                <TextInput label="Tickets Remaining" name={`shows[${i}].inventoryQuantity`} type="text"
-                                />
-                            </div>
-                            <div className="form-control w-42 max-w-xs">
-                                <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text"
-                                />
-                            </div>
-                        </div>}
+                        <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
+                        <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text"
+                        />
                         {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
                             {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}

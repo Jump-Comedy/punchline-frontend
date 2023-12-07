@@ -5,7 +5,7 @@ import {useGetProductQuery, useUpdateEventMutation} from "../../../../../../stor
 import {useAppDispatch} from "../../../../../../store/store";
 import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import {useMedusa} from "../../../../../../hooks/medusa";
-import {EventFormFields, EventValues, multiplyAmountsBy100} from "../../../../../../components/forms/event-form-fields";
+import {EventFormFields, EventValues, multiplyAmountsBy100AndConvertNumbers} from "../../../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../../../transformers/getProduct";
 import {Product} from "../../../../../../models/models";
 import {scrollToTop} from "../../../../../../utils/scroll-to-top";
@@ -29,7 +29,7 @@ export default function Page({params}: any) {
             // only if new image uploaded which is when the value is an object
             // representing the file input
             if ( !(await validateImage(dispatch, medusa, values)) ) return
-            const event = await updateEvent({productId: params.productId, product: multiplyAmountsBy100(values)}).unwrap()
+            const event = await updateEvent({productId: params.productId, product: multiplyAmountsBy100AndConvertNumbers(values)}).unwrap()
             setInitialValues(productToInitialValues(event))
             dispatch(addSuccess("Event updated"))
             scrollToTop()
@@ -61,6 +61,7 @@ export default function Page({params}: any) {
             availableAt: product.availableAt ? new Date(product.availableAt) : undefined,
             externalOrderUrl: product.externalOrderUrl,
             shows: product.variants.map(v => { return {
+                ticketsSoldCount: v.ticketsSoldCount,
                 price: v.prices[0].amount/100,
                 lowInventoryWarningThreshold: v.lowInventoryWarningThreshold ? v.lowInventoryWarningThreshold : 10,
                 prices: v.prices,
@@ -70,7 +71,7 @@ export default function Page({params}: any) {
                 variantId: v.id,
                 startAt: v.startAt ? new Date(v.startAt) : undefined,
                 endAt: v.endAt ? new Date(v.endAt) : undefined,
-                inventoryQuantity: v.inventory_quantity,
+                originalInventoryQuantity: v.inventory_quantity + v.ticketsSoldCount,
                 seatingChartId: v.seatingChart ? v.seatingChart.id : undefined,
                 participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),
                 headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant)
