@@ -17,6 +17,7 @@ import TicketListUngrouped from "../../../../../../components/ticket-list-ungrou
 import {EventTabs} from "../../../../../../components/event-tabs";
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import {PageNameNew} from "../../../../../../components/page-name-new";
+import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
 
 function getTotalTicketsSold(tickets: Ticket[]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -40,6 +41,7 @@ export default function Page({params}: any) {
     const [getTicketsForVariant] = useLazyGetTicketsForVariantQuery()
     const [tickets, setTickets] = useState<any>()
     const [showUngrouped, setShowUngrouped] = useState(false)
+    const [sortByName, setSortByName] = useState(false)
     const {data: product} = useGetProductQuery(params.productId)
 
     useEffect(() => {
@@ -79,7 +81,10 @@ export default function Page({params}: any) {
         {tickets && tickets.length !== 0 && <div>
             <div className={"flex gap-x-4 items-center"}>
                 <div>
-                    Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
+                    Show Ungrouped <input disabled={sortByName} checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
+                </div>
+                <div>
+                    Order by Name <input checked={sortByName} type="checkbox" className="toggle" onClick={() => setSortByName(!sortByName)} />
                 </div>
                 <div className={"flex just justify-end pr-2"}>
                     {variant && <button className={"btn btn-sm btn-primary"} onClick={() => window.print()}>Print</button>}
@@ -96,7 +101,28 @@ export default function Page({params}: any) {
                 </dl>
             </div>
 
-            <TableWrapper skipPadding={true}>
+            {sortByName && <TableWrapper skipPadding={true}>
+                <thead className="bg-gray-200">
+                <tr>
+                    <th className={"text-left p-1 text-xs"}>Ticket</th>
+                    <th className={"text-left p-1 text-xs"}>Order</th>
+                    <th className={"text-left p-1 text-xs"}>Customer</th>
+                </tr>
+                </thead>
+                <tbody>{tickets.flatMap( (t: any) => t[1]).sort( (a: Ticket, b: Ticket) => {
+                    if (a.order.customer.last_name && b.order.customer.last_name) {
+                        return a.order.customer.last_name.localeCompare(b.order.customer.last_name)
+                    } else {
+                        return a.order.email.localeCompare(b.order.email)
+                    }
+                } ).map( (t: Ticket, i: number) => <tr key={i}>
+                    <td className={"text-left p-1 text-xs"}>{t.id.substr(-4)}</td>
+                    <td className={"text-left p-1 text-xs"}>{t.order.display_id}</td>
+                    <td className={"text-left p-1 text-xs"}><CustomerBasicInfo customer={t.order.customer}/></td>
+                        </tr>)
+                }</tbody>
+            </TableWrapper> }
+            {!sortByName && <TableWrapper skipPadding={true}>
                 {showUngrouped ?         <thead className="bg-gray-200">
                 <tr>
                     <th className={"text-left p-1 text-xs"}>Ticket</th>
@@ -131,7 +157,7 @@ export default function Page({params}: any) {
                             {showUngrouped ? <TicketListUngrouped items={t[1]}/> : <TicketListGrouped items={t[1]}/>}
                 </React.Fragment>))}
                 </tbody>
-            </TableWrapper>
+            </TableWrapper>}
 
         </div>}
 
