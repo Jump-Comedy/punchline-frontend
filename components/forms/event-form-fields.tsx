@@ -174,12 +174,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <div className={"text-xs text-gray-500 mb-3"}>What is this?</div>
                         </div>
                     </div>
-                    {account?.tradableBitsAccountId && <div className={"w-64"}><SelectInput defaultValue={true} label="Allow scratch-and-win promo codes"
-                                     name="eligibleForContestGiveaway"
-                                     optionDisplayField={"name"}
-                                     optionValueField="id"
-                                     options={ [ {id: true, name: 'Allow'}, {id: false, name: `Don't allow`}] }/></div>
-                   }
                     <SelectInput label={"Status"} name={"status"} options={["published", "draft"]}/>
 
                     {productCategories && productCategories.length > 1 &&
@@ -222,7 +216,17 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <CheckboxInput defaultChecked={props.values.isTaxable} label={"Is Taxable?"} name={`isTaxable`} />
 
 
+                            {account?.tradableBitsAccountId && <div className={"w-64"}><SelectInput defaultValue={true} label="Allow scratch-and-win promo codes"
+                                                                                                    name="eligibleForContestGiveaway"
+                                                                                                    optionDisplayField={"name"}
+                                                                                                    optionValueField="id"
+                                                                                                    options={ [ {id: true, name: 'Allow'}, {id: false, name: `Don't allow`}] }/></div>
+                            }
+
+
                         </div>
+
+
 
 
                         }
