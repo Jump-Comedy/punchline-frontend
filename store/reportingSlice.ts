@@ -34,12 +34,21 @@ export const reportingSlice = createApi({
             }),
             transformResponse: (response: { data: any} ) => (response.data),
         }),
+        getSubscriberCount: builder.mutation<any, any>({
+            query: (payload) => ({
+                url: `/analytics/subscribers/count`,
+                method: "POST",
+                body: payload,
+            }),
+            transformResponse: (response: { data: any} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetSubscriberCountMutation,
     useGetTicketsSoldCountMutation,
     useGetOrderCountMutation,
     useGetRevenueAnalyticsMutation

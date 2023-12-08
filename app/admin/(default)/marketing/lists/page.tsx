@@ -24,6 +24,7 @@ import TableLink from "../../../../../components/tables/table-link";
 import useMailingLists from "../../../../../hooks/mailing-lists";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 import downloadFile from "../../../../../utils/download-file";
+import SubscriberCharts from "../../../../../components/subscriber-charts";
 
 const listUrl = (slug: string) => {
     return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
@@ -75,6 +76,7 @@ export default function Page() {
         </TableWrapper>}
         <EmptyListState list={mailingLists} message={"No mailing lists found."}/>
 
+        <SubscriberCharts/>
 
         <Formik initialValues={ {accountId: '', name: ''} } onSubmit={async (values) => {
             try {
