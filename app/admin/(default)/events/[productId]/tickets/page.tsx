@@ -18,6 +18,7 @@ import {EventTabs} from "../../../../../../components/event-tabs";
 import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import {PageNameNew} from "../../../../../../components/page-name-new";
 import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
+import {group} from "group-items";
 
 function getTotalTicketsSold(tickets: Ticket[]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -81,7 +82,7 @@ export default function Page({params}: any) {
         {tickets && tickets.length !== 0 && <div>
             <div className={"flex gap-x-4 items-center"}>
                 <div>
-                    Show Ungrouped <input disabled={sortByName} checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
+                    Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
                 </div>
                 <div>
                     Order by Name <input checked={sortByName} type="checkbox" className="toggle" onClick={() => setSortByName(!sortByName)} />
@@ -101,7 +102,7 @@ export default function Page({params}: any) {
                 </dl>
             </div>
 
-            {sortByName && <TableWrapper skipPadding={true}>
+            { (sortByName && showUngrouped) && <TableWrapper skipPadding={true}>
                 <thead className="bg-gray-200">
                 <tr>
                     <th className={"text-left p-1 text-xs"}>Ticket</th>
@@ -122,6 +123,30 @@ export default function Page({params}: any) {
                         </tr>)
                 }</tbody>
             </TableWrapper> }
+
+            { (sortByName && !showUngrouped) && <TableWrapper skipPadding={true}>
+                <thead className="bg-gray-200">
+                <tr>
+                    <th className={"text-left p-1 text-xs"}># Tickets</th>
+                    <th className={"text-left p-1 text-xs"}>Order</th>
+                    <th className={"text-left p-1 text-xs"}>Customer</th>
+                </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 bg-white">{group(tickets.flatMap( (t: any) => t[1]).sort( (a: Ticket, b: Ticket) => {
+                    if (a.order.customer.last_name && b.order.customer.last_name) {
+                        return a.order.customer.last_name.localeCompare(b.order.customer.last_name)
+                    } else {
+                        return a.order.email.localeCompare(b.order.email)
+                    }
+                } )).by( (t: Ticket) => t.order.id).asArrays().map( (t: Ticket[], i: number) => <tr key={i}>
+                    <td className={"text-left p-1 text-xs"}>{t.length}</td>
+                    <td className={"text-left p-1 text-xs"}>{t[0].order.display_id}</td>
+                    <td className={"text-left p-1 text-xs"}><CustomerBasicInfo customer={t[0].order.customer}/></td>
+                </tr>)
+                }</tbody>
+            </TableWrapper> }
+
+
             {!sortByName && <TableWrapper skipPadding={true}>
                 {showUngrouped ?         <thead className="bg-gray-200">
                 <tr>
