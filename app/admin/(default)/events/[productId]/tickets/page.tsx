@@ -87,27 +87,25 @@ export default function Page({params}: any) {
                          options={product?.variants}/></Formik>
             </div>
         </div>}
-        {tickets && tickets.length !== 0 && <div>
-            <div className={"flex gap-x-4 items-center"}>
+        {tickets && tickets.length !== 0 && <div className={"flex flex-col gap-y-4"}>
+            <div className={"flex flex-col gap-y-4 sm:flex-row sm:gap-y-0 justify-between items-center max-w-lg"}>
                 <div>
-                    Show Ungrouped <input checked={showUngrouped} type="checkbox" className="toggle" onClick={() => setShowUngrouped(!showUngrouped)} />
-                </div>
-                <div>
-                    Order by Name <input checked={sortByName} type="checkbox" className="toggle" onClick={() => setSortByName(!sortByName)} />
-                </div>
-                <div className={"flex just justify-end pr-2"}>
-                    {variant && <button className={"btn btn-sm btn-primary"} onClick={() => window.print()}>Print</button>}
-                </div>
-
-            </div>
-
-            <div>
-                <dl className="my-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+                    <dl>
                         <div  className="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6">
                             <dt className="text-sm font-medium text-gray-500 truncate">Total Tickets Sold</dt>
                             <dd className="mt-1 text-3xl font-semibold text-gray-900">{getTotalTicketsSold(tickets)}</dd>
                         </div>
-                </dl>
+                    </dl>
+                </div>
+                <div className={"flex flex-col gap-4"}>
+                    <div>
+                        <input checked={showUngrouped} type="checkbox" className="checkbox" onClick={() => setShowUngrouped(!showUngrouped)} /> Show Ungrouped
+                    </div>
+                    <div>
+                        <input checked={sortByName} type="checkbox" className="checkbox" onClick={() => setSortByName(!sortByName)} /> Order by Name
+                    </div>
+                </div>
+                <div>{variant && <button className={"btn btn-sm btn-primary"} onClick={() => window.print()}>Print</button>}</div>
             </div>
 
             { (sortByName && showUngrouped) && <TableWrapper skipPadding={true}>
