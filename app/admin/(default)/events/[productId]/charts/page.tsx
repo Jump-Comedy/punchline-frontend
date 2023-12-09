@@ -5,7 +5,7 @@ import * as React from "react";
 import {useState} from "react";
 import {useGetProductQuery} from "../../../../../../store/apiSlice";
 import BarChart from "../../../../../../components/charts/bar-chart";
-import ReportSelectionOptions from "../../../../../../components/date-range-picker";
+import ReportSelectionOptions from "../../../../../../components/report-selection-options";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../store/account-slice";
 import {
