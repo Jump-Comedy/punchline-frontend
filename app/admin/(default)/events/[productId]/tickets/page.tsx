@@ -98,12 +98,12 @@ export default function Page({params}: any) {
                     </dl>
                 </div>
                 <div className={"flex flex-col gap-4"}>
-                    <div>
+                    <label className={"hover:cursor-pointer"}>
                         <input checked={showUngrouped} type="checkbox" className="checkbox" onClick={() => setShowUngrouped(!showUngrouped)} /> Show Ungrouped
-                    </div>
-                    <div>
+                    </label>
+                    <label className={"hover:cursor-pointer"}>
                         <input checked={sortByName} type="checkbox" className="checkbox" onClick={() => setSortByName(!sortByName)} /> Order by Name
-                    </div>
+                    </label>
                 </div>
                 <div>{variant && <button className={"btn btn-sm btn-primary"} onClick={() => window.print()}>Print</button>}</div>
             </div>
