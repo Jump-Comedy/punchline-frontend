@@ -20,7 +20,7 @@ import {PageNameNew} from "../../../../../../components/page-name-new";
 import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
 import {group} from "group-items";
 
-function getTotalTicketsSold(tickets: Ticket[]) {
+function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
 }
 
@@ -36,11 +36,19 @@ function getSummaryInfo(obj: any) {
     }
 }
 
+function sortByTicketCustomer(a: Ticket, b: Ticket) {
+    if (a.order.customer.last_name && b.order.customer.last_name) {
+        return a.order.customer.last_name.localeCompare(b.order.customer.last_name)
+    } else {
+        return a.order.email.localeCompare(b.order.email)
+    }
+}
+
 export default function Page({params}: any) {
     const [getProductVariant] = useLazyGetProductVariantQuery()
     const [variant, setVariant] = useState<ProductVariant>()
     const [getTicketsForVariant] = useLazyGetTicketsForVariantQuery()
-    const [tickets, setTickets] = useState<any>()
+    const [tickets, setTickets] = useState<[string, Ticket[]][]>()
     const [showUngrouped, setShowUngrouped] = useState(false)
     const [sortByName, setSortByName] = useState(false)
     const {data: product} = useGetProductQuery(params.productId)
@@ -110,14 +118,8 @@ export default function Page({params}: any) {
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                 </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200 bg-white">{tickets.flatMap( (t: any) => t[1]).sort( (a: Ticket, b: Ticket) => {
-                    if (a.order.customer.last_name && b.order.customer.last_name) {
-                        return a.order.customer.last_name.localeCompare(b.order.customer.last_name)
-                    } else {
-                        return a.order.email.localeCompare(b.order.email)
-                    }
-                } ).map( (t: Ticket, i: number) => <tr key={i}>
-                    <td className={"text-left p-1 text-xs"}>{t.id.substr(-4)}</td>
+                <tbody className="divide-y divide-gray-200 bg-white">{tickets.flatMap( (t: any) => t[1]).sort( sortByTicketCustomer ).map( (t: Ticket, i: number) => <tr key={i}>
+                    <td className={"text-left p-1 text-xs"}>{t.id.slice(-4)}</td>
                     <td className={"text-left p-1 text-xs"}>{t.order.display_id}</td>
                     <td className={"text-left p-1 text-xs"}><CustomerBasicInfo customer={t.order.customer}/></td>
                         </tr>)
@@ -132,13 +134,7 @@ export default function Page({params}: any) {
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                 </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200 bg-white">{group(tickets.flatMap( (t: any) => t[1]).sort( (a: Ticket, b: Ticket) => {
-                    if (a.order.customer.last_name && b.order.customer.last_name) {
-                        return a.order.customer.last_name.localeCompare(b.order.customer.last_name)
-                    } else {
-                        return a.order.email.localeCompare(b.order.email)
-                    }
-                } )).by( (t: Ticket) => t.order.id).asArrays().map( (t: Ticket[], i: number) => <tr key={i}>
+                <tbody className="divide-y divide-gray-200 bg-white">{group(tickets.flatMap( (t: any) => t[1]).sort(sortByTicketCustomer)).by( (t: Ticket) => t.order.id).asArrays().map( (t: Ticket[], i: number) => <tr key={i}>
                     <td className={"text-left p-1 text-xs"}>{t.length}</td>
                     <td className={"text-left p-1 text-xs"}>{t[0].order.display_id}</td>
                     <td className={"text-left p-1 text-xs"}><CustomerBasicInfo customer={t[0].order.customer}/></td>
