@@ -42,12 +42,17 @@ export const reportingSlice = createApi({
             }),
             transformResponse: (response: { data: any} ) => (response.data),
         }),
+        getSubscriptionCities: builder.query<string[], string>({
+            query: (accountId) => `/subscriptions/${accountId}/cities`,
+            transformResponse: (response: { data: string[] }) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetSubscriptionCitiesQuery,
     useGetSubscriberCountMutation,
     useGetTicketsSoldCountMutation,
     useGetOrderCountMutation,

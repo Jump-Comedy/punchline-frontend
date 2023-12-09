@@ -11,7 +11,7 @@ export type ReportSelectionResults = {
     endAt: Date
     timePeriod: ReportingTimeIntervalValues
 }
-export default function ReportSelectionOptions({onChange}: {onChange: (values: ReportSelectionResults) => void}) {
+export default function ReportSelectionOptions({onChange, children}: {onChange: (values: ReportSelectionResults) => void, children?: React.ReactNode}) {
 
     const initialValues: ReportSelectionResults = {
         startAt: dayjs().subtract(1, "month").toDate(),
@@ -28,6 +28,7 @@ export default function ReportSelectionOptions({onChange}: {onChange: (values: R
         <div className={"w-64 bg-gray-100 p-4 rounded"}>
         <Formik initialValues={ initialValues } onSubmit={ (values) => {
             onChange({
+                ...values,
                 startAt: startDate as Date,
                 endAt: endDate as Date,
                 timePeriod: values.timePeriod
@@ -52,6 +53,7 @@ export default function ReportSelectionOptions({onChange}: {onChange: (values: R
                              optionValueField={"id"}
                              optionDisplayField={"name"}/>
             </div>
+            {children !== undefined && children}
             <div>
                 <button type={"submit"} className={"btn w-full btn-ghost btn-xs btn-outline"}>Apply</button>
             </div>
