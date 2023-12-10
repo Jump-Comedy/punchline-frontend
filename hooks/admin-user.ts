@@ -38,13 +38,18 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
 
     useEffect(() => {
         const load = async () => {
-            const { data, isError } = await getAdminUser()
-            if (!isError && isAdminUser(data)) {
-                dispatch(setAdmin(data))
-                setLoggedInFields(data)
-            } else if (redirectIfLoggedOut) {
+            try {
+                const result = await getAdminUser().unwrap()
+                if (isAdminUser(result)) {
+                    dispatch(setAdmin(result))
+                    setLoggedInFields(result)
+                } else if (redirectIfLoggedOut) {
+                    router.push("/admin/not-logged-in")
+                }
+            } catch (e: any) {
                 router.push("/admin/not-logged-in")
             }
+
         }
         if (!adminUser) {
             load()
