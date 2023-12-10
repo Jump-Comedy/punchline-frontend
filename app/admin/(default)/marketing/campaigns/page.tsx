@@ -2,13 +2,11 @@
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {useLazyGetCampaignsQuery} from "../../../../../store/apiSlice";
-import {formatDate, formatDateStored} from "../../../../../utils/date";
+import {formatDate} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableLink from "../../../../../components/tables/table-link";
-import {Message} from "../../../../../components/message";
 import Link from "next/link";
-import useMailingLists from "../../../../../hooks/mailing-lists";
 import * as React from "react";
 import {useCallback, useEffect, useState} from "react";
 import {Campaign, CampaignStatus} from "../../../../../models/models";
@@ -24,7 +22,6 @@ function coerceNullToZero(value: number) {
 }
 export default function Page() {
     const account = useSelector(selectAccount)
-    const {mailingLists} = useMailingLists()
     const [getCampaigns] = useLazyGetCampaignsQuery()
     const [status, setStatus] = useState<CampaignStatus>()
     const [campaigns, setCampaigns] = useState<Campaign[]>()
@@ -50,7 +47,7 @@ export default function Page() {
     return <>
         <MarketingTabs activeId={"campaigns"}/>
         <PageNameNew title={"Campaigns"}>
-            { (mailingLists && mailingLists.length !== 0) && <Link className={"btn btn-primary"} href={"/admin/marketing/campaigns/select-design"}>Create Campaign</Link>}
+            <Link className={"btn btn-primary"} href={"/admin/marketing/campaigns/select-design"}>Create Campaign</Link>
         </PageNameNew>
         <div className="join flex place-content-end">
             <button onClick={() => setStatus(undefined)} className={`btn btn-sm join-item ${!status && 'btn-accent'}`}>All</button>
@@ -96,7 +93,5 @@ export default function Page() {
         pageRangeDisplayed={5}
         pageCount={pageCount}
         /></> : <EmptyListState list={campaigns} message={"No campaigns found."}/>}
-
-        {mailingLists && mailingLists.length === 0 && <Message message={<div>You don&apos;t have any lists to create campaigns for. <Link className={"underline font-semibold"} href={"/admin/marketing/lists"}>Create a list to get started.</Link></div>} title={"No Lists Exist"} type={"warning"}/>}
     </>
 }

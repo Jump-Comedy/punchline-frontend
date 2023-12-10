@@ -1244,12 +1244,17 @@ export const apiSlice = createApi({
             query: (mailingListId) => ( {url: `/admin/mailing-lists/${mailingListId}/unsubscribe-metrics`}),
             transformResponse: (response: {data: UnsubscribeStats}) => response.data,
         }),
+        getDefaultMailingListForAccount: builder.query<MailingList, string>({
+            query: (accountId) => `/admin/accounts/${accountId}/default-mailing-list`,
+            transformResponse: (response: { data: MailingList }) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetDefaultMailingListForAccountQuery,
     useLazyDownloadSurveyResultsQuery,
     useGetSurveyQuery,
     useLazyGetSurveysQuery,
