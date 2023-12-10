@@ -11,7 +11,8 @@ import {SelectInput} from "./forms/select-input";
 export default function SubscriberCharts() {
     const account = useSelector(selectAccount)
     const [getSubscriberCount] = useGetSubscriberCountMutation()
-    const [subscriberData, setSubscriberData] = useState([])
+    const [subscriberCount, setSubscriberCount] = useState<any[]>([])
+    const [subscriberCumulativeSum, setSubscriberCumulativeSum] = useState<any[]>([])
     const cities = useSubscriptionCities()
 
     if (!account) return <div>Loading...</div>
@@ -20,11 +21,20 @@ export default function SubscriberCharts() {
         <>
             <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
                 <div className={"w-full flex flex-col"}>
-                    <BarChart title={"Subscriber Data"} data={subscriberData}/>
+                    <BarChart title={"New Subscribers by Time Period"} data={subscriberCount}/>
+                    <BarChart title={"Overall Subscriber Growth"} data={subscriberCumulativeSum}/>
                 </div>
                 <div>
                     <ReportSelectionOptions onChange={async (values) => {
-                        setSubscriberData(await getSubscriberCount({...values, accountId: account.id}).unwrap())
+                        const data: {value: number, label: string}[] = await getSubscriberCount({...values, accountId: account.id}).unwrap();
+                        setSubscriberCount(data)
+                        const cummulativeSumFunc = (sum => (value: number) => sum += value)(0);
+                        const dataValues = data.map(d => d.value)
+                        const cumulativeSum = dataValues.map(cummulativeSumFunc)
+                        const withCumulativeSum: any[] = data.map( (v, i) => {
+                            return {label: v.label, value: cumulativeSum[i]}
+                        })
+                        setSubscriberCumulativeSum(withCumulativeSum)
                     }}>
                         <div>
                             <SelectInput name={"city"} options={cities} defaultDisplay={"Filter by City"}/>
