@@ -26,7 +26,7 @@ export default function Places({defaultValue, onChange, name}: {defaultValue?: {
                 value,
                 onChange: setMyValue,
                 classNames: {
-                    input: () => "input",
+                    input: () => "w-full text-base sm:text-sm",
                 }
             }}
             autocompletionRequest={{
