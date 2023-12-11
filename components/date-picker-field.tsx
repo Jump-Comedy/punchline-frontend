@@ -10,8 +10,8 @@ type DatePickerFieldProps = {
 }
 export default function DatePickerField(props: DatePickerFieldProps) {
 
-    return <label className="form-control">
-        <div className={"label"}><span className={"label-text"}>{props.label}</span></div>
+    return <div className="form-control w-full max-w-xs">
+        <div className={"text-sm mb-1"}>{props.label}</div>
         <DatePicker selected={props.selected} showTimeSelect autoComplete='off'
                     dateFormat={'MMM d, yyyy h:mm a'}
                     name={props.name}
@@ -19,5 +19,5 @@ export default function DatePickerField(props: DatePickerFieldProps) {
                         props.formProps.setFieldValue(props.name, date)
                     }}
         />
-    </label>
+    </div>
 }
