@@ -162,7 +162,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         <Form>
             <ToastContainer/>
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
-                <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
+                <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-4 max-w-lg">
 
                     <div className={"flex gap-x-4 items-end"}>
                     <SelectInput label="How do you want to get paid?"
@@ -184,8 +184,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             } label={pc.name} name={`productCategoryId`} value={pc.id}/>)}
                         </div>
                     }
-                    <div>
-                        <div className={"block text-sm font-medium text-gray-700"}>Venue</div>
+                    <div className={"form-control"}>
+                        <div className={"label"}><span className={"label-text"}>Venue</span></div>
                         <Places name={"providerPlaceId"} defaultValue={ {
                             label: initialValues.venue ? initialValues.venue.name : '',
                             value: initialValues.venue ? initialValues.venue.id : ''}
@@ -202,10 +202,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     <div className={"flex flex-col gap-y-2"}>
                         <button type={"button"} onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}>{showAdvancedOptions ? 'Hide' : 'Show'} Advanced Options</button>
                         { showAdvancedOptions &&
-                        <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}><div className="form-control w-full max-w-lg">
-                            <div className={"text-sm mb-1 font-semibold"}>Make this event available on the web at (leave blank if selling immediately)</div>
+                        <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}><div className="form-control">
+                            <div className={"label"}><span className={"label-text"}>Make this event available on the web at (leave blank if selling immediately)</span></div>
                             <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
                                         dateFormat={'MMM d, yyyy h:mm a'}
+                                        className={"input input-bordered"}
                                         name={`availableAt`}
                                         onChange={(date: any) => {
                                             props.setFieldValue(`availableAt`, date)
@@ -245,54 +246,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
                 <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md  overflow-hidden"}>
-                    <a id={`show-${i}`}><h2 className={"text-2xl p-2 bg-accent text-center"}>Show {i + 1}</h2></a>
-                    <div key={i} className={"p-6 flex flex-col gap-y-3"}>
-                        <div className="mb-3 flex flex-col gap-y-6">
-                            <div className={"flex gap-x-2 items-end"}>
-                                <div className="flex flex-col w-full max-w-xs">
-                                    <div className={"text-sm mb-1"}>Showtime</div>
-                                    <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
-                                                dateFormat={'MMM d, yyyy h:mm a'}
-                                                name={`shows[${i}].startDateTime`}
-                                                onChange={(date: any) => dateTimeChanged(date, props, i)}
-                                              />
-                                </div>
-                                <div>
-                                    {show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize Prices</Link> : <div className={"text-xs"}>Save to see more options</div>}
-                                </div>
-                            </div>
-                        </div>
-
-                        <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
-                                          />
-                                <TextInput label="Price" name={`shows[${i}].price`} type="text"
-                                />
-                        <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
-                        <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text"
-                        />
-                        {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
-                            <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
-                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
-                        </div>}
-                        <div className={"mb-3"}>
-                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Headliner (optional)</div>
-                            <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
-                                setNewParticipantType("headliner")
-                                setShowNewParticipantModal(true)
-                                setNewParticipantShowIndex(i)
-                                props.values.participantName = e
-                            }} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
-                        </div>
-                        <div className={"mb-3"}>
-                            <div className={"text-sm font-medium text-gray-700 mb-1"}>Comics (optional)</div>
-                            <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
-                                setNewParticipantType("comic")
-                                setShowNewParticipantModal(true)
-                                setNewParticipantShowIndex(i)
-                                props.values.participantName = e
-                            }}  onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
-                        </div>
-                        <a className="align-middle inline-block" href="#" onClick={(e) => {
+                    <div className={"grid grid-cols-3 gap-x-2 grow text-2xl p-2 bg-accent text-center items-center justify-between"}>
+                        <div></div>
+                        <a id={`show-${i}`}><h2>Show {i + 1}</h2></a>
+                        <a className="justify-self-end align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
                             props.values.shows.splice(i, 1);
                             setRender(r => r+1)
@@ -300,6 +257,52 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         }}>
                             <TrashIcon className="h-5 w-5" aria-hidden="true"/>
                         </a>
+                    </div>
+                    <div key={i} className={"p-6 flex flex-col gap-y-3"}>
+                            <div className="form-control">
+                                <div className={"label"}><span className={"label-text"}>Showtime</span></div>
+                                <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
+                                            dateFormat={'MMM d, yyyy h:mm a'}
+                                            name={`shows[${i}].startDateTime`}
+                                            className={'input input-bordered'}
+                                            onChange={(date: any) => dateTimeChanged(date, props, i)}
+                                          />
+                            </div>
+
+                        <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
+                                          />
+                        <div className={"flex gap-x-2 items-end"}>
+                                <TextInput label="Price" name={`shows[${i}].price`} type="text" />
+                            <div>
+
+                                <div className={"mb-4"}>{show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize Prices</Link> : <div className={"text-xs"}>Save to see more options</div>}</div>
+
+                            </div>
+                        </div>
+                        <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount ?? 0} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
+                        <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text" />
+                        {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
+                            <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
+                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
+                        </div>}
+                        <div className={"form-control"}>
+                            <div className={"label"}><span className={"label-text"}>Headliner (optional)</span></div>
+                            <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
+                                setNewParticipantType("headliner")
+                                setShowNewParticipantModal(true)
+                                setNewParticipantShowIndex(i)
+                                props.values.participantName = e
+                            }} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
+                        </div>
+                        <div className={"form-control"}>
+                            <div className={"label"}><span className={"label-text"}>Comics (optional)</span></div>
+                            <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
+                                setNewParticipantType("comic")
+                                setShowNewParticipantModal(true)
+                                setNewParticipantShowIndex(i)
+                                props.values.participantName = e
+                            }}  onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
+                        </div>
                     </div>
                 </div>
             ))}</div>
