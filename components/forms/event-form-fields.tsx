@@ -281,7 +281,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                           />
                             </div>
 
-                        <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
+                            <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
                                           />
                         <div className={"flex gap-x-2 items-end"}>
                                 <TextInput label="Price" name={`shows[${i}].price`} type="text" />
@@ -291,8 +291,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                             </div>
                         </div>
-                        <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount ?? 0} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
-                        <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text" />
+                        <div className="flex gap-x-2">
+                            <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount ?? 0} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
+                            <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text" />
+                        </div>
                         {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
                             {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
