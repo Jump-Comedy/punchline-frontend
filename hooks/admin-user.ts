@@ -99,6 +99,7 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         loggedIn: adminUser !== undefined,
         apiToken: adminUser?.api_token,
         email: adminUser?.email,
+        id: adminUser?.id,
         picture,
         hasRole,
         hasPrivilege,

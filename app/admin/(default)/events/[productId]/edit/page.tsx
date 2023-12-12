@@ -60,6 +60,7 @@ export default function Page({params}: any) {
             eligibleForContestGiveaway: product.eligibleForContestGiveaway,
             availableAt: product.availableAt ? new Date(product.availableAt) : undefined,
             externalOrderUrl: product.externalOrderUrl,
+            createdByUserId: product.createdBy.id,
             shows: product.variants.map(v => { return {
                 ticketsSoldCount: v.ticketsSoldCount,
                 price: v.prices[0].amount/100,

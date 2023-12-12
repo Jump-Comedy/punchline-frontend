@@ -94,6 +94,7 @@ export type Product = MedusaProduct & {
     passEndsAt: Date
     isPass: boolean
     isTaxable: boolean
+    createdBy: User
 
 }
 export type VariantParticipant = {

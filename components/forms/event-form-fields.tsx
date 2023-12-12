@@ -25,6 +25,8 @@ import EventPreviewLinks from "../event-preview-links";
 import CurrencyField from "./currency-field";
 import Link from "next/link";
 import {CheckboxInput} from "./checkbox-input";
+import {useAccount} from "../../hooks/account";
+import {useAdminUser} from "../../hooks/admin-user";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -49,6 +51,7 @@ export type Show = {
 }
 export type EventValues = {
     id?: string
+    createdByUserId?: string
     currencyCode: string
     providerPlaceId?: string; // outgoing
     title: string;
@@ -87,7 +90,8 @@ export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): Even
 }
 
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
-    const account = useSelector(selectAccount)
+    const account = useAccount()
+    const adminUser = useAdminUser()
     const productCategories = useProductCategories()
     const [getParticipants] = useLazyGetParticipantsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
@@ -149,6 +153,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     }
 
     useEffect(() => {
+        if (!adminUser) return
+        if (!initialValues.createdByUserId) {
+            initialValues.createdByUserId = adminUser.id
+        }
+    }, [adminUser])
+
+    useEffect(() => {
         if (initialValues.externalOrderUrl || initialValues.availableAt) {
             setShowAdvancedOptions(true)
         }
@@ -157,7 +168,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const hasAdvancedOptions = (values: EventValues): boolean => {
         return !!values.externalOrderUrl || !!values.availableAt
     }
-    if (!account || !productCategories) return <div>Loading...</div>
+    if (!adminUser || !account || !productCategories) return <div>Loading...</div>
     return <><Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
             <ToastContainer/>
@@ -213,6 +224,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                         }}
                             />
                         </div>
+                            <SelectInput label={"Created By"} name={"createdByUserId"} optionValueField={'id'} optionDisplayField={'email'} options={account.users}/>
                             <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
                             <CheckboxInput defaultChecked={props.values.isTaxable} label={"Is Taxable?"} name={`isTaxable`} />
 
