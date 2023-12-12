@@ -40,9 +40,9 @@ export default function CategoryFormFields({initialValues, onSubmit, onClose, su
                 {mode == FormModes.CREATE && accounts && accounts.length > 1 && <SelectInput label={"Account"} name={"accountId"} options={accounts} defaultDisplay={'Select Account'} defaultDisplayValue={''} optionDisplayField={"name"} optionValueField={"id"}/>}
             </div>
             <div className="modal-action">
-                <Button type="submit">
+                <button type="submit" className={"btn btn-primary"}>
                     {submitButtonText}
-                </Button>
+                </button>
                 <button
                     onClick={onClose}
                     type="button"

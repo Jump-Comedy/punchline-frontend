@@ -2,7 +2,6 @@
 import {useGetPaymentAccountsQuery} from "../../../../store/apiSlice";
 import {useEffect, useState} from "react";
 import {ProductCategory} from "../../../../models/models";
-import TableActionHeader from "../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import EmptyListState from "../../../../components/empty-list-state";
@@ -13,6 +12,7 @@ import Link from "next/link";
 import EditCategory from "../../../../components/edit-category";
 import TableLink from "../../../../components/tables/table-link";
 import {formatDate} from "../../../../utils/date";
+import {PageNameNew} from "../../../../components/page-name-new";
 
 export default function Page() {
     const {data: user, refetch: paymentAccountsRefetch} = useGetPaymentAccountsQuery()
@@ -29,8 +29,13 @@ export default function Page() {
     }, [user])
     if (!categories) return <div>Loading...</div>
     return <>
-        <TableActionHeader linkText={"Add Category"} onClick={() => setShowCreateCategoryModal(true)} title={"Categories"} description={"Categories are groups of events. " +
-            "They have a dedicated page which is customizable. You can add events to categories from the event detail page."}/>
+        <PageNameNew title={"Categories"}>
+            <button className={"btn btn-primary"} onClick={() => setShowCreateCategoryModal(true)}>Add Category</button>
+        </PageNameNew>
+        <p>
+            Categories are sets of shows which have a dedicated page with a customizable URL.
+            You can add events to categories from the event detail page.
+        </p>
         {categories.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>Name</TableColumn>
