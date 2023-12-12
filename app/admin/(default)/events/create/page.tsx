@@ -12,6 +12,7 @@ import Link from "next/link";
 import {validateImage} from "../../../../../utils/validate-image";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
+import {PageNameNew} from "../../../../../components/page-name-new";
 
 
 export default function Page() {
@@ -67,14 +68,12 @@ export default function Page() {
 
     if (productCategories.length === 0 || !initialValues) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Create Event</title>
-        </Head>
         <div className="text-sm breadcrumbs">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
                 <li>Create Event</li>
             </ul>
         </div>
+        <PageNameNew title={"Create Event"}/>
         <EventFormFields submitButtonText={"Create Event"} initialValues={initialValues} onSubmit={createEvent}/></>
 }
