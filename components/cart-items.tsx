@@ -10,6 +10,7 @@ import {useState} from "react";
 import {useAppDispatch} from "../store/store";
 import {FaCircleNotch} from "react-icons/fa";
 import * as React from "react";
+import {getSelectedSeats} from "../utils/seating";
 
 type CartItemsProps = {
     deleteLineItem?: () => void
@@ -61,6 +62,9 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
                                 </a>
                             </h4>
                             <p className="mt-1 text-sm text-gray-500">{getVariantDisplayTitle(item.variant, false)}</p>
+                            {getSelectedSeats(cart, item.variant_id as string).length !== 0 &&
+                                <span className={"text-sm text-gray-500"}>Seats: {getSelectedSeats(cart, item.variant_id as string).join(", ")}</span>
+                            }
                         </div>
 
                         <div className="ml-4 flex-shrink-0 flow-root">

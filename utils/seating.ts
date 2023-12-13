@@ -31,3 +31,19 @@ export function cartNeedsSeatsSelected(cart: Cart): boolean {
     }
     return seating.variantSeating.some(vs => vs.seatSelectionsRequired !== vs.seatSelections.length)
 }
+
+export function getSelectedSeats(cart: Cart, variantId: string) {
+    if (!cart || !cart.context || !cart.context.seating) {
+        return []
+    }
+    const seating = cart.context.seating as Seating
+    if (!seating.variantSeating) {
+        return []
+    }
+    const variantSeating = seating.variantSeating.find(vs => vs.variantId === variantId && vs.seatSelectionsRequired === vs.seatSelections.length)
+    if (variantSeating) {
+        return variantSeating.seatSelections.map(s => s.seatNumber)
+    } else {
+        return []
+    }
+}
