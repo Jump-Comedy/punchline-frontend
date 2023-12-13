@@ -293,7 +293,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         <div className="flex gap-x-2">
                             <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount ?? 0} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
-                            <TextInput label="Low Inventory Warning At" name={`shows[${i}].lowInventoryWarningThreshold`} type="text" />
+                            <TextInput label="Low stock alert at" name={`shows[${i}].lowInventoryWarningThreshold`} type="text" />
                         </div>
                         {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
