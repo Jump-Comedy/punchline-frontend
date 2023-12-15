@@ -37,7 +37,7 @@ export default function SubscriberCharts() {
                         setSubscriberCumulativeSum(withCumulativeSum)
                     }}>
                         <div>
-                            <SelectInput name={"city"} options={cities} defaultDisplay={"Filter by City"}/>
+                            <SelectInput name={"city"} options={cities} defaultDisplay={"All Cities"}/>
                         </div>
                     </ReportSelectionOptions>
                 </div>
