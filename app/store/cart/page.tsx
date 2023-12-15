@@ -89,7 +89,7 @@ export default function Page() {
         setApplyGiftCardLoadingIndicator(true)
         e.preventDefault()
         if (giftCardCode.trim() !== '') {
-            const result = await dispatch(addGiftCardCode(giftCardCode))
+            const result = await dispatch(addGiftCardCode(giftCardCode.trim()))
             if (!result.payload) {
                 toast.warning("Could not apply gift card", toastOptions);
             } else {
