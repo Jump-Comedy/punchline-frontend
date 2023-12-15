@@ -58,16 +58,16 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
             <div className={"mt-4 max-w-3xl w-full"}>
 
                 <div className={"flex flex-col gap-y-4"}>
-                    <div>
+                    <div className={"flex flex-col gap-y-4"}>
                         <div className={"block text-sm font-medium leading-6 text-gray-900"}>
                             Select Audience
                         </div>
 
-                        <div className={"flex gap-x-2"}>
-                    <RadioInput name={"filterStrategy"} value={"send-to-all"} checked={formProps.values.filterStrategy === 'send-to-all'} label={"Send to All"}/>
-                    <RadioInput name={"filterStrategy"} value={"apply-filters"} checked={formProps.values.filterStrategy === 'apply-filters'} label={"Apply Filters"}/>
-                    <RadioInput name={"filterStrategy"} value={"apply-index"} checked={formProps.values.filterStrategy === 'apply-index'} label={"Subscriber Index"}/>
-                    </div>
+                        <div className={"flex tabs tabs-lifted"} role="tablist">
+                            <div role={"tab"} className={`tab ${formProps.values.filterStrategy === "send-to-all" ? "tab-active" : ""}`}><RadioInput name={"filterStrategy"} value={"send-to-all"} checked={formProps.values.filterStrategy === 'send-to-all'} label={"Send to All"}/></div>
+                            <div role={"tab"} className={`tab ${formProps.values.filterStrategy === "apply-filters" ? "tab-active" : ""}`}><RadioInput name={"filterStrategy"} value={"apply-filters"} checked={formProps.values.filterStrategy === 'apply-filters'} label={"Apply Filters"}/></div>
+                            <div role={"tab"} className={`tab ${formProps.values.filterStrategy === "apply-index" ? "tab-active" : ""}`}><RadioInput name={"filterStrategy"} value={"apply-index"} checked={formProps.values.filterStrategy === 'apply-index'} label={"Subscriber Index"}/></div>
+                        </div>
 
 
                         <div className={"flex gap-x-2"}>
@@ -122,7 +122,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                     )}
                         </div>
 
-                    {formProps.values.filterStrategy === FilterStrategy.APPLY_INDEX && <div className={"flex flex-col"}>
+                    {formProps.values.filterStrategy === FilterStrategy.APPLY_INDEX && <div className={"flex gap-y-4 flex-col"}>
                         <div className={"text-gray-500 text-sm"}>
                             Subscriber Count: {formProps.values.subscriberCount}
                         </div>
