@@ -162,7 +162,7 @@ export default function Page({params}: any) {
                     </div>
                 </div>
                 {!ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4 items-center">
-                    <div className={"w-16"}><TextInput name={`_quantity[${idx}]`}/></div>
+                    <div className={"w-24"}><TextInput name={`_quantity[${idx}]`}/></div>
                     <button className={`btn btn-primary ${claimTicketsLoader ? 'disabled' : ''}`} disabled={claimTicketsLoader} onClick={async () => {
                         props.values.quantity = props.values._quantity[idx] as number
                         props.values.variantId = v.id
