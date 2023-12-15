@@ -75,7 +75,7 @@ export default function Page() {
         setApplyPromoCodeLoadingIndicator(true)
         e.preventDefault()
         if (promoCode.trim() !== '') {
-            const result = await dispatch(addPromoCode(promoCode))
+            const result = await dispatch(addPromoCode(promoCode.trim()))
             if (!result.payload) {
                 toast.warning("Could not apply promo code", toastOptions);
             } else {
