@@ -19,8 +19,8 @@ export default function Page() {
     const [orders, setOrders] = useState<Order[]>()
 
     return <div>
-        <PageName title={"Find Order"}/>
         <OrderTabs activeId={"find-order"}/>
+        <PageName title={"Find Order"}/>
 
         <p className={"mt-2 text-sm text-gray-700"}>
             You can use an Order ID or a customer email to look up an order.
@@ -35,12 +35,12 @@ export default function Page() {
         }
         }>{props =>
             <Form>
-                <div className="mt-10 gap-x-6 gap-y-8 flex items-end">
+                <div className={"flex flex-col gap-4 max-w-xs"}>
                 <TextInput label="Order ID" name="orderDisplayId" type="text" />
                 <TextInput label="Customer Email" name="customerEmail" type="text" />
 
-                <div className="">
-                    <button className="w-32 inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm" type="submit">Find Orders</button>
+                <div>
+                    <button className={"btn btn-primary"} type="submit">Find Orders</button>
                 </div>
 
                 </div>
