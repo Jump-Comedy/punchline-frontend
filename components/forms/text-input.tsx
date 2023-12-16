@@ -5,9 +5,9 @@ export const TextInput = ({label, textarea, ...props}: any) => {
     const [field] = useField(props);
     return <>
         {!textarea && <label className="form-control">
-        <div className="label">
+            {label && <div className="label">
             <span className="label-text">{label}</span>
-        </div>
+        </div>}
         <div>
             <input
                 className={`${props.additionalClassNames ? props.additionalClassNames : ''} w-full input input-bordered`}

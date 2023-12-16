@@ -138,10 +138,8 @@ export default function Page({params}: any) {
 
         {invite.variants.map((v, idx) => <div key={v.id} className={"flex gap-8"}>
 
-            <div className="md:flex md:items-center md:justify-between md:space-x-5">
-                <div className="flex items-start space-x-5">
-                    <div className="flex-shrink-0">
-                        <div className="relative">
+            <div className="flex w-full place-content-between flex-col md:flex-row items-center gap-4">
+                    <div>
                             <Image
                                 className="h-16 w-16 rounded-full"
                                 height={200}
@@ -149,10 +147,8 @@ export default function Page({params}: any) {
                                 src={v.product.thumbnail as string}
                                 alt={v.product.title}
                             />
-                            <span className="absolute inset-0 shadow-inner rounded-full" aria-hidden="true" />
-                        </div>
                     </div>
-                    <div className="pt-1.5">
+                    <div className={"flex flex-col items-center"}>
                         <h1 className="text-xl font-bold text-gray-900">{v.product.title}</h1>
                         <p className="text-sm font-medium text-gray-500">
                             <span className="text-gray-900">
@@ -160,10 +156,9 @@ export default function Page({params}: any) {
                             </span>
                         </p>
                     </div>
-                </div>
-                {!ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4 items-center">
-                    <div className={"w-24"}><TextInput name={`_quantity[${idx}]`}/></div>
-                    <button className={`btn btn-primary ${claimTicketsLoader ? 'disabled' : ''}`} disabled={claimTicketsLoader} onClick={async () => {
+                {!ticketsClaimed && <div className="flex flex-col md:flex-row items-center gap-4">
+                    <div><TextInput name={`_quantity[${idx}]`}/></div>
+                    <div><button className={`btn btn-primary ${claimTicketsLoader ? 'disabled' : ''}`} disabled={claimTicketsLoader} onClick={async () => {
                         props.values.quantity = props.values._quantity[idx] as number
                         props.values.variantId = v.id
                         await onSubmit(props.values)
@@ -173,9 +168,9 @@ export default function Page({params}: any) {
                             {v.seatingChart && !selectedSeats && 'Select Seats'}
                             { ((v.seatingChart && selectedSeats) || (!v.seatingChart)) && 'Claim Tickets '}
                         </>}
-                    </button>
+                    </button></div>
                 </div>}
-                {ticketsClaimed && <div className="mt-6 flex flex-row gap-x-4">Tickets emailed to you!</div>}
+                {ticketsClaimed && <div>Tickets emailed to you!</div>}
             </div>
         </div>)}
             </div></Form>}</Formik>
