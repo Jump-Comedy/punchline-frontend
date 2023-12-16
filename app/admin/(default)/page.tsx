@@ -7,11 +7,11 @@ export default function Page() {
         <div className={"flex flex-col gap-y-2"}>
             <div className={"font-bold"}>Quick Links:</div>
             <div className={"flex flex-col gap-2 max-w-xs"}>
-                <Link className={"btn btn-accent btn-md"} href={"/admin/events/upcoming"}>Manage Events</Link>
-                <Link className={"btn btn-accent btn-md"} href={"/admin/events/create"}>Create Event</Link>
-                <Link className={"btn btn-accent btn-md"} href={"/admin/marketing/campaigns"}>Manage Email
+                <Link className={"btn"} href={"/admin/events/upcoming"}>Manage Events</Link>
+                <Link className={"btn"} href={"/admin/events/create"}>Create Event</Link>
+                <Link className={"btn"} href={"/admin/marketing/campaigns"}>Manage Email
                     Campaigns</Link>
-                <Link className={"btn btn-accent btn-md"} href={"/admin/analytics/orders/find"}>Find Orders</Link>
+                <Link className={"btn"} href={"/admin/analytics/orders/find"}>Find Orders</Link>
             </div>
         </div>
     </>
