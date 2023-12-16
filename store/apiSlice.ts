@@ -921,6 +921,18 @@ export const apiSlice = createApi({
             query: (accountId) => ( {url: `/admin/accounts/${accountId}/seating-charts`}),
             transformResponse: (response: {data: SeatingChart[]}) => response.data,
         }),
+        getSeatingChartTemplates: builder.query<SeatingChart[], void>({
+            query: () => ( {url: `/admin/seating-charts`}),
+            transformResponse: (response: {data: SeatingChart[]}) => response.data,
+        }),
+        createSeatingChartFromTemplate: builder.mutation<SeatingChart, {accountId: string, seatingChartId: string}>({
+            query: (payload) => ({
+                url: `/admin/seating-charts/${payload.seatingChartId}/clone`,
+                method: "POST",
+                body: {accountId: payload.accountId},
+            }),
+            transformResponse: (response: {data: SeatingChart}) => response.data,
+        }),
         createSeatingChart: builder.mutation({
             query: (payload) => ({
                 url: `/admin/seating-charts`,
@@ -1260,6 +1272,8 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCreateSeatingChartFromTemplateMutation,
+    useLazyGetSeatingChartTemplatesQuery,
     useSendCustomerTicketsMutation,
     useLazyGetDefaultMailingListForAccountQuery,
     useLazyDownloadSurveyResultsQuery,

@@ -1,6 +1,5 @@
 "use client"
 import useSeatingCharts from "../../../../hooks/seating-charts";
-import TableActionHeader from "../../../../components/tables/table-action-header";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import {formatDate} from "../../../../utils/date";
@@ -9,13 +8,14 @@ import {useState} from "react";
 import CreateSeatingChart from "../../../../components/create-seating-chart";
 import TableLink from "../../../../components/tables/table-link";
 import {PageNameNew} from "../../../../components/page-name-new";
-import Link from "next/link";
+import {SeatingChartTabs} from "../../../../components/seating-chart-tabs";
 
 export default function Page() {
     const seatingCharts = useSeatingCharts()
     const [openAddModal, setOpenAddModal] = useState(false)
     if (!seatingCharts) return <div>Loading...</div>
     return <>
+        <SeatingChartTabs activeId={"seating-charts"}/>
         <PageNameNew title={"Seating Charts"}>
             <button onClick={() => setOpenAddModal(true)} className={"btn btn-primary btn-sm sm:btn-md"}>Create Seating Chart</button>
         </PageNameNew>
