@@ -6,12 +6,12 @@ import CustomerBasicInfo from "./customer-basic-info";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
 import * as React from "react";
-import {useRef, useState} from "react";
+import {useRef} from "react";
 import TableLink from "./tables/table-link";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 import downloadFile from "../utils/download-file";
-import {usePublicDownloadPdfByOrderIdMutation, useSendCustomerTicketsMutation} from "../store/apiSlice";
-import {FaCircleNotch} from "react-icons/fa";
+import {usePublicDownloadPdfByOrderIdMutation} from "../store/apiSlice";
+import ResendTickets from "./resend-tickets";
 
 type OrderListProps = {
     orders: Partial<Order>[] | undefined
@@ -21,22 +21,12 @@ type OrderListProps = {
 export default function OrderList({orders, hideTotals}: OrderListProps) {
 
     const [downloadPdfByOrderId] = usePublicDownloadPdfByOrderIdMutation()
-    const [sendCustomerTickets] = useSendCustomerTicketsMutation()
     const downloadLinkRef = useRef<any>(null)
-    const [sendingTicketsLoader, setSendingTicketsLoader] = useState("")
 
     const downloadTickets = useToastErrorHandler(async (orderId: string) => {
         const blobUrl = await downloadPdfByOrderId(orderId).unwrap()
         await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef)
     }, "Tickets Downloaded")
-
-    const sendCustomerTicketsHandler = useToastErrorHandler(async (orderId: string) => {
-        setSendingTicketsLoader(orderId)
-        await sendCustomerTickets(orderId).unwrap()
-        setSendingTicketsLoader("")
-    }, "Sent tickets to customer", (e: any) => {
-        setSendingTicketsLoader("")
-    })
 
     if (!orders) return <div></div>
     if (orders.length === 0) {
@@ -63,11 +53,7 @@ export default function OrderList({orders, hideTotals}: OrderListProps) {
                     <button className={"link"} onClick={() => downloadTickets(item.id)}>Download Tickets</button>
                 </TableColumn>
                 <TableColumn>
-                    <div className={"flex"}>
-                        {sendingTicketsLoader === item.id && <FaCircleNotch className={"fa-spin h-4 w-4"}/>}
-                        {sendingTicketsLoader !== item.id && <button className={"link"} onClick={ () => sendCustomerTicketsHandler(item.id)}>Send Customer Tickets</button>}
-                    </div>
-
+                    <ResendTickets orderId={item.id}/>
                 </TableColumn>
                 <TableColumn><TableLink href={`/admin/analytics/customers/orders/${item.customer.id}`}><CustomerBasicInfo customer={item.customer}/></TableLink></TableColumn>
             </tr>)}
