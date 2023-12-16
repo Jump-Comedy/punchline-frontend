@@ -1248,12 +1248,19 @@ export const apiSlice = createApi({
             query: (accountId) => `/admin/accounts/${accountId}/default-mailing-list`,
             transformResponse: (response: { data: MailingList }) => response.data,
         }),
+        sendCustomerTickets: builder.mutation<void, string>({
+            query: (orderId) => ({
+                url: `/admin/orders/${orderId}/send-customer-tickets`,
+                method: "POST"
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSendCustomerTicketsMutation,
     useLazyGetDefaultMailingListForAccountQuery,
     useLazyDownloadSurveyResultsQuery,
     useGetSurveyQuery,
