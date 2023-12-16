@@ -6,12 +6,9 @@ import CustomerBasicInfo from "./customer-basic-info";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
 import * as React from "react";
-import {useRef} from "react";
 import TableLink from "./tables/table-link";
-import {useToastErrorHandler} from "../hooks/toast-error-handler";
-import downloadFile from "../utils/download-file";
-import {usePublicDownloadPdfByOrderIdMutation} from "../store/apiSlice";
 import ResendTickets from "./resend-tickets";
+import DownloadTickets from "./download-tickets";
 
 type OrderListProps = {
     orders: Partial<Order>[] | undefined
@@ -20,13 +17,6 @@ type OrderListProps = {
 
 export default function OrderList({orders, hideTotals}: OrderListProps) {
 
-    const [downloadPdfByOrderId] = usePublicDownloadPdfByOrderIdMutation()
-    const downloadLinkRef = useRef<any>(null)
-
-    const downloadTickets = useToastErrorHandler(async (orderId: string) => {
-        const blobUrl = await downloadPdfByOrderId(orderId).unwrap()
-        await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef)
-    }, "Tickets Downloaded")
 
     if (!orders) return <div></div>
     if (orders.length === 0) {
@@ -50,7 +40,7 @@ export default function OrderList({orders, hideTotals}: OrderListProps) {
                 <TableColumn>{formatDate(item.created_at)}</TableColumn>
                 {!hideTotals && <TableColumn>{formatAmount(item.currency_code, item.total)}</TableColumn>}
                 <TableColumn>
-                    <button className={"link"} onClick={() => downloadTickets(item.id)}>Download Tickets</button>
+                    <DownloadTickets orderId={item.id}/>
                 </TableColumn>
                 <TableColumn>
                     <ResendTickets orderId={item.id}/>
@@ -59,8 +49,5 @@ export default function OrderList({orders, hideTotals}: OrderListProps) {
             </tr>)}
             </tbody>
     </TableWrapper>}
-
-        <a ref={downloadLinkRef}></a>
-
     </>
 }

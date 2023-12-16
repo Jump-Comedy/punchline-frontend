@@ -6,6 +6,8 @@ import {ViewOrder} from "../../../../../../components/view-order";
 import Link from 'next/link';
 import {PageName} from "../../../../../../components/page-name";
 import ResendTickets from "../../../../../../components/resend-tickets";
+import DownloadTickets from "../../../../../../components/download-tickets";
+import * as React from "react";
 
 
 export default function Page({params}: any) {
@@ -33,6 +35,7 @@ export default function Page({params}: any) {
         <PageName title={"Order Details"}/>
         {isRefundable && <Link className={"mb-10 mt-10 btn btn-accent"} href={`/admin/analytics/orders/${order.id}/refund`}>Start Refund</Link>}
         <ResendTickets orderId={order.id}/>
+        <DownloadTickets orderId={order.id}/>
         <ViewOrder order={order}/>
     </>
 }
