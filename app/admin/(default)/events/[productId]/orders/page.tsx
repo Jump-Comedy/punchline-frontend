@@ -13,6 +13,8 @@ import TableColumn from "../../../../../../components/tables/table-column";
 import TableLink from "../../../../../../components/tables/table-link";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import {PageNameNew} from "../../../../../../components/page-name-new";
+import DownloadTickets from "../../../../../../components/download-tickets";
+import ResendTickets from "../../../../../../components/resend-tickets";
 
 
 const itemsInfo = (order: Order) => {
@@ -50,6 +52,8 @@ export default function Page({params}: any) {
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>Order ID</TableColumn>
+                    <TableColumn heading={true}>Download Tickets</TableColumn>
+                    <TableColumn heading={true}>Send Customer Tickets</TableColumn>
                     <TableColumn heading={true}>Customer</TableColumn>
                     <TableColumn heading={true}>Showtime/Qty</TableColumn>
                     <TableColumn heading={true}>Order Date</TableColumn>
@@ -59,6 +63,12 @@ export default function Page({params}: any) {
                 {orders.map(o => (
                     <tr key={o.id}>
                         <TableColumn><TableLink href={`/admin/analytics/orders/${o.id}`}>{o.display_id}</TableLink></TableColumn>
+                        <TableColumn>
+                            <DownloadTickets orderId={o.id}/>
+                        </TableColumn>
+                        <TableColumn>
+                            <ResendTickets orderId={o.id}/>
+                        </TableColumn>
                         <TableColumn>
                             <TableLink href={`/admin/analytics/customers/orders/cus_01H01TC677TKC7GENHDCJB2F35`}>
                                 <CustomerBasicInfo customer={o.customer}/>
