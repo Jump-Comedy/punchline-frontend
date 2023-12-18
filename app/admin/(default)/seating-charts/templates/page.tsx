@@ -34,15 +34,15 @@ export default function Page() {
         {seatingCharts.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
             <TableColumn heading={true}>Name</TableColumn>
-            <TableColumn heading={true}>Clone</TableColumn>
+            <TableColumn heading={true}>Use</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {seatingCharts.map(s => <tr key={s.id}>
-                <TableColumn><TableLink href={`/admin/seating-charts/${s.id}`}>{s.name}</TableLink></TableColumn>
+                <TableColumn>{s.name}</TableColumn>
                 <TableColumn><button className={"btn btn-sm btn-primary"} onClick={() => createSeatingChartFromTemplateHandler({
                     accountId: account.id,
                     seatingChartId: s.id
-                })}>Clone</button></TableColumn>
+                })}>Use</button></TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper> : <EmptyListState list={seatingCharts} message={"No seating chart templates."}/>}
