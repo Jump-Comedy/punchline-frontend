@@ -35,6 +35,7 @@ import {useAppDispatch} from "../../store/store";
 import {initializeAccounts, selectAccount} from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import {useSelector} from "react-redux";
+import {usePostHog} from "posthog-js/react";
 
 type NavItem = {
     name: string
@@ -87,6 +88,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     const pathname = usePathname() as string
     const dispatch = useAppDispatch()
     const account = useSelector(selectAccount)
+    const posthog = usePostHog()
 
     useEffect(() => {
         if (!loggedIn) return;
@@ -113,6 +115,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
 
     const logout = async () => {
         await logoutAdminUser()
+        posthog.reset()
         router.push("/")
     }
     return (
