@@ -1,20 +1,14 @@
 "use client";
-import {
-    CardElement,
-    PaymentElement,
-    useElements,
-    useStripe
-} from '@stripe/react-stripe-js';
+import {PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
 import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
-import {StripeCardElement, StripeElements} from "@stripe/stripe-js";
+import {StripeElements} from "@stripe/stripe-js";
 import {addError, clearMessages} from "../store/messages-slice";
 import {BeatLoader} from "react-spinners";
-import {ToastContainer, toast} from 'react-toastify';
-import {useFeatureFlag} from "../hooks/feature-flag";
+import {toast, ToastContainer} from 'react-toastify';
 import {CartCustomerValues} from "../app/store/cart/page";
 import {Cart} from "@medusajs/medusa";
 import {useLazyCheckInventoryQuery} from "../store/apiSlice";
@@ -32,7 +26,6 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
     const dispatch = useAppDispatch();
     const cart = useSelector(selectCartState) as Cart
     const router = useRouter()
-    const {flagValue: enableThirdPartyPayments} = useFeatureFlag("third_party_payments")
     const [submittingPayment, setSubmittingPayment] = useState(false);
     const [checkInventory] = useLazyCheckInventoryQuery()
 
@@ -62,9 +55,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
                     return
                 }
             }
-            let result
-            if (enableThirdPartyPayments) {
-                result = await stripe?.confirmPayment({
+            const result = await stripe?.confirmPayment({
                     elements: elements as StripeElements, confirmParams: {
                         payment_method_data: {
                             billing_details: {
@@ -74,17 +65,6 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
                         },
                     }, redirect: 'if_required'
                 })
-            } else {
-                result = await stripe?.confirmCardPayment(clientSecret, {
-                    payment_method: {
-                        card: elements?.getElement(CardElement) as StripeCardElement,
-                        billing_details: {
-                            email: customerValues.email,
-                            name: `${customerValues.firstName} ${customerValues.lastName}`
-                        }
-                    }
-                })
-            }
 
             if (result?.error) {
                 dispatch(addError(result.error.message))
@@ -105,12 +85,11 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
         setSubmittingPayment(false)
     }
 
-    if (!elements || enableThirdPartyPayments === undefined) return <></>
+    if (!elements) return <></>
     return (
         <>
             <ToastContainer/>
-            {enableThirdPartyPayments && <PaymentElement id={"paymentElement"}/>}
-            {!enableThirdPartyPayments && <CardElement id={"paymentElement"} />}
+            <PaymentElement id={"paymentElement"}/>
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
                 {!submittingPayment && <button
                     form={"payment-form"}
