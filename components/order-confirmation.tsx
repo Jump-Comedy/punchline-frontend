@@ -13,6 +13,7 @@ import {useToastErrorHandler} from "../hooks/toast-error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import {FaCircleNotch} from "react-icons/fa";
 import downloadFile from "../utils/download-file";
+import {usePostHog} from "posthog-js/react";
 
 
 export default function OrderConfirmation({cartId}: {cartId: string}) {
@@ -22,6 +23,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
     const [publicDownloadPdfByOrderId] = usePublicDownloadPdfByOrderIdMutation()
     const downloadLinkRef = useRef<any>(null)
     const [generatingTicketsIndicator, setGeneratingTicketsIndicator] = useState(true)
+    const posthog = usePostHog()
 
     const downloadTicketsHandler = useToastErrorHandler(async (orderId: string) => {
         const blobUrl = await publicDownloadPdfByOrderId(orderId).unwrap()
@@ -31,8 +33,11 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
     useEffect(() => {
         if (cartId) {
             const load = async () => {
-                const orderByCardIdResult = await getOrderByCartId(cartId)
-                setOrder(orderByCardIdResult.data)
+                const orderByCardIdResult = await getOrderByCartId(cartId).unwrap()
+                setOrder(orderByCardIdResult)
+                posthog.identify(orderByCardIdResult.customer_id, {
+                    email: orderByCardIdResult.email
+                })
                 setTimeout(() => {
                     setGeneratingTicketsIndicator(false)
                 }, 5000)
