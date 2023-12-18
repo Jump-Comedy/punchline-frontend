@@ -15,6 +15,7 @@ import {useLazyGetSiteQuery} from "../store/apiSlice";
 import {setSite} from "../store/site-slice";
 import {LocationResult} from "../models/models";
 import Spinner from "../components/spinner";
+import {PHProvider} from './providers'
 
 export default function RootLayout({ children }: {
     children: React.ReactNode;
@@ -45,10 +46,10 @@ export default function RootLayout({ children }: {
             </Script>
         <html lang="en">
         <body>
-        <Providers><AppWrapper>
+        <PHProvider><Providers><AppWrapper>
             <Spinner/>
             {children}
-        </AppWrapper></Providers>
+        </AppWrapper></Providers></PHProvider>
         </body>
         </html>
             </>
