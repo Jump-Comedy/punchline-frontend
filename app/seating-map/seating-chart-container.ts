@@ -142,7 +142,8 @@ export class SeatingChartContainer extends Container {
     }
 
 
-    boundItUp(stage: any) {
+    boundItUp(stage: any, width: number, height: number) {
+        const ratio = width/height
         const bounds = this.getLocalBounds()
         const oldSize = {
             width: bounds.width,
@@ -150,9 +151,9 @@ export class SeatingChartContainer extends Container {
             x: bounds.x,
             y: bounds.y
         }
-        const renderer = autoDetectRenderer()
-      //  stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
-     //   stage.pivot.set(oldSize.x - 20, oldSize.y - 20);
+        const renderer = autoDetectRenderer({width, height})
+        stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.width / oldSize.width);
+        stage.pivot.set(oldSize.x, oldSize.y);
         return oldSize
     }
 

@@ -95,7 +95,7 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={`Edit ${seatingChart.name}`}/>
-        <div className={"flex flex-col gap-2 w-fit"}>
+        <div className={"flex flex-col gap-2 w-full max-w-full h-full max-h-full"}>
             <div>
                 <ul className={"mb-2 text-sm"}>
                     <li>Drag a section around to where you would like it appear.</li>

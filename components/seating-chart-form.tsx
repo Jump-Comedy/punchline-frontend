@@ -1,7 +1,7 @@
 "use client"
 import {Stage} from '@pixi/react';
 import {Application} from '@pixi/app';
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
 
 type SeatingChartFromProps = {
@@ -12,26 +12,30 @@ type SeatingChartFromProps = {
 export default function SeatingChartForm({seatingChartContainer, bound}: SeatingChartFromProps) {
     const [app, setApp] = useState<Application>()
     const [loading, setLoading] = useState(false)
+    const stageContainer = useRef(null)
     useEffect(() => {
-        if (!app || !seatingChartContainer) return;
+        if (!app || !seatingChartContainer || !stageContainer) return;
         if (app && !seatingChartContainer) {
             app.stage.removeChildren()
-            return
         }
+        app.resizeTo = stageContainer.current as unknown as HTMLElement
         app.stage.addChild(seatingChartContainer)
+
         if (bound) {
             setLoading(true)
             setTimeout(() => {
-                seatingChartContainer.boundItUp(app.stage)
+                seatingChartContainer.boundItUp(app.stage,
+                    (stageContainer.current as any).clientWidth as number,
+                    (stageContainer.current as any).clientHeight)
                 setLoading(false)
             }, 2000)
         }
-    }, [app, seatingChartContainer])
+    }, [app, seatingChartContainer, stageContainer])
 
     return <>
         <div className={"flex"}>
-        <div className={"flex flex-col"}>
-            <Stage width={1000} height={1000} options={ { backgroundColor: '#eee'} }  onMount={setApp}></Stage>
+        <div ref={stageContainer} className={"flex flex-col w-full max-w-full"}>
+            <Stage options={ { backgroundColor: '#eee'} }  onMount={setApp}></Stage>
         </div>
     </div>
         <dialog className={`modal ${loading ? 'modal-open' : ''}`}>
