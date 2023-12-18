@@ -595,7 +595,7 @@ export const apiSlice = createApi({
         getDraftOrderInviteVariants: builder.query<{variants: ProductVariant[], defaultTicketsPerShowPerEmail: number | undefined}, string>({
             query: (code) =>  { return { url: `/store/comp-ticket-invites/code/${code}`} },
         }),
-        createDraftOrder: builder.mutation<any, CreateDraftOrderValues>({
+        createDraftOrder: builder.mutation<Order, CreateDraftOrderValues>({
             query: (payload) => ({
                 url: `/store/comp-ticket-claims`,
                 method: 'POST',

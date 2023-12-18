@@ -23,6 +23,7 @@ import {selectSite} from "../../../../store/site-slice";
 import SeatSelectorForCompTickets from "../../../../components/seat-selector-for-comp-tickets";
 import {VariantSeating} from "../../../../utils/seating";
 import {ReserveSeatValues} from "../../../../components/seat-selector";
+import {usePostHog} from "posthog-js/react";
 
 export type CreateDraftOrderValues = {
     selectedSeats?: ReserveSeatValues
@@ -47,6 +48,7 @@ export default function Page({params}: any) {
     const [variantIdsWhereSeatingHasBeenSelected, setVariantIdsWhereSeatingHasBeenSelected] = useState<string[]>([])
     const [variantSeating, setVariantSeating] = useState<VariantSeating>()
     const [selectedSeats, setSelectedSeats] = useState<ReserveSeatValues>()
+    const posthog = usePostHog()
 
     const [storeUrl, setStoreUrl] = useState("")
     useEffect(() => {
@@ -101,7 +103,7 @@ export default function Page({params}: any) {
                     } )
                     return
                 }
-                await createDraftOrder({
+                const order = await createDraftOrder({
                     selectedSeats,
                     email: values.email,
                     variantId: values.variantId,
@@ -111,6 +113,7 @@ export default function Page({params}: any) {
                 }).unwrap()
                 dispatch(addSuccess("Your tickets have been claimed and emailed to you."))
                 setTicketsClaimed(true)
+                posthog.identify(order.customer_id, {email: order.email})
             } catch (e: any) {
                 dispatch(addError(e.data.error))
             }
