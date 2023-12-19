@@ -56,7 +56,7 @@ export default function RootLayout({ children }: {
     );
 }
 
-async function getIpToLocation(): Promise<LocationResult> {
+async function getIpToLocation(): Promise<LocationResult | null> {
     const result = await fetch('https://pro.ip-api.com/json?key=1F6fHO9M03mcW0O')
     if (result.status === 200) {
         const data = await result.json()
@@ -64,11 +64,11 @@ async function getIpToLocation(): Promise<LocationResult> {
             return data
         }
     }
-    throw undefined
+    return null
 }
 
 async function initializeLocation() {
-    let locationData: LocationResult
+    let locationData: LocationResult | null
     let locationDataString = localStorage.getItem("location")
     if (!locationDataString) {
         locationData = await getIpToLocation()
