@@ -83,7 +83,9 @@ export default function Page() {
                         <TableColumn>{formatDate(c.updated_at)}</TableColumn>
                         <TableColumn>{c.unsubscribeCount}</TableColumn>
                         <TableColumn>
-                            {coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}
+                            { (coerceNullToZero(c.opens) === 0 && c.status === CampaignStatus.SENT.toString()) ? <div>Available soon</div> :
+                                <div>{coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}</div>
+                            }
                         </TableColumn>
                 </tr> )}
             </tbody>
