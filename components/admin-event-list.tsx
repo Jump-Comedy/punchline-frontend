@@ -112,6 +112,71 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 
     if (!products) return <div>Loading...</div>
+
+    function getMoreDropDown(p: Product, options: {skipStyling: boolean}) {
+        return <div className={`dropdown dropdown-end`}>
+            <label tabIndex={0} className={`${options.skipStyling ? '' : 'btn btn-ghost btn-sm m-1'}`}>More</label>
+            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64">
+                <li>
+                    <TableLink href={"#"} onClick={(e: any) => {
+                        e.preventDefault();
+                        navigator.clipboard.writeText(makeSlugUrl(`e/${p.handle}`));
+                        toast.success("Copied URL!", toastOptions)
+                    }
+                    }>Copy Event URL</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/sales-summary`}>Sales Summary</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/reviews`}>Reviews</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/content-blocks`}>Cards</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/email`}>Send Email</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/draft-orders`}>Comp Tickets</TableLink>
+                </li>
+                {p.gigSheetTemplates.length !== 0 && <li>
+                    <TableLink
+                        href={`/admin/events/${p.id}/gig-sheets?${p.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`}>Gig
+                        Sheets</TableLink>
+                </li>}
+                <li>
+                    <TableLink onClick={(e: any) => promoteHandler(e, p.id)} href={`#`}>Create Email
+                        Campaign</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/refund`}>Mass Refund</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/referrers`}>Traffic Sources</TableLink>
+                </li>
+                <li>
+                    <TableLink href={`/admin/events/${p.id}/charts`}>Charts</TableLink>
+                </li>
+                <li>
+                    <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
+                </li>
+                <li>
+                    <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
+                </li>
+            </ul>
+        </div>;
+    }
+
     return <>
         <ToastContainer/>
             <PageNameNew title={"Manage Events"}>
@@ -120,7 +185,8 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
 
         <EventFilterTabs activeId={filterType}/>
 
-        {products.length !== 0 ? <><TableWrapper>
+        {products.length !== 0 ? <>
+            <div className={"hidden md:block"}><TableWrapper>
                             <thead className="bg-gray-50">
                 <tr>
                     <th></th>
@@ -145,20 +211,11 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                     </td>
                     <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
 
-                            <div className={"flex flex-col"}>
-                                <TableLink href={`/admin/events/${p.id}/edit`}><span className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
-                                <span className={"text-gray-500 font-normal text-xs"}>{getCondensedShowtimes(p)}</span>
-                            </div>
-                        <dl className="font-normal flex gap-x-6">
-                            <dd className="mt-1 truncate lg:hidden">
-                                <TableLink href={`/admin/events/${p.id}/orders`}>
-                                    {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
-                            </dd>
-                            <dd className="mt-1 truncate lg:hidden">
-                                <TableLink href={`/admin/events/${p.id}/tickets`}>
-                                    {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
-                            </dd>
-                        </dl>
+                        <div className={"flex flex-col"}>
+                            <TableLink href={`/admin/events/${p.id}/edit`}><span
+                                className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
+                            <span className={"text-gray-500 font-normal text-xs"}>{getCondensedShowtimes(p)}</span>
+                        </div>
                     </td>
                     <TableColumn hideOnMobile={true} classnames={'whitespace-nowrap'}>
                         <TableLink href={`/admin/events/${p.id}/orders`}>
@@ -169,71 +226,53 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                             {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</TableLink>
                     </TableColumn>
                     <TableColumn>
-                        <div className={`dropdown dropdown-end`}>
-                        <label tabIndex={0} className="btn btn-ghost btn-sm m-1">More</label>
-                            <ul tabIndex={0} className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64">
-                                <li>
-                                    <TableLink href={"#"} onClick={(e: any) => {
-                                        e.preventDefault();
-                                        navigator.clipboard.writeText(makeSlugUrl(`e/${p.handle}`));
-                                        toast.success("Copied URL!", toastOptions)}
-                                    }>Copy Event URL</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/sales-summary`}>Sales Summary</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/discounts`}>Promo Codes</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/reviews`}>Reviews</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/content-blocks`}>Cards</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/email`}>Send Email</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/draft-orders`}>Comp Tickets</TableLink>
-                                </li>
-                                {p.gigSheetTemplates.length !== 0 && <li>
-                                    <TableLink href={`/admin/events/${p.id}/gig-sheets?${p.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`}>Gig Sheets</TableLink>
-                                </li>}
-                                <li>
-                                    <TableLink onClick={(e: any) => promoteHandler(e, p.id)} href={`#`}>Create Email Campaign</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/notifications`}>Notifications</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/refund`}>Mass Refund</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/scan`}>Scan Tickets</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/referrers`}>Traffic Sources</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={`/admin/events/${p.id}/charts`}>Charts</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
-                                </li>
-                                <li>
-                                    <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
-                                </li>
-                            </ul>
-                        </div>
+                        {getMoreDropDown(p, {skipStyling: false})}
                     </TableColumn>
                     <TableColumn>
-                        <span className={"text-gray-500 font-normal"}>{p.venueArrangement.venue.city.name}, {p.venueArrangement.venue.province}</span>
+                        <span
+                            className={"text-gray-500 font-normal"}>{p.venueArrangement.venue.city.name}, {p.venueArrangement.venue.province}</span>
                     </TableColumn>
                 </tr>
                 ))}
                 </tbody>
-        </TableWrapper>
+            </TableWrapper></div>
+            <div className={"md:hidden flex flex-col"}>
+                {products.map( (p) => (<div key={`${p.id}-xs`} className={"flex flex-col"}>
+                    <div className={"flex"}>
+                        <div className="avatar">
+                            <div className="w-24 rounded">
+                                {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={100} height={100}/>}
+                            </div>
+                        </div>
+                        <div className={"flex flex-col p-2 gap-2"}>
+                            <div>
+                                <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${p.id}/edit`}>{p.title}</Link>
+                            </div>
+                            <div className={"text-xs text-gray-500"}>
+                                {getCondensedShowtimes(p)}
+                            </div>
+                            <div className={"flex gap-x-1"}>
+                                <div className={"btn btn-xs"}>
+                                    <Link href={`/admin/events/${p.id}/orders`}>
+                                        {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</Link>
+                                </div>
+                                <div className={"btn btn-xs"}>
+                                    <Link href={`/admin/events/${p.id}/tickets`}>
+                                        {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</Link>
+                                </div>
+                                <div className={"btn btn-xs"}>
+                                    <Link href={`/admin/events/${p.id}/sales-summary`}>
+                                        Sales</Link>
+                                </div>
+                                <div className={"btn btn-xs"}>
+                                    {getMoreDropDown(p, {skipStyling: true})}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className={"divider my-0.5"}/>
+                </div>))}
+            </div>
         <ReactPaginate
             onPageChange={handlePageChange}
             pageRangeDisplayed={5}
