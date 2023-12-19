@@ -26,7 +26,7 @@ type ToSValues = {
 
 export type ContestFormValues = ContestValues & ToSValues;
 export default function Contest({values}: ContestProps) {
-    const modalRef = useRef(null)
+    const [showTos, setShowTos] = useState(false)
     const [createContestEntry] = useCreateContestEntryMutation()
     const [contestEntry, setContestEntry] = useState<ContestEntry>()
     const locationInfo = useLocationInfo()
@@ -54,8 +54,7 @@ export default function Contest({values}: ContestProps) {
                 <div>
                     <CheckboxInput name={"termsOfService"} label={<span>I agree to the <Link className={"underline"} href={"#"} onClick={(e: any) => {
                         e.preventDefault();
-                        // @ts-ignore
-                        modalRef.current.showModal()
+                        setShowTos(true)
                     }
                     }>terms of game play</Link> <span className={"text-gray-500 text-xs"}>(very brief, read without leaving page)</span></span>}/>
                 </div>
@@ -66,11 +65,11 @@ export default function Contest({values}: ContestProps) {
             </Form>
         }</Formik>}
 
-        <dialog ref={modalRef}  className="modal modal-bottom sm:modal-middle  text-xs">
+        <dialog className={`${showTos ? 'modal-open' : ''} modal modal-bottom sm:modal-middle  text-xs`}>
             <form method="dialog" className="modal-box">
                 <div className={"flex flex-row gap-x-6 justify-evenly"}>
                     <h3 className="font-bold text-xl">Terms of Game Play</h3>
-                    <button className="btn btn-secondary btn-md">Close</button>
+                    <button onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
                 </div>
                 <ol className={"list-decimal ml-4"}>
                     <li className={"py-2"}><strong>Randomness:</strong> Winners are randomly determined by Jump Comedy</li>
