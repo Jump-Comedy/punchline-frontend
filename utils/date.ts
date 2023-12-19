@@ -3,6 +3,8 @@ dayjs.extend(require('dayjs/plugin/customParseFormat'))
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 export const SHOWTIME_FORMAT_DISPLAY = 'MMM D, YYYY h:mm A'
+
+export const MONTH_DAY_TIME_FORMAT = 'MMM D, h:mm A'
 export const SHOWTIME_FORMAT_STORED = 'YYYY-MM-DDTHH:mm'
 
 export const isDisplayShowtime = (date: string) => {
@@ -33,8 +35,8 @@ export const toShowtimeEventPageForReactDatePicker = (showtime: string): string 
 }
 
 
-export const formatDate = (fullDateString: string | Date): string => {
-    return dayjs(fullDateString).format(SHOWTIME_FORMAT_DISPLAY)
+export const formatDate = (fullDateString: string | Date, format = SHOWTIME_FORMAT_DISPLAY): string => {
+    return dayjs(fullDateString).format(format)
 }
 
 export const formatDateStored = (fullDateString: string): string => {

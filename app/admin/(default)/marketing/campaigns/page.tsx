@@ -2,7 +2,7 @@
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
 import {useLazyGetCampaignsQuery} from "../../../../../store/apiSlice";
-import {formatDate} from "../../../../../utils/date";
+import {formatDate, MONTH_DAY_TIME_FORMAT} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableLink from "../../../../../components/tables/table-link";
@@ -74,17 +74,17 @@ export default function Page() {
                             {c.status === CampaignStatus.SCHEDULED.toString() &&
                                 <div className={"flex flex-col"}>
                                     <div className={"text-blue-500 font-bold"}>Scheduled</div>
-                                    <div className={"text-gray-500 text-xs"}> for {formatDate(c.scheduledAt as Date)}</div>
+                                    <div className={"text-gray-500 text-xs"}> for {formatDate(c.scheduledAt as Date, MONTH_DAY_TIME_FORMAT)}</div>
                                 </div>}
                             {c.status === CampaignStatus.SENT.toString() &&
                                 <div className={"flex flex-col"}>
                                     <div className={"text-green-600 font-bold"}>Sent to {c.sentToCount} </div>
-                                    <div className={"text-gray-500 text-xs"}>at {formatDate(c.sentAt)}</div>
+                                    <div className={"text-gray-500 text-xs"}>at {formatDate(c.sentAt, MONTH_DAY_TIME_FORMAT)}</div>
                                 </div>}
                             {c.status === CampaignStatus.DRAFT.toString() &&
                                 <div className={"flex flex-col"}>
                                     <div className={"text-yellow-600 font-bold"}>Draft</div>
-                                    <div className={"text-gray-500 text-xs"}>Updated at {formatDate(c.updated_at)}</div>
+                                    <div className={"text-gray-500 text-xs"}>Updated at {formatDate(c.updated_at, MONTH_DAY_TIME_FORMAT)}</div>
                                 </div>}
                         </TableColumn>
                         <TableColumn>
