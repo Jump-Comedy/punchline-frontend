@@ -7,7 +7,7 @@ export default function Layout({children}: any) {
     return <RootLayout>
         <BarebonesLayout>
             <div className={"p-4 flex justify-between"}>
-                <LinkButton href={"/admin/scan"}>View Event List</LinkButton>
+                <LinkButton href={"/admin/events/upcoming"}>View Event List</LinkButton>
                 <LinkButton href={"/admin"}>View Admin Section</LinkButton>
             </div>
             {children}
