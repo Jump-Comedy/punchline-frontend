@@ -7,7 +7,7 @@ import {useEffect, useState} from "react";
 import {TextInput} from "../../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
 import Image from "next/image";
-import {useUpdateAccountSettingsMutation} from "../../../../../store/apiSlice";
+import {useUpdateBrandSettingsMutation} from "../../../../../store/apiSlice";
 import {uploadImage} from "../../../../../utils/validate-image";
 import {useMedusa} from "../../../../../hooks/medusa";
 import {useSelector} from "react-redux";
@@ -21,9 +21,6 @@ export type BrandSettings = {
     logoImage: string
     replyToEmail: string
     fromEmailName: string
-    instagramUrl: string
-    facebookUrl: string
-    twitterUrl: string
     brandColor1: string
     brandColor2: string
 }
@@ -31,7 +28,7 @@ export type BrandSettings = {
 export default function Page() {
     const account = useSelector(selectAccount)
     const [initialValues, setInitialValues] = useState<BrandSettings>()
-    const [updateAccountSettings] = useUpdateAccountSettingsMutation()
+    const [updateAccountSettings] = useUpdateBrandSettingsMutation()
     const {medusa} = useMedusa()
     const dispatch = useAppDispatch()
 
@@ -50,9 +47,6 @@ export default function Page() {
             logoImage: account.logoImage,
             fromEmailName: account.fromEmailName,
             replyToEmail: account.replyToEmail,
-            facebookUrl: account.facebookUrl,
-            instagramUrl: account.instagramUrl,
-            twitterUrl: account.twitterUrl,
             brandColor1: account.brandColor1,
             brandColor2: account.brandColor2
         })
@@ -76,9 +70,6 @@ export default function Page() {
                     </div>
                     <TextInput label={"Default email that customer can reply to (you can change this for each email)"} name={"replyToEmail"}/>
                     <TextInput label={"Default sender name that shows up in Customer Inbox (you can change this for each email)"} name={"fromEmailName"}/>
-                    <TextInput label={"Instagram URL"} name={"instagramUrl"}/>
-                    <TextInput label={"Facebook URL"} name={"facebookUrl"}/>
-                    <TextInput label={"Twitter URL"} name={"twitterUrl"}/>
                     <ColorPicker name={"brandColor1"} label={"Brand Color 1"} />
                     <ColorPicker name={"brandColor2"} label={"Brand Color 2"} />
                     <div>
