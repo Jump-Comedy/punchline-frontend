@@ -1,8 +1,9 @@
+"use client"
 import {TextInput} from "./forms/text-input";
 import Link from "next/link";
 import {FormikProps} from "formik";
 import {CheckboxInput} from "./forms/checkbox-input";
-import {useRef} from "react";
+import {useState} from "react";
 
 type CustomerPersonalInfoFieldsProps = {
     loggedIn: boolean
@@ -13,7 +14,8 @@ type CustomerPersonalInfoFieldsProps = {
     marketingOptIn: boolean
 }
 export default function CustomerPersonalInfoFields({props, loggedIn, pathname, storeUrl, enableCustomerLogin, marketingOptIn}: CustomerPersonalInfoFieldsProps) {
-    const modalRef = useRef(null)
+    const [showTos, setShowTos] = useState(false)
+
     return <div className="mt-4">
         <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
             <div className="form-control w-full">
@@ -38,8 +40,7 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
             <div>
                 <CheckboxInput name={"termsOfService"} label={<span>I agree to the <Link className={"underline"} href={"#"} onClick={(e: any) => {
                     e.preventDefault();
-                    // @ts-ignore
-                    modalRef.current.showModal()
+                    setShowTos(true)
                 }
                 }>terms of service</Link> <span className={"text-gray-500 text-xs"}>(very brief, read without leaving page)</span></span>}/>
             </div>
@@ -47,11 +48,11 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
                 <CheckboxInput name={"marketing"} label={<span>Notify me of comedy shows from this creator <span className={"text-gray-500 text-xs"}>(very low volume email)</span></span>}/>
             </div>}
         </div>
-        <dialog ref={modalRef}  className="modal modal-bottom sm:modal-middle  text-xs">
+        <dialog className={`${showTos ? 'modal-open' : ''} modal modal-bottom sm:modal-middle  text-xs`}>
             <form method="dialog" className="modal-box">
                 <div className={"flex flex-row gap-x-6 items-center"}>
                     <h3 className="font-bold text-xl">Easy to Read Terms of Service</h3>
-                     <button className="btn btn-secondary btn-md">Close</button>
+                     <button onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
                 </div>
                 <p className={"my-2"}>
                     We will send you {marketingOptIn ? 'two' : 'three'} emails:
