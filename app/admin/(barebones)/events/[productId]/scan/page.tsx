@@ -42,7 +42,7 @@ export default function Page({params}: any){
             if (isProduct(product)) {
                 setProduct(product)
                 if (product.variants.length === 1) {
-                    setVariant(product.variants[0])
+                    loadVariant(product.variants[0].id)
                 }
             }
         }
@@ -56,7 +56,9 @@ export default function Page({params}: any){
     }, [tickets])
 
     const loadVariant = async (productVariantId: string) => {
+        console.log("with ", productVariantId)
         setVariant((await getProductVariant(productVariantId)).data)
+        console.log("af")
         const result = await getTickets({variantId: productVariantId})
         const tickets = result.data as Ticket[]
         setTickets(tickets)
