@@ -62,10 +62,7 @@ export default function Page() {
                 <tr>
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
-                    <TableColumn heading={true}>Created</TableColumn>
-                    <TableColumn heading={true}>Updated</TableColumn>
-                    <TableColumn heading={true}>Unsubscribes</TableColumn>
-                    <TableColumn heading={true}>Opens/Clicks/Bounces</TableColumn>
+                    <TableColumn heading={true}>Stats</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -74,18 +71,38 @@ export default function Page() {
                             <TableLink href={ c.status === 'sent' ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
                         </TableColumn>
                         <TableColumn>
-                            {c.status === CampaignStatus.SCHEDULED.toString() && <span>Scheduled for {formatDate(c.scheduledAt as Date)}</span>}
-                            {c.status === CampaignStatus.SENT.toString() && <span>Sent to {c.sentToCount} at {formatDate(c.sentAt)}</span>}
-                            {c.status === CampaignStatus.DRAFT.toString() && <span>Draft</span>}
-
+                            {c.status === CampaignStatus.SCHEDULED.toString() &&
+                                <div className={"flex flex-col"}>
+                                    <div className={"text-blue-500 font-bold"}>Scheduled</div>
+                                    <div className={"text-gray-500 text-xs"}> for {formatDate(c.scheduledAt as Date)}</div>
+                                </div>}
+                            {c.status === CampaignStatus.SENT.toString() &&
+                                <div className={"flex flex-col"}>
+                                    <div className={"text-green-600 font-bold"}>Sent to {c.sentToCount} </div>
+                                    <div className={"text-gray-500 text-xs"}>at {formatDate(c.sentAt)}</div>
+                                </div>}
+                            {c.status === CampaignStatus.DRAFT.toString() &&
+                                <div className={"flex flex-col"}>
+                                    <div className={"text-yellow-600 font-bold"}>Draft</div>
+                                    <div className={"text-gray-500 text-xs"}>Updated at {formatDate(c.updated_at)}</div>
+                                </div>}
                         </TableColumn>
-                        <TableColumn>{formatDate(c.created_at)}</TableColumn>
-                        <TableColumn>{formatDate(c.updated_at)}</TableColumn>
-                        <TableColumn>{c.unsubscribeCount}</TableColumn>
                         <TableColumn>
-                            { (coerceNullToZero(c.opens) === 0 && c.status === CampaignStatus.SENT.toString()) ? <div>Available soon</div> :
-                                <div>{coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}</div>
+                            <div className={"flex flex-col gap-y-2"}>
+                            {(c.status === CampaignStatus.DRAFT.toString() || c.status === CampaignStatus.SCHEDULED.toString()) &&
+                                    <div className={"text-xs"}>Available after sending</div>
                             }
+
+                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col"}>
+                                <div className={"text-xs"}>O/C/B:</div>
+                                { (coerceNullToZero(c.opens) === 0) ?
+                                    <div className={"text-xs"}>Available soon</div> :
+                                    <div className={"text-xs"}>{coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}</div>
+                                }
+                            </div>}
+
+                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col"}><div className={"text-xs"}>Unsubscribes:</div><div className={"text-xs"}>{c.unsubscribeCount}</div></div>}
+                            </div>
                         </TableColumn>
                 </tr> )}
             </tbody>
