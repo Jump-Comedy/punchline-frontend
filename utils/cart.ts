@@ -22,7 +22,7 @@ export const validateCustomerCartFields = (values: CartCustomerValues) => {
     customerSchema.validateSync(values, {abortEarly: false})
 }
 
-export const createCustomer = async (values: CartCustomerValues, cartId: string, medusa: Medusa) => {
+export const createCustomer = async (values: CartCustomerValues, cartId: string, medusa: Medusa): Promise<string | null> => {
     const response = await medusa.customers.create({
         email: values.email,
         first_name: values.firstName,
@@ -34,10 +34,12 @@ export const createCustomer = async (values: CartCustomerValues, cartId: string,
         await medusa.carts.update(cartId, {
             customer_id:  newCustomer.id
         })
+        return newCustomer.id
     } else {
-        await medusa.carts.update(cartId, {
+        const updateResult = await medusa.carts.update(cartId, {
             email: values.email
         })
+        return updateResult.cart.customer_id
     }
 }
 
