@@ -35,7 +35,7 @@ export default function SearchBox() {
     }, [])
 
     return                 <div className="container mx-auto max-w-xl">
-        <div className={"my-4 mx-1"}>
+        <div className={"mx-1"}>
             <Autocomplete onSelect={navigateToSearchResultItem} value={value} onChange={updateSearchResults} items={searchResults} />
         </div>
     </div>

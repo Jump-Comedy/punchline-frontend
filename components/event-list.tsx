@@ -23,7 +23,7 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
     const products = useRegionalProducts(productsByRegion)
 
     return <div className={"flex flex-col"}>
-        {id === 'home-page-event-list' && <SearchBox/>}
+        {id === 'home-page-event-list' && <div className={"mb-4"}><SearchBox/></div>}
         <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
 
         {products && products.length !== 0 && products.map((product, index) => (
