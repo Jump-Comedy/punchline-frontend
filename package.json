@@ -10,10 +10,6 @@
     "export": "npm run build && next export -o _static",
     "lint": "next lint"
   },
-  "engines" : {
-    "npm" : "^9.6.7",
-    "node" : "^v18.7.1"
-  },
   "dependencies": {
     "@auth0/auth0-react": "^1.12.1",
     "@emotion/react": "^11.10.5",
@@ -29,8 +25,8 @@
     "@pixi/react": "^7.1.0",
     "@reduxjs/toolkit": "^1.9.1",
     "@sentry/nextjs": "^7.85.0",
-    "@stripe/react-stripe-js": "^1.16.4",
-    "@stripe/stripe-js": "^1.46.0",
+    "@stripe/react-stripe-js": "^2.4.0",
+    "@stripe/stripe-js": "^2.2.2",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/forms": "^0.5.3",
     "@types/node": "18.11.9",
