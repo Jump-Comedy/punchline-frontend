@@ -124,6 +124,7 @@ export type Participant = {
     tiktokProfile: string
     profile: string
     slug: string
+    websiteUrl: string
 }
 
 export type ParticipantUser = Participant & {
