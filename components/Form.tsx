@@ -2,7 +2,7 @@
 import {PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {StripeElements} from "@stripe/stripe-js";
@@ -30,11 +30,12 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
     const [checkInventory] = useLazyCheckInventoryQuery()
 
     useEffect(() => {
+        if (!elements) return
         elements?.update({appearance: {theme: "flat"}})
     }, [elements])
 
-    async function handlePayment(e: any) {
-        await dispatch(clearMessages())
+    const handlePayment = useCallback( async (e: any) => {
+        dispatch(clearMessages())
         e.preventDefault()
         try {
             setSubmittingPayment(true)
@@ -83,7 +84,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
             toast.error("There was a problem with your payment " + e, {position: "bottom-center",})
         }
         setSubmittingPayment(false)
-    }
+    }, [stripe, dispatch, cart, checkInventory])
 
     if (!elements) return <></>
     return (
