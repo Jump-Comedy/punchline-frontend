@@ -93,7 +93,7 @@ export default function Page() {
                                     <div className={"text-xs"}>Available after sending</div>
                             }
 
-                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col"}>
+                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col sm:flex-row"}>
                                 <div className={"text-xs"}>O/C/B:</div>
                                 { (coerceNullToZero(c.opens) === 0) ?
                                     <div className={"text-xs"}>Available soon</div> :
@@ -101,7 +101,7 @@ export default function Page() {
                                 }
                             </div>}
 
-                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col"}><div className={"text-xs"}>Unsubscribes:</div><div className={"text-xs"}>{c.unsubscribeCount}</div></div>}
+                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col sm:flex-row"}><div className={"text-xs"}>Unsubscribes:</div><div className={"text-xs"}>{c.unsubscribeCount}</div></div>}
                             </div>
                         </TableColumn>
                 </tr> )}
