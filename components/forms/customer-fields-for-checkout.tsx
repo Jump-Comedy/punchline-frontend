@@ -29,6 +29,7 @@ import {
 } from "../../store/apiSlice";
 import {selectPosCardReader} from "../../store/pos-slice";
 import {usePostHog} from "posthog-js/react";
+import debounce from "debounce";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -72,7 +73,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
             if (status.paymentStatus === 'completed') {
                 clearInterval(intervalId)
                 setIntervalId(undefined)
-                await dispatch(completeCart())
+                await dispatch(completeCart(cartId))
                 if (onSuccessCallback) {
                     onSuccessCallback(cartId)
                 }
@@ -132,10 +133,11 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
                 setShowPaymentSection(true)
             }
         } else {
+            const cartId = cart.id
             setLoadingPaymentSection(true)
-            await dispatch(completeCart())
+            await dispatch(completeCart(cartId))
             if (onSuccessCallback) {
-                onSuccessCallback(cart.id)
+                onSuccessCallback(cartId)
             }
             setLoadingPaymentSection(false)
         }
@@ -198,7 +200,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
 
     if (!site) return <></>
 
-    return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={continueToPayment}>{props => <Form>
+    return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={debounce(continueToPayment, 5000, {immediate: true})}>{props => <Form>
         <CustomerPersonalInfoFields marketingOptIn={showMarketingOptIn(cart)} enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
         {!showPaymentSection && <div className="mt-4">
             <button

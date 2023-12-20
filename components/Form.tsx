@@ -73,7 +73,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
                 return;
             }
             const cartId = cart.id;
-            await dispatch(completeCart())
+            await dispatch(completeCart(cartId))
             if (onSuccessCallback) {
                 onSuccessCallback(cartId)
             } else {

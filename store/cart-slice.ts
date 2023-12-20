@@ -89,8 +89,7 @@ export const removeGiftCardCode = createAsyncThunk('medusa/carts/remove-gift-car
 })
 
 
-export const completeCart = createAsyncThunk('medusa/carts/complete', async (arg, thunkAPI): Promise<Cart | undefined> => {
-    const cartId = localStorage.getItem("cartId") as string;
+export const completeCart = createAsyncThunk('medusa/carts/complete', async (cartId: string, thunkAPI): Promise<Cart | undefined> => {
     try {
         const {type, data} = await medusa.carts.complete(cartId)
         if (type !== "order") {
