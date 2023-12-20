@@ -1,4 +1,4 @@
-import {Fragment, useCallback, useEffect, useState} from 'react'
+import {Fragment, useEffect, useState} from 'react'
 import {Dialog, Transition} from '@headlessui/react'
 import {MenuIcon, XIcon} from '@heroicons/react/outline'
 import StoreNav from "../store-nav";
@@ -16,22 +16,26 @@ import {selectSite} from "../../store/site-slice";
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
 import CartCompleteError from "../cart-complete-error";
-import SearchBox from "../search-box";
+import {usePostHog} from "posthog-js/react";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const {loggedIn} = useStoreUser()
     const [getCustomerUser, getCustomerUserStatus] = useLazyGetCustomerUserQuery()
     const dispatch = useAppDispatch()
+    const posthog = usePostHog()
     useEffect(() => {
         const load = async () => {
             const result: Customer = (await getCustomerUser()).data as Customer
             if (result) {
-                await dispatch(setCustomer(result))
+                posthog.identify(result.id, {email: result.email})
+                dispatch(setCustomer(result))
             }
         }
-        load()
-    }, [getCustomerUser, dispatch])
+        if (!loggedIn) {
+            load()
+        }
+    }, [getCustomerUser, dispatch, loggedIn, posthog])
 
     const site = useSelector(selectSite)
     if (!site) return <></>
