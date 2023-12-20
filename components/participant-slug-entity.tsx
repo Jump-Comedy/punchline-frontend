@@ -16,7 +16,7 @@ type ParticipantSlugEntityProps = {
 
 export default function ParticipantSlugEntity({participant, productsByRegion}: ParticipantSlugEntityProps) {
     return <><PageNameNew title={participant.name}/>
-    <ParticipantSocial participant={participant}/>
+    <ParticipantSocial participant={participant} largeIcons={true}/>
     <div className={"grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4"}>
         <div>
             <div className={"border-gray-500 border border-solid p-4"}><Tip participant={participant} /></div>
