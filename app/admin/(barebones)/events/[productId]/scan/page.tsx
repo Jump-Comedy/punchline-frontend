@@ -18,6 +18,7 @@ import {FaCheck, FaExclamation, FaQrcode} from "react-icons/fa";
 import {PageName} from "../../../../../../components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from 'uuid';
+import getCustomerName from "../../../../../../utils/get-customer-name";
 
 export default function Page({params}: any){
     let qrScanner: QrScanner
@@ -203,7 +204,7 @@ export default function Page({params}: any){
                         {tickets.filter(searchFilter).map(t => (
                             <div key={t.id} className={"grid grid-cols-2 gap-1 justify-between p-2"}>
                                 <div>
-                                    <span className={"font-bold"}>{t.order.customer.first_name} {t.order.customer.last_name}</span> <br/>
+                                    <span className={"font-bold"}>{getCustomerName(t.order.customer)}</span> <br/>
                                     <span className={"text-sm text-gray-400"}>{t.order.email}</span>
                                 </div>
                                 <div className={"text-right"}>{t.status !== TicketStatus.CHECKED.toString() ?
