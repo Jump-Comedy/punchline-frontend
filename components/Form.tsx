@@ -29,11 +29,6 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
     const [submittingPayment, setSubmittingPayment] = useState(false);
     const [checkInventory] = useLazyCheckInventoryQuery()
 
-    useEffect(() => {
-        if (!elements) return
-        elements?.update({appearance: {theme: "flat"}})
-    }, [elements])
-
     const handlePayment = useCallback( async (e: any) => {
         dispatch(clearMessages())
         e.preventDefault()
