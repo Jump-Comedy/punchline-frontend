@@ -15,11 +15,46 @@ import {defaultPaginationInput, PaginationInput, usePagination} from "../../../.
 import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
 import {PageNameNew} from "../../../../../components/page-name-new";
+import Image from "next/image";
 
 function coerceNullToZero(value: number) {
     if (!value) return 0
     else return value
 }
+
+const manageLink = (c: Campaign) => c.status === 'sent' ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`
+const statsInfo = (c: Campaign) => <div className={"flex flex-col gap-y-2"}>
+    {(c.status === CampaignStatus.DRAFT.toString() || c.status === CampaignStatus.SCHEDULED.toString()) &&
+        <div className={"text-xs text-gray-500"}>Stats available after sending</div>
+    }
+
+    {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-row"}>
+        <div className={"text-xs text-gray-500"}>O/C/B:</div>
+        { (coerceNullToZero(c.opens) === 0) ?
+            <div className={"text-xs text-gray-500"}>Stats available soon</div> :
+            <div className={"text-xs text-gray-500"}>{coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}</div>
+        }
+    </div>}
+
+    {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-row"}><div className={"text-xs text-gray-500"}>Unsubscribes:</div><div className={"text-xs text-gray-500"}>{c.unsubscribeCount}</div></div>}
+</div>
+const statusInfo = (c: Campaign) => <>
+    {c.status === CampaignStatus.SCHEDULED.toString() &&
+        <div className={"flex flex-col"}>
+            <div className={"text-blue-500 font-bold"}>Scheduled</div>
+            <div className={"text-gray-500 text-xs"}> for {formatDate(c.scheduledAt as Date, MONTH_DAY_TIME_FORMAT)}</div>
+        </div>}
+    {c.status === CampaignStatus.SENT.toString() &&
+        <div className={"flex flex-col"}>
+            <div className={"text-green-600 font-bold"}>Sent to {c.sentToCount} </div>
+            <div className={"text-gray-500 text-xs"}>at {formatDate(c.sentAt, MONTH_DAY_TIME_FORMAT)}</div>
+        </div>}
+    {c.status === CampaignStatus.DRAFT.toString() &&
+        <div className={"flex flex-col"}>
+            <div className={"text-yellow-600 font-bold"}>Draft</div>
+            <div className={"text-gray-500 text-xs"}>Updated at {formatDate(c.updated_at, MONTH_DAY_TIME_FORMAT)}</div>
+        </div>}
+</>
 export default function Page() {
     const account = useSelector(selectAccount)
     const [getCampaigns] = useLazyGetCampaignsQuery()
@@ -57,9 +92,10 @@ export default function Page() {
         </div>
 
         { (campaigns && campaigns.length !== 0) ? <>
-            <TableWrapper>
+            <div className={"hidden md:block"}><TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
+                    <TableColumn heading={true}>&nbsp;</TableColumn>
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Stats</TableColumn>
@@ -68,45 +104,46 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {campaigns.map(c => <tr key={c.id}>
                         <TableColumn>
-                            <TableLink href={ c.status === 'sent' ? `/admin/marketing/campaigns/${c.id}/finished` : `/admin/marketing/campaigns/email-builder?campaignId=${c.id}`}>{c.name}</TableLink>
-                        </TableColumn>
-                        <TableColumn>
-                            {c.status === CampaignStatus.SCHEDULED.toString() &&
-                                <div className={"flex flex-col"}>
-                                    <div className={"text-blue-500 font-bold"}>Scheduled</div>
-                                    <div className={"text-gray-500 text-xs"}> for {formatDate(c.scheduledAt as Date, MONTH_DAY_TIME_FORMAT)}</div>
-                                </div>}
-                            {c.status === CampaignStatus.SENT.toString() &&
-                                <div className={"flex flex-col"}>
-                                    <div className={"text-green-600 font-bold"}>Sent to {c.sentToCount} </div>
-                                    <div className={"text-gray-500 text-xs"}>at {formatDate(c.sentAt, MONTH_DAY_TIME_FORMAT)}</div>
-                                </div>}
-                            {c.status === CampaignStatus.DRAFT.toString() &&
-                                <div className={"flex flex-col"}>
-                                    <div className={"text-yellow-600 font-bold"}>Draft</div>
-                                    <div className={"text-gray-500 text-xs"}>Updated at {formatDate(c.updated_at, MONTH_DAY_TIME_FORMAT)}</div>
-                                </div>}
-                        </TableColumn>
-                        <TableColumn>
-                            <div className={"flex flex-col gap-y-2"}>
-                            {(c.status === CampaignStatus.DRAFT.toString() || c.status === CampaignStatus.SCHEDULED.toString()) &&
-                                    <div className={"text-xs"}>Available after sending</div>
-                            }
-
-                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col sm:flex-row"}>
-                                <div className={"text-xs"}>O/C/B:</div>
-                                { (coerceNullToZero(c.opens) === 0) ?
-                                    <div className={"text-xs"}>Available soon</div> :
-                                    <div className={"text-xs"}>{coerceNullToZero(c.opens)} / {coerceNullToZero(c.clicks)} / {coerceNullToZero(c.bounced)}</div>
-                                }
-                            </div>}
-
-                            {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-col sm:flex-row"}><div className={"text-xs"}>Unsubscribes:</div><div className={"text-xs"}>{c.unsubscribeCount}</div></div>}
+                            <div className="mask mask-squircle w-14 h-14">
+                                {c.thumbnail && <Image src={c.thumbnail} alt={c.name} width={100} height={100}/>}
                             </div>
+                        </TableColumn>
+                        <TableColumn>
+                            <TableLink href={ manageLink(c) }>{c.name}</TableLink>
+                        </TableColumn>
+                        <TableColumn>
+                            {statusInfo(c)}
+                        </TableColumn>
+                        <TableColumn>
+                            {statsInfo(c)}
                         </TableColumn>
                 </tr> )}
             </tbody>
-        </TableWrapper>
+            </TableWrapper></div>
+            <div className={"md:hidden flex flex-col"}>
+                {campaigns.map(c => <div key={`${c.id}-xs`} className={"flex flex-col"}>
+                    <div className={"flex"}>
+                        <div className="avatar">
+                            <div className="w-24 rounded">
+                                {c.thumbnail && <Image src={c.thumbnail} alt={c.name} width={100} height={100}/>}
+                            </div>
+                        </div>
+                        <div className={"flex flex-col p-2 gap-2"}>
+                            <div>
+                                <Link className={"text-blue-700 text-sm font-bold"} href={manageLink(c)}>{c.name}</Link>
+                            </div>
+                            <div>
+                                {statusInfo(c)}
+                            </div>
+                            <div>
+                                {statsInfo(c)}
+                            </div>
+                        </div>
+                    </div>
+                    <div className={"divider my-0.5"}/>
+
+                </div>)}
+            </div>
             <ReactPaginate
             onPageChange={handlePageChange}
         pageRangeDisplayed={5}
