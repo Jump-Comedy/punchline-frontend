@@ -56,7 +56,7 @@ export default function Page() {
         </div>
 
         { (campaigns && campaigns.length !== 0) ? <div className={"mt-4 flex gap-4 flex-wrap justify-start"}>
-            {campaigns.map(c => <div key={c.id} className="w-full lg:w-2/5 card card-side bg-base-200 shadow-xl">
+            {campaigns.map(c => <div key={c.id} className="w-full sm:w-auto card card-side bg-base-200 shadow-xl">
                     <figure>
                         <Image src={c.thumbnail ? c.thumbnail : draftImage} alt={c.name} width={200} height={200}/>
                     </figure>
