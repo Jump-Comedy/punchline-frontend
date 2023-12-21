@@ -17,6 +17,8 @@ import {selectAccount} from "../../../../../store/account-slice";
 import {PageNameNew} from "../../../../../components/page-name-new";
 import Image from "next/image";
 
+const defaultThumbnail = 'https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+
 function coerceNullToZero(value: number) {
     if (!value) return 0
     else return value
@@ -105,7 +107,7 @@ export default function Page() {
             {campaigns.map(c => <tr key={c.id}>
                         <TableColumn>
                             <div className="mask mask-squircle w-14 h-14">
-                                {c.thumbnail && <Image src={c.thumbnail} alt={c.name} width={100} height={100}/>}
+                                <Image src={c.thumbnail ? c.thumbnail : defaultThumbnail} alt={c.name} width={100} height={100}/>
                             </div>
                         </TableColumn>
                         <TableColumn>
@@ -125,7 +127,7 @@ export default function Page() {
                     <div className={"flex"}>
                         <div className="avatar">
                             <div className="w-24 rounded">
-                                {c.thumbnail && <Image src={c.thumbnail} alt={c.name} width={100} height={100}/>}
+                                <Image src={c.thumbnail ? c.thumbnail : defaultThumbnail} alt={c.name} width={100} height={100}/>
                             </div>
                         </div>
                         <div className={"flex flex-col p-2 gap-2"}>
