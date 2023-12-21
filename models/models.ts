@@ -353,6 +353,7 @@ export type Campaign = {
     sentToCount: number // stored in DB after campaign is sent
     targetSubscriberCount: number // temporary field when creating campaign
     unsubscribeCount: number
+    thumbnail: string
 }
 
 export type Subscription = {
