@@ -3,6 +3,7 @@ import {Stage} from '@pixi/react';
 import {Application} from '@pixi/app';
 import {useEffect, useRef, useState} from "react";
 import {SeatingChartContainer} from "../app/seating-map/seating-chart-container";
+import {Viewport} from "pixi-viewport";
 
 type SeatingChartFromProps = {
     seatingChartContainer?: SeatingChartContainer
@@ -19,7 +20,20 @@ export default function SeatingChartForm({seatingChartContainer, bound}: Seating
             app.stage.removeChildren()
         }
         app.resizeTo = stageContainer.current as unknown as HTMLElement
-        app.stage.addChild(seatingChartContainer)
+        const viewport = new Viewport({
+            screenWidth: window.innerWidth,
+            screenHeight: window.innerHeight,
+            worldWidth: bound ? (stageContainer.current as any).clientWidth : 1000,
+            worldHeight: bound ? (stageContainer.current as any).clientHeight : 1000,
+            events: app.renderer.events // the interaction module is important for wheel to work properly when renderer.view is placed or scaled
+        })
+        viewport.addChild(seatingChartContainer)
+        app.stage.addChild(viewport)
+        viewport
+            .drag()
+            .pinch()
+            .wheel()
+            .decelerate()
 
         if (bound) {
             setLoading(true)
