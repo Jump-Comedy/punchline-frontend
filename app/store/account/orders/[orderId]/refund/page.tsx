@@ -49,7 +49,7 @@ export default function Page({params}: any) {
             <tbody>
             {order.items.map((i, idx) => <tr key={i.id}>
                 <TableColumn>{i.title}</TableColumn>
-                <TableColumn>{toShowtime(i.variant.options[0].value)}
+                <TableColumn>{toShowtime(i.variant.startsAt)}
                 </TableColumn>
                 <TableColumn>
                     {i.refundable !== 0 && <select name={`quantity[${idx}]`} onChange={ (e: any) => props.values.quantity[idx] = e.target.value}>
