@@ -9,7 +9,6 @@ import {Seat, SeatNumberAndId, SeatStatus, selectedImageUrl} from "./seat";
 import {SeatAllocation} from "../../models/models";
 import {Rubberband} from "./make-rubberband";
 import GenericObject from "./generic-object";
-import {Viewport} from "pixi-viewport";
 
 export type OnAdminSeatSelectProps = {
     openSeats: Seat[]
@@ -143,9 +142,19 @@ export class SeatingChartContainer extends Container {
     }
 
 
-    boundItUp(viewport: Viewport) {
+    boundItUp(stage: any, width: number, height: number) {
+        const ratio = width/height
         const bounds = this.getLocalBounds()
-        viewport.ensureVisible(bounds.x, bounds.y, bounds.width, bounds.height, true)
+        const oldSize = {
+            width: bounds.width,
+            height: bounds.height,
+            x: bounds.x,
+            y: bounds.y
+        }
+        const renderer = autoDetectRenderer({width, height})
+        stage.scale.set(renderer.screen.width / oldSize.width, renderer.screen.height / oldSize.height);
+        stage.pivot.set(oldSize.x, oldSize.y);
+        return oldSize
     }
 
     addObject(params: {type: string}) {
