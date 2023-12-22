@@ -25,8 +25,6 @@ export default function SeatingChartForm({seatingChartContainer, bound}: Seating
                 const viewport = new pv.Viewport({
                     screenWidth: window.innerWidth,
                     screenHeight: window.innerHeight,
-                    worldWidth: bound ? (stageContainer.current as any).clientWidth : 1000,
-                    worldHeight: bound ? (stageContainer.current as any).clientHeight : 1000,
                     events: app.renderer.events // the interaction module is important for wheel to work properly when renderer.view is placed or scaled
                 })
                 viewport.addChild(seatingChartContainer)
@@ -36,17 +34,17 @@ export default function SeatingChartForm({seatingChartContainer, bound}: Seating
                     .pinch()
                     .wheel()
                     .decelerate()
+
+                if (bound) {
+                    setLoading(true)
+                    setTimeout(() => {
+                        seatingChartContainer.boundItUp(viewport)
+                        setLoading(false)
+                    }, 2000)
+                }
             }
 
-            if (bound) {
-                setLoading(true)
-                setTimeout(() => {
-                    seatingChartContainer.boundItUp(app.stage,
-                        (stageContainer.current as any).clientWidth as number,
-                        (stageContainer.current as any).clientHeight)
-                    setLoading(false)
-                }, 2000)
-            }
+
         }
 
         load()
