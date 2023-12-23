@@ -18,18 +18,33 @@ export default function SeatingChartForm({seatingChartContainer, bound}: Seating
         if (app && !seatingChartContainer) {
             app.stage.removeChildren()
         }
-        app.resizeTo = stageContainer.current as unknown as HTMLElement
-        app.stage.addChild(seatingChartContainer)
+        const load = async () => {
+            if (typeof window !== "undefined") {
+                app.resizeTo = stageContainer.current as unknown as HTMLElement
+                const pv = await import('pixi-viewport');
+                const viewport = new pv.Viewport({
+                    screenWidth: window.innerWidth,
+                    screenHeight: window.innerHeight,
+                    events: app.renderer.events // the interaction module is important for wheel to work properly when renderer.view is placed or scaled
+                })
+                viewport.addChild(seatingChartContainer)
+                app.stage.addChild(viewport)
+                viewport
+                    .drag()
+                    .pinch()
+                    .wheel()
+                    .decelerate()
 
-        if (bound) {
-            setLoading(true)
-            setTimeout(() => {
-                seatingChartContainer.boundItUp(app.stage,
-                    (stageContainer.current as any).clientWidth as number,
-                    (stageContainer.current as any).clientHeight)
-                setLoading(false)
-            }, 2000)
+                if (bound) {
+                    setLoading(true)
+                    setTimeout(() => {
+                        seatingChartContainer.boundItUp(viewport)
+                        setLoading(false)
+                    }, 2000)
+                }
+            }
         }
+        load()
     }, [app, seatingChartContainer, stageContainer])
 
     return <>
