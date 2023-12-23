@@ -1,4 +1,4 @@
-import {autoDetectRenderer, Container, FederatedPointerEvent, Sprite, Texture} from "pixi.js";
+import {autoDetectRenderer, Container, FederatedPointerEvent, Graphics, Sprite, Texture} from "pixi.js";
 import {
     CreateSeatingBlockFromDimensionsInput,
     CreateSeatingBlockFromSavedStateInput,
@@ -145,6 +145,11 @@ export class SeatingChartContainer extends Container {
 
     boundItUp(viewport: Viewport) {
         const bounds = this.getLocalBounds()
+        var graphics = new Graphics();
+        graphics.beginFill(0xFFFF00);
+        graphics.lineStyle(5, 0xFF0000);
+        graphics.drawRect(0, 0, 300, 200);
+        viewport.addChild(graphics);
         viewport.ensureVisible(bounds.x, bounds.y, bounds.width, bounds.height, true)
     }
 
