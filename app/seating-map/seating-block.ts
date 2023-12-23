@@ -91,11 +91,13 @@ function addSeatHoverLabels(s: Seat, parent: any) {
         seatMarker.addChild(gr)
         parent.addChild(seatMarker)
     }
-    s.onpointerleave = (e) => {
+    const out = (e: any) => {
         if (seatMarker) {
             parent.removeChild(seatMarker);
         }
     }
+    s.onmouseout = out
+    s.onpointerleave = out
 }
 function createHeader(label: string, x: number, y: number) {
     const header = new Label(label, {

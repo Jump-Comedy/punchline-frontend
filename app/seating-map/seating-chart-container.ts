@@ -144,12 +144,16 @@ export class SeatingChartContainer extends Container {
 
 
     boundItUp(viewport: Viewport) {
-        const bounds = this.getLocalBounds()
+        const bounds = viewport.getLocalBounds()
         var graphics = new Graphics();
         graphics.beginFill(0xFFFF00);
         graphics.lineStyle(5, 0xFF0000);
-        graphics.drawRect(0, 0, 300, 200);
-        viewport.addChild(graphics);
+        graphics.alpha = 0.2
+        graphics.drawRect(bounds.x, bounds.y, bounds.width, bounds.height);
+        viewport.animate({
+            scale: bounds.width / viewport.width
+        })
+        viewport.moveCorner(bounds.x, bounds.y)
         viewport.ensureVisible(bounds.x, bounds.y, bounds.width, bounds.height, true)
     }
 
