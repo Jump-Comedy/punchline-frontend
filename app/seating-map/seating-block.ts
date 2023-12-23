@@ -94,8 +94,11 @@ function addSeatHoverLabels(s: Seat, parent: any) {
     const out = (e: any) => {
         if (seatMarker) {
             parent.removeChild(seatMarker);
+            seatMarker = null
         }
     }
+    s.ontouchendoutside = out
+    s.ontouchend = out
     s.onmouseout = out
     s.onpointerleave = out
 }
