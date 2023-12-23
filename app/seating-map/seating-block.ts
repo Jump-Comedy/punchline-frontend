@@ -89,7 +89,7 @@ function addSeatHoverLabels(s: Seat, parent: any) {
 
         gr.addChild(text)
         seatMarker.addChild(gr)
-    parent.addChild(seatMarker)
+        parent.addChild(seatMarker)
     }
     s.onpointerleave = (e) => {
         if (seatMarker) {
