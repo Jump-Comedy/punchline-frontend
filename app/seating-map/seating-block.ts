@@ -97,12 +97,7 @@ function addSeatHoverLabels(s: Seat, parent: any) {
             seatMarker = null
         }
     }
-    s.ontouchendoutside = out
-    s.ontouchend = out
-    s.onmouseout = out
-    s.onmouseup = out
     s.ontouchmove = out
-    s.onpointerout = out
     s.onpointerleave = out
 }
 function createHeader(label: string, x: number, y: number) {
