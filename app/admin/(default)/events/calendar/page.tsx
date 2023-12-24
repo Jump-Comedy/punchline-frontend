@@ -3,18 +3,23 @@ import {Calendar, dayjsLocalizer} from 'react-big-calendar'
 import dayjs from 'dayjs'
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import {useCalendarEvents} from "../../../../../hooks/calendar-events";
-import EmptyListState from "../../../../../components/empty-list-state";
 import {PageNameNew} from "../../../../../components/page-name-new";
 import Link from "next/link";
 import {EventFilterTabs} from "../../../../../components/events-filter-tab";
 import * as React from "react";
 import {CalendarEvent, EventListFilterTypes} from "../../../../../models/models";
 import {useRouter} from "next/navigation";
+import EmptyListState from "../../../../../components/empty-list-state";
+
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 
 const localizer = dayjsLocalizer(dayjs)
-
+function fromUtcToTimezoneDate(str: string, timezone: string): Date {
+    // @ts-ignore
+    const tzDate = dayjs(str).tz(timezone)
+    return new Date(tzDate.year(), tzDate.month(), tzDate.date(), tzDate.hour(), tzDate.minute())
+}
 
 export default function Page() {
 
@@ -31,14 +36,11 @@ export default function Page() {
         {events && events.length !== 0 && <Calendar
             localizer={localizer}
             events={events}
-            startAccessor={ (d: any) => {
-                // @ts-ignore
-                return dayjs.tz(dayjs.utc(d.start), d.timezone).toDate()}
-        }
-            endAccessor={ (d: any) => {
-                // @ts-ignore
-                return dayjs.tz(dayjs.utc(d.end), d.timezone).toDate()
+            startAccessor={
+                (d: any) => fromUtcToTimezoneDate(d.start, d.timezone)
             }
+            endAccessor={
+                (d: any) => fromUtcToTimezoneDate(d.end, d.timezone)
             }
             style={{ height: 500 }}
             timeslots={2}
