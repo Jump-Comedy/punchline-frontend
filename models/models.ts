@@ -744,4 +744,5 @@ export type CalendarEvent = {
     end: Date
     productId: string
     timezone: string
+    thumbnail: string
 }
