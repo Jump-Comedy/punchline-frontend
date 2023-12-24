@@ -48,7 +48,7 @@ const summary = (item: any) => <div className={"flex bordered border-2 rounded-x
             </tr>}
             {item.payoutFees !== 0 && <tr>
                 <td className={"flex gap-x-2 items-center"}><FaCircleMinus className={"text-red-400"}/> <div>Payout Fees</div></td>
-                <td><div className={"flex items-center gap-x-2"}><div>{formatAmount(item.currency, item.payoutFees)}</div><a className={"text-xs text-gray-400"} href={"https://docs.jumpcomedy.com/service-fees/"}>Avoid</a></div></td>
+                <td><div className={"flex items-center gap-x-2"}><div>{formatAmount(item.currency, item.payoutFees)}</div><a className={"text-xs text-gray-400"} href={"https://docs.jumpcomedy.com/service-fees/#optional-payout-service-fees"}>Avoid</a></div></td>
             </tr>}
             <tr className={"bg-green-200"}>
                 <td className={"flex gap-x-2 items-center font-bold"}><FaCheckCircle className={"text-green-700 font-bold"}/> <div>Payable</div></td>
