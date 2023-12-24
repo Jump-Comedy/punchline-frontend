@@ -10,10 +10,17 @@ import * as React from "react";
 import {CalendarEvent, EventListFilterTypes} from "../../../../../models/models";
 import {useRouter} from "next/navigation";
 import EmptyListState from "../../../../../components/empty-list-state";
+import Image from "next/image";
 
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 
+const EventDisplay = ({event}: {event: CalendarEvent}) => {
+    return <div className={"flex gap-x-1"}>
+        <Image className={"rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
+        <div className={"text-sm text-color: white"}>{event.title}</div>
+    </div>
+}
 const localizer = dayjsLocalizer(dayjs)
 function fromUtcToTimezoneDate(str: string, timezone: string): Date {
     // @ts-ignore
@@ -42,6 +49,7 @@ export default function Page() {
             endAccessor={
                 (d: any) => fromUtcToTimezoneDate(d.end, d.timezone)
             }
+            components={ {event: EventDisplay}}
             style={{ height: 500 }}
             timeslots={2}
             min={new Date(1972, 0, 1, 16, 0, 0)}
