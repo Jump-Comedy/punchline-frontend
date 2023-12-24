@@ -694,7 +694,8 @@ export interface ActionValues {
 export enum EventListFilterTypes {
     SHOW_PAST = "show-past",
     SHOW_UPCOMING = "show-upcoming",
-    SHOW_ALL = "show-all"
+    SHOW_ALL = "show-all",
+    CALENDAR = "calendar"
 }
 
 export enum TicketStatus {
@@ -735,4 +736,11 @@ export interface SurveyResult {
         question: Question,
         answer: Answer
     }[]
+}
+
+export type CalendarEvent = {
+    title: string
+    start: Date
+    end: Date
+    productId: string
 }

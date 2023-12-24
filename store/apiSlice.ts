@@ -6,6 +6,7 @@ import {
     AccountPrivilege, ActionType,
     AuthError, Automation,
     BatchJobLog,
+    CalendarEvent,
     Campaign,
     City,
     ContentBlock,
@@ -181,6 +182,12 @@ export const apiSlice = createApi({
                     url: '/admin/products',
                     params: input
                 })
+        }),
+        getEventsForCalendar: builder.query<CalendarEvent[], string>({
+            query: (accountId) => ({
+                url: `/admin/products/calendar?accountId=${accountId}`,
+            }),
+            transformResponse: (response: {data: CalendarEvent[]}) => response.data
         }),
         getProduct: builder.query<Product, string>({
             query: (productId) => `/admin/products/${productId}`,
@@ -1281,6 +1288,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetEventsForCalendarQuery,
     useUpdateBrandSettingsMutation,
     useCreateSeatingChartFromTemplateMutation,
     useLazyGetSeatingChartTemplatesQuery,
