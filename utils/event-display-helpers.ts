@@ -1,14 +1,12 @@
 import {Product, ProductVariant} from "../models/models";
-import {SHOWTIME_FORMAT_DISPLAY, toShowtime} from "./date";
+import {toShowtime} from "./date";
 import dayjs from "dayjs";
 
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 export const consolidatedShowtimes = (product: Product, showPast: boolean = false) => {
-    const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (
-        v.options.map(o => toShowtime(o.value))
-    )).flat()
+    const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (toShowtime(v.startsAt)))
     if (!showPast && showtimes.length > 2) {
         return showtimes.slice(0, 2).concat("More...")
     } else if (showPast && showtimes.length > 2) {
