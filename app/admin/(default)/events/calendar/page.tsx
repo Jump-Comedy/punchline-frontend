@@ -17,8 +17,9 @@ const localizer = dayjsLocalizer(dayjs)
 export default function Page() {
 
     const events = useCalendarEvents()
-    if (!events) return <div>Loading...</div>
     const router = useRouter()
+
+    if (!events) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Manage Events"}>
             <Link href={"/admin/events/create"} className={"btn btn-primary btn-sm sm:btn-md"}>Create Event</Link>
