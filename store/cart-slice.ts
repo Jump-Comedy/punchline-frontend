@@ -61,10 +61,12 @@ export const updateCustomerIdInCart = createAsyncThunk('medusa/carts/update-cust
     return response.cart
 })
 
-export const addPromoCode = createAsyncThunk('medusa/carts/add-promo-code', async (code: string, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
-    const response = await medusa.carts.update(cartId, {
-        discounts: [{code}]
+export const addPromoCode = createAsyncThunk('medusa/carts/add-promo-code', async (payload: {
+    discountCode: string,
+    cartId: string
+}, thunkAPI) => {
+    const response = await medusa.carts.update(payload.cartId, {
+        discounts: [{code: payload.discountCode}]
     })
     const cart = await addShippingOption(response.cart)
     await thunkAPI.dispatch(replaceCart(cart))
@@ -72,26 +74,29 @@ export const addPromoCode = createAsyncThunk('medusa/carts/add-promo-code', asyn
 
 })
 
-export const addGiftCardCode = createAsyncThunk('medusa/carts/add-gift-card-code', async (code: string, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
-    const response = await medusa.carts.update(cartId, {
-        gift_cards: [{code}]
+export const addGiftCardCode = createAsyncThunk('medusa/carts/add-gift-card-code', async (payload: {
+    giftCardCode: string,
+    cartId: string
+}, thunkAPI) => {
+    const response = await medusa.carts.update(payload.cartId, {
+        gift_cards: [{code: payload.giftCardCode}]
     })
     const cart = await addShippingOption(response.cart)
     await thunkAPI.dispatch(replaceCart(cart))
     return cart
 })
 
-export const removePromoCode = createAsyncThunk('medusa/carts/remove-promo-code', async (code: string, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
-    const response = await medusa.carts.deleteDiscount(cartId, code)
+export const removePromoCode = createAsyncThunk('medusa/carts/remove-promo-code', async (payload: {
+    discountCode: string,
+    cartId: string
+}, thunkAPI) => {
+    const response = await medusa.carts.deleteDiscount(payload.cartId, payload.discountCode)
     const cart = await addShippingOption(response.cart)
     await thunkAPI.dispatch(replaceCart(cart))
     return cart
 })
 
-export const removeGiftCardCode = createAsyncThunk('medusa/carts/remove-gift-card-code', async (code: string, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
+export const removeGiftCardCode = createAsyncThunk('medusa/carts/remove-gift-card-code', async (cartId: string, thunkAPI) => {
     const response = await medusa.carts.update(cartId, {gift_cards: []})
     const cart = await addShippingOption(response.cart)
     await thunkAPI.dispatch(replaceCart(cart))

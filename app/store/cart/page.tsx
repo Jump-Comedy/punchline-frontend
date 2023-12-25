@@ -75,7 +75,7 @@ export default function Page() {
         setApplyPromoCodeLoadingIndicator(true)
         e.preventDefault()
         if (promoCode.trim() !== '') {
-            const result = await dispatch(addPromoCode(promoCode.trim()))
+            const result = await dispatch(addPromoCode({discountCode: promoCode.trim(), cartId: cart.id}))
             if (!result.payload) {
                 toast.warning("Could not apply promo code", toastOptions);
             } else {
@@ -89,7 +89,7 @@ export default function Page() {
         setApplyGiftCardLoadingIndicator(true)
         e.preventDefault()
         if (giftCardCode.trim() !== '') {
-            const result = await dispatch(addGiftCardCode(giftCardCode.trim()))
+            const result = await dispatch(addGiftCardCode({giftCardCode: giftCardCode.trim(), cartId: cart.id}))
             if (!result.payload) {
                 toast.warning("Could not apply gift card", toastOptions);
             } else {
@@ -108,7 +108,7 @@ export default function Page() {
 
     const removeDiscount = async (code: string) => {
         if (code.trim() !== '') {
-            const result = await dispatch(removePromoCode(code))
+            const result = await dispatch(removePromoCode({discountCode: code, cartId: cart.id}))
             if (!result.payload) {
                 toast.warning("Could not remove promo code", toastOptions);
             } else {
@@ -119,7 +119,7 @@ export default function Page() {
 
     const removeGiftCard = async (code: string) => {
         if (code.trim() !== '') {
-            const result = await dispatch(removeGiftCardCode(code))
+            const result = await dispatch(removeGiftCardCode(cart.id))
             if (!result.payload) {
                 toast.warning("Could not remove gift card", toastOptions);
             } else {
