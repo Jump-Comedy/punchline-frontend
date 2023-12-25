@@ -27,7 +27,7 @@ export function useStoreUser() {
             sendGaEvent('login', {})
             setEmail(customer.email)
             setPictureVar(customer)
-            dispatch(updateCustomerIdInCart(customer.id))
+            dispatch(updateCustomerIdInCart({customerId: customer.id, cartId}))
         }
     }, [customer, cartId])
 
