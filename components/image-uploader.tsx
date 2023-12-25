@@ -20,7 +20,7 @@ export default function ImageUploader({onClose, onSelect}: ImageUploaderProps) {
             setImages(await getImages().unwrap())
         }
         load()
-    }, [render])
+    }, [render, getImages])
 
     const selectImage = (index: number) => {
         if (onSelect && images) {
