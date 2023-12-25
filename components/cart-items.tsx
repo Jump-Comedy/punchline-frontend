@@ -26,7 +26,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
 
     const internalDeleteLineItem = async (lineItemId: string) => {
         setDeleteItemLoadingIndicator(lineItemId)
-        await dispatch(deleteLineItemFromCart(lineItemId))
+        await dispatch(deleteLineItemFromCart({lineItemId, cartId: cart.id}))
         if (deleteLineItem) deleteLineItem()
         setDeleteItemLoadingIndicator("")
     }

@@ -43,9 +43,11 @@ export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line
     }
 })
 
-export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (lineItemId: string, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
-    const response = await medusa.carts.lineItems.delete(cartId, lineItemId)
+export const deleteLineItemFromCart = createAsyncThunk('medusa/carts/delete-line-item', async (payload: {
+    lineItemId: string,
+    cartId: string
+}, thunkAPI) => {
+    const response = await medusa.carts.lineItems.delete(payload.cartId, payload.lineItemId)
     return addShippingOption(response.cart)
 })
 
