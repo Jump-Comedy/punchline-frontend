@@ -90,7 +90,7 @@ export default function VariantSeatingManager({variantId, onClose}: {variantId: 
             setSeatingChartContainer(seatingChartContainer1)
         }
         load()
-    }, [getVariant, getSeatAllocations, getSeatingChart, render])
+    }, [getVariant, getSeatAllocations, getSeatingChart, render, variantId])
 
     if (!seatingChartContainer || !variant) return <></>
     return <div>

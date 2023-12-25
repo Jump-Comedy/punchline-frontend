@@ -45,7 +45,7 @@ export default function SeatingChartForm({seatingChartContainer, bound}: Seating
             }
         }
         load()
-    }, [app, seatingChartContainer, stageContainer])
+    }, [app, seatingChartContainer, stageContainer, bound])
 
     return <>
         <div className={"flex"}>

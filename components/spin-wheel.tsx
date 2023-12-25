@@ -60,7 +60,7 @@ export default function SpinWheel({sectionCount, win, onGameComplete}: {win: boo
     useEffect(() => {
         const data = generateData(sectionCount)
         setData(data)
-    }, [])
+    }, [sectionCount])
 
     if (!data || data.length === 0) return <div>Loading...</div>
     return <div className={"flex flex-col gap-8 items-center"}>

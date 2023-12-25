@@ -46,7 +46,7 @@ export default function SeatSelector() {
     }, [cart])
 
     useEffect(() => {
-        if (!showSeatSelector) return
+        if (!showSeatSelector || !cart) return
         const load = async () => {
             const seating = cart.context.seating as Seating
             const variantSeating = seating.variantSeating.find(vs => vs.seatSelections.length < vs.seatSelectionsRequired)
@@ -72,7 +72,7 @@ export default function SeatSelector() {
         }
         load()
 
-    }, [showSeatSelector])
+    }, [showSeatSelector, cart])
 
     const saveSeatSelection = useToastErrorHandler(async () => {
         const params = {

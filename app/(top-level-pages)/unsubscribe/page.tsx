@@ -23,7 +23,7 @@ export default function Page() {
             }
         }
         load()
-    }, [searchParams])
+    }, [searchParams, unsubscribe])
 
     return <>
         {unsubscribed && <Message message={"You have been unsubscribed."} type={"success"} title={"Unsubscribed"} />}

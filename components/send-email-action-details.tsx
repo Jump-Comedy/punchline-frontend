@@ -68,7 +68,7 @@ export default function SendEmailActionDetails({automationId}: SendEmailActionDe
                 editor.loadDesign(JSON.parse(json.fieldValue))
             }
         }
-    }, [])
+    }, [automation])
 
     if (!automation || !account) return <div>Loading...</div>
     return <div>
