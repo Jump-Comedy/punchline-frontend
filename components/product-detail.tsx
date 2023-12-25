@@ -7,7 +7,7 @@ import {Participants} from "./participants";
 import {toast, ToastContainer} from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
 import React, {useCallback, useEffect, useState} from "react";
-import {addLineItemToCart, fetchCart} from "../store/cart-slice";
+import {addLineItemToCart, replaceCart} from "../store/cart-slice";
 import {toastOptions} from "../utils/toast-options";
 import {createAddToCartPayload, sendGaEvent} from "../utils/google-analytics";
 import {useAppDispatch} from "../store/store";
@@ -63,7 +63,7 @@ export default function ProductDetail({product}: {product: Product}) {
         } else {
             sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariant?.id))
             if (selectedVariant?.seatingChart) {
-                await dispatch(fetchCart())
+                dispatch(replaceCart(result.payload))
                 setLoadingAddToCartAndCheckout(false)
                 return
             }
