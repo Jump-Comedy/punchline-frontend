@@ -49,14 +49,15 @@ export default function ProductDetail({product}: {product: Product}) {
     }, [cart, product])
 
     const addToCart = async (action: string) => {
+        if (!cart) return
         if (action === "checkout") {
             setLoadingAddToCartAndCheckout(true)
         }
         const lineItem = {
-            variant_id: selectedVariant?.id,
+            variant_id: selectedVariant?.id as string,
             quantity: selectedQuantity
         };
-        const result = await dispatch(addLineItemToCart(lineItem));
+        const result = await dispatch(addLineItemToCart({...lineItem, cartId: cart.id as string}));
         if (isApiError(result.payload)) {
             toastWarning(result.payload)
         } else {

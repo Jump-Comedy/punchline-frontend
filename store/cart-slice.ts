@@ -7,10 +7,13 @@ import {LocationResult} from "../models/models";
 
 const medusa = new Medusa({baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string, maxRetries: 3});
 
-export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (lineItem: any, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
+export const addLineItemToCart = createAsyncThunk('medusa/carts/add-line-item', async (payload: {
+    variant_id: string,
+    quantity: number,
+    cartId: string
+}, thunkAPI) => {
     try {
-        const response = await medusa.carts.lineItems.create(cartId, lineItem);
+        const response = await medusa.carts.lineItems.create(payload.cartId, {variant_id: payload.variant_id, quantity: payload.quantity});
         return addShippingOption(response.cart)
     } catch (e: any) {
         return rejectOrThrowError(e, thunkAPI)

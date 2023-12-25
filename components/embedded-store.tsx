@@ -55,7 +55,7 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
             variant_id: selection.variantId,
             quantity: selection.quantity
         };
-        const result = await dispatch(addLineItemToCart(lineItem));
+        const result = await dispatch(addLineItemToCart({...lineItem, cartId: cart.id}));
         if (!result.payload) {
             toast.warning('Could not add to cart.', toastOptions);
         } else {
