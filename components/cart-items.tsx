@@ -40,7 +40,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
         if (isNaN(quantity)) {
             setUpdateItemLoadingIndicator("")
         }
-        const result = await dispatch(updateLineItemQuantity({lineItemId, quantity}))
+        const result = await dispatch(updateLineItemQuantity({lineItemId, quantity, cartId: cart.id}))
         if (updateQuantity) updateQuantity(result)
         setUpdateItemLoadingIndicator("")
     }

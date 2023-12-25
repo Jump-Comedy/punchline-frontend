@@ -30,10 +30,13 @@ async function addShippingOption(cart: Partial<Cart>) {
     return cart
 }
 
-export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: any, thunkAPI) => {
-    const cartId = localStorage.getItem("cartId") as string;
+export const updateLineItemQuantity = createAsyncThunk('medusa/carts/update-line-item-quantity', async (update: {
+    lineItemId: string
+    cartId: string
+    quantity: number
+}, thunkAPI) => {
     try {
-        const response = await medusa.carts.lineItems.update(cartId, update.lineItemId, {quantity: update.quantity})
+        const response = await medusa.carts.lineItems.update(update.cartId, update.lineItemId, {quantity: update.quantity})
         return addShippingOption(response.cart)
     } catch (e: any) {
         return rejectOrThrowError(e, thunkAPI)
