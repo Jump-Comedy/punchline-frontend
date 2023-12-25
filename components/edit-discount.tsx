@@ -39,7 +39,7 @@ export function EditDiscount({onComplete, onClose, discountId}: EditDiscountProp
             }
         }
         load()
-    }, [getDiscount])
+    }, [getDiscount, discountId])
 
     const updateDiscountHandler = async (values: DiscountValues) => {
         try {

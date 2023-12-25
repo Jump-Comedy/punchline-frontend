@@ -35,7 +35,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [])
+    }, [dispatch, getPosLocationByLocationIdentifier, params, router])
 
     if (!message) return <>Loading...</>
     return <div>

@@ -65,7 +65,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
         setProducts(products.data?.items as Product[])
         initialize(products.data?.count as number)
 
-    }, [getProducts, account])
+    }, [getProducts, account, filterType])
 
 
     useEffect(() => {
