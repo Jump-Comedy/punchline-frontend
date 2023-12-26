@@ -36,8 +36,9 @@ export default function SubscriberCharts() {
                         })
                         setSubscriberCumulativeSum(withCumulativeSum)
                     }}>
-                        <div>
-                            <SelectInput name={"city"} options={cities} defaultDisplay={"All Cities"}/>
+                        <div className={"flex flex-col"}>
+                            <div className={"text-xs"}>Cities</div>
+                            <SelectInput className={"text-xs"} name={"city"} options={cities} defaultDisplay={"All Cities"}/>
                         </div>
                     </ReportSelectionOptions>
                 </div>

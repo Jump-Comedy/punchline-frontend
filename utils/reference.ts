@@ -35,3 +35,21 @@ export const REPORTING_TIME_INTERVALS = [
     {id: ReportingTimeIntervalValues.QUARTERLY, name: "Quarterly"}
 ]
 
+export enum DateRangeOptions {
+    CUSTOM = "custom",
+    TODAY = "today",
+    YESTERDAY = "yesterday",
+    LAST_WEEK = "last-week",
+    LAST_MONTH = "last-month",
+    LAST_7_DAYS = "last-7-days",
+    LAST_30_DAYS = "last-30-days",
+}
+export const DATE_RANGE_OPTIONS = [
+    {id: DateRangeOptions.CUSTOM , name: "Custom"},
+    {id: DateRangeOptions.TODAY, name: "Today"},
+    {id: DateRangeOptions.YESTERDAY, name: "Yesterday"},
+    {id: DateRangeOptions.LAST_WEEK, name: "Last Week"},
+    {id: DateRangeOptions.LAST_MONTH, name: "Last Month"},
+    {id: DateRangeOptions.LAST_7_DAYS, name: "Last 7 Days"},
+    {id: DateRangeOptions.LAST_30_DAYS, name: "Last 30 Days"},
+]
