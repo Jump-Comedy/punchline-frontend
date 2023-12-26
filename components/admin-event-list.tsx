@@ -192,7 +192,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                             <div onClick={() => setShowSearchBox(false)}><FaX /></div>
                             <div><SearchBox getSelectableUrl={ (result: any) => {
                                 return `/admin/events/${result.id}/edit`
-                            }} indexes={["products-admin"]} matchingStrategy={"all"} staticKeywords={[md5(account.id)]}/></div>
+                            }} indexes={["products-admin"]} staticKeywords={[md5(account.id)]}/></div>
                         </div>
                         }
                     </div>
