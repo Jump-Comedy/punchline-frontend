@@ -7,7 +7,11 @@ const client = new MeiliSearch({
     apiKey: process.env.NEXT_PUBLIC_MEILISEARCH_API_KEY as string,
 })
 
-export default function SearchBox() {
+type SearchBoxProps = {
+    indexes: string[]
+}
+
+export default function SearchBox({indexes}: SearchBoxProps) {
     const router = useRouter()
     const [value, setValue] = useState("");
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
@@ -18,12 +22,7 @@ export default function SearchBox() {
         const minCharsBeforeSearching = 3
         if (v && v.length >= minCharsBeforeSearching) {
             const result = await client.multiSearch({
-                queries: [
-                    {
-                        indexUid: "products",
-                        q: v,
-                    }
-                ]
+                queries: indexes.map(index => ({q: v, indexUid: index}) )
             })
             const searchResults = result.results.flatMap(r => r.hits)
             setSearchResults(searchResults)
