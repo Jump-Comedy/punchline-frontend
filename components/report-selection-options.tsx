@@ -22,7 +22,7 @@ export default function ReportSelectionOptions({onChange, children}: {onChange: 
 
     useEffect(() => {
         onChange(initialValues)
-    }, [onChange]);
+    }, []);
     const [dateRange, setDateRange] =
         useState<[Date | null, Date | null]>([initialValues.startAt, initialValues.endAt]);
     const [startDate, endDate] = dateRange;
