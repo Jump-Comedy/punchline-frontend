@@ -12,9 +12,10 @@ type SearchBoxProps = {
     staticKeywords?: string[]
     matchingStrategy?: "last" | "all"
     getSelectableUrl?: (result: any) => string
+    filter?: string
 }
 
-export default function SearchBox({indexes, staticKeywords, matchingStrategy, getSelectableUrl}: SearchBoxProps) {
+export default function SearchBox({indexes, staticKeywords, matchingStrategy, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
     const [value, setValue] = useState("");
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
@@ -33,7 +34,8 @@ export default function SearchBox({indexes, staticKeywords, matchingStrategy, ge
                         {
                             q: v + (staticKeywords ? ` ${staticKeywords?.join(" ")}` : ""),
                             indexUid: index,
-                            matchingStrategy
+                            matchingStrategy,
+                            filter
                         }
                     )
                 )
