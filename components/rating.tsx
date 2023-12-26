@@ -2,7 +2,7 @@
 import {Form, Formik, FormikValues} from "formik";
 import {FaStar} from "react-icons/fa";
 import {TextInput} from "./forms/text-input";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useStoreUser} from "../hooks/store-user";
 import {toastOptions} from "../utils/toast-options";
 import {toast, ToastContainer} from "react-toastify";
@@ -45,6 +45,15 @@ export default function Rating(context: RatingContext) {
     const [reviewPosted, setReviewPosted] = useState(false)
     const [exceptionWhenLoadingReview, setExceptionWhenLoadingReview] = useState(false)
 
+    const rate = useCallback(async (rating: number) => {
+        try {
+            const r = await postReview({...context, rating, note: review?.note, encryptedCustomerId}).unwrap()
+            setReview(r)
+        } catch (e: any) {
+            toast.warning("Star rating could not be recorded", toastOptions)
+        }
+    }, [postReview, context, encryptedCustomerId, review])
+
     useEffect(() => {
         if (!loggedIn && !encryptedCustomerId) {
            return
@@ -73,16 +82,9 @@ export default function Rating(context: RatingContext) {
         } else {
             load()
         }
-    }, [loggedIn, rating, encryptedCustomerId, context])
+    }, [loggedIn, rating, encryptedCustomerId, context, getSingleReview, rate])
 
-    const rate = async (rating: number) => {
-        try {
-            const r = await postReview({...context, rating, note: review?.note, encryptedCustomerId}).unwrap()
-            setReview(r)
-        } catch (e: any) {
-            toast.warning("Star rating could not be recorded", toastOptions)
-        }
-    }
+
 
     if (getSingleReviewStatus.isLoading) return <div>Loading...</div>
     return <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={async (values) => {

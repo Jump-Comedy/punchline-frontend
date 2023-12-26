@@ -48,7 +48,7 @@ export default function Page({params}: any){
             }
         }
         load()
-    }, [])
+    }, [getProduct, params.productId])
 
     useEffect(() => {
         if (!tickets) return
@@ -76,7 +76,7 @@ export default function Page({params}: any){
         if (!scanAllVariants) return
         loadAllVariants(params.productId)
 
-    }, [scanAllVariants])
+    }, [scanAllVariants, params.productId])
 
     const checkInByTicketId = async (ticketId: string, fromScanner: boolean = false) => {
             try {

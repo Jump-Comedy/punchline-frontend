@@ -40,7 +40,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [refresh])
+    }, [refresh, getBatchJobLogs, medusa.admin.batchJobs, params.batchJobId])
 
     if (!batchJob) return <div>Loading...</div>
     return <div>

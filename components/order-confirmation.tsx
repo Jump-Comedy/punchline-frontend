@@ -31,7 +31,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
     }, 'Tickets Downloaded')
 
     useEffect(() => {
-        if (cartId) {
+        if (cartId && posthog) {
             const load = async () => {
                 const orderByCardIdResult = await getOrderByCartId(cartId).unwrap()
                 setOrder(orderByCardIdResult)
@@ -44,7 +44,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
             }
             load()
         }
-    }, [cartId, getOrderByCartId])
+    }, [cartId, getOrderByCartId, posthog])
     if (order === undefined) return <></>;
     return <>
         <a ref={downloadLinkRef}></a>

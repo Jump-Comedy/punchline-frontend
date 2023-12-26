@@ -91,7 +91,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
     useEffect(() => {
         if (!loggedIn) return;
         dispatch(initializeAccounts())
-    }, [loggedIn])
+    }, [loggedIn, dispatch])
 
     useEffect(() => {
         if (!account) return
@@ -109,7 +109,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
             return withActiveSelected
 
         })
-    }, [account])
+    }, [account, hasPrivilege, hasRole, pathname])
 
     const logout = async () => {
         await logoutAdminUser()

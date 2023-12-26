@@ -5,7 +5,7 @@ import {
     useLazyGetTicketsForVariantQuery
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {Ticket} from "../../../../../../models/models";
 import {ProductVariant} from "@medusajs/medusa";
 import Link from "next/link";
@@ -53,12 +53,12 @@ export default function Page({params}: any) {
     const [sortByName, setSortByName] = useState(false)
     const {data: product} = useGetProductQuery(params.productId)
 
-    const loadVariant = async (productVariantId: string) => {
+    const loadVariant = useCallback(async (productVariantId: string) => {
         const variant = (await getProductVariant(productVariantId)).data as ProductVariant
         setVariant(variant)
         const tickets = await getTicketsForVariant(variant.id).unwrap()
         setTickets(tickets)
-    }
+    }, [getProductVariant, getTicketsForVariant])
 
     useEffect(() => {
         if (!product) return

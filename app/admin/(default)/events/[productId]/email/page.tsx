@@ -1,6 +1,6 @@
 "use client"
 import * as React from "react";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {
     useGetProductQuery,
     useLazyGetCustomerCountByVariantIdQuery,
@@ -51,12 +51,12 @@ export default function Page({params}: any) {
         }
     }
 
-    const setSelectedProduct = (productId: string) => {
+    const setSelectedProduct = useCallback((productId: string) => {
        const p = products.find(p => p.id === productId)
         if (p) {
             setVariants(p.variants)
         }
-    }
+    }, [products])
 
     useEffect(() => {
         if (!account) return
@@ -66,7 +66,7 @@ export default function Page({params}: any) {
             setProducts(products.data?.items as Product[])
         }
         load()
-    }, [getProducts, params.productId, products, account])
+    }, [getProducts, params.productId, products, account, setSelectedProduct])
 
     if (!products) return <>Loading...</>
 

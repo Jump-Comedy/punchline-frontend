@@ -26,7 +26,7 @@ export default function Page() {
         setReferralTransactions(transactions.items)
         initialize(transactions.count)
 
-    }, [setReferralTransactions, account])
+    }, [setReferralTransactions, account, getReferralTransactions])
 
     useEffect(() => {
         if (!account) return

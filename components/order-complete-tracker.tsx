@@ -21,11 +21,13 @@ export function OrderCompleteTracker({order}: OrderCompleteTrackerProps) {
         }))
         setTitle(order.items.map(i => i.variant.product.title).filter(onlyUnique).join(","))
 
-    }, [trackedEnabled])
+    }, [trackedEnabled, order])
 
     useEffect(() => {
-        sendGaEvent('purchase', createPurchasePayload(order))
-    }, [])
+        if (order) {
+            sendGaEvent('purchase', createPurchasePayload(order))
+        }
+    }, [order])
     return trackedEnabled ? <>
         <Script id={`order-loader-snippet-${order.id}`} strategy={"afterInteractive"}>
             {`

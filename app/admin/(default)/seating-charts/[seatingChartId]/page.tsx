@@ -53,8 +53,10 @@ export default function Page({params}: any) {
     })
 
     useEffect(() => {
-        load()
-    }, [])
+        if (load) {
+            load()
+        }
+    }, [load])
 
     const onSeatEditHandler = (seat: Seat, cb: any) => {
         setSeat(seat)

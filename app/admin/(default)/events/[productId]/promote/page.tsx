@@ -9,7 +9,7 @@ import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../../store/account-slice";
 import useTemplates from "../../../../../../hooks/templates";
 import HtmlBuilder from "../../../../../../components/html-builder";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {Campaign, FilterStrategy, SendStrategy, Template} from "../../../../../../models/models";
 import {HtmlExport} from "react-email-editor";
 import {toast, ToastContainer} from "react-toastify";
@@ -75,6 +75,14 @@ export default function Page({params}: any) {
         }
     }
 
+    const loadTemplate = useCallback((template: Template) => {
+        if (editor) {
+            const editorContent = JSON.parse(template.editorContent)
+            editorContent.body.values.backgroundColor = account?.brandColor1 ? account?.brandColor1 : '#fff';
+            editor.loadDesign(editorContent)
+        }
+    }, [editor])
+
     useEffect(() => {
         if (template) {
             loadTemplate(template)
@@ -82,15 +90,8 @@ export default function Page({params}: any) {
         if (campaignId) {
             getCampaign(campaignId).then((result) => setCampaign(result.data))
         }
-    }, [template, campaignId])
+    }, [template, campaignId, getCampaign, loadTemplate])
 
-    const loadTemplate = (template: Template) => {
-        if (editor) {
-            const editorContent = JSON.parse(template.editorContent)
-            editorContent.body.values.backgroundColor = account?.brandColor1 ? account?.brandColor1 : '#fff';
-            editor.loadDesign(editorContent)
-        }
-    }
 
     if (!product) return <div>Loading...</div>
     if (campaignId && !campaign) return <div>Loading Campaign...</div>

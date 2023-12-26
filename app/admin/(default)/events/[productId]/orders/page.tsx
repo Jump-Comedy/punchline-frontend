@@ -35,7 +35,7 @@ export default function Page({params}: any) {
         }
 
         load()
-    }, [getOrdersByProductId])
+    }, [getOrdersByProductId, params.productId])
 
     if (!product) return <div>Loading...</div>
     return <>

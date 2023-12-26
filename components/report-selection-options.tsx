@@ -11,16 +11,18 @@ export type ReportSelectionResults = {
     endAt: Date
     timePeriod: ReportingTimeIntervalValues
 }
+
+const initialValues: ReportSelectionResults = {
+    startAt: dayjs().subtract(1, "month").toDate(),
+    endAt: new Date(),
+    timePeriod: ReportingTimeIntervalValues.WEEKLY
+}
+
 export default function ReportSelectionOptions({onChange, children}: {onChange: (values: ReportSelectionResults) => void, children?: React.ReactNode}) {
 
-    const initialValues: ReportSelectionResults = {
-        startAt: dayjs().subtract(1, "month").toDate(),
-        endAt: new Date(),
-        timePeriod: ReportingTimeIntervalValues.WEEKLY
-    }
     useEffect(() => {
         onChange(initialValues)
-    }, [onChange, initialValues]);
+    }, [onChange]);
     const [dateRange, setDateRange] =
         useState<[Date | null, Date | null]>([initialValues.startAt, initialValues.endAt]);
     const [startDate, endDate] = dateRange;

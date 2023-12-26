@@ -32,11 +32,11 @@ export default function Page({params}: any) {
         setVariant(variant)
         const priceLists = _.uniqBy(variant?.prices.filter(p => p.price_list).map(p => p.price_list), (p) => p?.id)
         setPriceLists(priceLists as PriceList[])
-    }, [product])
+    }, [product, params.variantId])
 
     useEffect(() => {
         getProduct(params.productId).then(p => setProduct(p.data))
-    }, [render])
+    }, [render, getProduct, params.productId])
 
     function refresh() {
         setRender(r => r +1 )

@@ -66,7 +66,7 @@ export default function Page() {
             }
         }
         load();
-    }, [dispatch, render, account])
+    }, [dispatch, render, account, getPaymentAccounts])
 
     const deletePaymentDestinationHandler = async (id: string) => {
         try {
