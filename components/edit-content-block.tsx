@@ -29,7 +29,7 @@ export default function EditContentBlock(props: EditContentBlockProps) {
             }
         }
         load();
-    }, [props.id])
+    }, [props, getContentBlock])
 
     const updateHandler = async (values: ContentBlockValues) => {
         try {

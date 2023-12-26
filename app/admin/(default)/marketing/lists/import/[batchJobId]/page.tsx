@@ -33,7 +33,7 @@ export default function Page({params}: any) {
             setBatchJob((await medusa.admin.batchJobs.retrieve(params.batchJobId)).batch_job)
         }
         load()
-    }, [refresh])
+    }, [refresh, medusa, params, setBatchJob])
 
     if (!batchJob) return <div>Loading...</div>
     return <div>

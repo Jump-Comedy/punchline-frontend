@@ -90,10 +90,10 @@ function AppWrapper({children}: {children: React.ReactNode}) {
             dispatch(fetchCart())
         }
         load()
-    }, [getSite])
+    }, [getSite, dispatch])
 
     useEffect(() => {
         dispatch(clearMessages())
-    }, [pathname]);
+    }, [pathname, dispatch]);
     return <>{children}</>
 }

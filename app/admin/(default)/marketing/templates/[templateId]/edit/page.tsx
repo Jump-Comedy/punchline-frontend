@@ -20,7 +20,7 @@ export default function Page({params}: any) {
             setTemplate(t)
         }
         load()
-    }, [params.templateId])
+    }, [params.templateId, getTemplate])
     const updateTemplateHandler = useToastErrorHandler(async (values: TemplateValues) => {
             await updateTemplate( {...values, id: params.templateId, type: 'campaign-template'}).unwrap()
             window.location.replace("/admin/marketing/templates/")

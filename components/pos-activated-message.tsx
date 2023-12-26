@@ -14,7 +14,7 @@ export default function PosActivatedMessage() {
 
     useEffect(() => {
         dispatch(initializePos())
-    }, [])
+    }, [dispatch])
 
     return <>{posLocation && <div className={"bg-yellow-400 w-full flex gap-x-4 justify-center"}>
         <div className="text-black text-xl p-4 text-center">In-Person Payment Mode for {posLocation.account.name}</div>

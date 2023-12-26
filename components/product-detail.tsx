@@ -81,7 +81,7 @@ export default function ProductDetail({product}: {product: Product}) {
         setSelectedVariant(product.activeVariants.find(v => v.id === variantId))
         const hasInventory = product.activeVariants.find(v => v.id === variantId && (v.inventory_quantity != 0 || product.is_giftcard))
         setShowAddToBag(hasInventory !== undefined)
-    }, [])
+    }, [product])
 
     useEffect( () => {
         if (product.activeVariants.length !== 0) {

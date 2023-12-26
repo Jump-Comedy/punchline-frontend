@@ -53,19 +53,20 @@ export default function Page({params}: any) {
     const [sortByName, setSortByName] = useState(false)
     const {data: product} = useGetProductQuery(params.productId)
 
-    useEffect(() => {
-        if (!product) return
-        if (product.variants.length === 1) {
-            loadVariant(product.variants[0].id)
-        }
-    }, [product])
-
     const loadVariant = async (productVariantId: string) => {
         const variant = (await getProductVariant(productVariantId)).data as ProductVariant
         setVariant(variant)
         const tickets = await getTicketsForVariant(variant.id).unwrap()
         setTickets(tickets)
     }
+
+    useEffect(() => {
+        if (!product) return
+        if (product.variants.length === 1) {
+            loadVariant(product.variants[0].id)
+        }
+    }, [product, loadVariant])
+
 
     if (!product) return <div>Loading...</div>
     return <>

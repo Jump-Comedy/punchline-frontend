@@ -22,7 +22,7 @@ export default function Page({params}: any) {
             setEncryptedProductId(result as string)
         }
         load()
-    }, [params.productId])
+    }, [params.productId, encryptString])
 
     if (!product || !items) return <div>Loading...</div>
     return <>

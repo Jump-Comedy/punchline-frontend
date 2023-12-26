@@ -73,7 +73,7 @@ export default function Rating(context: RatingContext) {
         } else {
             load()
         }
-    }, [loggedIn, rating, encryptedCustomerId])
+    }, [loggedIn, rating, encryptedCustomerId, context])
 
     const rate = async (rating: number) => {
         try {

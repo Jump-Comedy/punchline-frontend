@@ -42,7 +42,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [params.ticketGroupId])
+    }, [params.ticketGroupId, getTicketGroup])
 
     if (!ticketGroup) return <div>Loading...</div>
     return <>

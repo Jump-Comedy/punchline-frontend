@@ -75,7 +75,7 @@ export default function Page() {
     useEffect(() => {
         if (!account) return
         loadItems(defaultPaginationInput)
-    }, [account, status])
+    }, [account, status, loadItems])
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 

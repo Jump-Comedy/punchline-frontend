@@ -19,7 +19,7 @@ export default function Page({params}: any) {
         const result = await getListSubscribers( {...input, listId: params.listId as string} )
         setSubscribers(result.data?.items)
         initialize(result.data?.count as number)
-    }, [])
+    }, [getListSubscribers, params.listId])
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems, dependencies: [params.listId]})
 

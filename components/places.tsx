@@ -9,7 +9,7 @@ export default function Places({defaultValue, onChange, name}: {defaultValue?: {
         if (defaultValue) {
             setValue(defaultValue)
         }
-    }, [])
+    }, [defaultValue])
     const setMyValue = async (obj: any) => {
         console.log("obj is ", obj)
         setValue(obj)

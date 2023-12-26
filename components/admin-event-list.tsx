@@ -71,7 +71,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
     useEffect(() => {
         if (!account) return
         loadItems(defaultPaginationInput)
-    }, [getProducts, render, account])
+    }, [getProducts, render, account, loadItems])
 
     const [deleteProduct] = useDeleteProductMutation();
     const [cloneEvent] = useCloneEventMutation()

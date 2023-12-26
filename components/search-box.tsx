@@ -13,7 +13,7 @@ export default function SearchBox() {
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
         router.push(selected.relativePermalink)
-    }, [])
+    }, [router])
     const updateSearchResults = useCallback(async (v: string) => {
         const minCharsBeforeSearching = 3
         if (v && v.length >= minCharsBeforeSearching) {

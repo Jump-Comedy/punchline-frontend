@@ -27,7 +27,7 @@ export default function Page({params}: any) {
             }
         }
         load()
-    }, [params.participantId, params.participantId, getParticipant])
+    }, [params, getParticipant])
 
     const submit = async (values: any) => {
         try {

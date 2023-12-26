@@ -72,7 +72,7 @@ export default function SeatSelector() {
         }
         load()
 
-    }, [showSeatSelector, cart])
+    }, [showSeatSelector, cart, getSeatAllocations, getSeatingChart, getVariant])
 
     const saveSeatSelection = useToastErrorHandler(async () => {
         const params = {

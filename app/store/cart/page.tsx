@@ -49,13 +49,14 @@ export default function Page() {
     const [viewCartEventSent, setViewCartEventSent] = useState(false)
     const [applyPromoCodeLoadingIndicator, setApplyPromoCodeLoadingIndicator] = useState(false)
     const [applyGiftCardLoadingIndicator, setApplyGiftCardLoadingIndicator] = useState(false)
+    const dispatch = useAppDispatch();
 
     useEffect(() => {
         if (cartId) {
             localStorage.setItem("cartId", cartId as string)
             dispatch(fetchCart())
         }
-    }, [cartId])
+    }, [cartId, dispatch])
 
     const customerFieldValidationHandler = (e: any) => {
         dispatch(addError(e.errors))
@@ -134,8 +135,6 @@ export default function Page() {
             setViewCartEventSent(true)
         }
     }, [cart, viewCartEventSent])
-
-    const dispatch = useAppDispatch();
 
     const updateQuantity = async (result: any) => {
         if (isApiError(result.payload)) {

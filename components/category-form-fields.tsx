@@ -28,7 +28,7 @@ export default function CategoryFormFields({initialValues, onSubmit, onClose, su
         if (accounts && accounts.length === 1) {
             initialValues.accountId = accounts[0].id
         }
-    }, [accounts])
+    }, [accounts, initialValues])
     if (!accounts) return <div>Loading...</div>
     return <Formik enableReinitialize={true} initialValues={initialValues}
                    onSubmit={onSubmit}>{props =>

@@ -79,7 +79,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
             toast.error("There was a problem with your payment " + e, {position: "bottom-center",})
         }
         setSubmittingPayment(false)
-    }, [stripe, dispatch, cart, checkInventory])
+    }, [stripe, dispatch, cart, checkInventory, customerValues, elements, onSuccessCallback, router])
 
     if (!elements) return <></>
     return (

@@ -26,7 +26,7 @@ export default function SeatSelectorForCompTickets({variantSeating, onSeatsSelec
 
     useEffect(() => {
         if (variantSeating) setShowSeatSelector(true)
-    }, [])
+    }, [variantSeating])
     useEffect(() => {
         const load = async () => {
                 const variant = await getVariant(variantSeating.variantId).unwrap();
@@ -46,7 +46,7 @@ export default function SeatSelectorForCompTickets({variantSeating, onSeatsSelec
         }
         load()
 
-    }, [showSeatSelector])
+    }, [showSeatSelector, getSeatAllocations, getSeatingChart, getVariant, variantSeating])
 
     const saveSeatSelection = useToastErrorHandler(async () => {
         const params = {

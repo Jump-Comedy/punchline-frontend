@@ -20,7 +20,7 @@ export default function Page({params}: any) {
         }
         load()
 
-    }, [params.productId, cart])
+    }, [params.productId, cart, getProductDetail])
     if (!product) return <div>Loading...</div>
     return <ProductDetail product={product}/>
 }
