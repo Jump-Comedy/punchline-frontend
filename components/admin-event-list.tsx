@@ -186,7 +186,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
             <PageNameNew title={"Manage Events"}>
                 <div className={"flex gap-x-4 items-center"}>
                     <div>
-                        {!showSearchBox &&  <button onClick={() => setShowSearchBox(true)} className={"btn btn-sm sm:btn-md"}>Search <FaSearch className={"w-4 h-4 text-gray-500"}/></button>}
+                        {!showSearchBox &&  <button onClick={() => setShowSearchBox(true)} className={"btn btn-sm sm:btn-md"}><span className={"hidden sm:block"}>Search</span> <FaSearch className={"w-4 h-4 text-gray-500"}/></button>}
                         {showSearchBox &&
                         <div className={"flex gap-x-2 items-center hover:cursor-pointer"}>
                             <div onClick={() => setShowSearchBox(false)}><FaX /></div>
