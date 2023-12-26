@@ -190,7 +190,9 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                         {showSearchBox &&
                         <div className={"flex gap-x-2 items-center hover:cursor-pointer"}>
                             <div onClick={() => setShowSearchBox(false)}><FaX /></div>
-                            <div><SearchBox indexes={["products-admin"]} matchingStrategy={"all"} staticKeywords={[md5(account.id)]}/></div>
+                            <div><SearchBox getSelectableUrl={ (result: any) => {
+                                return `/admin/events/${result.id}/edit`
+                            }} indexes={["products-admin"]} matchingStrategy={"all"} staticKeywords={[md5(account.id)]}/></div>
                         </div>
                         }
                     </div>

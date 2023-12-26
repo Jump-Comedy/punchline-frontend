@@ -11,14 +11,19 @@ type SearchBoxProps = {
     indexes: string[]
     staticKeywords?: string[]
     matchingStrategy?: "last" | "all"
+    getSelectableUrl?: (result: any) => string
 }
 
-export default function SearchBox({indexes, staticKeywords, matchingStrategy}: SearchBoxProps) {
+export default function SearchBox({indexes, staticKeywords, matchingStrategy, getSelectableUrl}: SearchBoxProps) {
     const router = useRouter()
     const [value, setValue] = useState("");
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
-        router.push(selected.relativePermalink)
+        if (getSelectableUrl) {
+            router.push(getSelectableUrl(selected))
+        } else {
+            router.push(selected.relativePermalink)
+        }
     }, [router])
     const updateSearchResults = useCallback(async (v: string) => {
         const minCharsBeforeSearching = 3
@@ -26,7 +31,7 @@ export default function SearchBox({indexes, staticKeywords, matchingStrategy}: S
             const result = await client.multiSearch({
                 queries: indexes.map(index => (
                         {
-                            q: v + staticKeywords ? ` ${staticKeywords?.join(" ")}` : "",
+                            q: v + (staticKeywords ? ` ${staticKeywords?.join(" ")}` : ""),
                             indexUid: index,
                             matchingStrategy
                         }
