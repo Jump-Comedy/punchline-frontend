@@ -109,7 +109,7 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
             return withActiveSelected
 
         })
-    }, [account, hasPrivilege, hasRole, pathname])
+    }, [account])
 
     const logout = async () => {
         await logoutAdminUser()
