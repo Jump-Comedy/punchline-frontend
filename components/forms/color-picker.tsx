@@ -16,7 +16,7 @@ export default function ColorPicker({label, ...props}: any) {
             setHex('#ffffff')
         }
         formik.setFieldValue(props.name, hex)
-    }, [formik])
+    }, [formik, props])
     if (!hex) return <div>Loading...</div>
     return <>{label && <label className="block text-sm font-medium leading-6 text-gray-900">{label}
     </label>}

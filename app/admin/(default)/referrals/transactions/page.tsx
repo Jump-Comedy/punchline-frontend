@@ -31,7 +31,7 @@ export default function Page() {
     useEffect(() => {
         if (!account) return
         loadItems(defaultPaginationInput)
-    }, [getReferralTransactions, account])
+    }, [getReferralTransactions, account, loadItems])
 
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems})
 

@@ -12,6 +12,7 @@ import {Privileges, ROLE_ADMIN, useAdminUser} from "../../hooks/admin-user";
 import {classNames} from "../../models/models";
 import {CurrencyDollarIcon} from "@heroicons/react/solid";
 import Head from "next/head";
+import Image from "next/image"
 import {
     FaAddressCard,
     FaChair,
@@ -174,8 +175,10 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                                     </div>
                                 </Transition.Child>
                                 <div className="flex-shrink-0 flex items-center px-4">
-                                    <Link target={"_blank"} href={"/"}><img
+                                    <Link target={"_blank"} href={"/"}><Image
                                         className="h-8 w-auto"
+                                        width={492}
+                                        height={99}
                                         src="https://i.imgur.com/mhLuCTV.png"
                                         alt="MJump Comedy Admin"
                                     /></Link>
@@ -217,8 +220,10 @@ export default function AdminLayout({children, pageName}: AdminLayoutProps) {
                     {/* Sidebar component, swap this element with another sidebar if you like */}
                     <div className="flex-1 flex flex-col min-h-0 bg-gray-800">
                         <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900">
-                            <Link target={"_blank"} href={"/"}><img
+                            <Link target={"_blank"} href={"/"}><Image
                                 className="h-8 w-auto"
+                                width={492}
+                                height={99}
                                 src="https://i.imgur.com/mhLuCTV.png"
                                 alt="Jump Comedy Admin"
                             /></Link>

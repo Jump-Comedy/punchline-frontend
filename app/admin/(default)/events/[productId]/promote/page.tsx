@@ -81,7 +81,7 @@ export default function Page({params}: any) {
             editorContent.body.values.backgroundColor = account?.brandColor1 ? account?.brandColor1 : '#fff';
             editor.loadDesign(editorContent)
         }
-    }, [editor])
+    }, [editor, account])
 
     useEffect(() => {
         if (template) {
