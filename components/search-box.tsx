@@ -9,9 +9,11 @@ const client = new MeiliSearch({
 
 type SearchBoxProps = {
     indexes: string[]
+    staticKeywords?: string[]
+    matchingStrategy?: "last" | "all"
 }
 
-export default function SearchBox({indexes}: SearchBoxProps) {
+export default function SearchBox({indexes, staticKeywords, matchingStrategy}: SearchBoxProps) {
     const router = useRouter()
     const [value, setValue] = useState("");
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
@@ -22,7 +24,14 @@ export default function SearchBox({indexes}: SearchBoxProps) {
         const minCharsBeforeSearching = 3
         if (v && v.length >= minCharsBeforeSearching) {
             const result = await client.multiSearch({
-                queries: indexes.map(index => ({q: v, indexUid: index}) )
+                queries: indexes.map(index => (
+                        {
+                            q: v + staticKeywords ? ` ${staticKeywords?.join(" ")}` : "",
+                            indexUid: index,
+                            matchingStrategy
+                        }
+                    )
+                )
             })
             const searchResults = result.results.flatMap(r => r.hits)
             setSearchResults(searchResults)

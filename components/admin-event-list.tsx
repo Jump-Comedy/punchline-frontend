@@ -16,7 +16,6 @@ import {toastOptions} from "../utils/toast-options";
 import TableColumn from "./tables/table-column";
 import TableLink from "./tables/table-link";
 import TableWrapper from "./tables/table-wrapper";
-import TableActionHeader from "./tables/table-action-header";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../hooks/pagination";
 import ReactPaginate from "react-paginate";
 import EmptyListState from "./empty-list-state";
@@ -29,9 +28,12 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {scrollToTop} from "../utils/scroll-to-top";
 import {EventFilterTabs} from "./events-filter-tab";
-import {PageName} from "./page-name";
 import {PageNameNew} from "./page-name-new";
+import {FaSearch} from "react-icons/fa";
+import SearchBox from "./search-box";
+import {FaX} from "react-icons/fa6";
 
+const md5 = require('md5')
 
 function getCampaignLink(productId: string, campaignId: string, status: string) {
     if (!status || status === 'scheduled') {
@@ -54,6 +56,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
     const [product, setProduct] = useState<Product>()
     const [showCampaignsModal, setShowCampaignsModal] = useState(false)
     const router = useRouter()
+    const [showSearchBox, setShowSearchBox] = useState(false)
 
     useEffect(()=>{
         scrollToTop()
@@ -177,13 +180,30 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
         </div>;
     }
 
+    if (!account) return <div>Loading...</div>
     return <>
         <ToastContainer/>
             <PageNameNew title={"Manage Events"}>
-            <Link href={"/admin/events/create"} className={"btn btn-primary btn-sm sm:btn-md"}>Create Event</Link>
+                <div className={"flex gap-x-4 items-center"}>
+                    <div>
+                        {!showSearchBox &&  <button onClick={() => setShowSearchBox(true)} className={"btn btn-sm sm:btn-md"}>Search <FaSearch className={"w-4 h-4 text-gray-500"}/></button>}
+                        {showSearchBox &&
+                        <div className={"flex gap-x-2 items-center hover:cursor-pointer"}>
+                            <div onClick={() => setShowSearchBox(false)}><FaX /></div>
+                            <div><SearchBox indexes={["products-admin"]} matchingStrategy={"all"} staticKeywords={[md5(account.id)]}/></div>
+                        </div>
+                        }
+                    </div>
+                    {!showSearchBox && <div>
+                        <Link href={"/admin/events/create"} className={"btn btn-primary btn-sm sm:btn-md"}>Create Event</Link>
+                    </div>}
+                </div>
             </PageNameNew>
 
         <EventFilterTabs activeId={filterType}/>
+
+
+
 
         {products.length !== 0 ? <>
             <div className={"hidden md:block"}><TableWrapper>
