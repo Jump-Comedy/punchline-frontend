@@ -23,7 +23,7 @@ export default function SearchBox({indexes, getSelectableUrl, filter}: SearchBox
         } else {
             router.push(selected.relativePermalink)
         }
-    }, [router])
+    }, [router, getSelectableUrl])
     const updateSearchResults = useCallback(async (v: string) => {
         const minCharsBeforeSearching = 3
         if (v && v.length >= minCharsBeforeSearching) {

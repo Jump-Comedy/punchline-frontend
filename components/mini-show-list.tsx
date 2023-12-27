@@ -11,7 +11,7 @@ type MiniEventListProps = {
 export default async function MiniEventList({slug}: MiniEventListProps) {
     const products = await getData(slug)
     return <div className={"flex flex-col gap-y-6 w-full "}>
-        {products.map(p => (<div className={"flex items-center border-2 rounded border-gray-300 p-2"}>
+        {products.map(p => (<div key={p.id} className={"flex items-center border-2 rounded border-gray-300 p-2"}>
                     <div className="avatar flex">
                         <div className="w-24 rounded">
                             <Link href={`/e/${p.handle}`}>{p.thumbnail && <Image alt={p.title} src={p.thumbnail} height={150} width={150} />}</Link>
