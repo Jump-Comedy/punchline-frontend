@@ -1,13 +1,9 @@
-import {isParticipantUser} from "../guards/isParticipantUser";
 import Tip from "./tip";
-import {isParticipant} from "../guards/isParticipant";
-import {ParticipantInfo} from "./participant-info";
 import * as React from "react";
 import {Participant, ParticipantUser, ProductsByRegion} from "../models/models";
 import {ParticipantSocial} from "./participant-social";
-import {RecentTips} from "./recent-tips";
-import {EventListWithTabs} from "./event-list-with-tabs";
-import {PageNameNew} from "./page-name-new";
+import Image from "next/image"
+import MiniEventList from "./mini-show-list";
 
 type ParticipantSlugEntityProps = {
     participant: Participant | ParticipantUser
@@ -15,18 +11,32 @@ type ParticipantSlugEntityProps = {
 }
 
 export default function ParticipantSlugEntity({participant, productsByRegion}: ParticipantSlugEntityProps) {
-    return <><PageNameNew title={participant.name}/>
-    <ParticipantSocial participant={participant} largeIcons={true}/>
-    <div className={"grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4"}>
-        <div>
-            <div className={"border-gray-500 border border-solid p-4"}><Tip participant={participant} /></div>
-            {isParticipantUser(participant) && <><RecentTips participantUser={participant} /></>}
-        </div>
-        {isParticipant(participant) && <div className={"grow"}><ParticipantInfo participant={participant} /></div>}
+
+
+
+    return <div className={"flex justify-center"}>
+            <div className={"flex flex-col gap-y-4"}>
+                <div className="avatar flex justify-center">
+                    <div className="w-24 rounded-full">
+                        {participant.picture && <Image alt={participant.name} src={participant.picture} height={100} width={100} />}
+                    </div>
+                </div>
+                <div className={"flex justify-center"}>
+                    <div className={"font-bold text-3xl"}>{participant.name}</div>
+                </div>
+                <div className={"flex justify-center"}>
+                    <div className={"flex flex-col rounded bg-gray-200 p-3 gap-y-2 max-w-2xl w-full"}>
+                        <div className={"flex justify-center"}>Follow</div>
+                        <div className={"flex justify-center"}><ParticipantSocial hideCta={true} largeIcons={true} participant={participant}/></div>
+                    </div>
+                </div>
+                <div className={"flex justify-center bg-gray-200 rounded p-3"}>
+                    <Tip participant={participant} />
+                </div>
+                <div className={"flex"}>
+                    {/* @ts-expect-error Async Server Component */}
+                    <MiniEventList slug={participant.slug}/>
+                </div>
+            </div>
     </div>
-        <h3 className="text-3xl font-bold">{participant.name}&apos;s Shows</h3>
-        <div className={"mt-6"}>
-            <EventListWithTabs id={"comic-event-list"} name={`${participant.name} Event List`} productsByRegion={productsByRegion}/>
-        </div>
-    </>
 }

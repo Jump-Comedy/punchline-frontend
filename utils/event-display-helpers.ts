@@ -6,7 +6,12 @@ dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 export const consolidatedShowtimes = (product: Product, showPast: boolean = false) => {
-    const showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (toShowtime(v.startsAt)))
+    let showtimes
+    if (product.inactiveVariants || product.activeVariants) {
+        showtimes = (showPast ? product.inactiveVariants : product.activeVariants).map(v => (toShowtime(v.startsAt)))
+    } else {
+        showtimes = product.variants.map(v => toShowtime(v.startsAt))
+    }
     if (!showPast && showtimes.length > 2) {
         return showtimes.slice(0, 2).concat("More...")
     } else if (showPast && showtimes.length > 2) {

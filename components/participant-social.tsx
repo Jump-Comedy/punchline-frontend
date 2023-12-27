@@ -6,13 +6,14 @@ import React from "react";
 type ParticipantSocialProps = {
     participant: Participant
     largeIcons?: boolean
+    hideCta?: boolean
 }
-export function ParticipantSocial({participant, largeIcons}: ParticipantSocialProps) {
+export function ParticipantSocial({participant, largeIcons, hideCta}: ParticipantSocialProps) {
     return <>{(participant.instagramProfile || participant.twitterProfile || participant.tiktokProfile || participant.websiteUrl) &&
         <div className={"flex gap-x-3 mb-4 items-center"}>
-            <div className={`font-bold ${largeIcons ? 'text-2xl' : ''}`}>
+            {!hideCta  && <div className={`font-bold ${largeIcons ? 'text-2xl' : ''}`}>
                 Follow
-            </div>
+            </div>}
 
             <div className={`flex flex-row ${largeIcons ? 'gap-x-4' : 'gap-x-2'}`}>
             {participant.instagramProfile && <div className={`${largeIcons ? 'text-2xl' : ''}`}><Link target="_blank" href={`https://instagram.com/${participant.instagramProfile}`}><FaInstagram/></Link></div>}

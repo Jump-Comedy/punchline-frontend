@@ -12,21 +12,19 @@ type TipCheckoutForm = {
     clientSecret: string,
     resetClientSecret: () => void
     showSuccess: (paymentIntent: PaymentIntent) => void
-    participant: Participant
 }
-export default function TipCheckoutForm({participant, clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
+export default function TipCheckoutForm({clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
     const stripe = useStripe();
     const elements = useElements();
     const [cancelTipPaymentIntent] = useCancelTipPaymentIntentMutation()
-    const [showModal, setShowModal] = useState(true)
     const [message, setMessage] = useState<string>('');
     const [isLoading, setIsLoading] = useState(false);
+    const [name, setName] = useState("");
+    const [note, setNote] = useState("");
 
     const cancel = async () => {
         await cancelTipPaymentIntent({id: paymentIntentId})
         resetClientSecret()
-        setShowModal(false)
-
     }
 
     const handleSubmit = async (e: any) => {
@@ -55,22 +53,23 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
         if (paymentIntent?.id) {
             resetClientSecret()
             setIsLoading(false)
-            setShowModal(false)
             showSuccess(paymentIntent)
         }
     };
 
 
-    return ( <div className={`modal w-full max-w-full  ${showModal ? 'modal-open' : ''}`} id="my-modal-2">
+    return (
             <form id="payment-form" onSubmit={handleSubmit}>
                 <div className={`modal-box w-full max-w-full`}>
                     <div className="flex items-center gap-4 flex-col">
-                        <div className=" bg-white">
-                            <div className="bg-white">
-                                <Image className={"rounded-xl"} alt={participant.name} height={100} width={100} src={participant.picture}/>
+                        <div className={"flex flex-col gap-y-4"}>
+                            <div className="flex gap-4">
+                                <input type="text" onChange={e => setName(e.target.value)} placeholder={"Name or URL of social profile (optional)"} className="input-md input input-bordered grow h-16" />
+                            </div>
+                            <div className="flex gap-4">
+                                <textarea  onChange={e => setNote(e.target.value)}  placeholder={"Say something nice (optional)"} className="textarea-md input input-bordered grow h-32" />
                             </div>
                         </div>
-                        <h3 className="font-bold text-lg">You are supporting {participant.name}</h3>
                         <div className={"mb-6 mt-6 max-w-full w-full"}>
                             <CardElement/>
                         </div>
@@ -86,7 +85,7 @@ export default function TipCheckoutForm({participant, clientSecret, paymentInten
 
                     </div>
                 </div>
-        </form></div>
+        </form>
 
 
 
