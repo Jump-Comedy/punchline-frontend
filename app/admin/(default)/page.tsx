@@ -12,6 +12,9 @@ export default function Page() {
                 <Link className={"btn"} href={"/admin/marketing/campaigns"}>Manage Email
                     Campaigns</Link>
                 <Link className={"btn"} href={"/admin/analytics/orders/find"}>Find Orders</Link>
+                <Link className={"btn"} href={"/admin/comic/profile"}>
+                    Manage My Comic Profile
+                </Link>
             </div>
         </div>
     </>
