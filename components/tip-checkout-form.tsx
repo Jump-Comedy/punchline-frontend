@@ -1,10 +1,8 @@
 import React, {useState} from "react";
 import {CardElement, useElements, useStripe} from "@stripe/react-stripe-js";
-import {useCancelTipPaymentIntentMutation} from "../store/apiSlice";
+import {useCancelTipPaymentIntentMutation, useUpdateTipMutation} from "../store/apiSlice";
 import {PaymentIntent, StripeCardElement} from "@stripe/stripe-js";
 import {BeatLoader} from "react-spinners";
-import {Participant} from "../models/models";
-import Image from "next/image";
 
 type TipCheckoutForm = {
     amount: number
@@ -12,8 +10,9 @@ type TipCheckoutForm = {
     clientSecret: string,
     resetClientSecret: () => void
     showSuccess: (paymentIntent: PaymentIntent) => void
+    tipId: string
 }
-export default function TipCheckoutForm({clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
+export default function TipCheckoutForm({tipId, clientSecret, paymentIntentId, amount, resetClientSecret, showSuccess}: TipCheckoutForm) {
     const stripe = useStripe();
     const elements = useElements();
     const [cancelTipPaymentIntent] = useCancelTipPaymentIntentMutation()
@@ -21,6 +20,7 @@ export default function TipCheckoutForm({clientSecret, paymentIntentId, amount, 
     const [isLoading, setIsLoading] = useState(false);
     const [name, setName] = useState("");
     const [note, setNote] = useState("");
+    const [updateTip] =  useUpdateTipMutation()
 
     const cancel = async () => {
         await cancelTipPaymentIntent({id: paymentIntentId})
@@ -54,6 +54,9 @@ export default function TipCheckoutForm({clientSecret, paymentIntentId, amount, 
             resetClientSecret()
             setIsLoading(false)
             showSuccess(paymentIntent)
+            await updateTip({
+                tipId, name, note
+            }).unwrap()
         }
     };
 

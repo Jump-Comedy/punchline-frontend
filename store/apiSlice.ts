@@ -49,6 +49,7 @@ import {
     Template,
     Ticket,
     TicketGroup,
+    Tip,
     TriggerType,
     UnsubscribeStats,
     User,
@@ -300,6 +301,16 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: payload
             }),
+            transformResponse: (response: { data: any } ) => (response.data),
+
+        }),
+        updateTip: builder.mutation<Tip, {tipId: string, name: string, note: string}>({
+            query: (payload) => ({
+                url: `/store/tips/${payload.tipId}`,
+                method: 'POST',
+                body: {name: payload.name, note: payload.note}
+            }),
+            transformResponse: (response: { data: Tip } ) => (response.data),
         }),
         cancelTipPaymentIntent: builder.mutation({
             query: (payload) => ({
@@ -1288,6 +1299,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateTipMutation,
     useLazyGetEventsForCalendarQuery,
     useUpdateBrandSettingsMutation,
     useCreateSeatingChartFromTemplateMutation,

@@ -1,5 +1,5 @@
 "use client"
-import {Participant, ParticipantUser} from "../models/models";
+import {Participant} from "../models/models";
 import {PaymentIntent} from "@stripe/stripe-js";
 import {useState} from "react";
 import {useCreateTipPaymentIntentMutation} from "../store/apiSlice";
@@ -7,7 +7,6 @@ import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
 import Image from "next/image";
 import {loadStripeByRegion} from "../utils/load-stripe";
-import {isParticipantUser} from "../guards/isParticipantUser";
 
 type TipProps = {
     participant: Participant
@@ -30,6 +29,7 @@ export default function Tip({participant}: TipProps) {
     const [unitCount, setUnitCount] = useState(2)
     const [amount, setAmount] = useState(unitCount * unitCost)
     const [showSuccessMessage, setShowSuccessMessage] = useState(false)
+    const [tipId, setTipId] = useState("")
 
     const [createTipPaymentIntent] = useCreateTipPaymentIntentMutation()
 
@@ -38,12 +38,13 @@ export default function Tip({participant}: TipProps) {
     }
 
     const createPaymentIntent = async () => {
-        const paymentIntent = await createTipPaymentIntent({
+        const data = await createTipPaymentIntent({
             slug: participant.slug,
             unitCount,
         }).unwrap()
-        setPaymentIntentId(paymentIntent.id)
-        setClientSecret(paymentIntent.client_secret)
+        setPaymentIntentId(data.paymentIntent.id)
+        setClientSecret(data.paymentIntent.client_secret)
+        setTipId(data.tip.id)
     }
 
     const update = (tipItemCount: number) => {
@@ -96,7 +97,7 @@ export default function Tip({participant}: TipProps) {
             </div>
         </div>}
         {clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
-            <TipCheckoutForm showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
+            <TipCheckoutForm tipId={tipId} showSuccess={showSuccess} clientSecret={clientSecret} paymentIntentId={paymentIntentId} resetClientSecret={resetClientSecret} amount={amount}/>
         </Elements>}
     </>
 }
