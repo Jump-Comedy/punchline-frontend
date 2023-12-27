@@ -70,6 +70,7 @@ export type EventValues = {
     eligibleForContestGiveaway?: boolean
     availableAt?: Date
     externalOrderUrl?: string
+    lowInventoryMessage?: string
     isTaxable: boolean
 }
 const emptyShow: Show = {
@@ -160,14 +161,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     }, [adminUser])
 
     useEffect(() => {
-        if (initialValues.externalOrderUrl || initialValues.availableAt) {
+        if (initialValues.externalOrderUrl || initialValues.availableAt || initialValues.lowInventoryMessage) {
             setShowAdvancedOptions(true)
         }
-    }, [initialValues.externalOrderUrl, initialValues.availableAt])
+    }, [initialValues.externalOrderUrl, initialValues.availableAt, initialValues.lowInventoryMessage])
 
-    const hasAdvancedOptions = (values: EventValues): boolean => {
-        return !!values.externalOrderUrl || !!values.availableAt
-    }
     if (!adminUser || !account || !productCategories) return <div>Loading...</div>
     return <><Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
@@ -226,6 +224,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                             <SelectInput label={"Created By"} name={"createdByUserId"} optionValueField={'id'} optionDisplayField={'email'} options={account.users}/>
                             <TextInput label="External Order URL (leave blank if selling on JC)" name="externalOrderUrl" />
+                            <TextInput label="Low Inventory Message (displays in widgets)" name="lowInventoryMessage" />
                             <CheckboxInput defaultChecked={props.values.isTaxable} label={"Is Taxable?"} name={`isTaxable`} />
 
 

@@ -61,6 +61,7 @@ export default function Page({params}: any) {
             availableAt: product.availableAt ? new Date(product.availableAt) : undefined,
             externalOrderUrl: product.externalOrderUrl,
             createdByUserId: product.createdBy.id,
+            lowInventoryMessage: product.lowInventoryMessage,
             shows: product.variants.map(v => { return {
                 ticketsSoldCount: v.ticketsSoldCount,
                 price: v.prices[0].amount/100,
