@@ -56,9 +56,9 @@ export default function Page() {
         </Head>
         <PageName title={"My Profile"}/>
         <p className={"mb-4 max-w-xl"}>
-            Your comic page contains your socials, bio, any shows you're tagged in. You can add shows to your profile
-            even if they are not sold on Jump. Do this by using the "Create Event" feature and when creating an event
-            specify the link where people can buy tickets under "Advanced Options".
+            Your comic page contains your socials, bio, any shows you&quot;re tagged in. You can add shows to your profile
+            even if they are not sold on Jump. Do this by clicking on &ldquo;Create Event&rdquo; and when creating an event
+            specify the link where people can buy tickets under &ldquo;Advanced Options&rdquo;.
         </p>
         <ParticipantFormFields onSubmit={submit} initialValues={initialValues} submitButtonText={"Update Profile"}/>
     </>
