@@ -202,6 +202,7 @@ export default function StoreLayout({children}: any) {
                         <div className="flex gap-4">
                             <p className="text-sm text-gray-500">&copy; 2023 All Rights Reserved - A Property of My Comedy Tickets Inc.</p>
                             <a className={"text-sm text-gray-500"} href={"/terms-of-use.html"}>Terms of Use</a>
+                            <a className={"text-sm text-gray-500"} href={"/privacy-policy.html"}>Privacy Policy</a>
                         </div>
                     </div>
                 </div>
