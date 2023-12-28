@@ -17,7 +17,7 @@ export default function Page() {
     }
     // @ts-ignore
     return <>
-    <Script strategy={"afterInteractive"}>
+    <Script id={"facebook-init"} strategy={"afterInteractive"}>
 
         {`
         window.fbAsyncInit = function() {
@@ -29,7 +29,7 @@ export default function Page() {
                                     };
         `}
     </Script>
-    <Script async defer crossOrigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></Script>
+    <Script id={"facebook-sdk"} async defer crossOrigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></Script>
 
 
         <button onClick={handle}>hi there</button>
