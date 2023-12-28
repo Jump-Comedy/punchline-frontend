@@ -1,9 +1,19 @@
 import {MarketingStrategy, ReviewEmailStrategy, SendSaleNotificationsStrategy} from "../models/models";
 
-export const PAYMENT_STRATEGIES = [{
-    id: 'instant-payments',
-    name: 'Every order is immediately paid out'
-}, {id: 'skip-destination-account', name: 'One-time payment at the end'}, {id: 'hold', name: 'Hold my payments for me for now'}]
+export const PAYMENT_STRATEGIES = [
+        {
+            id: 'instant-payments',
+            name: 'Every order is immediately paid out'
+        },
+        {
+            id: 'skip-destination-account',
+            name: 'One-time payment at the end'
+        },
+        {
+            id: 'hold',
+            name: 'Make manual arrangements to pay'
+        }
+    ]
 
 export const SEND_SALE_NOTIFICATIONS_STRATEGIES = [{
     id: SendSaleNotificationsStrategy.SEND,
