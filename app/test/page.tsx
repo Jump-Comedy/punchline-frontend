@@ -1,0 +1,37 @@
+"use client"
+import Script from "next/script";
+
+
+export default function Page() {
+    const handle = () => {
+        // @ts-ignore
+        FB.login(function(response) {
+            if (response.authResponse) {
+                console.log('User is logged in and granted permission!');
+                // You can now post events to Facebook using the Facebook Graph API
+                // Use the 'response.authResponse.accessToken' to make API requests
+            } else {
+                console.log('User cancelled login or did not fully authorize.');
+            }
+        }, { scope: 'pages_manage_posts' });
+    }
+    // @ts-ignore
+    return <>
+    <Script strategy={"afterInteractive"}>
+
+        {`
+        window.fbAsyncInit = function() {
+                                        FB.init({
+                                            appId            : '1644936312576593',
+                                            xfbml            : true,
+                                            version          : 'v18.0'
+                                        });
+                                    };
+        `}
+    </Script>
+    <Script async defer crossOrigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></Script>
+
+
+        <button onClick={handle}>hi there</button>
+</>
+}
