@@ -12,6 +12,7 @@ import {addError, clearMessages} from "../../../../store/messages-slice";
 import {useAppDispatch} from "../../../../store/store";
 import {scrollToTop} from "../../../../utils/scroll-to-top";
 import CustomerBasicInfo from "../../../../components/customer-basic-info";
+import {PageNameNew} from "../../../../components/page-name-new";
 
 export type JoinTicketGroupValues = {
     email: string
@@ -46,10 +47,7 @@ export default function Page({params}: any) {
 
     if (!ticketGroup) return <div>Loading...</div>
     return <>
-        <Head>
-            <title>Join Group</title>
-        </Head>
-        <h1 className={"text-3xl mb-6"}>Join Group</h1>
+        <PageNameNew title={"Join Group"}/>
         <div className={"flex w-full gap-4 mb-4"}>
             <div className="avatar">
                 <div className="w-24 rounded-xl">
