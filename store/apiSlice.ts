@@ -3,8 +3,10 @@ import {createApi} from '@reduxjs/toolkit/query/react'
 import {
     Account,
     AccountLink,
-    AccountPrivilege, ActionType,
-    AuthError, Automation,
+    AccountPrivilege,
+    ActionType,
+    AuthError,
+    Automation,
     BatchJobLog,
     CalendarEvent,
     Campaign,
@@ -13,7 +15,8 @@ import {
     Contest,
     ContestEntry,
     ContestGameWinner,
-    Country, CreateAccountValues,
+    Country,
+    CreateAccountValues,
     Currency,
     Customer,
     CustomImage,
@@ -28,6 +31,7 @@ import {
     PaginatedList,
     PaginationContext,
     Participant,
+    ParticipantContentBlock,
     ParticipantUser,
     PaymentAccount,
     PaymentDestination,
@@ -36,7 +40,6 @@ import {
     PosStatus,
     Product,
     ProductCategory,
-    ProductPaymentInfo,
     ProductSaleNotificationSubscription,
     Province,
     ReferralFeeAmounts,
@@ -45,7 +48,9 @@ import {
     Review,
     SeatAllocation,
     SeatingChart,
-    Subscription, Survey, SurveyResult,
+    Subscription,
+    Survey,
+    SurveyResult,
     Template,
     Ticket,
     TicketGroup,
@@ -54,7 +59,6 @@ import {
     UnsubscribeStats,
     User,
     Venue,
-    VenueArrangement,
     VenueNotificationSubscription
 } from "../models/models";
 import {
@@ -94,8 +98,7 @@ import {additionalStoreProductsRelations} from "../utils/get-products-by-region"
 import {DiscountEmailActionValues} from "../components/discount-email-action-form-fields";
 import {AccountPrivilegeValues} from "../components/account-privilege-form-fields";
 import {NotifyWhenProductAvailableValues} from "../components/notify-when-product-available-form";
-import {AddTradableBitsGamePlayedToAutomationValues} from "../components/tradable-bits-game-played-trigger-details";
-import {AddEmailActionValues} from "../components/send-email-action-details";
+import {ParticipantContentBlockValues} from "../app/admin/(default)/comic/profile/edit/page";
 
 
 // Define our single API slice object
@@ -751,6 +754,14 @@ export const apiSlice = createApi({
                 transformResponse: (response: {data: ContentBlock}) => response.data,
             })
         }),
+        toggleContentBlock: builder.mutation<ContentBlock, string>({
+            query: (contentBlockId) => ({
+                url: `/admin/cms/content-blocks/${contentBlockId}/toggle`,
+                method: 'POST',
+            }),
+            transformResponse: (response: {data: ContentBlock}) => response.data,
+
+        }),
         getContentBlock: builder.mutation<ContentBlock, string>({
             query: (id) => ( {url: `/admin/cms/content-blocks/${id}`}),
             transformResponse: (response: {data: ContentBlock}) => response.data,
@@ -1293,12 +1304,43 @@ export const apiSlice = createApi({
                 method: "POST"
             })
         }),
+        addParticipantContentBlock: builder.mutation<ParticipantContentBlock, ParticipantContentBlockValues>({
+            query: (payload) => ({
+                url: `/admin/cms/content-blocks/participants/${payload.participantId}`,
+                method: "POST",
+                body: payload,
+            }),
+            transformResponse: (response: { data: any} ) => (response.data),
+        }),
+        deleteParticipantContentBlock: builder.mutation<void, string>({
+            query: (participantContentBlockId) => ( {
+                url: `/admin/cms/participant-content-blocks/${participantContentBlockId}`,
+                method: 'DELETE',
+            })
+        }),
+        getParticipantContentBlocks: builder.query<ParticipantContentBlock[], string>({
+            query: (participantId) => ( {url: `/admin/cms/content-blocks/participants/${participantId}`}),
+            transformResponse: (response: {data: ParticipantContentBlock[]}) => response.data,
+        }),
+        getOpenGraphInfo: builder.mutation<any, string>({
+            query: (url) => ({
+                url: `/admin/open-graph`,
+                method: "POST",
+                body: {url},
+            }),
+            transformResponse: (response: { data: any} ) => (response.data),
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useToggleContentBlockMutation,
+    useDeleteParticipantContentBlockMutation,
+    useGetOpenGraphInfoMutation,
+    useLazyGetParticipantContentBlocksQuery,
+    useAddParticipantContentBlockMutation,
     useUpdateTipMutation,
     useLazyGetEventsForCalendarQuery,
     useUpdateBrandSettingsMutation,

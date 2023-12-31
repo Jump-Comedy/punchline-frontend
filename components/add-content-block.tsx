@@ -1,7 +1,7 @@
 import {useCreateContentBlockForProductMutation} from "../store/apiSlice";
 import ContentBlockFormFields, {ContentBlockValues} from "./content-block-form-fields";
 import {FormModes} from "../models/models";
-import {uploadImage} from "../utils/validate-image";
+import {HasThumbnail, uploadImage} from "../utils/validate-image";
 import {useMedusa} from "../hooks/medusa";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
@@ -16,7 +16,7 @@ export default function AddContentBlock(props: AddContentBlockProps) {
     const [createContentBlockForProduct] = useCreateContentBlockForProductMutation()
 
     const createHandler = useToastErrorHandler(async (values: ContentBlockValues) => {
-            await uploadImage(medusa, values)
+            await uploadImage(medusa, values as HasThumbnail)
             await createContentBlockForProduct(values).unwrap()
             props.onComplete()
     }, "Content block created")

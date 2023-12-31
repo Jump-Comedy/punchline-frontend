@@ -1,8 +1,5 @@
 "use client";
-import {
-    useLazyGetParticipantUserQuery,
-    useUpdateParticipantMutation
-} from "../../../../../store/apiSlice";
+import {useUpdateParticipantMutation} from "../../../../../store/apiSlice";
 import {useAppDispatch} from "../../../../../store/store";
 import {useMedusa} from "../../../../../hooks/medusa";
 import {addError, addSuccess, clearMessages} from "../../../../../store/messages-slice";
@@ -11,25 +8,20 @@ import Head from "next/head";
 import {ParticipantFormFields, ParticipantValues} from "../../../../../components/participant-form-fields";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {isParticipant} from "../../../../../guards/isParticipant";
 import {PageName} from "../../../../../components/page-name";
+import {useParticipant} from "../../../../../hooks/participant";
 
 export default function Page() {
-    const [getParticipantUser] = useLazyGetParticipantUserQuery();
     const [updateParticipant] = useUpdateParticipantMutation();
     const [initialValues, setInitialValues] = useState<ParticipantValues>()
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa();
+    const participant = useParticipant()
 
     useEffect(() => {
-        const load = async () => {
-            const result = await getParticipantUser().unwrap()
-            if (isParticipant(result)) {
-                setInitialValues({...result })
-            }
-        }
-        load()
-    }, [getParticipantUser])
+        if (!participant) return
+        setInitialValues({...participant })
+    }, [participant])
 
     const submit = async (values: any) => {
         try {

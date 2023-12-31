@@ -3,7 +3,7 @@ import ContentBlockFormFields, {ContentBlockValues} from "./content-block-form-f
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
 import {ContentBlock, FormModes} from "../models/models";
-import {uploadImage} from "../utils/validate-image";
+import {HasThumbnail, uploadImage} from "../utils/validate-image";
 import {useMedusa} from "../hooks/medusa";
 import {useEffect, useState} from "react";
 
@@ -33,7 +33,7 @@ export default function EditContentBlock(props: EditContentBlockProps) {
 
     const updateHandler = async (values: ContentBlockValues) => {
         try {
-            await uploadImage(medusa, values)
+            await uploadImage(medusa, values as HasThumbnail)
             await updateContentBlock(values)
             toast.success("Content block updated", toastOptions)
             props.onComplete()

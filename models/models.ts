@@ -392,7 +392,10 @@ export type ContentBlock = {
     title: string
     text: string
     thumbnail: string
+    url: string
     created_at: Date
+    displayFormat: string
+    enabled: boolean
 }
 
 export type ProductContentBlock = {
@@ -746,4 +749,17 @@ export type CalendarEvent = {
     productId: string
     timezone: string
     thumbnail: string
+}
+
+export type ParticipantContentBlock = {
+    id: string
+    participant: Participant
+    contentBlock: ContentBlock
+    sortOrder: string
+}
+
+export enum ContentBlockDisplayFormat {
+    NO_IMAGE = "no-image",
+    SMALL = "small",
+    BANNER = "banner"
 }

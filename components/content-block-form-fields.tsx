@@ -7,9 +7,11 @@ import {FileInput} from "./forms/file-input";
 
 export type ContentBlockValues = {
     id?: string
-    title: string
-    text: string
-    thumbnail: string
+    title?: string
+    text?: string
+    url?: string
+    displayFormat?: string
+    thumbnail?: string
     productId?: string
 }
 
@@ -25,7 +27,7 @@ export default function ContentBlockFormFields(props: ContentBlockFormFieldsProp
     return <Formik initialValues={ props.initialValues } onSubmit={props.onSubmit}>{formProps => <Form>
         <div className={"flex flex-col gap-y-4"}>
             <p>All fields are optional, but you must enter at least one.</p>
-            {props.initialValues.thumbnail &&  <Image src={props.initialValues.thumbnail} alt={props.initialValues.title} width={200} height={200}/>}
+            {props.initialValues.thumbnail &&  <Image src={props.initialValues.thumbnail} alt={props.initialValues.title as string} width={200} height={200}/>}
             <FileInput label="Image" name="thumbnail"
                        className="file-input file-input-bordered w-full max-w-xs"/>
             <TextInput label={"Title"} name={"title"}/>
