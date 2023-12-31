@@ -6,7 +6,6 @@ import {string} from "yup";
 import Image from "next/image";
 import {Form, Formik, FormikProps} from "formik";
 import {TextInput} from "../forms/text-input";
-import {useMedusa} from "../../hooks/medusa";
 import {RadioInput} from "../forms/radio-input";
 import {ContentBlockDisplayFormat} from "../../models/models";
 import SingleImageUploadAndDisplay from "./single-image-upload-and-display";
@@ -18,7 +17,6 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
     onToggle?: () => void
     }
 ) {
-    const {medusa} = useMedusa()
     const [linkInfoFetched, setLinkInfoFetched] = useState(false)
     const [getOpenGraphInfo] = useGetOpenGraphInfoMutation()
     const [activeTab, setActiveTab] = useState("")
