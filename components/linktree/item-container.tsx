@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {FaAlignJustify, FaSave, FaTrash} from "react-icons/fa";
+import {FaAlignJustify, FaMinus, FaPlus, FaSave, FaTrash} from "react-icons/fa";
 import Toggle from "./toggle";
 import {FormikProps} from "formik";
 
@@ -20,7 +20,13 @@ export default function ItemContainer({onToggle, onDelete, children, formProps}:
                 <FaAlignJustify/>
             </div>
             <div className={"grow"}>
-                {!open && <button type={"button"} className={"px-4 w-full"} onClick={() => setOpen(o => !o)}>{open ? '' : formProps.values.title}</button>}
+                <button type={"button"} className={"px-4 w-full flex items-center pt-2"} onClick={() => setOpen(o => !o)}>
+                    {open ? <div><FaMinus className={"text-gray-500"}/></div> :
+                        <div className={"flex gap-2"}>
+                            <div className={"pt-2"}><FaPlus className={"text-gray-500"}/></div>
+                            <div> {formProps.values.title}</div>
+                        </div>}
+                </button>
                 {open && <><div className={"gap-x-2 flex items-center justify-end h-6"}>
                     <div>
                         <FaSave className={"hover:cursor-pointer"} onClick={ async () => {

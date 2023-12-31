@@ -7,6 +7,7 @@ import {Elements} from "@stripe/react-stripe-js";
 import TipCheckoutForm from "./tip-checkout-form";
 import Image from "next/image";
 import {loadStripeByRegion} from "../utils/load-stripe";
+import {FaX} from "react-icons/fa6";
 
 type TipProps = {
     participant: Participant
@@ -64,7 +65,7 @@ export default function Tip({participant}: TipProps) {
     return <>
     {!clientSecret && <div className="flex gap-4 flex-col border-2 border-gray-300 p-2 rounded">
             <div className="flex gap-2 place-content-center">
-                {!showSuccessMessage && <div className={"text-black font-bold"}>Buy {participant.name} a drink</div>}
+                {!showSuccessMessage && <div className={"text-black text-sm"}>Buy {participant.name} a drink</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
                     <div className={"flex gap-x-2"}>
                         <svg xmlns="http://www.w3.org/2000/svg" className="text-white stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -72,7 +73,7 @@ export default function Tip({participant}: TipProps) {
                     </div>
                 </div>}
             </div>
-        <div className="flex gap-2 border-gray-200 border border-solid p-4">
+        <div className="flex gap-2 border-gray-200 border border-solid">
                 <div className={"avatar placeholder grow"}>
                     <div className="rounded-full h-8">
                     <Image src={"https://i.imgur.com/L1VT15D.png"} alt={"drink"} width={50} height={50}/>
@@ -80,7 +81,7 @@ export default function Tip({participant}: TipProps) {
                 </div>
             <div className="avatar placeholder grow">
                 <div className="rounded-full">
-                    <span className="text-lg">X</span>
+                    <span><FaX className={"text-sm"}/></span>
                 </div>
             </div>
             {tipOptions.map(t => <div key={t.count} className="grow avatar placeholder" onClick={() => update(t.count)}>
