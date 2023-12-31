@@ -6,12 +6,10 @@ import {string} from "yup";
 import Image from "next/image";
 import {Form, Formik, FormikProps} from "formik";
 import {TextInput} from "../forms/text-input";
-import {FileInput} from "../forms/file-input";
-import {FaImage, FaUpload} from "react-icons/fa";
-import { useMedusa } from "../../hooks/medusa";
-import {uploadImage} from "../../utils/validate-image";
+import {useMedusa} from "../../hooks/medusa";
 import {RadioInput} from "../forms/radio-input";
 import {ContentBlockDisplayFormat} from "../../models/models";
+import SingleImageUploadAndDisplay from "./single-image-upload-and-display";
 
 export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
     initialValues: ParticipantContentBlockValues,
@@ -97,21 +95,7 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
                     <a onClick={() => setActiveTab("layout")} role="tab" className={`tab ${activeTab === "layout" ? "tab-active" : ""}`}>Layout</a>
                 </div>
 
-                {activeTab === "image" && <div className={"flex items-center gap-x-4 pt-10"}>
-                    <div>{(props.values.thumbnail && ((typeof props.values.thumbnail) === 'string')) ? <Image src={props.values.thumbnail} alt={"Image URL"} width={300} height={300}/> : <FaImage className={"text-7xl"}/>}</div>
-                    <div>
-                        <label className={"hover:cursor-pointer flex gap-x-2 bg-gray-300 rounded p-2"} htmlFor={"fff"}>
-                            <div><FaUpload className={"text-2xl"} /></div>
-                            <div>{props.values.thumbnail ? 'Change Image' : 'Add Image'}</div>
-                        </label>
-                        <FileInput id={"fff"} name="thumbnail"
-                                onPostChange={ async (file: any) => {
-                                    const thumbnail = await uploadImage(medusa, {thumbnail: file})
-                                    props.setFieldValue("thumbnail", thumbnail)
-                                }}
-                                       className="hidden file-input file-input-sm  file-input-bordered"/>
-                    </div>
-                </div>}
+                {activeTab === "image" && <SingleImageUploadAndDisplay formProps={props}/>}
                 {activeTab === "layout" && <div className={"pt-10"}>
                     <div className={"grid grid-cols-2 items-center"}>
                         <div className={"h-16"}>
