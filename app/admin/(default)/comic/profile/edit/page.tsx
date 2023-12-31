@@ -104,40 +104,51 @@ export default function Page() {
     return <>
         <PageNameNew title={"Manage Profile"}/>
 
-        <div className={"text-2xl font-bold text-gray-500 my-6"}>Profile Image</div>
-        <Formik initialValues={ {thumbnail: participant.picture} } onSubmit={() => undefined}>{props => <Form>
-            <SingleImageUploadAndDisplay onSuccessfulUpload={async (t: string) => {
-                await updateProfilePictureHandler(participant.id, t)
-                participantRefetch()
-            }} display={"circle"} formProps={props}/>
-        </Form>}
-        </Formik>
 
-        <div className={"text-2xl font-bold text-gray-500 my-6"}>Profile URL</div>
-
-        <Formik initialValues={ {slug: participant.slug} } onSubmit={ (values: any) => {
-            console.log("values are ", values)
-        } }>
-            {props => <Form>
-                <div className={"flex flex-col"}>
-                    <div className={"join py-2 flex items-center"}>
-                        <div className={"join-item bg-gray-100 p-2"}>
-                            https://www.jumpcomedy.com/
-                        </div>
-                        <TextInput additionalClassNames={"join-item"} name="slug" type="text"/>
-                        <Link target={"_blank"} className={"p-2 underline"} href={`${makeSlugUrl(participant.slug)}`}><FaLink/></Link>
-                    </div>
-                </div>
-            </Form>}
-        </Formik>
-
-
-
-        <div className={"text-2xl font-bold text-gray-500 my-6"}>Links</div>
 
         <div className={"flex w-full place-content-between gap-4"}>
             <div className={"flex flex-col gap-4 w-full max-w-xl"}>
+
+
+
+                <div className={"text-2xl font-bold text-gray-500 my-6"}>Profile Image</div>
+                <Formik initialValues={ {thumbnail: participant.picture} } onSubmit={() => undefined}>{props => <Form>
+                    <SingleImageUploadAndDisplay onSuccessfulUpload={async (t: string) => {
+                        await updateProfilePictureHandler(participant.id, t)
+                        participantRefetch()
+                    }} display={"circle"} formProps={props}/>
+                </Form>}
+                </Formik>
+
+                <div className={"text-2xl font-bold text-gray-500 my-6"}>Profile URL</div>
+
+                <Formik initialValues={ {slug: participant.slug} } onSubmit={ (values: any) => {
+                    console.log("values are ", values)
+                } }>
+                    {props => <Form>
+                        <div className={"flex flex-col"}>
+                            <div className={"join py-2 flex items-center"}>
+                                <div className={"join-item bg-gray-100 p-2"}>
+                                    https://www.jumpcomedy.com/
+                                </div>
+                                <TextInput additionalClassNames={"join-item"} name="slug" type="text"/>
+                                <Link target={"_blank"} className={"p-2 underline"} href={`${makeSlugUrl(participant.slug)}`}><FaLink/></Link>
+                            </div>
+                        </div>
+                    </Form>}
+                </Formik>
+
+
+
+                <div className={"text-2xl font-bold text-gray-500 my-6"}>Links</div>
+
+
                 <div className={"flex gap-x-2 place-content-start   "}>
+
+
+
+
+
                     <button className={"btn btn-primary"} onClick={() => setAddLinkBlock(true)}>+ Add Link</button>
                     <button onClick={() => setAddHeadingBlock(true)} className={"btn"}>Add Header</button>
                 </div>
