@@ -62,7 +62,7 @@ export default function Tip({participant}: TipProps) {
     }
 
     return <>
-    {!clientSecret && <div className="flex gap-4 flex-col">
+    {!clientSecret && <div className="flex gap-4 flex-col border-2 border-gray-300 p-2 rounded">
             <div className="flex gap-2 place-content-center">
                 {!showSuccessMessage && <div className={"text-black font-bold"}>Buy {participant.name} a drink</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
@@ -74,26 +74,26 @@ export default function Tip({participant}: TipProps) {
             </div>
         <div className="flex gap-2 border-gray-200 border border-solid p-4">
                 <div className={"avatar placeholder grow"}>
-                    <div className="rounded-full h-12">
+                    <div className="rounded-full h-8">
                     <Image src={"https://i.imgur.com/L1VT15D.png"} alt={"drink"} width={50} height={50}/>
                     </div>
                 </div>
             <div className="avatar placeholder grow">
                 <div className="rounded-full">
-                    <span className="text-xl">X</span>
+                    <span className="text-lg">X</span>
                 </div>
             </div>
             {tipOptions.map(t => <div key={t.count} className="grow avatar placeholder" onClick={() => update(t.count)}>
-                    <div className={`${t.selected ? ' ring ring-black ring-offset-base-100 ring-offset-2' : ''} bg-jump text-neutral-content h-12 rounded-full bg-accent`}>
+                    <div className={`${t.selected ? ' ring ring-black ring-offset-base-100 ring-offset-2' : ''} bg-jump text-neutral-content h-8 rounded-full bg-accent`}>
                         <span className="text-xl">{t.count}</span>
                     </div>
                 </div>)}
             <div className="grow avatar placeholder">
-                <input type={"number"} min={1} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-16 max-w-full h-12" />
+                <input type={"number"} min={1} onChange={e => update(parseInt(e.target.value))} value={unitCount} className="input input-bordered w-16 max-w-full h-8" />
             </div>
         </div>
             <div>
-                <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-primary">Support ${amount}</button>
+                <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-sm">Support ${amount}</button>
             </div>
         </div>}
         {clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>

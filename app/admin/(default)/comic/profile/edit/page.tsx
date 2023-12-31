@@ -17,6 +17,7 @@ import SmallLinkWithImage from "../../../../../../components/linktree/simple-lin
 import BannerLink from "../../../../../../components/linktree/banner-link";
 import {ContentBlock, ContentBlockDisplayFormat, ParticipantContentBlock} from "../../../../../../models/models";
 import HighlightLink from "../../../../../../components/linktree/highlight-link";
+import Tip from "../../../../../../components/tip";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -122,6 +123,8 @@ export default function Page() {
                                     <HighlightLink contentBlock={pcb.contentBlock}/>
                                 </div>)}
                                 </div>}
+
+                                <Tip participant={participant} />
 
                             {participantContentBlocks.filter(pcb => pcb.contentBlock.enabled && pcb.contentBlock.displayFormat !== ContentBlockDisplayFormat.HIGHLIGHT).map(pcb => <div className={"w-full"} key={`mockup-${pcb.id}`}>
                                  <div>
