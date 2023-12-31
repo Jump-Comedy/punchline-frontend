@@ -18,6 +18,7 @@ import BannerLink from "../../../../../../components/linktree/banner-link";
 import {ContentBlock, ContentBlockDisplayFormat, ParticipantContentBlock} from "../../../../../../models/models";
 import HighlightLink from "../../../../../../components/linktree/highlight-link";
 import Tip from "../../../../../../components/tip";
+import {PageNameNew} from "../../../../../../components/page-name-new";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -89,10 +90,11 @@ export default function Page() {
 
     if (!participant || !participantContentBlocks) return <div>Loading...</div>
     return <>
+        <PageNameNew title={"Manage Profile"}/>
         <div className={"flex w-full place-content-between gap-4"}>
             <div className={"flex flex-col gap-4 w-full max-w-xl"}>
-                <button className={"btn btn-primary"} onClick={() => setAddLinkBlock(true)}>+ Add Link</button>
-                <div>
+                <div className={"flex gap-x-2 place-content-start   "}>
+                    <button className={"btn btn-primary"} onClick={() => setAddLinkBlock(true)}>+ Add Link</button>
                     <button onClick={() => setAddHeadingBlock(true)} className={"btn"}>Add Header</button>
                 </div>
 
