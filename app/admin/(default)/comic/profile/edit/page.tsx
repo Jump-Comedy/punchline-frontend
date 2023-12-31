@@ -88,8 +88,8 @@ export default function Page() {
 
     if (!participant || !participantContentBlocks) return <div>Loading...</div>
     return <>
-        <div className={"grid grid-cols-2 gap-4"}>
-            <div className={"flex flex-col gap-4"}>
+        <div className={"flex w-full place-content-between gap-4"}>
+            <div className={"flex flex-col gap-4 w-full max-w-xl"}>
                 <button className={"btn btn-primary"} onClick={() => setAddLinkBlock(true)}>+ Add Link</button>
                 <div>
                     <button onClick={() => setAddHeadingBlock(true)} className={"btn"}>Add Header</button>
@@ -111,7 +111,7 @@ export default function Page() {
 
 
             <div>
-                <div className="mockup-phone">
+                <div className="mockup-phone hidden lg:block">
                     <div className="camera"></div>
                     <div className="display">
                         <div className="artboard artboard-demo phone-2 place-content-start pt-6">
