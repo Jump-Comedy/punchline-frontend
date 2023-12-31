@@ -114,7 +114,7 @@ export default function Page() {
                 <div className="mockup-phone">
                     <div className="camera"></div>
                     <div className="display">
-                        <div className="artboard artboard-demo phone-1">
+                        <div className="artboard artboard-demo phone-2 place-content-start pt-6">
                             <div className={"flex flex-col gap-y-4 items-center p-4"}>
                                 <Bio participant={participant}/>
                                 {highlights(participantContentBlocks).length !== 0 && <div className={"flex gap-x-2 flex-wrap"}>
