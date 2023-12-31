@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import {FaAlignJustify, FaSave, FaTrash} from "react-icons/fa";
 import Toggle from "./toggle";
 import {FormikProps} from "formik";
@@ -11,14 +11,17 @@ type ItemContainerProps = {
 }
 export default function ItemContainer({onToggle, onDelete, children, formProps}: ItemContainerProps) {
 
+    const [open, setOpen] = useState(false)
+
     return <div className={"bg-white border-2 p-4 rounded-xl"}>
 
         <div className={"flex justify-items-stretch h-fit"}>
-            <div>
+            <div className={"pt-2"}>
                 <FaAlignJustify/>
             </div>
             <div className={"grow"}>
-                <div className={"gap-x-2 flex items-center justify-end h-6"}>
+                {!open && <button type={"button"} className={"px-4 w-full"} onClick={() => setOpen(o => !o)}>{open ? '' : formProps.values.title}</button>}
+                {open && <><div className={"gap-x-2 flex items-center justify-end h-6"}>
                     <div>
                         <FaSave className={"hover:cursor-pointer"} onClick={ async () => {
                             await formProps.submitForm()
@@ -29,7 +32,7 @@ export default function ItemContainer({onToggle, onDelete, children, formProps}:
                 </div>
                 <div className={"flex flex-col gap-4"}>
                     {children}
-                </div>
+                </div></>}
             </div>
         </div>
 
