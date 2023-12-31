@@ -6,6 +6,7 @@ import {ParticipantUser} from "../models/models";
 export const useParticipant = () => {
     const [getParticipantUser] = useLazyGetParticipantUserQuery();
     const [participant, setParticipant] = useState<ParticipantUser>()
+    const [render, setRender] = useState(0)
 
     useEffect(() => {
         const load = async () => {
@@ -15,7 +16,7 @@ export const useParticipant = () => {
             }
         }
         load()
-    }, [getParticipantUser])
+    }, [getParticipantUser, render])
 
-    return participant
+    return {participant, refetch: () => setRender(r => r + 1)}
 }

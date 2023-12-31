@@ -16,7 +16,7 @@ export default function Page() {
     const [initialValues, setInitialValues] = useState<ParticipantValues>()
     const dispatch = useAppDispatch();
     const {medusa} = useMedusa();
-    const participant = useParticipant()
+    const {participant} = useParticipant()
 
     useEffect(() => {
         if (!participant) return

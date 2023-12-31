@@ -4,7 +4,8 @@ import {
     useAddParticipantContentBlockMutation,
     useDeleteParticipantContentBlockMutation,
     useToggleContentBlockMutation,
-    useUpdateContentBlockMutation
+    useUpdateContentBlockMutation,
+    useUpdateParticipantProfilePictureMutation
 } from "../../../../../../store/apiSlice";
 import {useParticipantContentBlocks} from "../../../../../../hooks/participant-content-blocks";
 import {ToastContainer} from "react-toastify";
@@ -19,6 +20,12 @@ import {ContentBlock, ContentBlockDisplayFormat, ParticipantContentBlock} from "
 import HighlightLink from "../../../../../../components/linktree/highlight-link";
 import Tip from "../../../../../../components/tip";
 import {PageNameNew} from "../../../../../../components/page-name-new";
+import {Form, Formik} from "formik";
+import SingleImageUploadAndDisplay from "../../../../../../components/linktree/single-image-upload-and-display";
+import {TextInput} from "../../../../../../components/forms/text-input";
+import Link from "next/link";
+import {makeSlugUrl} from "../../../../../../utils/slug";
+import {FaLink} from "react-icons/fa";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -50,12 +57,13 @@ function highlights(participantContentBlocks: ParticipantContentBlock[]) {
 }
 
 export default function Page() {
-    const participant = useParticipant()
+    const {participant, refetch: participantRefetch} = useParticipant()
     const {participantContentBlocks, refetch} = useParticipantContentBlocks()
     const [addParticipantContentBlock] = useAddParticipantContentBlockMutation()
     const [updateContentBlock] = useUpdateContentBlockMutation()
     const [deleteParticipantContentBlock] = useDeleteParticipantContentBlockMutation()
     const [toggleContentBlock] = useToggleContentBlockMutation()
+    const [updateParticipantProfilePicture] = useUpdateParticipantProfilePictureMutation()
     const [addHeadingBlock, setAddHeadingBlock] = useState(false)
     const [addLinkBlock, setAddLinkBlock] = useState(false)
 
@@ -88,9 +96,45 @@ export default function Page() {
         setAddLinkBlock(false)
     }, "Successfully added")
 
+    const updateProfilePictureHandler = useToastErrorHandler(async (participantId: string, thumbnail: string) => {
+        await updateParticipantProfilePicture({participantId, thumbnail}).unwrap()
+    }, "Profile picture updated")
+
     if (!participant || !participantContentBlocks) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Manage Profile"}/>
+
+        <div className={"text-2xl font-bold text-gray-500 my-6"}>Profile Image</div>
+        <Formik initialValues={ {thumbnail: participant.picture} } onSubmit={() => undefined}>{props => <Form>
+            <SingleImageUploadAndDisplay onSuccessfulUpload={async (t: string) => {
+                await updateProfilePictureHandler(participant.id, t)
+                participantRefetch()
+            }} display={"circle"} formProps={props}/>
+        </Form>}
+        </Formik>
+
+        <div className={"text-2xl font-bold text-gray-500 my-6"}>Profile URL</div>
+
+        <Formik initialValues={ {slug: participant.slug} } onSubmit={ (values: any) => {
+            console.log("values are ", values)
+        } }>
+            {props => <Form>
+                <div className={"flex flex-col"}>
+                    <div className={"join py-2 flex items-center"}>
+                        <div className={"join-item bg-gray-100 p-2"}>
+                            https://www.jumpcomedy.com/
+                        </div>
+                        <TextInput additionalClassNames={"join-item"} name="slug" type="text"/>
+                        <Link target={"_blank"} className={"p-2 underline"} href={`${makeSlugUrl(participant.slug)}`}><FaLink/></Link>
+                    </div>
+                </div>
+            </Form>}
+        </Formik>
+
+
+
+        <div className={"text-2xl font-bold text-gray-500 my-6"}>Links</div>
+
         <div className={"flex w-full place-content-between gap-4"}>
             <div className={"flex flex-col gap-4 w-full max-w-xl"}>
                 <div className={"flex gap-x-2 place-content-start   "}>
