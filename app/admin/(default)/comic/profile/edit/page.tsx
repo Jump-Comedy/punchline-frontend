@@ -15,7 +15,8 @@ import Bio from "../../../../../../components/linktree/bio";
 import NoImageLink from "../../../../../../components/linktree/no-image-link";
 import SmallLinkWithImage from "../../../../../../components/linktree/simple-link-with-image";
 import BannerLink from "../../../../../../components/linktree/banner-link";
-import {ContentBlock, ContentBlockDisplayFormat} from "../../../../../../models/models";
+import {ContentBlock, ContentBlockDisplayFormat, ParticipantContentBlock} from "../../../../../../models/models";
+import HighlightLink from "../../../../../../components/linktree/highlight-link";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -40,6 +41,10 @@ function isSmallImage(contentBlock: ContentBlock) {
 
 function isBannerImage(contentBlock: ContentBlock) {
     return contentBlock.title && contentBlock.url && contentBlock.thumbnail && contentBlock.displayFormat === ContentBlockDisplayFormat.BANNER;
+}
+
+function highlights(participantContentBlocks: ParticipantContentBlock[]) {
+    return participantContentBlocks.filter(pcb => pcb.contentBlock.enabled && pcb.contentBlock.displayFormat === ContentBlockDisplayFormat.HIGHLIGHT);
 }
 
 export default function Page() {
@@ -112,7 +117,13 @@ export default function Page() {
                         <div className="artboard artboard-demo phone-1">
                             <div className={"flex flex-col gap-y-4 items-center p-4"}>
                                 <Bio participant={participant}/>
-                            {participantContentBlocks.filter(pcb => pcb.contentBlock.enabled).map(pcb => <div className={"w-full"} key={`mockup-${pcb.id}`}>
+                                {highlights(participantContentBlocks).length !== 0 && <div className={"flex gap-x-2 flex-wrap"}>
+                                {highlights(participantContentBlocks).map(pcb => <div key={`mockup-${pcb.id}`}>
+                                    <HighlightLink contentBlock={pcb.contentBlock}/>
+                                </div>)}
+                                </div>}
+
+                            {participantContentBlocks.filter(pcb => pcb.contentBlock.enabled && pcb.contentBlock.displayFormat !== ContentBlockDisplayFormat.HIGHLIGHT).map(pcb => <div className={"w-full"} key={`mockup-${pcb.id}`}>
                                  <div>
                                     {isNoImage(pcb.contentBlock) && <NoImageLink contentBlock={pcb.contentBlock}/> }
                                     {isSmallImage(pcb.contentBlock) && <SmallLinkWithImage contentBlock={pcb.contentBlock}/>}

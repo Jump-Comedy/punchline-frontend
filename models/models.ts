@@ -761,5 +761,6 @@ export type ParticipantContentBlock = {
 export enum ContentBlockDisplayFormat {
     NO_IMAGE = "no-image",
     SMALL = "small",
-    BANNER = "banner"
+    BANNER = "banner",
+    HIGHLIGHT = "highlight"
 }

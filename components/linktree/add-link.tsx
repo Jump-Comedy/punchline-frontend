@@ -98,9 +98,12 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
                 </div>
 
                 {activeTab === "image" && <div className={"flex items-center gap-x-4 pt-10"}>
-                    <div>{(props.values.thumbnail && ((typeof props.values.thumbnail) === 'string')) ? <Image src={props.values.thumbnail} alt={"Image URL"} width={100} height={100}/> : <FaImage className={"text-7xl"}/>}</div>
+                    <div>{(props.values.thumbnail && ((typeof props.values.thumbnail) === 'string')) ? <Image src={props.values.thumbnail} alt={"Image URL"} width={300} height={300}/> : <FaImage className={"text-7xl"}/>}</div>
                     <div>
-                        <label className={"hover:cursor-pointer"} htmlFor={"fff"}><FaUpload className={"text-2xl"} /></label>
+                        <label className={"hover:cursor-pointer flex gap-x-2 bg-gray-300 rounded p-2"} htmlFor={"fff"}>
+                            <div><FaUpload className={"text-2xl"} /></div>
+                            <div>{props.values.thumbnail ? 'Change Image' : 'Add Image'}</div>
+                        </label>
                         <FileInput id={"fff"} name="thumbnail"
                                 onPostChange={ async (file: any) => {
                                     const thumbnail = await uploadImage(medusa, {thumbnail: file})
@@ -122,6 +125,12 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
                         </div>
                         <div className={"h-16"}>
                             <Image height={50} width={100} src={"https://assets.production.linktr.ee/ui-link-editor/latest/images/visual-link-preview-classic-featured.webp"} alt={"Sample"}/>
+                        </div>
+                        <div className={"h-16"}>
+                            <RadioInput label={"Highlight at Top"} name={"displayFormat"} value={ContentBlockDisplayFormat.HIGHLIGHT} checked={props.values.displayFormat === ContentBlockDisplayFormat.HIGHLIGHT}/>
+                        </div>
+                        <div className={"h-16"}>
+                            <Image height={50} width={50} src={"https://i.imgur.com/M14JfE5.png"} alt={"Sample"}/>
                         </div>
                         <div className={"h-16"}>
                             <RadioInput label={"No Image"} name={"displayFormat"} value={ContentBlockDisplayFormat.NO_IMAGE}  checked={props.values.displayFormat === ContentBlockDisplayFormat.NO_IMAGE}/>
