@@ -10,8 +10,10 @@ type SingleImageUploadAndDisplayProps = {
     formProps: FormikProps<any>
     display?: "rectangle" | "circle"
     onSuccessfulUpload?: (thumbnail: string) => Promise<void>
+    addImageText?: string
+    updateImageText?: string
 }
-export default function SingleImageUploadAndDisplay({onSuccessfulUpload, formProps, display}: SingleImageUploadAndDisplayProps) {
+export default function SingleImageUploadAndDisplay({addImageText, updateImageText, onSuccessfulUpload, formProps, display}: SingleImageUploadAndDisplayProps) {
     const {medusa} = useMedusa()
     return <div className={"flex items-center gap-x-4 pt-6"}>
         <div>{(formProps.values.thumbnail && ((typeof formProps.values.thumbnail) === 'string')) ?
@@ -28,7 +30,7 @@ export default function SingleImageUploadAndDisplay({onSuccessfulUpload, formPro
         <div>
             <label className={"hover:cursor-pointer flex gap-x-2 bg-gray-300 rounded p-2"} htmlFor={"file-upload"}>
                 <div><FaUpload className={"text-2xl"} /></div>
-                <div>{formProps.values.thumbnail ? 'Change Image' : 'Add Image'}</div>
+                <div>{formProps.values.thumbnail ? (updateImageText ? updateImageText : 'Change Image') : (addImageText ? addImageText : '')}</div>
             </label>
             <FileInput id={"file-upload"} name="thumbnail"
                        onPostChange={ async (file: any) => {
