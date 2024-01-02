@@ -11,11 +11,18 @@ export default function Profile({participant, participantContentBlocks}: {
     participantContentBlocks: ParticipantContentBlock[]
 }) {
     return <div className={"flex mx-auto max-w-xl flex-col gap-y-4 items-center p-4"}>
-        <div className={"flex gap-x-4 items-center bg-gray-200 w-full place-content-center p-2"}>
-            <Avatar participant={participant}/>
-            <Highlights participantContentBlocks={participantContentBlocks}/>
+        <div className={"flex gap-x-4 bg-gray-200 w-full place-content-center p-4"}>
+            <div className={"flex gap-6 items-center"}>
+                <div>
+                    <Avatar participant={participant}/>
+                </div>
+                <div className={"flex flex-col gap-y-4 items-center"}>
+                    <Name participant={participant}/>
+                    <Highlights participantContentBlocks={participantContentBlocks}/>
+                </div>
+            </div>
         </div>
-        <Name participant={participant}/>
+
         <Tip participant={participant}/>
         <LinkList participantContentBlocks={participantContentBlocks} participant={participant}/>
     </div>
