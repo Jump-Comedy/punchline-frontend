@@ -15,7 +15,7 @@ export default function SlugEntity( {productsByRegion, slugEntity} : {productsBy
         <Head>
             <title>{slugEntity && slugEntity.name}</title>
         </Head>
-        {isParticipant(slugEntity) && <ParticipantSlugEntity productsByRegion={productsByRegion} participant={slugEntity}/>}
+        {isParticipant(slugEntity) && <ParticipantSlugEntity participant={slugEntity}/>}
         {isVenue(slugEntity) && <VenueSlugEntity productsByRegion={productsByRegion} venue={slugEntity}/>}
         {isCity(slugEntity) && <CitySlugEntity productsByRegion={productsByRegion} city={slugEntity}/>}
         {isProductCategory(slugEntity) && <EventListWithTabs id={"category-event-list"} name={`${slugEntity.name} Event List`} productsByRegion={productsByRegion}/>}

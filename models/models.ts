@@ -126,6 +126,7 @@ export type Participant = {
     profile: string
     slug: string
     websiteUrl: string
+    contentBlocks: ParticipantContentBlock[]
 }
 
 export type ParticipantUser = Participant & {

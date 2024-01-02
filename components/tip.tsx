@@ -63,7 +63,7 @@ export default function Tip({participant}: TipProps) {
     }
 
     return <>
-    {!clientSecret && <div className="flex gap-4 flex-col border-2 border-gray-300 p-2 rounded">
+    {!clientSecret && <div className="flex gap-4 flex-col border-2 border-gray-300 p-2 rounded items-center">
             <div className="flex gap-2 place-content-center">
                 {!showSuccessMessage && <div className={"text-black text-sm"}>Buy {participant.name} a drink</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
@@ -73,7 +73,7 @@ export default function Tip({participant}: TipProps) {
                     </div>
                 </div>}
             </div>
-        <div className="flex gap-2 border-gray-200 border border-solid">
+        <div className="flex gap-2 w-fit">
                 <div className={"avatar placeholder grow"}>
                     <div className="rounded-full h-8">
                     <Image src={"https://i.imgur.com/L1VT15D.png"} alt={"drink"} width={50} height={50}/>
