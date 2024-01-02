@@ -99,7 +99,9 @@ export default function AddLink({openByDefault, onToggle, onSave, onDelete, init
                     <a onClick={() => setActiveTab("layout")} role="tab" className={`tab ${activeTab === "layout" ? "tab-active" : ""}`}>Layout</a>
                 </div>
 
-                {activeTab === "image" && <SingleImageUploadAndDisplay formProps={props}/>}
+                {activeTab === "image" && <SingleImageUploadAndDisplay formProps={props} onSuccessfulUpload={async (t: string) => {
+                    await props.submitForm()
+                }}/>}
                 {activeTab === "layout" && <div className={"pt-10"}>
                     <div className={"grid grid-cols-2 items-center"}>
                         <div className={"h-16"}>

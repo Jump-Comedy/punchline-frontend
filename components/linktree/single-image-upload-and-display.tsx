@@ -28,19 +28,20 @@ export default function SingleImageUploadAndDisplay({addImageText, updateImageTe
 
             : <FaImage className={"text-7xl"}/>}</div>
         <div>
-            <label className={"hover:cursor-pointer flex gap-x-2 bg-gray-300 rounded p-2"} htmlFor={"file-upload"}>
+            <label className={"hover:cursor-pointer flex gap-x-2 bg-gray-300 rounded p-2"}>
                 <div><FaUpload className={"text-2xl"} /></div>
                 <div>{formProps.values.thumbnail ? (updateImageText ? updateImageText : 'Change Image') : (addImageText ? addImageText : '')}</div>
-            </label>
-            <FileInput id={"file-upload"} name="thumbnail"
+
+            <FileInput name="thumbnail"
                        onPostChange={ async (file: any) => {
                            const thumbnail = await uploadImage(medusa, {thumbnail: file})
                            formProps.setFieldValue("thumbnail", thumbnail)
                            if (onSuccessfulUpload && thumbnail) {
-                               await onSuccessfulUpload(thumbnail)
+                               setTimeout(async () => await onSuccessfulUpload(thumbnail), 300)
                            }
                        }}
-                       className="hidden file-input file-input-sm  file-input-bordered"/>
+                       className="hidden file-input file-input-sm file-input-bordered"/>
+            </label>
         </div>
     </div>
 }
