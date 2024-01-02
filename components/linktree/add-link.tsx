@@ -10,19 +10,21 @@ import {RadioInput} from "../forms/radio-input";
 import {ContentBlockDisplayFormat} from "../../models/models";
 import SingleImageUploadAndDisplay from "./single-image-upload-and-display";
 
-export default function AddLink({onToggle, onSave, onDelete, initialValues, onMoveUp, onMoveDown}: {
+export default function AddLink({openByDefault, onToggle, onSave, onDelete, initialValues, onMoveUp, onMoveDown}: {
     initialValues: ParticipantContentBlockValues,
     onSave: (values: ParticipantContentBlockValues) => void,
     onDelete: () => void,
     onToggle?: () => void,
     onMoveUp?: () => void,
-    onMoveDown?: () => void
+    onMoveDown?: () => void,
+    openByDefault?: boolean
     }
 ) {
     const [linkInfoFetched, setLinkInfoFetched] = useState(false)
     const [getOpenGraphInfo] = useGetOpenGraphInfoMutation()
     const [activeTab, setActiveTab] = useState("")
     const [loading, setLoading] = useState(false)
+    const [open, setOpen] = useState<boolean | undefined>(openByDefault)
     const handleAddUrl =  useCallback(async (props: FormikProps<any>) => {
         setLoading(true)
         const url = props.values.url
@@ -77,7 +79,7 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues, onMo
         }
     }}>{props =><Form>
 
-    <ItemContainer formProps={props} onDelete={onDelete} onToggle={onToggle} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
+    <ItemContainer openByDefault={open} formProps={props} onDelete={onDelete} onToggle={onToggle} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
         {loading && <>
             <span className="text-black loading loading-bars loading-lg"></span>
         </>}

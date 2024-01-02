@@ -10,10 +10,11 @@ type ItemContainerProps = {
     onToggle?: () => void
     onMoveUp?: () => void
     onMoveDown?: () => void
+    openByDefault?: boolean
 }
-export default function ItemContainer({onToggle, onDelete, children, formProps, onMoveUp, onMoveDown}: ItemContainerProps) {
+export default function ItemContainer({openByDefault, onToggle, onDelete, children, formProps, onMoveUp, onMoveDown}: ItemContainerProps) {
 
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(!!openByDefault)
 
     return <div className={"bg-white border-2 p-4 rounded-xl"}>
 

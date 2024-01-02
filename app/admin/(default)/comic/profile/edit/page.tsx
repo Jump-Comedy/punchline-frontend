@@ -121,7 +121,7 @@ export default function Page() {
                 </div>
 
                 {addHeadingBlock && <div>add heading later</div>}
-                {addLinkBlock && <AddLink onDelete={() => {
+                {addLinkBlock && <AddLink openByDefault={true} onDelete={() => {
                     setAddLinkBlock(false)
                 }} initialValues={ {enabled: true} } onSave={onAdd}/>}
 
