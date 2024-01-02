@@ -4,7 +4,7 @@ import * as React from "react";
 
 export default function Bio({participant}: {participant: Participant}) {
     return <><div className="avatar flex justify-center">
-        <div className="w-16 rounded-full">
+        <div className="w-16 rounded-xl">
             {participant.picture && <Image alt={participant.name} src={participant.picture} height={100} width={100} />}
         </div>
     </div>
