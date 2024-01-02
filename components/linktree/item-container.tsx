@@ -3,6 +3,7 @@ import {FaArrowDown, FaArrowUp, FaExpand, FaSave, FaTrash} from "react-icons/fa"
 import Toggle from "./toggle";
 import {FormikProps} from "formik";
 import {FaMinimize} from "react-icons/fa6";
+import {ContentBlockDisplayFormat} from "../../models/models";
 
 type ItemContainerProps = {
     formProps: FormikProps<any>
@@ -17,9 +18,10 @@ export default function ItemContainer({openByDefault, onToggle, onDelete, childr
 
     const [open, setOpen] = useState(!!openByDefault)
 
-    return <div className={"bg-white border-jump border-2 p-4 rounded-xl"}>
-
-        <div className={"flex justify-items-stretch h-fit items-start"}>
+    return <div className={"bg-white border-jump border-2 rounded-xl flex flex-col"}>
+        {formProps.values.displayFormat === ContentBlockDisplayFormat.HIGHLIGHT &&
+            <div className={"self-center w-full bg-jump p-1 rounded-t text-sm text-white text-center"}>Highlighted</div>}
+        <div className={"flex justify-items-stretch h-fit items-start p-4"}>
             <div className={"flex flex-col gap-y-2 pt-1"}>
                 {onMoveUp && <FaArrowUp className={"text-gray-500 hover:cursor-pointer"} onClick={() => onMoveUp()}/>}
                 {onMoveDown && <FaArrowDown className={"text-gray-500 hover:cursor-pointer"} onClick={() => onMoveDown()}/>}
@@ -46,7 +48,7 @@ export default function ItemContainer({openByDefault, onToggle, onDelete, childr
                 </div></>}
             </div>
         </div>
-
     </div>
+
 
 }
