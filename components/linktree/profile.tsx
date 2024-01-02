@@ -10,7 +10,7 @@ export default function Profile({participant, participantContentBlocks}: {
     participant: Participant,
     participantContentBlocks: ParticipantContentBlock[]
 }) {
-    return <div className={"flex mx-auto max-w-xl flex-col gap-y-4 items-center p-4"}>
+    return <div className={"flex mx-auto max-w-xl flex-col gap-y-4 items-center py-4"}>
         <div className={"flex gap-x-4 bg-gray-200 w-full place-content-center p-4"}>
             <div className={"flex gap-6 items-center"}>
                 <div>
