@@ -21,6 +21,8 @@ import Tip from "../../../../../../components/tip";
 import {PageNameNew} from "../../../../../../components/page-name-new";
 import UpdateParticipantSlug from "../../../../../../components/linktree/update-participant-slug";
 import UpdateParticipantProfilePicture from "../../../../../../components/linktree/update-participant-profile-picture";
+import {makeSlugUrl} from "../../../../../../utils/slug";
+import QrCode from "../../../../../../components/qr-code";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -136,7 +138,8 @@ export default function Page() {
             </div>
 
 
-            <div className={"flex flex-col gap-y-4 items-center"}>
+            <div className={"flex flex-col gap-y-2 items-center"}>
+                <QrCode downloadLinkText={"Download QR Code"} showLinkOnly={true} fileNameWithoutExtension={`profile-qrcode`} data={makeSlugUrl(participant.slug)}/>
                 <UpdateParticipantSlug participant={participant} onSuccess={() => participantRefetch()}/>
 
                 <div className="mockup-phone">
