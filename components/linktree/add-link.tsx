@@ -42,7 +42,9 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues, onMo
                 props.setFieldValue("thumbnail", result.ogImage[0].url)
                 props.setFieldValue("displayFormat", ContentBlockDisplayFormat.SMALL)
                 props.values.thumbnail = result.ogImage[0].url
-                props.values.displayFormat = "small"
+                props.values.displayFormat = ContentBlockDisplayFormat.SMALL
+            } else {
+                props.values.displayFormat = ContentBlockDisplayFormat.NO_IMAGE
             }
             if (result.ogTitle) {
                 props.setFieldValue("title", result.ogTitle)
