@@ -1,7 +1,8 @@
 import React, {useState} from "react";
-import {FaArrowDown, FaArrowUp, FaMinus, FaPlus, FaSave, FaTrash} from "react-icons/fa";
+import {FaArrowDown, FaArrowUp, FaExpand, FaSave, FaTrash} from "react-icons/fa";
 import Toggle from "./toggle";
 import {FormikProps} from "formik";
+import {FaMinimize} from "react-icons/fa6";
 
 type ItemContainerProps = {
     formProps: FormikProps<any>
@@ -16,18 +17,18 @@ export default function ItemContainer({openByDefault, onToggle, onDelete, childr
 
     const [open, setOpen] = useState(!!openByDefault)
 
-    return <div className={"bg-white border-2 p-4 rounded-xl"}>
+    return <div className={"bg-white border-jump border-2 p-4 rounded-xl"}>
 
-        <div className={"flex justify-items-stretch h-fit"}>
-            <div className={"pt-2 flex flex-col gap-y-2"}>
+        <div className={"flex justify-items-stretch h-fit items-start"}>
+            <div className={"flex flex-col gap-y-2 pt-1"}>
                 {onMoveUp && <FaArrowUp className={"text-gray-500 hover:cursor-pointer"} onClick={() => onMoveUp()}/>}
                 {onMoveDown && <FaArrowDown className={"text-gray-500 hover:cursor-pointer"} onClick={() => onMoveDown()}/>}
             </div>
             <div className={"grow"}>
-                <button type={"button"} className={"px-4 w-full flex items-center pt-2"} onClick={() => setOpen(o => !o)}>
-                    {open ? <div><FaMinus className={"text-gray-500"}/></div> :
-                        <div className={"flex gap-2"}>
-                            <div className={"pt-2"}><FaPlus className={"text-gray-500"}/></div>
+                <button type={"button"} className={"px-4 w-full items-center flex"} onClick={() => setOpen(o => !o)}>
+                    {open ? <div className={"pt-1"}><FaMinimize className={"text-gray-500"}/></div> :
+                        <div className={"flex gap-x-2 items-start"}>
+                            <div className={"pt-1"}><FaExpand className={"text-gray-500"}/></div>
                             <div> {formProps.values.title}</div>
                         </div>}
                 </button>
