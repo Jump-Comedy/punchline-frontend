@@ -10,20 +10,20 @@ type MiniEventListProps = {
 }
 export default async function MiniEventList({slug}: MiniEventListProps) {
     const products = await getData(slug)
-    return <div className={"flex flex-col gap-y-6 w-full "}>
-        {products.map(p => (<div key={p.id} className={"flex items-center border-2 rounded border-gray-300 p-2"}>
+    return <div className={"flex flex-col gap-y-4 max-w-xl mx-auto bg-gray-800 rounded"}>
+        {products.map(p => (<div key={p.id} className={"flex items-center rounded"}>
                     <div className="avatar flex">
-                        <div className="w-24 rounded">
+                        <div className="w-16 rounded">
                             <Link href={`/e/${p.handle}`}>{p.thumbnail && <Image alt={p.title} src={p.thumbnail} height={150} width={150} />}</Link>
                         </div>
                     </div>
-                    <div className={"flex flex-col p-2"}>
+                    <div className={"flex flex-col bg-gray-800 items-center w-full"}>
                         <div className={"font-bold"}>
-                            <Link href={`/e/${p.handle}`}>
+                            <Link className={"text-white"} href={`/e/${p.handle}`}>
                                 {p.title}
                             </Link>
                         </div>
-                        <div>
+                        <div className={"text-white"}>
                             {consolidatedShowtimes(p)}
                         </div>
                     </div>
