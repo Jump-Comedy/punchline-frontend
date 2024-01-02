@@ -101,10 +101,8 @@ export default function Page() {
 
 
                     <button className={"btn btn-primary"} onClick={() => setAddLinkBlock(true)}>+ Add Link</button>
-                    <button onClick={() => setAddHeadingBlock(true)} className={"btn"}>Add Header</button>
                 </div>
 
-                {addHeadingBlock && <div>add heading later</div>}
                 {addLinkBlock && <AddLink openByDefault={true} onDelete={() => {
                     setAddLinkBlock(false)
                 }} initialValues={ {enabled: true} } onSave={onAdd}/>}
