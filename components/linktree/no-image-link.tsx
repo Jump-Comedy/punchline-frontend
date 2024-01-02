@@ -3,5 +3,5 @@ import React from "react";
 import {ContentBlock} from "../../models/models";
 
 export default function NoImageLink({contentBlock}: {contentBlock: ContentBlock}) {
-    return <Link className={"btn w-full  bg-gray-300 border-0 font-normal text-xs"} href={contentBlock.url}>{contentBlock.title}</Link>
+    return <Link className={"btn w-full text-white text-center  bg-gray-800 border-0 font-bold text-md"} href={contentBlock.url}>{contentBlock.title}</Link>
 }

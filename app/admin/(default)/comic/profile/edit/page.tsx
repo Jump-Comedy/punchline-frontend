@@ -12,14 +12,13 @@ import {ToastContainer} from "react-toastify";
 import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 import React, {useState} from "react";
 import AddLink from "../../../../../../components/linktree/add-link";
-import Bio from "../../../../../../components/linktree/bio";
 import {PageNameNew} from "../../../../../../components/page-name-new";
 import UpdateParticipantSlug from "../../../../../../components/linktree/update-participant-slug";
 import UpdateParticipantProfilePicture from "../../../../../../components/linktree/update-participant-profile-picture";
 import {makeSlugUrl} from "../../../../../../utils/slug";
 import QrCode from "../../../../../../components/qr-code";
 import Link from "next/link";
-import LinkList from "../../../../../../components/linktree/link-list";
+import Profile from "../../../../../../components/linktree/profile";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -131,11 +130,7 @@ export default function Page() {
                     <div className="camera"></div>
                     <div className="display">
                         <div className="artboard artboard-demo phone-2 place-content-start pt-6">
-                            <div className={"flex flex-col gap-y-4 items-center p-4"}>
-                                <Bio participant={participant}/>
-                                <LinkList participantContentBlocks={participantContentBlocks} participant={participant}/>
-                            </div>
-
+                            <Profile participant={participant} participantContentBlocks={participantContentBlocks}/>
                         </div>
                     </div>
                 </div>
