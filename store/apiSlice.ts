@@ -1348,12 +1348,25 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: Participant} ) => (response.data),
 
         }),
+        reorderParticipantContentBlock: builder.mutation<ParticipantContentBlock, {
+            participantContentBlockId: string,
+            direction: string
+        }>({
+            query: (payload) => ( {
+                url: `/admin/cms/participant-content-blocks/${payload.participantContentBlockId}/reorder`,
+                method: 'POST',
+                body: {direction: payload.direction}
+            }),
+            transformResponse: (response: { data: ParticipantContentBlock} ) => (response.data),
+
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useReorderParticipantContentBlockMutation,
     useUpdateParticipantSlugMutation,
     useUpdateParticipantProfilePictureMutation,
     useToggleContentBlockMutation,

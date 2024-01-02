@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {FaAlignJustify, FaMinus, FaPlus, FaSave, FaTrash} from "react-icons/fa";
+import {FaArrowDown, FaArrowUp, FaMinus, FaPlus, FaSave, FaTrash} from "react-icons/fa";
 import Toggle from "./toggle";
 import {FormikProps} from "formik";
 
@@ -8,16 +8,19 @@ type ItemContainerProps = {
     children: React.ReactNode
     onDelete: () => void
     onToggle?: () => void
+    onMoveUp?: () => void
+    onMoveDown?: () => void
 }
-export default function ItemContainer({onToggle, onDelete, children, formProps}: ItemContainerProps) {
+export default function ItemContainer({onToggle, onDelete, children, formProps, onMoveUp, onMoveDown}: ItemContainerProps) {
 
     const [open, setOpen] = useState(false)
 
     return <div className={"bg-white border-2 p-4 rounded-xl"}>
 
         <div className={"flex justify-items-stretch h-fit"}>
-            <div className={"pt-2"}>
-                <FaAlignJustify/>
+            <div className={"pt-2 flex flex-col gap-y-2"}>
+                {onMoveUp && <FaArrowUp className={"text-gray-500 hover:cursor-pointer"} onClick={() => onMoveUp()}/>}
+                {onMoveDown && <FaArrowDown className={"text-gray-500 hover:cursor-pointer"} onClick={() => onMoveDown()}/>}
             </div>
             <div className={"grow"}>
                 <button type={"button"} className={"px-4 w-full flex items-center pt-2"} onClick={() => setOpen(o => !o)}>

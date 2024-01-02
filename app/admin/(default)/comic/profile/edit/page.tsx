@@ -2,7 +2,7 @@
 import {useParticipant} from "../../../../../../hooks/participant";
 import {
     useAddParticipantContentBlockMutation,
-    useDeleteParticipantContentBlockMutation,
+    useDeleteParticipantContentBlockMutation, useReorderParticipantContentBlockMutation,
     useToggleContentBlockMutation,
     useUpdateContentBlockMutation
 } from "../../../../../../store/apiSlice";
@@ -58,8 +58,15 @@ export default function Page() {
     const [updateContentBlock] = useUpdateContentBlockMutation()
     const [deleteParticipantContentBlock] = useDeleteParticipantContentBlockMutation()
     const [toggleContentBlock] = useToggleContentBlockMutation()
+    const [reorderParticipantContentBlock] = useReorderParticipantContentBlockMutation()
+
     const [addHeadingBlock, setAddHeadingBlock] = useState(false)
     const [addLinkBlock, setAddLinkBlock] = useState(false)
+
+    const onMove = useToastErrorHandler(async (participantContentBlockId: string, direction: "up" | "down") => {
+        await reorderParticipantContentBlock({participantContentBlockId, direction}).unwrap()
+        refetch()
+    })
 
     const onDelete = useToastErrorHandler(async (participantContentBlockId: string) => {
         await deleteParticipantContentBlock(participantContentBlockId).unwrap()
@@ -103,9 +110,6 @@ export default function Page() {
 
                 <UpdateParticipantProfilePicture participant={participant} onSuccess={() => participantRefetch()}/>
 
-                <div className={"text-2xl font-bold text-gray-500 my-6"}>Links</div>
-
-
                 <div className={"flex gap-x-2 place-content-start   "}>
 
 
@@ -122,9 +126,10 @@ export default function Page() {
                 }} initialValues={ {enabled: true} } onSave={onAdd}/>}
 
 
-                {participantContentBlocks.map(pcb => <div key={pcb.id}>
+                {participantContentBlocks.map( (pcb, idx) => <div key={pcb.id}>
                     <AddLink onToggle={() => onToggle(pcb.contentBlock.id)} onDelete={() => onDelete(pcb.id)}
-
+                             onMoveUp={idx !== 0 ? () => onMove(pcb.id, "up") : undefined}
+                             onMoveDown={idx !== participantContentBlocks.length - 1 ? () => onMove(pcb.id, "down") : undefined}
                              initialValues={ { ...pcb.contentBlock, contentBlockId: pcb.contentBlock.id, participantId: participant.id } }
                              onSave={onUpdate} />
                 </div>)}

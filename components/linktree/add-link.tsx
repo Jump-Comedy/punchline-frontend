@@ -10,11 +10,13 @@ import {RadioInput} from "../forms/radio-input";
 import {ContentBlockDisplayFormat} from "../../models/models";
 import SingleImageUploadAndDisplay from "./single-image-upload-and-display";
 
-export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
+export default function AddLink({onToggle, onSave, onDelete, initialValues, onMoveUp, onMoveDown}: {
     initialValues: ParticipantContentBlockValues,
     onSave: (values: ParticipantContentBlockValues) => void,
     onDelete: () => void,
-    onToggle?: () => void
+    onToggle?: () => void,
+    onMoveUp?: () => void,
+    onMoveDown?: () => void
     }
 ) {
     const [linkInfoFetched, setLinkInfoFetched] = useState(false)
@@ -73,7 +75,7 @@ export default function AddLink({onToggle, onSave, onDelete, initialValues}: {
         }
     }}>{props =><Form>
 
-    <ItemContainer formProps={props} onDelete={onDelete} onToggle={onToggle}>
+    <ItemContainer formProps={props} onDelete={onDelete} onToggle={onToggle} onMoveUp={onMoveUp} onMoveDown={onMoveDown}>
         {loading && <>
             <span className="text-black loading loading-bars loading-lg"></span>
         </>}
