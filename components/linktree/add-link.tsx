@@ -84,7 +84,7 @@ export default function AddLink({openByDefault, onToggle, onSave, onDelete, init
             <span className="text-black loading loading-bars loading-lg"></span>
         </>}
         {!loading && <>
-        { (props.values.title || linkInfoFetched) &&
+        { ( props.values.displayFormat || linkInfoFetched) &&
             <TextInput label={"Link Text"} name={"title"} /> }
             <div className={"flex gap-x-2 items-end w-full"}>
                 <div className={"grow"}><TextInput additionalClassNames={"text-xs"} label={"Link URL"} name={"url"}/></div>
@@ -92,7 +92,7 @@ export default function AddLink({openByDefault, onToggle, onSave, onDelete, init
             </div>
 
 
-        {(props.values.title || linkInfoFetched) &&
+        {(props.values.displayFormat || linkInfoFetched) &&
             <div className={"flex flex-col"}>
                 <div role="tablist" className="tabs tabs-lifted">
                     <a onClick={() => setActiveTab("image")} role="tab" className={`tab ${activeTab === "image" ? "tab-active" : ""}`}>Image</a>
