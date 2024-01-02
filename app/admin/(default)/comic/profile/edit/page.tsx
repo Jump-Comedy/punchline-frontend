@@ -4,8 +4,7 @@ import {
     useAddParticipantContentBlockMutation,
     useDeleteParticipantContentBlockMutation,
     useToggleContentBlockMutation,
-    useUpdateContentBlockMutation,
-    useUpdateParticipantProfilePictureMutation
+    useUpdateContentBlockMutation
 } from "../../../../../../store/apiSlice";
 import {useParticipantContentBlocks} from "../../../../../../hooks/participant-content-blocks";
 import {ToastContainer} from "react-toastify";
@@ -20,9 +19,8 @@ import {ContentBlock, ContentBlockDisplayFormat, ParticipantContentBlock} from "
 import HighlightLink from "../../../../../../components/linktree/highlight-link";
 import Tip from "../../../../../../components/tip";
 import {PageNameNew} from "../../../../../../components/page-name-new";
-import {Form, Formik} from "formik";
-import SingleImageUploadAndDisplay from "../../../../../../components/linktree/single-image-upload-and-display";
 import UpdateParticipantSlug from "../../../../../../components/linktree/update-participant-slug";
+import UpdateParticipantProfilePicture from "../../../../../../components/linktree/update-participant-profile-picture";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -60,7 +58,6 @@ export default function Page() {
     const [updateContentBlock] = useUpdateContentBlockMutation()
     const [deleteParticipantContentBlock] = useDeleteParticipantContentBlockMutation()
     const [toggleContentBlock] = useToggleContentBlockMutation()
-    const [updateParticipantProfilePicture] = useUpdateParticipantProfilePictureMutation()
     const [addHeadingBlock, setAddHeadingBlock] = useState(false)
     const [addLinkBlock, setAddLinkBlock] = useState(false)
 
@@ -93,9 +90,6 @@ export default function Page() {
         setAddLinkBlock(false)
     }, "Successfully added")
 
-    const updateProfilePictureHandler = useToastErrorHandler(async (participantId: string, thumbnail: string) => {
-        await updateParticipantProfilePicture({participantId, thumbnail}).unwrap()
-    }, "Profile picture updated")
 
     if (!participant || !participantContentBlocks) return <div>Loading...</div>
     return <>
@@ -107,16 +101,7 @@ export default function Page() {
             <div className={"flex flex-col gap-4 w-full max-w-xl"}>
 
 
-                <Formik initialValues={ {thumbnail: participant.picture} } onSubmit={() => undefined}>{props => <Form>
-                    <SingleImageUploadAndDisplay
-                        addImageText={"Upload Profile Picture"}
-                        updateImageText={"Update Profile Picture"}
-                        onSuccessfulUpload={async (t: string) => {
-                        await updateProfilePictureHandler(participant.id, t)
-                        participantRefetch()
-                    }} display={"circle"} formProps={props}/>
-                </Form>}
-                </Formik>
+                <UpdateParticipantProfilePicture participant={participant} onSuccess={() => participantRefetch()}/>
 
                 <div className={"text-2xl font-bold text-gray-500 my-6"}>Links</div>
 
