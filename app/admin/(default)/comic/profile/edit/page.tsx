@@ -23,6 +23,7 @@ import UpdateParticipantSlug from "../../../../../../components/linktree/update-
 import UpdateParticipantProfilePicture from "../../../../../../components/linktree/update-participant-profile-picture";
 import {makeSlugUrl} from "../../../../../../utils/slug";
 import QrCode from "../../../../../../components/qr-code";
+import Link from "next/link";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -139,7 +140,12 @@ export default function Page() {
 
 
             <div className={"flex flex-col gap-y-2 items-center"}>
-                <QrCode downloadLinkText={"Download QR Code"} showLinkOnly={true} fileNameWithoutExtension={`profile-qrcode`} data={makeSlugUrl(participant.slug)}/>
+                <div className={"flex gap-x-1"}>
+                    <QrCode downloadLinkText={"Download QR Code"} showLinkOnly={true} fileNameWithoutExtension={`profile-qrcode`} data={makeSlugUrl(participant.slug)}/>
+                    <div>
+                        <Link target={"_blank"} className={"btn btn-sm"} href={makeSlugUrl(participant.slug)}>Visit Profile</Link>
+                    </div>
+                </div>
                 <UpdateParticipantSlug participant={participant} onSuccess={() => participantRefetch()}/>
 
                 <div className="mockup-phone">
