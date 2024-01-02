@@ -154,7 +154,7 @@ export default function Page() {
                                 <Tip participant={participant} />
 
                             {participantContentBlocks.filter(pcb => pcb.contentBlock.enabled && pcb.contentBlock.displayFormat !== ContentBlockDisplayFormat.HIGHLIGHT).map(pcb => <div className={"w-full"} key={`mockup-${pcb.id}`}>
-                                 <div>
+                                 <div className={"flex flex-col items-center w-full"}>
                                     {isNoImage(pcb.contentBlock) && <NoImageLink contentBlock={pcb.contentBlock}/> }
                                     {isSmallImage(pcb.contentBlock) && <SmallLinkWithImage contentBlock={pcb.contentBlock}/>}
                                     {isBannerImage(pcb.contentBlock) && <BannerLink contentBlock={pcb.contentBlock}/> }

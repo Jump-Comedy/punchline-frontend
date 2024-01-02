@@ -4,7 +4,7 @@ import React from "react";
 import {ContentBlock} from "../../models/models";
 
 export default function SmallLinkWithImage({contentBlock}: {contentBlock: ContentBlock}) {
-    return <Link href={contentBlock.url}>
+    return <Link className={"w-full"} href={contentBlock.url}>
         <div className={"flex join items-center bg-gray-300"}>
             <div className="avatar">
                 <div className="w-16 rounded">
