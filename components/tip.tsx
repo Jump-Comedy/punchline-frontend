@@ -65,7 +65,6 @@ export default function Tip({participant}: TipProps) {
     return <>
     {!clientSecret && <div className="flex gap-4 flex-col border-2 border-gray-300 p-2 rounded items-center">
             <div className="flex gap-2 place-content-center">
-                {!showSuccessMessage && <div className={"text-black text-sm"}>Buy {participant.name} a drink</div>}
                 {showSuccessMessage && <div className="alert alert-success shadow-lg">
                     <div className={"flex gap-x-2"}>
                         <svg xmlns="http://www.w3.org/2000/svg" className="text-white stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -94,7 +93,7 @@ export default function Tip({participant}: TipProps) {
             </div>
         </div>
             <div>
-                <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-sm">Support ${amount}</button>
+                <button onClick={createPaymentIntent} disabled={amount === 0} className="w-full btn btn-sm">Support {participant.name} - ${amount}</button>
             </div>
         </div>}
         {clientSecret && <Elements options={ {clientSecret} }  stripe={stripePromise}>
