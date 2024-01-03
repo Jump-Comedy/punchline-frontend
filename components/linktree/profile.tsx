@@ -11,8 +11,8 @@ export default function Profile({participant, participantContentBlocks}: {
     participantContentBlocks: ParticipantContentBlock[]
 }) {
     return <div className={"flex mx-auto max-w-xl flex-col gap-y-4 items-center py-4"}>
-        <div className={"flex gap-x-4 bg-gray-200 w-full place-content-center p-4"}>
-            <div className={"flex gap-6 items-center"}>
+        <div className={"flex gap-x-4 bg-gray-200 w-full p-4"}>
+            <div className={"flex gap-6 items-center  place-content-center w-full"}>
                 <div>
                     <Avatar participant={participant}/>
                 </div>
