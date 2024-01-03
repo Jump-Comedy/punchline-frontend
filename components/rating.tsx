@@ -82,7 +82,7 @@ export default function Rating(context: RatingContext) {
         } else {
             load()
         }
-    }, [loggedIn, rating, encryptedCustomerId, context, getSingleReview, rate])
+    }, [loggedIn, rating, encryptedCustomerId, context])
 
 
 
