@@ -49,7 +49,7 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
             </div>}
         </div>
         <dialog className={`${showTos ? 'modal-open' : ''} modal modal-bottom sm:modal-middle  text-xs`}>
-            <form method="dialog" className="modal-box">
+            <div className="modal-box">
                 <div className={"flex flex-row gap-x-6 items-center"}>
                     <h3 className="font-bold text-xl">Easy to Read Terms of Service</h3>
                      <button onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
@@ -72,7 +72,7 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
                     <li className={"py-2"}><strong>TV/Filming:</strong> Some events are recorded and ticket buyers may be on TV.</li>
                     <li className={"py-2"}><strong>Privacy: </strong> We never give or sell your email or personal info to anyone.</li>
                 </ol>
-            </form>
+            </div>
         </dialog>
     </div>
 }
