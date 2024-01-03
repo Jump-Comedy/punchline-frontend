@@ -87,7 +87,7 @@ export default function Page() {
 
 
 
-        <div className={"flex w-full place-content-between gap-4"}>
+        <div className={"flex flex-col lg:flex-row w-full place-content-between gap-4"}>
             <div className={"flex flex-col gap-4 w-full max-w-xl"}>
 
 
