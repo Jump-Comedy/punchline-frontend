@@ -41,7 +41,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                 for (const item of orderByCardIdResult.items) {
                     posthog.capture('order_placed', {
                         custom: {
-                            productId: item.product_id,
+                            productId: item.variant.product_id,
                             productTitle: item.variant.product.title,
                             startsAtUtc: item.variant.startsAtUtc,
                             startsAt: item.variant.startsAt,
