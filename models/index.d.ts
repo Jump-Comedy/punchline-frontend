@@ -11,5 +11,6 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         startsAt: string
         lowInventoryWarningThreshold: number
         ticketsSoldCount: number
+        startsAtUtc: Date
     }
 }

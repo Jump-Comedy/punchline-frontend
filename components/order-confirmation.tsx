@@ -38,6 +38,28 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                 posthog.identify(orderByCardIdResult.customer_id, {
                     email: orderByCardIdResult.email
                 })
+                for (const item of orderByCardIdResult.items) {
+                    posthog.capture('order_placed', {
+                        custom: {
+                            productId: item.product_id,
+                            productTitle: item.variant.product.title,
+                            startsAtUtc: item.variant.startsAtUtc,
+                            startsAt: item.variant.startsAt,
+                            variantId: item.variant_id,
+                            itemId: item.id,
+                            quantity: item.quantity,
+                            cartId: item.cart_id,
+                            itemTotal: item.total,
+                            itemSubtotal: item.subtotal,
+                            customerId: orderByCardIdResult.customer_id,
+                            orderId: orderByCardIdResult.id,
+                            orderTotal: orderByCardIdResult.total,
+                            orderSubtotal: orderByCardIdResult.subtotal,
+                            orderDisplayId: orderByCardIdResult.display_id,
+                            email: orderByCardIdResult.email,
+                        }
+                    })
+                }
                 setTimeout(() => {
                     setGeneratingTicketsIndicator(false)
                 }, 5000)
