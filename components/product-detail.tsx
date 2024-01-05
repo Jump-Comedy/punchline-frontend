@@ -24,6 +24,7 @@ import {Message} from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
 import {useCart} from "../hooks/cart";
+import {usePostHog} from "posthog-js/react";
 
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
@@ -38,15 +39,23 @@ export default function ProductDetail({product}: {product: Product}) {
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [availableForSale, setIsAvailableForSale] = useState(false)
     const [hasPricesForCartRegion, setHasPricesForCartRegion] = useState<boolean>()
+    const posthog = usePostHog()
 
     useEffect(() => {
-        if (!cart?.region?.currency_code) return
+        if (!cart?.region?.currency_code || !posthog) return
         const cartCurrency = cart.region.currency_code
         const productCurrencies = product.variants.flatMap(v => v.prices.map(p => p.currency_code))
         setHasPricesForCartRegion(
             productCurrencies.includes(cartCurrency)
         )
-    }, [cart, product])
+        posthog.capture('product_page_viewed', {
+            custom: {
+                productId: product.id,
+                productHandle: product.handle,
+                cartId: cart.id
+            }
+        })
+    }, [cart, product, posthog])
 
     const addToCart = async (action: string) => {
         if (!cart) return
