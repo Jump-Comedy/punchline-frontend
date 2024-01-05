@@ -55,6 +55,7 @@ export default function ProductDetail({product}: {product: Product}) {
         posthog.capture('product_page_viewed', {
             custom: {
                 productId: product.id,
+                accountId: product.account.id,
                 productHandle: product.handle,
             }
         })

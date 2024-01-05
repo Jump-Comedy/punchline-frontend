@@ -56,6 +56,7 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                     startsAtUtc: item.variant.startsAtUtc,
                     startsAt: item.variant.startsAt,
                     variantId: item.variant_id,
+                    accountId: item.variant.product.account.id,
                     itemId: item.id,
                     quantity: item.quantity,
                     cartId: item.cart_id,
