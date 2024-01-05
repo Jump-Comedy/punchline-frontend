@@ -48,14 +48,17 @@ export default function ProductDetail({product}: {product: Product}) {
         setHasPricesForCartRegion(
             productCurrencies.includes(cartCurrency)
         )
+    }, [cart, product])
+
+    useEffect(() => {
+        if (!posthog) return
         posthog.capture('product_page_viewed', {
             custom: {
                 productId: product.id,
                 productHandle: product.handle,
-                cartId: cart.id
             }
         })
-    }, [cart, product, posthog])
+    }, [posthog]);
 
     const addToCart = async (action: string) => {
         if (!cart) return
