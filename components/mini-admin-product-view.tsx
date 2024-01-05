@@ -35,16 +35,14 @@ export default function MiniAdminProductView({product, children, showCounts, onF
                     {getCondensedShowtimes(product)}
                 </div>
                 <div className={"flex gap-x-1"}>
-                    {showCounts && <>
                     <div className={"btn btn-xs"}>
                         <Link href={`/admin/events/${product.id}/orders`}>
-                            {product.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</Link>
+                            {showCounts ? product.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0) : ''} Orders</Link>
                     </div>
                     <div className={"btn btn-xs"}>
                         <Link href={`/admin/events/${product.id}/tickets`}>
-                            {product.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</Link>
+                            {showCounts ? product.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0) : ''} Tickets</Link>
                     </div>
-                    </>}
                     <div className={"btn btn-xs"}>
                         <Link href={`/admin/events/${product.id}/sales-summary`}>
                             Sales</Link>
