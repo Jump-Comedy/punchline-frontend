@@ -32,6 +32,8 @@ import {PageNameNew} from "./page-name-new";
 import {FaSearch} from "react-icons/fa";
 import SearchBox from "./search-box";
 import {FaX} from "react-icons/fa6";
+import Favorite from "./favorite";
+import MiniAdminProductView from "./mini-admin-product-view";
 
 const md5 = require('md5')
 
@@ -212,6 +214,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                             <thead className="bg-gray-50">
                 <tr>
                     <th></th>
+                    <th></th>
                     <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Title</th>
                     <TableColumn heading={true} hideOnMobile={true}>Orders</TableColumn>
                     <TableColumn heading={true} hideOnMobile={true}>Tickets</TableColumn>
@@ -222,7 +225,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                             <tbody className="divide-y divide-gray-200 bg-white">
                 {products.map( (p) => (
                 <tr key={p.id} className={"overflow-visible"}>
-                    <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+                    <TableColumn>
                         <div className="flex items-center space-x-3">
                             <div className="avatar">
                                 <div className="mask mask-squircle w-14 h-14">
@@ -230,15 +233,21 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                                 </div>
                             </div>
                         </div>
-                    </td>
-                    <td className="py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+                    </TableColumn>
+                    <TableColumn>
+                        <Favorite resourceId={p.id}
+                                  resourceType={"product"}
+                                  active={p.favorites.find(f => f.product?.id === p.id)}
+                        />
+                    </TableColumn>
+                    <TableColumn>
 
                         <div className={"flex flex-col"}>
                             <TableLink href={`/admin/events/${p.id}/edit`}><span
                                 className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
                             <span className={"text-gray-500 font-normal text-xs"}>{getCondensedShowtimes(p)}</span>
                         </div>
-                    </td>
+                    </TableColumn>
                     <TableColumn hideOnMobile={true} classnames={'whitespace-nowrap'}>
                         <TableLink href={`/admin/events/${p.id}/orders`}>
                             {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</TableLink>
@@ -259,41 +268,11 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                 </tbody>
             </TableWrapper></div>
             <div className={"md:hidden flex flex-col"}>
-                {products.map( (p) => (<div key={`${p.id}-xs`} className={"flex flex-col"}>
-                    <div className={"flex"}>
-                        <div className="avatar">
-                            <div className="w-24 rounded">
-                                {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={100} height={100}/>}
-                            </div>
-                        </div>
-                        <div className={"flex flex-col p-2 gap-2"}>
-                            <div>
-                                <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${p.id}/edit`}>{p.title}</Link>
-                            </div>
-                            <div className={"text-xs text-gray-500"}>
-                                {getCondensedShowtimes(p)}
-                            </div>
-                            <div className={"flex gap-x-1"}>
-                                <div className={"btn btn-xs"}>
-                                    <Link href={`/admin/events/${p.id}/orders`}>
-                                        {p.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0)} Orders</Link>
-                                </div>
-                                <div className={"btn btn-xs"}>
-                                    <Link href={`/admin/events/${p.id}/tickets`}>
-                                        {p.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0)} Tickets</Link>
-                                </div>
-                                <div className={"btn btn-xs"}>
-                                    <Link href={`/admin/events/${p.id}/sales-summary`}>
-                                        Sales</Link>
-                                </div>
+                {products.map( (p) => (<MiniAdminProductView key={`mapv-${p.id}`} product={p} showCounts={true}>
                                 <div className={"btn btn-xs"}>
                                     {getMoreDropDown(p, {skipStyling: true})}
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className={"divider my-0.5"}/>
-                </div>))}
+                </MiniAdminProductView>))}
             </div>
         <ReactPaginate
             onPageChange={handlePageChange}

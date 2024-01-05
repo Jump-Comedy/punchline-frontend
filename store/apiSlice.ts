@@ -24,6 +24,7 @@ import {
     DraftOrderInvite,
     EmailContent,
     EventListFilterTypes,
+    Favorite,
     Feedback,
     Game,
     MailingList,
@@ -1360,12 +1361,34 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: ParticipantContentBlock} ) => (response.data),
 
         }),
+        addFavorite: builder.mutation<Favorite, {resourceId: string, resourceType: string}>({
+            query: (payload) => ({
+                url: `/admin/favorites`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: { data: Favorite} ) => (response.data),
+
+        }),
+        deleteFavorite: builder.mutation<void, string>({
+            query: (favoriteId) => ({
+                url: `/admin/favorites/${favoriteId}`,
+                method: 'DELETE',
+            })
+        }),
+        getFavorites: builder.query<{products: Product[]}, void>({
+            query: (participantId) => ( {url: `/admin/favorites`}),
+            transformResponse: (response: {data: {products: Product[]}}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetFavoritesQuery,
+    useAddFavoriteMutation,
+    useDeleteFavoriteMutation,
     useReorderParticipantContentBlockMutation,
     useUpdateParticipantSlugMutation,
     useUpdateParticipantProfilePictureMutation,

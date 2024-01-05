@@ -96,6 +96,7 @@ export type Product = MedusaProduct & {
     isTaxable: boolean
     createdBy: User
     lowInventoryMessage: string
+    favorites: FavoriteProduct[]
 
 }
 export type VariantParticipant = {
@@ -700,6 +701,7 @@ export enum EventListFilterTypes {
     SHOW_PAST = "show-past",
     SHOW_UPCOMING = "show-upcoming",
     SHOW_ALL = "show-all",
+    SHOW_FAVORITES = "show-favorites",
     CALENDAR = "calendar"
 }
 
@@ -764,4 +766,13 @@ export enum ContentBlockDisplayFormat {
     SMALL = "small",
     BANNER = "banner",
     HIGHLIGHT = "highlight"
+}
+
+export type Favorite = {
+    id: string
+    user: User
+}
+
+export type FavoriteProduct = Favorite & {
+    product: Product
 }
