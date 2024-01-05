@@ -38,28 +38,6 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
                 posthog.identify(orderByCardIdResult.customer_id, {
                     email: orderByCardIdResult.email
                 })
-                for (const item of orderByCardIdResult.items) {
-                    posthog.capture('order_placed', {
-                        custom: {
-                            productId: item.variant.product_id,
-                            productTitle: item.variant.product.title,
-                            startsAtUtc: item.variant.startsAtUtc,
-                            startsAt: item.variant.startsAt,
-                            variantId: item.variant_id,
-                            itemId: item.id,
-                            quantity: item.quantity,
-                            cartId: item.cart_id,
-                            itemTotal: item.total,
-                            itemSubtotal: item.subtotal,
-                            customerId: orderByCardIdResult.customer_id,
-                            orderId: orderByCardIdResult.id,
-                            orderTotal: orderByCardIdResult.total,
-                            orderSubtotal: orderByCardIdResult.subtotal,
-                            orderDisplayId: orderByCardIdResult.display_id,
-                            email: orderByCardIdResult.email,
-                        }
-                    })
-                }
                 setTimeout(() => {
                     setGeneratingTicketsIndicator(false)
                 }, 5000)
@@ -67,6 +45,32 @@ export default function OrderConfirmation({cartId}: {cartId: string}) {
             load()
         }
     }, [cartId, getOrderByCartId, posthog])
+
+    useEffect(() => {
+        if (!posthog || !order) return
+        for (const item of order.items) {
+            posthog.capture('order_placed', {
+                custom: {
+                    productId: item.variant.product_id,
+                    productTitle: item.variant.product.title,
+                    startsAtUtc: item.variant.startsAtUtc,
+                    startsAt: item.variant.startsAt,
+                    variantId: item.variant_id,
+                    itemId: item.id,
+                    quantity: item.quantity,
+                    cartId: item.cart_id,
+                    itemTotal: item.total,
+                    itemSubtotal: item.subtotal,
+                    customerId: order.customer_id,
+                    orderId: order.id,
+                    orderTotal: order.total,
+                    orderSubtotal: order.subtotal,
+                    orderDisplayId: order.display_id,
+                    email: order.email,
+                }
+            })
+        }
+    }, [posthog, order]);
     if (order === undefined) return <></>;
     return <>
         <a ref={downloadLinkRef}></a>
