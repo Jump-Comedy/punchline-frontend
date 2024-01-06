@@ -3,6 +3,8 @@ import {FaCopy, FaExternalLinkAlt} from "react-icons/fa";
 import {makeSlugUrl} from "../utils/slug";
 import {toast} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
+import QrCode from "./qr-code";
+import slugify from "slugify";
 
 type EventPreviewLinksProps = {
     id?: string
@@ -17,6 +19,7 @@ export default function EventPreviewLinks({id, handle, isGiftCard = false}: Even
                 navigator.clipboard.writeText(makeSlugUrl(`e/${handle}`));
                 toast.success("Copied URL!", toastOptions)}}>{isGiftCard ? 'Copy Gift Card URL' : 'Copy Event URL'}<FaCopy/>
             </button>
+            <QrCode data={makeSlugUrl(`e/${handle}`)} buttonClassNames={"btn btn-accent btn-xs"} fileNameWithoutExtension={`${slugify(handle)}-qr-code`} showLinkOnly={true} downloadLinkText={"Download QR Code"}/>
         </div>}
     </>
 }
