@@ -3,7 +3,7 @@ import {useEffect, useRef} from "react";
 
 const QRCode = require('qrcode')
 
-export default function QrCode({buttonClassNames, data, fileNameWithoutExtension, showLinkOnly, downloadLinkText}: {buttonClassNames?: string, data: string, fileNameWithoutExtension: string, showLinkOnly?: boolean, downloadLinkText?: string}) {
+export default function QrCode({buttonClassNames, data, fileNameWithoutExtension, showLinkOnly, downloadLinkText}: {buttonClassNames?: string, data: string, fileNameWithoutExtension: string, showLinkOnly?: boolean, downloadLinkText?: string | React.ReactNode}) {
     const qrcodeRef = useRef<any>(null)
     const downloadLinkRef = useRef<any>(null)
 
