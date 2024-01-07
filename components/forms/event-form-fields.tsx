@@ -3,11 +3,7 @@ import {TextInput} from "./text-input";
 import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {
-    useInviteParticipantMutation,
-    useLazyGetParticipantsQuery,
-    useUpdateProductThumbnailMutation
-} from "../../store/apiSlice";
+import {useInviteParticipantMutation, useLazyGetParticipantsQuery} from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
@@ -28,7 +24,7 @@ import Link from "next/link";
 import {CheckboxInput} from "./checkbox-input";
 import {useAccount} from "../../hooks/account";
 import {useAdminUser} from "../../hooks/admin-user";
-import SingleImageUploadAndDisplay from "../linktree/single-image-upload-and-display";
+import UpdateProductThumbnail from "../update-product-thumbnail";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -108,7 +104,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const seatingCharts = useSeatingCharts()
     const [showAdvancedOptions, setShowAdvancedOptions] = useState(false)
     const [variantIdForSeatingChartManagement, setVariantIdForSeatingChartManagement] = useState<string>()
-    const [updateProductThumbnail] = useUpdateProductThumbnailMutation()
 
     const createParticipant = async (values: EventValues) => {
         let participant
@@ -343,22 +338,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                 <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
                     <EventPreviewLinks handle={initialValues.handle as string} id={initialValues.id}/>
-                    <SingleImageUploadAndDisplay formProps={props}
-                                                 validateSquare={true}
-                                                 instructions={<div className={"text-xs text-gray-500"}><span className={"font-bold"}>Must be square</span> and at least 400 pixels in width and height</div>}
-                                                 layout={"vertical"}
-                                                 onValidationFailed={(e: any) => {
-                                                     toast.warning(e.message, {...toastOptions, autoClose: 2000})
-                                                 }}
-                                                 onSuccessfulUpload={async (thumbnail: string) => {
-                        if (initialValues.id) {
-                            try {
-                                await updateProductThumbnail({thumbnail, productId: initialValues.id}).unwrap()
-                            } catch (e: any) {
-                                toast.warning(e.message, toastOptions)
-                            }
-                        }
-                    }}/>
+                    <UpdateProductThumbnail formProps={props}/>
                 </div>
 
             </div>

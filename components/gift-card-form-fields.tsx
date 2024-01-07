@@ -2,7 +2,6 @@ import {Form, Formik} from "formik";
 import {SelectInput} from "./forms/select-input";
 import {TextInput} from "./forms/text-input";
 import {FaMinus, FaPlus} from "react-icons/fa";
-import SingleImageUpload from "./forms/single-image-upload";
 import * as React from "react";
 import {useGetCurrenciesQuery} from "../store/apiSlice";
 import useProductCategories from "../hooks/product-categories";
@@ -13,6 +12,7 @@ import {useSelector} from "react-redux";
 import {CheckboxInput} from "./forms/checkbox-input";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import UpdateProductThumbnail from "./update-product-thumbnail";
 
 export type GiftCardValues = {
     isPass: boolean
@@ -100,7 +100,7 @@ export default function GiftCardFormFields({onSubmit, initialValues, submitButto
             </div>
                 <div className={"flex flex-col gap-y-4"}>
                     <EventPreviewLinks isGiftCard={true} handle={initialValues.handle as string} id={initialValues.id}/>
-                    {initialValues.thumbnail && <SingleImageUpload thumbnail={initialValues.thumbnail}/>}
+                    <UpdateProductThumbnail formProps={props}/>
                 </div>
             </div>
             <div>
