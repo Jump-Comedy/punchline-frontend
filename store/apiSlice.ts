@@ -1377,15 +1377,22 @@ export const apiSlice = createApi({
             })
         }),
         getFavorites: builder.query<{products: Product[]}, void>({
-            query: (participantId) => ( {url: `/admin/favorites`}),
+            query: () => ( {url: `/admin/favorites`}),
             transformResponse: (response: {data: {products: Product[]}}) => response.data,
         }),
-    })
+        updateProductThumbnail: builder.mutation<void, {productId: string, thumbnail: string}>({
+            query: (payload) => ({
+                url: `/admin/products/${payload.productId}/thumbnail`,
+                method: 'POST',
+                body: {thumbnail: payload.thumbnail}
+            })
+        }),    })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useUpdateProductThumbnailMutation,
     useGetFavoritesQuery,
     useAddFavoriteMutation,
     useDeleteFavoriteMutation,
