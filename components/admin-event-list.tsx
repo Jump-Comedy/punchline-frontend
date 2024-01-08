@@ -34,6 +34,7 @@ import SearchBox from "./search-box";
 import {FaX} from "react-icons/fa6";
 import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
+import ConfirmPromptButton from "./confirm-prompt-button";
 
 const md5 = require('md5')
 
@@ -81,10 +82,11 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
     const [deleteProduct] = useDeleteProductMutation();
     const [cloneEvent] = useCloneEventMutation()
 
-    const deleteProductHandler = async (e: any, id: string) => {
-        e.preventDefault()
-        await deleteProduct(id)
+    const deleteProductHandler = async (id: string) => {
+        await deleteProduct(id).unwrap()
         dispatch(addSuccess("Product deleted"))
+        setRender(r => r + 1)
+
     }
 
     const cloneProductHandler = async (e: any, productId: string) => {
@@ -176,7 +178,8 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                     <TableLink href={"#"} onClick={(e: any) => cloneProductHandler(e, p.id)}>Clone</TableLink>
                 </li>
                 <li>
-                    <TableLink href={"#"} onClick={(e: any) => deleteProductHandler(e, p.id)}>Delete</TableLink>
+                    <ConfirmPromptButton classNames={"text-indigo-600 hover:text-indigo-900"} buttonLabel={"Delete"}
+                                         onConfirm={() => deleteProductHandler(p.id)}/>
                 </li>
             </ul>
         </div>;
