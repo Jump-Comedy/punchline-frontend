@@ -63,6 +63,8 @@ export default function Page({params}: any) {
             createdByUserId: product.createdBy.id,
             lowInventoryMessage: product.lowInventoryMessage,
             shows: product.variants.map(v => { return {
+                serviceFeeStrategy: v.serviceFeeStrategy,
+                customerPaysPrice: v.customerPaysPrice,
                 ticketsSoldCount: v.ticketsSoldCount,
                 price: v.prices[0].amount/100,
                 lowInventoryWarningThreshold: v.lowInventoryWarningThreshold ? v.lowInventoryWarningThreshold : 10,

@@ -11,8 +11,8 @@ export const TextInput = ({label, textarea, ...props}: any) => {
         <div>
             <input
                 className={`${props.additionalClassNames ? props.additionalClassNames : ''} w-full input input-bordered`}
-                {...props}
                 {...field}
+                {...props}
             />
         </div>
     </label>}

@@ -1386,12 +1386,23 @@ export const apiSlice = createApi({
                 method: 'POST',
                 body: {thumbnail: payload.thumbnail}
             })
-        }),    })
+        }),
+        getCustomerPaysPrice: builder.mutation<number, {price: number, variantId: string, accountId: string}>({
+            query: (payload) => ({
+                url: `/admin/variants/customer-pays-price`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: {data: number}) => response.data,
+        }),
+
+    })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetCustomerPaysPriceMutation,
     useUpdateProductThumbnailMutation,
     useGetFavoritesQuery,
     useAddFavoriteMutation,

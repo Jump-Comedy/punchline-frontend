@@ -115,6 +115,8 @@ export type ProductVariant = MedusaProductVariant & {
     endAt: Date
     startsAt: string
     lowInventoryWarningThreshold: number
+    serviceFeeStrategy: ServiceFeeStrategy
+    customerPaysPrice: number
 }
 
 export type Participant = {
@@ -775,4 +777,9 @@ export type Favorite = {
 
 export type FavoriteProduct = Favorite & {
     product: Product
+}
+
+export enum ServiceFeeStrategy {
+    ABSORB = "absorb",
+    PASS_TO_CUSTOMER = "pass-to-customer"
 }

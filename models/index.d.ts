@@ -1,4 +1,11 @@
-import {Account, Product, ProductVariant, SeatAllocation, SeatingChart, SeatPrice, VariantParticipant} from "./models";
+import {
+    Account,
+    SeatAllocation,
+    SeatingChart,
+    SeatPrice,
+    ServiceFeeStrategy,
+    VariantParticipant
+} from "./models";
 
 export declare module '@medusajs/medusa/dist/models/product-variant' {
     declare interface ProductVariant {
@@ -12,6 +19,8 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         lowInventoryWarningThreshold: number
         ticketsSoldCount: number
         startsAtUtc: Date
+        serviceFeeStrategy: ServiceFeeStrategy
+        customerPaysPrice: number
     }
 }
 

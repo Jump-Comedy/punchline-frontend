@@ -2,12 +2,16 @@ import {SelectInput} from "./select-input";
 import {TextInput} from "./text-input";
 import {TrashIcon} from "@heroicons/react/solid";
 import * as React from "react";
-import {useEffect, useState} from "react";
-import {useInviteParticipantMutation, useLazyGetParticipantsQuery} from "../../store/apiSlice";
+import {useCallback, useEffect, useState} from "react";
+import {
+    useGetCustomerPaysPriceMutation,
+    useInviteParticipantMutation,
+    useLazyGetParticipantsQuery
+} from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
-import {Participant, PlaceAddress} from "../../models/models";
+import {Participant, PlaceAddress, ServiceFeeStrategy} from "../../models/models";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -25,6 +29,8 @@ import {CheckboxInput} from "./checkbox-input";
 import {useAccount} from "../../hooks/account";
 import {useAdminUser} from "../../hooks/admin-user";
 import UpdateProductThumbnail from "../update-product-thumbnail";
+import _ from "lodash";
+import {formatAmount} from "../../utils/price";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -41,11 +47,13 @@ export type Show = {
     ticketsSoldCount?: number
     lowInventoryWarningThreshold: number
     seatingChartId?: string
+    serviceFeeStrategy?: string
     variantId: string
     participants: Participant[]
     headliners: Participant[]
     startAt?: Date
     endAt?: Date
+    customerPaysPrice?: number
 }
 export type EventValues = {
     id?: string
@@ -79,7 +87,7 @@ const emptyShow: Show = {
     participants: [],
     headliners: [],
     originalInventoryQuantity: 100,
-    lowInventoryWarningThreshold: 10
+    lowInventoryWarningThreshold: 10,
 };
 
 export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): EventValues => {
@@ -87,6 +95,7 @@ export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): Even
     newValues.shows = values.shows.map(s => ( {...s, price: s.price*100, originalInventoryQuantity: Number(s.originalInventoryQuantity)} ))
     return newValues
 }
+
 
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const account = useAccount()
@@ -104,6 +113,56 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const seatingCharts = useSeatingCharts()
     const [showAdvancedOptions, setShowAdvancedOptions] = useState(false)
     const [variantIdForSeatingChartManagement, setVariantIdForSeatingChartManagement] = useState<string>()
+    const [getCustomerPaysPrice] = useGetCustomerPaysPriceMutation()
+    const [variantIndexToCustomerPaysPriceText, setVariantIndexToCustomerPaysPriceText] = useState(new Map<number, string>)
+
+    function getCustomerPaysPriceText(customerPaysPrice: number) {
+        if (!_.isNumber(customerPaysPrice)) {
+            return ''
+        } else {
+            return `(Customer pays ${formatAmount( initialValues.currencyCode, customerPaysPrice)})`
+        }
+    }
+
+    const updateCustomerPaysPrice = useCallback(async (
+                                                       checked: boolean,
+                                                       index: number,
+                                                       variantId: string,
+                                                       price: number,
+                                                       accountId: string) => {
+
+        let customerPaysPrice: number
+        price = Number(price)
+        if (!_.isNumber(price) || _.isNaN(price) || price < 0) {
+            customerPaysPrice = 0
+        } else if (checked) {
+            customerPaysPrice = price * 100
+        } else {
+            try {
+                customerPaysPrice = await getCustomerPaysPrice({
+                    variantId,
+                    accountId,
+                    price: price * 100,
+                }).unwrap()
+            } catch(e: any) {
+                customerPaysPrice = price
+            }
+        }
+        setVariantIndexToCustomerPaysPriceText(map => {
+            const newMap = structuredClone(map)
+            newMap.set(index, getCustomerPaysPriceText(customerPaysPrice))
+            return newMap
+        })
+
+    }, [])
+
+    useEffect(() => {
+        const map = new Map<number, string>
+        for (let i=0; i<initialValues.shows.length; i++) {
+            map.set(i, getCustomerPaysPriceText(initialValues.shows[i].customerPaysPrice as number))
+        }
+        setVariantIndexToCustomerPaysPriceText(map)
+    }, [])
 
     const createParticipant = async (values: EventValues) => {
         let participant
@@ -280,11 +339,39 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                             <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
                                           />
-                        <div className={"flex gap-x-2 items-end"}>
-                                <TextInput label="Price" name={`shows[${i}].price`} type="text" />
-                            <div>
+                        <div className={"flex gap-x-2 items-center w-full"}>
+                            <div className={"flex flex-col w-full"}>
+                                <TextInput onBlur={(e: any) => {
+                                    props.handleBlur(e)
+                                    const checkbox = props.getFieldProps(`shows[${i}].serviceFeeStrategy`)
+                                    const checked = checkbox.value === ServiceFeeStrategy.ABSORB ||
+                                        (checkbox.value?.length && checkbox.value[0] === ServiceFeeStrategy.ABSORB)
+                                    updateCustomerPaysPrice(
+                                        checked,
+                                        i,
+                                        show.variantId,
+                                        e.target.value,
+                                        account.id)
+                                } } label="Price" name={`shows[${i}].price`} type="text" />
+                                <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
+                                    <CheckboxInput onClick={(e: any) => updateCustomerPaysPrice(
+                                        e.target.checked,
+                                        i,
+                                        show.variantId,
+                                        show.price,
+                                        account.id)}
+                                                   labelClassNames={"text-xs"}
+                                                   name={`shows[${i}].serviceFeeStrategy`}
+                                                   defaultChecked={props.values.shows[i].serviceFeeStrategy === ServiceFeeStrategy.ABSORB}
+                                                   value={ServiceFeeStrategy.ABSORB}
+                                                   label={`Absorb ${variantIndexToCustomerPaysPriceText.get(i)}`}
 
-                                <div className={"mb-4"}>{show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize Prices</Link> : <div className={"text-xs"}>Save to see more options</div>}</div>
+                                            />
+                                </div>
+                            </div>
+                            <div className={"flex w-fit flex-nowrap"}>
+
+                                <div className={"mb-4"}>{show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize</Link> : <div className={"text-xs"}>Save to see more options</div>}</div>
 
                             </div>
                         </div>
