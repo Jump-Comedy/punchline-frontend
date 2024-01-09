@@ -10,12 +10,14 @@ export const FileInput = ({label, ...props}: any) => {
         {...props} onChange={async (event) => {
             if (event.currentTarget.files !== null && event.currentTarget.files.length !== 0) {
                 const file = (event.currentTarget.files as FileList)[0];
-                const imageDimensions = await imageWidthAndHeight(file)
-                if (props.validateSquare && (imageDimensions.width !== imageDimensions.height || (imageDimensions.width < 400))) {
-                    if (props.onValidationFailed) {
-                        props.onValidationFailed(new Error("Image must be a square and at least 400 pixels in width and height."))
+                if (props.validateSquare) {
+                    const imageDimensions = await imageWidthAndHeight(file)
+                    if ((imageDimensions.width !== imageDimensions.height || (imageDimensions.width < 400))) {
+                        if (props.onValidationFailed) {
+                            props.onValidationFailed(new Error("Image must be a square and at least 400 pixels in width and height."))
+                        }
+                        return
                     }
-                    return
                 }
                 formik.setFieldValue(props.name, file)
                 if (props.onPostChange) {
