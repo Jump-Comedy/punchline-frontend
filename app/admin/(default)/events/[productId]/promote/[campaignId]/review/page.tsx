@@ -7,18 +7,23 @@ import PromoteEventsHeader from "../../../../../../../../components/promote-even
 import {useGetProductQuery} from "../../../../../../../../store/apiSlice";
 import CampaignSteps from "../../../../../../../../components/campaign-steps";
 import Link from "next/link";
-import {FaAngleDoubleLeft} from "react-icons/fa";
+import {FaAngleDoubleLeft, FaCircleNotch} from "react-icons/fa";
 import CampaignReview from "../../../../../../../../components/campaign-review";
 import SendTestEmail from "../../../../../../../../components/send-test-email";
+import {useState} from "react";
 
 export default function Page({params}: any) {
     const campaign = useCampaign(params.campaignId)
     const publishCampaign = usePublishCampaign()
     const router = useRouter()
     const {data: product} = useGetProductQuery(params.productId)
+    const [publishing, setPublishing] = useState(false)
+
 
     const publishCampaignHandler = async () => {
+        setPublishing(true)
         await publishCampaign(params.campaignId)
+        setPublishing(false)
         router.push(`/admin/events/${params.productId}/promote/${params.campaignId}/finished`)
     }
 
@@ -33,7 +38,8 @@ export default function Page({params}: any) {
                 </div>
                 <div className={"flex grow place-content-end gap-x-2"}>
                     <SendTestEmail campaignId={campaign.id}/>
-                    <button onClick={publishCampaignHandler} className={"btn btn-primary"}>Publish</button>
+                    {!publishing && <button onClick={publishCampaignHandler} className={"btn btn-primary"}>Publish</button>}
+                    {publishing && <FaCircleNotch className={"fa-spin h-8 w-8"}/>}
                 </div>
             </div>
         </div>
