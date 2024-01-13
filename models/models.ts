@@ -117,6 +117,7 @@ export type ProductVariant = MedusaProductVariant & {
     lowInventoryWarningThreshold: number
     serviceFeeStrategy: ServiceFeeStrategy
     customerPaysPrice: number
+    reminderNotificationStrategy: ReminderNotificationStrategy
 }
 
 export type Participant = {
@@ -251,6 +252,7 @@ export type Account = {
     reviewEmailBody: string
     reviewEmailStrategy: ReviewEmailStrategy
     chargeTaxesByDefault: boolean
+    reminderNotificationStrategy: ReminderNotificationStrategy
 }
 
 export enum ReviewEmailStrategy {
@@ -788,4 +790,9 @@ export type ItemServiceFeeInfo = {
     itemId: string
     amount: number
     taxRate: number
+}
+
+export enum ReminderNotificationStrategy {
+    DO_NOT_SEND = "do-not-send",
+    SEND_DEFAULT = "send-default",
 }

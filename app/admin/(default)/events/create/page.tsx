@@ -5,9 +5,12 @@ import {useAddEventMutation, useGetProductCategoriesForUserQuery} from "../../..
 import {useAppDispatch} from "../../../../../store/store";
 import {addError, addSuccess} from "../../../../../store/messages-slice";
 import {useMedusa} from "../../../../../hooks/medusa";
-import {EventFormFields, EventValues, multiplyAmountsBy100AndConvertNumbers} from "../../../../../components/forms/event-form-fields";
+import {
+    EventFormFields,
+    EventValues,
+    multiplyAmountsBy100AndConvertNumbers
+} from "../../../../../components/forms/event-form-fields";
 import {useRouter} from "next/navigation";
-import Head from "next/head";
 import Link from "next/link";
 import {validateImage} from "../../../../../utils/validate-image";
 import {useSelector} from "react-redux";
@@ -30,7 +33,8 @@ export default function Page() {
             currencyCode: 'cad',
             title: '',
             description: '',
-            shows: [{ticketsSoldCount: 0, originalInventoryQuantity: 100, lowInventoryWarningThreshold: 10, headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: []}],
+            shows: [{ticketsSoldCount: 0, originalInventoryQuantity: 100, lowInventoryWarningThreshold: 10, headliners: [], startDateTimeDate: new Date(), startDateTime: '', title: '', price: 10, variantId: "", participants: [],
+                reminderNotificationStrategy: account.reminderNotificationStrategy}],
             thumbnail: 'https://i.imgur.com/Z4mnGwR.png',
             status: "draft",
             accountId: '',

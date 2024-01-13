@@ -1,4 +1,9 @@
-import {MarketingStrategy, ReviewEmailStrategy, SendSaleNotificationsStrategy} from "../models/models";
+import {
+    MarketingStrategy,
+    ReminderNotificationStrategy,
+    ReviewEmailStrategy,
+    SendSaleNotificationsStrategy
+} from "../models/models";
 
 export const PAYMENT_STRATEGIES = [
         {
@@ -62,4 +67,9 @@ export const DATE_RANGE_OPTIONS = [
     {id: DateRangeOptions.LAST_MONTH, name: "Last Month"},
     {id: DateRangeOptions.LAST_7_DAYS, name: "Last 7 Days"},
     {id: DateRangeOptions.LAST_30_DAYS, name: "Last 30 Days"},
+]
+
+export const REMINDER_OPTIONS = [
+    {id: ReminderNotificationStrategy.DO_NOT_SEND, name: "Do not send"},
+    {id: ReminderNotificationStrategy.SEND_DEFAULT, name: "Send"}
 ]

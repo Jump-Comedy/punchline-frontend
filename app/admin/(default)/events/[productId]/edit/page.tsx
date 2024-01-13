@@ -5,9 +5,13 @@ import {useGetProductQuery, useUpdateEventMutation} from "../../../../../../stor
 import {useAppDispatch} from "../../../../../../store/store";
 import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import {useMedusa} from "../../../../../../hooks/medusa";
-import {EventFormFields, EventValues, multiplyAmountsBy100AndConvertNumbers} from "../../../../../../components/forms/event-form-fields";
+import {
+    EventFormFields,
+    EventValues,
+    multiplyAmountsBy100AndConvertNumbers
+} from "../../../../../../components/forms/event-form-fields";
 import {getShowtime} from "../../../../../../transformers/getProduct";
-import {Product} from "../../../../../../models/models";
+import {Product, ReminderNotificationStrategy} from "../../../../../../models/models";
 import {scrollToTop} from "../../../../../../utils/scroll-to-top";
 import Link from "next/link";
 import {formatDate} from "../../../../../../utils/date";
@@ -78,8 +82,8 @@ export default function Page({params}: any) {
                 originalInventoryQuantity: v.inventory_quantity + v.ticketsSoldCount,
                 seatingChartId: v.seatingChart ? v.seatingChart.id : undefined,
                 participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),
-                headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant)
-
+                headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant),
+                reminderNotificationStrategy: v.reminderNotificationStrategy ? v.reminderNotificationStrategy.toString() : ReminderNotificationStrategy.DO_NOT_SEND.toString()
             }}).sort( (a, b) => dayjs(a.startDateTimeDate).isAfter(b.startDateTimeDate) ? 1 : -1),
         }
     }

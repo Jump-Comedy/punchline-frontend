@@ -6,7 +6,7 @@ import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../components/forms/select-input";
 import {
     MARKETING_STRATEGIES,
-    PAYMENT_STRATEGIES,
+    PAYMENT_STRATEGIES, REMINDER_OPTIONS,
     SEND_SALE_NOTIFICATIONS_STRATEGIES
 } from "../../../../../utils/reference";
 import * as React from "react";
@@ -20,6 +20,7 @@ import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
 import {AccountSettingsTab} from "../../../../../components/account-settings-tab";
 import {CheckboxInput} from "../../../../../components/forms/checkbox-input";
 import {useAppDispatch} from "../../../../../store/store";
+import {ReminderNotificationStrategy} from "../../../../../models/models";
 
 export default function Page() {
     const account = useSelector(selectAccount)
@@ -48,7 +49,8 @@ export default function Page() {
             sendSaleNotificationsStrategy: account.sendSaleNotificationsStrategy,
             paymentCurrency: account.paymentCurrency,
             orderCompleteMessage: account.orderCompleteMessage,
-            marketingStrategy: account.marketingStrategy.toString()
+            marketingStrategy: account.marketingStrategy.toString(),
+            reminderNotificationStrategy: account.reminderNotificationStrategy ? account.reminderNotificationStrategy.toString() : ReminderNotificationStrategy.DO_NOT_SEND
         } } onSubmit={submit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
                 <TextInput label={"Account Name (shows in top right)"} name={"name"}/>
@@ -64,6 +66,11 @@ export default function Page() {
                              name="marketingStrategy" optionDisplayField="name"
                              optionValueField="id" defaultDisplay="Select an option"
                              options={ MARKETING_STRATEGIES }/>
+                <SelectInput name={`reminderNotificationStrategy`}
+                             label={"Send 48 Hour Reminder Email"}
+                             options={REMINDER_OPTIONS}
+                             optionValueField={"id"}
+                             optionDisplayField={"name"} />
                 <TextInput label={"Default email that customer can reply to"} name={"replyToEmail"}/>
                 <TextInput label={"Default sender name that shows up in Customer Inbox for Campaign Emails"} name={"fromEmailName"}/>
                 <TextInput label={"Message customer sees after they place an order."} name={"orderCompleteMessage"} textarea/>

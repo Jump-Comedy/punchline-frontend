@@ -1,5 +1,6 @@
 import {
     Account,
+    ReminderNotificationStrategy,
     SeatAllocation,
     SeatingChart,
     SeatPrice,
@@ -21,6 +22,7 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         startsAtUtc: Date
         serviceFeeStrategy: ServiceFeeStrategy
         customerPaysPrice: number
+        reminderNotificationStrategy: ReminderNotificationStrategy
     }
 }
 

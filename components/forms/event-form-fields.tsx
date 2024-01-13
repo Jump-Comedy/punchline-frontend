@@ -11,7 +11,7 @@ import {
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
-import {Participant, PlaceAddress, ServiceFeeStrategy} from "../../models/models";
+import {Participant, PlaceAddress, ReminderNotificationStrategy, ServiceFeeStrategy} from "../../models/models";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -19,7 +19,7 @@ import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../../utils/toast-options";
 import Places from "../places";
 import useSeatingCharts from "../../hooks/seating-charts";
-import {PAYMENT_STRATEGIES} from "../../utils/reference";
+import {PAYMENT_STRATEGIES, REMINDER_OPTIONS} from "../../utils/reference";
 import VariantSeatingManager from "../variant-seating-manager";
 import useProductCategories from "../../hooks/product-categories";
 import EventPreviewLinks from "../event-preview-links";
@@ -54,6 +54,7 @@ export type Show = {
     startAt?: Date
     endAt?: Date
     customerPaysPrice?: number
+    reminderNotificationStrategy: string
 }
 export type EventValues = {
     id?: string
@@ -88,6 +89,7 @@ const emptyShow: Show = {
     headliners: [],
     originalInventoryQuantity: 100,
     lowInventoryWarningThreshold: 10,
+    reminderNotificationStrategy: ReminderNotificationStrategy.DO_NOT_SEND.toString()
 };
 
 export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): EventValues => {
@@ -383,6 +385,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
                             {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
                         </div>}
+                        <div>
+                            <SelectInput name={`shows[${i}].reminderNotificationStrategy`}
+                                         label={"Send 48 Hour Reminder Email"}
+                                         options={REMINDER_OPTIONS}
+                                         optionValueField={"id"}
+                                         optionDisplayField={"name"} />
+                        </div>
                         <div className={"form-control"}>
                             <div className={"label"}><span className={"label-text"}>Headliner (optional)</span></div>
                             <DropdownMultipleCombobox key={Math.random()} participants={participants} onCreateOption={e => {
