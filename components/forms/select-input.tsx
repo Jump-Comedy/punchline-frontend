@@ -1,7 +1,7 @@
 import React from 'react';
 import {useField} from 'formik';
 
-export const SelectInput = ({ label, textarea, options, defaultDisplay, defaultDisplayValue, optionDisplayField, optionValueField, ...props }: any) => {
+export const SelectInput = ({ label, textarea, options, defaultDisplay, defaultDisplayValue, optionDisplayField, optionValueField, additionalClassNames, ...props }: any) => {
     const [field] = useField(props);
     return <>
         <label>
@@ -9,7 +9,7 @@ export const SelectInput = ({ label, textarea, options, defaultDisplay, defaultD
                 <span className={"label-text"}>{label}</span>
             </div>}
             <select
-                className="select select-bordered"
+                className={`select select-bordered ${additionalClassNames}`}
                 {...field} {...props}>
                 {defaultDisplay && <option value={defaultDisplayValue ? defaultDisplayValue : ''}>{defaultDisplay}</option>}
                 {options.map((o: any) => <option key={optionValueField ? o[optionValueField] : o}

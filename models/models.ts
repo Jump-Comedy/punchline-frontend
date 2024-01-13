@@ -783,3 +783,9 @@ export enum ServiceFeeStrategy {
     ABSORB = "absorb",
     PASS_TO_CUSTOMER = "pass-to-customer"
 }
+
+export type ItemServiceFeeInfo = {
+    itemId: string
+    amount: number
+    taxRate: number
+}
