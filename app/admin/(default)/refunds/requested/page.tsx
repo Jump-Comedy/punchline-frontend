@@ -6,38 +6,14 @@ import TableColumn from "../../../../../components/tables/table-column";
 import CustomerBasicInfo from "../../../../../components/customer-basic-info";
 import {toShowtime} from "../../../../../utils/date";
 import {formatAmount} from "../../../../../utils/price";
-import Button from "../../../../../components/forms/button";
-import {Return} from "@medusajs/medusa";
-import {useMedusa} from "../../../../../hooks/medusa";
-import {useAppDispatch} from "../../../../../store/store";
-import {addError, addSuccess, clearMessages} from "../../../../../store/messages-slice";
 import {RefundTabs} from "../../../../../components/refund-tabs";
 import TableLink from "../../../../../components/tables/table-link";
-import {useState} from "react";
+import Link from "next/link";
 
 export default function Page() {
 
-    const {data: returns, refetch} = useGetReturnsQuery("requested")
-    const {medusa} = useMedusa()
-    const dispatch = useAppDispatch()
-    const [refundingLoader, setRefundingLoader] = useState("")
+    const {data: returns} = useGetReturnsQuery("requested")
 
-    const issueRefund = async (ret: Return) => {
-        dispatch(clearMessages())
-        try {
-            setRefundingLoader(ret.id)
-            await medusa.admin.returns.receive(ret.id, {
-                refund: ret.refund_amount,
-                items: ret.items.map(i => ({item_id: i.item_id, quantity: i.quantity}))
-            })
-            dispatch(addSuccess("Successfully refunded"))
-            await refetch()
-            setRefundingLoader("")
-        } catch (e: any) {
-            setRefundingLoader("")
-            dispatch(addError("Problem refunding"))
-        }
-    }
     if (!returns || !returns.items) return <div>Loading...</div>
     return <>
         <PageName title={"Requested Refunds"}/>
@@ -68,7 +44,7 @@ export default function Page() {
                     {formatAmount(r.order.currency_code, r.refund_amount)}
                 </TableColumn>
                 <TableColumn>
-                    <Button onClick={() => issueRefund(r)}>{refundingLoader === r.id ? 'Refunding...' : 'Issue Refund'}</Button>
+                    <Link href={`/admin/refunds/requested/${r.id}?orderId=${r.order_id}`} className={"btn btn-primary btn-sm"}>Start Refund</Link>
                 </TableColumn>
             </tr>)}
             </tbody>
