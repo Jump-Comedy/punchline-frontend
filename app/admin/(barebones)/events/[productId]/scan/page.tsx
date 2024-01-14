@@ -19,6 +19,8 @@ import {PageName} from "../../../../../../components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from 'uuid';
 import getCustomerName from "../../../../../../utils/get-customer-name";
+import debounce from "debounce";
+import _ from "lodash";
 
 export default function Page({params}: any){
     let qrScanner: QrScanner
@@ -134,13 +136,14 @@ export default function Page({params}: any){
         qrScanner = new QrScanner(
             scannerRef.current as any,
             async (result: any) => {
-                await checkInByTicketId(result.data, true)
+                const debounced = _.debounce(checkInByTicketId, 2000, {leading: true})
+                await debounced(result.data, true)
             },
             {
                 onDecodeError: (result: any) => {
                     // ignore this
                 },
-                maxScansPerSecond: .5, highlightScanRegion: true, highlightCodeOutline: true},
+                maxScansPerSecond: 1, highlightScanRegion: true, highlightCodeOutline: true},
         );
         qrScanner.start();
     }
@@ -183,7 +186,7 @@ export default function Page({params}: any){
                     Total Tickets Sold: {tickets.length}
                 </div>
             </div>
-            <div className="grid grid-cols-5 gap-4 p-4">
+            <div className="grid grid-cols-5 gap-4 p-4 items-center">
                 <div className={"col-span-4"}>
                     <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket #, Name or Email"
                            className="w-full input-bordered input"
