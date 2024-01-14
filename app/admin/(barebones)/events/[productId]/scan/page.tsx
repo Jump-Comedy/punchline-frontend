@@ -6,7 +6,7 @@ import {
     useLazyGetTicketsQuery
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {Product, Ticket, TicketStatus} from "../../../../../../models/models";
 import {toast, ToastContainer} from "react-toastify";
 import {ProductVariant} from "@medusajs/medusa";
@@ -132,12 +132,14 @@ export default function Page({params}: any){
             qrScanner.stop()
         }
     }
+
+    const debouncedCheckInByTicketId = useCallback(_.debounce(checkInByTicketId, 2000, {leading: true}), [])
+
     const initializeScanner = () => {
         qrScanner = new QrScanner(
             scannerRef.current as any,
             async (result: any) => {
-                const debounced = _.debounce(checkInByTicketId, 2000, {leading: true})
-                await debounced(result.data, true)
+                debouncedCheckInByTicketId(result.data, true)
             },
             {
                 onDecodeError: (result: any) => {
