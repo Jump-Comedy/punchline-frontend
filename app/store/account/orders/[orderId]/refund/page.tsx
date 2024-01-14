@@ -52,7 +52,7 @@ export default function Page({params}: any) {
                 <TableColumn>{toShowtime(i.variant.startsAt)}
                 </TableColumn>
                 <TableColumn>
-                    {i.refundable !== 0 && <select name={`quantity[${idx}]`} onChange={ (e: any) => props.values.quantity[idx] = e.target.value}>
+                    {i.refundable !== 0 && <select className={"input input-bordered"} name={`quantity[${idx}]`} onChange={ (e: any) => props.values.quantity[idx] = e.target.value}>
                         <option>Select Quantity</option>
                         {Array.from(Array(i.quantity - (i.returned_quantity ? i.returned_quantity : 0)), (e, i) =>
                             <option key={i} value={i+1}>{i+1}</option>
