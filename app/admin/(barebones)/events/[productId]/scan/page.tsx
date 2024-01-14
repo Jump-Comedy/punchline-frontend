@@ -145,7 +145,7 @@ export default function Page({params}: any){
                 onDecodeError: (result: any) => {
                     // ignore this
                 },
-                maxScansPerSecond: 1, highlightScanRegion: true, highlightCodeOutline: true},
+                maxScansPerSecond: 2, highlightScanRegion: true, highlightCodeOutline: true},
         );
         qrScanner.start();
     }
