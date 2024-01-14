@@ -133,13 +133,13 @@ export default function Page({params}: any){
         }
     }
 
-    const debouncedCheckInByTicketId = useCallback(_.debounce(checkInByTicketId, 2000, {leading: true}), [])
+    const throttledCheckInByTicketId = useCallback(_.throttle(checkInByTicketId, 2000, {leading: true, trailing: false}), [])
 
     const initializeScanner = () => {
         qrScanner = new QrScanner(
             scannerRef.current as any,
             async (result: any) => {
-                debouncedCheckInByTicketId(result.data, true)
+                throttledCheckInByTicketId(result.data, true)
             },
             {
                 onDecodeError: (result: any) => {
