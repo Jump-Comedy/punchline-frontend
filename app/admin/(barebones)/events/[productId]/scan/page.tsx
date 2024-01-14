@@ -57,9 +57,7 @@ export default function Page({params}: any){
     }, [tickets])
 
     const loadVariant = async (productVariantId: string) => {
-        console.log("with ", productVariantId)
         setVariant((await getProductVariant(productVariantId)).data)
-        console.log("af")
         const result = await getTickets({variantId: productVariantId})
         const tickets = result.data as Ticket[]
         setTickets(tickets)
@@ -188,7 +186,7 @@ export default function Page({params}: any){
             <div className="grid grid-cols-5 gap-4 p-4">
                 <div className={"col-span-4"}>
                     <input onChange={searchTickets} ref={searchTermRef} type="text" placeholder="Search by Order ID, Ticket #, Name or Email"
-                           className="block w-full border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                           className="w-full input-bordered input"
                     />
                 </div>
                 <div>
@@ -222,6 +220,7 @@ export default function Page({params}: any){
                                     <div className={"flex justify-between gap-4 text-sm"}>
                                         <div>Order: {t.order.display_id}</div>
                                         <div>Ticket: {t.id.slice(-4)}</div>
+                                        {t.seatAllocation && <div>Seat: {t.seatAllocation.seatNumber}</div>}
                                     </div>
                                 </div>
                             </div>
