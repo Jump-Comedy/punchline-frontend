@@ -40,7 +40,7 @@ export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
     const regionsData: {regions: Region[]} = await get('/store/regions')
     const productsByRegion: ProductsByRegion[] = []
     for (const r of regionsData.regions) {
-        const ps = (await get(`/store/products?is_giftcard=false&limit=50&region_id=${r.id}`))
+        const ps = (await get(`/store/products?region_id=${r.id}`))
         productsByRegion.push({
             products: filterProductsByRegion(productsTransformer(ps), r),
             region: r
