@@ -10,8 +10,9 @@ type MiniAdminProductViewProps = {
     showCounts?: boolean
     children?: React.ReactNode
     onFavoriteChange?: () => void
+    showScanOptionOnly?: boolean
 }
-export default function MiniAdminProductView({product, children, showCounts, onFavoriteChange}: MiniAdminProductViewProps) {
+export default function MiniAdminProductView({showScanOptionOnly, product, children, showCounts, onFavoriteChange}: MiniAdminProductViewProps) {
 
     return <><div key={`${product.id}-xs`} className={"flex flex-col"}>
         <div className={"flex"}>
@@ -27,7 +28,15 @@ export default function MiniAdminProductView({product, children, showCounts, onF
                     {product.thumbnail && <Image src={product.thumbnail} alt={product.title} width={100} height={100}/>}
                 </div>
             </div>
-            <div className={"flex flex-col p-2 gap-2"}>
+            {showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
+                <div>
+                    <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/scan`}>{product.title}</Link>
+                </div>
+                <div className={"text-xs text-gray-500"}>
+                    {getCondensedShowtimes(product)}
+                </div>
+            </div>}
+            {!showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
                 <div>
                     <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/edit`}>{product.title}</Link>
                 </div>
@@ -49,7 +58,7 @@ export default function MiniAdminProductView({product, children, showCounts, onF
                     </div>
                     {children}
                 </div>
-            </div>
+            </div>}
         </div>
             </div>
     <div className={"divider my-0.5"}/></>
