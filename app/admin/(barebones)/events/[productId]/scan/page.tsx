@@ -226,6 +226,7 @@ export default function Page({params}: any){
                                         <div>Order: {t.order.display_id}</div>
                                         <div>Ticket: {t.id.slice(-4)}</div>
                                         {t.seatAllocation && <div>Seat: {t.seatAllocation.seatNumber}</div>}
+                                        {t.groupInfo && <div>{t.groupInfo}</div>}
                                     </div>
                                 </div>
                             </div>
