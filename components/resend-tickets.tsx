@@ -4,7 +4,7 @@ import {useState} from "react";
 import {FaCircleNotch} from "react-icons/fa";
 import * as React from "react";
 
-export default function ResendTickets({orderId}: {orderId: string}) {
+export default function ResendTickets({orderId, className}: {orderId: string, className?: string}) {
     const [sendCustomerTickets] = useSendCustomerTicketsMutation()
     const [sendingTicketsLoader, setSendingTicketsLoader] = useState("")
 
@@ -18,7 +18,7 @@ export default function ResendTickets({orderId}: {orderId: string}) {
 
     return  <div className={"flex"}>
         {sendingTicketsLoader === orderId && <FaCircleNotch className={"fa-spin h-4 w-4"}/>}
-        {sendingTicketsLoader !== orderId && <button className={"link"} onClick={ () => sendCustomerTicketsHandler(orderId)}>Send Customer Tickets</button>}
+        {sendingTicketsLoader !== orderId && <button className={`${className ? className : 'link'}`} onClick={ () => sendCustomerTicketsHandler(orderId)}>Send Customer Tickets</button>}
     </div>
 
 

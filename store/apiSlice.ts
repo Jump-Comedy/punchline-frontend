@@ -100,6 +100,7 @@ import {DiscountEmailActionValues} from "../components/discount-email-action-for
 import {AccountPrivilegeValues} from "../components/account-privilege-form-fields";
 import {NotifyWhenProductAvailableValues} from "../components/notify-when-product-available-form";
 import {ParticipantContentBlockValues} from "../app/admin/(default)/comic/profile/edit/page";
+import {SwapValues} from "../app/admin/(default)/analytics/orders/[orderId]/swap/page";
 
 
 // Define our single API slice object
@@ -1395,13 +1396,21 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: number}) => response.data,
         }),
-
+        swapTickets: builder.mutation<Order, SwapValues>({
+            query: (payload) => ({
+                url: `/admin/swap-tickets`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: {data: Order}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSwapTicketsMutation,
     useGetCustomerPaysPriceMutation,
     useUpdateProductThumbnailMutation,
     useGetFavoritesQuery,

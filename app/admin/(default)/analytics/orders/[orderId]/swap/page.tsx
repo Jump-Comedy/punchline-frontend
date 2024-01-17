@@ -1,0 +1,128 @@
+"use client"
+import {useGetOrderDetailQuery, useSwapTicketsMutation} from "../../../../../../../store/apiSlice";
+import {Form, Formik} from "formik";
+import {SelectInput} from "../../../../../../../components/forms/select-input";
+import {getVariantShowtimeOnly} from "../../../../../../../components/variant-info";
+import React, {useEffect, useState} from "react";
+import {LineItem, ProductVariant} from "@medusajs/medusa";
+import {PageNameNew} from "../../../../../../../components/page-name-new";
+import useProductsToManage from "../../../../../../../hooks/products-to-manage";
+import {EventListFilterTypes} from "../../../../../../../models/models";
+import {useToastErrorHandler} from "../../../../../../../hooks/toast-error-handler";
+import {ToastContainer} from "react-toastify";
+import Link from "next/link";
+import {FaCircleNotch} from "react-icons/fa";
+
+export type SwapValues = {
+    variantId: string
+    lineItemId: string
+}
+export default function Page({params}: any) {
+
+    const {data: order} = useGetOrderDetailQuery(params.orderId)
+    const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING, 20)
+    const [lineItem, setLineItem] = useState<LineItem>()
+    const [variants, setVariants] = useState<ProductVariant[]>()
+    const [variant, setVariant] = useState<ProductVariant>()
+    const [swapTickets] = useSwapTicketsMutation()
+    const [swappingLoader, setSwappingLoader] = useState(false)
+
+    useEffect(() => {
+        if (!order) return
+        setLineItem( order.items[0] )
+    }, [order]);
+
+    const createSwap = useToastErrorHandler(async (values: SwapValues) => {
+        if (!order) return
+        setSwappingLoader(true)
+        await swapTickets(values).unwrap()
+        setSwappingLoader(false)
+    }, "Successfully swapped tickets. Customer has been emailed.", () => {
+        setSwappingLoader(false)
+    })
+
+    if (!order || !lineItem || !products) return <div>Loading...</div>
+    return <>
+        <div className="text-sm breadcrumbs">
+            <ul>
+                <li><Link href={"/admin/analytics/orders"}>Orders</Link></li>
+                <li><Link href={"/admin/analytics/orders"}>Orders {order.display_id} Details</Link></li>
+                <li>Swap Tickets</li>
+            </ul>
+        </div>
+        <PageNameNew title={"Swap Tickets"}/>
+        <div className={"flex w-fit"}>
+        <Formik initialValues={ {
+            variantId: '',
+            lineItemId: lineItem.id,
+        } } onSubmit={createSwap}>{props => <Form>
+            <div className={"flex flex-col gap-4"}>
+                <p>
+                    Pick the show to swap in and out. The customer will be emailed new tickets.
+                </p>
+                <div className={"bg-gray-200 rounded-xl p-4 flex flex-col gap-4"}>
+            <SelectInput
+                label={"Event and Showtime to Swap Out"}
+                name={"fromItemId"}
+                options={ order.items.map(i => ( {
+                    id: i.id,
+                    name: `${i.fulfilled_quantity} Tickets - ${i.variant.product.title} - ${getVariantShowtimeOnly(i.variant)}`
+                }     )) }
+                onChange={(e: any) => {
+                    props.handleChange(e)
+                    setLineItem( order.items.find(i => i.id === e.target.value) )
+                }}
+                optionDisplayField="name"
+                optionValueField="id"
+            />
+                </div>
+            {(lineItem && lineItem.fulfilled_quantity) && <div className={"bg-gray-200 rounded-xl p-4 flex flex-col gap-4"}>
+                <SelectInput
+                    label={"Event to Swap In"}
+                    defaultDisplayValue={""}
+                    defaultDisplay={"Select an Event"}
+                    name={`productId`}
+                    onChange={(e: any) => {
+                        props.handleChange(e)
+                        const product = products.find(p => p.id === e.target.value)
+                        if (product) {
+                            setVariants(product.variants)
+                            setVariant(product.variants[0])
+                            props.setFieldValue("variantId", product.variants[0].id)
+                        }
+                    }}
+                    optionDisplayField="title"
+                    optionValueField={"id"}
+                    options={products} />
+
+                {variants && <SelectInput
+                    label={"Showtime to Swap In"}
+                    name={`variantId`}
+                    onChange={(e: any) => {
+                        props.handleChange(e)
+                        setVariant(variants?.find(v => v.id === e.target.value))
+                    }}
+                    optionDisplayField={(v: ProductVariant) => getVariantShowtimeOnly(v)}
+                    optionValueField={"id"}
+                    options={variants} />}
+
+
+
+            </div>}
+                <div>{variant && <>
+                {!swappingLoader && <button type={"submit"} className={"btn btn-primary"}>Swap Tickets</button>}
+                {swappingLoader && <FaCircleNotch className={"fa-spin h-8 w-8"}/>}
+                </>}</div>
+
+            </div>
+
+
+
+        </Form>}</Formik>
+        </div>
+            <ToastContainer/>
+        </>
+
+
+
+}

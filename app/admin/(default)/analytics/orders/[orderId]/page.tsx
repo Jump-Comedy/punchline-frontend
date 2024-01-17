@@ -33,9 +33,14 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageName title={"Order Details"}/>
-        {isRefundable && <Link className={"mb-10 mt-10 btn btn-accent"} href={`/admin/analytics/orders/${order.id}/refund`}>Start Refund</Link>}
-        <ResendTickets orderId={order.id}/>
-        <DownloadTickets orderId={order.id}/>
+
+        <div className={"flex flex-col gap-y-2 w-fit"}>
+        {isRefundable && <Link className={"btn btn-accent"} href={`/admin/analytics/orders/${order.id}/refund`}>Start Refund</Link>}
+        <ResendTickets className={"btn btn-accent"} orderId={order.id}/>
+        <DownloadTickets className={"btn btn-accent"} orderId={order.id}/>
+        <Link className={"btn btn-accent"} href={`/admin/analytics/orders/${order.id}/swap`}>Swap</Link>
+        </div>
         <ViewOrder order={order}/>
+
     </>
 }
