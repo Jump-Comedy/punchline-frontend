@@ -32,6 +32,10 @@ export default [
         description: 'Publish your event but prevent tickets from being sold until a certain date. Customers have an option to get notified.',
     },
     {
+        title: 'Swap Tickets',
+        description: 'Instead of refunding and buying again, exchange tickets when customer accidentally buys the wrong tickets.',
+    },
+    {
         title: 'Control Low Inventory Thresholds',
         description: 'Control at which level you want to display "low inventory" messages.',
     },
