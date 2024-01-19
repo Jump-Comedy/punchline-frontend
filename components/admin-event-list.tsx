@@ -19,7 +19,6 @@ import TableWrapper from "./tables/table-wrapper";
 import {defaultPaginationInput, PaginationInput, usePagination} from "../hooks/pagination";
 import ReactPaginate from "react-paginate";
 import EmptyListState from "./empty-list-state";
-import {getCondensedShowtimes} from "./variant-info";
 import {makeSlugUrl} from "../utils/slug";
 import {selectAccount} from "../store/account-slice";
 import {useSelector} from "react-redux";
@@ -35,6 +34,7 @@ import {FaX} from "react-icons/fa6";
 import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
 import ConfirmPromptButton from "./confirm-prompt-button";
+import {consolidatedShowtimes, getCondensedShowtimes} from "./variant-info";
 
 const md5 = require('md5')
 
@@ -248,7 +248,9 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                         <div className={"flex flex-col"}>
                             <TableLink href={`/admin/events/${p.id}/edit`}><span
                                 className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
-                            <span className={"text-gray-500 font-normal text-xs"}>{getCondensedShowtimes(p)}</span>
+                            <span className={"text-gray-500 font-normal text-xs"}>
+                                {consolidatedShowtimes(p, {hidePast: filterType === EventListFilterTypes.SHOW_UPCOMING}).join(", ")}
+                            </span>
                         </div>
                     </TableColumn>
                     <TableColumn hideOnMobile={true} classnames={'whitespace-nowrap'}>

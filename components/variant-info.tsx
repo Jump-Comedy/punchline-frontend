@@ -1,7 +1,9 @@
 import {ProductVariant} from "@medusajs/medusa";
 import {toShowtime} from "../utils/date";
 import {Product} from "../models/models";
-
+import dayjs from "dayjs";
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
 type VariantInfoProps = {
     variant: ProductVariant
 }
@@ -27,6 +29,25 @@ export const getCondensedShowtimes = (product: Product) => {
         }
     })
     return result
+}
+type ConsolidatedShowTimesOptions = {
+    hidePast?: boolean
+}
+export const consolidatedShowtimes = (product: Product, options?: ConsolidatedShowTimesOptions) => {
+    let showtimes = product.variants.map(v => (
+        {startsAt: v.startsAt, startsAtUtc: v.startsAtUtc}
+    ))
+
+    if (options && options.hidePast === true) {
+        // @ts-ignore
+        const threeHoursAgo = dayjs.utc().subtract(3, "h")
+        // @ts-ignore
+        showtimes = showtimes.filter(s => (s.startsAtUtc && dayjs.utc(s.startsAtUtc).isSameOrAfter(threeHoursAgo)) || !s.startsAtUtc)
+    }
+    const result = showtimes.map(s => (
+        toShowtime(s.startsAt)
+    )).flat()
+    return [...new Set(result)];
 }
 
 export const getVariantDisplayTitle = (variant: ProductVariant, withFormatting: boolean = true) => {
