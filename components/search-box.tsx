@@ -15,7 +15,6 @@ type SearchBoxProps = {
 
 export default function SearchBox({indexes, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
-    const [value, setValue] = useState("");
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
         if (getSelectableUrl) {
@@ -42,13 +41,11 @@ export default function SearchBox({indexes, getSelectableUrl, filter}: SearchBox
         } else {
             setSearchResults([])
         }
-        setValue(v)
-
     }, [])
 
     return                 <div className="container mx-auto max-w-xl">
         <div className={"mx-1"}>
-            <Autocomplete onSelect={navigateToSearchResultItem} value={value} onChange={updateSearchResults} items={searchResults} />
+            <Autocomplete onSelect={navigateToSearchResultItem} onChange={updateSearchResults} items={searchResults} />
         </div>
     </div>
 

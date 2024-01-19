@@ -5,14 +5,13 @@ import React, { memo, useRef, useState } from "react";
 
 type Props = {
     items: any[];
-    value: string;
     onChange(val: string): void;
     onSelect(val: any): void;
 };
 
 //we are using dropdown, input and menu component from daisyui
 const Autocomplete = (props: Props) => {
-    const { items, value, onChange, onSelect } = props;
+    const { items, onChange, onSelect } = props;
     const ref = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     return (
@@ -27,7 +26,6 @@ const Autocomplete = (props: Props) => {
             <input
                 type="text"
                 className="input input-bordered w-full"
-                value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Search for events"
                 tabIndex={0}
