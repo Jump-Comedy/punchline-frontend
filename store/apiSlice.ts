@@ -1341,15 +1341,6 @@ export const apiSlice = createApi({
             transformResponse: (response: { data: Participant} ) => (response.data),
 
         }),
-        updateParticipantProfile: builder.mutation<Participant, {participantId: string, name: string, profile: string}>({
-            query: (payload) => ({
-                url: `/admin/participants/${payload.participantId}/profile`,
-                method: 'POST',
-                body: {profile: payload.profile, name: payload.name}
-            }),
-            transformResponse: (response: { data: Participant} ) => (response.data),
-
-        }),
         updateParticipantSlug: builder.mutation<Participant, {participantId: string, slug: string}>({
             query: (payload) => ({
                 url: `/admin/participants/${payload.participantId}/slug`,
@@ -1419,7 +1410,6 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-    useUpdateParticipantProfileMutation,
     useSwapTicketsMutation,
     useGetCustomerPaysPriceMutation,
     useUpdateProductThumbnailMutation,

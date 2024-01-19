@@ -19,7 +19,6 @@ import {makeSlugUrl} from "../../../../../../utils/slug";
 import QrCode from "../../../../../../components/qr-code";
 import Link from "next/link";
 import Profile from "../../../../../../components/linktree/profile";
-import UpdateParticipantProfile from "../../../../../../components/linktree/update-participant-profile";
 
 export type ParticipantContentBlockValues = {
     contentBlockId?: string
@@ -90,8 +89,10 @@ export default function Page() {
 
         <div className={"flex flex-col lg:flex-row w-full place-content-between gap-4"}>
             <div className={"flex flex-col gap-4 w-full max-w-xl"}>
+
+
                 <UpdateParticipantProfilePicture participant={participant} onSuccess={() => participantRefetch()}/>
-                <UpdateParticipantProfile participant={participant} onSuccess={() => participantRefetch()}/>
+
                 <div className={"flex gap-x-2 place-content-start   "}>
 
 
