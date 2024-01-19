@@ -96,7 +96,10 @@ export default [
         title: 'Sit with Friends',
         description: 'Customers have the option to group tickets together even though they may have purchased tickets separately.'
     },
-
+    {
+        title: 'Auto-Group Tickets from Different Orders',
+        description: 'When the same customer buys tickets to the same show in two different orders, automatically group them together for easier check-in.'
+    },
     {
         title: 'Hassle-free Refunds',
         description: 'With just a couple clicks you can effortlessly issue refunds for any shows.'
