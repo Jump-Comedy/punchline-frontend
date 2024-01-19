@@ -94,7 +94,7 @@ const emptyShow: Show = {
 
 export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): EventValues => {
     const newValues = {...values}
-    newValues.shows = values.shows.map(s => ( {...s, price: s.price*100, originalInventoryQuantity: Number(s.originalInventoryQuantity)} ))
+    newValues.shows = values.shows.map(s => ( {...s, price: Math.round(s.price*100), originalInventoryQuantity: Number(s.originalInventoryQuantity)} ))
     return newValues
 }
 
