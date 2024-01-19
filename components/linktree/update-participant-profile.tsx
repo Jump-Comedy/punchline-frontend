@@ -38,7 +38,7 @@ export default function UpdateParticipantProfile({participant, onSuccess}: Updat
             <div>
                 <div className={"flex flex-col gap-2"}>
                         <TextInput name={"name"}/>
-                        <TextInput additionalClassNames={"w-full h-24"} textarea name={"profile"}/>
+                        <TextInput placeholder={"Your bio..."} additionalClassNames={"w-full h-24"} textarea name={"profile"}/>
                     <div className={"flex gap-2 place-content-end"}>
                         <button type="button" onClick={() => setEditing(false)} className={"text-xs btn btn-sm"}>Cancel</button>
                         <button className={"text-xs btn btn-sm btn-accent"}>Save</button>
