@@ -13,20 +13,13 @@ import EditCategory from "../../../../components/edit-category";
 import TableLink from "../../../../components/tables/table-link";
 import {formatDate} from "../../../../utils/date";
 import {PageNameNew} from "../../../../components/page-name-new";
+import useProductCategories from "../../../../hooks/product-categories";
 
 export default function Page() {
-    const {data: user, refetch: paymentAccountsRefetch} = useGetPaymentAccountsQuery()
-    const [categories, setCategories] = useState<ProductCategory[]>()
+    const categories = useProductCategories()
     const [showCreateCategoryModal, setShowCreateCategoryModal] = useState(false)
     const [categoryId, setCategoryId] = useState("")
 
-    useEffect(() => {
-        if (!user) return
-        const cats = user.accounts.map(a => a.productCategories).flat()
-        cats.sort((a, b) => a.created_at.toString().localeCompare(b.created_at.toString()))
-        setCategories(cats)
-
-    }, [user])
     if (!categories) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Categories"}>
@@ -55,7 +48,7 @@ export default function Page() {
             </tbody>
         </TableWrapper> : <EmptyListState list={categories} message={"No categories found"}/>}
 
-        {showCreateCategoryModal && <AddCategory onClose={() => setShowCreateCategoryModal(false)} onComplete={() => { setShowCreateCategoryModal(false); paymentAccountsRefetch()}}/>}
-        {categoryId && <EditCategory categoryId={categoryId} onClose={() => setCategoryId("")} onComplete={() => { setCategoryId(""); paymentAccountsRefetch()}}/>}
+        {showCreateCategoryModal && <AddCategory onClose={() => setShowCreateCategoryModal(false)} onComplete={() => { setShowCreateCategoryModal(false);}}/>}
+        {categoryId && <EditCategory categoryId={categoryId} onClose={() => setCategoryId("")} onComplete={() => { setCategoryId(""); }}/>}
     </>
 }
