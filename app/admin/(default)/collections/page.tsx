@@ -16,7 +16,7 @@ import {PageNameNew} from "../../../../components/page-name-new";
 import useProductCategories from "../../../../hooks/product-categories";
 
 export default function Page() {
-    const categories = useProductCategories()
+    const {productCategories: categories, refetch} = useProductCategories()
     const [showCreateCategoryModal, setShowCreateCategoryModal] = useState(false)
     const [categoryId, setCategoryId] = useState("")
 
@@ -48,7 +48,7 @@ export default function Page() {
             </tbody>
         </TableWrapper> : <EmptyListState list={categories} message={"No categories found"}/>}
 
-        {showCreateCategoryModal && <AddCategory onClose={() => setShowCreateCategoryModal(false)} onComplete={() => { setShowCreateCategoryModal(false);}}/>}
-        {categoryId && <EditCategory categoryId={categoryId} onClose={() => setCategoryId("")} onComplete={() => { setCategoryId(""); }}/>}
+        {showCreateCategoryModal && <AddCategory onClose={() => setShowCreateCategoryModal(false)} onComplete={() => { setShowCreateCategoryModal(false); refetch()}}/>}
+        {categoryId && <EditCategory categoryId={categoryId} onClose={() => setCategoryId("")} onComplete={() => { setCategoryId(""); refetch() }}/>}
     </>
 }

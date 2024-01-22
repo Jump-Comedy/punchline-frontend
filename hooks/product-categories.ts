@@ -8,10 +8,11 @@ export default function useProductCategories() {
     const account = useSelector(selectAccount)
     const [getProductCategories] = useLazyGetProductCategoriesForAccountQuery()
     const [productCategories, setProductCategories] = useState<ProductCategory[]>()
+    const [render, setRender] = useState(0)
     useEffect(() => {
         if (!account) return
         getProductCategories(account.id).then((r) => setProductCategories(r.data))
-    }, [account])
+    }, [account, render])
 
-    return productCategories
+    return {productCategories, refetch: () => setRender(r => r + 1)}
 }

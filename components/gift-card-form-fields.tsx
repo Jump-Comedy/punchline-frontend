@@ -40,7 +40,7 @@ type GiftCardFormFields = {
 export default function GiftCardFormFields({onSubmit, initialValues, submitButtonText}: GiftCardFormFields) {
     const account = useSelector(selectAccount)
     const {data: currencies = []} = useGetCurrenciesQuery()
-    const productCategories = useProductCategories()
+    const {productCategories} = useProductCategories()
     const [render, setRender] = useState(0)
 
     if (!productCategories || !account) return <div>Loading...</div>

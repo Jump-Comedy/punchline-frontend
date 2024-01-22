@@ -102,7 +102,7 @@ export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): Even
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const account = useAccount()
     const adminUser = useAdminUser()
-    const productCategories = useProductCategories()
+    const {productCategories} = useProductCategories()
     const [getParticipants] = useLazyGetParticipantsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
     const [participants, setParticipants] = useState<Participant[]>([])
