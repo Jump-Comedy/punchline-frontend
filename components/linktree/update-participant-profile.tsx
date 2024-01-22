@@ -18,9 +18,9 @@ export default function UpdateParticipantProfile({participant, onSuccess}: Updat
         if (onSuccess) {
             onSuccess()
         }
-    }, "Profile updated"), [])
+    }, "Profile updated"), [participant])
 
-    return <Formik initialValues={{name: participant.name, profile: participant.profile}} onSubmit={updateProfileNameHandler}>{props => <Form
+    return <Formik enableReinitialize={true} initialValues={{name: participant.name, profile: participant.profile}} onSubmit={updateProfileNameHandler}>{props => <Form
         id={"updateParticipantNameForm"}>
         <div className={"flex flex-col gap-y-2 bg-gray-200 p-4 rounded-xl"}>
             {!editing && <div className={"flex gap-4 items-center"}>

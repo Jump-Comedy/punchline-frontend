@@ -1,5 +1,5 @@
 import {
-    Account,
+    Account, Participant,
     ReminderNotificationStrategy,
     SeatAllocation,
     SeatingChart,
@@ -7,6 +7,14 @@ import {
     ServiceFeeStrategy,
     VariantParticipant
 } from "./models";
+
+
+export declare module '@medusajs/medusa/dist/models/user' {
+    declare interface User {
+        participant: Participant
+    }
+}
+
 
 export declare module '@medusajs/medusa/dist/models/product-variant' {
     declare interface ProductVariant {

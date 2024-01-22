@@ -1,5 +1,5 @@
 import ItemContainer from "./item-container";
-import {ParticipantContentBlockValues} from "../../app/admin/(default)/comic/profile/edit/page";
+import {ParticipantContentBlockValues} from "../participant-profile";
 import {useGetOpenGraphInfoMutation} from "../../store/apiSlice";
 import React, {useCallback, useEffect, useState} from "react";
 import {string} from "yup";

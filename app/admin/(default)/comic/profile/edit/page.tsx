@@ -1,142 +1,41 @@
 "use client"
-import {useParticipant} from "../../../../../../hooks/participant";
-import {
-    useAddParticipantContentBlockMutation,
-    useDeleteParticipantContentBlockMutation,
-    useReorderParticipantContentBlockMutation,
-    useToggleContentBlockMutation,
-    useUpdateContentBlockMutation
-} from "../../../../../../store/apiSlice";
-import {useParticipantContentBlocks} from "../../../../../../hooks/participant-content-blocks";
-import {ToastContainer} from "react-toastify";
-import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
-import React, {useState} from "react";
-import AddLink from "../../../../../../components/linktree/add-link";
 import {PageNameNew} from "../../../../../../components/page-name-new";
-import UpdateParticipantSlug from "../../../../../../components/linktree/update-participant-slug";
-import UpdateParticipantProfilePicture from "../../../../../../components/linktree/update-participant-profile-picture";
-import {makeSlugUrl} from "../../../../../../utils/slug";
-import QrCode from "../../../../../../components/qr-code";
-import Link from "next/link";
-import Profile from "../../../../../../components/linktree/profile";
-import UpdateParticipantProfile from "../../../../../../components/linktree/update-participant-profile";
-
-export type ParticipantContentBlockValues = {
-    contentBlockId?: string
-    participantId?: string
-    title?: string
-    text?: string
-    url?: string
-    thumbnail?: string
-    enabled?: boolean
-    displayFormat?: string
-
-
-}
-
+import React, {useEffect, useState} from "react";
+import ParticipantProfile from "../../../../../../components/participant-profile";
+import {useGetParticipantsQuery} from "../../../../../../store/apiSlice";
+import {Form, Formik} from "formik";
+import {SelectInput} from "../../../../../../components/forms/select-input";
+import {ParticipantUser} from "../../../../../../models/models";
 
 export default function Page() {
-    const {participant, refetch: participantRefetch} = useParticipant()
-    const {participantContentBlocks, refetch} = useParticipantContentBlocks()
-    const [addParticipantContentBlock] = useAddParticipantContentBlockMutation()
-    const [updateContentBlock] = useUpdateContentBlockMutation()
-    const [deleteParticipantContentBlock] = useDeleteParticipantContentBlockMutation()
-    const [toggleContentBlock] = useToggleContentBlockMutation()
-    const [reorderParticipantContentBlock] = useReorderParticipantContentBlockMutation()
-
-    const [addHeadingBlock, setAddHeadingBlock] = useState(false)
-    const [addLinkBlock, setAddLinkBlock] = useState(false)
-
-    const onMove = useToastErrorHandler(async (participantContentBlockId: string, direction: "up" | "down") => {
-        await reorderParticipantContentBlock({participantContentBlockId, direction}).unwrap()
-        refetch()
-    })
-
-    const onDelete = useToastErrorHandler(async (participantContentBlockId: string) => {
-        await deleteParticipantContentBlock(participantContentBlockId).unwrap()
-        refetch()
-    }, "Successfully deleted")
-
-    const onToggle = useToastErrorHandler(async (participantContentBlockId: string) => {
-        console.log("here")
-        await toggleContentBlock(participantContentBlockId).unwrap()
-        refetch()
-    }, "Successfully updated")
-
-    const onUpdate = useToastErrorHandler(async (values: ParticipantContentBlockValues) => {
-        await updateContentBlock({
-            ...values,
-            id: values.contentBlockId
-        }).unwrap()
-        refetch()
-    }, "Successfully updated")
-
-    const onAdd = useToastErrorHandler(async (values: ParticipantContentBlockValues) => {
-        await addParticipantContentBlock({
-            ...values,
-            participantId: participant?.id,
-        }).unwrap()
-        refetch()
-        setAddHeadingBlock(false)
-        setAddLinkBlock(false)
-    }, "Successfully added")
-
-
-    if (!participant || !participantContentBlocks) return <div>Loading...</div>
+    const {data: participants, refetch} = useGetParticipantsQuery()
+    const [participant, setParticipant] = useState<ParticipantUser>()
+    useEffect(() => {
+        if (!participants) return
+        if (participant) {
+            setParticipant(participants.find(p => p.id === participant.id))
+        } else {
+            setParticipant(participants[0])
+        }
+    }, [participants]);
+    if (!participants || !participant) return <div>Loading...</div>
     return <>
-        <PageNameNew title={"Manage Profile"}/>
-
-
-
-        <div className={"flex flex-col lg:flex-row w-full place-content-between gap-4"}>
-            <div className={"flex flex-col gap-4 w-full max-w-xl"}>
-                <UpdateParticipantProfilePicture participant={participant} onSuccess={() => participantRefetch()}/>
-                <UpdateParticipantProfile participant={participant} onSuccess={() => participantRefetch()}/>
-                <div className={"flex gap-x-2 place-content-start   "}>
-
-
-
-
-
-                    <button className={"btn btn-primary"} onClick={() => setAddLinkBlock(true)}>+ Add Link</button>
-                </div>
-
-                {addLinkBlock && <AddLink openByDefault={true} onDelete={() => {
-                    setAddLinkBlock(false)
-                }} initialValues={ {enabled: true} } onSave={onAdd}/>}
-
-
-                {participantContentBlocks.map( (pcb, idx) => <div key={pcb.id}>
-                    <AddLink onToggle={() => onToggle(pcb.contentBlock.id)} onDelete={() => onDelete(pcb.id)}
-                             onMoveUp={idx !== 0 ? () => onMove(pcb.id, "up") : undefined}
-                             onMoveDown={idx !== participantContentBlocks.length - 1 ? () => onMove(pcb.id, "down") : undefined}
-                             initialValues={ { ...pcb.contentBlock, contentBlockId: pcb.contentBlock.id, participantId: participant.id } }
-                             onSave={onUpdate} />
-                </div>)}
-            </div>
-
-
-            <div className={"flex flex-col gap-y-2 items-center"}>
-                <div className={"flex gap-x-1"}>
-                    <QrCode downloadLinkText={"Download QR Code"} showLinkOnly={true} fileNameWithoutExtension={`profile-qrcode`} data={makeSlugUrl(participant.slug)}/>
-                    <div>
-                        <Link target={"_blank"} className={"btn btn-sm"} href={makeSlugUrl(participant.slug)}>Visit Profile</Link>
-                    </div>
-                </div>
-                <UpdateParticipantSlug participant={participant} onSuccess={() => participantRefetch()}/>
-
-                <div className="mockup-phone">
-                    <div className="camera"></div>
-                    <div className="display">
-                        <div className="artboard artboard-demo phone-2 place-content-start pt-6">
-                            <Profile participant={participant} participantContentBlocks={participantContentBlocks}/>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <ToastContainer/>
-
+        <PageNameNew title={`Manage Profile: ${participant.name}`}>
+            {participants.length > 1 && <div>
+                    <Formik initialValues={ {participantId: participant.id} } onSubmit={ (values: {participantId: string}) => {
+                    }  }>{props => <Form>
+                        <SelectInput name="participantId"
+                                     onChange={(e: any) => {
+                                         props.handleChange(e)
+                                         setParticipant(participants.find(p => p.id === e.target.value))
+                                     }}
+                                     options={participants}
+                                     optionDisplayField={"name"}
+                                     optionValueField={"id"} />
+                    </Form>}</Formik>
+            </div>}
+        </PageNameNew>
+        <ParticipantProfile onParticipantUpdate={() => refetch()} participantId={participant.id}/>
     </>
+
 }

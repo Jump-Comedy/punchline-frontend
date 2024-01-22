@@ -25,6 +25,7 @@ type UseAdminUserProps = {
 export enum Privileges {
     FULL = "full",
     SCANNER = "scanner",
+    COMIC_PROFILE = "comic-profile",
 }
 
 export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirectIfLoggedOut: true}) {
@@ -110,6 +111,7 @@ export function useAdminUser({redirectIfLoggedOut}: UseAdminUserProps = {redirec
         apiToken: adminUser?.api_token,
         email: adminUser?.email,
         id: adminUser?.id,
+        participant: adminUser?.participant,
         picture,
         hasRole,
         hasPrivilege,

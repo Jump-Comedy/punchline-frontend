@@ -99,7 +99,7 @@ import {additionalStoreProductsRelations} from "../utils/get-products-by-region"
 import {DiscountEmailActionValues} from "../components/discount-email-action-form-fields";
 import {AccountPrivilegeValues} from "../components/account-privilege-form-fields";
 import {NotifyWhenProductAvailableValues} from "../components/notify-when-product-available-form";
-import {ParticipantContentBlockValues} from "../app/admin/(default)/comic/profile/edit/page";
+import {ParticipantContentBlockValues} from "../components/participant-profile";
 import {SwapValues} from "../app/admin/(default)/analytics/orders/[orderId]/swap/page";
 
 
@@ -277,8 +277,10 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
-        getParticipants: builder.query<Participant[], void>({
+        getParticipants: builder.query<ParticipantUser[], void>({
             query: () => `/admin/participants`,
+            transformResponse: (response: { data: ParticipantUser[] } ) => (response.data),
+
         }),
         createParticipant: builder.mutation({
             query: (payload) => ({
@@ -294,11 +296,8 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
-        getParticipant: builder.query<Participant, string>({
+        getParticipant: builder.query<ParticipantUser, string>({
             query: (id) => `/admin/participants/${id}`,
-        }),
-        getParticipantUser: builder.query<ParticipantUser, void>({
-            query: () => `/admin/participants/current-user`,
         }),
         createTipPaymentIntent: builder.mutation({
             query: (payload) => ({
@@ -1602,13 +1601,10 @@ export const {
     useLazyGetCustomerCountByVariantIdQuery,
     useGetCountriesQuery,
     useGetProvincesQuery,
-    useReturnOrderItemsMutation,
-    useRefundOrderItemsMutation,
     useSendEmailByProductVariantMutation,
     useLazyGetTransfersForConnectedAccountQuery,
     useCancelTipPaymentIntentMutation,
     useCreateTipPaymentIntentMutation,
-    useLazyGetParticipantUserQuery,
     useGetVenuesQuery,
     useLazyGetVenueQuery,
     useUpdateVenueMutation,

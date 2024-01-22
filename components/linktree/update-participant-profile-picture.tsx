@@ -14,9 +14,9 @@ export default function UpdateParticipantProfilePicture({participant, onSuccess}
 
     const updateProfilePictureHandler = useCallback(useToastErrorHandler(async (values: {thumbnail: string}) => {
         await updateParticipantProfilePicture({participantId: participant.id, thumbnail: values.thumbnail}).unwrap()
-    }, "Profile picture updated"), [])
+    }, "Profile picture updated"), [participant])
 
-    return <Formik initialValues={ {thumbnail: participant.picture} } onSubmit={updateProfilePictureHandler}>{props => <Form id={"blah"}>
+    return <Formik enableReinitialize={true} initialValues={ {thumbnail: participant.picture} } onSubmit={updateProfilePictureHandler}>{props => <Form id={"blah"}>
         <SingleImageUploadAndDisplay
             addImageText={"Upload Profile Picture"}
             updateImageText={"Update Profile Picture"}
