@@ -15,7 +15,6 @@ export default function ViewSubscriptionActivities({subscriberId}: ViewSubscript
     const [open, setOpen] = useState(false)
 
     useEffect(() => {
-        console.log("in use ")
         if (!open) return
         getSubscriptionActivities(subscriberId).then(r => setActivities(r.data))
         getSubscriber(subscriberId).then(r => setSubscriber(r.data))
