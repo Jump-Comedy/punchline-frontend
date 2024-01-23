@@ -798,3 +798,11 @@ export enum ReminderNotificationStrategy {
     DO_NOT_SEND = "do-not-send",
     SEND_DEFAULT = "send-default",
 }
+
+export type SubscriptionActivity = {
+    id: string
+    variant: ProductVariant
+    product: Product
+    participant: Participant
+    venue: Venue
+}

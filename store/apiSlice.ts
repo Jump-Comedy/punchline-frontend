@@ -51,6 +51,7 @@ import {
     SeatingChart,
     Subscriber,
     Subscription,
+    SubscriptionActivity,
     Survey,
     SurveyResult,
     Template,
@@ -1426,14 +1427,20 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: Subscriber}) => response.data,
         }),
+        getSubscriptionActivities: builder.query<SubscriptionActivity[], string>({
+            query: (subscriberId) => ( {url: `/admin/subscribers/${subscriberId}/activities`}),
+            transformResponse: (response: {data: SubscriptionActivity[]}) => response.data
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetSubscriptionActivitiesQuery,
     useSaveSubscriberMutation,
     useGetSubscriberQuery,
+    useLazyGetSubscriberQuery,
     useUpdateParticipantProfileMutation,
     useSwapTicketsMutation,
     useGetCustomerPaysPriceMutation,

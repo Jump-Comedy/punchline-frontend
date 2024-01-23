@@ -12,6 +12,7 @@ import {PageName} from "../../../../../../../components/page-name";
 import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
 import * as React from "react";
 import EditSubscriber from "../../../../../../../components/edit-subscriber";
+import ViewSubscriptionActivities from "../../../../../../../components/view-subscription-activities";
 
 export default function Page({params}: any) {
     const [getListSubscribers, status] = useLazyGetListSubscribersQuery()
@@ -43,6 +44,7 @@ export default function Page({params}: any) {
                 <TableColumn heading={true}>Province</TableColumn>
                 <TableColumn heading={true}>Country</TableColumn>
                 <TableColumn heading={true}>Edit</TableColumn>
+                <TableColumn heading={true}>Activities</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {subscribers.map(s => <tr key={s.id}>
@@ -52,6 +54,7 @@ export default function Page({params}: any) {
                 <TableColumn>{s.subscriber.province}</TableColumn>
                 <TableColumn>{s.subscriber.country}</TableColumn>
                 <TableColumn><EditSubscriber key={s.subscriber.id} onUpdate={() => loadItems(paginationInput)} subscriberId={s.subscriber.id}/></TableColumn>
+                <TableColumn><ViewSubscriptionActivities subscriberId={s.subscriber.id}/></TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>
