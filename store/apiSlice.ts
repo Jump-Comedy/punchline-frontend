@@ -49,6 +49,7 @@ import {
     Review,
     SeatAllocation,
     SeatingChart,
+    Subscriber,
     Subscription,
     Survey,
     SurveyResult,
@@ -101,6 +102,7 @@ import {AccountPrivilegeValues} from "../components/account-privilege-form-field
 import {NotifyWhenProductAvailableValues} from "../components/notify-when-product-available-form";
 import {ParticipantContentBlockValues} from "../components/participant-profile";
 import {SwapValues} from "../app/admin/(default)/analytics/orders/[orderId]/swap/page";
+import {SubscriberValues} from "../components/edit-subscriber";
 
 
 // Define our single API slice object
@@ -1412,12 +1414,26 @@ export const apiSlice = createApi({
             }),
             transformResponse: (response: {data: Order}) => response.data,
         }),
+        getSubscriber: builder.query<Subscriber, string>({
+            query: (subscriberId) => ( {url: `/admin/subscribers/${subscriberId}`}),
+            transformResponse: (response: {data: Subscriber}) => response.data
+        }),
+        saveSubscriber: builder.mutation<Subscriber, SubscriberValues>({
+            query: (payload) => ({
+                url: `/admin/subscribers/${payload.subscriberId}`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: {data: Subscriber}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useSaveSubscriberMutation,
+    useGetSubscriberQuery,
     useUpdateParticipantProfileMutation,
     useSwapTicketsMutation,
     useGetCustomerPaysPriceMutation,

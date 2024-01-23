@@ -373,7 +373,7 @@ export type Subscription = {
 }
 
 export type Subscriber = {
-    id: number
+    id: string
     name: string
     email: string
     status: string

@@ -11,11 +11,14 @@ import EmptyListState from "../../../../../../../components/empty-list-state";
 import {PageName} from "../../../../../../../components/page-name";
 import {MarketingTabs} from "../../../../../../../components/mailing-list-tabs";
 import * as React from "react";
+import EditSubscriber from "../../../../../../../components/edit-subscriber";
 
 export default function Page({params}: any) {
     const [getListSubscribers, status] = useLazyGetListSubscribersQuery()
     const [subscribers, setSubscribers] = useState<Subscription[]>()
+    const [paginationInput, setPaginationInput] = useState<PaginationInput>(defaultPaginationInput)
     const loadItems = useCallback(async (input: PaginationInput) => {
+        setPaginationInput(input)
         const result = await getListSubscribers( {...input, listId: params.listId as string} )
         setSubscribers(result.data?.items)
         initialize(result.data?.count as number)
@@ -24,7 +27,7 @@ export default function Page({params}: any) {
     const {pageCount, initialize, handlePageChange} = usePagination({loadItems, dependencies: [params.listId]})
 
     useEffect(() => {
-        loadItems(defaultPaginationInput)
+        loadItems(paginationInput)
     }, [loadItems])
 
     if (status.isLoading || !subscribers) return <div>Loading...</div>
@@ -39,6 +42,7 @@ export default function Page({params}: any) {
                 <TableColumn heading={true}>City</TableColumn>
                 <TableColumn heading={true}>Province</TableColumn>
                 <TableColumn heading={true}>Country</TableColumn>
+                <TableColumn heading={true}>Edit</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {subscribers.map(s => <tr key={s.id}>
@@ -47,6 +51,7 @@ export default function Page({params}: any) {
                 <TableColumn>{s.subscriber.city}</TableColumn>
                 <TableColumn>{s.subscriber.province}</TableColumn>
                 <TableColumn>{s.subscriber.country}</TableColumn>
+                <TableColumn><EditSubscriber key={s.subscriber.id} onUpdate={() => loadItems(paginationInput)} subscriberId={s.subscriber.id}/></TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>
