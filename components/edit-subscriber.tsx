@@ -1,12 +1,13 @@
 import * as React from "react";
-import {useCallback, useState} from "react";
-import {useGetSubscriberQuery, useSaveSubscriberMutation} from "../store/apiSlice";
+import {useCallback, useEffect, useState} from "react";
+import {useLazyGetSubscriberQuery, useSaveSubscriberMutation} from "../store/apiSlice";
 import {Form, Formik} from "formik";
 import {TextInput} from "./forms/text-input";
 import CountryField from "./forms/countries-field";
 import ProvincesField from "./forms/provinces-field";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 import {ToastContainer} from "react-toastify";
+import {Subscriber} from "../models/models";
 
 type EditSubscriberProps = {
     subscriberId: string
@@ -20,9 +21,21 @@ export type SubscriberValues = {
     country: string
 }
 export default function EditSubscriber({subscriberId, onUpdate}: EditSubscriberProps) {
-    const {data: subscriber, refetch} = useGetSubscriberQuery(subscriberId)
+    const [getSubscriber] = useLazyGetSubscriberQuery()
+    const [subscriber, setSubscriber] = useState<Subscriber>()
     const [editing, setEditing] = useState(false)
+    const [render, setRender] = useState(0)
     const [saveSubscriber] = useSaveSubscriberMutation()
+
+    useEffect(() => {
+        if (!editing) return
+        getSubscriber(subscriberId).then(r => setSubscriber(r.data))
+    }, [editing]);
+
+    useEffect(() => {
+        if (render > 0)
+        getSubscriber(subscriberId).then(r => setSubscriber(r.data))
+    }, [render]);
 
     const save = useCallback(useToastErrorHandler(async (values: SubscriberValues) => {
         await saveSubscriber(values).unwrap()
@@ -30,8 +43,9 @@ export default function EditSubscriber({subscriberId, onUpdate}: EditSubscriberP
         if (onUpdate) {
             onUpdate()
         }
-        refetch()
+        setRender(r => r + 1)
     }, "Subscriber saved"), [])
+
     return <>
         <button className={"link"} onClick={() => setEditing(true)}>Edit</button>
         {(subscriber && editing) && <dialog className={`modal ${editing ? 'modal-open' : ''}`}>
@@ -43,8 +57,8 @@ export default function EditSubscriber({subscriberId, onUpdate}: EditSubscriberP
                 <h3 className="font-bold text-lg">{subscriber.name}</h3>
                 <div className="flex flex-col gap-4">
                     <TextInput label={"City"} name={"city"}/>
-                    <CountryField />
                     <ProvincesField/>
+                    <CountryField />
                 </div>
                 <div className="modal-action">
                     <div className={"flex gap-4"}>

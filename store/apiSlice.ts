@@ -1439,7 +1439,6 @@ export const apiSlice = createApi({
 export const {
     useLazyGetSubscriptionActivitiesQuery,
     useSaveSubscriberMutation,
-    useGetSubscriberQuery,
     useLazyGetSubscriberQuery,
     useUpdateParticipantProfileMutation,
     useSwapTicketsMutation,
