@@ -83,7 +83,8 @@ export default function Page({params}: any) {
                 seatingChartId: v.seatingChart ? v.seatingChart.id : undefined,
                 participants: v.variantParticipants.filter( (vp) => vp.role !== 'headliner').map(vp => vp.participant),
                 headliners: v.variantParticipants.filter( (vp) => vp.role === 'headliner').map(vp => vp.participant),
-                reminderNotificationStrategy: v.reminderNotificationStrategy ? v.reminderNotificationStrategy.toString() : ReminderNotificationStrategy.DO_NOT_SEND.toString()
+                reminderNotificationStrategy: v.reminderNotificationStrategy ? v.reminderNotificationStrategy.toString() : ReminderNotificationStrategy.DO_NOT_SEND.toString(),
+                reminderMessage: v.reminderMessage
             }}).sort( (a, b) => dayjs(a.startDateTimeDate).isAfter(b.startDateTimeDate) ? 1 : -1),
         }
     }

@@ -31,6 +31,7 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         serviceFeeStrategy: ServiceFeeStrategy
         customerPaysPrice: number
         reminderNotificationStrategy: ReminderNotificationStrategy
+        reminderMessage: string
     }
 }
 

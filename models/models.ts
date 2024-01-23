@@ -120,6 +120,7 @@ export type ProductVariant = MedusaProductVariant & {
     serviceFeeStrategy: ServiceFeeStrategy
     customerPaysPrice: number
     reminderNotificationStrategy: ReminderNotificationStrategy
+    reminderMessage: string
 }
 
 export type Participant = {

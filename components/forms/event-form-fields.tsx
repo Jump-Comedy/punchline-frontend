@@ -31,6 +31,7 @@ import {useAdminUser} from "../../hooks/admin-user";
 import UpdateProductThumbnail from "../update-product-thumbnail";
 import _ from "lodash";
 import {formatAmount} from "../../utils/price";
+import EditReminderMessage from "../edit-reminder-message";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -55,6 +56,7 @@ export type Show = {
     endAt?: Date
     customerPaysPrice?: number
     reminderNotificationStrategy: string
+    reminderMessage?: string
 }
 export type EventValues = {
     id?: string
@@ -117,6 +119,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [variantIdForSeatingChartManagement, setVariantIdForSeatingChartManagement] = useState<string>()
     const [getCustomerPaysPrice] = useGetCustomerPaysPriceMutation()
     const [variantIndexToCustomerPaysPriceText, setVariantIndexToCustomerPaysPriceText] = useState(new Map<number, string>)
+    const [reminderMessageIndex, setReminderMessageIndex] = useState(-1)
 
     function getCustomerPaysPriceText(customerPaysPrice: number) {
         if (!_.isNumber(customerPaysPrice)) {
@@ -315,7 +318,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
-                <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md  overflow-hidden"}>
+                <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md"}>
                     <div className={"grid grid-cols-3 gap-x-2 grow text-2xl p-2 bg-accent text-center items-center justify-between"}>
                         <div></div>
                         <a id={`show-${i}`}><h2>Show {i + 1}</h2></a>
@@ -385,12 +388,25 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
                             {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
                         </div>}
-                        <div>
+                        <div className={"flex gap-x-2 items-end"}>
+                            <div>
                             <SelectInput name={`shows[${i}].reminderNotificationStrategy`}
                                          label={"Send 48 Hour Reminder Email"}
                                          options={REMINDER_OPTIONS}
                                          optionValueField={"id"}
                                          optionDisplayField={"name"} />
+                            </div>
+                            <div className={""}>
+                                {props.values.shows[i].reminderNotificationStrategy === ReminderNotificationStrategy.SEND_DEFAULT && <div>
+                                        <button type={"button"} className={"link text-sm"} onClick={() => setReminderMessageIndex(i)}>Customize Message</button>
+                                        <EditReminderMessage show={reminderMessageIndex === i}
+                                                            defaultValue={props.values.shows[i].reminderMessage}
+                                                             onSave={(message: string) => {
+                                                                 props.setFieldValue(`shows[${i}].reminderMessage`, message)
+                                                                 setReminderMessageIndex(-1)
+                                                             }} onCancel={() => setReminderMessageIndex(-1)}/>
+                                </div>}
+                            </div>
                         </div>
                         <div className={"form-control"}>
                             <div className={"label"}><span className={"label-text"}>Headliner (optional)</span></div>
@@ -444,6 +460,5 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </Form>}</Formik>
 
         {variantIdForSeatingChartManagement && <VariantSeatingManager onClose={() => setVariantIdForSeatingChartManagement("")} variantId={variantIdForSeatingChartManagement}/>}
-
     </>
 }
