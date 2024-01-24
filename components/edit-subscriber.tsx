@@ -8,10 +8,12 @@ import ProvincesField from "./forms/provinces-field";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 import {ToastContainer} from "react-toastify";
 import {Subscriber} from "../models/models";
+import ParticipantsField from "./forms/participants-field";
 
 type EditSubscriberProps = {
     subscriberId: string
     onUpdate?: () => void
+    subscriptionId: string
 }
 
 export type SubscriberValues = {
@@ -19,22 +21,33 @@ export type SubscriberValues = {
     city: string
     province: string
     country: string
+    activities: {
+        subscriptionId: string,
+        participantId: string
+    }[]
 }
-export default function EditSubscriber({subscriberId, onUpdate}: EditSubscriberProps) {
+export default function EditSubscriber({subscriberId, onUpdate, subscriptionId}: EditSubscriberProps) {
     const [getSubscriber] = useLazyGetSubscriberQuery()
     const [subscriber, setSubscriber] = useState<Subscriber>()
     const [editing, setEditing] = useState(false)
     const [render, setRender] = useState(0)
     const [saveSubscriber] = useSaveSubscriberMutation()
 
+    const loadSubscriber = useCallback((subscriberId: string) => {
+        getSubscriber(subscriberId).then(r => {
+            setSubscriber(r.data)
+        })
+    }, [])
+
     useEffect(() => {
         if (!editing) return
-        getSubscriber(subscriberId).then(r => setSubscriber(r.data))
+        loadSubscriber(subscriberId)
     }, [editing]);
 
     useEffect(() => {
-        if (render > 0)
-        getSubscriber(subscriberId).then(r => setSubscriber(r.data))
+        if (render > 0) {
+            loadSubscriber(subscriberId)
+        }
     }, [render]);
 
     const save = useCallback(useToastErrorHandler(async (values: SubscriberValues) => {
@@ -49,9 +62,10 @@ export default function EditSubscriber({subscriberId, onUpdate}: EditSubscriberP
     return <>
         <button className={"link"} onClick={() => setEditing(true)}>Edit</button>
         {(subscriber && editing) && <dialog className={`modal ${editing ? 'modal-open' : ''}`}>
-            <div className="modal-box">
+            <div className="modal-box overflow-visible">
                 <Formik initialValues={ {
                     ...subscriber,
+                    activities: [],
                     subscriberId: subscriber.id
                 } } onSubmit={save}>{props => <Form>
                 <h3 className="font-bold text-lg">{subscriber.name}</h3>
@@ -59,6 +73,18 @@ export default function EditSubscriber({subscriberId, onUpdate}: EditSubscriberP
                     <TextInput label={"City"} name={"city"}/>
                     <ProvincesField/>
                     <CountryField />
+                    <div className={"flex gap-x-2"}>{subscriber.subscriptions.filter(s => s.id === subscriptionId).flatMap(s => s.activities.filter(a => !!a.participant).map(p =>
+                        <div key={p.id} className={"badge badge-accent"}>{p.participant.name}</div>))}
+                    </div>
+                    <ParticipantsField label={"Add Comics"} defaultValues={[]} onChange={(data: {id: string}[]) => {
+                        const activities = data.map( (d: {id: string}) => (
+                            {
+                                subscriptionId,
+                                participantId: d.id
+                            }
+                        ))
+                        props.setFieldValue("activities", activities)
+                    }}/>
                 </div>
                 <div className="modal-action">
                     <div className={"flex gap-4"}>

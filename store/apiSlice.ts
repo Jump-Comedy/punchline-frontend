@@ -491,6 +491,9 @@ export const apiSlice = createApi({
         getPaymentAccounts: builder.query<User, void>({
             query: () => `/admin/users/current`,
         }),
+        getAllParticipants: builder.query<ParticipantUser[], void>({
+            query: () => `/store/participants`,
+        }),
         getAllAccounts: builder.query<Account[], void>({
             query: () => `/admin/c/accounts/all`,
             transformResponse: (response: {data: Account[]}) => response.data
@@ -1437,6 +1440,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetAllParticipantsQuery,
     useLazyGetSubscriptionActivitiesQuery,
     useSaveSubscriberMutation,
     useLazyGetSubscriberQuery,

@@ -6,7 +6,7 @@ import {useGetParticipantsQuery} from "../store/apiSlice";
 type DropdownMultipleComboboxProps = {
     defaultValues: Participant[]
     onChange: (val: any) => void
-    onCreateOption: (val: any) => void
+    onCreateOption?: (val: any) => void
     participants: Participant[]
 }
 export function DropdownMultipleCombobox (props: DropdownMultipleComboboxProps) {

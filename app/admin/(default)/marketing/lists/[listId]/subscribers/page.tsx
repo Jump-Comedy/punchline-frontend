@@ -53,7 +53,7 @@ export default function Page({params}: any) {
                 <TableColumn>{s.subscriber.city}</TableColumn>
                 <TableColumn>{s.subscriber.province}</TableColumn>
                 <TableColumn>{s.subscriber.country}</TableColumn>
-                <TableColumn><EditSubscriber key={s.subscriber.id} onUpdate={() => loadItems(paginationInput)} subscriberId={s.subscriber.id}/></TableColumn>
+                <TableColumn><EditSubscriber key={s.subscriber.id} subscriptionId={s.id} onUpdate={() => loadItems(paginationInput)} subscriberId={s.subscriber.id}/></TableColumn>
                 <TableColumn><ViewSubscriptionActivities subscriberId={s.subscriber.id}/></TableColumn>
             </tr>)}
             </tbody>

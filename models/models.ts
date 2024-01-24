@@ -367,10 +367,11 @@ export type Campaign = {
 }
 
 export type Subscription = {
-    id: number
+    id: string
     created_at: Date
     unsubscribed_at: Date
     subscriber: Subscriber
+    activities: SubscriptionActivity[]
 }
 
 export type Subscriber = {
@@ -381,6 +382,7 @@ export type Subscriber = {
     city: string
     province: string
     country: string
+    subscriptions: Subscription[]
 }
 
 export type ApiError = {
