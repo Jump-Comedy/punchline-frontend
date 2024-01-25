@@ -1,4 +1,4 @@
-import {Participant} from "../models/models";
+import {ContentBlockDisplayFormat, Participant} from "../models/models";
 import Link from "next/link";
 import {FaInstagram, FaLink, FaTiktok, FaTwitter} from "react-icons/fa";
 import React from "react";
@@ -10,7 +10,8 @@ type ParticipantSocialProps = {
     hideCta?: boolean
 }
 export function ParticipantSocial({participant, largeIcons, hideCta}: ParticipantSocialProps) {
-    return <>{(participant.instagramProfile || participant.twitterProfile || participant.tiktokProfile || participant.websiteUrl) &&
+    console.log("participant is ", participant)
+    return <>{(participant.instagramProfile || participant.twitterProfile || participant.tiktokProfile || participant.websiteUrl || participant.contentBlocks.length) &&
         <div className={"flex gap-x-3 mb-4 items-center"}>
             {!hideCta  && <div className={`font-bold ${largeIcons ? 'text-2xl' : ''}`}>
                 Follow
@@ -23,8 +24,10 @@ export function ParticipantSocial({participant, largeIcons, hideCta}: Participan
                     {participant.tiktokProfile && <div className={`${largeIcons ? 'text-2xl' : ''}`}><Link target="_blank" href={`https://tiktok.com/@${participant.tiktokProfile}`}><FaTiktok/></Link></div>}
                     {participant.websiteUrl && <div className={`${largeIcons ? 'text-2xl' : ''}`}><Link target="_blank" href={`${participant.websiteUrl}`}><FaLink/></Link></div>}
                 </>}
-                {participant.contentBlocks.length && participant.contentBlocks.map(b => <React.Fragment key={b.id}>
-                    {b.contentBlock?.thumbnail && <Link target="_blank" href={b.contentBlock.url}><Image width={30} height={30} src={b.contentBlock.thumbnail} alt={b.contentBlock.title}/></Link>}
+                {participant.contentBlocks.length &&
+                    participant.contentBlocks.filter(b => b.contentBlock.displayFormat === ContentBlockDisplayFormat.HIGHLIGHT)
+                        .map(b => <React.Fragment key={b.id}>
+                    {b.contentBlock?.thumbnail && <Link target="_blank" href={b.contentBlock.url}><Image width={30} height={30} src={b.contentBlock.thumbnail} alt={b.contentBlock.title}/>x</Link>}
                 </React.Fragment>)}
             </div>
         </div>
