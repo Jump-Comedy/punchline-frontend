@@ -27,7 +27,7 @@ export function ParticipantSocial({participant, largeIcons, hideCta}: Participan
                 {participant.contentBlocks.length &&
                     participant.contentBlocks.filter(b => b.contentBlock.displayFormat === ContentBlockDisplayFormat.HIGHLIGHT)
                         .map(b => <React.Fragment key={b.id}>
-                    {b.contentBlock?.thumbnail && <Link target="_blank" href={b.contentBlock.url}><Image width={30} height={30} src={b.contentBlock.thumbnail} alt={b.contentBlock.title}/>x</Link>}
+                    {b.contentBlock?.thumbnail && <Link target="_blank" href={b.contentBlock.url}><Image width={30} height={30} src={b.contentBlock.thumbnail} alt={b.contentBlock.title}/></Link>}
                 </React.Fragment>)}
             </div>
         </div>
