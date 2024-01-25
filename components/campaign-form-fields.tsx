@@ -5,7 +5,14 @@ import {TextInput} from "./forms/text-input";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {ToastContainer} from "react-toastify";
-import {CampaignSchedule, CampaignStatus, FilterStrategy, SendStrategy, SubscriberFilter} from "../models/models";
+import {
+    CampaignSchedule,
+    CampaignStatus,
+    FilterStrategy,
+    SendStrategy,
+    SubscriberFilter,
+    SubscriberFilterOption
+} from "../models/models";
 import {CheckboxInput} from "./forms/checkbox-input";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
@@ -13,6 +20,8 @@ import {RadioInput} from "./forms/radio-input";
 import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
 import {FaPlusCircle, FaTimes} from "react-icons/fa";
+import Select, {MultiValue} from 'react-select';
+import _ from "lodash";
 
 export type CampaignValues = {
     id?: string
@@ -70,54 +79,96 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                         </div>
 
 
-                        <div className={"flex gap-x-2"}>
+                        <div className={"flex gap-y-4 flex-col"}>
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
                             key={`filter-${subscriberFilter.label}`}>
-                            {subscriberFilter.options.length !== 0 && <div>
-                                <CheckboxInput onClick={(e: any) => {
-                                    setSubscriberFilters(filters => {
-                                        const newFilters = structuredClone(filters)
-                                        newFilters[subscriberFilterIndex].options = newFilters[subscriberFilterIndex].options.map(o => ({
-                                            ...o,
-                                            selected: e.target.checked
-                                        }))
-                                        return newFilters
-                                    })
-                                }}
-                                               checked={subscriberFilters[subscriberFilterIndex].options.every(o => o.selected)}
-                                               name={`all-${subscriberFilter.name}`}
-                                               label={`All ${subscriberFilter.label}`}/>
+                        {subscriberFilter.name === 'cities' && <>
+                            <div className={"flex flex-col bg-gray-200 rounded p-2"}>
+                                <div className={"label font-bold"}>Filter by which city they are from</div>
 
-                                {<div>
+                            <div><Select isMulti
+                                    options={subscriberFilter.options}
+                                    getOptionLabel={(o) => o.name}
+                                    defaultValue={subscriberFilter.options.filter(o => o.selected)}
+                                    onChange={(values: MultiValue<SubscriberFilterOption>) => {
+                                        setSubscriberFilters(filters => {
+                                            const newFilters = structuredClone(filters)
+                                            const filter = newFilters.find(f => f.name === "cities")
+                                            if (filter) {
+                                                const selected = values.map(v => v)
+                                                for (const o of filter.options) {
+                                                    o.selected = _.intersectionBy(selected, [o], (o) => o.value).length !== 0
+                                                }
+                                            }
+                                            return newFilters
+                                        })
+                                    }}
+                            /></div>
+                                {subscriberFilters.find(sf => sf.name === "cities")?.options.some(o => o.selected) && <div>
+                                    <CheckboxInput label={`Also send to subscribers with no location information`}
+                                                   onClick={(e: any) => {
+                                                       setSubscriberFilters(filters => {
+                                                           const newFilters = structuredClone(filters)
+                                                           const filter = newFilters.find(f => f.name === "cities")
+                                                           if (filter) {
+                                                               filter.includeEmptyField = e.target.checked
+                                                           }
+                                                           return newFilters
+                                                       })
+                                                   }}
+                                                   checked={subscriberFilter.includeEmptyField}/>
+                                </div>}
+                            </div>
+                        </>}
 
-                                    {subscriberFilter.hasEmptyField && subscriberFilter.options &&
-                                        <CheckboxInput label={`No ${subscriberFilter.label} value`}
-                                                       onClick={(e: any) => {
-                                                           setSubscriberFilters(filters => {
-                                                               const newFilters = structuredClone(filters)
-                                                               newFilters[subscriberFilterIndex].includeEmptyField = e.target.checked
-                                                               return newFilters
-                                                           })
-                                                       }}
-                                                       checked={subscriberFilter.includeEmptyField}
-                                                       name={`subscriberFilters[${subscriberFilterIndex}].includeEmptyField`}/>
-                                    }
-                                    {subscriberFilter.options.map((subscriberFilterOption, subscriberFilterOptionIndex) =>
-                                        <div key={`option-${subscriberFilterOption.name}`}>
-                                            <CheckboxInput checked={subscriberFilterOption.selected}
-                                                           onClick={(e: any) => {
-                                                               setSubscriberFilters(filters => {
-                                                                   const newFilters = structuredClone(filters)
-                                                                   newFilters[subscriberFilterIndex].options[subscriberFilterOptionIndex].selected = e.target.checked
-                                                                   return newFilters
-                                                               })
-                                                           }}
-                                                           name={`subscriberFilters[${subscriberFilterIndex}].options[${subscriberFilterOptionIndex}]`}
-                                                           value={subscriberFilterOption.value}
-                                                           label={subscriberFilterOption.name}/>
-                                        </div>)}</div>}
-                            </div>}
 
+                        {subscriberFilter.name === 'comics' && <>
+                            <div className={"flex flex-col bg-gray-200 rounded p-2"}>
+                                <div className={"label font-bold"}>Filter by which comic they saw</div>
+                                <div><Select isMulti
+                                             options={subscriberFilter.options}
+                                             getOptionLabel={(o) => o.name}
+                                             defaultValue={subscriberFilter.options.filter(o => o.selected)}
+                                             onChange={(values: MultiValue<SubscriberFilterOption>) => {
+                                                 setSubscriberFilters(filters => {
+                                                     const newFilters = structuredClone(filters)
+                                                     const filter = newFilters.find(f => f.name === "comics")
+                                                     if (filter) {
+                                                         const selected = values.map(v => v)
+                                                         for (const o of filter.options) {
+                                                             o.selected = _.intersectionBy(selected, [o], (o) => o.value).length !== 0
+                                                         }
+                                                     }
+                                                     return newFilters
+                                                 })
+                                             }}
+                                /></div>
+                            </div>
+                        </>}
+
+                        {subscriberFilter.name === 'venues' && <>
+                            <div className={"flex flex-col bg-gray-200 rounded p-2"}>
+                                <div className={"label font-bold"}>Filter by which venue they saw a show at</div>
+                                <div><Select isMulti
+                                             options={subscriberFilter.options}
+                                             getOptionLabel={(o) => o.name}
+                                             defaultValue={subscriberFilter.options.filter(o => o.selected)}
+                                             onChange={(values: MultiValue<SubscriberFilterOption>) => {
+                                                 setSubscriberFilters(filters => {
+                                                     const newFilters = structuredClone(filters)
+                                                     const filter = newFilters.find(f => f.name === "venues")
+                                                     if (filter) {
+                                                         const selected = values.map(v => v)
+                                                         for (const o of filter.options) {
+                                                             o.selected = _.intersectionBy(selected, [o], (o) => o.value).length !== 0
+                                                         }
+                                                     }
+                                                     return newFilters
+                                                 })
+                                             }}
+                                /></div>
+                            </div>
+                        </>}
                         </div>
                     )}
                         </div>

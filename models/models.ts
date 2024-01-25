@@ -501,6 +501,7 @@ export type SubscriberFilter = {
     options: SubscriberFilterOption[]
     includeEmptyField: boolean
     hasEmptyField: boolean
+    exclusion: boolean
 }
 
 export enum SendStrategy {
