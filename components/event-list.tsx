@@ -12,6 +12,9 @@ import {useRegionalProducts} from "../hooks/use-regional-products";
 import Link from "next/link";
 import {consolidatedShowtimes, firstVariant} from "../utils/event-display-helpers";
 import SearchBox from "./search-box";
+import CalendarEvents from "./calendar-events";
+import {convertProductsToCalendarEvents} from "../utils/convert-products-to-calendar-events";
+import {useSearchParams} from "next/navigation";
 
 type EventListProps = {
     productsByRegion: ProductsByRegion[]
@@ -21,12 +24,14 @@ type EventListProps = {
 }
 export function EventList({productsByRegion, showPast = false, id, name}: EventListProps) {
     const products = useRegionalProducts(productsByRegion)
-
+    const searchParams = useSearchParams()
+    const showCalendar = searchParams.get("showCalendar")
+    if (!products) return <div>Loading...</div>
     return <div className={"flex flex-col"}>
         {id === 'home-page-event-list' && <div className={"mb-4"}><SearchBox indexes={["products"]}/></div>}
+        {showCalendar === "yes" && <CalendarEvents events={convertProductsToCalendarEvents(products)} constructOnSelectUrl={(e) => `/e/${e.handle}`}/>}
         <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
-
-        {products && products.length !== 0 && products.map((product, index) => (
+        {products.length !== 0 && products.map((product, index) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
             >   <CityName venue={product.venueArrangement.venue}/>
@@ -56,6 +61,6 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
                 </div>
             </div>}</React.Fragment>
         ))}
-        {products && products.length === 0 && <div>No events found.</div>}
+        {products.length === 0 && <div>No events found.</div>}
     </div></div>
 }

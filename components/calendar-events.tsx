@@ -1,0 +1,53 @@
+import {CalendarEvent} from "../models/models";
+import {Calendar, dayjsLocalizer} from "react-big-calendar";
+import EmptyListState from "./empty-list-state";
+import * as React from "react";
+import Image from "next/image";
+import dayjs from "dayjs";
+import {useRouter} from "next/navigation";
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/timezone'))
+import 'react-big-calendar/lib/css/react-big-calendar.css';
+
+type CalendarEventsProps = {
+    events: CalendarEvent[]
+    constructOnSelectUrl: (c: CalendarEvent) => string
+}
+
+const EventDisplay = ({event}: {event: CalendarEvent}) => {
+    return <div className={"flex gap-x-1"}>
+        <Image className={"rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
+        <div className={"text-sm text-color: white"}>{event.title}</div>
+    </div>
+}
+const localizer = dayjsLocalizer(dayjs)
+function fromUtcToTimezoneDate(str: string, timezone: string): Date {
+    // @ts-ignore
+    const tzDate = dayjs(str).tz(timezone)
+    return new Date(tzDate.year(), tzDate.month(), tzDate.date(), tzDate.hour(), tzDate.minute())
+}
+
+export default function CalendarEvents({events, constructOnSelectUrl}: CalendarEventsProps) {
+    const router = useRouter()
+
+    return <>
+        {events && events.length !== 0 && <Calendar
+            localizer={localizer}
+            events={events}
+            startAccessor={
+                (d: any) => fromUtcToTimezoneDate(d.start, d.timezone)
+            }
+            endAccessor={
+                (d: any) => fromUtcToTimezoneDate(d.end, d.timezone)
+            }
+            components={ {event: EventDisplay}}
+            style={{ height: 500 }}
+            timeslots={2}
+            min={new Date(1972, 0, 1, 16, 0, 0)}
+            max={new Date(1972, 0, 1, 23, 59, 59)}
+            onSelectEvent={ (e: CalendarEvent) => router.push(constructOnSelectUrl(e))}
+        />}
+        { (events && events.length === 0) && <EmptyListState list={events} message={"No events exist."}/>}
+    </>
+
+}
