@@ -38,6 +38,10 @@ export default function useCampaignInitialValues(campaignId: string) {
                     excludedAudiences: campaign.excludedAudiences.map(a => ({
                         id: a.id,
                         title: `${a.product.title} - ${getVariantShowtimeOnly(a)}`
+                    })),
+                    excludedOpenedCampaigns: campaign.excludedOpenedCampaigns.map(a => ({
+                        id: a.id,
+                        title: a.name
                     }))
                 })
 

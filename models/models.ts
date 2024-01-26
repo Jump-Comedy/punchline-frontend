@@ -365,6 +365,7 @@ export type Campaign = {
     unsubscribeCount: number
     thumbnail: string
     excludedAudiences: ProductVariant[]
+    excludedOpenedCampaigns: Campaign[]
 }
 
 export type Subscription = {

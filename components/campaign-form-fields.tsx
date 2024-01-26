@@ -25,6 +25,7 @@ import Select, {MultiValue} from 'react-select';
 import _ from "lodash";
 import useProductsToManage from "../hooks/products-to-manage";
 import {getVariantShowtimeOnly} from "./variant-info";
+import useCampaigns from "../hooks/campaigns";
 
 export type CampaignValues = {
     id?: string
@@ -49,6 +50,10 @@ export type CampaignValues = {
         id: string,
         title: string
     }[]
+    excludedOpenedCampaigns?: {
+        id: string,
+        title: string
+    }[]
 }
 
 type CampaignFormFieldsProps = {
@@ -59,6 +64,7 @@ type CampaignFormFieldsProps = {
 export default function CampaignFormFields({initialValues, formProps}: CampaignFormFieldsProps) {
     const account = useSelector(selectAccount)
     const [subscriberFilters, setSubscriberFilters] = useState<SubscriberFilter[]>(initialValues.subscriberFilters)
+    const {campaigns: sentCampaigns} = useCampaigns(CampaignStatus.SENT)
     const upcomingProducts = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING)
     function isStrategy(strategy: SendStrategy): boolean {
         return strategy.toString() === formProps.values.sendStrategy?.toString()
@@ -67,7 +73,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
     useEffect(() => {
         formProps.values.subscriberFilters = subscriberFilters
     }, [subscriberFilters])
-    if (!account || !upcomingProducts) return <div>Loading...</div>
+    if (!account || !upcomingProducts || !sentCampaigns) return <div>Loading...</div>
     return <>
         <ToastContainer/>
         <div className={"flex gap-4"}>
@@ -87,8 +93,10 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
 
 
                         <div className={"flex gap-y-4 flex-col"}>
-                            {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && <div className={"font-semibold"}>Note: The campaign is sent to all subscribers that match every criteria in <span className={"rounded bg-green-200 p-1"}>green</span>.
-                                From those subscribers, any matching the <span className={"rounded bg-red-200 p-1"}>red</span> criteria are excluded.</div>}
+                            {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && <div className={"font-semibold"}>
+                                How do filters work? The campaign is sent to all subscribers that match <strong>every</strong> criteria in
+                                <span className={"rounded bg-green-200 p-1"}>green</span>.
+                                From those subscribers, <strong>any</strong> matching the <span className={"rounded bg-red-200 p-1"}>red</span> criteria are excluded.</div>}
 
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
                             key={`filter-${subscriberFilter.label}`}>
@@ -203,6 +211,31 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                                             title: `${p.title} - ${getVariantShowtimeOnly(v)}`
                                         }
                                         )))}/>
+
+                            </div>}
+
+                            {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && <div className={"flex flex-col bg-red-200 rounded p-2"}>
+                                <div className={"label font-bold"}>Exclude subscribers who opened the following campaigns
+                                    (only works for campaigns sent after Jan 26, 2023)</div>
+
+                                <Select
+                                    isMulti
+                                    defaultValue={initialValues.excludedOpenedCampaigns}
+                                    getOptionLabel={(v: {id: string, title: string}) => v.title}
+                                    getOptionValue={(v: {id: string, title: string}) => v.id}
+                                    onChange={(campaigns: MultiValue<{id: string, title: string}>) => {
+                                        if (campaigns) {
+                                            formProps.setFieldValue("excludedOpenedCampaigns", campaigns.map(c => ({
+                                                id: c.id
+                                            })))
+                                        }
+                                    }}
+                                    options={sentCampaigns.map(c => (
+                                        {
+                                            id: c.id,
+                                            title: `${c.name}`
+                                        }
+                                    ))}/>
 
                             </div>}
                         </div>
