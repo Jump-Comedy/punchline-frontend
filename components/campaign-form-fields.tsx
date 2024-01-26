@@ -87,8 +87,9 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
 
 
                         <div className={"flex gap-y-4 flex-col"}>
-                            <div className={"font-semibold"}>Note: The campaign is sent to all subscribers that match every criteria in <span className={"rounded bg-green-200 p-1"}>green</span>.
-                                From those subscribers, any matching the <span className={"rounded bg-red-200 p-1"}>red</span> criteria are excluded.</div>
+                            {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && <div className={"font-semibold"}>Note: The campaign is sent to all subscribers that match every criteria in <span className={"rounded bg-green-200 p-1"}>green</span>.
+                                From those subscribers, any matching the <span className={"rounded bg-red-200 p-1"}>red</span> criteria are excluded.</div>}
+
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
                             key={`filter-${subscriberFilter.label}`}>
                         {subscriberFilter.name === 'cities' && <>
@@ -181,7 +182,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                         </div>
                     )}
 
-                            <div className={"flex flex-col bg-red-200 rounded p-2"}>
+                            {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && <div className={"flex flex-col bg-red-200 rounded p-2"}>
                                 <div className={"label font-bold"}>Exclude subscribers who purchased tickets to the following shows</div>
 
                                 <Select
@@ -203,7 +204,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                                         }
                                         )))}/>
 
-                            </div>
+                            </div>}
                         </div>
 
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_INDEX && <div className={"flex gap-y-4 flex-col"}>
