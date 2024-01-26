@@ -5,6 +5,7 @@ import {CampaignValues} from "../components/campaign-form-fields";
 import {useLazyGetCampaignQuery} from "../store/apiSlice";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
+import {getVariantShowtimeOnly} from "../components/variant-info";
 
 export default function useCampaignInitialValues(campaignId: string) {
     const [initialValues, setInitialValues] = useState<CampaignValues>()
@@ -33,7 +34,11 @@ export default function useCampaignInitialValues(campaignId: string) {
                     filterStrategy: campaign.filterStrategy,
                     sendStrategy: campaign.sendStrategy,
                     sendToSubscriberStartPosition: campaign.sendToSubscriberStartPosition,
-                    sendToSubscriberEndPosition: campaign.sendToSubscriberEndPosition
+                    sendToSubscriberEndPosition: campaign.sendToSubscriberEndPosition,
+                    excludedAudiences: campaign.excludedAudiences.map(a => ({
+                        id: a.id,
+                        title: `${a.product.title} - ${getVariantShowtimeOnly(a)}`
+                    }))
                 })
 
             } catch (e: any) {

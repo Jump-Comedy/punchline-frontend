@@ -364,6 +364,7 @@ export type Campaign = {
     targetSubscriberCount: number // temporary field when creating campaign
     unsubscribeCount: number
     thumbnail: string
+    excludedAudiences: ProductVariant[]
 }
 
 export type Subscription = {

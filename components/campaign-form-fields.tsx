@@ -8,6 +8,7 @@ import {ToastContainer} from "react-toastify";
 import {
     CampaignSchedule,
     CampaignStatus,
+    EventListFilterTypes,
     FilterStrategy,
     SendStrategy,
     SubscriberFilter,
@@ -22,6 +23,8 @@ import dayjs from "dayjs";
 import {FaPlusCircle, FaTimes} from "react-icons/fa";
 import Select, {MultiValue} from 'react-select';
 import _ from "lodash";
+import useProductsToManage from "../hooks/products-to-manage";
+import {getVariantShowtimeOnly} from "./variant-info";
 
 export type CampaignValues = {
     id?: string
@@ -42,6 +45,10 @@ export type CampaignValues = {
     sendToSubscriberEndPosition?: number
     subscriberCount?: number // mailing list's total count
     targetSubscriberCount?: number // count after filters are applied
+    excludedAudiences?: {
+        id: string,
+        title: string
+    }[]
 }
 
 type CampaignFormFieldsProps = {
@@ -52,7 +59,7 @@ type CampaignFormFieldsProps = {
 export default function CampaignFormFields({initialValues, formProps}: CampaignFormFieldsProps) {
     const account = useSelector(selectAccount)
     const [subscriberFilters, setSubscriberFilters] = useState<SubscriberFilter[]>(initialValues.subscriberFilters)
-
+    const upcomingProducts = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING)
     function isStrategy(strategy: SendStrategy): boolean {
         return strategy.toString() === formProps.values.sendStrategy?.toString()
     }
@@ -60,7 +67,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
     useEffect(() => {
         formProps.values.subscriberFilters = subscriberFilters
     }, [subscriberFilters])
-    if (!account) return <div>Loading...</div>
+    if (!account || !upcomingProducts) return <div>Loading...</div>
     return <>
         <ToastContainer/>
         <div className={"flex gap-4"}>
@@ -80,10 +87,12 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
 
 
                         <div className={"flex gap-y-4 flex-col"}>
+                            <div className={"font-semibold"}>Note: The campaign is sent to all subscribers that match every criteria in <span className={"rounded bg-green-200 p-1"}>green</span>.
+                                From those subscribers, any matching the <span className={"rounded bg-red-200 p-1"}>red</span> criteria are excluded.</div>
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_FILTERS && subscriberFilters && subscriberFilters.map((subscriberFilter, subscriberFilterIndex) => <div
                             key={`filter-${subscriberFilter.label}`}>
                         {subscriberFilter.name === 'cities' && <>
-                            <div className={"flex flex-col bg-gray-200 rounded p-2"}>
+                            <div className={"flex flex-col bg-green-200 rounded p-2"}>
                                 <div className={"label font-bold"}>Filter by which city they are from</div>
 
                             <div><Select isMulti
@@ -123,7 +132,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
 
 
                         {subscriberFilter.name === 'comics' && <>
-                            <div className={"flex flex-col bg-gray-200 rounded p-2"}>
+                            <div className={"flex flex-col bg-green-200 rounded p-2"}>
                                 <div className={"label font-bold"}>Filter by which comic they saw</div>
                                 <div><Select isMulti
                                              options={subscriberFilter.options}
@@ -147,7 +156,7 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                         </>}
 
                         {subscriberFilter.name === 'venues' && <>
-                            <div className={"flex flex-col bg-gray-200 rounded p-2"}>
+                            <div className={"flex flex-col bg-green-200 rounded p-2"}>
                                 <div className={"label font-bold"}>Filter by which venue they saw a show at</div>
                                 <div><Select isMulti
                                              options={subscriberFilter.options}
@@ -171,6 +180,30 @@ export default function CampaignFormFields({initialValues, formProps}: CampaignF
                         </>}
                         </div>
                     )}
+
+                            <div className={"flex flex-col bg-red-200 rounded p-2"}>
+                                <div className={"label font-bold"}>Exclude subscribers who purchased tickets to the following shows</div>
+
+                                <Select
+                                    isMulti
+                                    defaultValue={initialValues.excludedAudiences}
+                                    getOptionLabel={(v: {id: string, title: string}) => v.title}
+                                    getOptionValue={(v: {id: string, title: string}) => v.id}
+                                    onChange={(variants: MultiValue<{id: string, title: string}>) => {
+                                        if (variants) {
+                                            formProps.setFieldValue("excludedAudiences", variants.map(v => ({
+                                                id: v.id
+                                            })))
+                                        }
+                                    }}
+                                    options={upcomingProducts.flatMap(p => p.variants.map(v => (
+                                        {
+                                            id: v.id,
+                                            title: `${p.title} - ${getVariantShowtimeOnly(v)}`
+                                        }
+                                        )))}/>
+
+                            </div>
                         </div>
 
                     {formProps.values.filterStrategy === FilterStrategy.APPLY_INDEX && <div className={"flex gap-y-4 flex-col"}>
