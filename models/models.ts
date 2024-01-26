@@ -39,6 +39,7 @@ export interface Venue {
     analyticsCode: string
     lat: number
     lon: number
+    eventDisplayMode: EventDisplayMode
 }
 
 export interface Currency {

@@ -26,7 +26,7 @@ export default function VenueSlugEntity({venue, productsByRegion}: VenueSlugEnti
             </figure>
         </div>
         <div className={"mt-8"}>
-            <EventListWithTabs eventDisplayMode={EventDisplayMode.LIST} showEventDisplayOptions={true} id={"venue-event-list"} name={`${venue.name} Event List`} productsByRegion={productsByRegion}/>
+            <EventListWithTabs eventDisplayMode={venue.eventDisplayMode ? venue.eventDisplayMode : EventDisplayMode.LIST} showEventDisplayOptions={true} id={"venue-event-list"} name={`${venue.name} Event List`} productsByRegion={productsByRegion}/>
         </div>
         <AnalyticsCodeSnippet entity={venue}/>
     </>
