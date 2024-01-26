@@ -1,5 +1,5 @@
 import * as React from "react";
-import {Product, ProductsByRegion, Venue as VenueObject} from "../models/models";
+import {EventDisplayMode, ProductsByRegion, Venue as VenueObject} from "../models/models";
 import {FollowVenueButton} from "./follow-venue-button";
 import {VenueAddress} from "./venue-address";
 import {EventListWithTabs} from "./event-list-with-tabs";
@@ -26,7 +26,7 @@ export default function VenueSlugEntity({venue, productsByRegion}: VenueSlugEnti
             </figure>
         </div>
         <div className={"mt-8"}>
-            <EventListWithTabs id={"venue-event-list"} name={`${venue.name} Event List`} productsByRegion={productsByRegion}/>
+            <EventListWithTabs eventDisplayMode={EventDisplayMode.CALENDAR} showEventDisplayOptions={true} id={"venue-event-list"} name={`${venue.name} Event List`} productsByRegion={productsByRegion}/>
         </div>
         <AnalyticsCodeSnippet entity={venue}/>
     </>

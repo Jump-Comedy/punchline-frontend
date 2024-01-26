@@ -1,10 +1,10 @@
 "use client";
-import React from "react";
+import React, {useState} from "react";
 import {formatMoneyAmount} from "../utils/price";
 import {MoneyAmount} from "@medusajs/medusa";
 import StockIndicator from "./stock-indicator";
 import {isProductInStock} from "../utils/cart";
-import {ProductsByRegion} from "../models/models";
+import {EventDisplayMode, ProductsByRegion} from "../models/models";
 import {CityName} from "./city-name";
 import Image from "next/image";
 import {createSelectItemPayload, sendGaEvent} from "../utils/google-analytics";
@@ -14,23 +14,32 @@ import {consolidatedShowtimes, firstVariant} from "../utils/event-display-helper
 import SearchBox from "./search-box";
 import CalendarEvents from "./calendar-events";
 import {convertProductsToCalendarEvents} from "../utils/convert-products-to-calendar-events";
-import {useSearchParams} from "next/navigation";
 
 type EventListProps = {
     productsByRegion: ProductsByRegion[]
     showPast?: boolean
     id?: string
     name?: string
+    showEventDisplayOptions?: boolean
+    eventDisplayMode?: EventDisplayMode
 }
-export function EventList({productsByRegion, showPast = false, id, name}: EventListProps) {
+export function EventList({productsByRegion, showPast = false, id, name, eventDisplayMode, showEventDisplayOptions}: EventListProps) {
     const products = useRegionalProducts(productsByRegion)
-    const searchParams = useSearchParams()
-    const showCalendar = searchParams.get("showCalendar")
+    const [displayMode, setDisplayMode] = useState(eventDisplayMode ? eventDisplayMode : EventDisplayMode.LIST)
     if (!products) return <div>Loading...</div>
     return <div className={"flex flex-col"}>
+        {showEventDisplayOptions && <div className={"flex w-full place-content-center my-4"}>
+            <div className="join join-vertical lg:join-horizontal">
+                <button type="button" onClick={() => setDisplayMode(EventDisplayMode.LIST)}
+                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.LIST ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View List</button>
+                <button type="button"
+                        onClick={() => setDisplayMode(EventDisplayMode.CALENDAR)}
+                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.CALENDAR ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View Calendar</button>
+            </div>
+        </div>}
         {id === 'home-page-event-list' && <div className={"mb-4"}><SearchBox indexes={["products"]}/></div>}
-        {showCalendar === "yes" && <CalendarEvents events={convertProductsToCalendarEvents(products)} constructOnSelectUrl={(e) => `/e/${e.handle}`}/>}
-        <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+        {displayMode === EventDisplayMode.CALENDAR && <CalendarEvents events={convertProductsToCalendarEvents(products)} constructOnSelectUrl={(e) => `/e/${e.handle}`}/>}
+        {displayMode === EventDisplayMode.LIST && <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
         {products.length !== 0 && products.map((product, index) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div
                 className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden"
@@ -62,5 +71,6 @@ export function EventList({productsByRegion, showPast = false, id, name}: EventL
             </div>}</React.Fragment>
         ))}
         {products.length === 0 && <div>No events found.</div>}
-    </div></div>
+    </div>}
+    </div>
 }

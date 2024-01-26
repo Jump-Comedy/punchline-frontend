@@ -813,3 +813,8 @@ export type SubscriptionActivity = {
     participant: Participant
     venue: Venue
 }
+
+export enum EventDisplayMode {
+    CALENDAR = "calendar",
+    LIST = "list"
+}

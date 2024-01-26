@@ -8,7 +8,7 @@ import CitySlugEntity from "./city-slug-entity";
 import {isProductCategory} from "../guards/isProductCategory";
 import {EventListWithTabs} from "./event-list-with-tabs";
 import * as React from "react";
-import {Participant, ProductCategory, ProductsByRegion, Venue} from "../models/models";
+import {EventDisplayMode, Participant, ProductCategory, ProductsByRegion, Venue} from "../models/models";
 
 export default function SlugEntity( {productsByRegion, slugEntity} : {productsByRegion: ProductsByRegion[], slugEntity: ProductCategory | Participant | Venue}) {
     return <>
@@ -18,6 +18,6 @@ export default function SlugEntity( {productsByRegion, slugEntity} : {productsBy
         {isParticipant(slugEntity) && <ParticipantSlugEntity participant={slugEntity}/>}
         {isVenue(slugEntity) && <VenueSlugEntity productsByRegion={productsByRegion} venue={slugEntity}/>}
         {isCity(slugEntity) && <CitySlugEntity productsByRegion={productsByRegion} city={slugEntity}/>}
-        {isProductCategory(slugEntity) && <EventListWithTabs id={"category-event-list"} name={`${slugEntity.name} Event List`} productsByRegion={productsByRegion}/>}
+        {isProductCategory(slugEntity) && <EventListWithTabs showEventDisplayOptions={true} eventDisplayMode={EventDisplayMode.LIST} id={"category-event-list"} name={`${slugEntity.name} Event List`} productsByRegion={productsByRegion}/>}
     </>
 }
