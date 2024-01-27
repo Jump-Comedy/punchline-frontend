@@ -70,7 +70,7 @@ export default function Page({params}: any) {
                 serviceFeeStrategy: v.serviceFeeStrategy,
                 customerPaysPrice: v.customerPaysPrice,
                 ticketsSoldCount: v.ticketsSoldCount,
-                price: v.prices[0].amount/100,
+                price: (v.prices.find(p => !p.price_list) as any).amount/100, // first price without a price list
                 lowInventoryWarningThreshold: v.lowInventoryWarningThreshold ? v.lowInventoryWarningThreshold : 10,
                 prices: v.prices,
                 title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',
