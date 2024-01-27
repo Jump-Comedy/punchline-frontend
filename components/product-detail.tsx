@@ -25,6 +25,7 @@ import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
 import {useCart} from "../hooks/cart";
 import {usePostHog} from "posthog-js/react";
+import {FaSpinner} from "react-icons/fa";
 
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
@@ -34,7 +35,7 @@ export default function ProductDetail({product}: {product: Product}) {
     const router = useRouter()
     const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>()
     const [selectedVariant, setSelectedVariant] = useState<ProductVariant>()
-    const [loadingAddToCartAndCheckout, setLoadingAddToCartAndCheckout] = useState(false)
+    const [loadingAddToCart, setLoadingAddToCart] = useState(false)
     const dispatch = useAppDispatch();
     const [selectedQuantity, setSelectedQuantity] = useState<number>(2)
     const [availableForSale, setIsAvailableForSale] = useState(false)
@@ -63,9 +64,7 @@ export default function ProductDetail({product}: {product: Product}) {
 
     const addToCart = async (action: string) => {
         if (!cart) return
-        if (action === "checkout") {
-            setLoadingAddToCartAndCheckout(true)
-        }
+        setLoadingAddToCart(true)
         const lineItem = {
             variant_id: selectedVariant?.id as string,
             quantity: selectedQuantity
@@ -77,7 +76,7 @@ export default function ProductDetail({product}: {product: Product}) {
             sendGaEvent('add_to_cart', createAddToCartPayload(result.payload as Cart, selectedVariant?.id))
             if (selectedVariant?.seatingChart) {
                 dispatch(replaceCart(result.payload))
-                setLoadingAddToCartAndCheckout(false)
+                setLoadingAddToCart(false)
                 return
             }
             if (action === 'checkout') {
@@ -87,7 +86,7 @@ export default function ProductDetail({product}: {product: Product}) {
                 toast.success('Tickets added to cart!', toastOptions)
             }
         }
-        setLoadingAddToCartAndCheckout(false)
+        setLoadingAddToCart(false)
     }
 
     const setVariantId = useCallback((variantId: string) => {
@@ -148,8 +147,12 @@ export default function ProductDetail({product}: {product: Product}) {
                                 <div className={"mt-4"}>
                                     <ProductQuantitySelector setSelectedQuantity={(quantity) => setSelectedQuantity(quantity)}/>
                                 </div>
-                                <div className="mt-10">
-                                    {showAddToBag && <button onClick={() => addToCart('checkout')} disabled={loadingAddToCartAndCheckout} className="mb-3 btn btn-primary btn-block" type={"button"}>{loadingAddToCartAndCheckout ? <>Adding to cart</> : <>Add to Cart & Checkout</>}</button>}
+                                <div className="mt-10 h-10">
+                                    {(!loadingAddToCart && showAddToBag) && <>
+                                        <button onClick={() => addToCart('checkout')} disabled={loadingAddToCart} className="mb-3 btn btn-primary btn-block" type={"button"}>Add to Cart & Checkout</button>
+                                        <button onClick={() => addToCart('')} disabled={loadingAddToCart} className="mb-3 link" type={"button"}>Add to Cart & Keep Shopping</button>
+                                    </>}
+                                    {loadingAddToCart && <div className={"flex items-center place-content-center"}><FaSpinner className={"fa-spin text-xl"}/></div> }
 
                                     {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
                                 </div>
