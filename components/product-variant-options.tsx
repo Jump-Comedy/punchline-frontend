@@ -1,4 +1,4 @@
-import {ProductOption} from "@medusajs/medusa";
+import {MoneyAmount, ProductOption} from "@medusajs/medusa";
 import {RadioGroup} from "@headlessui/react";
 import {classNames, Product, ProductVariant} from "../models/models";
 import {VariantInfo} from "./variant-info";
@@ -9,6 +9,26 @@ import React from "react";
 type ProductVariantOptionsProps = {
     product: Product
     setVariantId: (variantId: string) => void
+}
+
+function displayPrice(v: ProductVariant) {
+    const calculatedPrice = (v as any).calculated_price
+    const regularPrice = (v as any).original_price
+    const currency = v.prices[0].currency_code
+    if (calculatedPrice === regularPrice) {
+        return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
+    } else if (calculatedPrice < regularPrice) {
+        // find which price list calculatedPrice belongs to and get its name
+        const priceWithPriceList = v.prices.find(p => p.price_list && p.amount === calculatedPrice && p.currency_code === currency)
+        const priceWithoutPriceList = v.prices.find(p => !p.price_list && p.amount === regularPrice && p.currency_code === currency)
+        if (priceWithPriceList && priceWithoutPriceList) {
+            return <div>
+                <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>{priceWithPriceList.price_list?.name}</div>
+                <div className={"text-3xl"}>{formatMoneyAmount(priceWithPriceList)}
+                <div className={"line-through text-sm"}>{formatMoneyAmount(priceWithoutPriceList)}</div></div></div>
+        }
+    }
+    return <div className={"text-3xl"}>No price found</div>
 }
 export default function ProductVariantOptions({product, setVariantId}: ProductVariantOptionsProps) {
     return <>{product.options.map( (o: ProductOption) => (
@@ -32,7 +52,7 @@ export default function ProductVariantOptions({product, setVariantId}: ProductVa
                                 <>
                                 <RadioGroup.Label as="span" className="text-base font-medium text-gray-900">
                                     {!product.is_giftcard && <VariantInfo variant={v}/>}
-                                    <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
+                                    {displayPrice(v)}
                                     </RadioGroup.Label>
                                     {!product.is_giftcard && <RadioGroup.Description as="span" className="mt-1 text-sm text-gray-500">
                                         <StockIndicator inventory_quantity={v.inventory_quantity} lowInventoryWarningThreshold={v.lowInventoryWarningThreshold}/>
