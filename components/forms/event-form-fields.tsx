@@ -138,7 +138,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
         let customerPaysPrice: number
         price = Number(price)
-        if (!_.isNumber(price) || _.isNaN(price) || price < 0) {
+        if (!_.isNumber(price) || _.isNaN(price) || price <= 0) {
             customerPaysPrice = 0
         } else if (checked) {
             customerPaysPrice = price * 100
