@@ -155,7 +155,7 @@ export default function Page({params}: any) {
                         <h1 className="text-xl font-bold text-gray-900">{v.product.title}</h1>
                         <p className="text-sm font-medium text-gray-500">
                             <span className="text-gray-900">
-                                {toShowtimeShort(v.options[0].value)}
+                                {toShowtimeShort(v.startsAt)}
                             </span>
                         </p>
                     </div>

@@ -31,7 +31,7 @@ export default function Page() {
                 </TableColumn>
                 <TableColumn>
                     {r.items.map(r => <div key={r.item_id}>
-                        {r.item.title} / {toShowtime(r.item.variant?.options[0].value)}
+                        {r.item.title} / {toShowtime(r.item.variant?.startsAt)}
                         <div className={"text-gray-500"}>Quantity: {r.requested_quantity}</div>
                     </div>)}
                 </TableColumn>

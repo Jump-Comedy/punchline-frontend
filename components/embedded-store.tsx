@@ -225,9 +225,9 @@ export default function EmbeddedStore({productsByRegion}: {productsByRegion: Pro
                                                       name={`selections[${productIndex}].variantId`} optionValueField={"id"}
                                                       optionDisplayField={ (v: ProductVariant) => {
                                                           if (v.inventory_quantity === 0) {
-                                                              return `${toShowtimeShort(v.options[0].value)} (Sold Out)`
+                                                              return `${toShowtimeShort(v.startsAt)} (Sold Out)`
                                                           } else {
-                                                              return `${toShowtimeShort(v.options[0].value)} (${formatMoneyAmount(firstVariant((product.activeVariants))?.prices[0] as MoneyAmount)})`
+                                                              return `${toShowtimeShort(v.startsAt)} (${formatMoneyAmount(firstVariant((product.activeVariants))?.prices[0] as MoneyAmount)})`
 
                                                           }
 
