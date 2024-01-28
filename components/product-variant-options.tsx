@@ -26,6 +26,8 @@ function displayPrice(v: ProductVariant) {
                 <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>{priceWithPriceList.price_list?.name}</div>
                 <div className={"text-3xl"}>{formatMoneyAmount(priceWithPriceList)}
                 <div className={"line-through text-sm"}>{formatMoneyAmount(priceWithoutPriceList)}</div></div></div>
+        } else if (priceWithoutPriceList) {
+            return <div className={"text-3xl"}>{formatMoneyAmount(priceWithoutPriceList)}</div>
         }
     }
     return <div className={"text-3xl"}>No price found</div>
