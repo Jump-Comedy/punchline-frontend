@@ -30,7 +30,7 @@ function displayPrice(v: ProductVariant) {
             return <div className={"text-3xl"}>{formatMoneyAmount(priceWithoutPriceList)}</div>
         }
     }
-    return <div className={"text-3xl"}>No price found</div>
+    return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
 }
 export default function ProductVariantOptions({product, setVariantId}: ProductVariantOptionsProps) {
     return <>{product.options.map( (o: ProductOption) => (
