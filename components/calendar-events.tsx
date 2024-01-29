@@ -40,7 +40,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
     const router = useRouter()
 
     return <>
-        {events && events.length !== 0 && <Calendar
+        {events && events.length !== 0 && <div style={ {minHeight: 1000} }><Calendar
             localizer={localizer}
             events={events}
             startAccessor={
@@ -55,7 +55,8 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
             min={new Date(1972, 0, 1, 16, 0, 0)}
             max={new Date(1972, 0, 1, 23, 59, 59)}
             onSelectEvent={ (e: CalendarEvent) => router.push(constructOnSelectUrl(e))}
-        />}
+
+        /></div>}
         { (events && events.length === 0) && <EmptyListState list={events} message={"No events exist."}/>}
     </>
 
