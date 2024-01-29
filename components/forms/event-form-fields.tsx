@@ -400,7 +400,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                     />
                                 </div>
                                 <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
-                                    Customer pays ${variantIndexToCustomerPaysPriceText.get(i)}
+                                    {variantIndexToCustomerPaysPriceText.get(i)}
                                 </div>
                             </div>
                             <div className={"flex w-fit flex-nowrap"}>
