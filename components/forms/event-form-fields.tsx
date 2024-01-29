@@ -38,6 +38,7 @@ import UpdateProductThumbnail from "../update-product-thumbnail";
 import _ from "lodash";
 import {formatAmount} from "../../utils/price";
 import EditReminderMessage from "../edit-reminder-message";
+import {FaMinus, FaPlus} from "react-icons/fa";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -274,8 +275,15 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                     <CurrencyField />
 
-                    <div className={"flex flex-col gap-y-2"}>
-                        <button type={"button"} onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}>{showAdvancedOptions ? 'Hide' : 'Show'} Advanced Options</button>
+                    <div className={"flex flex-col gap-y-2 bg-gray-100 rounded"}>
+                        <button type={"button"} onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}>{showAdvancedOptions ?
+                            <div className={"flex gap-x-2 place-content-center items-center p-2"}>
+                                <div><FaMinus /></div>
+                                <div>Hide Advanced Options</div>
+                        </div> : <div className={"flex gap-x-2 place-content-center items-center p-2"}>
+                                <div><FaPlus /></div>
+                                <div>Show Advanced Options</div>
+                        </div>}</button>
                         { showAdvancedOptions &&
                         <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}><div className="form-control">
                             <div className={"label"}><span className={"label-text"}>Make this event available on the web at (leave blank if selling immediately)</span></div>
@@ -322,7 +330,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
-                <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-md"}>
+                <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-xl"}>
                     <div className={"grid grid-cols-3 gap-x-2 grow text-2xl p-2 bg-accent text-center items-center justify-between"}>
                         <div></div>
                         <a id={`show-${i}`}><h2>Show {i + 1}</h2></a>
@@ -336,6 +344,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </a>
                     </div>
                     <div key={i} className={"p-6 flex flex-col gap-y-3"}>
+                        <div className={"flex flex-col md:flex-row gap-x-2"}>
                             <div className="form-control">
                                 <div className={"label"}><span className={"label-text"}>Showtime</span></div>
                                 <DatePicker selected={props.values.shows[i].startDateTimeDate} showTimeSelect autoComplete='off'
@@ -345,11 +354,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                             onChange={(date: any) => dateTimeChanged(date, props, i)}
                                           />
                             </div>
+                            <div className={"w-full"}><TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text" /></div>
 
-                            <TextInput label={`Subtitle (optional)`} name={`shows[${i}].title`} type="text"
-                                          />
+                        </div>
+
                         <div className={"flex gap-x-2 items-center w-full"}>
-                            <div className={"flex flex-col w-full"}>
+                            <div className={"flex flex-col md:flex-row w-full md:items-end"}>
                                 <TextInput onBlur={(e: any) => {
                                     props.handleBlur(e)
                                     updateCustomerPaysPrice(
@@ -360,7 +370,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                         show.variantId,
                                         e.target.value,
                                         account.id)
-                                } } label="Price" name={`shows[${i}].price`} type="text" />
+                                } } secondaryLabel={
+                                    <div>{show.variantId && <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-xs underline mb-2"}>Customize</Link>}</div>
+                                }label={"Price"} name={`shows[${i}].price`} type="text" />
+                                <div className={"flex flex-col"}>
+                                 <div className={"flex gap-x-2"}>
                                 <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
                                     <CheckboxInput onClick={(e: any) => {
                                         updateCustomerPaysPrice(
@@ -399,14 +413,12 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
 
                                     />
                                 </div>
-                                <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
-                                    {variantIndexToCustomerPaysPriceText.get(i)}
+                                 </div>
+                                    <div className={"text-xs mt-1 pb-1 gap-x-2 flex flex-row md:place-content-center"}>
+                                        {variantIndexToCustomerPaysPriceText.get(i)}
+                                    </div>
+
                                 </div>
-                            </div>
-                            <div className={"flex w-fit flex-nowrap"}>
-
-                                <div className={"mb-4"}>{show.variantId ? <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-sm underline mb-2"}>Customize</Link> : <div className={"text-xs"}>Save to see more options</div>}</div>
-
                             </div>
                         </div>
                         <div className="flex gap-x-2">
@@ -415,7 +427,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
                         {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
                             <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
-                            {show.variantId ? <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button> : <div className={"text-xs"}>Save to see more options</div>}
+                            {show.seatingChartId && <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button>}
                         </div>}
                         <div className={"flex gap-x-2 items-end"}>
                             <div>

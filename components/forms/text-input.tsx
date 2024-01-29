@@ -1,7 +1,7 @@
 import React from 'react';
 import {useField} from 'formik';
 
-export const TextInput = ({label, textarea, ...props}: any) => {
+export const TextInput = ({label, secondaryLabel, textarea, ...props}: any) => {
     const [field] = useField(props);
     return <>
         {!textarea && <label className="form-control">
@@ -14,6 +14,7 @@ export const TextInput = ({label, textarea, ...props}: any) => {
                 {...field}
                 {...props}
             />
+            {secondaryLabel}
         </div>
     </label>}
         {textarea && <label className="form-control">
