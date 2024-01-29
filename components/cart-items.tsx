@@ -93,7 +93,7 @@ export default function CartItems({deleteLineItem, updateQuantity}: CartItemsPro
                                         return qm;
                                     })
                                 }} defaultValue={item.quantity} type={"text"}
-                                       className="rounded-md border w-16 border-gray-300 text-base font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"/>
+                                       className="input input-bordered rounded-md border w-16 border-gray-300 text-base font-medium text-left"/>
                                 {updateItemLoadingIndicator === item.id ? <FaCircleNotch className={"fa-spin h-5 w-5"}/> : <a className={"pl-1 text-sm text-gray-700"} href={"#"} onClick={e => {e.preventDefault(); internalUpdateQuantity(item.id)}}>Update</a>}
                             </div>
                         </div>
