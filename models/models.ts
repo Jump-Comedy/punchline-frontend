@@ -119,6 +119,7 @@ export type ProductVariant = MedusaProductVariant & {
     startsAt: string
     lowInventoryWarningThreshold: number
     serviceFeeStrategy: ServiceFeeStrategy
+    taxStrategy: TaxStrategy
     customerPaysPrice: number
     reminderNotificationStrategy: ReminderNotificationStrategy
     reminderMessage: string
@@ -792,6 +793,11 @@ export type FavoriteProduct = Favorite & {
 }
 
 export enum ServiceFeeStrategy {
+    ABSORB = "absorb",
+    PASS_TO_CUSTOMER = "pass-to-customer"
+}
+
+export enum TaxStrategy {
     ABSORB = "absorb",
     PASS_TO_CUSTOMER = "pass-to-customer"
 }

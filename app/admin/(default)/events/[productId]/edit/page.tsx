@@ -68,6 +68,7 @@ export default function Page({params}: any) {
             lowInventoryMessage: product.lowInventoryMessage,
             shows: product.variants.map(v => { return {
                 serviceFeeStrategy: v.serviceFeeStrategy,
+                taxStrategy: v.taxStrategy,
                 customerPaysPrice: v.customerPaysPrice,
                 ticketsSoldCount: v.ticketsSoldCount,
                 price: (v.prices.find(p => !p.price_list) as any).amount/100, // first price without a price list

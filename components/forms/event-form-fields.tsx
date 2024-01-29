@@ -11,7 +11,13 @@ import {
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
-import {Participant, PlaceAddress, ReminderNotificationStrategy, ServiceFeeStrategy} from "../../models/models";
+import {
+    Participant,
+    PlaceAddress,
+    ReminderNotificationStrategy,
+    ServiceFeeStrategy,
+    TaxStrategy
+} from "../../models/models";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -49,6 +55,7 @@ export type Show = {
     lowInventoryWarningThreshold: number
     seatingChartId?: string
     serviceFeeStrategy?: string
+    taxStrategy?: string
     variantId: string
     participants: Participant[]
     headliners: Participant[]
@@ -100,6 +107,10 @@ export const multiplyAmountsBy100AndConvertNumbers = (values: EventValues): Even
     return newValues
 }
 
+function checkboxValueToBoolean(checkbox: any, trueValue: string): boolean {
+    const result = (checkbox.value === trueValue || (checkbox.value?.length && checkbox.value[0] === trueValue))
+    return !!result
+}
 
 export function EventFormFields({onSubmit, initialValues, submitButtonText}: EventFormFieldsProps) {
     const account = useAccount()
@@ -130,29 +141,22 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     }
 
     const updateCustomerPaysPrice = useCallback(async (
-                                                       checked: boolean,
+                                                       chargeTaxesOnPrice: boolean,
+                                                       absorbServiceFee: boolean,
+                                                       absorbTax: boolean,
                                                        index: number,
                                                        variantId: string,
                                                        price: number,
                                                        accountId: string) => {
 
-        let customerPaysPrice: number
-        price = Number(price)
-        if (!_.isNumber(price) || _.isNaN(price) || price <= 0) {
-            customerPaysPrice = 0
-        } else if (checked) {
-            customerPaysPrice = price * 100
-        } else {
-            try {
-                customerPaysPrice = await getCustomerPaysPrice({
-                    variantId,
-                    accountId,
-                    price: price * 100,
-                }).unwrap()
-            } catch(e: any) {
-                customerPaysPrice = price
-            }
-        }
+        const customerPaysPrice = await getCustomerPaysPrice({
+            chargeTaxesOnPrice,
+            variantId,
+            accountId,
+            absorbTax,
+            absorbServiceFee,
+            price: price * 100,
+        }).unwrap()
         setVariantIndexToCustomerPaysPriceText(map => {
             const newMap = structuredClone(map)
             newMap.set(index, getCustomerPaysPriceText(customerPaysPrice))
@@ -348,30 +352,55 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <div className={"flex flex-col w-full"}>
                                 <TextInput onBlur={(e: any) => {
                                     props.handleBlur(e)
-                                    const checkbox = props.getFieldProps(`shows[${i}].serviceFeeStrategy`)
-                                    const checked = checkbox.value === ServiceFeeStrategy.ABSORB ||
-                                        (checkbox.value?.length && checkbox.value[0] === ServiceFeeStrategy.ABSORB)
                                     updateCustomerPaysPrice(
-                                        checked,
+                                        props.values.isTaxable,
+                                        checkboxValueToBoolean(props.getFieldProps(`shows[${i}].serviceFeeStrategy`), ServiceFeeStrategy.ABSORB),
+                                        checkboxValueToBoolean(props.getFieldProps(`shows[${i}].taxStrategy`), TaxStrategy.ABSORB),
                                         i,
                                         show.variantId,
                                         e.target.value,
                                         account.id)
                                 } } label="Price" name={`shows[${i}].price`} type="text" />
                                 <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
-                                    <CheckboxInput onClick={(e: any) => updateCustomerPaysPrice(
+                                    <CheckboxInput onClick={(e: any) => {
+                                        updateCustomerPaysPrice(
+                                            props.values.isTaxable,
                                         e.target.checked,
-                                        i,
+                                        checkboxValueToBoolean(props.getFieldProps(`shows[${i}].taxStrategy`), TaxStrategy.ABSORB),
+                                            i,
                                         show.variantId,
                                         show.price,
                                         account.id)}
+                                    }
                                                    labelClassNames={"text-xs"}
                                                    name={`shows[${i}].serviceFeeStrategy`}
                                                    defaultChecked={props.values.shows[i].serviceFeeStrategy === ServiceFeeStrategy.ABSORB}
-                                                   value={ServiceFeeStrategy.ABSORB}
-                                                   label={`Absorb ${variantIndexToCustomerPaysPriceText.get(i)}`}
+                                                   value={TaxStrategy.ABSORB}
+                                                   label={`Absorb Fees`}
 
                                             />
+                                </div>
+                                <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
+                                    <CheckboxInput onClick={(e: any) => {
+                                        updateCustomerPaysPrice(
+                                            props.values.isTaxable,
+                                            checkboxValueToBoolean(props.getFieldProps(`shows[${i}].serviceFeeStrategy`), ServiceFeeStrategy.ABSORB),
+                                            e.target.checked,
+                                            i,
+                                            show.variantId,
+                                            show.price,
+                                            account.id)}
+                                    }
+                                                   labelClassNames={"text-xs"}
+                                                   name={`shows[${i}].taxStrategy`}
+                                                   defaultChecked={props.values.shows[i].taxStrategy === TaxStrategy.ABSORB}
+                                                   value={TaxStrategy.ABSORB}
+                                                   label={`Absorb Taxes`}
+
+                                    />
+                                </div>
+                                <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
+                                    Customer pays ${variantIndexToCustomerPaysPriceText.get(i)}
                                 </div>
                             </div>
                             <div className={"flex w-fit flex-nowrap"}>

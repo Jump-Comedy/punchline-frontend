@@ -1402,7 +1402,7 @@ export const apiSlice = createApi({
                 body: {thumbnail: payload.thumbnail}
             })
         }),
-        getCustomerPaysPrice: builder.mutation<number, {price: number, variantId: string, accountId: string}>({
+        getCustomerPaysPrice: builder.mutation<number, {chargeTaxesOnPrice: boolean, absorbServiceFee: boolean, absorbTax: boolean, price: number, variantId: string, accountId: string}>({
             query: (payload) => ({
                 url: `/admin/variants/customer-pays-price`,
                 method: 'POST',

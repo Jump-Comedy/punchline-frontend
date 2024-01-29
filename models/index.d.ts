@@ -4,7 +4,7 @@ import {
     SeatAllocation,
     SeatingChart,
     SeatPrice,
-    ServiceFeeStrategy,
+    ServiceFeeStrategy, TaxStrategy,
     VariantParticipant
 } from "./models";
 
@@ -29,6 +29,7 @@ export declare module '@medusajs/medusa/dist/models/product-variant' {
         ticketsSoldCount: number
         startsAtUtc: Date
         serviceFeeStrategy: ServiceFeeStrategy
+        taxStrategy: TaxStrategy
         customerPaysPrice: number
         reminderNotificationStrategy: ReminderNotificationStrategy
         reminderMessage: string
