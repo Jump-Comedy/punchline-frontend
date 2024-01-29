@@ -74,3 +74,9 @@ ul[role=navigation] li.selected {
 ul[role=navigation] li.selected a {
 
 }
+
+.rbc-month-row {
+  display: inline-table !important;
+  flex: 0 0 0 !important;
+  min-height: 50px !important;
+}
