@@ -21,11 +21,11 @@ function displayPrice(v: ProductVariant) {
     if (calculatedPrice === regularPrice) {
         console.log("if...")
         return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
-    } else if (calculatedPrice < regularPrice) {
+    } else if ((calculatedPrice !== null && regularPrice == null) || calculatedPrice < regularPrice) {
         console.log("else if...")
         // find which price list calculatedPrice belongs to and get its name
-        const priceWithPriceList = v.prices.find(p => p.price_list && calculatedPrice <= p.amount && p.currency_code === currency)
-        const priceWithoutPriceList = v.prices.find(p => !p.price_list && p.amount === regularPrice && p.currency_code === currency)
+        const priceWithPriceList = v.prices.find(p => p.price_list && p.currency_code === currency)
+        const priceWithoutPriceList = v.prices.find(p => !p.price_list && p.currency_code === currency)
         console.log("price with price list ", priceWithPriceList)
         console.log("price without price list ", priceWithoutPriceList)
         if (priceWithPriceList && priceWithoutPriceList) {
