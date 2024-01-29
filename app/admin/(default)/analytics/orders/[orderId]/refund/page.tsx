@@ -25,9 +25,11 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageNameNew title={`Issue Refund for Order #${order.display_id}`}/>
+        <div className={"flex flex-col gap-y-2"}>
         {order.items.map((item) => (
             <RefundItemForm key={item.id} item={item} order={order}/>
         ))}
+        </div>
     </>
 }
 

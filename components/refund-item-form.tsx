@@ -88,7 +88,6 @@ export default function RefundItemForm({item, order, returnItem}: {
             item_id: values.itemId,
         }]
         try {
-            setIssuingRefundIndicator(false)
             const claimItems = [{
                 quantity: values.refundQuantity,
                 item_id: values.itemId,
@@ -119,10 +118,10 @@ export default function RefundItemForm({item, order, returnItem}: {
             }
             dispatch(addSuccess("Refund successfully processed."))
         } catch (e: any) {
-            setIssuingRefundIndicator(false)
             dispatch(addError(e.data.error))
             window.scrollTo(0, 0)
         }
+        setIssuingRefundIndicator(false)
     }
 
     useEffect(() => {
@@ -199,8 +198,8 @@ export default function RefundItemForm({item, order, returnItem}: {
 
                             <div></div>
                             <div>
-                                {props.values.refundAmount !== 0 && <button type="submit"
-                                                                            className={`btn btn-primary ${issuingRefundIndicator ? 'btn-disabled' : ''}`}>
+                                {props.values.refundAmount !== 0 &&
+                                    <button type="submit" className={`btn btn-primary ${issuingRefundIndicator ? 'btn-disabled' : ''}`}>
                                     {issuingRefundIndicator ? 'Issuing Refund...' : `Refund ${formatAmount(order?.currency_code, props.values.refundAmount)}`}
                                 </button>}
                                 {props.values.refundAmount === 0 &&
