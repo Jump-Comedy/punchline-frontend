@@ -147,11 +147,11 @@ export default function ProductDetail({product}: {product: Product}) {
                                 <div className={"mt-4"}>
                                     <ProductQuantitySelector setSelectedQuantity={(quantity) => setSelectedQuantity(quantity)}/>
                                 </div>
-                                <div className="mt-10 h-10">
-                                    {(!loadingAddToCart && showAddToBag) && <>
+                                <div className="mt-10 h-14">
+                                    {(!loadingAddToCart && showAddToBag) && <div className={"flex flex-col items-center"}>
                                         <button onClick={() => addToCart('checkout')} disabled={loadingAddToCart} className="mb-3 btn btn-primary btn-block" type={"button"}>Add to Cart & Checkout</button>
                                         <button onClick={() => addToCart('')} disabled={loadingAddToCart} className="mb-3 link" type={"button"}>Add to Cart & Keep Shopping</button>
-                                    </>}
+                                    </div>}
                                     {loadingAddToCart && <div className={"flex items-center place-content-center"}><FaSpinner className={"fa-spin text-xl"}/></div> }
 
                                     {!showAddToBag && <button disabled={true} className="mb-5  btn ghost btn-block">Add to Cart</button>}
