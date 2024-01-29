@@ -1441,6 +1441,7 @@ export const apiSlice = createApi({
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
     useGetAllParticipantsQuery,
+    useLazyGetAllParticipantsQuery,
     useLazyGetSubscriptionActivitiesQuery,
     useSaveSubscriberMutation,
     useLazyGetSubscriberQuery,

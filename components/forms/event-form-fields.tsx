@@ -6,7 +6,7 @@ import {useCallback, useEffect, useState} from "react";
 import {
     useGetCustomerPaysPriceMutation,
     useInviteParticipantMutation,
-    useLazyGetParticipantsQuery
+    useLazyGetAllParticipantsQuery
 } from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored} from "../../utils/date";
@@ -117,7 +117,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const account = useAccount()
     const adminUser = useAdminUser()
     const {productCategories} = useProductCategories()
-    const [getParticipants] = useLazyGetParticipantsQuery()
+    const [getParticipants] = useLazyGetAllParticipantsQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
     const [participants, setParticipants] = useState<Participant[]>([])
     const [render, setRender] = useState(0)
