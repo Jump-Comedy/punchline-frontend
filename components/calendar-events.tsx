@@ -21,9 +21,12 @@ const EventDisplay = ({event}: {event: CalendarEvent}) => {
     </div>
 }
 const EventDisplayMonth = ({event}: {event: CalendarEvent}) => {
-    return <div className={"flex gap-x-1"}>
-        <Image className={"rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
-        <div className={"flex flex-col text-xs text-white"}><div>{event.startTime}</div><div>{event.title}</div></div>
+    return <div>
+        <Image className={"hidden md:block float-right p-0"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
+        <div className={"text-xs text-white whitespace-normal"}>
+            <div className={"font-bold"}>{event.startTime}</div>
+            <div>{event.title}</div>
+        </div>
     </div>
 }
 const localizer = dayjsLocalizer(dayjs)
