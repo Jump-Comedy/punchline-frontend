@@ -1,7 +1,7 @@
 import React from 'react';
 import {useField} from 'formik';
 
-export const SelectInput = ({ label, textarea, options, defaultDisplay, defaultDisplayValue, optionDisplayField, optionValueField, additionalClassNames, ...props }: any) => {
+export const SelectInput = ({ label, secondaryLabel, textarea, options, defaultDisplay, defaultDisplayValue, optionDisplayField, optionValueField, additionalClassNames, ...props }: any) => {
     const [field] = useField(props);
     return <>
         <label>
@@ -19,6 +19,7 @@ export const SelectInput = ({ label, textarea, options, defaultDisplay, defaultD
                     {!optionDisplayField && o}
                 </option>)}
             </select>
+            {secondaryLabel}
         </label>
     </>
 };

@@ -425,9 +425,13 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <TextInput label={`Sold ${props.values.shows[i].ticketsSoldCount ?? 0} of `} name={`shows[${i}].originalInventoryQuantity`} type="text" />
                             <TextInput label="Low stock alert at" name={`shows[${i}].lowInventoryWarningThreshold`} type="text" />
                         </div>
-                        {seatingCharts && seatingCharts.length !== 0 && <div className={"mb-3 flex gap-x-2 items-end"}>
-                            <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}/>
-                            {show.seatingChartId && <button type={"button"} className={"text-sm underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button>}
+                        {seatingCharts && seatingCharts.length !== 0 && <div className={"flex gap-x-2 items-end"}>
+                            <SelectInput defaultDisplay={"Select Seating Chart"} name={`shows[${i}].seatingChartId`} label={"Seating Chart (optional)"} options={seatingCharts} optionValueField={"id"} optionDisplayField={"name"}
+                            secondaryLabel={
+                                <div>{show.seatingChartId && <button type={"button"} className={"text-xs underline mb-2"} onClick={() => setVariantIdForSeatingChartManagement(show.variantId)}>Manage Seats</button>}</div>
+                            }
+
+                            />
                         </div>}
                         <div className={"flex gap-x-2 items-end"}>
                             <div>
@@ -435,18 +439,22 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                          label={"Send 48 Hour Reminder Email"}
                                          options={REMINDER_OPTIONS}
                                          optionValueField={"id"}
-                                         optionDisplayField={"name"} />
-                            </div>
-                            <div className={""}>
-                                {props.values.shows[i].reminderNotificationStrategy === ReminderNotificationStrategy.SEND_DEFAULT && <div>
-                                        <button type={"button"} className={"link text-sm"} onClick={() => setReminderMessageIndex(i)}>Customize Message</button>
-                                        <EditReminderMessage show={reminderMessageIndex === i}
-                                                            defaultValue={props.values.shows[i].reminderMessage}
-                                                             onSave={(message: string) => {
-                                                                 props.setFieldValue(`shows[${i}].reminderMessage`, message)
-                                                                 setReminderMessageIndex(-1)
-                                                             }} onCancel={() => setReminderMessageIndex(-1)}/>
-                                </div>}
+                                         optionDisplayField={"name"}
+                                         secondaryLabel={
+                                             <div>
+                                                 {props.values.shows[i].reminderNotificationStrategy === ReminderNotificationStrategy.SEND_DEFAULT && <div>
+                                                     <button type={"button"} className={"link text-xs"} onClick={() => setReminderMessageIndex(i)}>Customize</button>
+                                                     <EditReminderMessage show={reminderMessageIndex === i}
+                                                                          defaultValue={props.values.shows[i].reminderMessage}
+                                                                          onSave={(message: string) => {
+                                                                              props.setFieldValue(`shows[${i}].reminderMessage`, message)
+                                                                              setReminderMessageIndex(-1)
+                                                                          }} onCancel={() => setReminderMessageIndex(-1)}/>
+                                                 </div>}
+                                             </div>
+
+                                         }
+                            />
                             </div>
                         </div>
                         <div className={"form-control"}>
