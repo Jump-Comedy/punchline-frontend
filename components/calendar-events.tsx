@@ -20,6 +20,12 @@ const EventDisplay = ({event}: {event: CalendarEvent}) => {
         <div className={"text-sm text-color: white"}>{event.title}</div>
     </div>
 }
+const EventDisplayMonth = ({event}: {event: CalendarEvent}) => {
+    return <div className={"flex gap-x-1"}>
+        <Image className={"rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
+        <div className={"flex flex-col text-xs text-white"}><div>{event.startTime}</div><div>{event.title}</div></div>
+    </div>
+}
 const localizer = dayjsLocalizer(dayjs)
 function fromUtcToTimezoneDate(str: string, timezone: string): Date {
     // @ts-ignore
@@ -40,7 +46,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
             endAccessor={
                 (d: any) => fromUtcToTimezoneDate(d.end, d.timezone)
             }
-            components={ {event: EventDisplay}}
+            components={ {event: EventDisplay, month: {event: EventDisplayMonth}} }
             style={{ height: 500 }}
             timeslots={2}
             min={new Date(1972, 0, 1, 16, 0, 0)}
