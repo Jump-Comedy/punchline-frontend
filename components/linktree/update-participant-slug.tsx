@@ -22,7 +22,7 @@ export default function UpdateParticipantSlug({participant, onSuccess}: UpdatePr
         }
     }, "URL updated")
 
-    return <><Formik initialValues={ {slug: participant.slug} } onSubmit={onSave}>{props => <Form>
+    return <><Formik enableReinitialize={true} initialValues={ {slug: participant.slug} } onSubmit={onSave}>{props => <Form>
         {!editing && <div className={"flex join items-center"}>
             <div className={"join-item bg-gray-200 p-3"}>
                 {makeSlugUrl(participant.slug)}
