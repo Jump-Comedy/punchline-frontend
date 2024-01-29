@@ -359,8 +359,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         </div>
 
                         <div className={"flex gap-x-2 items-center w-full"}>
-                            <div className={"flex flex-col md:flex-row w-full md:items-end"}>
-                                <TextInput onBlur={(e: any) => {
+                            <div className={"flex flex-col md:flex-row w-full md:items-center"}>
+                                <div className={"w-56"}><TextInput onBlur={(e: any) => {
                                     props.handleBlur(e)
                                     updateCustomerPaysPrice(
                                         props.values.isTaxable,
@@ -372,7 +372,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                         account.id)
                                 } } secondaryLabel={
                                     <div>{show.variantId && <Link href={`/admin/events/${initialValues.id}/prices/${show.variantId}`} className={"text-xs underline mb-2"}>Customize</Link>}</div>
-                                }label={"Price"} name={`shows[${i}].price`} type="text" />
+                                }label={<div className={"flex gap-x-2 items-center"}>
+                                    <div>Price</div>
+                                    <div className={"text-xs"}>{variantIndexToCustomerPaysPriceText.get(i)}</div>
+
+                                </div>} name={`shows[${i}].price`} type="text" /></div>
                                 <div className={"flex flex-col"}>
                                  <div className={"flex gap-x-2"}>
                                 <div className={"text-xs mt-1 gap-x-2 flex flex-row"}>
@@ -414,10 +418,6 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                     />
                                 </div>
                                  </div>
-                                    <div className={"text-xs mt-1 pb-1 gap-x-2 flex flex-row md:place-content-center"}>
-                                        {variantIndexToCustomerPaysPriceText.get(i)}
-                                    </div>
-
                                 </div>
                             </div>
                         </div>
