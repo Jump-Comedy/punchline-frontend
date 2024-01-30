@@ -17,7 +17,7 @@ type CalendarEventsProps = {
 
 const EventDisplay = ({event}: {event: CalendarEvent}) => {
     return <div className={"flex gap-x-1"}>
-        <Image className={"rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
+        <Image className={"hidden md:block rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
         <div className={"text-sm text-color: white"}>{event.title}</div>
     </div>
 }
