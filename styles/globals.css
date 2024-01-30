@@ -74,7 +74,15 @@ ul[role=navigation] li.selected {
 ul[role=navigation] li.selected a {
 
 }
-
-.rbc-month-row {
-  min-height: 200px !important;
+@media (width <= 640px) {
+  .rbc-month-row {
+    min-height: 225px !important;
+  }
 }
+
+@media (width > 640px) {
+  .rbc-month-row {
+    min-height: 200px !important;
+  }
+}
+
