@@ -18,7 +18,7 @@ type CalendarEventsProps = {
 const EventDisplay = ({event}: {event: CalendarEvent}) => {
     return <div className={"flex gap-x-1 items-center"}>
         <Image className={"hidden md:block rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
-        <div className={"text-sm text-blue-800 font-bold hover:cursor-pointer"}>{event.title}</div>
+        <div className={"text-sm text-blue-800 font-bold hover:cursor-pointer underline"}>{event.title}</div>
     </div>
 }
 const EventDisplayMonth = ({event}: {event: CalendarEvent}) => {
@@ -53,8 +53,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
             components={ {event: EventDisplay, month: {event: EventDisplayMonth}} }
             style={{ height: 500 }}
             timeslots={2}
-            view={"agenda"}
-            //view={isMobile ? "agenda" : "month"}
+            view={isMobile ? "agenda" : "month"}
             min={new Date(1972, 0, 1, 16, 0, 0)}
             max={new Date(1972, 0, 1, 23, 59, 59)}
             onSelectEvent={ (e: CalendarEvent) => router.push(constructOnSelectUrl(e))}
