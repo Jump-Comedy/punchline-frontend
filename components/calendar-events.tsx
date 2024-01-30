@@ -8,6 +8,7 @@ import {useRouter} from "next/navigation";
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 import 'react-big-calendar/lib/css/react-big-calendar.css';
+import {isMobile} from 'react-device-detect';
 
 type CalendarEventsProps = {
     events: CalendarEvent[]
@@ -52,6 +53,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
             components={ {event: EventDisplay, month: {event: EventDisplayMonth}} }
             style={{ height: 500 }}
             timeslots={2}
+            view={isMobile ? "agenda" : "month"}
             min={new Date(1972, 0, 1, 16, 0, 0)}
             max={new Date(1972, 0, 1, 23, 59, 59)}
             onSelectEvent={ (e: CalendarEvent) => router.push(constructOnSelectUrl(e))}

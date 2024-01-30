@@ -60,6 +60,7 @@
     "react-color": "^2.19.3",
     "react-custom-roulette": "^1.4.1",
     "react-datepicker": "^4.11.0",
+    "react-device-detect": "^2.2.3",
     "react-dom": "^18.2.0",
     "react-editor-js": "^2.1.0",
     "react-email-editor": "^1.7.8",
