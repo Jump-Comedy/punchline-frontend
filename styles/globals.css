@@ -76,7 +76,7 @@ ul[role=navigation] li.selected a {
 }
 @media (width <= 640px) {
   .rbc-month-row {
-    min-height: 250px !important;
+    min-height: 400px !important;
   }
 }
 
