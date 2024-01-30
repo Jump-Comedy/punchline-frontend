@@ -18,7 +18,7 @@ type CalendarEventsProps = {
 const EventDisplay = ({event}: {event: CalendarEvent}) => {
     return <div className={"flex gap-x-1 items-center"}>
         <Image className={"hidden md:block rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
-        <div className={"text-sm text-blue-800 font-bold hover:cursor-pointer underline"}>{event.title}</div>
+        <div className={"text-sm text-blue-800 font-bold hover:cursor-pointer"}>{event.title}</div>
     </div>
 }
 const EventDisplayMonth = ({event}: {event: CalendarEvent}) => {
