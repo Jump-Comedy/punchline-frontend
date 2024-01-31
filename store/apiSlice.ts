@@ -136,7 +136,7 @@ export const apiSlice = createApi({
             })
         }),
         getAdminUsers: builder.query<User[], void>({
-            query: () => `/admin/users`,
+            query: () => `/admin/users?limit=200`,
             transformResponse: (response: { users: [] } ) => (response.users),
         }),
         getOrdersForLoggedInAdminUser: builder.query<PaginatedList<Order>, PaginationInput & {accountId: string}>({
