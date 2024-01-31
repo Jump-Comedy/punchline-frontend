@@ -21,6 +21,10 @@ export function DropdownMultipleCombobox (props: DropdownMultipleComboboxProps) 
     return (
         <CreatableSelect defaultValue={props.defaultValues}
                          isMulti={true}
+                         classNames={{
+                             control: (state) =>
+                                 "h-12"
+                         }}
                          getOptionLabel={getOptionLabel}
                          onCreateOption={props.onCreateOption}
                          onChange={props.onChange}
