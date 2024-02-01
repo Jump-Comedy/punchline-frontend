@@ -133,7 +133,7 @@ export default function Page({params}: any){
         }
     }
 
-    const throttledCheckInByTicketId = useCallback(_.throttle(checkInByTicketId, 2000, {leading: true, trailing: false}), [])
+    const throttledCheckInByTicketId = useCallback(_.throttle(checkInByTicketId, 1500, {leading: true, trailing: false}), [])
 
     const initializeScanner = () => {
         qrScanner = new QrScanner(
@@ -145,7 +145,7 @@ export default function Page({params}: any){
                 onDecodeError: (result: any) => {
                     // ignore this
                 },
-                maxScansPerSecond: 2, highlightScanRegion: true, highlightCodeOutline: true},
+                maxScansPerSecond: 4, highlightScanRegion: true, highlightCodeOutline: true},
         );
         qrScanner.start();
     }
