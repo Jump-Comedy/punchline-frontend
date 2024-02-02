@@ -234,7 +234,8 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     }, [initialValues.externalOrderUrl, initialValues.availableAt, initialValues.lowInventoryMessage])
 
     if (!adminUser || !account || !productCategories) return <div>Loading...</div>
-    return <><Formik initialValues={initialValues} onSubmit={submitHandler}>{props =>
+    return <>
+        <Formik enableReinitialize={true} initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
             <ToastContainer/>
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
@@ -285,7 +286,15 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 <div>Show Advanced Options</div>
                         </div>}</button>
                         { showAdvancedOptions &&
-                        <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}><div className="form-control">
+                        <div className={"bg-gray-100 rounded p-4 flex gap-y-2 flex-col"}>
+                            <div>
+                            <div className={"label"}><span className={"label-text"}>Event URL</span></div>
+                            {props.values.id && <div className={"flex join items-center"}>
+                                <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>https://jumpcomedy.com/e/</div>
+                                <div className={"w-full  join-item"}><TextInput additionalClassNames={"text-sm"} name={"handle"}/></div>
+                            </div>}
+                            </div>
+                            <div className="form-control">
                             <div className={"label"}><span className={"label-text"}>Make this event available on the web at (leave blank if selling immediately)</span></div>
                             <DatePicker selected={props.values.availableAt} showTimeSelect autoComplete='off'
                                         dateFormat={'MMM d, yyyy h:mm a'}
