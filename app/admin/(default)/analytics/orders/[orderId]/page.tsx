@@ -38,7 +38,7 @@ export default function Page({params}: any) {
         {isRefundable && <Link className={"btn btn-accent"} href={`/admin/analytics/orders/${order.id}/refund`}>Start Refund</Link>}
         <ResendTickets className={"btn btn-accent"} orderId={order.id}/>
         <DownloadTickets className={"btn btn-accent"} orderId={order.id}/>
-        <Link className={"btn btn-accent"} href={`/admin/analytics/orders/${order.id}/swap`}>Swap</Link>
+        <Link className={"btn btn-accent"} href={`/admin/analytics/orders/${order.id}/swap`}>Swap Tickets</Link>
         </div>
         <ViewOrder order={order}/>
 
