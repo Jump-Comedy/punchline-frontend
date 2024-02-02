@@ -39,7 +39,7 @@ const Autocomplete = (props: Props) => {
                     {items.map((item, index) => {
                         return (
                             <li
-                                key={index}
+                                key={item.title}
                                 tabIndex={index + 1}
                                 onClick={() => {
                                     onSelect(item);
