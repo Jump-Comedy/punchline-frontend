@@ -41,13 +41,12 @@ const Autocomplete = (props: Props) => {
                             <li
                                 key={item.title}
                                 tabIndex={index + 1}
-                                onClick={() => {
-                                    onSelect(item);
-                                    setOpen(false);
-                                }}
                                 className="w-full"
                             >
-                                <button>
+                                <button type={"button"} onClick={() => {
+                                    onSelect(item);
+                                    setOpen(false);
+                                }}>
                                     <div className={"flex flex-col"}>
                                         <div>{item.title}</div>
                                         <div className={"text-xs text-gray-500"}>{item.dates}</div>
