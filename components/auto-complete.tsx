@@ -31,32 +31,29 @@ const Autocomplete = (props: Props) => {
                 tabIndex={0}
             />
             {items.length !== 0 && <div className="dropdown-content bg-white border-solid border-l-2 border-r-2 border-b-2 border-t-0 jc-border-gray-600 rounded max-h-96 overflow-auto flex-col">
-                <ul
+                <div
                     className="menu menu-compact "
                     // use ref to calculate the width of parent
                     style={{ width: ref.current?.clientWidth }}
                 >
                     {items.map((item, index) => {
                         return (
-                            <li
+                            <button
                                 key={index}
                                 tabIndex={index + 1}
                                 onClick={() => {
+                                    console.log("clicked ", item)
                                     onSelect(item);
                                     setOpen(false);
                                 }}
-                                className="w-full"
+                                className="w-full flex flex-col hover:bg-gray-200 p-2"
                             >
-                                <button>
-                                    <div className={"flex flex-col"}>
                                         <div>{item.title}</div>
                                         <div className={"text-xs text-gray-500"}>{item.dates}</div>
-                                    </div>
-                                </button>
-                            </li>
+                            </button>
                         );
                     })}
-                </ul>
+                </div>
                 {/* add this part */}
             </div>}
         </div>
