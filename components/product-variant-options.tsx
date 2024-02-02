@@ -12,34 +12,24 @@ type ProductVariantOptionsProps = {
 }
 
 function displayPrice(v: ProductVariant) {
-    console.log("prices ", v.prices)
     const calculatedPrice = (v as any).calculated_price
     const regularPrice = (v as any).original_price
     const currency = v.prices[0].currency_code
-    console.log("calculated price ", calculatedPrice)
-    console.log("regularPrice price ", regularPrice)
     if (calculatedPrice === regularPrice) {
-        console.log("if...")
         return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
     } else if ((calculatedPrice !== null && regularPrice == null) || calculatedPrice < regularPrice) {
-        console.log("else if...")
         // find which price list calculatedPrice belongs to and get its name
         const priceWithPriceList = v.prices.find(p => p.price_list && p.currency_code === currency)
         const priceWithoutPriceList = v.prices.find(p => !p.price_list && p.currency_code === currency)
-        console.log("price with price list ", priceWithPriceList)
-        console.log("price without price list ", priceWithoutPriceList)
         if (priceWithPriceList && priceWithoutPriceList) {
-            console.log("2 if...")
             return <div>
                 <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>{priceWithPriceList.price_list?.name}</div>
                 <div className={"text-3xl"}>{formatMoneyAmount(priceWithPriceList)}
                 <div className={"line-through text-sm"}>{formatMoneyAmount(priceWithoutPriceList)}</div></div></div>
         } else if (priceWithoutPriceList) {
-            console.log("2 else...")
             return <div className={"text-3xl"}>{formatMoneyAmount(priceWithoutPriceList)}</div>
         }
     }
-    console.log("returning end")
     return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>
 }
 export default function ProductVariantOptions({product, setVariantId}: ProductVariantOptionsProps) {
