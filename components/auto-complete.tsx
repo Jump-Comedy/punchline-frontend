@@ -40,17 +40,15 @@ const Autocomplete = (props: Props) => {
                         return (
                             <li
                                 key={item.title}
-                                className="w-full"
                             >
-                                <button type={"button"} className={"w-full"} onClick={() => {
+                                <a href="#" className={"flex flex-col w-full cursor:pointer"} onClick={(e: any) => {
+                                    e.preventDefault()
                                     onSelect(item);
                                     setOpen(false);
                                 }}>
-                                    <div className={"flex flex-col w-full"}>
-                                        <div>{item.title}</div>
-                                        <div className={"text-xs text-gray-500"}>{item.dates}</div>
-                                    </div>
-                                </button>
+                                    <div>{item.title}</div>
+                                    <div className={"text-xs text-gray-500"}>{item.dates}</div>
+                                </a>
                             </li>
                         );
                     })}
