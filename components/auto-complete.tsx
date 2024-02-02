@@ -12,10 +12,16 @@ type Props = {
 //we are using dropdown, input and menu component from daisyui
 const Autocomplete = (props: Props) => {
     const { items, onChange, onSelect } = props;
+    const ref = useRef<HTMLDivElement>(null);
+    const [open, setOpen] = useState(false);
     return (
         <div
             // use classnames here to easily toggle dropdown open
-            className={"dropdown w-full z-10"}
+            className={classNames({
+                "dropdown w-full z-10": true,
+                "dropdown-open": open,
+            })}
+            ref={ref}
         >
             <input
                 type="text"
@@ -28,16 +34,20 @@ const Autocomplete = (props: Props) => {
                 <ul
                     tabIndex={0}
                     className="menu menu-compact "
+                    // use ref to calculate the width of parent
+                    style={{ width: ref.current?.clientWidth }}
                 >
                     {items.map((item, index) => {
                         return (
                             <li
                                 key={index}
+                                tabIndex={index + 1}
                                 className="w-full"
                             >
                                 <a onClick={(e: any) => {
                                     e.preventDefault()
                                     onSelect(item);
+                                //    setOpen(false);
                                 }} href={"#"}>
                                     <div className={"flex flex-col"}>
                                         <div>{item.title}</div>
