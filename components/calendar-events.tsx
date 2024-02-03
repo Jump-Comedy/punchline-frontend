@@ -58,7 +58,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
                                 <Link className={"text-blue-700 text-sm font-bold"} href={`/e/${p.handle}`}>{p.title}</Link>
                             </div>
                             <div className={"text-xs text-gray-500"}>
-                                {p.startsAt}
+                                {p.startTime}
                             </div>
                         </div>
                     </div>
