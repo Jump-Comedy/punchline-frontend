@@ -100,4 +100,5 @@ ul[role=navigation] li.selected a {
 
 .rbc-calendar {
   min-height: 1000px !important;
+  overflow: visible;
 }

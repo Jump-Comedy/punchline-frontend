@@ -57,7 +57,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
     const router = useRouter()
 
     return <>
-        {events && events.length !== 0 && <div style={ {minHeight: 1000} }><Calendar
+        {events && events.length !== 0 && <div className={"overflow-visible"} style={ {minHeight: 1000} }><Calendar
             localizer={localizer}
             events={events}
             startAccessor={
