@@ -31,13 +31,10 @@ export function EventList({productsByRegion, showPast = false, id, name, eventDi
         {showEventDisplayOptions && <div className={"flex w-full place-content-center my-4"}>
             <div className="join join-vertical lg:join-horizontal">
                 <button type="button" onClick={() => setDisplayMode(EventDisplayMode.LIST)}
-                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.LIST ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View Images</button>
+                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.LIST ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View List</button>
                 <button type="button"
                         onClick={() => setDisplayMode(EventDisplayMode.CALENDAR)}
-                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.CALENDAR ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>
-                    <span className={"hidden md:block"}>View Calendar</span>
-                    <span className={"md:hidden"}>View List</span>
-                </button>
+                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.CALENDAR ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View Calendar</button>
             </div>
         </div>}
         {id === 'home-page-event-list' && <div className={"mb-4"}><SearchBox indexes={["products"]}/></div>}
