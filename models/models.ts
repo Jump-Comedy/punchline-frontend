@@ -768,7 +768,6 @@ export type CalendarEvent = {
     handle: string
     timezone: string
     thumbnail: string
-    startsAt: string
 }
 
 export type ParticipantContentBlock = {
