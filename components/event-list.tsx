@@ -14,6 +14,7 @@ import {consolidatedShowtimes, firstVariant} from "../utils/event-display-helper
 import SearchBox from "./search-box";
 import CalendarEvents from "./calendar-events";
 import {convertProductsToCalendarEvents} from "../utils/convert-products-to-calendar-events";
+import {isMobile} from 'react-device-detect';
 
 type EventListProps = {
     productsByRegion: ProductsByRegion[]
@@ -31,14 +32,14 @@ export function EventList({productsByRegion, showPast = false, id, name, eventDi
         {showEventDisplayOptions && <div className={"flex w-full place-content-center my-4"}>
             <div className="join join-vertical lg:join-horizontal">
                 <button type="button" onClick={() => setDisplayMode(EventDisplayMode.LIST)}
-                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.LIST ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View List</button>
+                        className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.LIST ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View Images</button>
                 <button type="button"
                         onClick={() => setDisplayMode(EventDisplayMode.CALENDAR)}
                         className={`btn btn-sm hover:bg-black ${displayMode === EventDisplayMode.CALENDAR ? 'bg-jump' : 'bg-gray-400'} text-white join-item`}>View Calendar</button>
             </div>
         </div>}
         {id === 'home-page-event-list' && <div className={"mb-4"}><SearchBox indexes={["products"]}/></div>}
-        {displayMode === EventDisplayMode.CALENDAR && <CalendarEvents events={convertProductsToCalendarEvents(products)} constructOnSelectUrl={(e) => `/e/${e.handle}`}/>}
+        {displayMode === EventDisplayMode.CALENDAR && <CalendarEvents events={convertProductsToCalendarEvents(products, isMobile)} constructOnSelectUrl={(e) => `/e/${e.handle}`}/>}
         {displayMode === EventDisplayMode.LIST && <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
         {products.length !== 0 && products.map((product, index) => (
             <React.Fragment key={product.id}>{ (showPast ? product.inactiveVariants.length !== 0 : product.activeVariants.length !== 0) && <div

@@ -5,10 +5,12 @@ import * as React from "react";
 import Image from "next/image";
 import dayjs from "dayjs";
 import {useRouter} from "next/navigation";
-dayjs.extend(require('dayjs/plugin/utc'))
-dayjs.extend(require('dayjs/plugin/timezone'))
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import {isMobile} from 'react-device-detect';
+import {toShowtime} from "../utils/date";
+
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/timezone'))
 
 type CalendarEventsProps = {
     events: CalendarEvent[]
@@ -19,6 +21,20 @@ const EventDisplay = ({event}: {event: CalendarEvent}) => {
     return <div className={"flex gap-x-1 items-center"}>
         <Image className={"hidden md:block rounded"} src={event.thumbnail} alt={event.title} width={30} height={30}/>
         <div className={"text-sm text-blue-800 font-bold hover:cursor-pointer"}>{event.title}</div>
+    </div>
+}
+
+const EventDisplayAgenda = ({event}: {event: CalendarEvent}) => {
+    return <div className={"flex gap-x-2 items-center"}>
+        <Image className={"rounded"} src={event.thumbnail} alt={event.title} width={50} height={50}/>
+        <div className={"flex flex-col gap-x-1"}>
+            <div className={"text-md text-blue-800 font-bold hover:cursor-pointer"}>
+                {event.title}
+            </div>
+            <div className={"text-md text-gray-500"}>
+                {toShowtime(event.startsAt)}
+            </div>
+        </div>
     </div>
 }
 const EventDisplayMonth = ({event}: {event: CalendarEvent}) => {
@@ -50,7 +66,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
             endAccessor={
                 (d: any) => fromUtcToTimezoneDate(d.end, d.timezone)
             }
-            components={ {event: EventDisplay, month: {event: EventDisplayMonth}} }
+            components={ {event: EventDisplay, month: {event: EventDisplayMonth}, agenda: {event: EventDisplayAgenda} } }
             style={{ height: 500 }}
             timeslots={2}
             defaultView={isMobile ? "agenda" : "month"}
@@ -60,6 +76,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
 
         /></div>}
         { (events && events.length === 0) && <EmptyListState list={events} message={"No events exist."}/>}
+
     </>
 
 }

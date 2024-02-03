@@ -86,3 +86,14 @@ ul[role=navigation] li.selected a {
   }
 }
 
+.rbc-agenda-time-cell {
+  display: none
+}
+
+.rbc-agenda-date-cell {
+  display: none;
+}
+
+.rbc-agenda-table > .rbc-header {
+  display: none
+}
