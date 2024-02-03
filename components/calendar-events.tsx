@@ -5,10 +5,12 @@ import * as React from "react";
 import Image from "next/image";
 import dayjs from "dayjs";
 import {useRouter} from "next/navigation";
-dayjs.extend(require('dayjs/plugin/utc'))
-dayjs.extend(require('dayjs/plugin/timezone'))
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import {isMobile} from 'react-device-detect';
+import Link from "next/link";
+
+dayjs.extend(require('dayjs/plugin/utc'))
+dayjs.extend(require('dayjs/plugin/timezone'))
 
 type CalendarEventsProps = {
     events: CalendarEvent[]
@@ -41,7 +43,31 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
     const router = useRouter()
 
     return <>
-        {events && events.length !== 0 && <div style={ {minHeight: 1000} }><Calendar
+
+        <div className={"md:hidden"}>
+            {events && events.map(p => <React.Fragment key={p.handle}>
+                <div className={"flex flex-col"}>
+                    <div className={"flex"}>
+                        <div className="avatar indicator">
+                            <div className="w-24 rounded">
+                                {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={100} height={100}/>}
+                            </div>
+                        </div>
+                        <div className={"flex flex-col p-2 gap-2"}>
+                            <div>
+                                <Link className={"text-blue-700 text-sm font-bold"} href={`/e/${p.handle}`}>{p.title}</Link>
+                            </div>
+                            <div className={"text-xs text-gray-500"}>
+                                {p.startTime}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className={"divider my-0.5"}/>
+            </React.Fragment>)}
+        </div>
+
+        <div className={"hidden md:block"}>{events && events.length !== 0 && <div style={ {minHeight: 1000} }><Calendar
             localizer={localizer}
             events={events}
             startAccessor={
@@ -60,6 +86,7 @@ export default function CalendarEvents({events, constructOnSelectUrl}: CalendarE
 
         /></div>}
         { (events && events.length === 0) && <EmptyListState list={events} message={"No events exist."}/>}
+        </div>
     </>
 
 }
