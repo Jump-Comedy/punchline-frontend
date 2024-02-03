@@ -94,6 +94,6 @@ ul[role=navigation] li.selected a {
   display: none;
 }
 
-.rbc-agenda-table > .rbc-header {
+.rbc-agenda-table  .rbc-header {
   display: none
 }
