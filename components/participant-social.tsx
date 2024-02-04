@@ -23,7 +23,7 @@ export function ParticipantSocial({participant, largeIcons, hideCta}: Participan
                     {participant.tiktokProfile && <div className={`${largeIcons ? 'text-2xl' : ''}`}><Link target="_blank" href={`https://tiktok.com/@${participant.tiktokProfile}`}><FaTiktok/></Link></div>}
                     {participant.websiteUrl && <div className={`${largeIcons ? 'text-2xl' : ''}`}><Link target="_blank" href={`${participant.websiteUrl}`}><FaLink/></Link></div>}
                 </>}
-                {participant.contentBlocks.length &&
+                {participant.contentBlocks.length !== 0 &&
                     participant.contentBlocks.filter(b => b.contentBlock.displayFormat === ContentBlockDisplayFormat.HIGHLIGHT)
                         .map(b => <React.Fragment key={b.id}>
                     {b.contentBlock?.thumbnail && <Link target="_blank" href={b.contentBlock.url}><Image width={30} height={30} src={b.contentBlock.thumbnail} alt={b.contentBlock.title}/></Link>}
