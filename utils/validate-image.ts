@@ -12,7 +12,7 @@ export const validateImage = async (dispatch: AppDispatch, medusa: Medusa, value
     if (!(typeof values.thumbnail === 'string') && values.thumbnail !== null) {
         const imageDimensions = await imageWidthAndHeight(values.thumbnail)
         if (imageDimensions.width !== imageDimensions.height || (imageDimensions.width < 400)) {
-            dispatch(addError("Image must be square and at least 400x400"))
+            dispatch(addError(`Image must be square and at least 400x400 - you uploaded ${imageDimensions.width}x${imageDimensions.height}`))
             scrollToTop()
             return false
         }
