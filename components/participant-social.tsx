@@ -10,7 +10,7 @@ type ParticipantSocialProps = {
     hideCta?: boolean
 }
 export function ParticipantSocial({participant, largeIcons, hideCta}: ParticipantSocialProps) {
-    return <>{(participant.instagramProfile || participant.twitterProfile || participant.tiktokProfile || participant.websiteUrl || participant.contentBlocks.length) &&
+    return <>{(participant.instagramProfile || participant.twitterProfile || participant.tiktokProfile || participant.websiteUrl || participant.contentBlocks.length !== 0) &&
         <div className={"flex gap-x-3 mb-4 items-center"}>
             {!hideCta  && <div className={`font-bold ${largeIcons ? 'text-2xl' : ''}`}>
                 Follow
