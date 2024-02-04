@@ -241,8 +241,8 @@ export default function Page({params}: any){
 
         <div className={`modal ${ (variant || scanAllVariants) ? '' : 'modal-open'}`}>
             <div className="modal-box w-full h-fit">
-                <h3 className="font-bold text-lg text-center uppercase mb-2">Select a Show</h3>
-                <p className="text-sm text-gray-600 text-center">{product.title}</p>
+                <h3 className="font-bold text-lg text-center uppercase">Select a Show</h3>
+                <p className="text-sm text-gray-600 text-center mb-2">{product.title}</p>
                 <div className={"flex flex-col gap-y-4"}>
                 {_.sortBy(product.variants.filter(v => isUtcShowtimeInFuture(v.startsAtUtc)), v => v.startsAtUtc).map(v =>
 
