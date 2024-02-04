@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {Product, ProductVariant} from "../models/models";
 import * as React from "react";
-import {getCondensedShowtimes} from "./variant-info";
+import {consolidatedShowtimes, getCondensedShowtimes} from "./variant-info";
 import Favorite from "./favorite";
 
 type MiniAdminProductViewProps = {
@@ -33,7 +33,7 @@ export default function MiniAdminProductView({showScanOptionOnly, product, child
                     <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/scan`}>{product.title}</Link>
                 </div>
                 <div className={"text-xs text-gray-500"}>
-                    {getCondensedShowtimes(product)}
+                    {consolidatedShowtimes(product, {hidePast: true}).join(", ")}
                 </div>
             </div>}
             {!showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
