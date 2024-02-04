@@ -243,7 +243,7 @@ export default function Page({params}: any){
             <ul className="modal-box w-full h-full">
                 <h3 className="font-bold text-lg text-center uppercase mb-2">Select a Show</h3>
                 <p className="mt-1 text-sm text-gray-600 line-clamp-2 mb-16 text-center">{product.title}</p>
-                <ul role="list" className="-my-5 divide-y divide-gray-200">{product.variants.filter(v => isUtcShowtimeInFuture(v.startsAtUtc)).map(v =>
+                <ul role="list" className="-my-5 divide-y divide-gray-200">{_.sortBy(product.variants.filter(v => isUtcShowtimeInFuture(v.startsAtUtc)), v => v.startsAtUtc).map(v =>
 
                     <li key={v.id} className="py-5">
                         <div className="relative focus-within:ring-2 focus-within:ring-indigo-500 bg-gray-200  p-8">
