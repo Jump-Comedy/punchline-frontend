@@ -240,36 +240,28 @@ export default function Page({params}: any){
 
 
         <div className={`modal ${ (variant || scanAllVariants) ? '' : 'modal-open'}`}>
-            <ul className="modal-box w-full h-full">
+            <div className="modal-box w-full h-fit">
                 <h3 className="font-bold text-lg text-center uppercase mb-2">Select a Show</h3>
-                <p className="mt-1 text-sm text-gray-600 line-clamp-2 mb-16 text-center">{product.title}</p>
-                <ul role="list" className="-my-5 divide-y divide-gray-200">{_.sortBy(product.variants.filter(v => isUtcShowtimeInFuture(v.startsAtUtc)), v => v.startsAtUtc).map(v =>
+                <p className="text-sm text-gray-600 text-center">{product.title}</p>
+                <div className={"flex flex-col gap-y-4"}>
+                {_.sortBy(product.variants.filter(v => isUtcShowtimeInFuture(v.startsAtUtc)), v => v.startsAtUtc).map(v =>
 
-                    <li key={v.id} className="py-5">
-                        <div className="relative focus-within:ring-2 focus-within:ring-indigo-500 bg-gray-200  p-8">
-                            <h3 className="text-2xl font-semibold text-gray-800 my-4">
-                                <Link href="#" className="hover:underline focus:outline-none" onClick={(e: any) => {e.preventDefault(); loadVariant(v.id)}}>
-                                    <span className="absolute inset-0" aria-hidden="true" />
+                    <div key={v.id}>
+                                <button className="font-bold text-blue-600" onClick={(e: any) => {e.preventDefault(); loadVariant(v.id)}}>
                                     {getVariantShowtimeOnly(v)}
-                                </Link>
-                            </h3>
-                            {v.title && <p className="mt-1 text-sm text-gray-600 line-clamp-2">{v.title}</p>}
-                        </div>
-                    </li>
+                                </button>
+                            {v.title && <p className="text-xs text-gray-600 line-clamp-2">{v.title}</p>}
+                    </div>
                 )}
                     {product.variants.length > 1 &&
-                        <li key={"scan-all"} className="py-5">
-                            <div className="relative focus-within:ring-2 focus-within:ring-indigo-500 bg-gray-200  p-8">
-                                <h3 className="text-2xl font-semibold text-gray-800 my-4">
-                                    <Link href="#" className="hover:underline focus:outline-none" onClick={(e: any) => {e.preventDefault(); setScanAllVariants(true)}}>
-                                        <span className="absolute inset-0" aria-hidden="true" />
+                        <div key={"scan-all"}>
+                                    <button className="font-bold text-blue-600" onClick={(e: any) => {e.preventDefault(); setScanAllVariants(true)}}>
                                         Scan All
-                                    </Link>
-                                </h3>
-                            </div>
-                        </li>}
-                    </ul>
-            </ul>
+                                    </button>
+                        </div>}
+                </div>
+
+            </div>
         </div>
             </>
 }
