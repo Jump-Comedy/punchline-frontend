@@ -45,7 +45,7 @@ export default function Page() {
             orderCount: 0,
             isTaxable: account.chargeTaxesByDefault,
             paymentStrategy: account.paymentStrategy ? account.paymentStrategy : 'instant-payments',
-            eligibleForContestGiveaway: false
+            eligibleForContestGiveaway: true
         })
     }, [account])
 

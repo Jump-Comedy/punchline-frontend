@@ -311,7 +311,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <CheckboxInput defaultChecked={props.values.isTaxable} label={"Is Taxable?"} name={`isTaxable`} />
 
 
-                            {account?.tradableBitsAccountId && <div className={"w-64"}><SelectInput defaultValue={true} label="Allow scratch-and-win promo codes"
+                            {account?.tradableBitsAccountId && <div className={"w-64"}><SelectInput label="Allow scratch-and-win promo codes"
                                                                                                     name="eligibleForContestGiveaway"
                                                                                                     optionDisplayField={"name"}
                                                                                                     optionValueField="id"
