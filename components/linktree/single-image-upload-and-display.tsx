@@ -18,18 +18,20 @@ type SingleImageUploadAndDisplayProps = {
     updateImageText?: string
     validateSquare?: boolean
     onValidationFailed?: (e: Error) => void
+    name?: string
 }
-export default function SingleImageUploadAndDisplay({instructions, layout, onValidationFailed, validateSquare, addImageText, updateImageText, onSuccessfulUpload, formProps, display}: SingleImageUploadAndDisplayProps) {
+export default function SingleImageUploadAndDisplay({name, instructions, layout, onValidationFailed, validateSquare, addImageText, updateImageText, onSuccessfulUpload, formProps, display}: SingleImageUploadAndDisplayProps) {
     const {medusa} = useMedusa()
     const [uploading, setUploading] = useState(false)
+    const [fieldName, setFieldName] = useState(name ? name : "thumbnail")
     return <div>{uploading ? <div className={"flex items-center justify-center h-24"}><FaSpinner className={"fa-spin h-16 w-16"}/></div> :
         <div className={`flex ${ (!layout || layout === 'horizontal') ? 'flex-row gap-x-4' : 'flex-col gap-y-4' } items-center pt-6`}>
-            <div>{(formProps.values.thumbnail && ((typeof formProps.values.thumbnail) === 'string')) ?
+            <div>{(formProps.values[fieldName] && ((typeof formProps.values[fieldName]) === 'string')) ?
             <>
-                { (!display || display === "rectangle") &&  <Image src={formProps.values.thumbnail} alt={"Image URL"} width={300} height={300}/>}
+                { (!display || display === "rectangle") &&  <Image src={formProps.values[fieldName]} alt={"Image URL"} width={300} height={300}/>}
                 { (display === "circle") && <div className="avatar">
                         <div className="w-16 rounded-full">
-                            <Image src={formProps.values.thumbnail} className={""} alt={"Image URL"} width={300} height={300}/>
+                            <Image src={formProps.values[fieldName]} className={""} alt={"Image URL"} width={300} height={300}/>
                         </div>
                 </div>}
             </>
@@ -40,9 +42,9 @@ export default function SingleImageUploadAndDisplay({instructions, layout, onVal
             <label className={"hover:cursor-pointer flex flex-col gap-y-2 items-center"}>
                 <div className={"flex gap-x-2 bg-gray-300 rounded p-2 items-center"}>
                 <div><FaUpload className={"text-2xl"} /></div>
-                <div>{formProps.values.thumbnail ? (updateImageText ? updateImageText : 'Change Image') : (addImageText ? addImageText : '')}</div>
+                <div>{formProps.values[fieldName] ? (updateImageText ? updateImageText : 'Change Image') : (addImageText ? addImageText : '')}</div>
 
-            <FileInput name="thumbnail"
+            <FileInput name={fieldName}
                        validateSquare={validateSquare}
                        onValidationFailed={(e: any) => {
                            if (onValidationFailed) {
@@ -55,7 +57,7 @@ export default function SingleImageUploadAndDisplay({instructions, layout, onVal
                            try {
                                setUploading(true)
                                const thumbnail = await uploadImage(medusa, {thumbnail: file})
-                               formProps.setFieldValue("thumbnail", thumbnail)
+                               formProps.setFieldValue(fieldName, thumbnail)
                                if (onSuccessfulUpload && thumbnail) {
                                    setTimeout(async () => await onSuccessfulUpload(thumbnail as string), 300)
                                }

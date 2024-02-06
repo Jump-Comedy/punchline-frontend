@@ -1,12 +1,10 @@
 "use client";
 import {PageName} from "../../../../../components/page-name";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
-import {FileInput} from "../../../../../components/forms/file-input";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {TextInput} from "../../../../../components/forms/text-input";
 import {Form, Formik} from "formik";
-import Image from "next/image";
 import {useUpdateBrandSettingsMutation} from "../../../../../store/apiSlice";
 import {uploadImage} from "../../../../../utils/validate-image";
 import {useMedusa} from "../../../../../hooks/medusa";
@@ -15,6 +13,7 @@ import {selectAccount, setAccount} from "../../../../../store/account-slice";
 import {useAppDispatch} from "../../../../../store/store";
 import ColorPicker from "../../../../../components/forms/color-picker";
 import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+import SingleImageUploadAndDisplay from "../../../../../components/linktree/single-image-upload-and-display";
 
 export type BrandSettings = {
     id: string
@@ -59,15 +58,7 @@ export default function Page() {
         <Formik initialValues={ initialValues } onSubmit={ submit }>{props =>
             <Form>
                 <div className={"flex flex-col gap-y-6 max-w-md"}>
-                    <div className="card card-compact w-96 bg-base-100 shadow-xl">
-                        {initialValues.logoImage && <figure><Image width={300} height={150} src={initialValues.logoImage} alt="Test" /></figure>}
-                        <div className="card-body">
-                            <div className="card-actions justify-center">
-                                <FileInput label="Logo" name="logoImage"
-                                           className="file-input file-input-bordered w-full max-w-xs"/>
-                            </div>
-                        </div>
-                    </div>
+                    <SingleImageUploadAndDisplay name={"logoImage"} formProps={props} />
                     <TextInput label={"Default email that customer can reply to (you can change this for each email)"} name={"replyToEmail"}/>
                     <TextInput label={"Default sender name that shows up in Customer Inbox (you can change this for each email)"} name={"fromEmailName"}/>
                     <ColorPicker name={"brandColor1"} label={"Brand Color 1"} />
