@@ -16,7 +16,7 @@ export default function ColorPicker({label, ...props}: any) {
             formik.setFieldValue(props.name, "#ffffff")
         }
     }, [initialized, formik, props])
-    if (!formik) return <div>Loading...</div>
+    if (!formik || (formik.values as any)[props.name]) return <div>Loading...</div>
     return <>{label && <label className="block text-sm font-medium leading-6 text-gray-900">{label}
     </label>}
         <SketchPicker color={(formik.values as any)[props.name]}  onChange={(color => {
