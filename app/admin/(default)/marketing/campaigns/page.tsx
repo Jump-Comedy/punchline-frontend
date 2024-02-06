@@ -1,7 +1,7 @@
 "use client"
 import TableWrapper from "../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../components/tables/table-column";
-import {useLazyGetCampaignsQuery} from "../../../../../store/apiSlice";
+import {useDeleteCampaignMutation, useLazyGetCampaignsQuery} from "../../../../../store/apiSlice";
 import {formatDate, MONTH_DAY_TIME_FORMAT} from "../../../../../utils/date";
 import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
 import EmptyListState from "../../../../../components/empty-list-state";
@@ -16,6 +16,8 @@ import {useSelector} from "react-redux";
 import {selectAccount} from "../../../../../store/account-slice";
 import {PageNameNew} from "../../../../../components/page-name-new";
 import Image from "next/image";
+import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+import ConfirmPromptButton from "../../../../../components/confirm-prompt-button";
 
 const defaultThumbnail = 'https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
 
@@ -60,8 +62,10 @@ const statusInfo = (c: Campaign) => <>
 export default function Page() {
     const account = useSelector(selectAccount)
     const [getCampaigns] = useLazyGetCampaignsQuery()
+    const [deleteCampaign] = useDeleteCampaignMutation()
     const [status, setStatus] = useState<CampaignStatus>()
     const [campaigns, setCampaigns] = useState<Campaign[]>()
+    const [render, setRender] = useState(0)
 
 
     const loadItems = useCallback(async (input: PaginationInput) => {
@@ -70,7 +74,12 @@ export default function Page() {
         setCampaigns(campaigns.items)
         initialize(campaigns.count)
 
-    }, [getCampaigns, account, status])
+    }, [getCampaigns, account, status, render])
+
+    const deleteCampaignHandler = useToastErrorHandler(async (id: string) => {
+        await deleteCampaign(id).unwrap()
+        setRender(r => r + 1)
+    }, "Successfully deleted")
 
     useEffect(() => {
         if (!account) return
@@ -101,6 +110,7 @@ export default function Page() {
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Stats</TableColumn>
+                    {status !== CampaignStatus.SENT && <TableColumn heading={true}>Delete</TableColumn>}
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -119,6 +129,10 @@ export default function Page() {
                         <TableColumn>
                             {statsInfo(c)}
                         </TableColumn>
+                        {status !== CampaignStatus.SENT && <TableColumn>
+                            <ConfirmPromptButton classNames={"btn btn-warning btn-xs"} buttonLabel={"Delete"}
+                                                 onConfirm={async () => await deleteCampaignHandler(c.id)}/>
+                        </TableColumn>}
                 </tr> )}
             </tbody>
             </TableWrapper></div>

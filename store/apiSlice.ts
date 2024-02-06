@@ -688,6 +688,12 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
+        deleteCampaign: builder.mutation<void, string>({
+            query: (campaignId) => ({
+                url: `/admin/campaigns/${campaignId}`,
+                method: 'DELETE',
+            })
+        }),
         updateCampaignEmailContent: builder.mutation<Campaign, {id: string, body: string, editorContent: string}>({
             query: (payload) => ({
                 url: `/admin/campaigns/${payload.id}/email-content`,
@@ -1440,6 +1446,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDeleteCampaignMutation,
     useGetAllParticipantsQuery,
     useLazyGetAllParticipantsQuery,
     useLazyGetSubscriptionActivitiesQuery,
