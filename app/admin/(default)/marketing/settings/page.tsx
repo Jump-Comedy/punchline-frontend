@@ -61,8 +61,8 @@ export default function Page() {
                     <SingleImageUploadAndDisplay name={"logoImage"} formProps={props} />
                     <TextInput label={"Default email that customer can reply to (you can change this for each email)"} name={"replyToEmail"}/>
                     <TextInput label={"Default sender name that shows up in Customer Inbox (you can change this for each email)"} name={"fromEmailName"}/>
-                    <ColorPicker name={"brandColor1"} label={"Brand Color 1"} />
-                    <ColorPicker name={"brandColor2"} label={"Brand Color 2"} />
+                    <ColorPicker value={props.values.brandColor1} label={"Brand Color 1"} onChange={(value: string) => props.setFieldValue("brandColor1", value)}/>
+                    <ColorPicker value={props.values.brandColor2} label={"Brand Color 2"} onChange={(value: string) => props.setFieldValue("brandColor2", value)}/>
                     <div>
                         <button className={"btn btn-primary"}>Save Settings</button>
                     </div>
