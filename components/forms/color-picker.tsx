@@ -15,7 +15,7 @@ export default function ColorPicker({label, value, onChange} : ColorPickerProps)
             setHex("#ffffff")
         }
     }, [value])
-    if (!value) return <div>Loading...</div>
+    if (!hex) return <div>Loading...</div>
     return <>{label && <label className="block text-sm font-medium leading-6 text-gray-900">{label}
     </label>}
         <SketchPicker color={hex}  onChange={(color => {
