@@ -122,8 +122,8 @@ export default function Page() {
                         </TableColumn>
                         <TableColumn>
                             <div className={"flex flex-col"}>
-                                <TableLink href={ manageLink(c) }>{c.name}</TableLink>
-                                <div className={"text-xs text-gray-500"}>{c.subject}</div>
+                                <TableLink href={ manageLink(c) }>{c.subject}</TableLink>
+                                <div className={"text-xs text-gray-500"}>{c.name}</div>
                             </div>
                         </TableColumn>
                         <TableColumn>
@@ -149,7 +149,7 @@ export default function Page() {
                         </div>
                         <div className={"flex flex-col p-2 gap-2"}>
                             <div>
-                                <Link className={"text-blue-700 text-sm font-bold"} href={manageLink(c)}>{c.name}</Link>
+                                <Link className={"text-blue-700 text-sm font-bold"} href={manageLink(c)}>{c.subject}</Link>
                             </div>
                             <div>
                                 {statusInfo(c)}
