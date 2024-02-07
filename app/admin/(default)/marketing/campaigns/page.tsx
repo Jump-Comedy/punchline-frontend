@@ -107,7 +107,7 @@ export default function Page() {
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>&nbsp;</TableColumn>
-                    <TableColumn heading={true}>Name</TableColumn>
+                    <TableColumn heading={true}>Subject</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Stats</TableColumn>
                     {status !== CampaignStatus.SENT && <TableColumn heading={true}>Delete</TableColumn>}
@@ -121,7 +121,10 @@ export default function Page() {
                             </div>
                         </TableColumn>
                         <TableColumn>
-                            <TableLink href={ manageLink(c) }>{c.name}</TableLink>
+                            <div className={"flex flex-col"}>
+                                <TableLink href={ manageLink(c) }>{c.subject}</TableLink>
+                                <div className={"text-xs text-gray-500"}>{c.name}</div>
+                            </div>
                         </TableColumn>
                         <TableColumn>
                             {statusInfo(c)}
@@ -146,7 +149,7 @@ export default function Page() {
                         </div>
                         <div className={"flex flex-col p-2 gap-2"}>
                             <div>
-                                <Link className={"text-blue-700 text-sm font-bold"} href={manageLink(c)}>{c.name}</Link>
+                                <Link className={"text-blue-700 text-sm font-bold"} href={manageLink(c)}>{c.subject}</Link>
                             </div>
                             <div>
                                 {statusInfo(c)}
