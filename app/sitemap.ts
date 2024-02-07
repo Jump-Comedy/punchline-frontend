@@ -14,12 +14,18 @@ export default async function sitemap() {
 
     }))
 
+    const productCategories = (await getProductCategories()).map(v => ({
+        url: `${URL}/${v.handle}`,
+        lastModified: v.updated_at
+
+    }))
+
     const routes = ["", "/clubs", "/features", "/about", "/comedians"].map((route) => ({
         url: `${URL}${route}`,
         lastModified: new Date().toISOString(),
     }));
 
-    return [...routes, ...events, ...venues];
+    return [...routes, ...events, ...venues, ...productCategories];
 }
 async function getEvents() {
     return (await getAllProductsByRegion()).flatMap(pr => pr.products)
@@ -27,4 +33,8 @@ async function getEvents() {
 
 async function getVenues(): Promise<any[]> {
     return await get(`/store/venues/visible`)
+}
+
+async function getProductCategories(): Promise<any[]> {
+    return (await get(`/store/product-categories`)).product_categories
 }

@@ -28,7 +28,8 @@ export default function EditCategory(props: EditCategoryProps) {
             <CategoryFormFields mode={FormModes.UPDATE} onClose={props.onClose} onSubmit={updateCategoryHandler} initialValues={ {
                 name: category.name,
                 accountId: '',
-                handle: category.handle
+                handle: category.handle,
+                description: category.description
             } } submitButtonText={"Update Category"}/>
         </div>
     </div>

@@ -13,6 +13,7 @@ type CategoryValues = {
     accountId: string
     name: string
     handle: string
+    description: string
 }
 type CategoryFormFieldsProps = {
     initialValues: CategoryValues
@@ -37,6 +38,7 @@ export default function CategoryFormFields({initialValues, onSubmit, onClose, su
                 <TextInput label={"Collection Name"} name={"name"}/>
                 <div><TextInput label={"URL Suffix"} name={"handle"}/>
                     <p className="text-sm text-gray-500">{makeSlugUrl(props.values.handle)}</p></div>
+                <TextInput textarea={true} name={"description"}/>
                 {mode == FormModes.CREATE && accounts && accounts.length > 1 && <SelectInput label={"Account"} name={"accountId"} options={accounts} defaultDisplay={'Select Account'} defaultDisplayValue={''} optionDisplayField={"name"} optionValueField={"id"}/>}
             </div>
             <div className="modal-action">

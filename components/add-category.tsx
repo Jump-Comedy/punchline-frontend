@@ -25,7 +25,8 @@ export default function AddCategory(props: AddCategoryProps) {
             <CategoryFormFields mode={FormModes.CREATE} onClose={props.onClose} onSubmit={createCategoryHandler} initialValues={ {
                 name: '',
                 accountId: '',
-                handle: 'example'
+                handle: 'example',
+                description: ''
             } } submitButtonText={"Create Category"}/>
         </div>
     </div>

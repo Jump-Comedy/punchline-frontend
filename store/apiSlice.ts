@@ -467,7 +467,7 @@ export const apiSlice = createApi({
             query: (payload) => ({
                 url: `/admin/product-categories/${payload.productCategoryId}`,
                 method: 'POST',
-                body: {name: payload.name, handle: payload.handle}
+                body: {name: payload.name, handle: payload.handle, description: payload.description}
             }),
             transformResponse: (response: { product_category: ProductCategory } ) => (response.product_category),
         }),

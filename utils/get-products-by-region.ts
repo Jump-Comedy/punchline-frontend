@@ -23,7 +23,7 @@ additionalStoreProductsRelations.push("productContentBlocks.contentBlock")
 
 export async function getProductsByRegion(slug: string): Promise<{ productsByRegion: ProductsByRegion[], slugEntity: ProductCategory | Participant | Venue }> {
     if (!slug || slug === 'null') {
-        return { productsByRegion: [], slugEntity: {id: '', name: '', handle: '', created_at: new Date()} }
+        return { productsByRegion: [], slugEntity: {id: '', name: '', handle: '', description: '', created_at: new Date()} }
     }
     const regionsData: { regions: Region[] } = await get('/store/regions')
     let products = await get(`/store/products/slug/${slug}`)
