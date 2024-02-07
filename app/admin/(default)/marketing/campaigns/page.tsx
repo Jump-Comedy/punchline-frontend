@@ -107,7 +107,7 @@ export default function Page() {
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>&nbsp;</TableColumn>
-                    <TableColumn heading={true}>Name/Subject</TableColumn>
+                    <TableColumn heading={true}>Subject</TableColumn>
                     <TableColumn heading={true}>Status</TableColumn>
                     <TableColumn heading={true}>Stats</TableColumn>
                     {status !== CampaignStatus.SENT && <TableColumn heading={true}>Delete</TableColumn>}
