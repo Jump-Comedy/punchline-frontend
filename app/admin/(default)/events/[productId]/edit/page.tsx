@@ -68,7 +68,7 @@ export default function Page({params}: any) {
             createdByUserId: product.createdBy.id,
             lowInventoryMessage: product.lowInventoryMessage,
             shows: product.variants.map(v => { return {
-                hideDetails: v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
+                hideDetails: v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc) && product.variants.length > 2,
                 serviceFeeStrategy: v.serviceFeeStrategy,
                 taxStrategy: v.taxStrategy,
                 customerPaysPrice: v.customerPaysPrice,
