@@ -10,8 +10,7 @@ type Props = {
 };
 
 //we are using dropdown, input and menu component from daisyui
-const Autocomplete = (props: Props) => {
-    const { items, onChange, onSelect } = props;
+const Autocomplete = ({ items, onChange, onSelect }: Props) => {
     const ref = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     return (
@@ -31,19 +30,14 @@ const Autocomplete = (props: Props) => {
                 tabIndex={0}
             />
             {items.length !== 0 && <div className="dropdown-content bg-white border-solid border-l-2 border-r-2 border-b-2 border-t-0 jc-border-gray-600 rounded max-h-96 overflow-auto flex-col">
-                <ul
+                <div
                     className="menu menu-compact "
                     // use ref to calculate the width of parent
                     style={{ width: ref.current?.clientWidth }}
                 >
                     {items.map((item, index) => {
                         return (
-                            <li
-                                key={index}
-                                tabIndex={index + 1}
-                                className="w-full"
-                            >
-                                <button onClick={() => {
+                                <button key={item.title} onClick={() => {
                                     onSelect(item);
                                 }}>
                                     <div className={"flex flex-col"}>
@@ -51,10 +45,9 @@ const Autocomplete = (props: Props) => {
                                         <div className={"text-xs text-gray-500"}>{item.dates}</div>
                                     </div>
                                 </button>
-                            </li>
                         );
                     })}
-                </ul>
+                </div>
                 {/* add this part */}
             </div>}
         </div>
