@@ -350,7 +350,11 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                         }}>
                             {show.hideDetails ? <FaExpand className={"text-black"}/> : <FaMinimize className={"text-black"}/>}
                         </a>
-                        <a id={`show-${i}`}>{show.variantId ? toShowtime(show.startDateTime) : 'Create New Show'}</a>
+                        <a href={"#"} onClick={(e) => {
+                            props.setFieldValue(`shows[${i}].hideDetails`, !show.hideDetails)
+                            e.preventDefault()
+                            setRender(r => r + 1)
+                        }} id={`show-${i}`}>{show.variantId ? toShowtime(show.startDateTime) : 'Create New Show'}</a>
                         <a className="justify-self-end align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
                             props.values.shows.splice(i, 1);
