@@ -16,13 +16,13 @@ type SearchBoxProps = {
 export default function SearchBox({indexes, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
-    const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
+    const navigateToSearchResultItem = (selected: Hit<Record<string, any>>) => {
         if (getSelectableUrl) {
             router.push(getSelectableUrl(selected))
         } else {
             router.push(selected.relativePermalink)
         }
-    }, [router, getSelectableUrl])
+    }
     const updateSearchResults = useCallback(async (v: string) => {
         const minCharsBeforeSearching = 3
         if (v && v.length >= minCharsBeforeSearching) {

@@ -61,4 +61,4 @@ const Autocomplete = (props: Props) => {
     );
 };
 
-export default memo(Autocomplete);
+export default Autocomplete;
