@@ -3,7 +3,8 @@ import {
     useCheckInTicketMutation,
     useLazyGetProductQuery,
     useLazyGetProductVariantQuery,
-    useLazyGetTicketsQuery
+    useLazyGetTicketsQuery,
+    useUndoCheckInTicketMutation
 } from "../../../../../../store/apiSlice";
 import * as React from "react";
 import {useCallback, useEffect, useRef, useState} from "react";
@@ -40,6 +41,7 @@ export default function Page({params}: any){
     const [ticketsScannedFromDevice, setTicketsScannedFromDevice] = useState(0)
 
     const [checkIn] = useCheckInTicketMutation();
+    const [undoCheckIn] = useUndoCheckInTicketMutation();
     const [getProduct] = useLazyGetProductQuery()
     const [product, setProduct] = useState<Product>()
 
@@ -82,7 +84,20 @@ export default function Page({params}: any){
 
     }, [scanAllVariants, params.productId])
 
-    const checkInByTicketId = async (ticketId: string, fromScanner: boolean = false) => {
+    const undoCheckInByTicketId = useCallback(async (ticketId: string) => {
+        try {
+            await undoCheckIn({ticketId}).unwrap()
+            if (variant) {
+                setTickets((await getTickets({variantId: variant?.id as string})).data as Ticket[])
+            } else {
+                setTickets((await getTickets({productId: params.productId})).data as Ticket[])
+            }
+        } catch (e: any) {
+            toast.warning("Problem undoing check-in", toastOptions)
+        }
+    }, [])
+
+        const checkInByTicketId = useCallback(async (ticketId: string, fromScanner: boolean = false) => {
             try {
                 let scannedDeviceId = localStorage.getItem("deviceId")
                 if (!scannedDeviceId) {
@@ -121,7 +136,7 @@ export default function Page({params}: any){
             } catch (e: any) {
                 toast.error('Ticket not checked in!!! ' + e.toString(), toastOptions);
             }
-    }
+    }, [])
 
     useEffect(() => {
         if (showScanner) {
@@ -155,19 +170,20 @@ export default function Page({params}: any){
     }
 
 
-    const searchTickets = (e: any) => {
+    const searchTickets = useCallback((e: any) => {
         const searchTermLower = e.target.value.trim().toLowerCase()
         setSearchTerm(searchTermLower)
-    }
+    }, [])
 
-    const searchFilter = (t: Ticket) => {
+    const searchFilter = useCallback((t: Ticket) => {
         if (!searchTerm) return true
         return t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
             t.order.customer?.first_name?.toString().toLowerCase().includes(searchTerm) ||
             t.order.customer?.last_name?.toString().toLowerCase().includes(searchTerm) ||
+            t.seatAllocation?.seatNumber?.toString().toLowerCase().includes(searchTerm) ||
             t.order.email.toLowerCase().includes(searchTerm) ||
             t.id.slice(-4).toLowerCase().includes(searchTerm)
-    }
+    }, [])
 
     if (!product) return <div>Loading...</div>
     return <>
@@ -220,6 +236,7 @@ export default function Page({params}: any){
                                         onClick={e => checkInByTicketId(t.id)}>Check In</button> :
 
                                     <button
+                                        onClick={e => undoCheckInByTicketId(t.id)}
                                         className="w-32 inline-flex items-center justify-center rounded-md border border-transparent bg-green-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
                                         >Checked In</button>
 

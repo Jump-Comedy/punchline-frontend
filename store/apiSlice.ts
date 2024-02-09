@@ -183,8 +183,13 @@ export const apiSlice = createApi({
                 url: `/admin/tickets/${payload.ticketId}/check-in`,
                 method: 'POST',
                 body: {scannedDeviceId: payload.scannedDeviceId}
-            }),
-            invalidatesTags: ['Product', 'Products']
+            })
+        }),
+        undoCheckInTicket: builder.mutation<{ticket: Ticket, status: string}, {ticketId: string}>({
+            query: ( payload) => ({
+                url: `/admin/tickets/${payload.ticketId}/undo-check-in`,
+                method: 'POST',
+            })
         }),
         getProductsToManage: builder.query<PaginatedList<Product>, PaginationInput & {accountId: string, filterType: EventListFilterTypes}>({
             query: (input) => ({
@@ -1664,6 +1669,7 @@ export const {
     useLazyGetProductVariantQuery,
     useAddEventMutation,
     useCheckInTicketMutation,
+    useUndoCheckInTicketMutation,
     useUpdateEventMutation,
     useLazyGetTicketsQuery,
     useLazyGetProductQuery,
