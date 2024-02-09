@@ -10,8 +10,7 @@ type Props = {
 };
 
 //we are using dropdown, input and menu component from daisyui
-const Autocomplete = (props: Props) => {
-    const { items, onChange, onSelect } = props;
+const Autocomplete = ({ items, onChange, onSelect }: Props) => {
     const ref = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
     return (
