@@ -39,24 +39,21 @@ export default function Page({params}: any) {
     const [editSeatCallback, setEditSeatCallback] = useState<any>()
     const [editSeatingBlockCallback, setEditSeatingBlockCallback] = useState<any>()
 
-    const load = useToastErrorHandler(async () => {
-        const sc = await getSeatingChart(params.seatingChartId).unwrap()
-        setSeatingChartContainer(new SeatingChartContainer({
-            savedState: sc.content,
-            showDeleteOptionOnObjects: true,
-            draggable: true,
-            selectable: false,
-            onSeatEditHandler,
-            onSeatingBlockEditHandler,
-        }))
-        setSeatingChart(sc)
-    })
-
     useEffect(() => {
-        if (load) {
-            load()
+        const load = async () => {
+            const sc = await getSeatingChart(params.seatingChartId).unwrap()
+            setSeatingChartContainer(new SeatingChartContainer({
+                savedState: sc.content,
+                showDeleteOptionOnObjects: true,
+                draggable: true,
+                selectable: false,
+                onSeatEditHandler,
+                onSeatingBlockEditHandler,
+            }))
+            setSeatingChart(sc)
         }
-    }, [load])
+        load()
+    }, [params.seatingChartId]);
 
     const onSeatEditHandler = (seat: Seat, cb: any) => {
         setSeat(seat)
