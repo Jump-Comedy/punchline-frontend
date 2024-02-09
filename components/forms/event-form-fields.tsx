@@ -9,7 +9,7 @@ import {
     useLazyGetAllParticipantsQuery
 } from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
-import {formatDateStored} from "../../utils/date";
+import {formatDateStored, toShowtime} from "../../utils/date";
 import {DropdownMultipleCombobox} from "../participant-picker";
 import {
     Participant,
@@ -38,7 +38,8 @@ import UpdateProductThumbnail from "../update-product-thumbnail";
 import _ from "lodash";
 import {formatAmount} from "../../utils/price";
 import EditReminderMessage from "../edit-reminder-message";
-import {FaMinus, FaPlus} from "react-icons/fa";
+import {FaExpand, FaMinus, FaPlus} from "react-icons/fa";
+import {FaMinimize} from "react-icons/fa6";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -49,6 +50,7 @@ type EventFormFieldsProps = {
 export type Show = {
     startDateTime: string
     startDateTimeDate: Date
+    hideDetails?: boolean
     title: string
     price: number
     originalInventoryQuantity: number
@@ -340,9 +342,15 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             <div className={"flex gap-2 flex-wrap"}>
             {props.values.shows.map((show, i) => (
                 <div key={i} className={"rounded-xl bg-gray-200 w-full max-w-xl"}>
-                    <div className={"grid grid-cols-3 gap-x-2 grow text-2xl p-2 bg-accent text-center items-center justify-between"}>
-                        <div></div>
-                        <a id={`show-${i}`}><h2>Show {i + 1}</h2></a>
+                    <div className={"flex gap-x-2 text-xl p-2 bg-accent text-center items-center justify-between"}>
+                        <a className="justify-self-start align-middle inline-block" href="#" onClick={(e) => {
+                            props.setFieldValue(`shows[${i}].hideDetails`, !show.hideDetails)
+                            e.preventDefault()
+                            setRender(r => r + 1)
+                        }}>
+                            {show.hideDetails ? <FaExpand className={"text-black"}/> : <FaMinimize className={"text-black"}/>}
+                        </a>
+                        <a id={`show-${i}`}>{show.variantId ? toShowtime(show.startDateTime) : 'Create New Show'}</a>
                         <a className="justify-self-end align-middle inline-block" href="#" onClick={(e) => {
                             e.preventDefault();
                             props.values.shows.splice(i, 1);
@@ -352,7 +360,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                             <TrashIcon className="h-5 w-5" aria-hidden="true"/>
                         </a>
                     </div>
-                    <div key={i} className={"p-6 flex flex-col gap-y-3"}>
+                    <div key={i} className={`p-6 flex flex-col gap-y-3 ${show.hideDetails ? 'hidden' : ''}`}>
                         <div className={"flex flex-col md:flex-row gap-x-2"}>
                             <div className="form-control">
                                 <div className={"label"}><span className={"label-text"}>Showtime</span></div>

@@ -19,6 +19,7 @@ import dayjs from "dayjs";
 import {validateImage} from "../../../../../../utils/validate-image";
 import {EventTabs} from "../../../../../../components/event-tabs";
 import {PageNameNew} from "../../../../../../components/page-name-new";
+import {isUtcShowtimeInFuture} from "../../../../../../components/variant-info";
 
 export default function Page({params}: any) {
     const [updateEvent] = useUpdateEventMutation();
@@ -67,6 +68,7 @@ export default function Page({params}: any) {
             createdByUserId: product.createdBy.id,
             lowInventoryMessage: product.lowInventoryMessage,
             shows: product.variants.map(v => { return {
+                hideDetails: v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
                 serviceFeeStrategy: v.serviceFeeStrategy,
                 taxStrategy: v.taxStrategy,
                 customerPaysPrice: v.customerPaysPrice,
