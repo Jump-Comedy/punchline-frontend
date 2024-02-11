@@ -26,9 +26,15 @@ export type AddEmailActionValues = {
     emailEditorContent?: string
     emailBody?: string
 }
+export function getActionValue(automation: Automation, fieldName: string): string {
+    if (!automation?.action?.values) {
+        return ""
+    }
+    const found = automation.action.values.find(v => v.fieldName === fieldName)
+    return found ? found.fieldValue : ""
+}
 
-
-const dynamicFields = (automation: Automation) => {
+export const dynamicFields = (automation: Automation) => {
     return automation.trigger?.values.filter(t => t.fieldValue === null)
 }
 
@@ -50,14 +56,6 @@ export default function SendEmailActionDetails({automationId}: SendEmailActionDe
 
         });
     })
-
-    function getActionValue(automation: Automation, fieldName: string): string {
-        if (!automation?.action?.values) {
-            return ""
-        }
-        const found = automation.action.values.find(v => v.fieldName === fieldName)
-        return found ? found.fieldValue : ""
-    }
 
     const onReady = useCallback((editor: any) => {
         if (!automation) return

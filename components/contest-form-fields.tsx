@@ -48,8 +48,7 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                         <TextInput label={"Win Probability (%)"} name={"winProbability"}/>
                 <TextInput label={"Guaranteed Prize Description (leave blank if none)"} name={"prizeDescription"}/>
                         <div className={"divider text-lg"}>Customer Messages</div>
-                        <p>The below messages are seen by the customer on the screen after they complete the contest, and is also included in the email they get.
-                        The &apos;not subscribed and lost&apos; case does not generate an email to the customer.</p>
+                        <p>The below messages are seen by the customer on the screen after they complete the contest.</p>
                         <TextInput textarea={true} label={"Message for people who subscribed and lost the contest."} name={"subscribedLostText"}/>
                         <TextInput textarea={true} label={"Message for people who subscribed and won the contest."} name={"subscribedWonText"}/>
                         <TextInput textarea={true} label={"Message for people who did not subscribe and won the contest."} name={"notSubscribedWonText"}/>

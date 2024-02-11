@@ -21,7 +21,7 @@ export type AddPromoCodeCreatedToAutomationValues = {
     dynamicFieldNames: string[]
 }
 
-function getTriggerValue(automation: Automation, fieldName: string): string {
+export function getTriggerValue(automation: Automation, fieldName: string): string {
     if (!automation?.trigger?.values) {
         return ""
     }
