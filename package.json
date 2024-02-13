@@ -30,6 +30,7 @@
     "axios": "^1.4.0",
     "classnames": "^2.3.2",
     "daisyui": "4.4.19",
+    "date-fns": "^3.3.1",
     "dayjs": "^1.11.7",
     "debounce": "^2.0.0",
     "eslint": "8.28.0",

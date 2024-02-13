@@ -1,5 +1,5 @@
 import {CalendarEvent} from "../models/models";
-import {Calendar, dayjsLocalizer} from "react-big-calendar";
+import {Calendar, dateFnsLocalizer} from "react-big-calendar";
 import EmptyListState from "./empty-list-state";
 import * as React from "react";
 import Image from "next/image";
@@ -8,9 +8,27 @@ import {useRouter} from "next/navigation";
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import {isMobile} from 'react-device-detect';
 import {toShowtime} from "../utils/date";
+import format from 'date-fns/format'
+import parse from 'date-fns/parse'
+import startOfWeek from 'date-fns/startOfWeek'
+import getDay from 'date-fns/getDay'
+import enUS from 'date-fns/locale/en-US'
 
 dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
+
+const locales = {
+    'en-US': enUS,
+}
+
+const localizer = dateFnsLocalizer({
+    format,
+    parse,
+    startOfWeek,
+    getDay,
+    locales,
+})
+
 
 type CalendarEventsProps = {
     events: CalendarEvent[]
@@ -46,7 +64,6 @@ const EventDisplayMonth = ({event}: {event: CalendarEvent}) => {
         </div>
     </div>
 }
-const localizer = dayjsLocalizer(dayjs)
 function fromUtcToTimezoneDate(str: string, timezone: string): Date {
     // @ts-ignore
     const tzDate = dayjs(str).tz(timezone)
