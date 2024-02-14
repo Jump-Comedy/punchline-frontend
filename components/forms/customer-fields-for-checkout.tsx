@@ -29,7 +29,7 @@ import {
 } from "../../store/apiSlice";
 import {selectPosCardReader} from "../../store/pos-slice";
 import {usePostHog} from "posthog-js/react";
-import debounce from "debounce";
+import _ from "lodash";
 
 const stripePromise = loadStripeByRegion()
 type CustomerFieldsForCheckoutProps = {
@@ -200,7 +200,7 @@ export default function CustomerFieldsForCheckout({preContinueToPaymentHook, cus
 
     if (!site) return <></>
 
-    return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={debounce(continueToPayment, 5000, {immediate: true})}>{props => <Form>
+    return <><Formik enableReinitialize={true} initialValues={customerInfoInitialValues} onSubmit={_.throttle(continueToPayment, 3000, {leading: true})}>{props => <Form>
         <CustomerPersonalInfoFields marketingOptIn={showMarketingOptIn(cart)} enableCustomerLogin={site.enableCustomerLogin} storeUrl={storeUrl} loggedIn={loggedIn} props={props} pathname={pathname}/>
         {!showPaymentSection && <div className="mt-4">
             <button

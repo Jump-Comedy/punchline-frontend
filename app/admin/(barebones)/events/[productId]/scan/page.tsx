@@ -24,7 +24,6 @@ import {PageName} from "../../../../../../components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from 'uuid';
 import getCustomerName from "../../../../../../utils/get-customer-name";
-import debounce from "debounce";
 import _ from "lodash";
 
 export default function Page({params}: any){

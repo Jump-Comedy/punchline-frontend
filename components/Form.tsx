@@ -12,7 +12,7 @@ import {toast, ToastContainer} from 'react-toastify';
 import {CartCustomerValues} from "../app/store/cart/page";
 import {Cart} from "@medusajs/medusa";
 import {useLazyCheckInventoryQuery} from "../store/apiSlice";
-import debounce from "debounce";
+import _ from 'lodash';
 
 type FormProps = {
     clientSecret: string;
@@ -89,7 +89,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
                 {!submittingPayment && <button
                     form={"payment-form"}
-                    onClick={debounce(handlePayment, 5000, {immediate: true})}
+                    onClick={_.throttle(handlePayment, 5000, {leading: true})}
                     className="btn btn-primary w-full"
                 >
                     Pay {total}
