@@ -2,7 +2,7 @@
 import {PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {completeCart, selectCartState} from "../store/cart-slice";
 import {useAppDispatch} from "../store/store";
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useState} from "react";
 import {useRouter} from "next/navigation";
 import {useSelector} from "react-redux";
 import {StripeElements} from "@stripe/stripe-js";
