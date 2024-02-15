@@ -83,7 +83,7 @@ export default function Page({params}: any){
 
     }, [scanAllVariants, params.productId])
 
-    const undoCheckInByTicketId = useCallback(async (ticketId: string) => {
+    const undoCheckInByTicketId = async (ticketId: string) => {
         try {
             await undoCheckIn({ticketId}).unwrap()
             if (variant) {
@@ -94,9 +94,9 @@ export default function Page({params}: any){
         } catch (e: any) {
             toast.warning("Problem undoing check-in", toastOptions)
         }
-    }, [])
+    }
 
-        const checkInByTicketId = useCallback(async (ticketId: string, fromScanner: boolean = false) => {
+        const checkInByTicketId = async (ticketId: string, fromScanner: boolean = false) => {
             try {
                 let scannedDeviceId = localStorage.getItem("deviceId")
                 if (!scannedDeviceId) {
@@ -135,7 +135,7 @@ export default function Page({params}: any){
             } catch (e: any) {
                 toast.error('Ticket not checked in!!! ' + e.toString(), toastOptions);
             }
-    }, [])
+    }
 
     useEffect(() => {
         if (showScanner) {
@@ -169,12 +169,12 @@ export default function Page({params}: any){
     }
 
 
-    const searchTickets = useCallback((e: any) => {
+    const searchTickets = (e: any) => {
         const searchTermLower = e.target.value.trim().toLowerCase()
         setSearchTerm(searchTermLower)
-    }, [])
+    }
 
-    const searchFilter = useCallback((t: Ticket) => {
+    const searchFilter = (t: Ticket) => {
         if (!searchTerm) return true
         return t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
             t.order.customer?.first_name?.toString().toLowerCase().includes(searchTerm) ||
@@ -182,7 +182,7 @@ export default function Page({params}: any){
             t.seatAllocation?.seatNumber?.toString().toLowerCase().includes(searchTerm) ||
             t.order.email.toLowerCase().includes(searchTerm) ||
             t.id.slice(-4).toLowerCase().includes(searchTerm)
-    }, [])
+    }
 
     if (!product) return <div>Loading...</div>
     return <>
