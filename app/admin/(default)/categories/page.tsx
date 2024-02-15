@@ -20,13 +20,7 @@ export default function Page() {
 
     if (!categories) return <div>Loading...</div>
     return <>
-        <PageNameNew title={"Categories"}>
-            <button className={"btn btn-primary"} onClick={() => setShowCreateCategoryModal(true)}>Add Category</button>
-        </PageNameNew>
-        <p>
-            Categories are sets of shows which have a dedicated page with a customizable URL.
-            You can add events to categories from the event detail page.
-        </p>
+        <PageNameNew title={"Categories"}/>
         {categories.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
                 <TableColumn heading={true}>Name</TableColumn>
