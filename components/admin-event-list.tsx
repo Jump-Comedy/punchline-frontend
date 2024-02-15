@@ -35,6 +35,7 @@ import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
 import ConfirmPromptButton from "./confirm-prompt-button";
 import {consolidatedShowtimes, getCondensedShowtimes} from "./variant-info";
+import DraftStatus from "./draft-status";
 
 const md5 = require('md5')
 
@@ -246,6 +247,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                     <TableColumn>
 
                         <div className={"flex flex-col"}>
+                            <DraftStatus status={p.status}/>
                             <TableLink href={`/admin/events/${p.id}/edit`}><span
                                 className={"text-lg lg:text-xl"}>{p.title}</span></TableLink>
                             <span className={"text-gray-500 font-normal text-xs"}>

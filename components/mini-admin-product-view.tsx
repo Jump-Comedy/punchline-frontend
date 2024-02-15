@@ -4,6 +4,7 @@ import {Product, ProductVariant} from "../models/models";
 import * as React from "react";
 import {consolidatedShowtimes, getCondensedShowtimes} from "./variant-info";
 import Favorite from "./favorite";
+import DraftStatus from "./draft-status";
 
 type MiniAdminProductViewProps = {
     product: Product,
@@ -30,6 +31,7 @@ export default function MiniAdminProductView({showScanOptionOnly, product, child
             </div>
             {showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
                 <div>
+                    <DraftStatus status={product.status}/>
                     <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/scan`}>{product.title}</Link>
                 </div>
                 <div className={"text-xs text-gray-500"}>
@@ -37,6 +39,7 @@ export default function MiniAdminProductView({showScanOptionOnly, product, child
                 </div>
             </div>}
             {!showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
+                <DraftStatus status={product.status}/>
                 <div>
                     <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/edit`}>{product.title}</Link>
                 </div>
