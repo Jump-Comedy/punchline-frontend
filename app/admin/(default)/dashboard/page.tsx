@@ -15,6 +15,7 @@ export default function Page() {
             <div className={"font-bold"}>Quick Links:</div>
             <div className={"flex flex-col md:flex-row gap-2 max-w-xs"}>
                 <Link className={"btn btn-sm"} href={"/admin/events/upcoming"}>Manage Events</Link>
+                <Link className={"btn btn-sm"} href={"/admin/categories"}>Set Custom URL For Your Shows</Link>
                 <Link className={"btn btn-sm"} href={"/admin/events/create"}>Create Event</Link>
                 <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>Manage Email
                     Campaigns</Link>

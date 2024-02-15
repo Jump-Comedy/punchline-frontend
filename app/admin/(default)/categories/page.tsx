@@ -1,7 +1,5 @@
 "use client"
-import {useGetPaymentAccountsQuery} from "../../../../store/apiSlice";
-import {useEffect, useState} from "react";
-import {ProductCategory} from "../../../../models/models";
+import {useState} from "react";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import EmptyListState from "../../../../components/empty-list-state";
