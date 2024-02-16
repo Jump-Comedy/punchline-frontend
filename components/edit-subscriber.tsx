@@ -17,6 +17,7 @@ type EditSubscriberProps = {
 }
 
 export type SubscriberValues = {
+    email: string
     subscriberId: string
     city: string
     province: string
@@ -70,6 +71,7 @@ export default function EditSubscriber({subscriberId, onUpdate, subscriptionId}:
                 } } onSubmit={save}>{props => <Form>
                 <h3 className="font-bold text-lg">{subscriber.name}</h3>
                 <div className="flex flex-col gap-4">
+                    <TextInput label={"Email"} name={"email"}/>
                     <TextInput label={"City"} name={"city"}/>
                     <ProvincesField/>
                     <CountryField />
