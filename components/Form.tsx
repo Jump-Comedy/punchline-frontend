@@ -89,7 +89,7 @@ export default function Form({clientSecret, total, customerValues, onSuccessCall
             <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
                 {!submittingPayment && <button
                     form={"payment-form"}
-                    onClick={_.throttle(handlePayment, 5000, {leading: true})}
+                    onClick={_.throttle(handlePayment, 3000, {leading: true})}
                     className="btn btn-primary w-full"
                 >
                     Pay {total}
