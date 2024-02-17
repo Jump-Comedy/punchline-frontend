@@ -20,7 +20,7 @@ export default function Page() {
     const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING)
     const {templates: allTemplates} = useTemplates('campaign-template')
     const [tabType, setTabType] = useState<TabType>()
-    const [templates, setTemplates] = useState<Template[]>()
+    const [templates, setTemplates] = useState<Template[]>([])
     useEffect(() => {
         if (!allTemplates) return
         if (tabType === TabType.CUSTOM) {
