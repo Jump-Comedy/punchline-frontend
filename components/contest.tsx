@@ -69,7 +69,7 @@ export default function Contest({values}: ContestProps) {
             <form method="dialog" className="modal-box">
                 <div className={"flex flex-row gap-x-6 justify-evenly"}>
                     <h3 className="font-bold text-xl">Terms of Game Play</h3>
-                    <button onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
+                    <button type={"button"} onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
                 </div>
                 <ol className={"list-decimal ml-4"}>
                     <li className={"py-2"}><strong>Randomness:</strong> Winners are randomly determined by Jump Comedy</li>
