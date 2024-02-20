@@ -52,7 +52,7 @@ export default function CustomerPersonalInfoFields({props, loggedIn, pathname, s
             <div className="modal-box">
                 <div className={"flex flex-row gap-x-6 items-center"}>
                     <h3 className="font-bold text-xl">Easy to Read Terms of Service</h3>
-                     <button onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
+                     <button type={"button"} onClick={() => setShowTos(false)} className="btn btn-secondary btn-md">Close</button>
                 </div>
                 <p className={"my-2"}>
                     We will send you {marketingOptIn ? 'two' : 'three'} emails:
