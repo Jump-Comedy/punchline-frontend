@@ -258,6 +258,7 @@ export type Account = {
     reviewEmailStrategy: ReviewEmailStrategy
     chargeTaxesByDefault: boolean
     reminderNotificationStrategy: ReminderNotificationStrategy
+    alternateOrderNotificationEmail: string
 }
 
 export enum ReviewEmailStrategy {

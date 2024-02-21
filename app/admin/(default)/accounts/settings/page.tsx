@@ -50,7 +50,8 @@ export default function Page() {
             paymentCurrency: account.paymentCurrency,
             orderCompleteMessage: account.orderCompleteMessage,
             marketingStrategy: account.marketingStrategy.toString(),
-            reminderNotificationStrategy: account.reminderNotificationStrategy ? account.reminderNotificationStrategy.toString() : ReminderNotificationStrategy.DO_NOT_SEND
+            reminderNotificationStrategy: account.reminderNotificationStrategy ? account.reminderNotificationStrategy.toString() : ReminderNotificationStrategy.DO_NOT_SEND,
+            alternateOrderNotificationEmail: account.alternateOrderNotificationEmail
         } } onSubmit={submit}>{props => <Form>
             <div className={"flex flex-col gap-y-4 max-w-xs"}>
                 <TextInput label={"Account Name (shows in top right)"} name={"name"}/>
@@ -62,6 +63,7 @@ export default function Page() {
                              name="sendSaleNotificationsStrategy" optionDisplayField="name"
                              optionValueField="id" defaultDisplay="Select an option"
                              options={ SEND_SALE_NOTIFICATIONS_STRATEGIES }/>
+                <TextInput label={"Alternate Order Notification Email"} name={"alternateOrderNotificationEmail"}/>
                 <SelectInput label="When does customer get added to mailing list?"
                              name="marketingStrategy" optionDisplayField="name"
                              optionValueField="id" defaultDisplay="Select an option"
