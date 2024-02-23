@@ -245,6 +245,7 @@ export type Account = {
     brandColor1: string
     brandColor2: string
     tradableBitsAccountId: string
+    tradableBitsBusinessId: string
     paymentStrategy: string
     country: string
     province: string
@@ -675,6 +676,7 @@ export interface TriggerType {
     id: string
     name: string
     identifier: string
+    fields: AutomationFields
 }
 
 export interface Automation {
@@ -684,6 +686,7 @@ export interface Automation {
     action: ActionNew
     enabled: boolean
     created_at: Date
+    account: Account
 }
 
 export interface Trigger {
@@ -695,9 +698,11 @@ export interface ActionType {
     id: string
     name: string
     identifier: string
+    fields: AutomationFields
 }
 
 export interface ActionNew {
+    id: string
     type: ActionType
     values: ActionValues[]
 }
@@ -709,6 +714,7 @@ export interface TriggerValues {
 }
 
 export interface ActionValues {
+    id: string
     fieldName: string
     fieldValue: string
 }
@@ -828,4 +834,9 @@ export type SubscriptionActivity = {
 export enum EventDisplayMode {
     CALENDAR = "calendar",
     LIST = "list"
+}
+
+export type AutomationFields = {
+    staticFields: {name: string, type: string}[]
+    dynamicFields: {name: string, type: string}[]
 }
