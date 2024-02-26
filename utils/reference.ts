@@ -73,3 +73,8 @@ export const REMINDER_OPTIONS = [
     {id: ReminderNotificationStrategy.DO_NOT_SEND, name: "Do not send"},
     {id: ReminderNotificationStrategy.SEND_DEFAULT, name: "Send"}
 ]
+
+export const TRUE_OR_FALSE = [
+    {id: "false", name: "No"},
+    {id: "true", name: "Yes"},
+]

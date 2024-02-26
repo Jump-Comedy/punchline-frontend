@@ -13,6 +13,8 @@ import {ActionNew, ActionValues, Automation, Trigger, TriggerValues} from "../..
 import {TextInput} from "../forms/text-input";
 import {useRouter} from "next/navigation";
 import {AutomationTriggerActionValues} from "./tradable-bits-game-played-trigger-details";
+import {SelectInput} from "../forms/select-input";
+import {TRUE_OR_FALSE} from "../../utils/reference";
 
 type SendPromoCodeActionDetailsProps = {
     automationId: string
@@ -119,6 +121,7 @@ export default function SendPromoCodeActionDetails({automationId}: SendPromoCode
             }
         } onSubmit={save}><Form className={"flex flex-col gap-y-4 max-w-md"}>
             <TextInput name={"discountCodeValue"} label={"Promo Code Value"}/>
+            <SelectInput options={TRUE_OR_FALSE} optionDisplayField={"name"} optionValueField="id" name={"restrictToSpecificEvents"} label={"Restrict to Specific Events"}/>
             <TextInput name={"discountCodePrefix"} label={"Promo Code Prefix"}/>
             <TextInput name={"email"} label={"Email"}/>
             <TextInput name={"emailSubject"} label={"Subject"}/>
