@@ -840,3 +840,14 @@ export type AutomationFields = {
     staticFields: {name: string, type: string}[]
     dynamicFields: {name: string, type: string}[]
 }
+
+export type DeferredPaymentAmount = {
+    type: PaymentTransactionStatus
+    amounts: Money[]
+}
+
+export type VariantPaymentAmounts = {
+    variant: ProductVariant,
+    amounts: DeferredPaymentAmount[],
+    taxAmounts: DeferredPaymentAmount[],
+}

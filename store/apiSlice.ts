@@ -61,6 +61,7 @@ import {
     TriggerType,
     UnsubscribeStats,
     User,
+    VariantPaymentAmounts,
     Venue,
     VenueNotificationSubscription
 } from "../models/models";
@@ -1452,12 +1453,17 @@ export const apiSlice = createApi({
             query: (subscriberId) => ( {url: `/admin/subscribers/${subscriberId}/activities`}),
             transformResponse: (response: {data: SubscriptionActivity[]}) => response.data
         }),
+        getProfitSharingVariantPaymentAmounts: builder.query<VariantPaymentAmounts[], string>({
+            query: (accountId) => ( {url: `/admin/accounts/${accountId}/profit-share/summary`}),
+            transformResponse: (response: {data: VariantPaymentAmounts[]}) => response.data
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetProfitSharingVariantPaymentAmountsQuery,
     useLazySearchSubscribersQuery,
     useDeleteCampaignMutation,
     useGetAllParticipantsQuery,

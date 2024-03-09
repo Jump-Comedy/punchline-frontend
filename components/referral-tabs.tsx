@@ -4,6 +4,7 @@ const tabs: Tab[] = [
     {id: 'payable-amounts', href: '/admin/referrals/payable-amounts', name: 'Payable'},
     {id: 'transactions', href: '/admin/referrals/transactions', name: 'Transactions'},
     {id: 'summary', href: '/admin/referrals/referred-accounts-summary', name: 'Referred Accounts'},
+    {id: 'profit-share', href: '/admin/referrals/profit-share', name: 'Profit Share Summary'},
 ]
 type PaymentTabsProps = {
     activeId: string
