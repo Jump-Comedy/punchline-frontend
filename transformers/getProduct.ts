@@ -15,7 +15,7 @@ export function productTransformer(product: Product): Product {
     const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone)
     const activeVariants = product.variants.filter((v) => {
         try {
-            const showtime = getShowtime(product, v)
+            const showtime = v.startsAt
             // @ts-ignore
             const eventDate = dayjs.tz(showtime, SHOWTIME_FORMAT_STORED, product.venueArrangement.venue.timezone)
             if (eventDate.isValid()) {
@@ -54,8 +54,4 @@ export function productTransformer(product: Product): Product {
     }
     const inactiveVariants = product.variants.filter(v => !activeVariants.some(av => av.id === v.id))
     return {...product, activeVariants, inactiveVariants} as Product
-}
-
-export function getShowtime(product: Product, variant: ProductVariant): string {
-    return variant.startsAt
 }

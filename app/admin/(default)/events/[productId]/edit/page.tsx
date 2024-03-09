@@ -10,7 +10,6 @@ import {
     EventValues,
     multiplyAmountsBy100AndConvertNumbers
 } from "../../../../../../components/forms/event-form-fields";
-import {getShowtime} from "../../../../../../transformers/getProduct";
 import {Product, ReminderNotificationStrategy} from "../../../../../../models/models";
 import {scrollToTop} from "../../../../../../utils/scroll-to-top";
 import Link from "next/link";
@@ -76,9 +75,9 @@ export default function Page({params}: any) {
                 price: (v.prices.find(p => !p.price_list) as any).amount/100, // first price without a price list
                 lowInventoryWarningThreshold: v.lowInventoryWarningThreshold ? v.lowInventoryWarningThreshold : 10,
                 prices: v.prices,
-                title: v.title !== formatDate(new Date(getShowtime(product, v)).toString()) ? v.title : '',
-                startDateTime: getShowtime(product, v),
-                startDateTimeDate: new Date(getShowtime(product, v)),
+                title: v.title !== formatDate(new Date(v.startsAt).toString()) ? v.title : '',
+                startDateTime: v.startsAt,
+                startDateTimeDate: new Date(v.startsAt),
                 variantId: v.id,
                 startAt: v.startAt ? new Date(v.startAt) : undefined,
                 endAt: v.endAt ? new Date(v.endAt) : undefined,

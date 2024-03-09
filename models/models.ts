@@ -109,7 +109,6 @@ export type VariantParticipant = {
     role: string
 }
 export type ProductVariant = MedusaProductVariant & {
-    product: Product
     variantParticipants: VariantParticipant[]
     orderCount?: number
     ticketsSoldCount?: number

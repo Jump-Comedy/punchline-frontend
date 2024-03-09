@@ -2,6 +2,7 @@
 import {
     DeferredPaymentAmount,
     PaymentTransactionStatus,
+    Product,
     ProductVariant,
     VariantPaymentAmounts
 } from "../../../../../models/models";
@@ -21,7 +22,7 @@ const printAmounts = (amounts: DeferredPaymentAmount[], variant: ProductVariant,
     return <>
         {amounts.map(a => <React.Fragment key={a.type}>
             {a.amounts.map(amount => <tr key={amount.currency + a.type}>
-                <TableColumn><SmallEventThumbnail product={variant.product}/></TableColumn>
+                <TableColumn><SmallEventThumbnail product={variant.product as Product}/></TableColumn>
                 <TableColumn>
                     <div className={"flex-col flex"}>
                         <div>{variant.product.title}</div>
