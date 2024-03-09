@@ -68,7 +68,7 @@ export default function Page() {
             <tbody className="divide-y divide-gray-200 bg-white">
             {payments.map(p => <React.Fragment key={p.variant.id}>
                 {printAmounts(p.amounts, p.variant, "Profit Share")}
-                {printAmounts(p.amounts, p.variant, "Tax on Profit Share")}
+                {printAmounts(p.taxAmounts, p.variant, "Tax on Profit Share")}
             </React.Fragment>)}
             </tbody>
         </TableWrapper>
