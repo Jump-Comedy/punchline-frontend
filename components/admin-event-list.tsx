@@ -9,7 +9,6 @@ import {useAppDispatch} from "../store/store";
 import {addError, addSuccess} from "../store/messages-slice";
 import * as React from "react";
 import {useCallback, useEffect, useState} from "react";
-import Image from "next/image";
 import {EventListFilterTypes, Product, ProductVariant} from "../models/models";
 import {toast, ToastContainer} from "react-toastify";
 import {toastOptions} from "../utils/toast-options";
@@ -34,8 +33,9 @@ import {FaX} from "react-icons/fa6";
 import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
 import ConfirmPromptButton from "./confirm-prompt-button";
-import {consolidatedShowtimes, getCondensedShowtimes} from "./variant-info";
+import {consolidatedShowtimes} from "./variant-info";
 import DraftStatus from "./draft-status";
+import SmallEventThumbnail from "./small-event-thumbnail";
 
 const md5 = require('md5')
 
@@ -230,13 +230,7 @@ export default function AdminEventList({filterType}: {filterType: EventListFilte
                 {products.map( (p) => (
                 <tr key={p.id} className={"overflow-visible"}>
                     <TableColumn>
-                        <div className="flex items-center space-x-3">
-                            <div className="avatar">
-                                <div className="mask mask-squircle w-14 h-14">
-                                    {p.thumbnail && <Image src={p.thumbnail} alt={p.title} width={100} height={100}/>}
-                                </div>
-                            </div>
-                        </div>
+                        <SmallEventThumbnail product={p}/>
                     </TableColumn>
                     <TableColumn>
                         <Favorite resourceId={p.id}
