@@ -457,7 +457,7 @@ export const apiSlice = createApi({
             query: (accountId) => `/admin/accounts/${accountId}`,
         }),
         getProductCategory: builder.query<ProductCategory, string>({
-            query: (productCategoryId) => `/admin/product-categories/${productCategoryId}?cache=${Math.random()}`,
+            query: (productCategoryId) => `/admin/product-categories/${productCategoryId}`,
             transformResponse: (response: { product_category: ProductCategory } ) => (response.product_category),
 
         }),
