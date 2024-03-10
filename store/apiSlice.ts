@@ -457,7 +457,7 @@ export const apiSlice = createApi({
             query: (accountId) => `/admin/accounts/${accountId}`,
         }),
         getProductCategory: builder.query<ProductCategory, string>({
-            query: (productCategoryId) => `/admin/product-categories/${productCategoryId}`,
+            query: (productCategoryId) => `/admin/product-categories/${productCategoryId}?cache=${Math.random()}`,
             transformResponse: (response: { product_category: ProductCategory } ) => (response.product_category),
 
         }),
@@ -607,7 +607,7 @@ export const apiSlice = createApi({
         }),
         addProductCategoryToAccount: builder.mutation<ProductCategory, {name: string, accountId: string, handle: string}>({
             query: (payload) => ({
-                url: `/admin/c/product-categories`,
+                url: `/admin/product-categories`,
                 method: 'POST',
                 body: payload
             })
