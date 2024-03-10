@@ -8,12 +8,14 @@ import {useGetAccountsQuery} from "../store/apiSlice";
 import {SelectInput} from "./forms/select-input";
 import {makeSlugUrl} from "../utils/slug";
 import {useEffect} from "react";
+import SingleImageUploadAndDisplay from "./linktree/single-image-upload-and-display";
 
 type CategoryValues = {
     accountId: string
     name: string
     handle: string
     description: string
+    thumbnail: string
 }
 type CategoryFormFieldsProps = {
     initialValues: CategoryValues
@@ -41,6 +43,7 @@ export default function CategoryFormFields({initialValues, onSubmit, onClose, su
                 <TextInput textarea={true} name={"description"}/>
                 {mode == FormModes.CREATE && accounts && accounts.length > 1 && <SelectInput label={"Account"} name={"accountId"} options={accounts} defaultDisplay={'Select Account'} defaultDisplayValue={''} optionDisplayField={"name"} optionValueField={"id"}/>}
             </div>
+            <SingleImageUploadAndDisplay name={"thumbnail"} formProps={props} display={"rectangle"}/>
             <div className="modal-action">
                 <button type="submit" className={"btn btn-primary"}>
                     {submitButtonText}

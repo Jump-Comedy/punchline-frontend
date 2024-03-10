@@ -278,6 +278,7 @@ export type ProductCategory = {
     name: string
     handle: string
     description: string
+    thumbnail: string
     created_at: Date
 }
 

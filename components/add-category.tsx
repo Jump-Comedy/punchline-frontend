@@ -19,7 +19,7 @@ export default function AddCategory(props: AddCategoryProps) {
 
     return   <div className={`modal modal-open`}>
         <ToastContainer/>
-        <div className="modal-box">
+        <div className="modal-box h-fit">
             <h3 className="text-base font-semibold leading-6 text-gray-900"
                 id="modal-title">Add Collection</h3>
             <CategoryFormFields mode={FormModes.CREATE} onClose={props.onClose} onSubmit={createCategoryHandler} initialValues={ {

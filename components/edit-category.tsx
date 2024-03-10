@@ -22,14 +22,15 @@ export default function EditCategory(props: EditCategoryProps) {
     if (!category) return <div>Loading...</div>
     return   <div className={`modal modal-open`}>
         <ToastContainer/>
-        <div className="modal-box">
+        <div className="modal-box h-fit">
             <h3 className="text-base font-semibold leading-6 text-gray-900"
                 id="modal-title">Edit Collection</h3>
             <CategoryFormFields mode={FormModes.UPDATE} onClose={props.onClose} onSubmit={updateCategoryHandler} initialValues={ {
                 name: category.name,
                 accountId: '',
                 handle: category.handle,
-                description: category.description
+                description: category.description,
+                thumbnail: category.thumbnail
             } } submitButtonText={"Update Category"}/>
         </div>
     </div>
