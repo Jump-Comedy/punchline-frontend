@@ -123,7 +123,7 @@ export default function Page() {
                         <TableColumn>
                             <div className={"flex flex-col"}>
                                 <TableLink href={ manageLink(c) }>{c.subject}</TableLink>
-                                <div className={"text-xs text-gray-500"}>{c.name}</div>
+                                <div className={"text-xs text-gray-500"}><Link href={manageLink(c)}>{c.name}</Link></div>
                             </div>
                         </TableColumn>
                         <TableColumn>
