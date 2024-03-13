@@ -19,6 +19,8 @@ import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import {PageNameNew} from "../../../../../../components/page-name-new";
 import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
 import {group} from "group-items";
+import {toastOptions} from "../../../../../../utils/toast-options";
+import {toast, ToastContainer} from "react-toastify";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -54,10 +56,14 @@ export default function Page({params}: any) {
     const {data: product} = useGetProductQuery(params.productId)
 
     const loadVariant = useCallback(async (productVariantId: string) => {
-        const variant = (await getProductVariant(productVariantId)).data as ProductVariant
-        setVariant(variant)
-        const tickets = await getTicketsForVariant(variant.id).unwrap()
-        setTickets(tickets)
+        try {
+            const variant = (await getProductVariant(productVariantId)).data as ProductVariant
+            setVariant(variant)
+            const tickets = await getTicketsForVariant(variant.id).unwrap()
+            setTickets(tickets)
+        } catch (e: any) {
+            toast.warning(e.message, toastOptions)
+        }
     }, [getProductVariant, getTicketsForVariant])
 
     useEffect(() => {
@@ -70,6 +76,7 @@ export default function Page({params}: any) {
 
     if (!product) return <div>Loading...</div>
     return <>
+        <ToastContainer/>
         <div className="text-sm breadcrumbs mb-2">
             <ul>
                 <li><Link href={"/admin/events"}>Manage Events</Link></li>
