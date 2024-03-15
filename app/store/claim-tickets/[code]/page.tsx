@@ -24,8 +24,10 @@ import SeatSelectorForCompTickets from "../../../../components/seat-selector-for
 import {VariantSeating} from "../../../../utils/seating";
 import {ReserveSeatValues} from "../../../../components/seat-selector";
 import {usePostHog} from "posthog-js/react";
+import {useCart} from "../../../../hooks/cart";
 
 export type CreateDraftOrderValues = {
+    utmCampaign?: string
     selectedSeats?: ReserveSeatValues
     email: string
     code: string
@@ -39,6 +41,7 @@ export default function Page({params}: any) {
     const {customerInfoInitialValues, loggedIn} = useCustomerInfoValues()
     const pathname = usePathname()
     const dispatch = useAppDispatch()
+    const cart = useCart()
     const {data: invite, isLoading} = useGetDraftOrderInviteVariantsQuery(params.code)
     const [createDraftOrder] = useCreateDraftOrderMutation()
     const [createCustomer] = useCreateCustomerMutation()
@@ -104,6 +107,7 @@ export default function Page({params}: any) {
                     return
                 }
                 const order = await createDraftOrder({
+                    utmCampaign: cart?.context?.utmCampaign as string,
                     selectedSeats,
                     email: values.email,
                     variantId: values.variantId,
@@ -125,7 +129,7 @@ export default function Page({params}: any) {
         setClaimTicketsLoader(false)
     }
     if (!site) return <></>
-    if (isLoading || !invite) return <div>Loading...</div>
+    if (isLoading || !invite || !cart) return <div>Loading...</div>
     return <>
         <PageName title={"Comp Tickets"}/>
         <Formik enableReinitialize={true}
