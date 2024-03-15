@@ -41,6 +41,7 @@ const statsInfo = (c: Campaign) => <div className={"flex flex-col gap-y-2"}>
     </div>}
 
     {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-row"}><div className={"text-xs text-gray-500"}>Unsubscribes:</div><div className={"text-xs text-gray-500"}>{c.unsubscribeCount}</div></div>}
+    {c.status === CampaignStatus.SENT.toString() && <div className={"flex flex-row"}><div className={"text-xs text-gray-500"}>Orders:</div><div className={"text-xs text-gray-500"}>{c.ordersGenerated}</div></div>}
 </div>
 const statusInfo = (c: Campaign) => <>
     {c.status === CampaignStatus.SCHEDULED.toString() &&
