@@ -368,6 +368,7 @@ export type Campaign = {
     sentToCount: number // stored in DB after campaign is sent
     targetSubscriberCount: number // temporary field when creating campaign
     unsubscribeCount: number
+    ordersGenerated: number
     thumbnail: string
     excludedAudiences: ProductVariant[]
     excludedOpenedCampaigns: Campaign[]
