@@ -21,6 +21,7 @@ import CustomerBasicInfo from "../../../../../../components/customer-basic-info"
 import {group} from "group-items";
 import {toastOptions} from "../../../../../../utils/toast-options";
 import {toast, ToastContainer} from "react-toastify";
+import GroupTicketsByOrder from "../../../../../../components/group-tickets-by-order";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
     return tickets.map((t: any) => t[1].length).reduce((partialSum: number, a: number) => partialSum + a, 0)
@@ -84,7 +85,6 @@ export default function Page({params}: any) {
             </ul>
         </div>
         <PageNameNew title={"Event Tickets"}><EventTabs activeId={"tickets"} product={product}/></PageNameNew>
-
         {product.variants.length > 1 && <div className="mb-6">
             <div className="form-control w-full max-w-xs">
                 <Formik initialValues={{}} onSubmit={e => console.log("s")}>
@@ -96,7 +96,7 @@ export default function Page({params}: any) {
             </div>
         </div>}
         {tickets && tickets.length !== 0 && <div className={"flex flex-col gap-y-4"}>
-            <div className={"flex flex-col gap-y-4 sm:flex-row sm:gap-y-0 justify-between items-center max-w-lg"}>
+            <div className={"flex flex-col gap-y-4 sm:flex-row sm:gap-y-0 justify-between items-center max-w-xl"}>
                 <div>
                     <dl>
                         <div  className="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6">
@@ -114,6 +114,9 @@ export default function Page({params}: any) {
                     </label>
                 </div>
                 <div>{variant && <button className={"btn btn-sm btn-primary"} onClick={() => window.print()}>Print</button>}</div>
+                {variant && <GroupTicketsByOrder variantId={variant.id} onSuccess={() => {
+                    loadVariant(variant.id)
+                }}/>}
             </div>
 
             { (sortByName && showUngrouped) && <TableWrapper skipPadding={true}>

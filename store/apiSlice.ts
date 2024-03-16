@@ -105,6 +105,7 @@ import {NotifyWhenProductAvailableValues} from "../components/notify-when-produc
 import {ParticipantContentBlockValues} from "../components/participant-profile";
 import {SwapValues} from "../app/admin/(default)/analytics/orders/[orderId]/swap/page";
 import {SubscriberValues} from "../components/edit-subscriber";
+import {GroupTicketsByOrderValues} from "../components/group-tickets-by-order";
 
 
 // Define our single API slice object
@@ -1457,12 +1458,20 @@ export const apiSlice = createApi({
             query: (accountId) => ( {url: `/admin/accounts/${accountId}/profit-share/summary`}),
             transformResponse: (response: {data: VariantPaymentAmounts[]}) => response.data
         }),
+        groupTicketsByOrder: builder.mutation<void, GroupTicketsByOrderValues>({
+            query: (payload) => ({
+                url: `/admin/tickets/group-tickets`,
+                method: 'POST',
+                body: payload
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGroupTicketsByOrderMutation,
     useLazyGetProfitSharingVariantPaymentAmountsQuery,
     useLazySearchSubscribersQuery,
     useDeleteCampaignMutation,
