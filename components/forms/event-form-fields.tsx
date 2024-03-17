@@ -249,7 +249,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                  name="paymentStrategy" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Select an option"
                                  options={ PAYMENT_STRATEGIES }/>
-                        <div className="tooltip" data-tip="You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. This setting cannot be changed once the first order has been received.">
+                        <div className="tooltip" data-tip="You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. There is a very small fee (0.25%) if you choose one-time payment at the end. This setting cannot be changed once the first order has been received.">
                             <div className={"text-xs text-gray-500 mb-3"}>What is this?</div>
                         </div>
                     </div>
