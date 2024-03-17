@@ -852,3 +852,31 @@ export type VariantPaymentAmounts = {
     amounts: DeferredPaymentAmount[],
     taxAmounts: DeferredPaymentAmount[],
 }
+
+export type AdPlatform = {
+    id: number
+    name: string
+    identifier: string
+}
+
+export type AdPlatformAccount = {
+    id: number
+    ad_platform: AdPlatform
+}
+
+export type ReferenceData = {
+    id: string
+    key: string
+    description: string
+}
+
+export type AdCampaign = {
+    id: number
+    name: string
+    ad_platform_campaigns: AdPlatformCampaign[]
+}
+
+export type AdPlatformCampaign = {
+    id: number
+    ad_platform_account: AdPlatformAccount
+}

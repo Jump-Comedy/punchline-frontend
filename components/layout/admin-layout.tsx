@@ -58,6 +58,7 @@ const nav: NavItem[] = [
     { name: 'Manage Events', href: '/admin/events/upcoming', icon: CalendarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL, Privileges.SCANNER]},
     { name: 'Orders', href: '/admin/analytics/orders', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
     { name: 'Comic Profile', href: '/admin/comic/profile/edit', icon: FaAddressCard, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Ad Campaigns', href: '/admin/ad-campaigns', icon: FaAddressCard, current: false, roles: [ROLE_ADMIN], privileges: [] },
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },

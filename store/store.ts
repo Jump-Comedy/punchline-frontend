@@ -11,12 +11,14 @@ import {reportingSlice} from "./reportingSlice";
 import userReducer from "./user-slice";
 import accountReducer from "./account-slice";
 import posReducer from "./pos-slice";
+import {adsSlice} from "./adsSlice";
 
 export const store = configureStore({
     reducer: {
         'cart': cartReducer,
         [apiSlice.reducerPath]: apiSlice.reducer,
         [reportingSlice.reducerPath]: reportingSlice.reducer,
+        [adsSlice.reducerPath]: adsSlice.reducer,
         'messages': messagesReducer,
         'user': userReducer,
         'region': regionReducer,
@@ -25,7 +27,7 @@ export const store = configureStore({
         'pos': posReducer
     },
     middleware: getDefaultMiddleware =>
-    getDefaultMiddleware().concat(apiSlice.middleware).concat(reportingSlice.middleware),
+    getDefaultMiddleware().concat(apiSlice.middleware).concat(reportingSlice.middleware).concat(adsSlice.middleware),
     devTools: true,
 })
 const makeStore = () => store;
