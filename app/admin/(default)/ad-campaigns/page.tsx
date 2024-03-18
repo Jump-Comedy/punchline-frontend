@@ -1,6 +1,9 @@
 "use client"
 import {PageNameNew} from "../../../../components/page-name-new";
 import useAdCampaigns from "../../../../hooks/ad-campaigns";
+import Link from "next/link";
+import TableWrapper from "../../../../components/tables/table-wrapper";
+import TableColumn from "../../../../components/tables/table-column";
 
 export default function Page() {
     const {adCampaigns} = useAdCampaigns()
@@ -8,11 +11,22 @@ export default function Page() {
     if (!adCampaigns) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Ad Campaigns"}>
-            <button className={"btn btn-primary"}>Create Ad Campaign</button>
+            <Link href={"/admin/ad-campaigns/create/select-ad-platforms"} className={"btn btn-primary"}>Create Ad Campaign</Link>
         </PageNameNew>
 
-        {JSON.stringify(adCampaigns, null, 2)}
 
+        <TableWrapper>
+            <thead className="bg-gray-50">
+                <TableColumn heading={true}>Name</TableColumn>
+                <TableColumn heading={true}>Platforms</TableColumn>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+            {adCampaigns.map(ad => <tr id={`${ad.id}`}>
+                <TableColumn>{ad.name}</TableColumn>
+                <TableColumn>{ad.ad_platform_campaigns.map(apc => apc.ad_platform_account.ad_platform.name).join(", ")}</TableColumn>
+            </tr>)}
+            </tbody>
+        </TableWrapper>
     </>
 
 }

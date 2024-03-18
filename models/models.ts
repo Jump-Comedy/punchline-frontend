@@ -862,6 +862,7 @@ export type AdPlatform = {
 export type AdPlatformAccount = {
     id: number
     ad_platform: AdPlatform
+    external_ad_account_identifier: string
 }
 
 export type ReferenceData = {

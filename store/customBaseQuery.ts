@@ -31,5 +31,12 @@ export const reportingBaseQuery = fetchBaseQuery({
 
 export const adsBaseQuery = fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL as string,
-    credentials: 'include', // This allows server to set cookies
+    prepareHeaders: (headers, { getState, endpoint }) => {
+        const adminUser = (getState() as any).user.admin;
+        if (adminUser) {
+            headers.set('Authorization', `Bearer ${adminUser.api_token}`)
+        }
+        return headers
+    },
+    credentials: 'include',
 })
