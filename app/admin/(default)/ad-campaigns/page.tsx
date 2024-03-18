@@ -21,7 +21,7 @@ export default function Page() {
                 <TableColumn heading={true}>Platforms</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
-            {adCampaigns.map(ad => <tr id={`${ad.id}`}>
+            {adCampaigns.map(ad => <tr key={`${ad.id}`}>
                 <TableColumn>{ad.name}</TableColumn>
                 <TableColumn>{ad.ad_platform_campaigns.map(apc => apc.ad_platform_account.ad_platform.name).join(", ")}</TableColumn>
             </tr>)}
