@@ -349,6 +349,13 @@ export const apiSlice = createApi({
                 body: payload
             }),
         }),
+        sendEmailByProduct: builder.mutation({
+            query: (payload) => ({
+                url: `/admin/email/send-by-product`,
+                method: 'POST',
+                body: payload
+            }),
+        }),
         refundOrderItems: builder.mutation({
             query: (payload) => ({
                 url: `/admin/orders/${payload.orderId}/claims`,
@@ -373,6 +380,9 @@ export const apiSlice = createApi({
         }),
         getCustomerCountByVariantId: builder.query<any, string>({
             query: (variantId) => `/admin/variants/${variantId}/customers/count`,
+        }),
+        getCustomerCountByProductId: builder.query<any, string>({
+            query: (productId) => `/admin/products/${productId}/customers/count`,
         }),
         getRegions: builder.query<Region[], void>({
             query: () => `/store/regions`,
@@ -1661,9 +1671,11 @@ export const {
     useUnfollowVenueMutation,
     useFollowVenueMutation,
     useLazyGetCustomerCountByVariantIdQuery,
+    useLazyGetCustomerCountByProductIdQuery,
     useGetCountriesQuery,
     useGetProvincesQuery,
     useSendEmailByProductVariantMutation,
+    useSendEmailByProductMutation,
     useLazyGetTransfersForConnectedAccountQuery,
     useCancelTipPaymentIntentMutation,
     useCreateTipPaymentIntentMutation,

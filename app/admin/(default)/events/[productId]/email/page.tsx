@@ -1,83 +1,58 @@
 "use client"
 import * as React from "react";
-import {useCallback, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {
-    useGetProductQuery,
-    useLazyGetCustomerCountByVariantIdQuery,
-    useLazyGetProductsToManageQuery,
+    useLazyGetCustomerCountByProductIdQuery,
+    useLazyGetCustomerCountByVariantIdQuery, useSendEmailByProductMutation,
     useSendEmailByProductVariantMutation
 } from "../../../../../../store/apiSlice";
-import {Product} from "@medusajs/medusa";
 import {Form, Formik} from "formik";
 import {SelectInput} from "../../../../../../components/forms/select-input";
-import {useAppDispatch} from "../../../../../../store/store";
-import {EventListFilterTypes, ProductVariant} from "../../../../../../models/models";
+import {ProductVariant} from "../../../../../../models/models";
 import {TextInput} from "../../../../../../components/forms/text-input";
-import {addError, addSuccess} from "../../../../../../store/messages-slice";
 import Link from "next/link";
 import {getVariantDisplayTitle} from "../../../../../../components/variant-info";
 import {EventTabs} from "../../../../../../components/event-tabs";
-import {selectAccount} from "../../../../../../store/account-slice";
-import {useSelector} from "react-redux";
 import {PageNameNew} from "../../../../../../components/page-name-new";
+import useProduct from "../../../../../../hooks/product";
+import {FaCheckCircle} from "react-icons/fa";
+import {useToastErrorHandler} from "../../../../../../hooks/toast-error-handler";
 
 type SendEmailValues = {
     productId: string
-    variantId: string
+    variantId?: string
     subject: string
     body: string
     replyTo: string
 
 }
 export default function Page({params}: any) {
-    const [getProducts] = useLazyGetProductsToManageQuery()
+    const product = useProduct(params.productId)
     const [getEmailCountByVariantId] = useLazyGetCustomerCountByVariantIdQuery()
+    const [getEmailCountByProductId] = useLazyGetCustomerCountByProductIdQuery()
     const [sendEmailByProductVariant] = useSendEmailByProductVariantMutation()
-    const [products, setProducts] = useState<Product[]>([])
-    const [variants, setVariants] = useState<ProductVariant[]>()
+    const [sendEmailByProduct] = useSendEmailByProductMutation()
+    const [variantId, setVariantId] = useState<string>()
     const [emailCount, setEmailCount] = useState()
-    const dispatch = useAppDispatch();
-    const {data: product} = useGetProductQuery(params.productId)
-    const account = useSelector(selectAccount)
+    const [emailSent, setEmailSent] = useState(false)
 
-
-    const sendEmail = async (values: SendEmailValues) => {
-        try {
-            await sendEmailByProductVariant(values).unwrap()
-            dispatch(addSuccess("Email sent"))
-        } catch (e: any) {
-            dispatch(addError(e.data.error))
-            window.scrollTo(0, 0)
+    const sendEmail = useToastErrorHandler(async (values: SendEmailValues) => {
+        if (variantId) {
+            await sendEmailByProductVariant({...values, variantId}).unwrap()
+        } else {
+            await sendEmailByProduct(values).unwrap()
         }
-    }
+        setEmailSent(true)
+    })
 
-    const setSelectedProduct = useCallback((productId: string) => {
-       const p = products.find(p => p.id === productId)
-        if (p) {
-            setVariants(p.variants)
-        }
-    }, [products])
 
     useEffect(() => {
-        if (!account) return
-        setSelectedProduct(params.productId)
-        const load = async () => {
-            const products = await getProducts({offset: 0, limit: 25, accountId: account.id, filterType: EventListFilterTypes.SHOW_ALL})
-            setProducts(products.data?.items as Product[])
+        if (variantId) {
+            getEmailCountByVariantId(variantId).then(r => setEmailCount(r.data.emailCount))
+        } else if (product) {
+            getEmailCountByProductId(product.id).then(r => setEmailCount(r.data.emailCount))
         }
-        load()
-    }, [getProducts, params.productId, products, account, setSelectedProduct])
-
-    if (!products) return <>Loading...</>
-
-    async function showEmailByVariantId(variantId: string) {
-        if (variantId === "Select a Show") {
-            setEmailCount(undefined)
-        } else {
-            const emailCount = await getEmailCountByVariantId(variantId)
-            setEmailCount(emailCount.data.emailCount)
-        }
-    }
+    }, [product, variantId]);
 
     if (!product) return <div>Loading...</div>
     return <>
@@ -89,61 +64,45 @@ export default function Page({params}: any) {
         </div>
         <PageNameNew title={"Send Email"}><EventTabs activeId={"email"} product={product}/></PageNameNew>
 
-        <Formik initialValues={{
-        body: '',
-        subject: '',
-        variantId: '',
-        replyTo: '',
-        productId: params.productId
-    }} onSubmit={sendEmail}>{props => <Form>
-        <div className="mb-6">
-            <div className="form-control w-full max-w-xs">
-                <SelectInput label="Select an Event" className="select select-bordered"
-                             name="productId" optionDisplayField="title"
-                             onChange={(e: any) => {setSelectedProduct(e.target.value); props.values.productId = e.target.value}}
-                             optionValueField="id" defaultDisplay="Select an Event"
-                             options={products}/>
-            </div>
-        </div>
+        {!emailSent && <Formik initialValues={{
+            body: '',
+            subject: '',
+            replyTo: '',
+            productId: product.id
+        }} onSubmit={sendEmail}>{props => <Form className={"flex flex-col gap-y-4 max-w-xl"}>
+            {product.variants.length > 1 && <SelectInput label="Send Email To" className="select select-bordered"
+                                                         name="variantId"
+                                                         optionDisplayField={(v: ProductVariant) => getVariantDisplayTitle(v)}
+                                                         onChange={(e: any) => {
+                                                             props.handleChange(e)
+                                                             setVariantId(e.target.value === "all" ? undefined : e.target.value)
+                                                         }}
+                                                         defaultDisplayValue={"all"}
+                                                         optionValueField="id"
+                                                         defaultDisplay="Everyone who bought a ticket to any show"
+                                                         options={product.variants}/>}
 
-        {variants && <><div className="mb-6">
-            <div className="form-control w-full max-w-xs">
-                <SelectInput label="Select a Show" className="select select-bordered"
-                             name="variantId" optionDisplayField={(v: ProductVariant) => getVariantDisplayTitle(v)}
-                             onChange={(e: any) => {showEmailByVariantId(e.target.value); props.values.variantId = e.target.value}}
-                             optionValueField="id" defaultDisplay="Select a Show"
-                             options={variants}/>
-            </div>
-        </div>
+            <TextInput label="Reply To Email" name="replyTo" type="text"
+                       className="input input-bordered w-full max-w-xs"/>
 
-            <div className="mb-6">
-                <div className="form-control w-full max-w-xs">
-                    <TextInput label="Reply To Email" name="replyTo" type="text"
-                               className="input input-bordered w-full max-w-xs"/>
-                </div>
-            </div>
+            {emailCount &&
+                <div className="badge badge-primary">You are sending an email to {emailCount} recipients</div>}
 
-        {emailCount && <div className="mb-6">
-                <div className="badge badge-primary">You are sending an email to {emailCount} recipients</div>
-            </div> }
+            <TextInput label="Subject" name="subject" type="text"
+                       className="input input-bordered w-full max-w-xs"/>
 
-        <div className="mb-6">
-            <div className="form-control w-full max-w-xs">
-                <TextInput label="Subject" name="subject" type="text"
-                           className="input input-bordered w-full max-w-xs"/>
-            </div>
-        </div>
+            <TextInput label="Content" name="body" textarea
+                       className="textarea textarea-bordered h-48"/>
 
-        <div className="mb-6">
-            <div className="form-control">
-                <TextInput label="Content" name="body" textarea
-                           className="textarea textarea-bordered h-48"/>
+            <div>
+                <button className="btn btn-primary" type="submit">Send Email</button>
             </div>
-        </div>
-            <div className="mb-6">
-                <button className="btn btn-active" type="submit">Send Email</button>
-            </div>
-        </>}
-       </Form>}
-    </Formik></>
+        </Form>}
+        </Formik>}
+        {emailSent && <div className={"flex flex-col items-center gap-y-4"}>
+            <div>Email Sent</div>
+            <FaCheckCircle className={"text-green-700 text-7xl"}/>
+        </div>}
+
+    </>
 }
