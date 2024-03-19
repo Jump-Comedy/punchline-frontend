@@ -12,6 +12,7 @@ import userReducer from "./user-slice";
 import accountReducer from "./account-slice";
 import posReducer from "./pos-slice";
 import {adsSlice} from "./adsSlice";
+import adCampaignReducer from "./ad-campaign-slice";
 
 export const store = configureStore({
     reducer: {
@@ -24,7 +25,8 @@ export const store = configureStore({
         'region': regionReducer,
         'site': siteReducer,
         'account': accountReducer,
-        'pos': posReducer
+        'pos': posReducer,
+        'adCampaign': adCampaignReducer
     },
     middleware: getDefaultMiddleware =>
     getDefaultMiddleware().concat(apiSlice.middleware).concat(reportingSlice.middleware).concat(adsSlice.middleware),
