@@ -538,7 +538,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
             </div>
                     {participantWhoseProfileCanBeAddedToDescription && <div className={`modal ${participantWhoseProfileCanBeAddedToDescription ? 'modal-open' : ''}`}>
                         <div className="modal-box">
-                            <h3 className="font-bold text-lg">Add {participantWhoseProfileCanBeAddedToDescription.name}'s bio to show description?</h3>
+                            <h3 className="font-bold text-lg">Add {participantWhoseProfileCanBeAddedToDescription.name}&apos;s bio to show description?</h3>
                             <div className="py-4">
 
                             </div>
