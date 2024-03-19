@@ -12,6 +12,7 @@ import {CheckboxInput} from "../../../../../../components/forms/checkbox-input";
 import {TextInput} from "../../../../../../components/forms/text-input";
 import {useSelector} from "react-redux";
 import _ from "lodash";
+import ConnectAdPlatforms from "../../../../../../components/connect-ad-platforms";
 
 type SelectCampaignPlatformValues = {
     name: string
@@ -33,6 +34,7 @@ export default function Page() {
     if (!adPlatformAccounts || !adPlatformsAndName) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Ad Platforms"}/>
+        {adPlatformAccounts.length !== 0 ? <ConnectAdPlatforms/> :
         <Formik enableReinitialize={true} initialValues={adPlatformsAndName} onSubmit={onSubmit}>{props => <Form className={"max-w-xl"}>
             <div className={"flex flex-col gap-4"}>
                 <TextInput placeholder={"Something to identify your campaign"} name={"name"} label={"Campaign Name"}/>
@@ -52,6 +54,6 @@ export default function Page() {
                     </button>
                 </div>
             </div>
-        </Form>}</Formik>
+        </Form>}</Formik>}
     </div>
 }
