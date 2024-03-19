@@ -1,11 +1,12 @@
 import React from 'react'
 import CreatableSelect from 'react-select/creatable';
 import {Participant} from "../models/models";
-import {useGetParticipantsQuery} from "../store/apiSlice";
+import {ActionMeta} from "react-select";
 
 type DropdownMultipleComboboxProps = {
     defaultValues: Participant[]
-    onChange: (val: any) => void
+    // reason for any: https://stackoverflow.com/questions/53412934/disable-allowing-assigning-readonly-types-to-non-readonly-types
+    onChange: (val: any, actionMeta: ActionMeta<Participant>) => void
     onCreateOption?: (val: any) => void
     participants: Participant[]
 }

@@ -6,7 +6,8 @@ import {useCallback, useEffect, useState} from "react";
 import {
     useGetCustomerPaysPriceMutation,
     useInviteParticipantMutation,
-    useLazyGetAllParticipantsQuery
+    useLazyGetAllParticipantsQuery,
+    useLazyGetParticipantQuery
 } from "../../store/apiSlice";
 import {Form, Formik, FormikProps} from "formik";
 import {formatDateStored, toShowtime} from "../../utils/date";
@@ -40,6 +41,7 @@ import {formatAmount} from "../../utils/price";
 import EditReminderMessage from "../edit-reminder-message";
 import {FaExpand, FaMinus, FaPlus} from "react-icons/fa";
 import {FaMinimize} from "react-icons/fa6";
+import {ActionMeta} from "react-select";
 
 type EventFormFieldsProps = {
     onSubmit: (a: EventValues) => void
@@ -120,6 +122,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const adminUser = useAdminUser()
     const {productCategories} = useProductCategories()
     const [getParticipants] = useLazyGetAllParticipantsQuery()
+    const [getParticipant] = useLazyGetParticipantQuery()
     const [inviteParticipant] = useInviteParticipantMutation()
     const [participants, setParticipants] = useState<Participant[]>([])
     const [render, setRender] = useState(0)
@@ -134,6 +137,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     const [getCustomerPaysPrice] = useGetCustomerPaysPriceMutation()
     const [variantIndexToCustomerPaysPriceText, setVariantIndexToCustomerPaysPriceText] = useState(new Map<number, string>)
     const [reminderMessageIndex, setReminderMessageIndex] = useState(-1)
+    const [participantWhoseProfileCanBeAddedToDescription, setParticipantWhoseProfileCanBeAddedToDescription] = useState<Participant>()
 
     function getCustomerPaysPriceText(customerPaysPrice: number) {
         if (!_.isNumber(customerPaysPrice)) {
@@ -236,6 +240,17 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
     }, [initialValues.externalOrderUrl, initialValues.availableAt, initialValues.lowInventoryMessage])
 
     if (!adminUser || !account || !productCategories) return <div>Loading...</div>
+
+    async function checkIfParticipantBioIsEligibleToBeAddedToDescription(actionMeta: ActionMeta<Participant>) {
+        const MINIMUM_CHARS_IN_BIO = 20
+        if (actionMeta.action === "select-option" && actionMeta.option) {
+            const participant = await getParticipant(actionMeta.option.id).unwrap()
+            if (participant && participant.profile.length > MINIMUM_CHARS_IN_BIO) {
+                setParticipantWhoseProfileCanBeAddedToDescription(participant)
+            }
+        }
+    }
+
     return <>
         <Formik enableReinitialize={true} initialValues={initialValues} onSubmit={submitHandler}>{props =>
         <Form>
@@ -485,7 +500,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 setShowNewParticipantModal(true)
                                 setNewParticipantShowIndex(i)
                                 props.values.participantName = e
-                            }} onChange={(val: any) => { show.headliners = val}} defaultValues={show.headliners}/>
+                            }} onChange={async (val: any, actionMeta: ActionMeta<Participant>) => {
+                                show.headliners = val
+                                await checkIfParticipantBioIsEligibleToBeAddedToDescription(actionMeta);
+                            }} defaultValues={show.headliners}/>
                         </div>
                         <div className={"form-control"}>
                             <div className={"label"}><span className={"label-text"}>Comics (optional)</span></div>
@@ -494,7 +512,10 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                                 setShowNewParticipantModal(true)
                                 setNewParticipantShowIndex(i)
                                 props.values.participantName = e
-                            }}  onChange={(val: any) => { show.participants = val}} defaultValues={show.participants}/>
+                            }}  onChange={async (val: any, actionMeta: ActionMeta<Participant>) => {
+                                show.participants = val
+                                await checkIfParticipantBioIsEligibleToBeAddedToDescription(actionMeta);
+                            }} defaultValues={show.participants}/>
                         </div>
                     </div>
                 </div>
@@ -515,6 +536,22 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
                     </div>
                 </div>
             </div>
+                    {participantWhoseProfileCanBeAddedToDescription && <div className={`modal ${participantWhoseProfileCanBeAddedToDescription ? 'modal-open' : ''}`}>
+                        <div className="modal-box">
+                            <h3 className="font-bold text-lg">Add {participantWhoseProfileCanBeAddedToDescription.name}'s bio to show description?</h3>
+                            <div className="py-4">
+
+                            </div>
+                            <div className={"pb-3 text-gray-500"}>{participantWhoseProfileCanBeAddedToDescription.profile}</div>
+                            <div className="modal-action">
+                                <button type={"button"} className="btn btn-ghost" onClick={e => setParticipantWhoseProfileCanBeAddedToDescription(undefined)}>Cancel</button>
+                                <button type={"button"} className={"btn btn-primary"} onClick={e => {
+                                    props.setFieldValue("description", props.values.description + "\n\n" + participantWhoseProfileCanBeAddedToDescription.profile)
+                                    setParticipantWhoseProfileCanBeAddedToDescription(undefined)
+                                }}>Add to Show Description</button>
+                            </div>
+                        </div>
+                    </div>}
             <ToastContainer/>
             </div>
 
