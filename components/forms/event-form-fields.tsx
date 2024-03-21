@@ -245,7 +245,7 @@ export function EventFormFields({onSubmit, initialValues, submitButtonText}: Eve
         const MINIMUM_CHARS_IN_BIO = 20
         if (actionMeta.action === "select-option" && actionMeta.option) {
             const participant = await getParticipant(actionMeta.option.id).unwrap()
-            if (participant && participant.profile.length > MINIMUM_CHARS_IN_BIO) {
+            if (participant && participant.profile?.length > MINIMUM_CHARS_IN_BIO) {
                 setParticipantWhoseProfileCanBeAddedToDescription(participant)
             }
         }
