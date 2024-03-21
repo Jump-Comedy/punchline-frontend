@@ -8,12 +8,13 @@ export default function useAdPlatformAccounts() {
     const account = useSelector(selectAccount)
     const [adPlatformAccounts, setAdPlatformAccounts] = useState<AdPlatformAccount[]>()
     const [getAdPlatformAccounts] = useLazyGetAdPlatformAccountsQuery()
+    const [render, setRender] = useState(0)
 
     useEffect(() => {
         if (!account) return
         getAdPlatformAccounts(account.id).then(r => setAdPlatformAccounts(r.data))
 
-    }, [account]);
+    }, [account, render]);
 
-    return {adPlatformAccounts}
+    return {adPlatformAccounts, fetch: () => setRender(r => r + 1)}
 }

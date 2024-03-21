@@ -13,6 +13,8 @@ import {TextInput} from "../../../../../../components/forms/text-input";
 import {useSelector} from "react-redux";
 import _ from "lodash";
 import ConnectAdPlatforms from "../../../../../../components/connect-ad-platforms";
+import { useUpdateMetaAdAccountsMutation } from "../../../../../../store/adsSlice";
+import {selectAccount} from "../../../../../../store/account-slice";
 
 type SelectCampaignPlatformValues = {
     name: string
@@ -20,10 +22,13 @@ type SelectCampaignPlatformValues = {
 }
 
 export default function Page() {
-    const {adPlatformAccounts} = useAdPlatformAccounts()
+    const {adPlatformAccounts, fetch} = useAdPlatformAccounts()
     const router = useRouter()
     const dispatch = useAppDispatch()
     const adPlatformsAndName = useSelector(selectAdPlatformsAndName)
+    const account = useSelector(selectAccount)
+
+    const [updateMetaAdAccounts] = useUpdateMetaAdAccountsMutation()
 
 
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignPlatformValues) => {
@@ -31,10 +36,20 @@ export default function Page() {
         router.push("/admin/ad-campaigns/create/select-campaign-objectives")
     })
 
+    const onFacebookSuccess = useToastErrorHandler(async (authResponse: any) => {
+        if (!account) return
+        await updateMetaAdAccounts({
+            sluat: authResponse.accessToken,
+            user_id: authResponse.userID,
+            account_id: account.id
+        }).unwrap()
+        fetch()
+    }, "Accounts added successfully")
+
     if (!adPlatformAccounts || !adPlatformsAndName) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Ad Platforms"}/>
-        {adPlatformAccounts.length !== 0 ? <ConnectAdPlatforms/> :
+        {adPlatformAccounts.length === 0 ? <ConnectAdPlatforms onFacebookSuccess={onFacebookSuccess}/> :
         <Formik enableReinitialize={true} initialValues={adPlatformsAndName} onSubmit={onSubmit}>{props => <Form className={"max-w-xl"}>
             <div className={"flex flex-col gap-4"}>
                 <TextInput placeholder={"Something to identify your campaign"} name={"name"} label={"Campaign Name"}/>

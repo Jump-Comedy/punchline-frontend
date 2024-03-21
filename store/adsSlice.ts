@@ -1,7 +1,7 @@
 // Import the RTK Query methods from the React-specific entry point
 import {createApi} from '@reduxjs/toolkit/query/react'
 import {adsBaseQuery} from "./customBaseQuery";
-import {AdCampaign, AdPlatformAccount, ReferenceData} from "../models/models";
+import {AdCampaign, AdPlatformAccount, ReferenceData, Ticket} from "../models/models";
 
 
 // Define our single API slice object
@@ -22,7 +22,14 @@ export const adsSlice = createApi({
         getMetaCampaignObjectives: builder.query<ReferenceData[], void>({
             query: () => `/api/references/meta/campaign-objectives`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
-        })
+        }),
+        updateMetaAdAccounts: builder.mutation<void, any>({
+            query: (payload) => ({
+                url: `/api/meta/update-ad-accounts`,
+                method: 'POST',
+                body: payload
+            })
+        }),
     })
 })
 
@@ -31,5 +38,6 @@ export const adsSlice = createApi({
 export const {
     useLazyGetAdCampaignsQuery,
     useGetMetaCampaignObjectivesQuery,
-    useLazyGetAdPlatformAccountsQuery
+    useLazyGetAdPlatformAccountsQuery,
+    useUpdateMetaAdAccountsMutation,
 } = adsSlice

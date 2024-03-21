@@ -3,7 +3,7 @@ import Script from "next/script";
 type FacebookLoginProps = {
     appId: string
     onSuccess: (authResponse: any) => void
-    onError: (response: any) => void
+    onError?: (response: any) => void
 }
 export default function FacebookLogin({appId, onSuccess, onError}: FacebookLoginProps) {
     const handle = () => {
@@ -15,7 +15,9 @@ export default function FacebookLogin({appId, onSuccess, onError}: FacebookLogin
                 // You can now post events to Facebook using the Facebook Graph API
                 // Use the 'response.authResponse.accessToken' to make API requests
             } else {
-                onError(response)
+                if (onError) {
+                    onError(response)
+                }
                 console.log('User cancelled login or did not fully authorize.');
             }
         }, { scope: 'ads_management,ads_read, pages_manage_engagement,pages_manage_posts,pages_read_engagement,pages_read_user_content' });
