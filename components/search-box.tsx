@@ -12,7 +12,7 @@ type SearchBoxProps = {
     getSelectableUrl?: (result: any) => string
     filter?: string,
     onSelect?: (result: any) => void
-    searchResultItemRenderer: (item: any, index: number) => React.ReactNode
+    searchResultItemRenderer?: (item: any, index: number) => React.ReactNode
 }
 
 export default function SearchBox({searchResultItemRenderer, onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
