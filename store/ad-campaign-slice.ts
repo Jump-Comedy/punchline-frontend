@@ -7,6 +7,7 @@ export type CreatAdCampaignState = {
     ad_platform_name: string
     campaign_objective: string
     ad_platform_identifier: string
+    country: string
 }
 
 const initialState: CreatAdCampaignState = {
@@ -14,7 +15,8 @@ const initialState: CreatAdCampaignState = {
     campaign_objective: "",
     ad_platform_name: "",
     ad_platform_identifier: "",
-    ad_platform_account_id: -1
+    ad_platform_account_id: -1,
+    country: "CA"
 };
 
 const adCampaignSlice = createSlice({

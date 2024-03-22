@@ -861,8 +861,15 @@ export type AdPlatform = {
 
 export type AdPlatformAccount = {
     id: number
+    access_token: string
     ad_platform: AdPlatform
     external_ad_account_identifier: string
+}
+
+export type MetaCity = {
+    key: string
+    name: string
+    region: string
 }
 
 export type ReferenceData = {

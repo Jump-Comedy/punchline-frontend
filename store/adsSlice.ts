@@ -1,7 +1,7 @@
 // Import the RTK Query methods from the React-specific entry point
 import {createApi} from '@reduxjs/toolkit/query/react'
 import {adsBaseQuery} from "./customBaseQuery";
-import {AdCampaign, AdPlatformAccount, ReferenceData, Ticket} from "../models/models";
+import {AdCampaign, AdPlatformAccount, MetaCity, ReferenceData, Ticket} from "../models/models";
 
 
 // Define our single API slice object
@@ -23,6 +23,18 @@ export const adsSlice = createApi({
             query: () => `/api/references/meta/campaign-objectives`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
+        getMetaCountries: builder.query<ReferenceData[], void>({
+            query: () => `/api/references/meta/countries`,
+            transformResponse: (response: {data: ReferenceData[]}) => response.data,
+        }),
+        searchMetaCities: builder.query<MetaCity[], {access_token: string, search_string: string, country_code: string}>({
+            query: (payload) => `/api/meta/cities?access_token=${payload.access_token}&query=${payload.search_string}&country_code=${payload.country_code}`,
+            transformResponse: (response: {data: MetaCity[]}) => response.data,
+        }),
+        getAdPlatformAccount: builder.query<AdPlatformAccount, number>({
+            query: (id) => `/api/ad-platform-accounts/${id}`,
+            transformResponse: (response: {data: AdPlatformAccount}) => response.data,
+        }),
         updateMetaAdAccounts: builder.mutation<void, any>({
             query: (payload) => ({
                 url: `/api/meta/update-ad-accounts`,
@@ -36,6 +48,9 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useLazyGetAdPlatformAccountQuery,
+    useLazySearchMetaCitiesQuery,
+    useGetMetaCountriesQuery,
     useLazyGetAdCampaignsQuery,
     useGetMetaCampaignObjectivesQuery,
     useLazyGetAdPlatformAccountsQuery,
