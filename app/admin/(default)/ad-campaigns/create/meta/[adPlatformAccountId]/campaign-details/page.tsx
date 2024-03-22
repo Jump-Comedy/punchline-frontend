@@ -1,57 +1,53 @@
 "use client"
-import {PageNameNew} from "../../../../../../../components/page-name-new";
-import {useSelector} from "react-redux";
-import {addCampaignObjective, selectCreateAdCampaign} from "../../../../../../../store/ad-campaign-slice";
+import {PageNameNew} from "../../../../../../../../components/page-name-new";
 import {FaAnglesLeft, FaAnglesRight} from "react-icons/fa6";
 import React, {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import {Form, Formik} from "formik";
-import {useToastErrorHandler} from "../../../../../../../hooks/toast-error-handler";
-import {useAppDispatch} from "../../../../../../../store/store";
-import {
-    useGetMetaCampaignObjectivesQuery,
-    useGetMetaCountriesQuery,
-    useLazyGetAdPlatformAccountQuery
-} from "../../../../../../../store/adsSlice";
-import {SelectInput} from "../../../../../../../components/forms/select-input";
-import SelectMetaCities from "../../../../../../../components/forms/select-meta-cities";
+import {useToastErrorHandler} from "../../../../../../../../hooks/toast-error-handler";
+import {useGetMetaCountriesQuery, useLazyGetAdPlatformAccountQuery} from "../../../../../../../../store/adsSlice";
+import {SelectInput} from "../../../../../../../../components/forms/select-input";
+import SelectMetaCities from "../../../../../../../../components/forms/select-meta-cities";
+import SelectMetaBudget from "../../../../../../../../components/forms/select-meta-budget";
+import SelectMetaTimes from "../../../../../../../../components/forms/select-meta-times";
+import {TextInput} from "../../../../../../../../components/forms/text-input";
 
 type SelectCampaignObjectiveValues = {
     campaign_objective: string
+    optimization_goal: string
+    billing_event: string
     country: string
+    start_time: Date
+    end_time: Date
 }
 
-export default function Page() {
+export default function Page({params}: any) {
     const router = useRouter()
-    const dispatch = useAppDispatch()
-    const createAdCampaign = useSelector(selectCreateAdCampaign)
-    const {data: campaignObjectives} = useGetMetaCampaignObjectivesQuery()
     const {data: countries} = useGetMetaCountriesQuery()
     const [getAdPlatformAccount] = useLazyGetAdPlatformAccountQuery()
     const [accessToken, setAccessToken] = useState<string>()
 
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignObjectiveValues) => {
-        dispatch(addCampaignObjective(values))
     })
 
     useEffect(() => {
-        if (!createAdCampaign) return
-        getAdPlatformAccount(createAdCampaign.ad_platform_account_id).then(r => setAccessToken(r.data?.access_token))
-    }, [createAdCampaign])
+        getAdPlatformAccount(params.adPlatformAccountId).then(r => setAccessToken(r.data?.access_token))
+    }, [])
 
-    if (!createAdCampaign || !campaignObjectives || !accessToken) return <div>Loading...</div>
+    if (!accessToken) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Campaign Objectives"}/>
 
         <Formik initialValues={{
-            campaign_objective: createAdCampaign.campaign_objective,
-            country: createAdCampaign.country
+            end_time: new Date(),
+            start_time: new Date(),
+            campaign_objective: "OUTCOME_SALES",
+            optimization_goal: "OFFSITE_CONVERSIONS",
+            billing_event: "IMPRESSIONS",
+            country: ""
         }} onSubmit={onSubmit}>{props => <Form className={"flex flex-col gap-y-4 max-w-lg"}>
-            <SelectInput options={campaignObjectives}
-                         name={"campaign_objective"}
-                         label={"Campaign Objectives"}
-                         optionDisplayField={"description"}
-                         optionValueField={"id"}/>
+
+            <TextInput name={"name"} label={"Campaign Name"}/>
 
             <SelectInput options={countries}
                          name={"country"}
@@ -60,7 +56,12 @@ export default function Page() {
                          optionValueField={"id"}/>
 
             <SelectMetaCities country_code={props.values.country}
+                              onChange={(val: any) => undefined}
                               access_token={accessToken}/>
+
+            <SelectMetaTimes props={props}/>
+
+            <SelectMetaBudget props={props}/>
 
             <div className={"flex justify-between w-full"}>
                 <button type={"button"} className={"btn btn-primary"} onClick={() => {

@@ -7,8 +7,9 @@ type AsyncMultiSelectProps = {
     label: string,
     getOptionLabel: (v: any) => string
     getOptionValue: (v: any) => string
+    onChange: (v: any) => void
 }
-export function AsyncMultiSelect({getValues, label, getOptionLabel, getOptionValue}: AsyncMultiSelectProps) {
+export function AsyncMultiSelect({onChange, getValues, label, getOptionLabel, getOptionValue}: AsyncMultiSelectProps) {
 
     return <div className={"form-control"}>
         <div className={"label"}><span className={"label-text"}>{label}</span></div>
@@ -18,6 +19,7 @@ export function AsyncMultiSelect({getValues, label, getOptionLabel, getOptionVal
         getOptionLabel={getOptionLabel}
         getOptionValue={getOptionValue}
         defaultOptions
+        onChange={onChange}
         loadOptions={getValues}
     />
     </div>

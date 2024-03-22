@@ -19,12 +19,12 @@ export const adsSlice = createApi({
             query: (accountId) => `/api/accounts/${accountId}/ad-campaigns`,
             transformResponse: (response: {data: AdCampaign[]}) => response.data,
         }),
-        getMetaCampaignObjectives: builder.query<ReferenceData[], void>({
-            query: () => `/api/references/meta/campaign-objectives`,
-            transformResponse: (response: {data: ReferenceData[]}) => response.data,
-        }),
         getMetaCountries: builder.query<ReferenceData[], void>({
             query: () => `/api/references/meta/countries`,
+            transformResponse: (response: {data: ReferenceData[]}) => response.data,
+        }),
+        getMetaBudgetTypes: builder.query<ReferenceData[], void>({
+            query: () => `/api/references/meta/budget-types`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
         searchMetaCities: builder.query<MetaCity[], {access_token: string, search_string: string, country_code: string}>({
@@ -48,11 +48,11 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetMetaBudgetTypesQuery,
     useLazyGetAdPlatformAccountQuery,
     useLazySearchMetaCitiesQuery,
     useGetMetaCountriesQuery,
     useLazyGetAdCampaignsQuery,
-    useGetMetaCampaignObjectivesQuery,
     useLazyGetAdPlatformAccountsQuery,
     useUpdateMetaAdAccountsMutation,
 } = adsSlice

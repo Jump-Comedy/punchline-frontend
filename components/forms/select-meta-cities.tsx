@@ -5,8 +5,9 @@ import {MetaCity} from "../../models/models";
 type SelectMetaCitiesProps = {
     country_code: string
     access_token: string
+    onChange: (val: any) => void
 }
-export default function SelectMetaCities({country_code, access_token}: SelectMetaCitiesProps) {
+export default function SelectMetaCities({onChange, country_code, access_token}: SelectMetaCitiesProps) {
     const [searchMetaCities] = useLazySearchMetaCitiesQuery()
 
     async function search(search_string: string): Promise<MetaCity[]> {
@@ -16,6 +17,7 @@ export default function SelectMetaCities({country_code, access_token}: SelectMet
         <AsyncMultiSelect
             getOptionLabel={(city: MetaCity) => city.name}
             getOptionValue={(city: MetaCity) => city.key}
+            onChange={onChange}
             getValues={search}
             label={"Cities"}/>
     </>
