@@ -10,10 +10,11 @@ const client = new MeiliSearch({
 type SearchBoxProps = {
     indexes: string[]
     getSelectableUrl?: (result: any) => string
-    filter?: string
+    filter?: string,
+    onSelect?: (result: any) => void
 }
 
-export default function SearchBox({indexes, getSelectableUrl, filter}: SearchBoxProps) {
+export default function SearchBox({onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
     const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
@@ -45,7 +46,7 @@ export default function SearchBox({indexes, getSelectableUrl, filter}: SearchBox
 
     return                 <div className="container mx-auto max-w-xl">
         <div className={"mx-1"}>
-            <Autocomplete onSelect={navigateToSearchResultItem} onChange={updateSearchResults} items={searchResults} />
+            <Autocomplete onSelect={onSelect ? onSelect : navigateToSearchResultItem} onChange={updateSearchResults} items={searchResults} />
         </div>
     </div>
 

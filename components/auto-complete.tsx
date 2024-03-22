@@ -1,16 +1,16 @@
 //./components/Autocomplete.tsx
 
-import classNames from "classnames";
-import React, { memo, useRef, useState } from "react";
+import React, {memo, useRef} from "react";
 
 type Props = {
     items: any[];
-    onChange(val: string): void;
-    onSelect(val: any): void;
+    onChange: (val: string) => void;
+    onSelect: (val: any) => void;
+    display?: (item: any, index: number) => React.ReactNode
 };
 
 //we are using dropdown, input and menu component from daisyui
-const Autocomplete = ({ items, onChange, onSelect }: Props) => {
+const Autocomplete = ({ display, items, onChange, onSelect }: Props) => {
     const ref = useRef<HTMLDivElement>(null);
     return (
         <div className={"flex flex-col"}>
@@ -33,7 +33,7 @@ const Autocomplete = ({ items, onChange, onSelect }: Props) => {
                     style={{ width: ref.current?.clientWidth }}
                 >
                     {items.map((item, index) => {
-                        return (
+                        return display ? display(item, index) : (
                             <li
                                 key={index}
                                 tabIndex={index + 1}
