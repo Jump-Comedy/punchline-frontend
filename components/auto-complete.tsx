@@ -7,11 +7,11 @@ type Props = {
     items: MultiSearchResult<any>[];
     onChange: (val: string) => void;
     onSelect: (val: any) => void;
-    searchResultItemRenderer?: (item: any, index: number) => React.ReactNode
+    searchResultItemsRenderer?: (items: MultiSearchResult<any>[]) => React.ReactNode
 };
 
 //we are using dropdown, input and menu component from daisyui
-const Autocomplete = ({ searchResultItemRenderer, items, onChange, onSelect }: Props) => {
+const Autocomplete = ({ searchResultItemsRenderer, items, onChange, onSelect }: Props) => {
     const ref = useRef<HTMLDivElement>(null);
     return (
         <div className={"flex flex-col"}>
@@ -33,8 +33,9 @@ const Autocomplete = ({ searchResultItemRenderer, items, onChange, onSelect }: P
                     // use ref to calculate the width of parent
                     style={{ width: ref.current?.clientWidth }}
                 >
-                    {items.flatMap(i => i.hits).map((item, index) => {
-                        return searchResultItemRenderer ? searchResultItemRenderer(item, index) : (
+
+                    {searchResultItemsRenderer ? searchResultItemsRenderer(items) : items.flatMap(i => i.hits).map((item, index) => {
+                        return (
                             <li
                                 key={index}
                                 tabIndex={index + 1}

@@ -12,10 +12,10 @@ type SearchBoxProps = {
     getSelectableUrl?: (result: any) => string
     filter?: string,
     onSelect?: (result: any) => void
-    searchResultItemRenderer?: (item: any, index: number) => React.ReactNode
+    searchResultItemsRenderer?: (items: MultiSearchResult<any>[]) => React.ReactNode
 }
 
-export default function SearchBox({searchResultItemRenderer, onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
+export default function SearchBox({searchResultItemsRenderer, onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
     const [searchResults, setSearchResults] = useState<MultiSearchResult<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
@@ -46,7 +46,7 @@ export default function SearchBox({searchResultItemRenderer, onSelect, indexes, 
 
     return                 <div className="container mx-auto max-w-xl">
         <div className={"mx-1"}>
-            <Autocomplete searchResultItemRenderer={searchResultItemRenderer} onSelect={onSelect ? onSelect : navigateToSearchResultItem} onChange={updateSearchResults} items={searchResults} />
+            <Autocomplete searchResultItemsRenderer={searchResultItemsRenderer} onSelect={onSelect ? onSelect : navigateToSearchResultItem} onChange={updateSearchResults} items={searchResults} />
         </div>
     </div>
 
