@@ -5,6 +5,7 @@ import {
     AccountLink,
     AccountPrivilege,
     ActionType,
+    AudienceSegment,
     AuthError,
     Automation,
     BatchJobLog,
@@ -1475,12 +1476,21 @@ export const apiSlice = createApi({
                 body: payload
             })
         }),
+        getAudienceSize: builder.mutation<number, AudienceSegment[]>({
+            query: (payload) => ({
+                url: `/admin/audiences/size`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: {data: number}) => response.data
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetAudienceSizeMutation,
     useGroupTicketsByOrderMutation,
     useLazyGetProfitSharingVariantPaymentAmountsQuery,
     useLazySearchSubscribersQuery,

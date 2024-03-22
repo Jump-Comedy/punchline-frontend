@@ -1,4 +1,4 @@
-import {useCallback, useState} from "react";
+import {memo, useCallback, useState} from "react";
 import {Hit, MeiliSearch, MultiSearchResult} from "meilisearch";
 import {useRouter} from "next/navigation";
 import Autocomplete from "./auto-complete";
@@ -15,7 +15,7 @@ type SearchBoxProps = {
     searchResultItemsRenderer?: (items: MultiSearchResult<any>[]) => React.ReactNode
 }
 
-export default function SearchBox({searchResultItemsRenderer, onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
+function SearchBox({searchResultItemsRenderer, onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
     const [searchResults, setSearchResults] = useState<MultiSearchResult<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
@@ -52,3 +52,5 @@ export default function SearchBox({searchResultItemsRenderer, onSelect, indexes,
 
 
 }
+
+export default memo(SearchBox);

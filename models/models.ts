@@ -888,3 +888,13 @@ export type AdPlatformCampaign = {
     id: number
     ad_platform_account: AdPlatformAccount
 }
+
+export enum AudienceSegmentType {
+    PARTICIPANT = "participant",
+    VENUE ="venue",
+    PRODUCT = "product"
+}
+export type AudienceSegment = {
+    id: string
+    type: AudienceSegmentType
+}
