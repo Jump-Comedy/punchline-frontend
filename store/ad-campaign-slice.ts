@@ -1,32 +1,40 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {AppState} from "./store";
 
-export interface AdCampaignState {
+export type CreatAdCampaignState = {
     name: string
-    adPlatformAccountIds: string[]
+    ad_platform_account_id: number
+    ad_platform_name: string
+    campaign_objective: string
+    ad_platform_identifier: string
 }
 
-const initialState: AdCampaignState = {
+const initialState: CreatAdCampaignState = {
     name: "",
-    adPlatformAccountIds: []
+    campaign_objective: "",
+    ad_platform_name: "",
+    ad_platform_identifier: "",
+    ad_platform_account_id: -1
 };
 
 const adCampaignSlice = createSlice({
     name: 'adCampaign',
     initialState,
     reducers: {
-        addAdPlatformsAndName(state, action) {
-            state.adPlatformAccountIds = action.payload.adPlatformAccountIds
+        addNameAndPlatformInfo(state, action) {
             state.name = action.payload.name
+            state.ad_platform_account_id = action.payload.ad_platform_account_id
+            state.ad_platform_identifier = action.payload.ad_platform_identifier
+            state.ad_platform_name = action.payload.ad_platform_name
         },
+        addCampaignObjective(state, action) {
+            state.campaign_objective = action.payload.campaign_objective
+        }
     }
 });
 
-export const selectAdPlatformsAndName = (state: AppState): {
-    name: string
-    adPlatformAccountIds: string[]
-} => ({name: state.adCampaign.name, adPlatformAccountIds: state.adCampaign.adPlatformAccountIds});
+export const selectCreateAdCampaign = (state: AppState) => (state.adCampaign);
 
-export const {addAdPlatformsAndName} = adCampaignSlice.actions;
+export const {addNameAndPlatformInfo, addCampaignObjective} = adCampaignSlice.actions;
 
 export default adCampaignSlice.reducer
