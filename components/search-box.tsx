@@ -1,5 +1,5 @@
 import {useCallback, useState} from "react";
-import {Hit, MeiliSearch} from "meilisearch";
+import {Hit, MeiliSearch, MultiSearchResult} from "meilisearch";
 import {useRouter} from "next/navigation";
 import Autocomplete from "./auto-complete";
 const client = new MeiliSearch({
@@ -17,7 +17,7 @@ type SearchBoxProps = {
 
 export default function SearchBox({searchResultItemRenderer, onSelect, indexes, getSelectableUrl, filter}: SearchBoxProps) {
     const router = useRouter()
-    const [searchResults, setSearchResults] = useState<Hit<Record<string, any>>[]>([])
+    const [searchResults, setSearchResults] = useState<MultiSearchResult<Record<string, any>>[]>([])
     const navigateToSearchResultItem = useCallback((selected: Hit<Record<string, any>>) => {
         if (getSelectableUrl) {
             router.push(getSelectableUrl(selected))
@@ -38,8 +38,7 @@ export default function SearchBox({searchResultItemRenderer, onSelect, indexes, 
                     )
                 )
             })
-            const searchResults = result.results.flatMap(r => r.hits)
-            setSearchResults(searchResults)
+            setSearchResults(result.results)
         } else {
             setSearchResults([])
         }

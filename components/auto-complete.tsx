@@ -1,9 +1,10 @@
 //./components/Autocomplete.tsx
 
 import React, {memo, useRef} from "react";
+import {MultiSearchResult} from "meilisearch";
 
 type Props = {
-    items: any[];
+    items: MultiSearchResult<any>[];
     onChange: (val: string) => void;
     onSelect: (val: any) => void;
     searchResultItemRenderer?: (item: any, index: number) => React.ReactNode
@@ -32,7 +33,7 @@ const Autocomplete = ({ searchResultItemRenderer, items, onChange, onSelect }: P
                     // use ref to calculate the width of parent
                     style={{ width: ref.current?.clientWidth }}
                 >
-                    {items.map((item, index) => {
+                    {items.flatMap(i => i.hits).map((item, index) => {
                         return searchResultItemRenderer ? searchResultItemRenderer(item, index) : (
                             <li
                                 key={index}
