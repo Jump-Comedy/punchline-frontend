@@ -6,15 +6,15 @@ import _ from "lodash";
 import {AudienceSegmentType} from "../models/models";
 import {useGetAudienceSizeMutation} from "../store/apiSlice";
 
-type SelectedItem = {
+export type AudienceSelectorSelectedItem = {
     id: string
     indexUid: string
     description: string
 }
 function showIndexDescription(indexUid: string) {
     if (indexUid === "products-audience-builder") return "Event"
-    if (indexUid === "participants-audience-builder") return "Comic"
-    if (indexUid === "venues-audience-builder") return "Venue"
+    else if (indexUid === "participants-audience-builder") return "Comic"
+    else if (indexUid === "venues-audience-builder") return "Venue"
 }
 
 function getAudienceSegmentType(indexUid: string): AudienceSegmentType {
@@ -23,8 +23,17 @@ function getAudienceSegmentType(indexUid: string): AudienceSegmentType {
     else if (indexUid === "venues-audience-builder") return AudienceSegmentType.VENUE
     throw new Error("could not find type for " + indexUid)
 }
-export default function AudienceBuilder() {
-    const [selected, setSelected] = useState<SelectedItem[]>([])
+
+function showAdditionalContext(hit: any, indexUid: string) {
+    if (indexUid === "products-audience-builder") return " - " + hit.location
+    return ""
+}
+type AudienceBuilderProps = {
+    onSuccess: (items: AudienceSelectorSelectedItem[]) => void
+    onCancel: () => void
+}
+export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderProps) {
+    const [selected, setSelected] = useState<AudienceSelectorSelectedItem[]>([])
     const [audienceSize, setAudienceSize] = useState(0)
     const [getAudienceSize] = useGetAudienceSizeMutation()
     useEffect(() => {
@@ -59,8 +68,8 @@ export default function AudienceBuilder() {
                                     })
                                 }}>
                                     <div className={"flex flex-col"}>
-                                        <div>{hit.description}</div>
-                                        <div className={"text-xs text-gray-500"}>{showIndexDescription(newItem.indexUid)}</div>
+                                        <div>{hit.description} {showAdditionalContext(hit, newItem.indexUid)}</div>
+                                        <div><span className={"font-semibold"}>{showIndexDescription(newItem.indexUid)}</span></div>
                                     </div>
                                 </button>
                             </li>
@@ -73,6 +82,10 @@ export default function AudienceBuilder() {
         {selected.map(s => <div key={s.id} className={"badge badge-primary p-4 text-lg m-1"}>
             {s.description} - {showIndexDescription(s.indexUid)}
         </div>)}
+            <div className={"flex justify-center border p-4 m-4 gap-x-2"}>
+                <div className={"btn"} onClick={() => onCancel()}>Cancel</div>
+                <div className={"btn btn-primary"} onClick={() => onSuccess(selected)}>Create Audience</div>
+            </div>
 
         </div>
     </>

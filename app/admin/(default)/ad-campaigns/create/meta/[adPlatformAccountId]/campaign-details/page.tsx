@@ -11,6 +11,7 @@ import SelectMetaCities from "../../../../../../../../components/forms/select-me
 import SelectMetaBudget from "../../../../../../../../components/forms/select-meta-budget";
 import SelectMetaTimes from "../../../../../../../../components/forms/select-meta-times";
 import {TextInput} from "../../../../../../../../components/forms/text-input";
+import MetaCustomAudiencePicker from "../../../../../../../../components/meta-custom-audience-picker";
 
 type SelectCampaignObjectiveValues = {
     campaign_objective: string
@@ -59,9 +60,14 @@ export default function Page({params}: any) {
                               onChange={(val: any) => undefined}
                               access_token={accessToken}/>
 
+            <MetaCustomAudiencePicker adPlatformAccountId={params.adPlatformAccountId}/>
+
             <SelectMetaTimes props={props}/>
 
             <SelectMetaBudget props={props}/>
+
+
+
 
             <div className={"flex justify-between w-full"}>
                 <button type={"button"} className={"btn btn-primary"} onClick={() => {
