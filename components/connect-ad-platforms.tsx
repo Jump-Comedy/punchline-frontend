@@ -8,7 +8,7 @@ type ConnectAdPlatformsProps = {
 
 export default function ConnectAdPlatforms({onFacebookSuccess, onFacebookError}: ConnectAdPlatformsProps) {
 
-    return <><p className={"mb-4"}>You must have at least one ad platform connected.</p>
+    return <>
         <FacebookLogin appId={process.env.NEXT_PUBLIC_FACEBOOK_APP_ID as string} onSuccess={onFacebookSuccess}
                        onError={onFacebookError}/></>
 

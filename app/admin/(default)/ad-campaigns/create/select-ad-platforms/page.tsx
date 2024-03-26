@@ -40,8 +40,10 @@ export default function Page() {
 
     if (!adPlatformAccounts) return <div>Loading...</div>
     return <div>
-        <PageNameNew title={"Select Ad Platforms"}/>
-        {adPlatformAccounts.length === 0 ? <ConnectAdPlatforms onFacebookSuccess={onFacebookSuccess}/> :
+        <PageNameNew title={"Select Ad Platforms"}>
+            <ConnectAdPlatforms onFacebookSuccess={onFacebookSuccess}/>
+        </PageNameNew>
+        {adPlatformAccounts.length !== 0 &&
         <Formik initialValues={ {
             ad_platform_account_id: 0
         } } onSubmit={onSubmit}>{props => <Form className={"max-w-xl"}>
@@ -58,7 +60,7 @@ export default function Page() {
                 <div className={"flex justify-end w-full"}>
                     <button className={"btn btn-primary"}>
                         <FaAnglesRight />
-                        Select Audiences
+                        Next
                     </button>
                 </div>
             </div>
