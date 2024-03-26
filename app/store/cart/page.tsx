@@ -104,7 +104,8 @@ export default function Page() {
         const productIds = cart.items.map(i => i.variant.product_id).join(",")
         const variantIds = cart.items.map(i => i.variant_id).join(",")
         const accountNames = encodeURIComponent(slugify(cart.items.map(i => (i.variant.product as Product).account.name).join(","), {strict: true}).toLowerCase())
-        router.push(`/store/order/complete/${cart.id}?pid=${productIds}&vid=${variantIds}&content_id=${productIds}|${variantIds}|${accountNames}`)
+        const productTitles = encodeURIComponent(slugify(cart.items.map(i => (i.variant.product as Product).title).join(","), {strict: true}).toLowerCase())
+        router.push(`/store/order/complete/${cart.id}?pid=${productIds}&vid=${variantIds}&content_id=${productIds}|${variantIds}|${accountNames}&productTitles=${productTitles}`)
     }
 
     const removeDiscount = async (code: string) => {
