@@ -5,10 +5,12 @@ import structuredClone from "@ungap/structured-clone";
 import _ from "lodash";
 import {AudienceSegmentType} from "../models/models";
 import {useGetAudienceSizeMutation} from "../store/apiSlice";
+import {ToastContainer} from "react-toastify";
 
 export type AudienceSelectorSelectedItem = {
     id: string
     indexUid: string
+    type: string
     description: string
 }
 function showIndexDescription(indexUid: string) {
@@ -29,12 +31,13 @@ function showAdditionalContext(hit: any, indexUid: string) {
     return ""
 }
 type AudienceBuilderProps = {
-    onSuccess: (items: AudienceSelectorSelectedItem[]) => void
+    onSuccess: (items: AudienceSelectorSelectedItem[], name: string) => void
     onCancel: () => void
 }
 export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderProps) {
     const [selected, setSelected] = useState<AudienceSelectorSelectedItem[]>([])
     const [audienceSize, setAudienceSize] = useState(0)
+    const [name, setName] = useState("")
     const [getAudienceSize] = useGetAudienceSizeMutation()
     useEffect(() => {
         if (selected.length === 0) {
@@ -47,6 +50,10 @@ export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderPr
         }
         load()
     }, [selected]);
+
+    const createAudience = () => {
+        onSuccess(selected, name)
+    }
     return <>
         <SearchBox
             key={selected.length}
@@ -63,7 +70,7 @@ export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderPr
                                 <button onClick={() => {
                                     setSelected(s => {
                                         const newSelected = structuredClone(s)
-                                        newSelected.push({id: hit.id, indexUid: newItem.indexUid, description: hit.description})
+                                        newSelected.push({id: hit.id, indexUid: newItem.indexUid, type: getAudienceSegmentType(newItem.indexUid), description: hit.description})
                                         return _.uniqBy(newSelected, (n) => n.id)
                                     })
                                 }}>
@@ -82,12 +89,13 @@ export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderPr
         {selected.map(s => <div key={s.id} className={"badge badge-primary p-4 text-lg m-1"}>
             {s.description} - {showIndexDescription(s.indexUid)}
         </div>)}
-            <div className={"flex justify-center border p-4 m-4 gap-x-2"}>
-                <div className={"btn"} onClick={() => onCancel()}>Cancel</div>
-                <div className={"btn btn-primary"} onClick={() => onSuccess(selected)}>Create Audience</div>
+                <input className={"w-full input input-bordered"} type={"text"} onChange={(e) => setName(e.target.value)} placeholder={"Name for this audience"}/>
+                <div className={"flex justify-center border p-4 m-4 gap-x-2"}>
+                <button className={"btn"} type={"button"} onClick={() => onCancel()}>Cancel</button>
+                <button type={"button"} className={"btn btn-primary"} onClick={() => createAudience()}>Create Audience</button>
             </div>
-
         </div>
+        <ToastContainer/>
     </>
 
 

@@ -5,7 +5,11 @@ import React, {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import {Form, Formik} from "formik";
 import {useToastErrorHandler} from "../../../../../../../../hooks/toast-error-handler";
-import {useGetMetaCountriesQuery, useLazyGetAdPlatformAccountQuery} from "../../../../../../../../store/adsSlice";
+import {
+    useGetMetaCountriesQuery,
+    useGetMetaCustomAudiencesQuery,
+    useLazyGetAdPlatformAccountQuery
+} from "../../../../../../../../store/adsSlice";
 import {SelectInput} from "../../../../../../../../components/forms/select-input";
 import SelectMetaCities from "../../../../../../../../components/forms/select-meta-cities";
 import SelectMetaBudget from "../../../../../../../../components/forms/select-meta-budget";
@@ -27,6 +31,7 @@ export default function Page({params}: any) {
     const {data: countries} = useGetMetaCountriesQuery()
     const [getAdPlatformAccount] = useLazyGetAdPlatformAccountQuery()
     const [accessToken, setAccessToken] = useState<string>()
+    const {data: metaCustomAudiences, refetch: metaCustomAudiencesRefetch} = useGetMetaCustomAudiencesQuery(params.adPlatformAccountId)
 
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignObjectiveValues) => {
     })
@@ -35,7 +40,7 @@ export default function Page({params}: any) {
         getAdPlatformAccount(params.adPlatformAccountId).then(r => setAccessToken(r.data?.access_token))
     }, [])
 
-    if (!accessToken) return <div>Loading...</div>
+    if (!accessToken || !metaCustomAudiences) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Campaign Objectives"}/>
 
@@ -60,7 +65,15 @@ export default function Page({params}: any) {
                               onChange={(val: any) => undefined}
                               access_token={accessToken}/>
 
-            <MetaCustomAudiencePicker adPlatformAccountId={params.adPlatformAccountId}/>
+            <div className={"flex gap-x-2 items-end"}>
+                {metaCustomAudiences.length == 0 ? <div>No custom audiences exist.</div> :
+                    <SelectInput label={"Select Audience"} options={metaCustomAudiences} name={"metaCustomAudiences"} optionValueField={"id"} optionDisplayField={"name"}/>}
+                    <div className={"pb-2"}><MetaCustomAudiencePicker onUpdate={() => {
+                        metaCustomAudiencesRefetch()
+                    }} adPlatformAccountId={params.adPlatformAccountId}/></div>
+
+            </div>
+
 
             <SelectMetaTimes props={props}/>
 

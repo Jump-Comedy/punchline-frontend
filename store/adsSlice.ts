@@ -46,12 +46,20 @@ export const adsSlice = createApi({
                 body: payload
             })
         }),
+        createCustomAudience: builder.mutation<any, any>({
+            query: (payload) => ({
+                url: `/api/meta/custom-audiences`,
+                method: 'POST',
+                body: payload
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCreateCustomAudienceMutation,
     useGetMetaCustomAudiencesQuery,
     useGetMetaBudgetTypesQuery,
     useLazyGetAdPlatformAccountQuery,
