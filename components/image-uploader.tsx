@@ -5,10 +5,12 @@ import {CustomImage} from "../models/models";
 import Image from 'next/image'
 
 type ImageUploaderProps = {
+    hideGallery?: boolean
+    selectOnUpload?: boolean
     onClose: () => void
-    onSelect?: any
+    onSelect(result: {url: string}): any
 }
-export default function ImageUploader({onClose, onSelect}: ImageUploaderProps) {
+export default function ImageUploader({selectOnUpload, hideGallery, onClose, onSelect}: ImageUploaderProps) {
     const [images, setImages] = React.useState<CustomImage[]>();
     const [uploadSingleImage] = useUploadSingleImageMutation()
     const [getImages] = useLazyGetImagesQuery()
@@ -39,7 +41,11 @@ export default function ImageUploader({onClose, onSelect}: ImageUploaderProps) {
             const formData = new FormData()
             // @ts-ignore
             formData.append("file", imageList[addUpdateIndex[0]].file)
-            await uploadSingleImage(formData).unwrap();
+            const result = await uploadSingleImage(formData).unwrap();
+            if (selectOnUpload) {
+                onSelect({url: result.file.url})
+                onClose()
+            }
             setRender(r => r + 1)
 
         }
@@ -67,6 +73,7 @@ export default function ImageUploader({onClose, onSelect}: ImageUploaderProps) {
                   }) => (
                     // write your building UI
                     <div className="upload__image-wrapper">
+                        <div className={"flex gap-x-2"}>
                         <button className={"btn btn-accent mb-2"}
                             style={isDragging ? { color: "red" } : undefined}
                             onClick={onImageUpload}
@@ -74,11 +81,13 @@ export default function ImageUploader({onClose, onSelect}: ImageUploaderProps) {
                         >
                             Click to Upload
                         </button>
-                        <div className={"flex flex-wrap gap-2"}>
+                        <button onClick={() => onClose()} className={"btn"}>Cancel</button>
+                        </div>
+                        {!hideGallery && <div className={"flex flex-wrap gap-2"}>
                         {images.map((image, index) => (
                                 <Image key={index} onClick={() => selectImage(index)} src={image.url} alt="img" width={100} height={100} />
                         ))}
-                        </div>
+                        </div>}
                     </div>
                 )}
             </ImageUploading>
