@@ -8,6 +8,7 @@ import {useToastErrorHandler} from "../../../../../../../../hooks/toast-error-ha
 import {
     useGetMetaCountriesQuery,
     useGetMetaCustomAudiencesQuery,
+    useGetMetaPagesQuery,
     useLazyGetAdPlatformAccountQuery
 } from "../../../../../../../../store/adsSlice";
 import {SelectInput} from "../../../../../../../../components/forms/select-input";
@@ -32,7 +33,7 @@ export default function Page({params}: any) {
     const [getAdPlatformAccount] = useLazyGetAdPlatformAccountQuery()
     const [accessToken, setAccessToken] = useState<string>()
     const {data: metaCustomAudiences, refetch: metaCustomAudiencesRefetch} = useGetMetaCustomAudiencesQuery(params.adPlatformAccountId)
-
+    const {data: metaPages} = useGetMetaPagesQuery(params.adPlatformAccountId)
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignObjectiveValues) => {
     })
 
@@ -40,7 +41,7 @@ export default function Page({params}: any) {
         getAdPlatformAccount(params.adPlatformAccountId).then(r => setAccessToken(r.data?.access_token))
     }, [])
 
-    if (!accessToken || !metaCustomAudiences) return <div>Loading...</div>
+    if (!accessToken || !metaCustomAudiences || !metaPages) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Campaign Objectives"}/>
 
@@ -74,6 +75,9 @@ export default function Page({params}: any) {
 
             </div>
 
+            <SelectInput label={"Select Page"}
+                         options={metaPages.data} name={"metaPageId"}
+                         optionValueField={"id"} optionDisplayField={"name"}/>
 
             <SelectMetaTimes props={props}/>
 
