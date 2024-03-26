@@ -8,7 +8,7 @@ type ImageUploaderProps = {
     hideGallery?: boolean
     selectOnUpload?: boolean
     onClose: () => void
-    onSelect(result: {url: string}): any
+    onSelect?: any
 }
 export default function ImageUploader({selectOnUpload, hideGallery, onClose, onSelect}: ImageUploaderProps) {
     const [images, setImages] = React.useState<CustomImage[]>();
