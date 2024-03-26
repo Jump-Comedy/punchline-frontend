@@ -31,6 +31,10 @@ export const adsSlice = createApi({
             query: (ad_platform_account_id) => `/api/meta/custom-audiences?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
+        getMetaAdCreatives: builder.query<any, string>({
+            query: (ad_platform_account_id) => `/api/meta/ad-creatives?ad_platform_account_id=${ad_platform_account_id}`,
+            transformResponse: (response: {data: any}) => response.data,
+        }),
         searchMetaCities: builder.query<MetaCity[], {access_token: string, search_string: string, country_code: string}>({
             query: (payload) => `/api/meta/cities?access_token=${payload.access_token}&query=${payload.search_string}&country_code=${payload.country_code}`,
             transformResponse: (response: {data: MetaCity[]}) => response.data,
@@ -59,6 +63,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetMetaAdCreativesQuery,
     useCreateCustomAudienceMutation,
     useGetMetaCustomAudiencesQuery,
     useGetMetaBudgetTypesQuery,
