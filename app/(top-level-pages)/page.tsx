@@ -1,8 +1,8 @@
-import React from "react";
-import Head from "next/head";
+import React, {Suspense} from "react";
 import {EventList} from "../../components/event-list";
 import {Metadata} from "next";
 import {getAllProductsByRegion} from "../../utils/get-products-by-region";
+import Fallback from "../../components/fallback";
 
 export const metadata: Metadata = {
     title: 'Jump Comedy: Tickets, Campaign & Venue Management, Content Management and more',
@@ -26,12 +26,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
     const productsByRegion = await getAllProductsByRegion()
-    return <>
-        <Head>
-            <title>Jump Comedy</title>
-            <meta property="og:image" content="https://i.imgur.com/VuRvaoH.png"/>
-            <meta name="description" content="Jump Comedy is a one-stop shop for comedy-goers, club owners and promoters. "/>
-        </Head>
+    return <Suspense fallback={<Fallback/>}>
         <EventList id={"home-page-event-list"} name={"Home Page Event List"} productsByRegion={productsByRegion}/>
-    </>
+    </Suspense>
 }

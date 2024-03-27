@@ -1,9 +1,10 @@
 "use client"
 import {useUnsubscribeMutation} from "../../../store/apiSlice";
 import {useSearchParams} from "next/navigation";
-import {useEffect, useState} from "react";
+import {Suspense, useEffect, useState} from "react";
 import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
 import {Message} from "../../../components/message";
+import Fallback from "../../../components/fallback";
 
 export default function Page() {
     const [unsubscribe] = useUnsubscribeMutation()
@@ -25,9 +26,9 @@ export default function Page() {
         load()
     }, [searchParams, unsubscribe])
 
-    return <>
+    return <Suspense fallback={<Fallback/>}>
         {unsubscribed && <Message message={"You have been unsubscribed."} type={"success"} title={"Unsubscribed"} />}
         {problem && <Message message={`${problem}`} type={"error"} title={"Problem"} />}
-    </>
+    </Suspense>
 
 }
