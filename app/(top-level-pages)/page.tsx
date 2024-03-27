@@ -14,6 +14,13 @@ export const metadata: Metadata = {
             index: true,
             follow: true,
         }
+    },
+    keywords: ["comedy", "shows", "canada", "vancouver", "toronto", "comedy shows"],
+    openGraph: {
+        images: [{
+            url: "https://i.imgur.com/VuRvaoH.png",
+            href: "https://i.imgur.com/VuRvaoH.png"
+        }]
     }
 };
 
