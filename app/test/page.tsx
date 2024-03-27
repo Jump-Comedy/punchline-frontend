@@ -13,7 +13,7 @@ export default function Page() {
             } else {
                 console.log('User cancelled login or did not fully authorize.');
             }
-        }, { scope: 'ads_management, ads_read, pages_manage_engagement,pages_manage_posts, pages_read_engagement,pages_read_user_content' });
+        }, { scope: 'business_management, ads_management, ads_read, pages_manage_engagement,pages_manage_posts, pages_read_engagement,pages_read_user_content' });
     }
     // @ts-ignore
     return <>
