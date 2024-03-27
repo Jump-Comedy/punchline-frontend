@@ -6,7 +6,15 @@ import {getAllProductsByRegion} from "../../utils/get-products-by-region";
 
 export const metadata: Metadata = {
     title: 'Jump Comedy: Tickets, Campaign & Venue Management, Content Management and more',
-    description: 'Jump Comedy is a one-stop shop for comedy-goers, club owners and promoters.'
+    description: 'Jump Comedy is a one-stop shop for comedy-goers, club owners and promoters.',
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+        }
+    }
 };
 
 export default async function Page() {

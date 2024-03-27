@@ -14,6 +14,14 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     return {
         title: slugEntity.name,
         description: slugEntity.name,
-        keywords: ["comedy", "shows", slugEntity.name]
+        keywords: ["comedy", "shows", slugEntity.name],
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+            }
+        }
     }
 }

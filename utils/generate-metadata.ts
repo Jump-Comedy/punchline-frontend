@@ -18,6 +18,14 @@ export async function generateProductMetadata(productId: string): Promise<Metada
                 url: product.thumbnail as string,
             }]
         },
-        keywords: ["comedy", "shows", product.venueArrangement ? product.venueArrangement.venue.name : 'gift cards'].concat(comics)
-    }
+        keywords: ["comedy", "shows", product.venueArrangement ? product.venueArrangement.venue.name : 'gift cards'].concat(comics),
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+            }
+        }
+    };
 }
