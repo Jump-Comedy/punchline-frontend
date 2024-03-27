@@ -8,7 +8,6 @@ import {useToastErrorHandler} from "../../../../../../../../hooks/toast-error-ha
 import {
     useGetMetaCountriesQuery,
     useGetMetaCustomAudiencesQuery,
-    useGetMetaPagesQuery,
     useLazyGetAdPlatformAccountQuery
 } from "../../../../../../../../store/adsSlice";
 import {SelectInput} from "../../../../../../../../components/forms/select-input";
@@ -17,6 +16,8 @@ import SelectMetaBudget from "../../../../../../../../components/forms/select-me
 import SelectMetaTimes from "../../../../../../../../components/forms/select-meta-times";
 import {TextInput} from "../../../../../../../../components/forms/text-input";
 import MetaCustomAudiencePicker from "../../../../../../../../components/meta-custom-audience-picker";
+import AdsImageUploader from "../../../../../../../../components/media/ad-image-uploader";
+import MetaAdCreative from "../../../../../../../../components/media/meta-ad-creative";
 
 type SelectCampaignObjectiveValues = {
     campaign_objective: string
@@ -32,8 +33,9 @@ export default function Page({params}: any) {
     const {data: countries} = useGetMetaCountriesQuery()
     const [getAdPlatformAccount] = useLazyGetAdPlatformAccountQuery()
     const [accessToken, setAccessToken] = useState<string>()
+    const [metaAdCreative, setMetaAdCreative] = useState<any>()
     const {data: metaCustomAudiences, refetch: metaCustomAudiencesRefetch} = useGetMetaCustomAudiencesQuery(params.adPlatformAccountId)
-    const {data: metaPages} = useGetMetaPagesQuery(params.adPlatformAccountId)
+    const [showImageUploader, setShowImageUploader] = useState(false)
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignObjectiveValues) => {
     })
 
@@ -41,7 +43,7 @@ export default function Page({params}: any) {
         getAdPlatformAccount(params.adPlatformAccountId).then(r => setAccessToken(r.data?.access_token))
     }, [])
 
-    if (!accessToken || !metaCustomAudiences || !metaPages) return <div>Loading...</div>
+    if (!accessToken || !metaCustomAudiences) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Campaign Objectives"}/>
 
@@ -75,16 +77,16 @@ export default function Page({params}: any) {
 
             </div>
 
-            <SelectInput label={"Select Page"}
-                         options={metaPages.data} name={"metaPageId"}
-                         optionValueField={"id"} optionDisplayField={"name"}/>
-
             <SelectMetaTimes props={props}/>
 
             <SelectMetaBudget props={props}/>
 
-
-
+            <div className={"flex items-center gap-x-2"}>
+            {metaAdCreative && <div>
+                <MetaAdCreative adCreative={metaAdCreative}/>
+            </div>}
+            <button className={"btn btn-accent btn-sm"} type={"button"} onClick={() => setShowImageUploader(true)}>Select Ad Creative</button>
+            </div>
 
             <div className={"flex justify-between w-full"}>
                 <button type={"button"} className={"btn btn-primary"} onClick={() => {
@@ -98,6 +100,17 @@ export default function Page({params}: any) {
                 </button>
             </div>
         </Form>}</Formik>
+
+
+        {showImageUploader && <dialog className={`modal ${showImageUploader ? 'modal-open' : ''}`}>
+            <div className="modal-box">
+                <AdsImageUploader onSelect={(adCreative) => {
+                    setShowImageUploader(false)
+                    setMetaAdCreative(adCreative)
+                    setShowImageUploader(false)
+                }} adPlatformAccountId={params.adPlatformAccountId}/>
+            </div>
+        </dialog>}
 
 
     </div>

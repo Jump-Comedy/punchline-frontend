@@ -61,12 +61,20 @@ export const adsSlice = createApi({
                 body: payload
             })
         }),
+        createMetaAdCreative: builder.mutation<any, any>({
+            query: (payload) => ({
+                url: `/api/meta/ad-creatives`,
+                method: 'POST',
+                body: payload
+            })
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCreateMetaAdCreativeMutation,
     useGetMetaPagesQuery,
     useGetMetaAdCreativesQuery,
     useCreateCustomAudienceMutation,

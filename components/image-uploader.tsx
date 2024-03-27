@@ -9,8 +9,10 @@ type ImageUploaderProps = {
     selectOnUpload?: boolean
     onClose: () => void
     onSelect?: any
+    uploadButtonText?: string
+    hideCancelButton?: boolean
 }
-export default function ImageUploader({selectOnUpload, hideGallery, onClose, onSelect}: ImageUploaderProps) {
+export default function ImageUploader({hideCancelButton, uploadButtonText, selectOnUpload, hideGallery, onClose, onSelect}: ImageUploaderProps) {
     const [images, setImages] = React.useState<CustomImage[]>();
     const [uploadSingleImage] = useUploadSingleImageMutation()
     const [getImages] = useLazyGetImagesQuery()
@@ -79,9 +81,9 @@ export default function ImageUploader({selectOnUpload, hideGallery, onClose, onS
                             onClick={onImageUpload}
                             {...dragProps}
                         >
-                            Click to Upload
+                            {uploadButtonText ? uploadButtonText : "Click to Upload"}
                         </button>
-                        <button onClick={() => onClose()} className={"btn"}>Cancel</button>
+                            {!hideCancelButton && <button onClick={() => onClose()} className={"btn"}>Cancel</button>}
                         </div>
                         {!hideGallery && <div className={"flex flex-wrap gap-2"}>
                         {images.map((image, index) => (
