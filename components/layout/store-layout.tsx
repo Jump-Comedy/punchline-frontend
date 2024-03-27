@@ -1,4 +1,4 @@
-import {Fragment, useEffect, useState} from 'react'
+import React, {Fragment, Suspense, useEffect, useState} from 'react'
 import {Dialog, Transition} from '@headlessui/react'
 import {MenuIcon, XIcon} from '@heroicons/react/outline'
 import StoreNav from "../store-nav";
@@ -17,19 +17,14 @@ import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
 import CartCompleteError from "../cart-complete-error";
 import {usePostHog} from "posthog-js/react";
-import {useSearchParams} from "next/navigation";
-import {useMedusa} from "../../hooks/medusa";
-import {useCartId} from "../../hooks/cart-id";
+import UtmCampaignDetector from "../utm-campaign-detector";
+import Fallback from "../fallback";
 
 export default function StoreLayout({children}: any) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const {loggedIn} = useStoreUser()
     const [getCustomerUser, getCustomerUserStatus] = useLazyGetCustomerUserQuery()
     const dispatch = useAppDispatch()
-    const cartId = useCartId()
-    const searchParams = useSearchParams()
-    const utmCampaign = searchParams.get("utm_campaign")
-    const {medusa} = useMedusa()
     const posthog = usePostHog()
     useEffect(() => {
         const load = async () => {
@@ -44,17 +39,12 @@ export default function StoreLayout({children}: any) {
         }
     }, [getCustomerUser, dispatch, loggedIn, posthog])
 
-    useEffect(() => {
-        if (!cartId || !medusa || !utmCampaign) return
-        medusa.carts.update(cartId, {
-            context: {utmCampaign}
-        })
-    }, [cartId, medusa, utmCampaign]);
 
     const site = useSelector(selectSite)
     if (!site) return <></>
     return (
         <div className="bg-white">
+            <Suspense fallback={<Fallback/>}><UtmCampaignDetector/></Suspense>
             {/* Mobile menu */}
             <Transition.Root show={mobileMenuOpen} as={Fragment}>
                 <Dialog as="div" className="fixed inset-0 flex z-40 lg:hidden" onClose={setMobileMenuOpen}>
