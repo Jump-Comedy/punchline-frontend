@@ -56,7 +56,7 @@ export function DiscountFormFields({onClose, onSubmit, initialValues, submitButt
         <Form>
             <div className={" gap-2 bg-gray-200 p-4"}>
                 {FormModes.CREATE === mode && <div className="form-control w-full">
-                    <CheckboxInput label="Apply to all Events" name="applyToCollection" checked={props.values.applyToCollection}/>
+                    <CheckboxInput disabled={initialValues.applyToCollection} label="Apply to all Events" name="applyToCollection" checked={props.values.applyToCollection}/>
                     <SelectInput label="Select a Region" className="select select-bordered"
                                  name="regions[0]" optionDisplayField="name"
                                  optionValueField="id" defaultDisplay="Choose a Region"
