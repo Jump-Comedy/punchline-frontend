@@ -18,9 +18,9 @@ export default function Page () {
     return <>
         <PageNameNew title={"Account Promo Codes"}/>
         <p className={"mb-2"}>
-            This page shows account level discounts. To manage discounts for an upcoming event, select it from the list below:
+            This page shows account level discounts. {products.length !== 0 && <>To manage discounts for an upcoming event, select it from the list below:</>}
         </p>
-        <Formik initialValues={{}} onSubmit={() => undefined }><Form className={"mb-2"}>
+        {products.length !== 0 && <Formik initialValues={{}} onSubmit={() => undefined }><Form className={"mb-2"}>
             <SelectInput
                 onChange={(e: any) => {
                     if (e.target.value !== '') {
@@ -32,8 +32,7 @@ export default function Page () {
                 optionDisplayField={"title"}
                 optionValueField={"id"}
                 name={"productId"}/>
-        </Form></Formik>
-
+        </Form></Formik>}
         <Discounts onChange={() => refetch()} discounts={discounts}/>
     </>
 }
