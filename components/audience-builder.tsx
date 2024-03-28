@@ -53,6 +53,7 @@ export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderPr
 
     const createAudience = () => {
         onSuccess(selected, name)
+        onCancel()
     }
     return <>
         <SearchBox
