@@ -18,8 +18,7 @@ export default function Page () {
     return <>
         <PageNameNew title={"Account Promo Codes"}/>
         <p className={"mb-2"}>
-            This page shows account level discounts. Note that automation discounts are not currently shown. To
-            manage discounts for an upcoming event, select it from the list below:
+            This page shows account level discounts. To manage discounts for an upcoming event, select it from the list below:
         </p>
         <Formik initialValues={{}} onSubmit={() => undefined }><Form className={"mb-2"}>
             <SelectInput

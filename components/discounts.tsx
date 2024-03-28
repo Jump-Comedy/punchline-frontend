@@ -51,7 +51,7 @@ export default function Discounts({discounts, productId, onChange}: {
         <TableActionHeader linkText={"Create Promo Code"}
                            title={"Promo Codes"}
                            onClick={(e: any) => setShowAddModal(true)}
-                           description={"Promo codes for a single product."}/>
+                           description={""}/>
 
         {showAddModal && <div className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? 'modal-open' : ''}`}>
             <AddDiscount onClose={addModalClose} productId={productId} onComplete={() => onChange()}/>
