@@ -77,6 +77,8 @@ export default function Page({params}: any) {
 
             <TextInput name={"name"} label={"Campaign Name"}/>
 
+            <div className={"flex flex-col p-2 bg-gray-100"}>
+                <div className={"label-text"}>Location</div>
             <SelectInput options={countries}
                          name={"country"}
                          label={"Country"}
@@ -89,6 +91,7 @@ export default function Page({params}: any) {
                               }}
                               adPlatformAccountId={params.adPlatformAccountId}/>
 
+            </div>
             <div className={"flex gap-x-2 items-end"}>
                 {metaCustomAudiences.length == 0 ? <div>No custom audiences exist.</div> :
                     <SelectInput label={"Select Audience"} options={metaCustomAudiences} name={"custom_audience_id"} optionValueField={"id"} optionDisplayField={"name"}/>}
