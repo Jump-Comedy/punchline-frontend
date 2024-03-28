@@ -1,14 +1,15 @@
 "use client"
 import {PageNameNew} from "../../../../../../../../components/page-name-new";
-import {FaAnglesLeft, FaAnglesRight} from "react-icons/fa6";
-import React, {useEffect, useState} from "react";
+import {FaAnglesLeft} from "react-icons/fa6";
+import React, {useState} from "react";
 import {useRouter} from "next/navigation";
 import {Form, Formik} from "formik";
 import {useToastErrorHandler} from "../../../../../../../../hooks/toast-error-handler";
 import {
+    useCreateMetaCampaignMutation,
+    useGetMetaAdPixelsQuery,
     useGetMetaCountriesQuery,
-    useGetMetaCustomAudiencesQuery,
-    useLazyGetAdPlatformAccountQuery
+    useGetMetaCustomAudiencesQuery
 } from "../../../../../../../../store/adsSlice";
 import {SelectInput} from "../../../../../../../../components/forms/select-input";
 import SelectMetaCities from "../../../../../../../../components/forms/select-meta-cities";
@@ -20,34 +21,52 @@ import AdsImageUploader from "../../../../../../../../components/media/ad-image-
 import MetaAdCreative from "../../../../../../../../components/media/meta-ad-creative";
 
 type SelectCampaignObjectiveValues = {
+    custom_audience_id: string
+    name: string
     campaign_objective: string
     optimization_goal: string
     billing_event: string
     country: string
     start_time: Date
     end_time: Date
+    cities: any[]
+    meta_ad_creative_id: string
+    meta_ad_pixel_id: string
+    bid_amount: number
+    budget_amount: number
+    budget_type: string
 }
 
 export default function Page({params}: any) {
     const router = useRouter()
     const {data: countries} = useGetMetaCountriesQuery()
-    const [getAdPlatformAccount] = useLazyGetAdPlatformAccountQuery()
-    const [accessToken, setAccessToken] = useState<string>()
+    const {data: metaAdPixels} = useGetMetaAdPixelsQuery(params.adPlatformAccountId)
     const [metaAdCreative, setMetaAdCreative] = useState<any>()
     const {data: metaCustomAudiences, refetch: metaCustomAudiencesRefetch} = useGetMetaCustomAudiencesQuery(params.adPlatformAccountId)
     const [showImageUploader, setShowImageUploader] = useState(false)
+    const [createMetaCampaign] = useCreateMetaCampaignMutation()
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignObjectiveValues) => {
+        const payload = {
+            ...values,
+            ad_platform_account_id: params.adPlatformAccountId,
+            meta_ad_creative_id: metaAdCreative.id,
+        }
+        await createMetaCampaign(payload).unwrap()
     })
 
-    useEffect(() => {
-        getAdPlatformAccount(params.adPlatformAccountId).then(r => setAccessToken(r.data?.access_token))
-    }, [])
-
-    if (!accessToken || !metaCustomAudiences) return <div>Loading...</div>
+    if (!metaCustomAudiences || !metaAdPixels) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Select Campaign Objectives"}/>
 
         <Formik initialValues={{
+            custom_audience_id: "",
+            bid_amount: 0,
+            budget_amount: 0,
+            budget_type: "lifetime_budget",
+            meta_ad_pixel_id: metaAdPixels.data[0].id,
+            meta_ad_creative_id: "",
+            cities: [],
+            name: "",
             end_time: new Date(),
             start_time: new Date(),
             campaign_objective: "OUTCOME_SALES",
@@ -64,18 +83,22 @@ export default function Page({params}: any) {
                          optionDisplayField={"description"}
                          optionValueField={"id"}/>
 
-            <SelectMetaCities country_code={props.values.country}
-                              onChange={(val: any) => undefined}
-                              access_token={accessToken}/>
+            <SelectMetaCities countryCode={props.values.country}
+                              onChange={(val: any) => {
+                                  props.setFieldValue("cities", val)
+                              }}
+                              adPlatformAccountId={params.adPlatformAccountId}/>
 
             <div className={"flex gap-x-2 items-end"}>
                 {metaCustomAudiences.length == 0 ? <div>No custom audiences exist.</div> :
-                    <SelectInput label={"Select Audience"} options={metaCustomAudiences} name={"metaCustomAudiences"} optionValueField={"id"} optionDisplayField={"name"}/>}
+                    <SelectInput label={"Select Audience"} options={metaCustomAudiences} name={"custom_audience_id"} optionValueField={"id"} optionDisplayField={"name"}/>}
                     <div className={"pb-2"}><MetaCustomAudiencePicker onUpdate={() => {
                         metaCustomAudiencesRefetch()
                     }} adPlatformAccountId={params.adPlatformAccountId}/></div>
 
             </div>
+
+            <SelectInput label={"Select Pixel"} options={metaAdPixels.data} name={"meta_ad_pixel_id"} optionValueField={"id"} optionDisplayField={(item: any) => `${item.name} - ${item.id}`}/>
 
             <SelectMetaTimes props={props}/>
 
@@ -96,7 +119,7 @@ export default function Page({params}: any) {
                 </button>
 
                 <button className={"btn btn-primary"}>
-                    <FaAnglesRight /> Select Audiences
+                    Create Campaign
                 </button>
             </div>
         </Form>}</Formik>
@@ -105,6 +128,7 @@ export default function Page({params}: any) {
         {showImageUploader && <dialog className={`modal ${showImageUploader ? 'modal-open' : ''}`}>
             <div className="modal-box">
                 <AdsImageUploader onSelect={(adCreative) => {
+                    console.log("ad cre ", adCreative)
                     setShowImageUploader(false)
                     setMetaAdCreative(adCreative)
                     setShowImageUploader(false)
