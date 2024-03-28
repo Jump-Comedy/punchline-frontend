@@ -435,6 +435,10 @@ export const apiSlice = createApi({
         getDiscountsByProductId: builder.query<Discount[], string>({
             query: (productId) => `/admin/products/${productId}/discounts`,
         }),
+        getDiscountsByAccountId: builder.query<Discount[], string>({
+            query: (accountId) => `/admin/accounts/${accountId}/discounts`,
+            transformResponse: (response: { data: Discount[] } ) => (response.data),
+        }),
         addDiscountByProductId: builder.mutation({
             query: (payload) => ({
                 url: `/admin/discounts`,
@@ -1669,6 +1673,7 @@ export const {
     useLazyGetDiscountQuery,
     useGetRegionsQuery,
     useLazyGetDiscountsByProductIdQuery,
+    useLazyGetDiscountsByAccountIdQuery,
     useAddDiscountByProductIdMutation,
     useDeleteDiscountMutation,
     useUpdateDiscountMutation,

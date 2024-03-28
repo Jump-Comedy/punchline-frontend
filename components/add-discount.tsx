@@ -3,14 +3,12 @@ import {useAddDiscountByProductIdMutation} from "../store/apiSlice";
 import * as React from "react";
 import {DiscountFormFields, DiscountValues, multiplyDiscountAmountsBy100} from "./discount-form-fields";
 import {FormModes} from "../models/models";
-import {toast} from "react-toastify";
-import {toastOptions} from "../utils/toast-options";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
 import {useToastErrorHandler} from "../hooks/toast-error-handler";
 
 type AddDiscountProps = {
-    productId: string
+    productId?: string
     onClose: () => void
     onComplete: () => void
 }
@@ -37,7 +35,7 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
     if (!account) return <></>
     return <DiscountFormFields mode={FormModes.CREATE} onClose={onClose} onSubmit={createDiscount} initialValues={
         {
-            applyToCollection: false,
+            applyToCollection: !productId,
             code: '',
             regions: [],
             usage_limit: null,
@@ -45,7 +43,8 @@ export function AddDiscount({onComplete, onClose, productId}: AddDiscountProps) 
                 type: 'percentage',
                 allocation: 'item',
                 value: 10,
-                conditions: [{operator: 'in', products: [productId]}]
+                conditions: productId ? [{operator: 'in', products: [productId]}] :
+                    [{operator: 'in', product_collections: [account.collection.id]}]
             }
         }
     } submitButtonText={"Create Promo Code"}/>

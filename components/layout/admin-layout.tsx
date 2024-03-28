@@ -27,6 +27,7 @@ import {
     FaShoppingCart,
     FaStar,
     FaStore,
+    FaTag,
     FaTh,
     FaUsers
 } from "react-icons/fa";
@@ -62,6 +63,7 @@ const nav: NavItem[] = [
     { name: 'Payments', href: '/admin/accounts/payment', icon: CurrencyDollarIcon, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Refunds', href: '/admin/refunds/requested', icon: FaFileInvoice, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Campaigns', href: '/admin/marketing/campaigns', icon: FaEnvelopeSquare, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
+    { name: 'Promo Codes', href: '/admin/discounts', icon: FaTag, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
     { name: 'Scan Tickets', href: '/admin/scan-tickets', icon: FaQrcode, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL, Privileges.SCANNER] },
     { name: 'Categories', href: '/admin/categories', icon: FaTh, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL]},
     { name: 'Gift Cards', href: '/admin/gift-cards', icon: FaGift, current: false, roles: [ROLE_ADMIN], privileges: [Privileges.FULL] },
