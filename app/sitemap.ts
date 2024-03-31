@@ -1,5 +1,6 @@
 import {get} from "../utils/fetch";
-import {getAllProductsByRegion} from "../utils/get-products-by-region";
+import {Product} from "../models/models";
+
 const URL = 'https://www.jumpcomedy.com'
 
 export default async function sitemap() {
@@ -27,8 +28,8 @@ export default async function sitemap() {
 
     return [...routes, ...events, ...venues, ...productCategories];
 }
-async function getEvents() {
-    return (await getAllProductsByRegion()).flatMap(pr => pr.products)
+async function getEvents(): Promise<Product[]> {
+    return (await get(`/seo/products`)).data
 }
 
 async function getVenues(): Promise<any[]> {
