@@ -22,7 +22,15 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "baseUrl": "./",
+    "paths": {
+      "@app": ["./app"],
+      "components": ["./components"],
+      "@store/*": ["./store"],
+      "@hooks/*": ["./hooks"],
+      "@models/*": ["./models"],
+    }
   },
   "include": [
     "next-env.d.ts",

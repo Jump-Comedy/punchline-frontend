@@ -1,20 +1,20 @@
 "use client"
-import {PageNameNew} from "../../../../../../../../../components/page-name-new";
+import {PageNameNew} from "components/page-name-new";
 import React, {useEffect, useState} from "react";
 import {Form, Formik} from "formik";
-import {SelectInput} from "../../../../../../../../../components/forms/select-input";
-import SelectMetaTimes from "../../../../../../../../../components/forms/select-meta-times";
-import SelectMetaBudget from "../../../../../../../../../components/forms/select-meta-budget";
-import {useGetMetaAdPixelsQuery} from "../../../../../../../../../store/adsSlice";
+import {SelectInput} from "components/forms/select-input";
+import SelectMetaTimes from "components/forms/select-meta-times";
+import SelectMetaBudget from "components/forms/select-meta-budget";
+import {useGetMetaAdPixelsQuery} from "store/adsSlice";
 import {useRouter} from "next/navigation";
-import {useAppDispatch} from "../../../../../../../../../store/store";
+import {useAppDispatch} from "store/store";
 import {useSelector} from "react-redux";
 import {
     fromUtcString,
     selectMetaCreateAdSetState,
     setMetaCreateAdSetDetails,
     toUtcString
-} from "../../../../../../../../../store/meta-create-ad-set-slice";
+} from "store/meta-create-ad-set-slice";
 import dayjs from "dayjs";
 
 dayjs.extend(require('dayjs/plugin/utc'))
