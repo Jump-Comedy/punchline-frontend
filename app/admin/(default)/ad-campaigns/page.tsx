@@ -11,7 +11,7 @@ export default function Page() {
     if (!adCampaigns) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Ad Campaigns"}>
-            <Link href={"/admin/ad-campaigns/create/select-ad-platforms"} className={"btn btn-primary"}>Create Ad Campaign</Link>
+            <Link href={"/admin/ad-campaigns/create"} className={"btn btn-primary"}>Create Ad Campaign</Link>
         </PageNameNew>
 
 

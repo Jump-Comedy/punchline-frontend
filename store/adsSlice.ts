@@ -1,7 +1,7 @@
 // Import the RTK Query methods from the React-specific entry point
 import {createApi} from '@reduxjs/toolkit/query/react'
 import {adsBaseQuery} from "./customBaseQuery";
-import {AdCampaign, AdPlatformAccount, MetaCity, ReferenceData, Ticket} from "../models/models";
+import {AdCampaign, AdPlatformAccount, AdPlatformCampaign, MetaCity, ReferenceData} from "../models/models";
 
 
 // Define our single API slice object
@@ -27,15 +27,19 @@ export const adsSlice = createApi({
             query: () => `/api/references/meta/budget-types`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
-        getMetaCustomAudiences: builder.query<any[], string>({
+        getMetaCampaignObjectives: builder.query<ReferenceData[], void>({
+            query: () => `/api/references/meta/campaign-objectives`,
+            transformResponse: (response: {data: ReferenceData[]}) => response.data,
+        }),
+        getMetaCustomAudiences: builder.query<any[], number>({
             query: (ad_platform_account_id) => `/api/meta/custom-audiences?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdCreatives: builder.query<any, string>({
+        getMetaAdCreatives: builder.query<any, number>({
             query: (ad_platform_account_id) => `/api/meta/ad-creatives?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaPages: builder.query<any, string>({
+        getMetaPages: builder.query<any, number>({
             query: (ad_platform_account_id) => `/api/meta/pages?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
@@ -50,6 +54,10 @@ export const adsSlice = createApi({
         getAdPlatformAccount: builder.query<AdPlatformAccount, number>({
             query: (id) => `/api/ad-platform-accounts/${id}`,
             transformResponse: (response: {data: AdPlatformAccount}) => response.data,
+        }),
+        getAdPlatformCampaign: builder.query<AdPlatformCampaign, number>({
+            query: (id) => `/api/ad-platform-campaigns/${id}`,
+            transformResponse: (response: {data: AdPlatformCampaign}) => response.data,
         }),
         updateMetaAdAccounts: builder.mutation<void, any>({
             query: (payload) => ({
@@ -85,6 +93,8 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetAdPlatformCampaignQuery,
+    useGetMetaCampaignObjectivesQuery,
     useCreateMetaCampaignMutation,
     useGetMetaAdPixelsQuery,
     useCreateMetaAdCreativeMutation,
@@ -93,7 +103,6 @@ export const {
     useCreateCustomAudienceMutation,
     useGetMetaCustomAudiencesQuery,
     useGetMetaBudgetTypesQuery,
-    useLazyGetAdPlatformAccountQuery,
     useLazySearchMetaCitiesQuery,
     useGetMetaCountriesQuery,
     useLazyGetAdCampaignsQuery,

@@ -875,6 +875,7 @@ export type MetaCity = {
 export type ReferenceData = {
     id: string
     key: string
+    title: string
     description: string
 }
 

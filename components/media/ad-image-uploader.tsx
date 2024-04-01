@@ -8,7 +8,7 @@ import {useToastErrorHandler} from "../../hooks/toast-error-handler";
 import {SelectInput} from "../forms/select-input";
 import MetaAdCreative from "./meta-ad-creative";
 
-export default function AdsImageUploader({adPlatformAccountId, onSelect}: {adPlatformAccountId: string, onSelect: (adCreative: any) => void}) {
+export default function AdsImageUploader({adPlatformAccountId, onSelect}: {adPlatformAccountId: number, onSelect: (adCreative: any) => void}) {
 
     const {data: metaAdCreatives, refetch: metaAdCreativesRefresh} = useGetMetaAdCreativesQuery(adPlatformAccountId)
     const {data: metaPages} = useGetMetaPagesQuery(adPlatformAccountId)

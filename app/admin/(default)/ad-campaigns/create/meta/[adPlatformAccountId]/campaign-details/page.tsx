@@ -101,12 +101,6 @@ export default function Page({params}: any) {
 
             </div>
 
-            <SelectInput label={"Select Pixel"} options={metaAdPixels.data} name={"meta_ad_pixel_id"} optionValueField={"id"} optionDisplayField={(item: any) => `${item.name} - ${item.id}`}/>
-
-            <SelectMetaTimes props={props}/>
-
-            <SelectMetaBudget props={props}/>
-
             <div className={"flex items-center gap-x-2"}>
             {metaAdCreative && <div>
                 <MetaAdCreative adCreative={metaAdCreative}/>
@@ -131,7 +125,6 @@ export default function Page({params}: any) {
         {showImageUploader && <dialog className={`modal ${showImageUploader ? 'modal-open' : ''}`}>
             <div className="modal-box">
                 <AdsImageUploader onSelect={(adCreative) => {
-                    console.log("ad cre ", adCreative)
                     setShowImageUploader(false)
                     setMetaAdCreative(adCreative)
                     setShowImageUploader(false)

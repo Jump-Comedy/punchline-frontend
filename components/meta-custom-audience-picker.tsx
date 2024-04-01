@@ -1,11 +1,11 @@
-import {useCreateCustomAudienceMutation, useGetMetaCustomAudiencesQuery} from "../store/adsSlice";
+import {useCreateCustomAudienceMutation} from "../store/adsSlice";
 import AudienceBuilder, {AudienceSelectorSelectedItem} from "./audience-builder";
 import {useState} from "react";
 import {useSelector} from "react-redux";
 import {selectAccount} from "../store/account-slice";
 import {useAdminUser} from "../hooks/admin-user";
 
-export default function MetaCustomAudiencePicker({adPlatformAccountId, onUpdate}: {adPlatformAccountId: string, onUpdate: () => void}) {
+export default function MetaCustomAudiencePicker({adPlatformAccountId, onUpdate}: {adPlatformAccountId: number, onUpdate: () => void}) {
     const account = useSelector(selectAccount)
     const user = useAdminUser()
     const [createCustomAudience] = useCreateCustomAudienceMutation()

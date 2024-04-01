@@ -12,6 +12,7 @@ import userReducer from "./user-slice";
 import accountReducer from "./account-slice";
 import posReducer from "./pos-slice";
 import {adsSlice} from "./adsSlice";
+import metaCreateAdSetReducer from "./meta-create-ad-set-slice";
 
 export const store = configureStore({
     reducer: {
@@ -19,6 +20,7 @@ export const store = configureStore({
         [apiSlice.reducerPath]: apiSlice.reducer,
         [reportingSlice.reducerPath]: reportingSlice.reducer,
         [adsSlice.reducerPath]: adsSlice.reducer,
+        'metaCreateAdSet': metaCreateAdSetReducer,
         'messages': messagesReducer,
         'user': userReducer,
         'region': regionReducer,
