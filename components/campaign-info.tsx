@@ -1,6 +1,7 @@
 import {Campaign, FilterStrategy, SendStrategy, SubscriberFilter} from "../models/models";
 import * as React from "react";
 import {formatDate, fromDateStoredToDate} from "../utils/date";
+import LabelAndValue from "@components/label-and-value";
 
 function atLeastOneFilterExists(filters: SubscriberFilter[]): boolean {
     if (!filters || filters.length === 0) return false
@@ -42,31 +43,26 @@ export default function CampaignInfo({campaign}: {campaign: Campaign}) {
             </div>
 
         </div>}
-        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Reply To Email</div>
-            <div className={"text-lg font-semibold"}>{campaign.replyToEmail}</div></div>
 
-        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>From Name</div>
-            <div className={"text-lg font-semibold"}>{campaign.fromEmailName}</div></div>
+        <LabelAndValue label={"Reply To Email"}>{campaign.replyToEmail}</LabelAndValue>
+        <LabelAndValue label={"From Name"}>{campaign.fromEmailName}</LabelAndValue>
+        <LabelAndValue label={"Subject"}>{campaign.subject}</LabelAndValue>
+        <LabelAndValue label={"Schedule"}>
+            <div>
+                {campaign.sendStrategy === SendStrategy.SEND_NOW && <span className={"text-lg font-semibold"}>Send Now</span>}
+                {campaign.sendStrategy === SendStrategy.SEND_LATER && campaign.schedule.dates && <div>Send at
+                    {campaign.schedule.dates.map(d => <div key={d} className={"text-lg  font-semibold mr-2 "}>
+                        {formatDate(fromDateStoredToDate(d).toString())}
+                    </div>)}
+                </div>}
+                {campaign.sendStrategy === SendStrategy.SEND_LATER && campaign.schedule.payloads && <div>Send at
+                    {campaign.schedule.payloads.map((p, i) => <div key={i} className={"text-lg  font-semibold mr-2 "}>
+                        {formatDate(p.date)} / {p.overrides.subject}
+                    </div>)}
+                </div>}
 
-        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Subject</div>
-            <div className={"text-lg font-semibold"}>{campaign.subject}</div></div>
-
-        <div className={"flex flex-col"}><div className={"text-gray-500 text-xs"}>Schedule</div>
-        <div>
-            {campaign.sendStrategy === SendStrategy.SEND_NOW && <span className={"text-lg font-semibold"}>Send Now</span>}
-            {campaign.sendStrategy === SendStrategy.SEND_LATER && campaign.schedule.dates && <div>Send at
-                {campaign.schedule.dates.map(d => <div key={d} className={"text-lg  font-semibold mr-2 "}>
-                    {formatDate(fromDateStoredToDate(d).toString())}
-                </div>)}
-            </div>}
-            {campaign.sendStrategy === SendStrategy.SEND_LATER && campaign.schedule.payloads && <div>Send at
-                {campaign.schedule.payloads.map((p, i) => <div key={i} className={"text-lg  font-semibold mr-2 "}>
-                    {formatDate(p.date)} / {p.overrides.subject}
-                </div>)}
-            </div>}
-
-        </div></div>
-
+            </div>
+        </LabelAndValue>
 
             <div className={"flex flex-col"}>
                 {campaign.filterStrategy === FilterStrategy.APPLY_FILTERS && <><div className={"text-gray-500 text-xs"}>Filters</div>
