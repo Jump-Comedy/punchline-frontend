@@ -19,7 +19,7 @@ export interface MetaCreateAdSetState {
     pixel_id: string
     start_time: string | null
     end_time: string | null
-    platforms_ids: string[]
+    platform_ids: string[]
     ad_platform_account_id: string
 }
 
@@ -36,7 +36,7 @@ const initialState: MetaCreateAdSetState = {
     start_time: toUtcString(dayjs().toDate()),
     pixel_id: "",
     radius: 10,
-    platforms_ids: metaPlatforms.map(m => m.id),
+    platform_ids: metaPlatforms.map(m => m.id),
     ad_platform_account_id: ""
 }
 
@@ -45,7 +45,6 @@ const metaCreateAdSetSlice = createSlice({
     initialState,
     reducers: {
         setMetaCreateAdSetNameAndObjective(state, action) {
-            console.log('action pay load ', action.payload)
             state.name = action.payload.name
             state.campaign_objective = action.payload.campaign_objective
             state.ad_platform_account_id = action.payload.ad_platform_account_id
@@ -53,7 +52,7 @@ const metaCreateAdSetSlice = createSlice({
         setMetaCreateAdSetTargeting(state, action) {
             const values = action.payload
             state.custom_audience_ids = [values.custom_audience_ids]
-            state.platforms_ids = values.platform_ids
+            state.platform_ids = values.platform_ids
             state.cities = values.cities
             state.country = values.country
         },

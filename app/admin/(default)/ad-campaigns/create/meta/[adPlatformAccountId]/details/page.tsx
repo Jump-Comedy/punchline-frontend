@@ -61,7 +61,7 @@ export default function Page({params}: any) {
             }))
             router.push(`/admin/ad-campaigns/create/meta/${params.adPlatformAccountId}/review`)
         } }>{props =><Form className={"flex flex-col gap-y-4"}>
-            {metaCreateAdSetState.campaign_objective === "CONVERSIONS" && <SelectInput label={"Select Pixel"}
+            {metaCreateAdSetState.campaign_objective === "OUTCOME_SALES" && <SelectInput label={"Select Pixel"}
                          defaultDisplayValue={""}
                          defaultDisplay={"Select Pixel"}
                          options={metaAdPixels.data} name={"pixel_id"}

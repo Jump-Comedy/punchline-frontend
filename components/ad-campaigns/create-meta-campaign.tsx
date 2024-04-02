@@ -39,7 +39,6 @@ export default function CreateMetaCampaign({adPlatformAccountId}: CreateMetaCamp
 
     if (!metaCampaignObjectives || !initialValues) return <div>Loading...</div>
     return <>
-        <pre>{JSON.stringify(metaCreateAdSetState, null, 2)}</pre>
         <Formik initialValues={ initialValues } onSubmit={onSubmit}>
             {props => <Form className={"flex flex-col gap-y-4"}>
                 <TextInput name={"name"} label={"Campaign Name"}/>

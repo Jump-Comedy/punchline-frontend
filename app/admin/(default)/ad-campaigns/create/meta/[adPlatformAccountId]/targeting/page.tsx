@@ -4,7 +4,7 @@ import {Form, Formik} from "formik";
 import {SelectInput} from "@components/forms/select-input";
 import SelectMetaCities from "@components/forms/select-meta-cities";
 import React, {useEffect, useState} from "react";
-import {useGetAdPlatformCampaignQuery, useGetMetaCountriesQuery, useGetMetaCustomAudiencesQuery} from "@store/adsSlice";
+import {useGetMetaCountriesQuery, useGetMetaCustomAudiencesQuery} from "@store/adsSlice";
 import MetaCustomAudiencePicker from "@components/meta-custom-audience-picker";
 import SelectAdPlatformsInput from "@components/ad-campaigns/select-ad-platforms-input";
 import {useRouter} from "next/navigation";
@@ -31,7 +31,7 @@ export default function Page({params}: any) {
     useEffect(() => {
         if (!metaCreateAdSetState) return
         setInitialValues({
-            platform_ids: metaCreateAdSetState.platforms_ids,
+            platform_ids: metaCreateAdSetState.platform_ids,
             custom_audience_ids: metaCreateAdSetState.custom_audience_ids.length ? metaCreateAdSetState.custom_audience_ids[0] : "",
             cities: metaCreateAdSetState.cities,
             country: metaCreateAdSetState.country ? metaCreateAdSetState.country : ""
@@ -46,7 +46,6 @@ export default function Page({params}: any) {
             router.push(`/admin/ad-campaigns/create/meta/${adPlatformAccountId}/details`)
 
         } }>{props =><Form className={"flex flex-col gap-y-4"}>
-            {JSON.stringify(initialValues,null, 2)}
             <div>
                 <SelectAdPlatformsInput props={props}/>
             </div>
