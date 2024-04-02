@@ -25,7 +25,7 @@ export default function Page() {
 
 
     const onSubmit = useToastErrorHandler(async (values: SelectCampaignPlatformValues) => {
-        router.push(`/admin/ad-campaigns/create/meta/${values.ad_platform_account_id}`)
+        router.push(`/admin/ad-campaigns/create/meta/${values.ad_platform_account_id}/campaign-name`)
     })
 
     const onFacebookSuccess = useToastErrorHandler(async (authResponse: any) => {

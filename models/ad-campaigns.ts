@@ -35,13 +35,6 @@ export const campaignCreationSteps: CampaignCreationStep[] = [
     }
 ]
 
-export type CreateMetaCampaignValues = {
-    ad_platform_account_id: number
-    name: string
-    campaign_objective: string
-}
-
-
 export type MetaPlatform = {
     id: string
     name: string

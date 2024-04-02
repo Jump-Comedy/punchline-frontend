@@ -25,11 +25,11 @@
     ],
     "baseUrl": "./",
     "paths": {
-      "@app": ["./app"],
-      "components": ["./components"],
-      "@store/*": ["./store"],
-      "@hooks/*": ["./hooks"],
-      "@models/*": ["./models"],
+      "@app/*": ["./app/*"],
+      "@components/*": ["./components/*"],
+      "@store/*": ["./store/*"],
+      "@hooks/*": ["./hooks/*"],
+      "@models/*": ["./models/*"]
     }
   },
   "include": [

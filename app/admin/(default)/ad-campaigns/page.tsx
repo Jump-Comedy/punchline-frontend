@@ -17,8 +17,10 @@ export default function Page() {
 
         <TableWrapper>
             <thead className="bg-gray-50">
-                <TableColumn heading={true}>Name</TableColumn>
-                <TableColumn heading={true}>Platforms</TableColumn>
+                <tr>
+                    <TableColumn heading={true}>Name</TableColumn>
+                    <TableColumn heading={true}>Platforms</TableColumn>
+                </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {adCampaigns.map(ad => <tr key={`${ad.id}`}>
