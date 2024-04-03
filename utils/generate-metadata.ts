@@ -10,13 +10,13 @@ export async function generateProductMetadata(productId: string): Promise<Metada
         title: product.title,
         description: product.description,
         alternates: {
-            canonical: `${process.env.STORE_URL}/e/${product.handle}`
+            canonical: `https://www.jumpcomedy.com/e/${product.handle}`
         },
         openGraph: {
             title: product.title,
             description: product.description as string,
             type: "website",
-            url: `${process.env.STORE_URL}/e/${product.handle}`,
+            url: `https://www.jumpcomedy.com/e/${product.handle}`,
             images: [{
                 url: product.thumbnail as string,
             }]
