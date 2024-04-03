@@ -9,6 +9,9 @@ export async function generateProductMetadata(productId: string): Promise<Metada
     return {
         title: product.title,
         description: product.description,
+        alternates: {
+            canonical: `${process.env.STORE_URL}/e/${product.handle}`
+        },
         openGraph: {
             title: product.title,
             description: product.description as string,
