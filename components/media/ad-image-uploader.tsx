@@ -1,16 +1,14 @@
-import ImageUploader from "../image-uploader";
 import React, {useState} from "react";
-import {useCreateMetaAdCreativeMutation, useGetMetaAdCreativesQuery, useGetMetaPagesQuery} from "../../store/adsSlice";
-import Image from "next/image";
+import {useCreateMetaAdCreativeMutation, useGetMetaPagesQuery} from "../../store/adsSlice";
 import {Form, Formik} from "formik";
 import {TextInput} from "../forms/text-input";
-import {useToastErrorHandler} from "../../hooks/toast-error-handler";
+import {useToastErrorHandler} from "@hooks/toast-error-handler";
 import {SelectInput} from "../forms/select-input";
-import MetaAdCreative from "./meta-ad-creative";
+import ImageUploader from "@components/image-uploader";
+import Image from "next/image"
 
-export default function AdsImageUploader({adPlatformAccountId, onSelect}: {adPlatformAccountId: number, onSelect: (adCreative: any) => void}) {
+export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose}: {adPlatformAccountId: number, onCreate: (adCreative: any) => void, onClose: () => void}) {
 
-    const {data: metaAdCreatives, refetch: metaAdCreativesRefresh} = useGetMetaAdCreativesQuery(adPlatformAccountId)
     const {data: metaPages} = useGetMetaPagesQuery(adPlatformAccountId)
     const [createMetaAdCreative] = useCreateMetaAdCreativeMutation()
     const [newImage, setNewImage] = useState("")
@@ -29,12 +27,13 @@ export default function AdsImageUploader({adPlatformAccountId, onSelect}: {adPla
             image_url: newImage
         }
         const result = await createMetaAdCreative(payload).unwrap()
-        metaAdCreativesRefresh()
-
+        onCreate(result)
+        onClose()
     })
-    if (!metaAdCreatives || !metaPages) return <div>Loading...</div>
+    if (!metaPages) return <div>Loading...</div>
     return <div className={"flex flex-col gap-2"}>
-        <Formik initialValues={ {name: "", message: "", link: "", meta_page_id: metaPages.data[0].id} } onSubmit={createAdCreative}><Form className={"bg-gray-100 flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
+        <Formik initialValues={ {name: "", message: "", link: "", meta_page_id: metaPages.data[0].id} } onSubmit={createAdCreative}>
+            <Form className={"flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
             <div className={"font-bold"}>Add New</div>
             <SelectInput label={"Select Page"}
                          options={metaPages.data} name={"meta_page_id"}
@@ -49,19 +48,13 @@ export default function AdsImageUploader({adPlatformAccountId, onSelect}: {adPla
                 <div>
                     {newImage && <Image src={newImage} alt={"New Image"} width={65} height={65}/>}
                 </div>
-                <div>
-                    <button className={"btn btn-primary"}>Create Ad Creative</button>
-                </div>
             </div>
+            <div className={"flex justify-end gap-x-2"}>
+                <button className={"btn"} type={"button"} onClick={() => onClose()}>Cancel</button>
+                <button className={"btn btn-primary"}>Create Ad Creative</button>
+            </div>
+
         </Form></Formik>
-
-        <div className={"flex gap-x-2"}>
-            {metaAdCreatives.data.map((ac: any) => <div className={"flex flex-col p-2 bg-gray-100 rounded-xl"} key={ac.id}>
-                <MetaAdCreative adCreative={ac}/>
-                <div><button onClick={() => onSelect(ac)}>Select</button> </div>
-            </div>)}
-        </div>
-
     </div>
 }
 

@@ -15,7 +15,8 @@ export default function Page({params}: any) {
     const [createMetaCampaign] = useCreateMetaCampaignMutation()
 
     const createAdSet = useToastErrorHandler(async () => {
-        await createMetaCampaign(metaCreateAdSetState).unwrap()
+        const adPlatformCampaignId = (await createMetaCampaign(metaCreateAdSetState).unwrap())
+        router.push(`/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}/ad-sets`)
     }, "Created")
     if (!metaCreateAdSetState) return <div>Loading...</div>
     return <div>

@@ -4,6 +4,7 @@ import useAdCampaigns from "../../../../hooks/ad-campaigns";
 import Link from "next/link";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
+import TableLink from "@components/tables/table-link";
 
 export default function Page() {
     const {adCampaigns} = useAdCampaigns()
@@ -20,12 +21,14 @@ export default function Page() {
                 <tr>
                     <TableColumn heading={true}>Name</TableColumn>
                     <TableColumn heading={true}>Platforms</TableColumn>
+                    <TableColumn heading={true}>Edit</TableColumn>
                 </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
             {adCampaigns.map(ad => <tr key={`${ad.id}`}>
                 <TableColumn>{ad.name}</TableColumn>
                 <TableColumn>{ad.ad_platform_campaigns.map(apc => apc.ad_platform_account.ad_platform.name).join(", ")}</TableColumn>
+                <TableColumn><TableLink href={`/admin/ad-campaigns/edit/meta/${ad.ad_platform_campaigns[0].id}/ad-sets`}>Edit</TableLink></TableColumn>
             </tr>)}
             </tbody>
         </TableWrapper>
