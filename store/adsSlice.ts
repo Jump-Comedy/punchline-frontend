@@ -124,12 +124,21 @@ export const adsSlice = createApi({
             }),
             transformResponse: (response: {data: any}) => response.data,
         }),
+        deleteAdCreative: builder.mutation<any, {ad_platform_account_id: number, meta_ad_creative_id: number}>({
+            query: (payload) => ({
+                url: `/api/meta/ad-creatives/${payload.meta_ad_creative_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+                method: 'DELETE',
+                body: {meta_ad_creative_id: payload.meta_ad_creative_id}
+            }),
+            transformResponse: (response: {data: any}) => response.data,
+        }),
     })
 })
 
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useDeleteAdCreativeMutation,
     useGetMetaObjectStorySpecPreviewMutation,
     useLazyGetMetaAdCreativePreviewQuery,
     useGetCallToActionTypesQuery,

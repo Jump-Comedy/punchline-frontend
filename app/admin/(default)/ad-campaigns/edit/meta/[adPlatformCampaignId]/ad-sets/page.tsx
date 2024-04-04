@@ -1,6 +1,6 @@
 "use client"
 import {
-    useCreateMetaAdMutation,
+    useCreateMetaAdMutation, useDeleteAdCreativeMutation,
     useGetAdPlatformCampaignQuery,
     useGetMetaCampaignAdSetsQuery,
     useLazyGetMetaAdCreativesQuery,
@@ -18,6 +18,7 @@ import SmallThumbnail from "@components/small-thumbnail";
 import EmptyListState from "@components/empty-list-state";
 import {MetaAdPreview} from "@components/ad-campaigns/meta-ad-preview";
 import {MetaAdCreativePreview} from "@components/ad-campaigns/meta-ad-creative-preview";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function Page({params}: any) {
 
@@ -33,6 +34,7 @@ export default function Page({params}: any) {
     const [previewAdCreativeId, setPreviewAdCreativeId] = useState<number>()
     const [render, setRender] = useState(0)
     const [createMetaAd] = useCreateMetaAdMutation()
+    const [deleteAdCreative] = useDeleteAdCreativeMutation()
     const [renderAds, setRenderAds] = useState(0)
     const createAd = useToastErrorHandler(async (meta_ad_creative_id: number) => {
         await createMetaAd({
@@ -113,6 +115,7 @@ export default function Page({params}: any) {
                     <TableColumn heading={true}>Preview</TableColumn>
                     <TableColumn heading={true}>Create Ad</TableColumn>
                     <TableColumn heading={true}>ID</TableColumn>
+                    <TableColumn heading={true}>Delete</TableColumn>
                 </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200 bg-white">
@@ -131,6 +134,12 @@ export default function Page({params}: any) {
                     </TableColumn>
                     <TableColumn>
                         {ac.id}
+                    </TableColumn>
+                    <TableColumn>
+                        <ConfirmPromptButton classNames={"btn btn-xs btn-warning"} buttonLabel={"Delete"} onConfirm={useToastErrorHandler( async () => {
+                            await deleteAdCreative({meta_ad_creative_id: ac.id, ad_platform_account_id: adPlatformCampaign.ad_platform_account.id}).unwrap()
+                            setRender(r => r + 1)
+                        }, "Deleted successfully")}/>
                     </TableColumn>
                 </tr>)}
                 </tbody>

@@ -5,7 +5,7 @@ type ConfirmPromptProps = {
     description?: string | React.ReactNode
     classNames?: string
     buttonLabel: string | React.ReactNode
-    onConfirm: () => void | Promise<void>
+    onConfirm: () => void | any
     onCancel?: () => void
 }
 export default function ConfirmPromptButton({buttonLabel, onCancel, classNames, onConfirm, title, description}: ConfirmPromptProps) {
