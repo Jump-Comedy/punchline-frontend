@@ -10,6 +10,7 @@ import {useToastErrorHandler} from "@hooks/toast-error-handler";
 import {SelectInput} from "@components/forms/select-input";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import {ToastContainer} from "react-toastify";
+import {MetaObjectStorySpecPreview} from "@components/ad-campaigns/meta-object-story-spec-preview";
 
 enum AdCreativeType {
     IMAGE = "IMAGE",
@@ -22,6 +23,7 @@ export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose
     const [createMetaAdCreative] = useCreateMetaAdCreativeMutation()
     const {data: callToActionTypes} = useGetCallToActionTypesQuery()
     const [adCreativeType, setAdCreativeType] = useState(AdCreativeType.IMAGE)
+    const [preview, setPreview] = useState(false)
 
     const createAdCreative = useToastErrorHandler(async (values: {
         link: string,
@@ -59,7 +61,14 @@ export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose
             meta_ad_image_url: "",
             ad_creative_type: adCreativeType
         }} onSubmit={createAdCreative}>{props =>
-            <Form className={"flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
+            <Form>
+                {preview ?
+                    <div className={"justify-center items-center"}>
+                        <div className={"flex justify-center"}><button onClick={() => setPreview(false)} type={"button"} className={"btn btn-sm m-2"}>Close Preview</button></div>
+                        <MetaObjectStorySpecPreview params={ {
+                    ...props.values,
+                    ad_platform_account_id: adPlatformAccountId,
+                } }/></div> : <div className={"flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
                 <div className={"font-bold"}>Add New</div>
                 <SelectInput label={"Select Page"}
                              options={metaPages.data} name={"meta_page_id"}
@@ -88,10 +97,11 @@ export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose
 
                 <div className={"flex justify-end gap-x-2"}>
                     <button className={"btn"} type={"button"} onClick={() => onClose()}>Cancel</button>
+                    <button className={"btn"} type={"button"} onClick={() => setPreview(true)}>Show Preview</button>
                     <button className={"btn btn-primary"}>Create Ad Creative</button>
                 </div>
 
-            </Form>}</Formik>
+                </div>}</Form>}</Formik>
     </>
 }
 

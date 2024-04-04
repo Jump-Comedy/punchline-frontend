@@ -16,7 +16,7 @@ export function MetaPreview({previewLoader}: {previewLoader: (format: string) =>
     if (!preview) return <div>Loading...</div>
     return <div className={"flex flex-col gap-2 border b-2 p-2 rounded-xl items-center"}>
         <div className={"flex justify-center gap-2"}>
-            {metaAdFormats.map(format => <button key={format.format} className={`btn btn-xs ${adFormat === format.format ? 'btn-active' : ''}`} onClick={() => setAdFormat(format.format)}>
+            {metaAdFormats.map(format => <button type={"button"} key={format.format} className={`btn btn-xs ${adFormat === format.format ? 'btn-active' : ''}`} onClick={() => setAdFormat(format.format)}>
                 {format.name}
             </button>)}
         </div>

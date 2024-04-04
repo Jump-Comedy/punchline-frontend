@@ -67,6 +67,14 @@ export const adsSlice = createApi({
             query: (payload) => `/api/meta/ad-creatives/${payload.meta_ad_creative_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
+        getMetaObjectStorySpecPreview: builder.mutation<any, any>({
+            query: (payload) => ({
+                url: `/api/meta/object-story-spec-preview`,
+                method: 'POST',
+                body: payload
+            }),
+            transformResponse: (response: {data: any}) => response.data,
+        }),
         searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string, country_code: string}>({
             query: (payload) => `/api/meta/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}&country_code=${payload.country_code}`,
             transformResponse: (response: {data: MetaCity[]}) => response.data,
@@ -122,6 +130,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetMetaObjectStorySpecPreviewMutation,
     useLazyGetMetaAdCreativePreviewQuery,
     useGetCallToActionTypesQuery,
     useLazyGetMetaAdPreviewQuery,
