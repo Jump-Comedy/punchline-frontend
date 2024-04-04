@@ -28,7 +28,12 @@ export default function SingleImageUploadAndDisplay({name, instructions, layout,
         <div className={`flex ${ (!layout || layout === 'horizontal') ? 'flex-row gap-x-4' : 'flex-col gap-y-4' } items-center pt-6`}>
             <div>{(formProps.values[fieldName] && ((typeof formProps.values[fieldName]) === 'string')) ?
             <>
-                { (!display || display === "rectangle") &&  <Image src={formProps.values[fieldName]} alt={"Image URL"} width={300} height={300}/>}
+                { (!display || display === "rectangle") &&  <>
+                    {!formProps.values[fieldName].endsWith("mp4") && <Image src={formProps.values[fieldName]} alt={"Image URL"} width={300} height={300}/>}
+                    {formProps.values[fieldName].endsWith("mp4") && <video width={"320"} height={"240"} controls>
+                            <source src={formProps.values[fieldName]} type={"video/mp4"}/>
+                    </video>}
+                </>}
                 { (display === "circle") && <div className="avatar">
                         <div className="w-16 rounded-full">
                             <Image src={formProps.values[fieldName]} className={""} alt={"Image URL"} width={300} height={300}/>

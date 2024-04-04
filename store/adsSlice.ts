@@ -31,6 +31,10 @@ export const adsSlice = createApi({
             query: () => `/api/references/meta/campaign-objectives`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
+        getCallToActionTypes: builder.query<ReferenceData[], void>({
+            query: () => `/api/references/meta/call-to-action-types`,
+            transformResponse: (response: {data: ReferenceData[]}) => response.data,
+        }),
         getMetaCustomAudiences: builder.query<any[], number>({
             query: (ad_platform_account_id) => `/api/meta/custom-audiences?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
@@ -55,8 +59,12 @@ export const adsSlice = createApi({
             query: (payload) => `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets/${payload.meta_ad_set_id}/ads`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdPreview: builder.query<any, {ad_platform_campaign_id: number, meta_ad_id: number, ad_format: string}>({
-            query: (payload) => `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ads/${payload.meta_ad_id}/preview?ad_format=${payload.ad_format}`,
+        getMetaAdPreview: builder.query<any, {ad_platform_account_id: number, meta_ad_id: number, ad_format: string}>({
+            query: (payload) => `/api/meta/ads/${payload.meta_ad_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
+            transformResponse: (response: {data: any}) => response.data,
+        }),
+        getMetaAdCreativePreview: builder.query<any, {ad_platform_account_id: number, meta_ad_creative_id: number, ad_format: string}>({
+            query: (payload) => `/api/meta/ad-creatives/${payload.meta_ad_creative_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
         searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string, country_code: string}>({
@@ -114,7 +122,9 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-    useGetMetaAdPreviewQuery,
+    useLazyGetMetaAdCreativePreviewQuery,
+    useGetCallToActionTypesQuery,
+    useLazyGetMetaAdPreviewQuery,
     useCreateMetaAdMutation,
     useLazyGetMetaAdsInAdSetsQuery,
     useGetMetaCampaignAdSetsQuery,

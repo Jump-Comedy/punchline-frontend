@@ -1,60 +1,97 @@
 import React, {useState} from "react";
-import {useCreateMetaAdCreativeMutation, useGetMetaPagesQuery} from "../../store/adsSlice";
+import {
+    useCreateMetaAdCreativeMutation,
+    useGetCallToActionTypesQuery,
+    useGetMetaPagesQuery
+} from "@store/adsSlice";
 import {Form, Formik} from "formik";
-import {TextInput} from "../forms/text-input";
+import {TextInput} from "@components/forms/text-input";
 import {useToastErrorHandler} from "@hooks/toast-error-handler";
-import {SelectInput} from "../forms/select-input";
-import ImageUploader from "@components/image-uploader";
-import Image from "next/image"
+import {SelectInput} from "@components/forms/select-input";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import {ToastContainer} from "react-toastify";
 
-export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose}: {adPlatformAccountId: number, onCreate: (adCreative: any) => void, onClose: () => void}) {
+enum AdCreativeType {
+    IMAGE = "IMAGE",
+    VIDEO = "VIDEO"
+}
+
+export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose}: { adPlatformAccountId: number, onCreate: (adCreative: any) => void, onClose: () => void }) {
 
     const {data: metaPages} = useGetMetaPagesQuery(adPlatformAccountId)
     const [createMetaAdCreative] = useCreateMetaAdCreativeMutation()
-    const [newImage, setNewImage] = useState("")
-    const onImageSelect = (result: {url: string}) => {
-        setNewImage(result.url)
-    }
+    const {data: callToActionTypes} = useGetCallToActionTypesQuery()
+    const [adCreativeType, setAdCreativeType] = useState(AdCreativeType.IMAGE)
+
     const createAdCreative = useToastErrorHandler(async (values: {
         link: string,
         message: string,
+        ad_creative_type: string
+        meta_ad_image_url: string,
+        meta_ad_video_url?: string,
         meta_page_id: string
+        meta_call_to_action_type?: string
         name: string
     }) => {
         const payload = {
             ...values,
             ad_platform_account_id: adPlatformAccountId,
-            image_url: newImage
         }
         const result = await createMetaAdCreative(payload).unwrap()
         onCreate(result)
         onClose()
-    })
-    if (!metaPages) return <div>Loading...</div>
-    return <div className={"flex flex-col gap-2"}>
-        <Formik initialValues={ {name: "", message: "", link: "", meta_page_id: metaPages.data[0].id} } onSubmit={createAdCreative}>
+    }, "Ad Creative successfully created.")
+    if (!metaPages || !callToActionTypes) return <div>Loading...</div>
+    return <>
+        <ToastContainer/>
+        <div role="tablist" className="tabs tabs-boxed">
+            <a role="tab" onClick={() => setAdCreativeType(AdCreativeType.IMAGE)}
+               className={`tab ${adCreativeType === AdCreativeType.IMAGE ? 'tab-active' : ''}`}>Image Ad</a>
+            <a role="tab" onClick={() => setAdCreativeType(AdCreativeType.VIDEO)}
+               className={`tab ${adCreativeType === AdCreativeType.VIDEO ? 'tab-active' : ''}`}>Video Ad</a>
+        </div>
+
+        <Formik initialValues={{
+            name: "",
+            message: "",
+            link: "",
+            meta_page_id: metaPages.data[0].id,
+            meta_ad_image_url: "",
+            ad_creative_type: adCreativeType
+        }} onSubmit={createAdCreative}>{props =>
             <Form className={"flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
-            <div className={"font-bold"}>Add New</div>
-            <SelectInput label={"Select Page"}
-                         options={metaPages.data} name={"meta_page_id"}
-                         optionValueField={"id"} optionDisplayField={"name"}/>
+                <div className={"font-bold"}>Add New</div>
+                <SelectInput label={"Select Page"}
+                             options={metaPages.data} name={"meta_page_id"}
+                             optionValueField={"id"} optionDisplayField={"name"}/>
 
-            <TextInput name={"name"} label={"Name"} placeholder={"For your reference"}/>
-            <TextInput name={"link"} label={"Link"}/>
-            <TextInput name={"message"} label={"Message"}/>
-            <div className={"flex gap-x-2 items-center justify-between"}>
-                <ImageUploader hideCancelButton={true}  uploadButtonText={"Select Image for Ad"} selectOnUpload={true} hideGallery={true} onClose={() => undefined}
-                               onSelect={onImageSelect}/>
-                <div>
-                    {newImage && <Image src={newImage} alt={"New Image"} width={65} height={65}/>}
+                <TextInput name={"name"} label={"Name"} placeholder={"For your reference"}/>
+                <TextInput placeholder={"Link to promote"} name={"link"} label={"Link"}/>
+                <TextInput name={"message"} description={"Message in the ad"} label={"Message"}/>
+                <SelectInput label={"Select CTA"}
+                             defaultDisplayValue={""}
+                             defaultDisplay={"Select CTA"}
+                             options={callToActionTypes} name={"meta_call_to_action_type"}
+                             optionValueField={"id"} optionDisplayField={"title"}/>
+
+                <div className={"flex gap-x-2 items-center"}>
+                    <div className={"label-text"}>Image</div>
+                    <SingleImageUploadAndDisplay name={"meta_ad_image_url"} formProps={props}
+                                                 onSuccessfulUpload={async (a) => console.log("a is ", a)}/>
                 </div>
-            </div>
-            <div className={"flex justify-end gap-x-2"}>
-                <button className={"btn"} type={"button"} onClick={() => onClose()}>Cancel</button>
-                <button className={"btn btn-primary"}>Create Ad Creative</button>
-            </div>
 
-        </Form></Formik>
-    </div>
+                {adCreativeType === AdCreativeType.VIDEO &&
+                    <div className={"flex gap-x-4 items-center"}>
+                        <div className={"label-text"}>Video</div>
+                        <SingleImageUploadAndDisplay name={"meta_ad_video_url"} formProps={props}/>
+                    </div>}
+
+                <div className={"flex justify-end gap-x-2"}>
+                    <button className={"btn"} type={"button"} onClick={() => onClose()}>Cancel</button>
+                    <button className={"btn btn-primary"}>Create Ad Creative</button>
+                </div>
+
+            </Form>}</Formik>
+    </>
 }
 
