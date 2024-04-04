@@ -101,10 +101,12 @@ export default function Page({params}: any) {
                     <button onClick={() => setPreviewAdId(ad.id)}
                             className={"btn btn-xs btn-accent"}>Preview</button>
                 </TableColumn>
-                <ConfirmPromptButton classNames={"btn btn-xs btn-warning"} buttonLabel={"Delete"} onConfirm={useToastErrorHandler( async () => {
-                    await deleteMetaAd({meta_ad_id: ad.id, ad_platform_account_id: adPlatformCampaign.ad_platform_account.id}).unwrap()
-                    setRenderAds(r => r + 1)
-                }, "Deleted successfully")}/>
+                <TableColumn>
+                    <ConfirmPromptButton classNames={"btn btn-xs btn-warning"} buttonLabel={"Delete"} onConfirm={useToastErrorHandler( async () => {
+                        await deleteMetaAd({meta_ad_id: ad.id, ad_platform_account_id: adPlatformCampaign.ad_platform_account.id}).unwrap()
+                        setRenderAds(r => r + 1)
+                    }, "Deleted successfully")}/>
+                </TableColumn>
 
             </tr>)}
             </tbody>
