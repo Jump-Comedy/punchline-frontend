@@ -1,6 +1,6 @@
 "use client"
 import {
-    useCreateMetaAdMutation, useDeleteAdCreativeMutation,
+    useCreateMetaAdMutation, useDeleteAdCreativeMutation, useDeleteMetaAdMutation,
     useGetAdPlatformCampaignQuery,
     useGetMetaCampaignAdSetsQuery,
     useLazyGetMetaAdCreativesQuery,
@@ -35,6 +35,7 @@ export default function Page({params}: any) {
     const [render, setRender] = useState(0)
     const [createMetaAd] = useCreateMetaAdMutation()
     const [deleteAdCreative] = useDeleteAdCreativeMutation()
+    const [deleteMetaAd] = useDeleteMetaAdMutation()
     const [renderAds, setRenderAds] = useState(0)
     const createAd = useToastErrorHandler(async (meta_ad_creative_id: number) => {
         await createMetaAd({
@@ -85,6 +86,7 @@ export default function Page({params}: any) {
                 <TableColumn heading={true}>Name</TableColumn>
                 <TableColumn heading={true}>Status</TableColumn>
                 <TableColumn heading={true}>Preview</TableColumn>
+                <TableColumn heading={true}>Delete</TableColumn>
             </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -99,6 +101,11 @@ export default function Page({params}: any) {
                     <button onClick={() => setPreviewAdId(ad.id)}
                             className={"btn btn-xs btn-accent"}>Preview</button>
                 </TableColumn>
+                <ConfirmPromptButton classNames={"btn btn-xs btn-warning"} buttonLabel={"Delete"} onConfirm={useToastErrorHandler( async () => {
+                    await deleteMetaAd({meta_ad_id: ad.id, ad_platform_account_id: adPlatformCampaign.ad_platform_account.id}).unwrap()
+                    setRenderAds(r => r + 1)
+                }, "Deleted successfully")}/>
+
             </tr>)}
             </tbody>
         </TableWrapper> : <EmptyListState list={ads.data} message={"No ads published"}/>}
