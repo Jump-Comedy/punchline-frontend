@@ -68,6 +68,7 @@ export default function Page({params}: any) {
             <div className={"flex flex-col gap-4"}>
                 <LabelAndValue label={"Billing Event"}>{adSet.billing_event}</LabelAndValue>
                 <LabelAndValue label={"Daily Budget"}>{adSet.daily_budget}</LabelAndValue>
+                <LabelAndValue label={"Status"}>{adSet.status}</LabelAndValue>
             </div>
             <div className={"flex flex-col gap-4"}>
                 <LabelAndValue label={"Cities"}>{adSet.targeting.geo_locations.cities.map( (c: any) => `${c.name}, ${c.country}`)}</LabelAndValue>
