@@ -16,39 +16,54 @@ import {MetaAdCreativePreview} from "@components/ad-campaigns/meta-ad-creative-p
 import AdsImageUploader from "@components/media/ad-image-uploader";
 import {PageNameNew} from "@components/page-name-new";
 import MetaTabs from "@components/ad-campaigns/meta-tabs";
+import MetaAdSetMini from "@components/ad-campaigns/meta-ad-set-mini";
+import {ToastContainer} from "react-toastify";
+import {useRouter} from "next/navigation";
 
 export default function Page({params}: any) {
-    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(Number(params.adPlatformCampaignId))
+    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(params.adPlatformCampaignId)
     const [createMetaAd] = useCreateMetaAdMutation()
     const [deleteAdCreative] = useDeleteAdCreativeMutation()
     const [showImageUploader, setShowImageUploader] = useState<any>()
-    const [previewAdCreativeId, setPreviewAdCreativeId] = useState<number>()
-    const [adSet, setAdSet] = useState<any>()
+    const [previewAdCreativeId, setPreviewAdCreativeId] = useState<string>()
     const [getAdCreatives] = useLazyGetMetaAdCreativesQuery()
     const [render, setRender] = useState(0)
     const [adCreatives, setAdCreatives] = useState<any>()
+    const router = useRouter()
 
     useEffect(() => {
         if (!adPlatformCampaign) return
         getAdCreatives(adPlatformCampaign.ad_platform_account.id).then(r => setAdCreatives(r.data))
 
-    }, [adPlatformCampaign, render]);
+    }, [adPlatformCampaign, render, getAdCreatives]);
 
     const createAd = useToastErrorHandler(async (meta_ad_creative_id: number) => {
         await createMetaAd({
             ad_platform_campaign_id: params.adPlatformCampaignId,
-            meta_ad_set_id: adSet.id,
+            meta_ad_set_id: params.metaAdSetId,
             meta_ad_creative_id: meta_ad_creative_id
         }).unwrap()
+        router.push(`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets?selectedAdSetId=${params.metaAdSetId}`)
     }, "Ad Created Successfully")
+
+    const deleteAdCreativeHandler = useToastErrorHandler( async (adCreativeId: string) => {
+        if (!adPlatformCampaign) return
+        await deleteAdCreative({meta_ad_creative_id: adCreativeId, ad_platform_account_id: adPlatformCampaign.ad_platform_account.id}).unwrap()
+        setRender(r => r + 1)
+    }, "Deleted successfully")
 
     if (!adPlatformCampaign || !adCreatives) return <div>Loading...</div>
     return <>
+        <ToastContainer/>
+        <MetaTabs activeId={"ad-creative"} metaAdSetId={params.metaAdSetId} adPlatformCampaignId={params.adPlatformCampaignId}/>
 
-        <MetaTabs activeId={"ad-creative"} metaAdSetId={Number(params.metaAdSetId)} adPlatformCampaignId={Number(params.adPlatformCampaignId)}/>
+        <PageNameNew title={"Create Ad"}/>
 
-        <PageNameNew title={"Create Ad / Ad Creatives"}/>
-
+        <p className={"mb-2"}>
+            You&quot;re creating an ad for this campaign under Ad Set <MetaAdSetMini metaAdSetId={params.metaAdSetId} adPlatformAccountId={adPlatformCampaign.ad_platform_account.id as unknown as string}/>
+            Ads are created by creating Ad Creatives (e.g., images, videos) and then clicking the <span className={"font-semibold"}>Use to Create Ad</span> button
+            next to the creative. Once created, the ads show up under <span className={"font-semibold"}>Ad Sets & Ads</span> tab.
+        </p>
         <TableActionHeader title={"Ad Creatives"}
                            onClick={() => setShowImageUploader(true)}
                            linkText={"Add New Add Creative"}
@@ -82,10 +97,7 @@ export default function Page({params}: any) {
                     {ac.id}
                 </TableColumn>
                 <TableColumn>
-                    <ConfirmPromptButton classNames={"btn btn-xs btn-warning"} buttonLabel={"Delete"} onConfirm={useToastErrorHandler( async () => {
-                        await deleteAdCreative({meta_ad_creative_id: ac.id, ad_platform_account_id: adPlatformCampaign.ad_platform_account.id}).unwrap()
-                        setRender(r => r + 1)
-                    }, "Deleted successfully")}/>
+                    <ConfirmPromptButton classNames={"btn btn-xs btn-warning"} buttonLabel={"Delete"} onConfirm={() => deleteAdCreativeHandler(ac.id)}/>
                 </TableColumn>
             </tr>)}
             </tbody>

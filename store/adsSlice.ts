@@ -23,11 +23,11 @@ export const adsSlice = createApi({
             query: () => `/api/references/meta/countries`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
-        getMetaCampaign: builder.query<any, number>({
+        getMetaCampaign: builder.query<any, string>({
             query: (ad_platform_campaign_id) => `/api/meta/campaigns/${ad_platform_campaign_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdSet: builder.query<any, {ad_platform_account_id: number, meta_ad_set_id: number}>({
+        getMetaAdSet: builder.query<any, {ad_platform_account_id: string, meta_ad_set_id: string}>({
             query: (payload) => `/api/meta/ad-sets/${payload.meta_ad_set_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
@@ -43,35 +43,35 @@ export const adsSlice = createApi({
             query: () => `/api/references/meta/call-to-action-types`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
-        getMetaCustomAudiences: builder.query<any[], number>({
+        getMetaCustomAudiences: builder.query<any[], string>({
             query: (ad_platform_account_id) => `/api/meta/custom-audiences?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdCreatives: builder.query<any, number>({
+        getMetaAdCreatives: builder.query<any, string>({
             query: (ad_platform_account_id) => `/api/meta/ad-creatives?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaPages: builder.query<any, number>({
+        getMetaPages: builder.query<any, string>({
             query: (ad_platform_account_id) => `/api/meta/pages?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdPixels: builder.query<any, number>({
+        getMetaAdPixels: builder.query<any, string>({
             query: (ad_platform_account_id) => `/api/meta/ad-pixels?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaCampaignAdSets: builder.query<any, number>({
+        getMetaCampaignAdSets: builder.query<any, string>({
             query: (ad_platform_campaign_id) => `/api/meta/campaigns/${ad_platform_campaign_id}/ad-sets`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdsInAdSets: builder.query<any, {ad_platform_campaign_id: number, meta_ad_set_id: number}>({
+        getMetaAdsInAdSets: builder.query<any, {ad_platform_campaign_id: string | number, meta_ad_set_id: string}>({
             query: (payload) => `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets/${payload.meta_ad_set_id}/ads`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdPreview: builder.query<any, {ad_platform_account_id: number, meta_ad_id: number, ad_format: string}>({
+        getMetaAdPreview: builder.query<any, {ad_platform_account_id: string, meta_ad_id: string, ad_format: string}>({
             query: (payload) => `/api/meta/ads/${payload.meta_ad_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdCreativePreview: builder.query<any, {ad_platform_account_id: number, meta_ad_creative_id: number, ad_format: string}>({
+        getMetaAdCreativePreview: builder.query<any, {ad_platform_account_id: string, meta_ad_creative_id: string, ad_format: string}>({
             query: (payload) => `/api/meta/ad-creatives/${payload.meta_ad_creative_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
@@ -83,19 +83,19 @@ export const adsSlice = createApi({
             }),
             transformResponse: (response: {data: any}) => response.data,
         }),
-        searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string}>({
+        searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: string, search_string: string}>({
             query: (payload) => `/api/meta/search/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
             transformResponse: (response: {data: MetaCity[]}) => response.data,
         }),
-        searchMetaInterests: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string}>({
+        searchMetaInterests: builder.query<MetaCity[], {ad_platform_account_id: string, search_string: string}>({
             query: (payload) => `/api/meta/search/interests?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
             transformResponse: (response: {data: MetaCity[]}) => response.data,
         }),
-        getAdPlatformAccount: builder.query<AdPlatformAccount, number>({
+        getAdPlatformAccount: builder.query<AdPlatformAccount, string>({
             query: (id) => `/api/ad-platform-accounts/${id}`,
             transformResponse: (response: {data: AdPlatformAccount}) => response.data,
         }),
-        getAdPlatformCampaign: builder.query<AdPlatformCampaign, number>({
+        getAdPlatformCampaign: builder.query<AdPlatformCampaign, string>({
             query: (id) => `/api/ad-platform-campaigns/${id}`,
             transformResponse: (response: {data: AdPlatformCampaign}) => response.data,
         }),
@@ -144,14 +144,14 @@ export const adsSlice = createApi({
             }),
             transformResponse: (response: {data: any}) => response.data,
         }),
-        deleteAdCreative: builder.mutation<any, {ad_platform_account_id: number, meta_ad_creative_id: number}>({
+        deleteAdCreative: builder.mutation<any, {ad_platform_account_id: string, meta_ad_creative_id: string}>({
             query: (payload) => ({
                 url: `/api/meta/ad-creatives/${payload.meta_ad_creative_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
                 method: 'DELETE'
             }),
             transformResponse: (response: {data: any}) => response.data,
         }),
-        deleteMetaAd: builder.mutation<any, {ad_platform_account_id: number, meta_ad_id: number}>({
+        deleteMetaAd: builder.mutation<any, {ad_platform_account_id: string, meta_ad_id: string}>({
             query: (payload) => ({
                 url: `/api/meta/ads/${payload.meta_ad_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
                 method: 'DELETE'
@@ -182,7 +182,6 @@ export const {
     useLazyGetMetaAdPixelsQuery,
     useCreateMetaAdCreativeMutation,
     useGetMetaPagesQuery,
-    useGetMetaAdCreativesQuery,
     useLazyGetMetaAdCreativesQuery,
     useCreateCustomAudienceMutation,
     useLazyGetMetaCustomAudiencesQuery,

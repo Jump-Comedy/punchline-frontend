@@ -27,7 +27,7 @@ type Inputs = {
 
 }
 export default function Page({params}: any) {
-    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(Number(params.adPlatformCampaignId))
+    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(params.adPlatformCampaignId)
     const {data: countries} = useGetMetaCountriesQuery()
     const [getMetaCustomAudiences] = useLazyGetMetaCustomAudiencesQuery()
     const [metaCustomAudiences, setMetaCustomAudiences] = useState<any[]>()
@@ -41,7 +41,7 @@ export default function Page({params}: any) {
     useEffect(() => {
         if (!adPlatformCampaign) return
         getMetaCustomAudiences(adPlatformCampaign.ad_platform_account.id).then(r => setMetaCustomAudiences(r.data))
-    }, [adPlatformCampaign, refetchCustomAudiences]);
+    }, [adPlatformCampaign, refetchCustomAudiences, getMetaCustomAudiences]);
     useEffect(() => {
         if (!metaCreateAdSetState) return
         setInitialValues({

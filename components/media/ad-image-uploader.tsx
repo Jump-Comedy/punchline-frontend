@@ -17,7 +17,7 @@ enum AdCreativeType {
     VIDEO = "VIDEO"
 }
 
-export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose}: { adPlatformAccountId: number, onCreate: (adCreative: any) => void, onClose: () => void }) {
+export default function AdsImageUploader({adPlatformAccountId, onCreate, onClose}: { adPlatformAccountId: string, onCreate: (adCreative: any) => void, onClose: () => void }) {
 
     const {data: metaPages} = useGetMetaPagesQuery(adPlatformAccountId)
     const [createMetaAdCreative] = useCreateMetaAdCreativeMutation()

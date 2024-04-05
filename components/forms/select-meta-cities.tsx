@@ -4,7 +4,7 @@ import {MetaCity} from "../../models/models";
 import React from "react";
 
 type SelectMetaCitiesProps = {
-    adPlatformAccountId: number
+    adPlatformAccountId: string
     onChange: (val: any) => void
     value?: any,
     label?: string

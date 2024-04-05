@@ -1,6 +1,6 @@
 import Tabs, {Tab} from "@components/tabs";
 
-export default function MetaTabs({activeId, adPlatformCampaignId, metaAdSetId}: {activeId: string, adPlatformCampaignId: number, metaAdSetId?: number}) {
+export default function MetaTabs({activeId, adPlatformCampaignId, metaAdSetId}: {activeId: string, adPlatformCampaignId: number, metaAdSetId?: string}) {
     const tabs: Tab[] = [
         {id: 'campaign-details', href: `/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}`, name: 'Campaign Details'},
         {id: 'ad-sets', href: `/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}/ad-sets`, name: 'Ad Sets & Ads'}

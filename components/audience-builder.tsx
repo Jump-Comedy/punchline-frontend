@@ -38,7 +38,7 @@ function showAdditionalContext(hit: any, indexUid: string) {
 type AudienceBuilderProps = {
     onCreate: (meta_audience_id: string) => void
     onCancel: () => void
-    adPlatformAccountId: number
+    adPlatformAccountId: string
 }
 export default function AudienceBuilder({onCreate, onCancel, adPlatformAccountId}: AudienceBuilderProps) {
     const [selected, setSelected] = useState<AudienceSelectorSelectedItem[]>([])
@@ -49,7 +49,6 @@ export default function AudienceBuilder({onCreate, onCancel, adPlatformAccountId
     const account = useSelector(selectAccount)
     const user = useAdminUser()
     const [createCustomAudience] = useCreateCustomAudienceMutation()
-    if (!account) return <div>Loading...</div>
     const createAudience = useToastErrorHandler(async () => {
         if (!account || !user) return
         const payload = {
@@ -75,7 +74,8 @@ export default function AudienceBuilder({onCreate, onCancel, adPlatformAccountId
             setAudienceSize(await getAudienceSize(payload).unwrap())
         }
         load()
-    }, [selected]);
+    }, [selected, getAudienceSize]);
+    if (!account) return <div>Loading...</div>
 
     return <div className={"flex flex-col gap-y-4"}>
         <input className={"w-full input input-bordered"} type={"text"} onChange={(e) => setName(e.target.value)} placeholder={"Name for this audience"}/>

@@ -2,7 +2,7 @@ import React from "react";
 import {useLazyGetMetaAdPreviewQuery} from "@store/adsSlice";
 import {MetaPreview} from "@components/ad-campaigns/meta-preview";
 
-export function MetaAdPreview({metaAdId, adPlatformAccountId}: {metaAdId: number, adPlatformAccountId: number}) {
+export function MetaAdPreview({metaAdId, adPlatformAccountId}: {metaAdId: string, adPlatformAccountId: string}) {
     const [getMetaAdPreview] = useLazyGetMetaAdPreviewQuery()
 
     const loader = async (format: string) => {

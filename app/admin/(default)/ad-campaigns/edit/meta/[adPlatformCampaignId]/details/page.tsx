@@ -25,7 +25,7 @@ type Inputs = {
 
 }
 export default function Page({params}: any) {
-    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(Number(params.adPlatformCampaignId))
+    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(params.adPlatformCampaignId)
     const [metaAdPixels, setMetaAdPixels] = useState<any[]>()
     const [getMetaAdPixels] = useLazyGetMetaAdPixelsQuery()
     const router = useRouter()
@@ -38,7 +38,7 @@ export default function Page({params}: any) {
         getMetaAdPixels(adPlatformCampaign.ad_platform_account.id).then(r => {
             setMetaAdPixels(r.data.data)
         })
-    }, [adPlatformCampaign]);
+    }, [adPlatformCampaign, getMetaAdPixels]);
     useEffect(() => {
         if (!metaCreateAdSetState) return
         if (!initialValues) {
@@ -53,20 +53,22 @@ export default function Page({params}: any) {
         }
     }, [metaCreateAdSetState, initialValues]);
 
+    const createMetaAdSetHandler = useToastErrorHandler(async (values: Inputs) => {
+        await createMetaAdSet({
+            ...metaCreateAdSetState,
+            ...values,
+            start_time: toUtcString(values.start_time),
+            end_time: toUtcString(values.end_time),
+            ad_platform_campaign_id: Number(params.adPlatformCampaignId)
+        }).unwrap()
+
+        router.push(`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`)
+    })
+
     if (!metaAdPixels || !initialValues || !metaCreateAdSetState) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Select Details"}/>
-        <Formik initialValues={ initialValues } onSubmit={useToastErrorHandler(async (values: Inputs) => {
-            await createMetaAdSet({
-                ...metaCreateAdSetState,
-                ...values,
-                start_time: toUtcString(values.start_time),
-                end_time: toUtcString(values.end_time),
-                ad_platform_campaign_id: Number(params.adPlatformCampaignId)
-            }).unwrap()
-
-            router.push(`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`)
-        }) }>{props =><Form className={"flex flex-col gap-y-4"}>
+        <Formik initialValues={ initialValues } onSubmit={createMetaAdSetHandler}>{props =><Form className={"flex flex-col gap-y-4"}>
             <SelectInput label={"Select Pixel"}
                          defaultDisplayValue={""}
                          defaultDisplay={"Select Pixel"}

@@ -860,7 +860,7 @@ export type AdPlatform = {
 }
 
 export type AdPlatformAccount = {
-    id: number
+    id: string
     access_token: string
     ad_platform: AdPlatform
     external_ad_account_identifier: string

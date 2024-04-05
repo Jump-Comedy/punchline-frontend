@@ -5,7 +5,7 @@ import useMetaCampaign from "@hooks/meta-campaign";
 
 export default function Page({params}: any) {
 
-    const {meta_campaign} = useMetaCampaign(Number(params.adPlatformCampaignId))
+    const {meta_campaign} = useMetaCampaign(params.adPlatformCampaignId)
 
 
   return <>
