@@ -1,29 +1,23 @@
 "use client";
-import { PageNameNew } from "@components/page-name-new";
-import { Form, Formik } from "formik";
-import { SelectInput } from "@components/forms/select-input";
+import {PageNameNew} from "@components/page-name-new";
+import {Form, Formik} from "formik";
+import {SelectInput} from "@components/forms/select-input";
 import SelectMetaCities from "@components/forms/select-meta-cities";
-import React, { useEffect, useState } from "react";
-import {
-  useGetAdPlatformCampaignQuery,
-  useGetMetaCountriesQuery,
-  useLazyGetMetaCustomAudiencesQuery,
-} from "@store/adsSlice";
+import React, {useEffect, useState} from "react";
+import {useGetAdPlatformCampaignQuery, useLazyGetMetaCustomAudiencesQuery,} from "@store/adsSlice";
 import SelectAdPlatformsInput from "@components/ad-campaigns/select-ad-platforms-input";
-import { useRouter } from "next/navigation";
-import { MetaCity, MetaInterest } from "@models/ad-campaigns";
-import {
-  selectMetaCreateAdSetState,
-  setMetaCreateAdSetTargeting,
-} from "@store/meta-create-ad-set-slice";
-import { useSelector } from "react-redux";
-import { useAppDispatch } from "@store/store";
+import {useRouter} from "next/navigation";
+import {MetaCity, MetaCountry, MetaInterest} from "@models/ad-campaigns";
+import {selectMetaCreateAdSetState, setMetaCreateAdSetTargeting,} from "@store/meta-create-ad-set-slice";
+import {useSelector} from "react-redux";
+import {useAppDispatch} from "@store/store";
 import SelectMetaInterests from "@components/forms/select-meta-interests";
 import AudienceBuilder from "@components/audience-builder";
+import SelectMetaCountries from "@components/forms/select-meta-countries";
 
 type Inputs = {
   platform_ids: string[];
-  countries: string;
+  countries: MetaCountry[];
   cities: MetaCity[];
   interests: MetaInterest[];
   custom_audience_ids: string;
@@ -32,7 +26,6 @@ export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
     params.adPlatformCampaignId,
   );
-  const { data: countries } = useGetMetaCountriesQuery();
   const [getMetaCustomAudiences] = useLazyGetMetaCustomAudiencesQuery();
   const [metaCustomAudiences, setMetaCustomAudiences] = useState<any[]>();
   const router = useRouter();
@@ -58,8 +51,6 @@ export default function Page({ params }: any) {
       cities: metaCreateAdSetState.cities,
       interests: metaCreateAdSetState.interests,
       countries: metaCreateAdSetState.countries
-        ? metaCreateAdSetState.countries
-        : "",
     });
   }, [metaCreateAdSetState]);
   if (
@@ -88,18 +79,14 @@ export default function Page({ params }: any) {
               <SelectAdPlatformsInput props={props} />
             </div>
 
-            <div className={"flex flex-col p-2 bg-gray-100"}>
-              <div className={"label-text"}>Location</div>
-              <SelectInput
-                options={countries}
-                name={"countries"}
-                label={"Country (optional)"}
-                defaultDisplayValue={""}
-                defaultDisplay={"Select a Country"}
-                optionDisplayField={"description"}
-                optionValueField={"id"}
+              <SelectMetaCountries
+                  value={props.values.countries}
+                  label={"Select Countries"}
+                  onChange={(val: MetaCity[]) => {
+                    props.setFieldValue("countries", val);
+                  }}
+                  adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
               />
-
               <SelectMetaCities
                 value={props.values.cities}
                 label={"Select Cities"}
@@ -108,7 +95,6 @@ export default function Page({ params }: any) {
                 }}
                 adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
               />
-            </div>
 
             <SelectMetaInterests
               value={props.values.interests}

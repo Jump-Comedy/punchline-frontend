@@ -1,9 +1,9 @@
-import { getVariantDisplayTitle } from "../../../../../components/variant-info";
-import { ProductVariant } from "../../../../../models/models";
+import { getVariantDisplayTitle } from "@components/variant-info";
+import { ProductVariant } from "@models/models";
 import { get } from "../../../../../utils/fetch";
 import Image from "next/image";
 import Rating from "../../../../../components/rating";
-import { PageName } from "../../../../../components/page-name";
+import { PageName } from "@components/page-name";
 import React from "react";
 
 export default async function Page({ params }: any) {

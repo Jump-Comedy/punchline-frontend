@@ -58,6 +58,7 @@ export const consolidatedShowtimes = (
     showtimes = showtimes.filter(
       (s) =>
         (s.startsAtUtc &&
+          // @ts-ignore
           dayjs.utc(s.startsAtUtc).isSameOrAfter(threeHoursAgo)) ||
         !s.startsAtUtc,
     );

@@ -2,19 +2,18 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { MoneyAmount, PriceList } from "@medusajs/medusa";
-import { useMedusa } from "../../../../../../../hooks/medusa";
+import { useMedusa } from "@hooks/medusa";
 import { formatDate } from "../../../../../../../utils/date";
 import PriceListFields from "../../../../../../../components/price-list-fields";
-import useProduct from "../../../../../../../hooks/product";
-import { PageName } from "../../../../../../../components/page-name";
+import { PageName } from "@components/page-name";
 import "react-datepicker/dist/react-datepicker.css";
-import PriceFields from "../../../../../../../components/price-fields";
+import PriceFields from "@components/price-fields";
 import { formatMoneyAmount } from "../../../../../../../utils/price";
-import { getVariantShowtimeOnly } from "../../../../../../../components/variant-info";
-import { Product, ProductVariant } from "../../../../../../../models/models";
+import { getVariantShowtimeOnly } from "@components/variant-info";
+import { Product, ProductVariant } from "@models/models";
 import Link from "next/link";
 import _ from "lodash";
-import { useLazyGetProductQuery } from "../../../../../../../store/apiSlice";
+import { useLazyGetProductQuery } from "@store/apiSlice";
 
 export default function Page({ params }: any) {
   const [getProduct] = useLazyGetProductQuery();
@@ -95,11 +94,12 @@ export default function Page({ params }: any) {
   }
   async function onPriceListSubmit(values: PriceList) {
     if (!values.id) {
-      // @ts-ignore
       await medusa.admin.priceLists.create({
         ...values,
         description: values.name as string,
+        // @ts-ignore
         type: "sale",
+        // @ts-ignore
         status: "active",
         prices: [
           {

@@ -1,7 +1,7 @@
 import { useLazySearchMetaCitiesQuery } from "../../store/adsSlice";
 import { AsyncMultiSelect } from "./async-multi-select";
-import { MetaCity } from "../../models/models";
 import React from "react";
+import {MetaCity} from "@models/ad-campaigns";
 
 type SelectMetaCitiesProps = {
   adPlatformAccountId: string;
@@ -24,12 +24,6 @@ export default function SelectMetaCities({
     }).unwrap();
   }
   return (
-    <label className={"form-control"}>
-      {label && (
-        <div className={"label"}>
-          <span className="label-text">{label}</span>
-        </div>
-      )}
       <AsyncMultiSelect
         getOptionLabel={(city: MetaCity) =>
           `${city.name}, ${city.region}, ${city.country_code}`
@@ -40,6 +34,5 @@ export default function SelectMetaCities({
         getValues={search}
         label={"Cities"}
       />
-    </label>
   );
 }

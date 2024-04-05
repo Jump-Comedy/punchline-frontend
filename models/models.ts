@@ -866,13 +866,6 @@ export type AdPlatformAccount = {
   external_ad_account_identifier: string;
 };
 
-export type MetaCity = {
-  key: string;
-  name: string;
-  region: string;
-  country_code: string;
-};
-
 export type ReferenceData = {
   id: string;
   key: string;

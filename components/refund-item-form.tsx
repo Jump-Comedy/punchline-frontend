@@ -115,8 +115,8 @@ export default function RefundItemForm({
         },
       ];
 
-      // @ts-ignore
       await medusa.admin.orders.createClaim(order.id, {
+        // @ts-ignore
         claim_items: claimItems,
         type: "refund",
         no_notification: false,

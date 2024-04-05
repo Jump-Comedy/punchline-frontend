@@ -13,6 +13,7 @@ export default function FacebookLogin({
   const handle = () => {
     // @ts-ignore
     FB.login(
+      // @ts-ignore
       function (response) {
         if (response.authResponse) {
           console.log(

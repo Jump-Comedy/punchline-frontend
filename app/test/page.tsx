@@ -5,7 +5,8 @@ export default function Page() {
   const handle = () => {
     // @ts-ignore
     FB.login(
-      function (response) {
+        // @ts-ignore
+        function (response) {
         if (response.authResponse) {
           console.log(
             "User is logged in and granted permission!",

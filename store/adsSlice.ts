@@ -5,9 +5,9 @@ import {
   AdCampaign,
   AdPlatformAccount,
   AdPlatformCampaign,
-  MetaCity,
   ReferenceData,
 } from "../models/models";
+import {MetaCity, MetaCountry, MetaInterest} from "@models/ad-campaigns";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -123,13 +123,21 @@ export const adsSlice = createApi({
         `/api/meta/search/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
       transformResponse: (response: { data: MetaCity[] }) => response.data,
     }),
+    searchMetaCountries: builder.query<
+        MetaCountry[],
+        { ad_platform_account_id: string; search_string: string }
+    >({
+      query: (payload) =>
+          `/api/meta/search/countries?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
+      transformResponse: (response: { data: MetaCountry[] }) => response.data,
+    }),
     searchMetaInterests: builder.query<
-      MetaCity[],
+      MetaInterest[],
       { ad_platform_account_id: string; search_string: string }
     >({
       query: (payload) =>
         `/api/meta/search/interests?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
-      transformResponse: (response: { data: MetaCity[] }) => response.data,
+      transformResponse: (response: { data: MetaInterest[] }) => response.data,
     }),
     getAdPlatformAccount: builder.query<AdPlatformAccount, string>({
       query: (id) => `/api/ad-platform-accounts/${id}`,
@@ -240,6 +248,7 @@ export const {
   useGetMetaBudgetTypesQuery,
   useLazySearchMetaCitiesQuery,
   useLazySearchMetaInterestsQuery,
+  useLazySearchMetaCountriesQuery,
   useGetMetaCountriesQuery,
   useLazyGetAdCampaignsQuery,
   useLazyGetAdPlatformAccountsQuery,

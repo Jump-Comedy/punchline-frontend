@@ -14,6 +14,7 @@ export function convertProductsToCalendarEvents(
     p.variants.map((v) => {
       // @ts-ignore
       return {
+        // @ts-ignore
         end: dayjs.utc(v.startsAtUtc).add(2, "h").toDate(),
         title: p.title,
         timezone: p.venueArrangement.venue.timezone,
@@ -29,6 +30,7 @@ export function convertProductsToCalendarEvents(
   if (hidePast) {
     // @ts-ignore
     result = result.filter((r) =>
+      // @ts-ignore
       dayjs.utc(r.start).isSameOrAfter(twoHoursAgo),
     );
   }

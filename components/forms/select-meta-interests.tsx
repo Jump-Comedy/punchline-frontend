@@ -1,9 +1,9 @@
-import { useLazySearchMetaInterestsQuery } from "@store/adsSlice";
-import { AsyncMultiSelect } from "./async-multi-select";
-import { MetaCity } from "@models/models";
+import {useLazySearchMetaInterestsQuery} from "@store/adsSlice";
+import {AsyncMultiSelect} from "./async-multi-select";
 import React from "react";
+import {MetaInterest} from "@models/ad-campaigns";
 
-type SelectMetaCitiesProps = {
+type SelectMetaInterestsProps = {
   adPlatformAccountId: string;
   onChange: (val: any) => void;
   value?: any;
@@ -14,30 +14,23 @@ export default function SelectMetaInterests({
   value,
   onChange,
   adPlatformAccountId,
-}: SelectMetaCitiesProps) {
+}: SelectMetaInterestsProps) {
   const [searchMetaInterests] = useLazySearchMetaInterestsQuery();
 
-  async function search(search_string: string): Promise<MetaCity[]> {
+  async function search(search_string: string): Promise<MetaInterest[]> {
     return await searchMetaInterests({
       search_string,
       ad_platform_account_id: adPlatformAccountId,
     }).unwrap();
   }
   return (
-    <label className={"form-control"}>
-      {label && (
-        <div className={"label"}>
-          <span className="label-text">{label}</span>
-        </div>
-      )}
       <AsyncMultiSelect
-        getOptionLabel={(city: MetaCity) => city.name}
-        getOptionValue={(city: MetaCity) => city.key}
+        getOptionLabel={(interest: MetaInterest) => interest.name}
+        getOptionValue={(interest: MetaInterest) => interest.id}
         onChange={onChange}
         value={value}
         getValues={search}
         label={"Interests"}
       />
-    </label>
   );
 }

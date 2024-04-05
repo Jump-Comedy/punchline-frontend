@@ -1,5 +1,5 @@
 import {
-  MetaCity,
+  MetaCity, MetaCountry,
   MetaInterest,
   metaPlatforms,
   UTC_DATE_FORMAT,
@@ -14,7 +14,7 @@ dayjs.extend(require("dayjs/plugin/customParseFormat"));
 export interface MetaCreateAdSetState {
   cities: MetaCity[];
   interests: MetaInterest[];
-  countries: string;
+  countries: MetaCountry[];
   radius: number;
   custom_audience_ids: string[];
   budget_type: string;
@@ -29,7 +29,7 @@ export interface MetaCreateAdSetState {
 const initialState: MetaCreateAdSetState = {
   cities: [],
   interests: [],
-  countries: "CA",
+  countries: [],
   bid_amount: 20,
   budget_amount: 500,
   budget_type: "lifetime_budget",
