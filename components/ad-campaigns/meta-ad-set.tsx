@@ -31,6 +31,11 @@ export default function MetaAdSet({
               (c: any) => `${c.name}, ${c.country}`,
             )}
           </LabelAndValue>
+          <LabelAndValue label={"Interests"}>
+            {meta_ad_set.targeting.interests?.map(
+                (c: any) => `${c.name}`,
+            )}
+          </LabelAndValue>
           <LabelAndValue label={"Platforms"}>
             {meta_ad_set.targeting.publisher_platforms.join(", ")}
           </LabelAndValue>
