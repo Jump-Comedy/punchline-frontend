@@ -1,6 +1,6 @@
 import AdminEventList from "../../../../../components/admin-event-list";
-import {EventListFilterTypes} from "../../../../../models/models";
+import { EventListFilterTypes } from "../../../../../models/models";
 
 export default function Page() {
-    return <AdminEventList filterType={EventListFilterTypes.SHOW_PAST}/>
+  return <AdminEventList filterType={EventListFilterTypes.SHOW_PAST} />;
 }

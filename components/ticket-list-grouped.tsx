@@ -1,15 +1,35 @@
-import {group} from "group-items";
+import { group } from "group-items";
 import CustomerBasicInfo from "./customer-basic-info";
 import * as React from "react";
 
-export default function TicketListGrouped({items}: any) {
-    return  <>
-        {group(items).by((item, index) => item.order.display_id).asEntries().map( (t: any, idx) => (
-            <tr key={t.items[0].order.display_id} className={""}>
-                <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}>{t.items.length}</td>
-                <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}>{t.items[0].order.display_id} {t.items[0].order.draft_order_id && <div className={"badge badge-sm"}>Free</div>}</td>
-                <td className={`p-1 text-xs ${idx === 0 ? 'border-t-2 border-black' : ''}`}><CustomerBasicInfo customer={t.items[0].order.customer}/></td>
-            </tr>
+export default function TicketListGrouped({ items }: any) {
+  return (
+    <>
+      {group(items)
+        .by((item, index) => item.order.display_id)
+        .asEntries()
+        .map((t: any, idx) => (
+          <tr key={t.items[0].order.display_id} className={""}>
+            <td
+              className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
+            >
+              {t.items.length}
+            </td>
+            <td
+              className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
+            >
+              {t.items[0].order.display_id}{" "}
+              {t.items[0].order.draft_order_id && (
+                <div className={"badge badge-sm"}>Free</div>
+              )}
+            </td>
+            <td
+              className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
+            >
+              <CustomerBasicInfo customer={t.items[0].order.customer} />
+            </td>
+          </tr>
         ))}
-        </>
+    </>
+  );
 }

@@ -1,80 +1,89 @@
 import {
-    MarketingStrategy,
-    ReminderNotificationStrategy,
-    ReviewEmailStrategy,
-    SendSaleNotificationsStrategy
+  MarketingStrategy,
+  ReminderNotificationStrategy,
+  ReviewEmailStrategy,
+  SendSaleNotificationsStrategy,
 } from "../models/models";
 
 export const PAYMENT_STRATEGIES = [
-        {
-            id: 'instant-payments',
-            name: 'Every order is immediately paid out'
-        },
-        {
-            id: 'skip-destination-account',
-            name: 'One-time payment at the end'
-        },
-        {
-            id: 'hold',
-            name: 'Make manual arrangements to pay'
-        }
-    ]
+  {
+    id: "instant-payments",
+    name: "Every order is immediately paid out",
+  },
+  {
+    id: "skip-destination-account",
+    name: "One-time payment at the end",
+  },
+  {
+    id: "hold",
+    name: "Make manual arrangements to pay",
+  },
+];
 
-export const SEND_SALE_NOTIFICATIONS_STRATEGIES = [{
+export const SEND_SALE_NOTIFICATIONS_STRATEGIES = [
+  {
     id: SendSaleNotificationsStrategy.SEND,
-    name: 'Send'
-}, {id: SendSaleNotificationsStrategy.DO_NOT_SEND, name: 'Do not send'}]
+    name: "Send",
+  },
+  { id: SendSaleNotificationsStrategy.DO_NOT_SEND, name: "Do not send" },
+];
 
 export const REVIEW_EMAIL_STRATEGIES = [
-    {id: ReviewEmailStrategy.SEND_DEFAULT, name: "Send Default Email"},
-    {id: ReviewEmailStrategy.SEND_CUSTOM, name: "Send Custom Email"},
-    {id: ReviewEmailStrategy.DO_NOT_SEND, name: "Do Not Send "},
-]
+  { id: ReviewEmailStrategy.SEND_DEFAULT, name: "Send Default Email" },
+  { id: ReviewEmailStrategy.SEND_CUSTOM, name: "Send Custom Email" },
+  { id: ReviewEmailStrategy.DO_NOT_SEND, name: "Do Not Send " },
+];
 
 export const MARKETING_STRATEGIES = [
-    {id: MarketingStrategy.OPT_IN, name: "Customer has to opt-in during checkout"},
-    {id: MarketingStrategy.ADD_AUTOMATICALLY, name: "Automatically add to mailing list"},
-]
+  {
+    id: MarketingStrategy.OPT_IN,
+    name: "Customer has to opt-in during checkout",
+  },
+  {
+    id: MarketingStrategy.ADD_AUTOMATICALLY,
+    name: "Automatically add to mailing list",
+  },
+];
 
 export enum ReportingTimeIntervalValues {
-    DAILY = "daily",
-    WEEKLY = "weekly",
-    MONTHLY = "monthly",
-    QUARTERLY = "quarterly"
+  DAILY = "daily",
+  WEEKLY = "weekly",
+  MONTHLY = "monthly",
+  QUARTERLY = "quarterly",
 }
 
 export const REPORTING_TIME_INTERVALS = [
-    {id: ReportingTimeIntervalValues.DAILY , name: "Daily"},
-    {id: ReportingTimeIntervalValues.WEEKLY, name: "Weekly"},
-    {id: ReportingTimeIntervalValues.MONTHLY, name: "Monthly"},
-    {id: ReportingTimeIntervalValues.QUARTERLY, name: "Quarterly"}
-]
+  { id: ReportingTimeIntervalValues.DAILY, name: "Daily" },
+  { id: ReportingTimeIntervalValues.WEEKLY, name: "Weekly" },
+  { id: ReportingTimeIntervalValues.MONTHLY, name: "Monthly" },
+  { id: ReportingTimeIntervalValues.QUARTERLY, name: "Quarterly" },
+];
 
 export enum DateRangeOptions {
-    CUSTOM = "custom",
-    TODAY = "today",
-    YESTERDAY = "yesterday",
-    LAST_WEEK = "last-week",
-    LAST_MONTH = "last-month",
-    LAST_7_DAYS = "last-7-days",
-    LAST_30_DAYS = "last-30-days",
+  CUSTOM = "custom",
+  TODAY = "today",
+  YESTERDAY = "yesterday",
+  LAST_WEEK = "last-week",
+  LAST_MONTH = "last-month",
+  LAST_7_DAYS = "last-7-days",
+  LAST_30_DAYS = "last-30-days",
 }
 export const DATE_RANGE_OPTIONS = [
-    {id: DateRangeOptions.CUSTOM , name: "Custom"},
-    {id: DateRangeOptions.TODAY, name: "Today"},
-    {id: DateRangeOptions.YESTERDAY, name: "Yesterday"},
-    {id: DateRangeOptions.LAST_WEEK, name: "Last Week"},
-    {id: DateRangeOptions.LAST_MONTH, name: "Last Month"},
-    {id: DateRangeOptions.LAST_7_DAYS, name: "Last 7 Days"},
-    {id: DateRangeOptions.LAST_30_DAYS, name: "Last 30 Days"},
-]
+  { id: DateRangeOptions.CUSTOM, name: "Custom" },
+  { id: DateRangeOptions.TODAY, name: "Today" },
+  { id: DateRangeOptions.YESTERDAY, name: "Yesterday" },
+  { id: DateRangeOptions.LAST_WEEK, name: "Last Week" },
+  { id: DateRangeOptions.LAST_MONTH, name: "Last Month" },
+  { id: DateRangeOptions.LAST_7_DAYS, name: "Last 7 Days" },
+  { id: DateRangeOptions.LAST_30_DAYS, name: "Last 30 Days" },
+];
 
 export const REMINDER_OPTIONS = [
-    {id: ReminderNotificationStrategy.DO_NOT_SEND, name: "Do not send"},
-    {id: ReminderNotificationStrategy.SEND_DEFAULT, name: "Send"}
-]
+  { id: ReminderNotificationStrategy.DO_NOT_SEND, name: "Do not send" },
+  { id: ReminderNotificationStrategy.SEND_DEFAULT, name: "Send" },
+];
 
 export const TRUE_OR_FALSE = [
-    {id: "false", name: "No"},
-    {id: "true", name: "Yes"},
-]
+  { id: "false", name: "No" },
+  { id: "true", name: "Yes" },
+];

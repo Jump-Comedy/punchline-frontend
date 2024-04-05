@@ -1,31 +1,45 @@
-"use client"
+"use client";
 import Script from "next/script";
 type FacebookLoginProps = {
-    appId: string
-    onSuccess: (authResponse: any) => void
-    onError?: (response: any) => void
-}
-export default function FacebookLogin({appId, onSuccess, onError}: FacebookLoginProps) {
-    const handle = () => {
-        // @ts-ignore
-        FB.login(function(response) {
-            if (response.authResponse) {
-                console.log('User is logged in and granted permission!', response.authResponse);
-                onSuccess(response.authResponse)
-                // You can now post events to Facebook using the Facebook Graph API
-                // Use the 'response.authResponse.accessToken' to make API requests
-            } else {
-                if (onError) {
-                    onError(response)
-                }
-                console.log('User cancelled login or did not fully authorize.');
-            }
-        }, { scope: 'ads_management,ads_read, pages_manage_engagement,pages_manage_posts,pages_read_engagement,pages_read_user_content' });
-    }
+  appId: string;
+  onSuccess: (authResponse: any) => void;
+  onError?: (response: any) => void;
+};
+export default function FacebookLogin({
+  appId,
+  onSuccess,
+  onError,
+}: FacebookLoginProps) {
+  const handle = () => {
     // @ts-ignore
-    return <>
-        <Script id={"facebook-init"} strategy={"afterInteractive"}>
-            {`
+    FB.login(
+      function (response) {
+        if (response.authResponse) {
+          console.log(
+            "User is logged in and granted permission!",
+            response.authResponse,
+          );
+          onSuccess(response.authResponse);
+          // You can now post events to Facebook using the Facebook Graph API
+          // Use the 'response.authResponse.accessToken' to make API requests
+        } else {
+          if (onError) {
+            onError(response);
+          }
+          console.log("User cancelled login or did not fully authorize.");
+        }
+      },
+      {
+        scope:
+          "ads_management,ads_read, pages_manage_engagement,pages_manage_posts,pages_read_engagement,pages_read_user_content",
+      },
+    );
+  };
+  // @ts-ignore
+  return (
+    <>
+      <Script id={"facebook-init"} strategy={"afterInteractive"}>
+        {`
         window.fbAsyncInit = function() {
                                         FB.init({
                                             appId            : '${appId}',
@@ -34,10 +48,18 @@ export default function FacebookLogin({appId, onSuccess, onError}: FacebookLogin
                                         });
                                     };
         `}
-        </Script>
-        <Script id={"facebook-sdk"} async defer crossOrigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></Script>
+      </Script>
+      <Script
+        id={"facebook-sdk"}
+        async
+        defer
+        crossOrigin="anonymous"
+        src="https://connect.facebook.net/en_US/sdk.js"
+      ></Script>
 
-
-        <button className={"btn btn-primary"} onClick={handle}>Connect to Facebook</button>
+      <button className={"btn btn-primary"} onClick={handle}>
+        Connect to Facebook
+      </button>
     </>
+  );
 }

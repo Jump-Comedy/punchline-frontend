@@ -2,8 +2,18 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    Fira Sans,
+    Droid Sans,
+    Helvetica Neue,
+    sans-serif;
 }
 
 a {
@@ -25,31 +35,31 @@ a {
   }
 }*/
 
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
-@import 'react-toastify/dist/ReactToastify.css';
-ul[role='navigation'] {
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import "react-toastify/dist/ReactToastify.css";
+ul[role="navigation"] {
   margin: 20px 0;
   margin: auto;
   text-align: center;
 }
-ul[role='navigation'] li {
+ul[role="navigation"] li {
   display: inline-block;
   padding: 10px;
   text-align: center;
 }
 
-ul[role='navigation'] li.disabled a {
-  color: #ccc
+ul[role="navigation"] li.disabled a {
+  color: #ccc;
 }
 
-ul[role='navigation'] li.selected {
+ul[role="navigation"] li.selected {
   text-decoration: underline;
 }
 
 .StripeElement {
-  width: 100%
+  width: 100%;
 }
 .fa-spin {
   animation: fa-spin 2s infinite linear;
@@ -62,17 +72,15 @@ ul[role='navigation'] li.selected {
     transform: rotate(359deg);
   }
 }
-ul[role=navigation] {
+ul[role="navigation"] {
   margin-top: 5px;
 }
-ul[role=navigation] li.selected {
+ul[role="navigation"] li.selected {
   font-weight: bold;
   background: #eee;
   text-decoration: none;
-
 }
-ul[role=navigation] li.selected a {
-
+ul[role="navigation"] li.selected a {
 }
 @media (width <= 640px) {
   .rbc-month-row {
@@ -87,15 +95,15 @@ ul[role=navigation] li.selected a {
 }
 
 .rbc-agenda-time-cell {
-  display: none
+  display: none;
 }
 
 .rbc-agenda-date-cell {
   display: none;
 }
 
-.rbc-agenda-table  .rbc-header {
-  display: none
+.rbc-agenda-table .rbc-header {
+  display: none;
 }
 
 .rbc-calendar {

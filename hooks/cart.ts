@@ -1,6 +1,6 @@
-import {useSelector} from "react-redux";
-import {selectCartState} from "../store/cart-slice";
+import { useSelector } from "react-redux";
+import { selectCartState } from "../store/cart-slice";
 
 export function useCart() {
-    return useSelector(selectCartState)
+  return useSelector(selectCartState);
 }

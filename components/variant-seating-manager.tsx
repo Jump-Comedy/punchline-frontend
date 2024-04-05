@@ -1,154 +1,253 @@
 import {
-    useBlockSeatsMutation,
-    useGetSeatAllocationsMutation,
-    useLazyGetProductVariantQuery, useLazyGetSeatingChartQuery,
-    useUnblockSeatsMutation,
-    useUpdateSeatPricesMutation
+  useBlockSeatsMutation,
+  useGetSeatAllocationsMutation,
+  useLazyGetProductVariantQuery,
+  useLazyGetSeatingChartQuery,
+  useUnblockSeatsMutation,
+  useUpdateSeatPricesMutation,
 } from "../store/apiSlice";
-import {useEffect, useState} from "react";
-import {OnAdminSeatSelectProps, SeatingChartContainer} from "../app/seating-map/seating-chart-container";
+import { useEffect, useState } from "react";
+import {
+  OnAdminSeatSelectProps,
+  SeatingChartContainer,
+} from "../app/seating-map/seating-chart-container";
 import SeatingChartForm from "./seating-chart-form";
-import {getVariantDisplayTitle} from "./variant-info";
-import {ProductVariant} from "../models/models";
-import {TextInput} from "./forms/text-input";
-import {Form, Formik} from "formik";
+import { getVariantDisplayTitle } from "./variant-info";
+import { ProductVariant } from "../models/models";
+import { TextInput } from "./forms/text-input";
+import { Form, Formik } from "formik";
 import Image from "next/image";
-import {blockedImageUrl, occupiedImageUrl, openImageUrl, reservedImageUrl} from "../app/seating-map/seat";
-import {useToastErrorHandler} from "../hooks/toast-error-handler";
+import {
+  blockedImageUrl,
+  occupiedImageUrl,
+  openImageUrl,
+  reservedImageUrl,
+} from "../app/seating-map/seat";
+import { useToastErrorHandler } from "../hooks/toast-error-handler";
 
 export type BlockSeatsValues = {
-    seatIds: string[]
-    variantId: string
-}
+  seatIds: string[];
+  variantId: string;
+};
 export type SeatPricesValues = {
-    seatIds: string[]
-    variantId: string
-    prices: {currencyCode: string, amount: number}[]
-}
+  seatIds: string[];
+  variantId: string;
+  prices: { currencyCode: string; amount: number }[];
+};
 
-export default function VariantSeatingManager({variantId, onClose}: {variantId: string, onClose: () => void}) {
-    const [seatingChartContainer, setSeatingChartContainer] = useState<SeatingChartContainer | null>()
-    const [getVariant] = useLazyGetProductVariantQuery()
-    const [getSeatAllocations] = useGetSeatAllocationsMutation()
-    const [getSeatingChart] = useLazyGetSeatingChartQuery()
-    const [blockSeats] = useBlockSeatsMutation()
-    const [unblockSeats] = useUnblockSeatsMutation()
-    const [updateSeatPrices] = useUpdateSeatPricesMutation()
-    const [variant, setVariant] = useState<ProductVariant>()
-    const [showPriceDialog, setShowPriceDialog] = useState(false)
-    const [selectedSeats, setSelectedSeats] = useState<OnAdminSeatSelectProps>({
-        openSeats: [],
-        blockedSeats: []
-    })
-    const [render, setRender] = useState(0)
+export default function VariantSeatingManager({
+  variantId,
+  onClose,
+}: {
+  variantId: string;
+  onClose: () => void;
+}) {
+  const [seatingChartContainer, setSeatingChartContainer] =
+    useState<SeatingChartContainer | null>();
+  const [getVariant] = useLazyGetProductVariantQuery();
+  const [getSeatAllocations] = useGetSeatAllocationsMutation();
+  const [getSeatingChart] = useLazyGetSeatingChartQuery();
+  const [blockSeats] = useBlockSeatsMutation();
+  const [unblockSeats] = useUnblockSeatsMutation();
+  const [updateSeatPrices] = useUpdateSeatPricesMutation();
+  const [variant, setVariant] = useState<ProductVariant>();
+  const [showPriceDialog, setShowPriceDialog] = useState(false);
+  const [selectedSeats, setSelectedSeats] = useState<OnAdminSeatSelectProps>({
+    openSeats: [],
+    blockedSeats: [],
+  });
+  const [render, setRender] = useState(0);
 
-    const onAdminSeatSelect = async (selectedSeats: OnAdminSeatSelectProps) => {
-        setSelectedSeats(selectedSeats)
-    }
+  const onAdminSeatSelect = async (selectedSeats: OnAdminSeatSelectProps) => {
+    setSelectedSeats(selectedSeats);
+  };
 
-    const updatePrices = useToastErrorHandler(async (values: SeatPricesValues) => {
-        const newValues = structuredClone(values)
-        newValues.prices = newValues.prices.map(p => ({...p, amount: p.amount * 100}))
-        await updateSeatPrices(newValues).unwrap()
-        setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
-        setShowPriceDialog(false)
-        setRender(r => r + 1 )
-    }, 'Prices updated')
+  const updatePrices = useToastErrorHandler(
+    async (values: SeatPricesValues) => {
+      const newValues = structuredClone(values);
+      newValues.prices = newValues.prices.map((p) => ({
+        ...p,
+        amount: p.amount * 100,
+      }));
+      await updateSeatPrices(newValues).unwrap();
+      setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
+      setShowPriceDialog(false);
+      setRender((r) => r + 1);
+    },
+    "Prices updated",
+  );
 
-    const blockSeatsHandler = useToastErrorHandler(async () => {
-            await blockSeats({
-                seatIds: selectedSeats.openSeats.map(s => s.id),
-                variantId: variant?.id as string
-            }).unwrap()
-            setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
-            setRender(r => r + 1 )
-    }, "Seats blocked")
+  const blockSeatsHandler = useToastErrorHandler(async () => {
+    await blockSeats({
+      seatIds: selectedSeats.openSeats.map((s) => s.id),
+      variantId: variant?.id as string,
+    }).unwrap();
+    setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
+    setRender((r) => r + 1);
+  }, "Seats blocked");
 
-    const unblockSeatsHandler = useToastErrorHandler(async () => {
-            await unblockSeats({
-                seatIds: selectedSeats.blockedSeats.map(s => s.id),
-                variantId: variant?.id as string
-            }).unwrap()
-            setSelectedSeats(s => ({blockedSeats: [], openSeats: []}))
-            setRender(r => r + 1 )
-    }, "Seats unblocked")
+  const unblockSeatsHandler = useToastErrorHandler(async () => {
+    await unblockSeats({
+      seatIds: selectedSeats.blockedSeats.map((s) => s.id),
+      variantId: variant?.id as string,
+    }).unwrap();
+    setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
+    setRender((r) => r + 1);
+  }, "Seats unblocked");
 
-    useEffect(() => {
-        const load = async () => {
-            const variant = await getVariant(variantId).unwrap();
-            setVariant(variant)
-            const seatAllocations = await getSeatAllocations({variantId}).unwrap()
-            const seatingChart = await getSeatingChart(variant.seatingChart.id).unwrap()
-            const seatingChartContainer1 = new SeatingChartContainer({
-                seatAllocations,
-                savedState: seatingChart.content,
-                selectable: true,
-                draggable: false,
-                manageSeats: true,
-                onAdminSeatSelect
-            });
-            setSeatingChartContainer(seatingChartContainer1)
-        }
-        load()
-    }, [getVariant, getSeatAllocations, getSeatingChart, render, variantId])
+  useEffect(() => {
+    const load = async () => {
+      const variant = await getVariant(variantId).unwrap();
+      setVariant(variant);
+      const seatAllocations = await getSeatAllocations({ variantId }).unwrap();
+      const seatingChart = await getSeatingChart(
+        variant.seatingChart.id,
+      ).unwrap();
+      const seatingChartContainer1 = new SeatingChartContainer({
+        seatAllocations,
+        savedState: seatingChart.content,
+        selectable: true,
+        draggable: false,
+        manageSeats: true,
+        onAdminSeatSelect,
+      });
+      setSeatingChartContainer(seatingChartContainer1);
+    };
+    load();
+  }, [getVariant, getSeatAllocations, getSeatingChart, render, variantId]);
 
-    if (!seatingChartContainer || !variant) return <></>
-    return <div>
-        <dialog id="my_modal_1" className="modal modal-open">
-            <div className="modal-box w-full max-w-fit">
-                <div className={"flex justify-between items-center"}>
-                <h3 className="text text-2xl font-bold text-center">
-                    {variant.product.title} |  {getVariantDisplayTitle(variant, false)}</h3>
-                <button onClick={onClose} className={"btn btn-ghost"}>Close</button>
-                </div>
+  if (!seatingChartContainer || !variant) return <></>;
+  return (
+    <div>
+      <dialog id="my_modal_1" className="modal modal-open">
+        <div className="modal-box w-full max-w-fit">
+          <div className={"flex justify-between items-center"}>
+            <h3 className="text text-2xl font-bold text-center">
+              {variant.product.title} | {getVariantDisplayTitle(variant, false)}
+            </h3>
+            <button onClick={onClose} className={"btn btn-ghost"}>
+              Close
+            </button>
+          </div>
 
-                <div className={"divider"}/>
+          <div className={"divider"} />
 
-                <div className={"flex flex-col gap-2 items-center"}>
-                    <div className={"flex gap-x-2 items-center w-full justify-between"}>
-                        <div className={"flex gap-x-2"}>
-                            <button onClick={blockSeatsHandler} disabled={!selectedSeats.openSeats.length} className={"btn btn-primary"}>Block</button>
-                            <button onClick={unblockSeatsHandler} disabled={!selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Unblock</button>
-                        </div>
-                        <div className={"flex flex-col gap-1"}>
-                            <div className={"grid grid-cols-2"}>
-                                <div>
-                                    <div className={"flex items-center gap-x-1"}><Image src={openImageUrl} alt={"Open"} height={15} width={15}/><div className={"text text-xs"}>Open</div></div>
-                                    <div className={"flex items-center gap-x-1"}><Image src={occupiedImageUrl} alt={"Taken"} height={15} width={15}/><div className={"text text-xs"}>Taken</div></div>
-                                </div>
-                                <div>
-                                    <div className={"flex items-center gap-x-1"}><Image src={blockedImageUrl} alt={"Blocked"} height={15} width={15}/><div className={"text text-xs"}>Blocked</div></div>
-                                    <div className={"flex items-center gap-x-1"}><Image src={reservedImageUrl} alt={"Reserved"} height={15} width={15}/><div className={"text text-xs"}>Reserved in a Cart</div></div>
-                                </div>
-                            </div>
-                        </div>
+          <div className={"flex flex-col gap-2 items-center"}>
+            <div className={"flex gap-x-2 items-center w-full justify-between"}>
+              <div className={"flex gap-x-2"}>
+                <button
+                  onClick={blockSeatsHandler}
+                  disabled={!selectedSeats.openSeats.length}
+                  className={"btn btn-primary"}
+                >
+                  Block
+                </button>
+                <button
+                  onClick={unblockSeatsHandler}
+                  disabled={!selectedSeats.blockedSeats.length}
+                  className={"btn btn-primary"}
+                >
+                  Unblock
+                </button>
+              </div>
+              <div className={"flex flex-col gap-1"}>
+                <div className={"grid grid-cols-2"}>
+                  <div>
+                    <div className={"flex items-center gap-x-1"}>
+                      <Image
+                        src={openImageUrl}
+                        alt={"Open"}
+                        height={15}
+                        width={15}
+                      />
+                      <div className={"text text-xs"}>Open</div>
                     </div>
-                    <SeatingChartForm seatingChartContainer={seatingChartContainer}/>
+                    <div className={"flex items-center gap-x-1"}>
+                      <Image
+                        src={occupiedImageUrl}
+                        alt={"Taken"}
+                        height={15}
+                        width={15}
+                      />
+                      <div className={"text text-xs"}>Taken</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className={"flex items-center gap-x-1"}>
+                      <Image
+                        src={blockedImageUrl}
+                        alt={"Blocked"}
+                        height={15}
+                        width={15}
+                      />
+                      <div className={"text text-xs"}>Blocked</div>
+                    </div>
+                    <div className={"flex items-center gap-x-1"}>
+                      <Image
+                        src={reservedImageUrl}
+                        alt={"Reserved"}
+                        height={15}
+                        width={15}
+                      />
+                      <div className={"text text-xs"}>Reserved in a Cart</div>
+                    </div>
+                  </div>
                 </div>
-{/*
+              </div>
+            </div>
+            <SeatingChartForm seatingChartContainer={seatingChartContainer} />
+          </div>
+          {/*
                     <button onClick={() => setShowPriceDialog(true)} disabled={!selectedSeats.openSeats.length && !selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Set Price</button>
 */}
-            </div>
-        </dialog>
+        </div>
+      </dialog>
 
-        <dialog id="my_modal_2" className={`modal ${showPriceDialog ? 'modal-open' : ''}`}>
-            <div className="modal-box w-64 max-w-5xl">
-                <Formik enableReinitialize={true} initialValues={ {
-                    variantId: variant.id,
-                    seatIds: selectedSeats.openSeats.map(s => s.id).concat(selectedSeats.blockedSeats.map(s => s.id)),
-                    prices: variant.prices.map(p => ({currencyCode: p.currency_code, amount: 0}))
-                } } onSubmit={updatePrices}>{props => <Form>
-                    {variant.prices.map((p, i) => (<div key={p.id} className={"grid grid-cols-2"}>
-                        <TextInput name={`prices[${i}].amount`} label={`${p.currency_code.toUpperCase()} Price`}/>
-                    </div>))}
+      <dialog
+        id="my_modal_2"
+        className={`modal ${showPriceDialog ? "modal-open" : ""}`}
+      >
+        <div className="modal-box w-64 max-w-5xl">
+          <Formik
+            enableReinitialize={true}
+            initialValues={{
+              variantId: variant.id,
+              seatIds: selectedSeats.openSeats
+                .map((s) => s.id)
+                .concat(selectedSeats.blockedSeats.map((s) => s.id)),
+              prices: variant.prices.map((p) => ({
+                currencyCode: p.currency_code,
+                amount: 0,
+              })),
+            }}
+            onSubmit={updatePrices}
+          >
+            {(props) => (
+              <Form>
+                {variant.prices.map((p, i) => (
+                  <div key={p.id} className={"grid grid-cols-2"}>
+                    <TextInput
+                      name={`prices[${i}].amount`}
+                      label={`${p.currency_code.toUpperCase()} Price`}
+                    />
+                  </div>
+                ))}
 
                 <div className={"modal-action"}>
-                    <button className={"btn btn-ghost"} type={"button"} onClick={()=> setShowPriceDialog(false)}>Close</button>
-                    <button className={"btn btn-primary"}>Save</button>
+                  <button
+                    className={"btn btn-ghost"}
+                    type={"button"}
+                    onClick={() => setShowPriceDialog(false)}
+                  >
+                    Close
+                  </button>
+                  <button className={"btn btn-primary"}>Save</button>
                 </div>
-                </Form>}</Formik>
-
-            </div>
-        </dialog>
+              </Form>
+            )}
+          </Formik>
+        </div>
+      </dialog>
     </div>
+  );
 }

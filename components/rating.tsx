@@ -1,123 +1,163 @@
-"use client"
-import {Form, Formik, FormikValues} from "formik";
-import {FaStar} from "react-icons/fa";
-import {TextInput} from "./forms/text-input";
-import {useCallback, useEffect, useState} from "react";
-import {useStoreUser} from "../hooks/store-user";
-import {toastOptions} from "../utils/toast-options";
-import {toast, ToastContainer} from "react-toastify";
+"use client";
+import { Form, Formik, FormikValues } from "formik";
+import { FaStar } from "react-icons/fa";
+import { TextInput } from "./forms/text-input";
+import { useCallback, useEffect, useState } from "react";
+import { useStoreUser } from "../hooks/store-user";
+import { toastOptions } from "../utils/toast-options";
+import { toast, ToastContainer } from "react-toastify";
 import Button from "./forms/button";
-import {useGetSingleReviewMutation, usePostReviewMutation} from "../store/apiSlice";
+import {
+  useGetSingleReviewMutation,
+  usePostReviewMutation,
+} from "../store/apiSlice";
 import Link from "next/link";
-import {usePathname, useSearchParams} from "next/navigation";
-import {Review} from "../models/models";
-import {isReview} from "../guards/isReview";
-import {ReadonlyURLSearchParams} from "next/dist/client/components/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Review } from "../models/models";
+import { isReview } from "../guards/isReview";
+import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
 import RatingStars from "./rating-stars";
 
 type RatingContext = {
-    participantId?: string
-    variantId?: string
-    autoRate: boolean
-}
+  participantId?: string;
+  variantId?: string;
+  autoRate: boolean;
+};
 
 export type GetSingleReviewValues = {
-    participantId?: string
-    variantId?: string
-    encryptedCustomerId?: string | null
-}
+  participantId?: string;
+  variantId?: string;
+  encryptedCustomerId?: string | null;
+};
 
 export type ReviewValues = GetSingleReviewValues & {
-    rating: number
-    note?: string,
-}
+  rating: number;
+  note?: string;
+};
 
 export default function Rating(context: RatingContext) {
-    const pathname = usePathname()
-    const searchParams = useSearchParams() as ReadonlyURLSearchParams
-    const rating = context.autoRate ? searchParams.get("rating") : ""
-    const encryptedCustomerId = searchParams.get("ecid")
-    const {loggedIn} = useStoreUser()
-    const [postReview] = usePostReviewMutation()
-    const [getSingleReview, getSingleReviewStatus] = useGetSingleReviewMutation()
-    const [initialValues, setInitialValues] = useState<FormikValues>({rating: 0, note: ""})
-    const [review, setReview] = useState<Review>()
-    const [reviewPosted, setReviewPosted] = useState(false)
-    const [exceptionWhenLoadingReview, setExceptionWhenLoadingReview] = useState(false)
+  const pathname = usePathname();
+  const searchParams = useSearchParams() as ReadonlyURLSearchParams;
+  const rating = context.autoRate ? searchParams.get("rating") : "";
+  const encryptedCustomerId = searchParams.get("ecid");
+  const { loggedIn } = useStoreUser();
+  const [postReview] = usePostReviewMutation();
+  const [getSingleReview, getSingleReviewStatus] = useGetSingleReviewMutation();
+  const [initialValues, setInitialValues] = useState<FormikValues>({
+    rating: 0,
+    note: "",
+  });
+  const [review, setReview] = useState<Review>();
+  const [reviewPosted, setReviewPosted] = useState(false);
+  const [exceptionWhenLoadingReview, setExceptionWhenLoadingReview] =
+    useState(false);
 
-    const rate = useCallback(async (rating: number) => {
-        try {
-            const r = await postReview({...context, rating, note: review?.note, encryptedCustomerId}).unwrap()
-            setReview(r)
-        } catch (e: any) {
-            toast.warning("Star rating could not be recorded", toastOptions)
-        }
-    }, [postReview, context, encryptedCustomerId, review])
+  const rate = useCallback(
+    async (rating: number) => {
+      try {
+        const r = await postReview({
+          ...context,
+          rating,
+          note: review?.note,
+          encryptedCustomerId,
+        }).unwrap();
+        setReview(r);
+      } catch (e: any) {
+        toast.warning("Star rating could not be recorded", toastOptions);
+      }
+    },
+    [postReview, context, encryptedCustomerId, review],
+  );
 
-    useEffect(() => {
-        if (!loggedIn && !encryptedCustomerId) {
-           return
-        }
-        const load = async () => {
-            try {
-                const result = await getSingleReview({
-                    participantId: context.participantId,
-                    variantId: context.variantId,
-                    encryptedCustomerId
-                }).unwrap()
-                if (isReview(result)) {
-                    setReview(result)
-                    setInitialValues({
-                        rating: result.rating,
-                        note: result.note
-                    })
-                }
-            } catch (e: any) {
-                setExceptionWhenLoadingReview(true)
-            }
-
-        }
-        if (rating && context.autoRate) {
-            load().then(() => rate(parseInt(rating)))
-        } else {
-            load()
-        }
-    }, [loggedIn, rating, encryptedCustomerId, context])
-
-
-
-    if (getSingleReviewStatus.isLoading) return <div>Loading...</div>
-    return <Formik enableReinitialize={true} initialValues={ initialValues } onSubmit={async (values) => {
-        try {
-            await postReview({...context, ...values, rating: review ? review.rating : 0, encryptedCustomerId}).unwrap()
-            setReviewPosted(true)
-        } catch (e: any) {
-            toast.warning("Review could not be posted", toastOptions)
-        }
+  useEffect(() => {
+    if (!loggedIn && !encryptedCustomerId) {
+      return;
     }
-    }>{props => <Form>
-        <div className={"flex flex-col gap-y-4 max-w-2xl"}>
-            <div className={"flex gap-x-1.5 items-center"}>
-                <RatingStars rating={review ? review.rating : 0} onClick={rate}/>
-                {!loggedIn && (!encryptedCustomerId || exceptionWhenLoadingReview) && <div className={"text-gray-500"}>You must be logged in to post a review - <Link
-                    className={'text-gray-600 font-semibold underline'}
-                    href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${pathname}`}>log
-                    in</Link>.</div>}
-            </div>
-            {review && review.rating && !reviewPosted && <div className={"flex flex-col gap-y-4"}>
-                        <TextInput placeholder={"Leave a note (optional)"} textarea={true} name={"note"}/>
-                        <div className={"flex gap-x-4 items-center"}>
-                            <div>
-                                <Button type={"submit"}>Update Review</Button>
-                            </div>
-                            <div className={"w-64 text-gray-500 text-sm"}>
-                                Your name will not be visible to anyone.
-                            </div>
-                        </div>
-            </div>}
-            {reviewPosted && <div>Thank you for posting a review!</div>}
+    const load = async () => {
+      try {
+        const result = await getSingleReview({
+          participantId: context.participantId,
+          variantId: context.variantId,
+          encryptedCustomerId,
+        }).unwrap();
+        if (isReview(result)) {
+          setReview(result);
+          setInitialValues({
+            rating: result.rating,
+            note: result.note,
+          });
+        }
+      } catch (e: any) {
+        setExceptionWhenLoadingReview(true);
+      }
+    };
+    if (rating && context.autoRate) {
+      load().then(() => rate(parseInt(rating)));
+    } else {
+      load();
+    }
+  }, [loggedIn, rating, encryptedCustomerId, context]);
 
-        </div>
-        <ToastContainer/>
-    </Form>}</Formik>
+  if (getSingleReviewStatus.isLoading) return <div>Loading...</div>;
+  return (
+    <Formik
+      enableReinitialize={true}
+      initialValues={initialValues}
+      onSubmit={async (values) => {
+        try {
+          await postReview({
+            ...context,
+            ...values,
+            rating: review ? review.rating : 0,
+            encryptedCustomerId,
+          }).unwrap();
+          setReviewPosted(true);
+        } catch (e: any) {
+          toast.warning("Review could not be posted", toastOptions);
+        }
+      }}
+    >
+      {(props) => (
+        <Form>
+          <div className={"flex flex-col gap-y-4 max-w-2xl"}>
+            <div className={"flex gap-x-1.5 items-center"}>
+              <RatingStars rating={review ? review.rating : 0} onClick={rate} />
+              {!loggedIn &&
+                (!encryptedCustomerId || exceptionWhenLoadingReview) && (
+                  <div className={"text-gray-500"}>
+                    You must be logged in to post a review -{" "}
+                    <Link
+                      className={"text-gray-600 font-semibold underline"}
+                      href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${pathname}`}
+                    >
+                      log in
+                    </Link>
+                    .
+                  </div>
+                )}
+            </div>
+            {review && review.rating && !reviewPosted && (
+              <div className={"flex flex-col gap-y-4"}>
+                <TextInput
+                  placeholder={"Leave a note (optional)"}
+                  textarea={true}
+                  name={"note"}
+                />
+                <div className={"flex gap-x-4 items-center"}>
+                  <div>
+                    <Button type={"submit"}>Update Review</Button>
+                  </div>
+                  <div className={"w-64 text-gray-500 text-sm"}>
+                    Your name will not be visible to anyone.
+                  </div>
+                </div>
+              </div>
+            )}
+            {reviewPosted && <div>Thank you for posting a review!</div>}
+          </div>
+          <ToastContainer />
+        </Form>
+      )}
+    </Formik>
+  );
 }

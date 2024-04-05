@@ -1,54 +1,79 @@
-"use client"
-import {EventTabs} from "../../../../../../components/event-tabs";
+"use client";
+import { EventTabs } from "../../../../../../components/event-tabs";
 import Link from "next/link";
 import * as React from "react";
-import {useState} from "react";
-import {useGetProductQuery} from "../../../../../../store/apiSlice";
+import { useState } from "react";
+import { useGetProductQuery } from "../../../../../../store/apiSlice";
 import BarChart from "../../../../../../components/charts/bar-chart";
 import ReportSelectionOptions from "../../../../../../components/report-selection-options";
-import {useSelector} from "react-redux";
-import {selectAccount} from "../../../../../../store/account-slice";
+import { useSelector } from "react-redux";
+import { selectAccount } from "../../../../../../store/account-slice";
 import {
-    useGetOrderCountMutation,
-    useGetRevenueAnalyticsMutation,
-    useGetTicketsSoldCountMutation
+  useGetOrderCountMutation,
+  useGetRevenueAnalyticsMutation,
+  useGetTicketsSoldCountMutation,
 } from "../../../../../../store/reportingSlice";
-import {PageNameNew} from "../../../../../../components/page-name-new";
+import { PageNameNew } from "../../../../../../components/page-name-new";
 
-export default function Page({params}: any) {
-    const {data: product} = useGetProductQuery(params.productId)
-    const account = useSelector(selectAccount)
-    const [getRevenueAnalytics] = useGetRevenueAnalyticsMutation()
-    const [getOrderCount] = useGetOrderCountMutation()
-    const [getTicketsSoldCount] = useGetTicketsSoldCountMutation()
-    const [revenueData, setRevenueData] = useState([])
-    const [orderTotalData, setOrderTotalData] = useState([])
-    const [ticketsSoldData, setTicketsSoldData] = useState([])
+export default function Page({ params }: any) {
+  const { data: product } = useGetProductQuery(params.productId);
+  const account = useSelector(selectAccount);
+  const [getRevenueAnalytics] = useGetRevenueAnalyticsMutation();
+  const [getOrderCount] = useGetOrderCountMutation();
+  const [getTicketsSoldCount] = useGetTicketsSoldCountMutation();
+  const [revenueData, setRevenueData] = useState([]);
+  const [orderTotalData, setOrderTotalData] = useState([]);
+  const [ticketsSoldData, setTicketsSoldData] = useState([]);
 
+  if (!product || !account) return <div>Loading...</div>;
+  return (
+    <>
+      <div className="text-sm breadcrumbs mb-2">
+        <ul>
+          <li>
+            <Link href={"/admin/events"}>Manage Events</Link>
+          </li>
+          <li>View Charts</li>
+        </ul>
+      </div>
+      <PageNameNew title={`Sales & Order Charts: ${product.title}`}>
+        <EventTabs activeId={"charts"} product={product} />
+      </PageNameNew>
 
-    if (!product || !account) return <div>Loading...</div>
-    return <>
-        <div className="text-sm breadcrumbs mb-2">
-            <ul>
-                <li><Link href={"/admin/events"}>Manage Events</Link></li>
-                <li>View Charts</li>
-            </ul>
+      <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
+        <div className={"w-full flex flex-col"}>
+          <BarChart title={"Sales Revenue"} data={revenueData} />
+          <BarChart title={"Order Volume"} data={orderTotalData} />
+          <BarChart title={"Tickets Sold"} data={ticketsSoldData} />
         </div>
-        <PageNameNew title={`Sales & Order Charts: ${product.title}`}><EventTabs activeId={"charts"} product={product}/></PageNameNew>
-
-        <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
-            <div className={"w-full flex flex-col"}>
-                <BarChart title={"Sales Revenue"} data={revenueData}/>
-                <BarChart title={"Order Volume"} data={orderTotalData}/>
-                <BarChart title={"Tickets Sold"} data={ticketsSoldData}/>
-            </div>
-            <div>
-                <ReportSelectionOptions onChange={async (values) => {
-                    setRevenueData(await getRevenueAnalytics({...values, productId: product.id, accountId: account.id}).unwrap())
-                    setOrderTotalData(await getOrderCount({...values, productId: product.id, accountId: account.id}).unwrap())
-                    setTicketsSoldData(await getTicketsSoldCount({...values, productId: product.id, accountId: account.id}).unwrap())
-                }}/>
-            </div>
+        <div>
+          <ReportSelectionOptions
+            onChange={async (values) => {
+              setRevenueData(
+                await getRevenueAnalytics({
+                  ...values,
+                  productId: product.id,
+                  accountId: account.id,
+                }).unwrap(),
+              );
+              setOrderTotalData(
+                await getOrderCount({
+                  ...values,
+                  productId: product.id,
+                  accountId: account.id,
+                }).unwrap(),
+              );
+              setTicketsSoldData(
+                await getTicketsSoldCount({
+                  ...values,
+                  productId: product.id,
+                  accountId: account.id,
+                }).unwrap(),
+              );
+            }}
+          />
         </div>
+      </div>
     </>
+  );
 }

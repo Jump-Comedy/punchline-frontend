@@ -1,40 +1,113 @@
-import {Tab} from "./tabs";
-import {Product} from "../models/models";
+import { Tab } from "./tabs";
+import { Product } from "../models/models";
 import Link from "next/link";
 
-
 type EventTabsProps = {
-    activeId: string
-    product: Product
-}
-export function EventTabs({product, activeId}: EventTabsProps) {
-
-    const tabs: Tab[] = [
-        {id: 'edit', href: `/admin/events/${product.id}/edit`, name: 'Edit Event'},
-        {id: 'orders', href: `/admin/events/${product.id}/orders`, name: 'Orders'},
-        {id: 'tickets', href: `/admin/events/${product.id}/tickets`, name: 'Tickets'},
-        {id: 'sales-summary', href: `/admin/events/${product.id}/sales-summary`, name: 'Sales Summary'},
-        {id: 'content-blocks', href: `/admin/events/${product.id}/content-blocks`, name: 'Cards'},
-        {id: 'discounts', href: `/admin/events/${product.id}/discounts`, name: 'Promo Codes'},
-        {id: 'email', href: `/admin/events/${product.id}/email`, name: 'Send Email'},
-        {id: 'draft-orders', href: `/admin/events/${product.id}/draft-orders`, name: 'Comp Tickets'},
-        {id: 'reviews', href: `/admin/events/${product.id}/reviews`, name: 'Reviews'},
-        {id: 'promote', href: `/admin/events/${product.id}/promote`, name: 'Create Email Campaign'},
-        {id: 'notifications', href: `/admin/events/${product.id}/notifications`, name: 'Notifications'},
-        {id: 'mass-refund', href: `/admin/events/${product.id}/refund`, name: 'Mass Refund'},
-        {id: 'analytics', href: `/admin/events/${product.id}/referrers`, name: 'Traffic Sources'},
-        {id: 'charts', href: `/admin/events/${product.id}/charts`, name: 'Charts'},
-        {id: 'scan', href: `/admin/events/${product.id}/scan`, name: 'Scan Tickets'},
-    ]
-    if (product.gigSheetTemplates.length) {
-        tabs.splice(4, 0, {id: 'gig-sheets', href: `/admin/events/${product.id}/gig-sheets?${product.gigSheetTemplates.map(t => `templateId=${t.id}`).join("&")}`, name: 'Gig Sheets'})
-    }
-    return <div className={"flex just justify-end pr-2"}><div className="dropdown dropdown-end">
-            <label tabIndex={0} className="m-1 btn">More Options</label>
-            <ul tabIndex={0} className="p-2 shadow menu dropdown-content z-[1] bg-base-200 rounded-box w-64">
-                {tabs.map(t => <li key={t.id}>
-                    <Link href={t.href}>{t.name}</Link>
-                </li>)}
-            </ul>
-    </div></div>
+  activeId: string;
+  product: Product;
+};
+export function EventTabs({ product, activeId }: EventTabsProps) {
+  const tabs: Tab[] = [
+    {
+      id: "edit",
+      href: `/admin/events/${product.id}/edit`,
+      name: "Edit Event",
+    },
+    {
+      id: "orders",
+      href: `/admin/events/${product.id}/orders`,
+      name: "Orders",
+    },
+    {
+      id: "tickets",
+      href: `/admin/events/${product.id}/tickets`,
+      name: "Tickets",
+    },
+    {
+      id: "sales-summary",
+      href: `/admin/events/${product.id}/sales-summary`,
+      name: "Sales Summary",
+    },
+    {
+      id: "content-blocks",
+      href: `/admin/events/${product.id}/content-blocks`,
+      name: "Cards",
+    },
+    {
+      id: "discounts",
+      href: `/admin/events/${product.id}/discounts`,
+      name: "Promo Codes",
+    },
+    {
+      id: "email",
+      href: `/admin/events/${product.id}/email`,
+      name: "Send Email",
+    },
+    {
+      id: "draft-orders",
+      href: `/admin/events/${product.id}/draft-orders`,
+      name: "Comp Tickets",
+    },
+    {
+      id: "reviews",
+      href: `/admin/events/${product.id}/reviews`,
+      name: "Reviews",
+    },
+    {
+      id: "promote",
+      href: `/admin/events/${product.id}/promote`,
+      name: "Create Email Campaign",
+    },
+    {
+      id: "notifications",
+      href: `/admin/events/${product.id}/notifications`,
+      name: "Notifications",
+    },
+    {
+      id: "mass-refund",
+      href: `/admin/events/${product.id}/refund`,
+      name: "Mass Refund",
+    },
+    {
+      id: "analytics",
+      href: `/admin/events/${product.id}/referrers`,
+      name: "Traffic Sources",
+    },
+    {
+      id: "charts",
+      href: `/admin/events/${product.id}/charts`,
+      name: "Charts",
+    },
+    {
+      id: "scan",
+      href: `/admin/events/${product.id}/scan`,
+      name: "Scan Tickets",
+    },
+  ];
+  if (product.gigSheetTemplates.length) {
+    tabs.splice(4, 0, {
+      id: "gig-sheets",
+      href: `/admin/events/${product.id}/gig-sheets?${product.gigSheetTemplates.map((t) => `templateId=${t.id}`).join("&")}`,
+      name: "Gig Sheets",
+    });
+  }
+  return (
+    <div className={"flex just justify-end pr-2"}>
+      <div className="dropdown dropdown-end">
+        <label tabIndex={0} className="m-1 btn">
+          More Options
+        </label>
+        <ul
+          tabIndex={0}
+          className="p-2 shadow menu dropdown-content z-[1] bg-base-200 rounded-box w-64"
+        >
+          {tabs.map((t) => (
+            <li key={t.id}>
+              <Link href={t.href}>{t.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
 }

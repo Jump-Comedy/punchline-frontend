@@ -1,55 +1,95 @@
-"use client"
-import {useLazyDownloadSubscribersByMailingListIdQuery} from "../../../../../store/apiSlice";
-import {PageName} from "../../../../../components/page-name";
-import {MarketingTabs} from "../../../../../components/mailing-list-tabs";
+"use client";
+import { useLazyDownloadSubscribersByMailingListIdQuery } from "../../../../../store/apiSlice";
+import { PageName } from "../../../../../components/page-name";
+import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
 import * as React from "react";
-import {useRef} from "react";
+import { useRef } from "react";
 import Link from "next/link";
-import {useToastErrorHandler} from "../../../../../hooks/toast-error-handler";
+import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
 import downloadFile from "../../../../../utils/download-file";
 import SubscriberCharts from "../../../../../components/subscriber-charts";
 import UnsubscribeStats from "../../../../../components/unsubscribe-stats";
-import {useDefaultMailingList} from "../../../../../hooks/default-mailing-list";
+import { useDefaultMailingList } from "../../../../../hooks/default-mailing-list";
 import BasicStat from "../../../../../components/basic-stat";
 
 const listUrl = (slug: string) => {
-    return `${window.location.protocol}//${window.location.hostname}/join/${slug}`
-}
+  return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
+};
 export default function Page() {
-    const mailingList = useDefaultMailingList()
-    const [downloadSubscribersByMailingListId] = useLazyDownloadSubscribersByMailingListIdQuery()
+  const mailingList = useDefaultMailingList();
+  const [downloadSubscribersByMailingListId] =
+    useLazyDownloadSubscribersByMailingListIdQuery();
 
-    const downloadLinkRef = useRef<any>(null)
+  const downloadLinkRef = useRef<any>(null);
 
-    const downloadCsv = useToastErrorHandler(async (mailingListId: string) => {
-        const blobUrl = await downloadSubscribersByMailingListId(mailingListId).unwrap()
-        await downloadFile(blobUrl, `subscribers-${mailingListId}.csv`, downloadLinkRef)
-    }, 'CSV downloaded');
+  const downloadCsv = useToastErrorHandler(async (mailingListId: string) => {
+    const blobUrl =
+      await downloadSubscribersByMailingListId(mailingListId).unwrap();
+    await downloadFile(
+      blobUrl,
+      `subscribers-${mailingListId}.csv`,
+      downloadLinkRef,
+    );
+  }, "CSV downloaded");
 
-
-    if (!mailingList) return <div>Loading...</div>
-    return <>
-        <MarketingTabs activeId={"lists"}/>
-        <PageName title={"Mailing List"}/>
-        <div className={"flex flex-col gap-y-4"}>
-            <div className={"flex flex-col md:flex-row gap-6 items-center"}>
-                <div className={"w-64"}><BasicStat headline={"Total Subscribers"} metric={mailingList.subscriberCount} detail={"All subscribers ever"}/></div>
-                <div className={"flex flex-col bg-gray-200 p-4 rounded-xl gap-y-2 w-fit"}>
-                    <div className={"font-bold"}>Unsubscribe Stats</div>
-                    <UnsubscribeStats mailingListId={mailingList.id}/>
-                </div>
-                <div className={"flex flex-col p-4 gap-y-2 w-64"}>
-                    <Link className={"btn btn-accent btn-sm"} href={`/admin/marketing/lists/${mailingList.id}/subscribers`}>View Subscribers</Link>
-                    <Link className={"btn btn-accent btn-sm"} href={`/admin/marketing/lists/${mailingList.id}/import`}>Import Subscribers</Link>
-                    <Link className={"btn btn-accent btn-sm"} href={'#'} onClick={() => {downloadCsv(mailingList.id); return false}}>Download Subscribers</Link>
-                    <Link className={"btn btn-accent btn-sm"}  target={"_blank"} href={listUrl(mailingList.slug)}>View List Page</Link>
-                </div>
-            </div>
-            <div className={"divider"}/>
-            <div className={"flex max-w-lg"}>
-                <SubscriberCharts/>
-            </div>
+  if (!mailingList) return <div>Loading...</div>;
+  return (
+    <>
+      <MarketingTabs activeId={"lists"} />
+      <PageName title={"Mailing List"} />
+      <div className={"flex flex-col gap-y-4"}>
+        <div className={"flex flex-col md:flex-row gap-6 items-center"}>
+          <div className={"w-64"}>
+            <BasicStat
+              headline={"Total Subscribers"}
+              metric={mailingList.subscriberCount}
+              detail={"All subscribers ever"}
+            />
+          </div>
+          <div
+            className={"flex flex-col bg-gray-200 p-4 rounded-xl gap-y-2 w-fit"}
+          >
+            <div className={"font-bold"}>Unsubscribe Stats</div>
+            <UnsubscribeStats mailingListId={mailingList.id} />
+          </div>
+          <div className={"flex flex-col p-4 gap-y-2 w-64"}>
+            <Link
+              className={"btn btn-accent btn-sm"}
+              href={`/admin/marketing/lists/${mailingList.id}/subscribers`}
+            >
+              View Subscribers
+            </Link>
+            <Link
+              className={"btn btn-accent btn-sm"}
+              href={`/admin/marketing/lists/${mailingList.id}/import`}
+            >
+              Import Subscribers
+            </Link>
+            <Link
+              className={"btn btn-accent btn-sm"}
+              href={"#"}
+              onClick={() => {
+                downloadCsv(mailingList.id);
+                return false;
+              }}
+            >
+              Download Subscribers
+            </Link>
+            <Link
+              className={"btn btn-accent btn-sm"}
+              target={"_blank"}
+              href={listUrl(mailingList.slug)}
+            >
+              View List Page
+            </Link>
+          </div>
         </div>
-        <a ref={downloadLinkRef}></a>
+        <div className={"divider"} />
+        <div className={"flex max-w-lg"}>
+          <SubscriberCharts />
+        </div>
+      </div>
+      <a ref={downloadLinkRef}></a>
     </>
+  );
 }
