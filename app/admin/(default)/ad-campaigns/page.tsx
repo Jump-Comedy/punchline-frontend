@@ -1,10 +1,11 @@
 "use client"
-import {PageNameNew} from "../../../../components/page-name-new";
-import useAdCampaigns from "../../../../hooks/ad-campaigns";
+import {PageNameNew} from "@components/page-name-new";
+import useAdCampaigns from "@hooks/ad-campaigns";
 import Link from "next/link";
-import TableWrapper from "../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../components/tables/table-column";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
 import TableLink from "@components/tables/table-link";
+import EmptyListState from "@components/empty-list-state";
 
 export default function Page() {
     const {adCampaigns} = useAdCampaigns()
@@ -16,7 +17,7 @@ export default function Page() {
         </PageNameNew>
 
 
-        <TableWrapper>
+        {adCampaigns.length !== 0 ? <TableWrapper>
             <thead className="bg-gray-50">
                 <tr>
                     <TableColumn heading={true}>Name</TableColumn>
@@ -31,7 +32,7 @@ export default function Page() {
                 <TableColumn><TableLink href={`/admin/ad-campaigns/edit/meta/${ad.ad_platform_campaigns[0].id}/ad-sets`}>Edit</TableLink></TableColumn>
             </tr>)}
             </tbody>
-        </TableWrapper>
+        </TableWrapper> : <EmptyListState list={adCampaigns} message={"No ad campaigns exist."}/>}
     </>
 
 }
