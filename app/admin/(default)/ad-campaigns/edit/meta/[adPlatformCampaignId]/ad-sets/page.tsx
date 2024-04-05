@@ -1,27 +1,23 @@
 "use client"
 import {
-    useCreateMetaAdMutation, useDeleteAdCreativeMutation, useDeleteMetaAdMutation,
+    useDeleteMetaAdMutation,
     useGetAdPlatformCampaignQuery,
     useGetMetaCampaignAdSetsQuery,
-    useLazyGetMetaAdCreativesQuery,
     useLazyGetMetaAdsInAdSetsQuery
 } from "@store/adsSlice";
 import {PageNameNew} from "@components/page-name-new";
 import React, {useEffect, useState} from "react";
-import LabelAndValue from "@components/label-and-value";
-import AdsImageUploader from "@components/media/ad-image-uploader";
 import {useToastErrorHandler} from "@hooks/toast-error-handler";
 import TableActionHeader from "@components/tables/table-action-header";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
-import SmallThumbnail from "@components/small-thumbnail";
 import EmptyListState from "@components/empty-list-state";
 import {MetaAdPreview} from "@components/ad-campaigns/meta-ad-preview";
-import {MetaAdCreativePreview} from "@components/ad-campaigns/meta-ad-creative-preview";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import Link from "next/link";
-import {MarketingTabs} from "@components/mailing-list-tabs";
 import MetaTabs from "@components/ad-campaigns/meta-tabs";
+import MetaAdSet from "@components/ad-campaigns/meta-ad-set";
+import useMetaCampaign from "@hooks/meta-campaign";
 
 export default function Page({params}: any) {
 
@@ -32,37 +28,27 @@ export default function Page({params}: any) {
     const [previewAdId, setPreviewAdId] = useState<number>()
     const [deleteMetaAd] = useDeleteMetaAdMutation()
     const [renderAds, setRenderAds] = useState(0)
-    const [adSet, setAdSet] = useState<any>()
+    const [adSetId, setAdSetId] = useState<number>()
+    const {meta_campaign} = useMetaCampaign(Number(params.adPlatformCampaignId))
 
     useEffect(() => {
         if (!adSets || !adSets.data.length) return
-        setAdSet(adSets.data[0])
+        setAdSetId(adSets.data[0].id)
     }, [adSets])
 
     useEffect(() => {
-        if (!adSet || !adPlatformCampaign) return
-        getAds({ ad_platform_campaign_id: adPlatformCampaign.id, meta_ad_set_id: adSet.id}).then(r => setAds(r.data))
+        if (!adPlatformCampaign || !adSetId) return
+        getAds({ ad_platform_campaign_id: adPlatformCampaign.id, meta_ad_set_id: adSetId}).then(r => setAds(r.data))
 
-    }, [adSet, adPlatformCampaign, renderAds]);
+    }, [adSetId, adPlatformCampaign, renderAds]);
 
-
-    if (!adPlatformCampaign || !adSets) return <div>Loading...</div>
+    if (!adPlatformCampaign || !adSets || !meta_campaign) return <div>Loading...</div>
     return <div>
-        <MetaTabs activeId={"ad-sets"} metaAdSetId={adSet ? adSet.id : undefined} adPlatformCampaignId={Number(params.adPlatformCampaignId)}/>
-        <PageNameNew title={"Create Ads"}/>
+        <MetaTabs activeId={"ad-sets"} metaAdSetId={adSetId} adPlatformCampaignId={Number(params.adPlatformCampaignId)}/>
+        <PageNameNew title={`Ad Sets for ${meta_campaign.name}`}/>
 
         {adSets.data.length === 0 && <div>No ad sets exist. <Link className={"link"} href={`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/targeting`}>Create one</Link>.</div>}
-        {adSet && <div className="flex gap-4 bg-gray-100 rounded-xl p-4 w-fit">
-            <div className={"flex flex-col gap-4"}>
-                <LabelAndValue label={"Billing Event"}>{adSet.billing_event}</LabelAndValue>
-                <LabelAndValue label={"Daily Budget"}>{adSet.daily_budget}</LabelAndValue>
-                <LabelAndValue label={"Status"}>{adSet.status}</LabelAndValue>
-            </div>
-            <div className={"flex flex-col gap-4"}>
-                <LabelAndValue label={"Cities"}>{adSet.targeting.geo_locations?.cities?.map( (c: any) => `${c.name}, ${c.country}`)}</LabelAndValue>
-                <LabelAndValue label={"Platforms"}>{adSet.targeting.publisher_platforms.join(", ")}</LabelAndValue>
-            </div>
-        </div>}
+        {adSetId && <MetaAdSet metaAdSetId={adSetId} adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}/>}
         <TableActionHeader title={"Ads"}
                            description={"These are the ads created for this ad set."}/>
         {ads.data.length !== 0 ? <TableWrapper>

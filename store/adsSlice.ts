@@ -23,6 +23,14 @@ export const adsSlice = createApi({
             query: () => `/api/references/meta/countries`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
         }),
+        getMetaCampaign: builder.query<any, number>({
+            query: (ad_platform_campaign_id) => `/api/meta/campaigns/${ad_platform_campaign_id}`,
+            transformResponse: (response: {data: any}) => response.data,
+        }),
+        getMetaAdSet: builder.query<any, {ad_platform_account_id: number, meta_ad_set_id: number}>({
+            query: (payload) => `/api/meta/ad-sets/${payload.meta_ad_set_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+            transformResponse: (response: {data: any}) => response.data,
+        }),
         getMetaBudgetTypes: builder.query<ReferenceData[], void>({
             query: () => `/api/references/meta/budget-types`,
             transformResponse: (response: {data: ReferenceData[]}) => response.data,
@@ -156,6 +164,8 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useGetMetaCampaignQuery,
+    useGetMetaAdSetQuery,
     useCreateMetaAdSetMutation,
     useDeleteMetaAdMutation,
     useDeleteAdCreativeMutation,
