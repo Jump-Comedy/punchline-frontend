@@ -33,9 +33,7 @@ additionalStoreProductsRelations.push("account");
 additionalStoreProductsRelations.push("productContentBlocks");
 additionalStoreProductsRelations.push("productContentBlocks.contentBlock");
 
-export async function getProductsByRegion(
-  slug: string,
-): Promise<{
+export async function getProductsByRegion(slug: string): Promise<{
   productsByRegion: ProductsByRegion[];
   slugEntity: ProductCategory | Participant | Venue;
 }> {
