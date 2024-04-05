@@ -10,6 +10,11 @@ export type MetaCity = {
     country_code: string
 }
 
+export type MetaInterest = {
+    id: string
+    name: string
+}
+
 export const UTC_DATE_FORMAT = "YYYY-MM-DDTHH:mm:ssZZ"
 
 export const campaignCreationSteps: CampaignCreationStep[] = [

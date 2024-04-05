@@ -5,17 +5,12 @@ import {Form, Formik} from "formik";
 import {SelectInput} from "@components/forms/select-input";
 import SelectMetaTimes from "@components/forms/select-meta-times";
 import SelectMetaBudget from "@components/forms/select-meta-budget";
-import {useGetMetaAdPixelsQuery} from "@store/adsSlice";
+import {useCreateMetaAdSetMutation, useGetAdPlatformCampaignQuery, useLazyGetMetaAdPixelsQuery} from "@store/adsSlice";
 import {useRouter} from "next/navigation";
-import {useAppDispatch} from "@store/store";
 import {useSelector} from "react-redux";
-import {
-    fromUtcString,
-    selectMetaCreateAdSetState,
-    setMetaCreateAdSetDetails,
-    toUtcString
-} from "@store/meta-create-ad-set-slice";
+import {fromUtcString, selectMetaCreateAdSetState, toUtcString} from "@store/meta-create-ad-set-slice";
 import dayjs from "dayjs";
+import {useToastErrorHandler} from "@hooks/toast-error-handler";
 
 
 dayjs.extend(require('dayjs/plugin/utc'))
@@ -30,12 +25,20 @@ type Inputs = {
 
 }
 export default function Page({params}: any) {
-    const {data: metaAdPixels} = useGetMetaAdPixelsQuery(params.adPlatformAccountId)
+    const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(Number(params.adPlatformCampaignId))
+    const [metaAdPixels, setMetaAdPixels] = useState<any[]>()
+    const [getMetaAdPixels] = useLazyGetMetaAdPixelsQuery()
     const router = useRouter()
     const [initialValues, setInitialValues] = useState<Inputs>()
-    const dispatch = useAppDispatch()
 
     const metaCreateAdSetState = useSelector(selectMetaCreateAdSetState)
+    const [createMetaAdSet] = useCreateMetaAdSetMutation()
+    useEffect(() => {
+        if (!adPlatformCampaign) return
+        getMetaAdPixels(adPlatformCampaign.ad_platform_account.id).then(r => {
+            setMetaAdPixels(r.data.data)
+        })
+    }, [adPlatformCampaign]);
     useEffect(() => {
         if (!metaCreateAdSetState) return
         if (!initialValues) {
@@ -53,19 +56,22 @@ export default function Page({params}: any) {
     if (!metaAdPixels || !initialValues || !metaCreateAdSetState) return <div>Loading...</div>
     return <>
         <PageNameNew title={"Select Details"}/>
-        <Formik initialValues={ initialValues } onSubmit={async (values: Inputs) => {
-            dispatch(setMetaCreateAdSetDetails({
+        <Formik initialValues={ initialValues } onSubmit={useToastErrorHandler(async (values: Inputs) => {
+            await createMetaAdSet({
+                ...metaCreateAdSetState,
                 ...values,
                 start_time: toUtcString(values.start_time),
-                end_time: toUtcString(values.end_time)
-            }))
-            router.push(`/admin/ad-campaigns/create/meta/${params.adPlatformAccountId}/review`)
-        } }>{props =><Form className={"flex flex-col gap-y-4"}>
-            {metaCreateAdSetState.campaign_objective === "OUTCOME_SALES" && <SelectInput label={"Select Pixel"}
+                end_time: toUtcString(values.end_time),
+                ad_platform_campaign_id: Number(params.adPlatformCampaignId)
+            }).unwrap()
+
+            router.push(`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`)
+        }) }>{props =><Form className={"flex flex-col gap-y-4"}>
+            <SelectInput label={"Select Pixel"}
                          defaultDisplayValue={""}
                          defaultDisplay={"Select Pixel"}
-                         options={metaAdPixels.data} name={"pixel_id"}
-                         optionValueField={"id"} optionDisplayField={(item: any) => `${item.name} - ${item.id}`}/>}
+                         options={metaAdPixels} name={"pixel_id"}
+                         optionValueField={"id"} optionDisplayField={(item: any) => `${item.name} - ${item.id}`}/>
 
             <SelectMetaTimes props={props}/>
 
@@ -74,12 +80,7 @@ export default function Page({params}: any) {
 
             <div className={"flex justify-center gap-x-4"}>
                 <button type={"button"} onClick={() => {
-                    dispatch(setMetaCreateAdSetDetails({
-                        ...props.values,
-                        start_time: toUtcString(props.values.start_time),
-                        end_time: toUtcString(props.values.end_time)
-                    }))
-                    router.push(`/admin/ad-campaigns/create/meta/${params.adPlatformAccountId}/targeting`)
+                    router.push(`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/targeting`)
                 }} className={"btn btn-primary"}>Back</button>
                 <button type={"submit"} className={"btn btn-primary"}>Next</button>
             </div>

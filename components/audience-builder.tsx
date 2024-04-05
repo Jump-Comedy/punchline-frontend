@@ -6,6 +6,11 @@ import _ from "lodash";
 import {AudienceSegmentType} from "../models/models";
 import {useGetAudienceSizeMutation} from "../store/apiSlice";
 import {ToastContainer} from "react-toastify";
+import {useSelector} from "react-redux";
+import {selectAccount} from "@store/account-slice";
+import {useAdminUser} from "@hooks/admin-user";
+import {useCreateCustomAudienceMutation} from "@store/adsSlice";
+import {useToastErrorHandler} from "@hooks/toast-error-handler";
 
 export type AudienceSelectorSelectedItem = {
     id: string
@@ -31,14 +36,35 @@ function showAdditionalContext(hit: any, indexUid: string) {
     return ""
 }
 type AudienceBuilderProps = {
-    onSuccess: (items: AudienceSelectorSelectedItem[], name: string) => void
+    onCreate: (meta_audience_id: string) => void
     onCancel: () => void
+    adPlatformAccountId: number
 }
-export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderProps) {
+export default function AudienceBuilder({onCreate, onCancel, adPlatformAccountId}: AudienceBuilderProps) {
     const [selected, setSelected] = useState<AudienceSelectorSelectedItem[]>([])
     const [audienceSize, setAudienceSize] = useState(0)
     const [name, setName] = useState("")
     const [getAudienceSize] = useGetAudienceSizeMutation()
+
+    const account = useSelector(selectAccount)
+    const user = useAdminUser()
+    const [createCustomAudience] = useCreateCustomAudienceMutation()
+    if (!account) return <div>Loading...</div>
+    const createAudience = useToastErrorHandler(async () => {
+        if (!account || !user) return
+        const payload = {
+            audience_name: name,
+            audience_segments: selected,
+            ad_platform_account_id: adPlatformAccountId,
+            provider: 'medusa',
+            provider_action: 'get-emails-by-audience-segment',
+            account_id: account.id,
+            provider_api_token: user.apiToken
+        }
+        const result = await createCustomAudience(payload).unwrap()
+        onCreate(result.data.meta_audience_id)
+    }, "Audience created")
+
     useEffect(() => {
         if (selected.length === 0) {
             setAudienceSize(0)
@@ -51,11 +77,9 @@ export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderPr
         load()
     }, [selected]);
 
-    const createAudience = () => {
-        onSuccess(selected, name)
-        onCancel()
-    }
-    return <>
+    return <div className={"flex flex-col gap-y-4"}>
+        <input className={"w-full input input-bordered"} type={"text"} onChange={(e) => setName(e.target.value)} placeholder={"Name for this audience"}/>
+
         <SearchBox
             key={selected.length}
             indexes={["products-audience-builder", "venues-audience-builder", "participants-audience-builder"]}
@@ -87,17 +111,16 @@ export default function AudienceBuilder({onSuccess, onCancel}: AudienceBuilderPr
             } }/>
         <div className={"mt-6 gap-2"}>
             {audienceSize !== 0 && <div>Audience size is {audienceSize}</div>}
-        {selected.map(s => <div key={s.id} className={"badge badge-primary p-4 text-lg m-1"}>
+        {selected.map(s => <div key={s.id} className={"rounded bg-primary text-white p-2 text-sm m-1"}>
             {s.description} - {showIndexDescription(s.indexUid)}
         </div>)}
-                <input className={"w-full input input-bordered"} type={"text"} onChange={(e) => setName(e.target.value)} placeholder={"Name for this audience"}/>
                 <div className={"flex justify-center border p-4 m-4 gap-x-2"}>
                 <button className={"btn"} type={"button"} onClick={() => onCancel()}>Cancel</button>
-                <button type={"button"} className={"btn btn-primary"} onClick={() => createAudience()}>Create Audience</button>
+                <button type={"button"} className={"btn btn-primary"} onClick={createAudience}>Create Audience</button>
             </div>
         </div>
         <ToastContainer/>
-    </>
+    </div>
 
 
 }

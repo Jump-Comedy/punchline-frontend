@@ -47,7 +47,7 @@ export const adsSlice = createApi({
             query: (ad_platform_account_id) => `/api/meta/pages?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
-        getMetaAdPixels: builder.query<any, string>({
+        getMetaAdPixels: builder.query<any, number>({
             query: (ad_platform_account_id) => `/api/meta/ad-pixels?ad_platform_account_id=${ad_platform_account_id}`,
             transformResponse: (response: {data: any}) => response.data,
         }),
@@ -75,8 +75,12 @@ export const adsSlice = createApi({
             }),
             transformResponse: (response: {data: any}) => response.data,
         }),
-        searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string, country_code: string}>({
-            query: (payload) => `/api/meta/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}&country_code=${payload.country_code}`,
+        searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string}>({
+            query: (payload) => `/api/meta/search/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
+            transformResponse: (response: {data: MetaCity[]}) => response.data,
+        }),
+        searchMetaInterests: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string}>({
+            query: (payload) => `/api/meta/search/interests?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
             transformResponse: (response: {data: MetaCity[]}) => response.data,
         }),
         getAdPlatformAccount: builder.query<AdPlatformAccount, number>({
@@ -116,6 +120,14 @@ export const adsSlice = createApi({
             }),
             transformResponse: (response: {data: number}) => response.data,
         }),
+        createMetaAdSet: builder.mutation<number, any>({
+            query: (payload) => ({
+                url: `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets`,
+                method: 'POST',
+                body: {...payload, ad_platform_campaign_id: undefined}
+            }),
+            transformResponse: (response: {data: number}) => response.data,
+        }),
         createMetaAd: builder.mutation<any, any>({
             query: (payload) => ({
                 url: `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets/${payload.meta_ad_set_id}/ads`,
@@ -144,6 +156,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+    useCreateMetaAdSetMutation,
     useDeleteMetaAdMutation,
     useDeleteAdCreativeMutation,
     useGetMetaObjectStorySpecPreviewMutation,
@@ -156,15 +169,16 @@ export const {
     useGetAdPlatformCampaignQuery,
     useGetMetaCampaignObjectivesQuery,
     useCreateMetaCampaignMutation,
-    useGetMetaAdPixelsQuery,
+    useLazyGetMetaAdPixelsQuery,
     useCreateMetaAdCreativeMutation,
     useGetMetaPagesQuery,
     useGetMetaAdCreativesQuery,
     useLazyGetMetaAdCreativesQuery,
     useCreateCustomAudienceMutation,
-    useGetMetaCustomAudiencesQuery,
+    useLazyGetMetaCustomAudiencesQuery,
     useGetMetaBudgetTypesQuery,
     useLazySearchMetaCitiesQuery,
+    useLazySearchMetaInterestsQuery,
     useGetMetaCountriesQuery,
     useLazyGetAdCampaignsQuery,
     useLazyGetAdPlatformAccountsQuery,

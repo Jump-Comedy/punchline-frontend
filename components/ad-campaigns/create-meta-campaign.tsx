@@ -1,13 +1,10 @@
-import React, {useEffect, useState} from "react";
+import React from "react";
 import {Form, Formik} from "formik";
 import {TextInput} from "../forms/text-input";
 import {RadioInput} from "../forms/radio-input";
-import {useGetMetaCampaignObjectivesQuery} from "@store/adsSlice";
+import {useCreateMetaCampaignMutation, useGetMetaCampaignObjectivesQuery} from "@store/adsSlice";
 import {useToastErrorHandler} from "@hooks/toast-error-handler";
-import {selectMetaCreateAdSetState, setMetaCreateAdSetNameAndObjective} from "@store/meta-create-ad-set-slice";
-import {useAppDispatch} from "@store/store";
 import {useRouter} from "next/navigation";
-import {useSelector} from "react-redux";
 
 type Inputs = {name: string, campaign_objective: string}
 type CreateMetaCampaignProps = {
@@ -15,31 +12,22 @@ type CreateMetaCampaignProps = {
 }
 export default function CreateMetaCampaign({adPlatformAccountId}: CreateMetaCampaignProps) {
 
-    const metaCreateAdSetState = useSelector(selectMetaCreateAdSetState)
-
-    const dispatch = useAppDispatch()
     const router = useRouter()
     const {data: metaCampaignObjectives} = useGetMetaCampaignObjectivesQuery()
-    const [initialValues, setInitialValues] = useState<Inputs>()
+    const [createAdCampaign] = useCreateMetaCampaignMutation()
     const onSubmit = useToastErrorHandler(async (values: Inputs) => {
-        dispatch(setMetaCreateAdSetNameAndObjective({
+        const payload = {
             name: values.name,
             campaign_objective: values.campaign_objective,
             ad_platform_account_id: adPlatformAccountId
-        }))
-        router.push(`/admin/ad-campaigns/create/meta/${adPlatformAccountId}/targeting`)
+        }
+        const campaignId = await createAdCampaign(payload).unwrap()
+        router.push(`/admin/ad-campaigns/edit/meta/${campaignId}/targeting`)
     })
-    useEffect(() => {
-        if (!metaCreateAdSetState) return
-        setInitialValues({
-            name: metaCreateAdSetState.name,
-            campaign_objective: metaCreateAdSetState.campaign_objective,
-        })
-    }, [metaCreateAdSetState]);
 
-    if (!metaCampaignObjectives || !initialValues) return <div>Loading...</div>
+    if (!metaCampaignObjectives) return <div>Loading...</div>
     return <>
-        <Formik initialValues={ initialValues } onSubmit={onSubmit}>
+        <Formik initialValues={ {name: "", campaign_objective: "OUTCOME_SALES"} } onSubmit={onSubmit}>
             {props => <Form className={"flex flex-col gap-y-4"}>
                 <TextInput name={"name"} label={"Campaign Name"}/>
                 <div>

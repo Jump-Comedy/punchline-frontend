@@ -870,6 +870,7 @@ export type MetaCity = {
     key: string
     name: string
     region: string
+    country_code: string
 }
 
 export type ReferenceData = {

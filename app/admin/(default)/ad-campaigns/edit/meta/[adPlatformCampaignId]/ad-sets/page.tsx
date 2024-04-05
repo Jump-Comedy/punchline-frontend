@@ -19,6 +19,7 @@ import EmptyListState from "@components/empty-list-state";
 import {MetaAdPreview} from "@components/ad-campaigns/meta-ad-preview";
 import {MetaAdCreativePreview} from "@components/ad-campaigns/meta-ad-creative-preview";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import Link from "next/link";
 
 export default function Page({params}: any) {
 
@@ -27,7 +28,7 @@ export default function Page({params}: any) {
     const {data: adPlatformCampaign} = useGetAdPlatformCampaignQuery(Number(params.adPlatformCampaignId))
     const [getAdCreatives] = useLazyGetMetaAdCreativesQuery()
     const [getAds] = useLazyGetMetaAdsInAdSetsQuery()
-    const [ads, setAds] = useState<any>()
+    const [ads, setAds] = useState<any>({data: []})
     const [adCreatives, setAdCreatives] = useState<any>()
     const [showImageUploader, setShowImageUploader] = useState<any>()
     const [previewAdId, setPreviewAdId] = useState<number>()
@@ -64,20 +65,22 @@ export default function Page({params}: any) {
     }, [adSet, adPlatformCampaign, renderAds]);
 
 
-    if (!adSet || !adCreatives || !adPlatformCampaign || !ads) return <div>Loading...</div>
+    if (!adCreatives || !adPlatformCampaign || !adSets) return <div>Loading...</div>
     return <div>
         <PageNameNew title={"Create Ads"}/>
-        <div className="flex gap-4 bg-gray-100 rounded-xl p-4 w-fit">
+
+        {adSets.data.length === 0 && <div>No ad sets exist. <Link className={"link"} href={`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/targeting`}>Create one</Link>.</div>}
+        {adSet && <div className="flex gap-4 bg-gray-100 rounded-xl p-4 w-fit">
             <div className={"flex flex-col gap-4"}>
                 <LabelAndValue label={"Billing Event"}>{adSet.billing_event}</LabelAndValue>
                 <LabelAndValue label={"Daily Budget"}>{adSet.daily_budget}</LabelAndValue>
                 <LabelAndValue label={"Status"}>{adSet.status}</LabelAndValue>
             </div>
             <div className={"flex flex-col gap-4"}>
-                <LabelAndValue label={"Cities"}>{adSet.targeting.geo_locations.cities.map( (c: any) => `${c.name}, ${c.country}`)}</LabelAndValue>
+                <LabelAndValue label={"Cities"}>{adSet.targeting.geo_locations?.cities?.map( (c: any) => `${c.name}, ${c.country}`)}</LabelAndValue>
                 <LabelAndValue label={"Platforms"}>{adSet.targeting.publisher_platforms.join(", ")}</LabelAndValue>
             </div>
-        </div>
+        </div>}
         <TableActionHeader title={"Ads"}
                            description={"These are the ads created for this ad set."}/>
         {ads.data.length !== 0 ? <TableWrapper>

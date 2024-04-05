@@ -1,4 +1,4 @@
-import {MetaCity, metaPlatforms, UTC_DATE_FORMAT} from "../models/ad-campaigns";
+import {MetaCity, MetaInterest, metaPlatforms, UTC_DATE_FORMAT} from "../models/ad-campaigns";
 import dayjs from "dayjs";
 import {createSlice} from "@reduxjs/toolkit";
 import {AppState} from "./store";
@@ -7,10 +7,9 @@ dayjs.extend(require('dayjs/plugin/utc'))
 dayjs.extend(require('dayjs/plugin/timezone'))
 dayjs.extend(require('dayjs/plugin/customParseFormat'))
 export interface MetaCreateAdSetState {
-    name: string
-    campaign_objective: string
     cities: MetaCity[]
-    country: string
+    interests: MetaInterest[]
+    countries: string
     radius: number
     custom_audience_ids: string[]
     budget_type: string
@@ -20,14 +19,12 @@ export interface MetaCreateAdSetState {
     start_time: string | null
     end_time: string | null
     platform_ids: string[]
-    ad_platform_account_id: string
 }
 
 const initialState: MetaCreateAdSetState = {
-    name: "",
-    campaign_objective: "OUTCOME_SALES",
     cities: [],
-    country: "CA",
+    interests: [],
+    countries: "CA",
     bid_amount: 20,
     budget_amount: 500,
     budget_type: "lifetime_budget",
@@ -37,33 +34,19 @@ const initialState: MetaCreateAdSetState = {
     pixel_id: "",
     radius: 10,
     platform_ids: metaPlatforms.map(m => m.id),
-    ad_platform_account_id: ""
 }
 
 const metaCreateAdSetSlice = createSlice({
     name: 'metaCreateAdSet',
     initialState,
     reducers: {
-        setMetaCreateAdSetNameAndObjective(state, action) {
-            state.name = action.payload.name
-            state.campaign_objective = action.payload.campaign_objective
-            state.ad_platform_account_id = action.payload.ad_platform_account_id
-        },
         setMetaCreateAdSetTargeting(state, action) {
             const values = action.payload
             state.custom_audience_ids = [values.custom_audience_ids]
             state.platform_ids = values.platform_ids
             state.cities = values.cities
-            state.country = values.country
-        },
-        setMetaCreateAdSetDetails(state, action) {
-            const values = action.payload
-            state.pixel_id = values.pixel_id
-            state.start_time = values.start_time
-            state.end_time = values.end_time
-            state.budget_type = values.budget_type
-            state.budget_amount = values.budget_amount
-            state.bid_amount = values.bid_amount
+            state.interests = values.interests
+            state.countries = values.countries
         }
     }
 });
@@ -86,4 +69,4 @@ export const selectMetaCreateAdSetState = (state: AppState): MetaCreateAdSetStat
 
 export default metaCreateAdSetSlice.reducer
 
-export const {setMetaCreateAdSetTargeting, setMetaCreateAdSetDetails, setMetaCreateAdSetNameAndObjective} = metaCreateAdSetSlice.actions;
+export const {setMetaCreateAdSetTargeting } = metaCreateAdSetSlice.actions;
