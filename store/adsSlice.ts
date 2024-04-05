@@ -174,7 +174,12 @@ export const adsSlice = createApi({
       query: (payload) => ({
         url: `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets`,
         method: "POST",
-        body: { ...payload, ad_platform_campaign_id: undefined },
+        body: {
+          ...payload,
+          ad_platform_campaign_id: undefined,
+          budget_amount: Number(payload.budget_amount),
+          bid_amount: Number(payload.bid_amount),
+        },
       }),
       transformResponse: (response: { data: number }) => response.data,
     }),
