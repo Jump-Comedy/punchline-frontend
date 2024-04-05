@@ -92,7 +92,7 @@ export default function Page({ params }: any) {
                         setAdSetId(adSet.id);
                       }}
                     >
-                      {adSet.id}
+                      {adSet.name} ({adSet.id})
                     </button>
                   </li>
                 ))}
