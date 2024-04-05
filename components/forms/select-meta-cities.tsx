@@ -2,10 +2,12 @@ import { useLazySearchMetaCitiesQuery } from "../../store/adsSlice";
 import { AsyncMultiSelect } from "./async-multi-select";
 import React from "react";
 import {MetaCity} from "@models/ad-campaigns";
+import {getOptionLabel} from "react-select/dist/declarations/src/builtins";
 
 type SelectMetaCitiesProps = {
   adPlatformAccountId: string;
   onChange: (val: any) => void;
+  getOptionLabel?: (option: MetaCity) => string;
   value?: any;
   label?: string;
 };
@@ -14,6 +16,7 @@ export default function SelectMetaCities({
   value,
   onChange,
   adPlatformAccountId,
+  getOptionLabel
 }: SelectMetaCitiesProps) {
   const [searchMetaCities] = useLazySearchMetaCitiesQuery();
 
@@ -25,8 +28,8 @@ export default function SelectMetaCities({
   }
   return (
       <AsyncMultiSelect
-        getOptionLabel={(city: MetaCity) =>
-          `${city.name}, ${city.region}, ${city.country_code}`
+        getOptionLabel={getOptionLabel ? getOptionLabel : (city: MetaCity) =>
+          `${city.name}, ${city.region}`
         }
         getOptionValue={(city: MetaCity) => city.key}
         onChange={onChange}

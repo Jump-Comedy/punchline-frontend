@@ -1,7 +1,7 @@
 import {useLazySearchMetaCountriesQuery} from "@store/adsSlice";
 import {AsyncMultiSelect} from "./async-multi-select";
 import React from "react";
-import {MetaCountry} from "@models/ad-campaigns";
+import {MetaCity, MetaCountry} from "@models/ad-campaigns";
 
 type SelectMetaCountriesProps = {
   adPlatformAccountId: string;
