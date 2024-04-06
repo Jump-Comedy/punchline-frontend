@@ -1,23 +1,25 @@
 "use client";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import Link from "next/link";
+import { EventTabs } from "@components/event-tabs";
 import * as React from "react";
 import { useState } from "react";
 import {
   useDeleteContentBlockMutation,
   useGetContentBlocksForProductQuery,
   useGetProductQuery,
-} from "../../../../../../store/apiSlice";
-import TableActionHeader from "../../../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../../components/tables/table-column";
-import EmptyListState from "../../../../../../components/empty-list-state";
-import AddContentBlock from "../../../../../../components/add-content-block";
-import { formatDate } from "../../../../../../utils/date";
-import EditContentBlock from "../../../../../../components/edit-content-block";
-import TableLink from "../../../../../../components/tables/table-link";
-import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
-import { PageNameNew } from "../../../../../../components/page-name-new";
+} from "@store/apiSlice";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import EmptyListState from "@components/empty-list-state";
+import AddContentBlock from "@components/add-content-block";
+import { formatDate } from "@utils/date";
+import EditContentBlock from "@components/edit-content-block";
+import TableLink from "@components/tables/table-link";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { PageNameNew } from "@components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: contentBlocks, refetch: contentBlocksRefetch } =
@@ -33,14 +35,14 @@ export default function Page({ params }: any) {
   if (!contentBlocks || !product) return <div>Loading...</div>;
   return (
     <div>
-      <div className="text-sm breadcrumbs mb-2">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>View Cards</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Content Cards for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Cards"}>
         <EventTabs activeId={"content-blocks"} product={product} />
       </PageNameNew>

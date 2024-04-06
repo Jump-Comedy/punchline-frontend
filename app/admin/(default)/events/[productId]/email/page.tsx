@@ -6,18 +6,20 @@ import {
   useLazyGetCustomerCountByVariantIdQuery,
   useSendEmailByProductMutation,
   useSendEmailByProductVariantMutation,
-} from "../../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { Form, Formik } from "formik";
-import { SelectInput } from "../../../../../../components/forms/select-input";
-import { ProductVariant } from "../../../../../../models/models";
-import { TextInput } from "../../../../../../components/forms/text-input";
-import Link from "next/link";
-import { getVariantDisplayTitle } from "../../../../../../components/variant-info";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import { PageNameNew } from "../../../../../../components/page-name-new";
-import useProduct from "../../../../../../hooks/product";
+import { SelectInput } from "@components/forms/select-input";
+import { ProductVariant } from "@models/models";
+import { TextInput } from "@components/forms/text-input";
+import { getVariantDisplayTitle } from "@components/variant-info";
+import { EventTabs } from "@components/event-tabs";
+import { PageNameNew } from "@components/page-name-new";
+import useProduct from "@hooks/product";
 import { FaCheckCircle } from "react-icons/fa";
-import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 type SendEmailValues = {
   productId: string;
@@ -60,14 +62,14 @@ export default function Page({ params }: any) {
   if (!product) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Send Email</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Send Email for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Send Email"}>
         <EventTabs activeId={"email"} product={product} />
       </PageNameNew>

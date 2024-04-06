@@ -13,6 +13,9 @@ import { getVariantDisplayTitle } from "../../../../../../components/variant-inf
 import { SelectInput } from "../../../../../../components/forms/select-input";
 import { PageNameNew } from "../../../../../../components/page-name-new";
 import { EventTabs } from "../../../../../../components/event-tabs";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
@@ -26,14 +29,14 @@ export default function Page({ params }: any) {
   if (!product) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Mass Refund</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Mass Refund for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={`Mass Refund for ${product.title}`}>
         <EventTabs activeId={"mass-refund"} product={product} />
       </PageNameNew>

@@ -8,6 +8,9 @@ import { EventTabs } from "../../../../../../components/event-tabs";
 import * as React from "react";
 import ReviewList from "../../../../../../components/review-list";
 import { PageNameNew } from "../../../../../../components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: reviews } = useGetReviewsQuery(params.productId);
@@ -16,14 +19,14 @@ export default function Page({ params }: any) {
   if (!product) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          {product && <li>Reviews for {product.title}</li>}
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Reviews for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Reviews"}>
         <EventTabs activeId={"reviews"} product={product} />
       </PageNameNew>

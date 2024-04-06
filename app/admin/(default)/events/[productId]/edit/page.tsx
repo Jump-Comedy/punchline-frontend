@@ -1,30 +1,26 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import {
-  useGetProductQuery,
-  useUpdateEventMutation,
-} from "../../../../../../store/apiSlice";
-import { useAppDispatch } from "../../../../../../store/store";
-import { addError, addSuccess } from "../../../../../../store/messages-slice";
-import { useMedusa } from "../../../../../../hooks/medusa";
+import { useGetProductQuery, useUpdateEventMutation } from "@store/apiSlice";
+import { useAppDispatch } from "@store/store";
+import { addError, addSuccess } from "@store/messages-slice";
+import { useMedusa } from "@hooks/medusa";
 import {
   EventFormFields,
   EventValues,
   multiplyAmountsBy100AndConvertNumbers,
-} from "../../../../../../components/forms/event-form-fields";
-import {
-  Product,
-  ReminderNotificationStrategy,
-} from "../../../../../../models/models";
-import { scrollToTop } from "../../../../../../utils/scroll-to-top";
-import Link from "next/link";
-import { formatDate } from "../../../../../../utils/date";
+} from "@components/forms/event-form-fields";
+import { Product, ReminderNotificationStrategy } from "@models/models";
+import { scrollToTop } from "@utils/scroll-to-top";
+import { formatDate } from "@utils/date";
 import dayjs from "dayjs";
-import { validateImage } from "../../../../../../utils/validate-image";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import { PageNameNew } from "../../../../../../components/page-name-new";
-import { isUtcShowtimeInFuture } from "../../../../../../components/variant-info";
+import { validateImage } from "@utils/validate-image";
+import { EventTabs } from "@components/event-tabs";
+import { PageNameNew } from "@components/page-name-new";
+import { isUtcShowtimeInFuture } from "@components/variant-info";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const [updateEvent] = useUpdateEventMutation();
@@ -138,15 +134,11 @@ export default function Page({ params }: any) {
 
   if (!initialValues || !product) return <>Loading...</>;
   return (
-    <div>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Edit {initialValues.title}</li>
-        </ul>
-      </div>
+    <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLastItem text={`Editing ${initialValues.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
@@ -155,6 +147,6 @@ export default function Page({ params }: any) {
         submitButtonText={"Update Event"}
         initialValues={initialValues}
       />
-    </div>
+    </>
   );
 }

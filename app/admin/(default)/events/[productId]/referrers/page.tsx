@@ -9,6 +9,9 @@ import { GoogleAnalyticsTable } from "../../../../../../components/google-analyt
 import Link from "next/link";
 import { EventTabs } from "../../../../../../components/event-tabs";
 import { PageNameNew } from "../../../../../../components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const [getProductReferrers] = useLazyGetProductReferrersQuery();
@@ -25,14 +28,14 @@ export default function Page({ params }: any) {
   if (!data || !product) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Traffic Sources</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Traffic Sources for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Traffic Sources"}>
         <EventTabs activeId={"analytics"} product={product} />
       </PageNameNew>

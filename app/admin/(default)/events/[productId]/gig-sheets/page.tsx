@@ -24,6 +24,9 @@ import { CheckboxInput } from "../../../../../../components/forms/checkbox-input
 import { EventTabs } from "../../../../../../components/event-tabs";
 import { Template } from "../../../../../../models/models";
 import AutoResizableIframe from "../../../../../../components/auto-resizable-iframe";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
@@ -85,14 +88,14 @@ export default function Page({ params }: any) {
   return (
     <div>
       <EventTabs activeId={"gig-sheets"} product={product} />
-      <div className="text-sm breadcrumbs mb-2">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Generate Gig Sheet for {product?.title}</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Create Gig Sheets for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageName title={"Generate Gig Sheet"} />
       {templateIds.length > 1 && (
         <div className={"flex gap-x-4"}>

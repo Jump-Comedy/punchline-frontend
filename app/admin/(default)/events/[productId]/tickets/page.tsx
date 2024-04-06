@@ -22,6 +22,9 @@ import { group } from "group-items";
 import { toastOptions } from "../../../../../../utils/toast-options";
 import { toast, ToastContainer } from "react-toastify";
 import GroupTicketsByOrder from "../../../../../../components/group-tickets-by-order";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -84,14 +87,14 @@ export default function Page({ params }: any) {
   return (
     <>
       <ToastContainer />
-      <div className="text-sm breadcrumbs mb-2">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>View Tickets for {product.title}</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Tickets for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Event Tickets"}>
         <EventTabs activeId={"tickets"} product={product} />
       </PageNameNew>

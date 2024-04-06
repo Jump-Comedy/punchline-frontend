@@ -18,6 +18,9 @@ import { EventTabs } from "../../../../../../components/event-tabs";
 import { PageNameNew } from "../../../../../../components/page-name-new";
 import DownloadTickets from "../../../../../../components/download-tickets";
 import ResendTickets from "../../../../../../components/resend-tickets";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 const itemsInfo = (order: Order) => {
   const result = order.items.map((i) => (
@@ -45,14 +48,14 @@ export default function Page({ params }: any) {
   if (!product) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Event Orders</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Orders for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Event Orders"}>
         <EventTabs activeId={"orders"} product={product} />
       </PageNameNew>

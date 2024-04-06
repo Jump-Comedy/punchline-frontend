@@ -12,6 +12,9 @@ import SalesSummary from "../../../../../../components/sales-summary";
 import { toast, ToastContainer } from "react-toastify";
 import { toastOptions } from "../../../../../../utils/toast-options";
 import { PageNameNew } from "../../../../../../components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const product = useProduct(params.productId);
@@ -32,14 +35,14 @@ export default function Page({ params }: any) {
   if (!product || !items) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Sales Summary</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Sales Summary for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Sales Summary"}>
         <EventTabs activeId={"sales-summary"} product={product} />
       </PageNameNew>

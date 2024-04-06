@@ -1,19 +1,21 @@
 "use client";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import Link from "next/link";
+import { EventTabs } from "@components/event-tabs";
 import * as React from "react";
 import { useState } from "react";
-import { useGetProductQuery } from "../../../../../../store/apiSlice";
-import BarChart from "../../../../../../components/charts/bar-chart";
-import ReportSelectionOptions from "../../../../../../components/report-selection-options";
+import { useGetProductQuery } from "@store/apiSlice";
+import BarChart from "@components/charts/bar-chart";
+import ReportSelectionOptions from "@components/report-selection-options";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import {
   useGetOrderCountMutation,
   useGetRevenueAnalyticsMutation,
   useGetTicketsSoldCountMutation,
-} from "../../../../../../store/reportingSlice";
-import { PageNameNew } from "../../../../../../components/page-name-new";
+} from "@store/reportingSlice";
+import { PageNameNew } from "@components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
@@ -28,14 +30,14 @@ export default function Page({ params }: any) {
   if (!product || !account) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs mb-2">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>View Charts</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Charts for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={`Sales & Order Charts: ${product.title}`}>
         <EventTabs activeId={"charts"} product={product} />
       </PageNameNew>

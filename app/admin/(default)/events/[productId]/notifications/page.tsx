@@ -17,6 +17,9 @@ import AddProductNotification from "../../../../../../components/add-product-not
 import TableActionHeader from "../../../../../../components/tables/table-action-header";
 import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
 import { PageNameNew } from "../../../../../../components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: items, refetch } =
@@ -36,14 +39,14 @@ export default function Page({ params }: any) {
   if (!items || !product) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Notifications</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Notifications for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Notifications"}>
         <EventTabs activeId={"notifications"} product={product} />
       </PageNameNew>

@@ -1,26 +1,27 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { isProduct } from "../../../../../../guards/isProduct";
+import { isProduct } from "@guards/isProduct";
 import {
   useGetDraftOrderInvitesQuery,
   useLazyGetProductQuery,
-} from "../../../../../../store/apiSlice";
-import { DraftOrderInvite, Product } from "../../../../../../models/models";
+} from "@store/apiSlice";
+import { DraftOrderInvite, Product } from "@models/models";
 import { Form, Formik } from "formik";
-import { TextInput } from "../../../../../../components/forms/text-input";
-import { PageName } from "../../../../../../components/page-name";
+import { TextInput } from "@components/forms/text-input";
 import { ToastContainer } from "react-toastify";
-import TableActionHeader from "../../../../../../components/tables/table-action-header";
-import AddDraftOrderInvite from "../../../../../../components/add-draft-order-invite";
-import TableWrapper from "../../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../../components/tables/table-column";
-import { getVariantShowtimeOnly } from "../../../../../../components/variant-info";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import Link from "next/link";
-import EmptyListState from "../../../../../../components/empty-list-state";
-import EditDraftOrderInvite from "../../../../../../components/edit-draft-order-invite";
-import { PageNameNew } from "../../../../../../components/page-name-new";
+import TableActionHeader from "@components/tables/table-action-header";
+import AddDraftOrderInvite from "@components/add-draft-order-invite";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import { getVariantShowtimeOnly } from "@components/variant-info";
+import { EventTabs } from "@components/event-tabs";
+import EmptyListState from "@components/empty-list-state";
+import EditDraftOrderInvite from "@components/edit-draft-order-invite";
+import { PageNameNew } from "@components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -61,14 +62,14 @@ export default function Page({ params }: any) {
   return (
     <div>
       <ToastContainer />
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Comp Tickets</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Comp Tickets for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={`Comp Tickets for ${product.title}`}>
         <EventTabs activeId={"draft-orders"} product={product} />
       </PageNameNew>

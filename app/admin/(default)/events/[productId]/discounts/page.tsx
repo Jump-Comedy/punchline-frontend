@@ -2,11 +2,14 @@
 import * as React from "react";
 import Link from "next/link";
 import { ToastContainer } from "react-toastify";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import { PageNameNew } from "../../../../../../components/page-name-new";
-import useProduct from "../../../../../../hooks/product";
-import Discounts from "../../../../../../components/discounts";
-import useProductDiscounts from "../../../../../../hooks/product-discounts";
+import { EventTabs } from "@components/event-tabs";
+import { PageNameNew } from "@components/page-name-new";
+import useProduct from "@hooks/product";
+import Discounts from "@components/discounts";
+import useProductDiscounts from "@hooks/product-discounts";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const product = useProduct(params.productId);
@@ -16,14 +19,18 @@ export default function Page({ params }: any) {
   return (
     <>
       <ToastContainer />
-      <div className="text-sm breadcrumbs mb-2">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Promo Codes for {product?.title}</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Promo Codes for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Promo Codes"}>
         <EventTabs activeId={"discounts"} product={product} />
       </PageNameNew>
