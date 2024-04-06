@@ -1,7 +1,7 @@
-import {useLazySearchMetaInterestsQuery} from "@store/adsSlice";
-import {AsyncMultiSelect} from "./async-multi-select";
+import { useLazySearchMetaInterestsQuery } from "@store/adsSlice";
+import { AsyncMultiSelect } from "./async-multi-select";
 import React from "react";
-import {MetaInterest} from "@models/ad-campaigns";
+import { MetaInterest } from "@models/ad-campaigns";
 
 type SelectMetaInterestsProps = {
   adPlatformAccountId: string;
@@ -24,13 +24,13 @@ export default function SelectMetaInterests({
     }).unwrap();
   }
   return (
-      <AsyncMultiSelect
-        getOptionLabel={(interest: MetaInterest) => interest.name}
-        getOptionValue={(interest: MetaInterest) => interest.id}
-        onChange={onChange}
-        value={value}
-        getValues={search}
-        label={"Interests"}
-      />
+    <AsyncMultiSelect
+      getOptionLabel={(interest: MetaInterest) => interest.name}
+      getOptionValue={(interest: MetaInterest) => interest.id}
+      onChange={onChange}
+      value={value}
+      getValues={search}
+      label={label === undefined ? "Interests" : label}
+    />
   );
 }

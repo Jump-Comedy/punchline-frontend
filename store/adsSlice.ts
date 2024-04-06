@@ -7,7 +7,7 @@ import {
   AdPlatformCampaign,
   ReferenceData,
 } from "../models/models";
-import {MetaCity, MetaCountry, MetaInterest} from "@models/ad-campaigns";
+import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -36,14 +36,18 @@ export const adsSlice = createApi({
     }),
     getMetaAdSet: builder.query<
       any,
-      { ad_platform_account_id?: string; meta_ad_set_id: string, ad_platform_campaign_id?: string }
+      {
+        ad_platform_account_id?: string;
+        meta_ad_set_id: string;
+        ad_platform_campaign_id?: string;
+      }
     >({
       query: (payload) => ({
         url: `/api/meta/ad-sets/${payload.meta_ad_set_id}`,
         params: {
           ad_platform_account_id: payload.ad_platform_account_id,
-          ad_platform_campaign_id: payload.ad_platform_campaign_id
-        }
+          ad_platform_campaign_id: payload.ad_platform_campaign_id,
+        },
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
@@ -129,11 +133,11 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: MetaCity[] }) => response.data,
     }),
     searchMetaCountries: builder.query<
-        MetaCountry[],
-        { ad_platform_account_id: string; search_string: string }
+      MetaCountry[],
+      { ad_platform_account_id: string; search_string: string }
     >({
       query: (payload) =>
-          `/api/meta/search/countries?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
+        `/api/meta/search/countries?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
       transformResponse: (response: { data: MetaCountry[] }) => response.data,
     }),
     searchMetaInterests: builder.query<
@@ -215,8 +219,8 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: any }) => response.data,
     }),
     deleteMetaCampaign: builder.mutation<
-        any,
-        { ad_platform_account_id: string; meta_campaign_id: string }
+      any,
+      { ad_platform_account_id: string; meta_campaign_id: string }
     >({
       query: (payload) => ({
         url: `/api/meta/campaigns/${payload.meta_campaign_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
@@ -234,11 +238,27 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
+    updateMetaAdSet: builder.mutation<
+      any,
+      {
+        field: string;
+        meta_ad_set_id: string;
+        ad_platform_account_id: string;
+        value: any;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/ad-sets/${payload.meta_ad_set_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+        body: { field: payload.field, value: payload.value },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateMetaAdSetMutation,
   useDeleteMetaCampaignMutation,
   useGetMetaCampaignQuery,
   useGetMetaAdSetQuery,

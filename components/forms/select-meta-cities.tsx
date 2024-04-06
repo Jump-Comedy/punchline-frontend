@@ -1,8 +1,8 @@
 import { useLazySearchMetaCitiesQuery } from "../../store/adsSlice";
 import { AsyncMultiSelect } from "./async-multi-select";
 import React from "react";
-import {MetaCity} from "@models/ad-campaigns";
-import {getOptionLabel} from "react-select/dist/declarations/src/builtins";
+import { MetaCity } from "@models/ad-campaigns";
+import { getOptionLabel } from "react-select/dist/declarations/src/builtins";
 
 type SelectMetaCitiesProps = {
   adPlatformAccountId: string;
@@ -16,7 +16,7 @@ export default function SelectMetaCities({
   value,
   onChange,
   adPlatformAccountId,
-  getOptionLabel
+  getOptionLabel,
 }: SelectMetaCitiesProps) {
   const [searchMetaCities] = useLazySearchMetaCitiesQuery();
 
@@ -27,15 +27,17 @@ export default function SelectMetaCities({
     }).unwrap();
   }
   return (
-      <AsyncMultiSelect
-        getOptionLabel={getOptionLabel ? getOptionLabel : (city: MetaCity) =>
-          `${city.name}, ${city.region}`
-        }
-        getOptionValue={(city: MetaCity) => city.key}
-        onChange={onChange}
-        value={value}
-        getValues={search}
-        label={"Cities"}
-      />
+    <AsyncMultiSelect
+      getOptionLabel={
+        getOptionLabel
+          ? getOptionLabel
+          : (city: MetaCity) => `${city.name}, ${city.region}`
+      }
+      getOptionValue={(city: MetaCity) => city.key}
+      onChange={onChange}
+      value={value}
+      getValues={search}
+      label={label === undefined ? "Cities" : label}
+    />
   );
 }
