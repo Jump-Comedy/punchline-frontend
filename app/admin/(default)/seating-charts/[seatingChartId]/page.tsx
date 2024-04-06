@@ -16,15 +16,18 @@ import { ToastContainer } from "react-toastify";
 import {
   useLazyGetSeatingChartQuery,
   useUpdateSeatingChartMutation,
-} from "../../../../../store/apiSlice";
-import { SeatingChartContainer } from "../../../../seating-map/seating-chart-container";
-import { SeatingChart } from "../../../../../models/models";
-import { SelectInput } from "../../../../../components/forms/select-input";
+} from "@store/apiSlice";
+import { SeatingChartContainer } from "@app/seating-map/seating-chart-container";
+import { SeatingChart } from "@models/models";
+import { SelectInput } from "@components/forms/select-input";
 import Image from "next/image";
-import { SeatNumberGenerator } from "../../../../seating-map/seat-number-generator";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
-import { Seat } from "../../../../seating-map/seat";
-import { RadioInput } from "../../../../../components/forms/radio-input";
+import { SeatNumberGenerator } from "@app/seating-map/seat-number-generator";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { Seat } from "@app/seating-map/seat";
+import { RadioInput } from "@components/forms/radio-input";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const [openAddSection, setOpenAddSection] = useState(false);
@@ -96,14 +99,13 @@ export default function Page({ params }: any) {
   return (
     <>
       <ToastContainer />
-      <div className="text-sm breadcrumbs mb-2">
-        <ul>
-          <li>
-            <Link href={"/admin/seating-charts"}>Manage Seating Charts</Link>
-          </li>
-          <li>Edit {seatingChart.name}</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          text={"Seating Charts"}
+          href={"/admin/seating-charts"}
+        />
+        <BreadcrumbsLastItem text={`Edit ${seatingChart.name}`} />
+      </BreadcrumbsWrapper>
       <PageName title={`Edit ${seatingChart.name}`} />
       <div
         className={"flex flex-col gap-2 w-full max-w-full h-full max-h-full"}
