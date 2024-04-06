@@ -36,10 +36,15 @@ export const adsSlice = createApi({
     }),
     getMetaAdSet: builder.query<
       any,
-      { ad_platform_account_id: string; meta_ad_set_id: string }
+      { ad_platform_account_id?: string; meta_ad_set_id: string, ad_platform_campaign_id?: string }
     >({
-      query: (payload) =>
-        `/api/meta/ad-sets/${payload.meta_ad_set_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+      query: (payload) => ({
+        url: `/api/meta/ad-sets/${payload.meta_ad_set_id}`,
+        params: {
+          ad_platform_account_id: payload.ad_platform_account_id,
+          ad_platform_campaign_id: payload.ad_platform_campaign_id
+        }
+      }),
       transformResponse: (response: { data: any }) => response.data,
     }),
     getMetaBudgetTypes: builder.query<ReferenceData[], void>({

@@ -880,7 +880,7 @@ export type AdCampaign = {
 };
 
 export type AdPlatformCampaign = {
-  id: number;
+  id: string;
   ad_platform_account: AdPlatformAccount;
 };
 

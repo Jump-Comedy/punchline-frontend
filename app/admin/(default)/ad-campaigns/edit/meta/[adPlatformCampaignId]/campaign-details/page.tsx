@@ -1,6 +1,6 @@
 "use client";
 import { PageNameNew } from "@components/page-name-new";
-import MetaTabs from "@components/ad-campaigns/meta-tabs";
+import MetaCampaignTabs from "@components/ad-campaigns/meta-campaign-tabs";
 import useMetaCampaign from "@hooks/meta-campaign";
 import LabelAndValue from "@components/label-and-value";
 import React from "react";
@@ -9,6 +9,9 @@ import {fromUtcString} from "@store/meta-create-ad-set-slice";
 import {useDeleteMetaCampaignMutation, useGetAdPlatformCampaignQuery} from "@store/adsSlice";
 import {useToastErrorHandler} from "@hooks/toast-error-handler";
 import {useRouter} from "next/navigation";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
@@ -24,7 +27,12 @@ export default function Page({ params }: any) {
   if (!meta_campaign || !adPlatformCampaign) return <div>Loading...</div>
   return (
     <>
-      <MetaTabs
+        <BreadcrumbsWrapper>
+            <BreadcrumbsLink text={"Campaigns"} href={"/admin/ad-campaigns"}/>
+            <BreadcrumbsLastItem text={`${meta_campaign.name} Details`}/>
+        </BreadcrumbsWrapper>
+
+        <MetaCampaignTabs
         activeId={"campaign-details"}
         adPlatformCampaignId={Number(params.adPlatformCampaignId)}
       />

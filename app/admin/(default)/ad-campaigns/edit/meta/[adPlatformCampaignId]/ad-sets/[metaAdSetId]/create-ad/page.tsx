@@ -1,24 +1,29 @@
 "use client";
-import TableActionHeader from "@components/tables/table-action-header";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import SmallThumbnail from "@components/small-thumbnail";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
-import React, { useEffect, useState } from "react";
+import {useToastErrorHandler} from "@hooks/toast-error-handler";
+import React, {useEffect, useState} from "react";
 import {
   useCreateMetaAdMutation,
   useDeleteAdCreativeMutation,
   useGetAdPlatformCampaignQuery,
   useLazyGetMetaAdCreativesQuery,
 } from "@store/adsSlice";
-import { MetaAdCreativePreview } from "@components/ad-campaigns/meta-ad-creative-preview";
+import {MetaAdCreativePreview} from "@components/ad-campaigns/meta-ad-creative-preview";
 import AdsImageUploader from "@components/media/ad-image-uploader";
-import { PageNameNew } from "@components/page-name-new";
-import MetaTabs from "@components/ad-campaigns/meta-tabs";
-import MetaAdSetMini from "@components/ad-campaigns/meta-ad-set-mini";
-import { ToastContainer } from "react-toastify";
-import { useRouter } from "next/navigation";
+import {PageNameNew} from "@components/page-name-new";
+import {ToastContainer} from "react-toastify";
+import {useRouter} from "next/navigation";
+import MetaAdSetTabs from "@components/ad-campaigns/meta-ad-set-tabs";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useCampaign from "@hooks/get-campaign";
+import useMetaCampaign from "@hooks/meta-campaign";
+import useMetaAdSet from "@hooks/meta-ad-set";
+import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
 
 export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
@@ -32,6 +37,8 @@ export default function Page({ params }: any) {
   const [render, setRender] = useState(0);
   const [adCreatives, setAdCreatives] = useState<any>();
   const router = useRouter();
+  const {meta_campaign} = useMetaCampaign(params.adPlatformCampaignId)
+  const {meta_ad_set} = useMetaAdSetByCampaign(params.adPlatformCampaignId, params.metaAdSetId)
 
   useEffect(() => {
     if (!adPlatformCampaign) return;
@@ -63,32 +70,22 @@ export default function Page({ params }: any) {
     "Deleted successfully",
   );
 
-  if (!adPlatformCampaign || !adCreatives) return <div>Loading...</div>;
+  if (!adPlatformCampaign || !adCreatives || !meta_campaign || !meta_ad_set) return <div>Loading...</div>;
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink text={"Campaigns"} href={"/admin/ad-campaigns"}/>
+        <BreadcrumbsLink text={`${meta_campaign.name} Ad Sets`} href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/ad-sets`}/>
+        <BreadcrumbsLastItem text={`Create Ad in ${meta_ad_set.name}`}/>
+      </BreadcrumbsWrapper>
       <ToastContainer />
-      <MetaTabs
-        activeId={"ad-creative"}
-        metaAdSetId={params.metaAdSetId}
-        adPlatformCampaignId={params.adPlatformCampaignId}
-      />
+        <MetaAdSetTabs activeId={"create-ad"} metaAdSetId={params.metaAdSetId}
+                       adPlatformCampaignId={adPlatformCampaign.id}/>
 
-      <PageNameNew title={"Create Ad"} />
+      <PageNameNew title={"Create Ad"}>
+        <button type={"button"} className={"btn btn-primary"}  onClick={() => setShowImageUploader(true)}>Create Ad Creative</button>
 
-      <p className={"mb-2"}>
-        <MetaAdSetMini
-          metaAdSetId={params.metaAdSetId}
-          adPlatformAccountId={
-            adPlatformCampaign.ad_platform_account.id as unknown as string
-          }
-        />
-      </p>
-      <TableActionHeader
-        title={"Ad Creatives"}
-        onClick={() => setShowImageUploader(true)}
-        linkText={"Add New Add Creative"}
-        description={"Ads can be created from selecting an Ad Creative"}
-      />
+      </PageNameNew>
       <TableWrapper>
         <thead className="bg-gray-50">
           <tr>
