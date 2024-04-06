@@ -87,15 +87,15 @@ export default function Page({ params }: any) {
             </tr>
             <tr>
               <th>Start Time</th>
-              <td>{meta_campaign.id}</td>
-            </tr>
-            <tr>
-              <th>ID</th>
               <td>
                 {dayjs(fromUtcString(meta_campaign.start_time)).format(
                   "MMM DD, YYYY h:mm A",
                 )}
               </td>
+            </tr>
+            <tr>
+              <th>Campaign ID</th>
+              <td>{meta_campaign.id}</td>
             </tr>
             <tr>
               <th>Delete</th>
