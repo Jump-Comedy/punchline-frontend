@@ -12,7 +12,7 @@ export function EditableField({
   initialValues: any;
   saveMessage: string;
   onSave: (value: any) => Promise<void>;
-  display: string;
+  display: string | React.ReactNode;
   children: any;
 }) {
   const [editing, setEditing] = useState(false);

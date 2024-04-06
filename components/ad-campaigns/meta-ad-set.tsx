@@ -1,13 +1,14 @@
 import React from "react";
 import useMetaAdSet from "@hooks/meta-ad-set";
 import dayjs from "dayjs";
-import { fromUtcString } from "@store/meta-create-ad-set-slice";
+import { fromUtcString, toUtcString } from "@store/meta-create-ad-set-slice";
 import { TextInput } from "@components/forms/text-input";
 import SelectMetaInterests from "@components/forms/select-meta-interests";
 import { MetaCity, MetaInterest } from "@models/ad-campaigns";
 import { EditableField } from "@components/forms/editable-field";
 import SelectMetaCities from "@components/forms/select-meta-cities";
 import { useUpdateMetaAdSetMutation } from "@store/adsSlice";
+import SelectMetaTimes from "@components/forms/select-meta-times";
 
 function hasCities(metaAdSet: any) {
   return metaAdSet.targeting.geo_locations?.cities?.length > 0;
@@ -79,18 +80,47 @@ export default function MetaAdSet({
           <tr>
             <th>Start/End Times</th>
             <td>
-              {dayjs(fromUtcString(meta_ad_set.start_time)).format(
-                "MMM DD, YYYY h:mm A",
-              )}
+              <EditableField
+                initialValues={{
+                  start_time: fromUtcString(meta_ad_set.start_time),
+                  end_time: fromUtcString(meta_ad_set.end_time),
+                }}
+                saveMessage={"Saved dates"}
+                display={
+                  <div>
+                    {dayjs(fromUtcString(meta_ad_set.start_time)).format(
+                      "MMM DD, YYYY h:mm A",
+                    )}
 
-              {hasEndTime(meta_ad_set) && (
-                <>
-                  -{" "}
-                  {dayjs(fromUtcString(meta_ad_set.end_time)).format(
-                    "MMM DD, YYYY h:mm A",
-                  )}
-                </>
-              )}
+                    {hasEndTime(meta_ad_set) && (
+                      <>
+                        -{" "}
+                        {dayjs(fromUtcString(meta_ad_set.end_time)).format(
+                          "MMM DD, YYYY h:mm A",
+                        )}
+                      </>
+                    )}
+                  </div>
+                }
+                onSave={async (values: any) => {
+                  await updateMetaAdSet({
+                    field: "start_end_times",
+                    value: {
+                      start_time: toUtcString(values.start_time),
+                      end_time: toUtcString(values.end_time),
+                    },
+                    meta_ad_set_id: meta_ad_set.id,
+                    ad_platform_account_id: adPlatformAccountId,
+                  }).unwrap();
+                  refetchMetaAdSet();
+                }}
+              >
+                {(props: any) => (
+                  <div>
+                    <SelectMetaTimes props={props} />
+                  </div>
+                )}
+              </EditableField>
             </td>
           </tr>
           <tr>
