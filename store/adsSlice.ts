@@ -209,6 +209,16 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
+    deleteMetaCampaign: builder.mutation<
+        any,
+        { ad_platform_account_id: string; meta_campaign_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.meta_campaign_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "DELETE",
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
     deleteMetaAd: builder.mutation<
       any,
       { ad_platform_account_id: string; meta_ad_id: string }
@@ -224,6 +234,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteMetaCampaignMutation,
   useGetMetaCampaignQuery,
   useGetMetaAdSetQuery,
   useCreateMetaAdSetMutation,

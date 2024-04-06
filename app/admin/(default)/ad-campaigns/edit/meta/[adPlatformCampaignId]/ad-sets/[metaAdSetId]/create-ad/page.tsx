@@ -76,17 +76,12 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Create Ad"} />
 
       <p className={"mb-2"}>
-        You&quot;re creating an ad for this campaign under Ad Set{" "}
         <MetaAdSetMini
           metaAdSetId={params.metaAdSetId}
           adPlatformAccountId={
             adPlatformCampaign.ad_platform_account.id as unknown as string
           }
         />
-        Ads are created by creating Ad Creatives (e.g., images, videos) and then
-        clicking the <span className={"font-semibold"}>Use to Create Ad</span>{" "}
-        button next to the creative. Once created, the ads show up under{" "}
-        <span className={"font-semibold"}>Ad Sets & Ads</span> tab.
       </p>
       <TableActionHeader
         title={"Ad Creatives"}
