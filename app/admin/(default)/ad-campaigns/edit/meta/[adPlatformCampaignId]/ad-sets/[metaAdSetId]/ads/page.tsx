@@ -9,6 +9,7 @@ import {
   useDeleteMetaAdMutation,
   useGetAdPlatformCampaignQuery,
   useLazyGetMetaAdsInAdSetsQuery,
+  useUpdateMetaAdMutation,
 } from "@store/adsSlice";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { PageNameNew } from "@components/page-name-new";
@@ -34,6 +35,21 @@ export default function Page({ params }: any) {
     params.metaAdSetId,
   );
   const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
+  const [updateAd] = useUpdateMetaAdMutation();
+
+  const toggleStatus = useToastErrorHandler(
+    async (metaAdId: string, status: string) => {
+      if (!adPlatformCampaign) return;
+      await updateAd({
+        ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
+        meta_ad_id: metaAdId,
+        field: "status",
+        value: status === "ACTIVE" ? "PAUSED" : "ACTIVE",
+      }).unwrap();
+      setRenderAds((r) => r + 1);
+    },
+    "Status updated",
+  );
 
   useEffect(() => {
     if (!adPlatformCampaign) return;
@@ -93,7 +109,16 @@ export default function Page({ params }: any) {
             {ads.data.map((ad: any) => (
               <tr key={ad.id}>
                 <TableColumn>{ad.name}</TableColumn>
-                <TableColumn>{ad.status}</TableColumn>
+                <TableColumn>
+                  <input
+                    type="checkbox"
+                    onClick={() => {
+                      toggleStatus(ad.id, ad.status);
+                    }}
+                    className="toggle toggle-success"
+                    checked={ad.status === "ACTIVE"}
+                  />
+                </TableColumn>
                 <TableColumn>
                   <button
                     onClick={() => setPreviewAdId(ad.id)}
