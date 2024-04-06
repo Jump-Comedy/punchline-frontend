@@ -253,11 +253,27 @@ export const adsSlice = createApi({
         body: { field: payload.field, value: payload.value },
       }),
     }),
+    updateMetaCampaign: builder.mutation<
+      any,
+      {
+        field: string;
+        meta_campaign_id: string;
+        ad_platform_account_id: string;
+        value: any;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.meta_campaign_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+        body: { field: payload.field, value: payload.value },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateMetaCampaignMutation,
   useUpdateMetaAdSetMutation,
   useDeleteMetaCampaignMutation,
   useGetMetaCampaignQuery,
