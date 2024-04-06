@@ -38,6 +38,17 @@ export default function Page({ params }: any) {
     router.push("/admin/ad-campaigns");
   }, "Succesfully deleted");
 
+  const toggleStatus = useToastErrorHandler(async () => {
+    if (!adPlatformCampaign) return;
+
+    await updateMetaCampaign({
+      ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
+      meta_campaign_id: meta_campaign.id,
+      field: "status",
+      value: meta_campaign.status === "ACTIVE" ? "PAUSED" : "ACTIVE",
+    }).unwrap();
+    refetchMetaCampaign();
+  }, "Status updated");
   if (!meta_campaign || !adPlatformCampaign) return <div>Loading...</div>;
   return (
     <>
@@ -79,7 +90,16 @@ export default function Page({ params }: any) {
             </tr>
             <tr>
               <th>Status</th>
-              <td>{meta_campaign.status}</td>
+              <td>
+                <input
+                  type="checkbox"
+                  onClick={() => {
+                    toggleStatus();
+                  }}
+                  className="toggle toggle-success"
+                  checked={meta_campaign.status === "ACTIVE"}
+                />
+              </td>
             </tr>
             <tr>
               <th>Objective</th>

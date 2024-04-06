@@ -3,26 +3,24 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import SmallThumbnail from "@components/small-thumbnail";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
-import {useToastErrorHandler} from "@hooks/toast-error-handler";
-import React, {useEffect, useState} from "react";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import React, { useEffect, useState } from "react";
 import {
   useCreateMetaAdMutation,
   useDeleteAdCreativeMutation,
   useGetAdPlatformCampaignQuery,
   useLazyGetMetaAdCreativesQuery,
 } from "@store/adsSlice";
-import {MetaAdCreativePreview} from "@components/ad-campaigns/meta-ad-creative-preview";
+import { MetaAdCreativePreview } from "@components/ad-campaigns/meta-ad-creative-preview";
 import AdsImageUploader from "@components/media/ad-image-uploader";
-import {PageNameNew} from "@components/page-name-new";
-import {ToastContainer} from "react-toastify";
-import {useRouter} from "next/navigation";
+import { PageNameNew } from "@components/page-name-new";
+import { ToastContainer } from "react-toastify";
+import { useRouter } from "next/navigation";
 import MetaAdSetTabs from "@components/ad-campaigns/meta-ad-set-tabs";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import useCampaign from "@hooks/get-campaign";
 import useMetaCampaign from "@hooks/meta-campaign";
-import useMetaAdSet from "@hooks/meta-ad-set";
 import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
 
 export default function Page({ params }: any) {
@@ -37,8 +35,11 @@ export default function Page({ params }: any) {
   const [render, setRender] = useState(0);
   const [adCreatives, setAdCreatives] = useState<any>();
   const router = useRouter();
-  const {meta_campaign} = useMetaCampaign(params.adPlatformCampaignId)
-  const {meta_ad_set} = useMetaAdSetByCampaign(params.adPlatformCampaignId, params.metaAdSetId)
+  const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
+  const { meta_ad_set } = useMetaAdSetByCampaign(
+    params.adPlatformCampaignId,
+    params.metaAdSetId,
+  );
 
   useEffect(() => {
     if (!adPlatformCampaign) return;
@@ -54,7 +55,7 @@ export default function Page({ params }: any) {
       meta_ad_creative_id: meta_ad_creative_id,
     }).unwrap();
     router.push(
-      `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets?selectedAdSetId=${params.metaAdSetId}`,
+      `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets/${params.metaAdSetId}/ads`,
     );
   }, "Ad Created Successfully");
 
@@ -70,21 +71,33 @@ export default function Page({ params }: any) {
     "Deleted successfully",
   );
 
-  if (!adPlatformCampaign || !adCreatives || !meta_campaign || !meta_ad_set) return <div>Loading...</div>;
+  if (!adPlatformCampaign || !adCreatives || !meta_campaign || !meta_ad_set)
+    return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink text={"Campaigns"} href={"/admin/ad-campaigns"}/>
-        <BreadcrumbsLink text={`${meta_campaign.name} Ad Sets`} href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/ad-sets`}/>
-        <BreadcrumbsLastItem text={`Create Ad in ${meta_ad_set.name}`}/>
+        <BreadcrumbsLink text={"Campaigns"} href={"/admin/ad-campaigns"} />
+        <BreadcrumbsLink
+          text={`${meta_campaign.name} Ad Sets`}
+          href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/ad-sets`}
+        />
+        <BreadcrumbsLastItem text={`Create Ad in ${meta_ad_set.name}`} />
       </BreadcrumbsWrapper>
       <ToastContainer />
-        <MetaAdSetTabs activeId={"create-ad"} metaAdSetId={params.metaAdSetId}
-                       adPlatformCampaignId={adPlatformCampaign.id}/>
+      <MetaAdSetTabs
+        activeId={"create-ad"}
+        metaAdSetId={params.metaAdSetId}
+        adPlatformCampaignId={adPlatformCampaign.id}
+      />
 
-      <PageNameNew title={"Create Ad"}>
-        <button type={"button"} className={"btn btn-primary"}  onClick={() => setShowImageUploader(true)}>Create Ad Creative</button>
-
+      <PageNameNew title={"Ad Creatives for Ads"}>
+        <button
+          type={"button"}
+          className={"btn btn-primary"}
+          onClick={() => setShowImageUploader(true)}
+        >
+          Create Ad Creative
+        </button>
       </PageNameNew>
       <TableWrapper>
         <thead className="bg-gray-50">
