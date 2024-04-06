@@ -1,16 +1,16 @@
 "use client";
 import { CityName } from "./city-name";
 import { Cart } from "@medusajs/medusa";
-import { Product, ProductVariant } from "../models/models";
+import { Product, ProductVariant } from "@models/models";
 import { Venue } from "./venue";
 import { Participants } from "./participants";
 import { toast, ToastContainer } from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
 import React, { useCallback, useEffect, useState } from "react";
 import { addLineItemToCart, replaceCart } from "../store/cart-slice";
-import { toastOptions } from "../utils/toast-options";
-import { createAddToCartPayload, sendGaEvent } from "../utils/google-analytics";
-import { useAppDispatch } from "../store/store";
+import { toastOptions } from "@utils/toast-options";
+import { createAddToCartPayload, sendGaEvent } from "@utils/google-analytics";
+import { useAppDispatch } from "@store/store";
 import { useRouter } from "next/navigation";
 import ProductVariantOptions from "./product-variant-options";
 import ProductQuantitySelector from "./product-quantity-selector";
@@ -19,17 +19,18 @@ import {
   firstVariantCanBeAddedToCart,
   formatAvailableDate,
   isAvailableForSale,
-} from "../utils/event-display-helpers";
-import { isApiError } from "../guards/isApiError";
-import { toastWarning } from "../utils/display-errors";
+} from "@utils/event-display-helpers";
+import { isApiError } from "@guards/isApiError";
+import { toastWarning } from "@utils/display-errors";
 import ProductContentBlocks from "./product-content-blocks";
 import dayjs from "dayjs";
 import { Message } from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
-import { useCart } from "../hooks/cart";
+import { useCart } from "@hooks/cart";
 import { usePostHog } from "posthog-js/react";
 import { FaSpinner } from "react-icons/fa";
+import MoreFromCategoryLink from "@components/more-from-category-link";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -166,7 +167,8 @@ export default function ProductDetail({ product }: { product: Product }) {
               )}
               <ProductThumbnail product={product} />
               {!product.is_giftcard && (
-                <div className={"hidden md:block mt-4"}>
+                <div className={"md:block mt-4"}>
+                  <MoreFromCategoryLink categories={product.categories} />
                   <Venue venue={product.venueArrangement.venue} />
                 </div>
               )}

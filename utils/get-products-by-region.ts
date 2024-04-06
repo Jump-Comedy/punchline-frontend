@@ -4,7 +4,7 @@ import {
   ProductCategory,
   ProductsByRegion,
   Venue,
-} from "../models/models";
+} from "@models/models";
 import { Region } from "@medusajs/medusa";
 import { get } from "./fetch";
 import { productsTransformer } from "../transformers/getProducts";
@@ -12,6 +12,7 @@ import filterProductsByRegion from "../transformers/filter-products-by-region";
 
 export const additionalStoreProductsRelations: string[] = [];
 additionalStoreProductsRelations.push("options");
+additionalStoreProductsRelations.push("categories");
 additionalStoreProductsRelations.push("variants");
 additionalStoreProductsRelations.push("variants.options");
 additionalStoreProductsRelations.push("variants.prices");
