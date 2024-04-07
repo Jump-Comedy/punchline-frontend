@@ -6,6 +6,7 @@ import {
   useCreateMetaCampaignMutation,
   useGetMetaCampaignObjectivesQuery,
   useLazyGetMetaAdPixelsQuery,
+  useLazyGetMetaPagesQuery,
 } from "@store/adsSlice";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useRouter } from "next/navigation";
@@ -20,6 +21,7 @@ export default function CreateMetaCampaign({
   const router = useRouter();
   const { data: metaCampaignObjectives } = useGetMetaCampaignObjectivesQuery();
   const [getMetaAdPixels] = useLazyGetMetaAdPixelsQuery();
+  const [getMetaPages] = useLazyGetMetaPagesQuery();
   const [createAdCampaign] = useCreateMetaCampaignMutation();
   const onSubmit = useToastErrorHandler(async (values: Inputs) => {
     if (values.campaign_objective === "OUTCOME_SALES") {
@@ -29,6 +31,12 @@ export default function CreateMetaCampaign({
           "No Meta Pixels found for this account - please configure one in Meta first.",
         );
       }
+    }
+    const pages = await getMetaPages(adPlatformAccountId).unwrap();
+    if (pages.data.length === 0) {
+      throw new Error(
+        "No Facebook Pages found for this account - please configure one in Meta first.",
+      );
     }
     const payload = {
       name: values.name,

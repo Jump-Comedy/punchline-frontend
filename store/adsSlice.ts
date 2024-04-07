@@ -310,6 +310,7 @@ export const {
   useLazyGetMetaAdPixelsQuery,
   useCreateMetaAdCreativeMutation,
   useGetMetaPagesQuery,
+  useLazyGetMetaPagesQuery,
   useLazyGetMetaAdCreativesQuery,
   useCreateCustomAudienceMutation,
   useLazyGetMetaCustomAudiencesQuery,
