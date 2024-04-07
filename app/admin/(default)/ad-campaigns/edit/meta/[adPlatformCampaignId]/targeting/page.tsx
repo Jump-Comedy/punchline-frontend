@@ -1,19 +1,29 @@
 "use client";
-import {PageNameNew} from "@components/page-name-new";
-import {Form, Formik} from "formik";
-import {SelectInput} from "@components/forms/select-input";
+import { PageNameNew } from "@components/page-name-new";
+import { Form, Formik } from "formik";
+import { SelectInput } from "@components/forms/select-input";
 import SelectMetaCities from "@components/forms/select-meta-cities";
-import React, {useEffect, useState} from "react";
-import {useGetAdPlatformCampaignQuery, useLazyGetMetaCustomAudiencesQuery,} from "@store/adsSlice";
+import React, { useEffect, useState } from "react";
+import {
+  useGetAdPlatformCampaignQuery,
+  useLazyGetMetaCustomAudiencesQuery,
+} from "@store/adsSlice";
 import SelectAdPlatformsInput from "@components/ad-campaigns/select-ad-platforms-input";
-import {useRouter} from "next/navigation";
-import {MetaCity, MetaCountry, MetaInterest} from "@models/ad-campaigns";
-import {selectMetaCreateAdSetState, setMetaCreateAdSetTargeting,} from "@store/meta-create-ad-set-slice";
-import {useSelector} from "react-redux";
-import {useAppDispatch} from "@store/store";
+import { useRouter } from "next/navigation";
+import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
+import {
+  selectMetaCreateAdSetState,
+  setMetaCreateAdSetTargeting,
+} from "@store/meta-create-ad-set-slice";
+import { useSelector } from "react-redux";
+import { useAppDispatch } from "@store/store";
 import SelectMetaInterests from "@components/forms/select-meta-interests";
 import AudienceBuilder from "@components/audience-builder";
 import SelectMetaCountries from "@components/forms/select-meta-countries";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useMetaCampaign from "@hooks/meta-campaign";
 
 type Inputs = {
   platform_ids: string[];
@@ -30,6 +40,7 @@ export default function Page({ params }: any) {
   const [metaCustomAudiences, setMetaCustomAudiences] = useState<any[]>();
   const router = useRouter();
   const [initialValues, setInitialValues] = useState<Inputs>();
+  const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
   const dispatch = useAppDispatch();
   const metaCreateAdSetState = useSelector(selectMetaCreateAdSetState);
   const [refetchCustomAudiences, setRefetchCustomAudiences] = useState(0);
@@ -50,18 +61,27 @@ export default function Page({ params }: any) {
         : "",
       cities: metaCreateAdSetState.cities,
       interests: metaCreateAdSetState.interests,
-      countries: metaCreateAdSetState.countries
+      countries: metaCreateAdSetState.countries,
     });
   }, [metaCreateAdSetState]);
   if (
     !metaCustomAudiences ||
     !initialValues ||
     !metaCreateAdSetState ||
-    !adPlatformCampaign
+    !adPlatformCampaign ||
+    !meta_campaign
   )
     return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/ad-campaigns"} text={"Campaigns"} />
+        <BreadcrumbsLink
+          href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/campaign-details`}
+          text={`${meta_campaign.name} Details`}
+        />
+        <BreadcrumbsLastItem text={"Select Targeting"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Select Target Audience"} />
 
       <Formik
@@ -79,22 +99,22 @@ export default function Page({ params }: any) {
               <SelectAdPlatformsInput props={props} />
             </div>
 
-              <SelectMetaCountries
-                  value={props.values.countries}
-                  label={"Select Countries"}
-                  onChange={(val: MetaCity[]) => {
-                    props.setFieldValue("countries", val);
-                  }}
-                  adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
-              />
-              <SelectMetaCities
-                value={props.values.cities}
-                label={"Select Cities"}
-                onChange={(val: MetaCity[]) => {
-                  props.setFieldValue("cities", val);
-                }}
-                adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
-              />
+            <SelectMetaCountries
+              value={props.values.countries}
+              label={"Select Countries"}
+              onChange={(val: MetaCity[]) => {
+                props.setFieldValue("countries", val);
+              }}
+              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
+            />
+            <SelectMetaCities
+              value={props.values.cities}
+              label={"Select Cities"}
+              onChange={(val: MetaCity[]) => {
+                props.setFieldValue("cities", val);
+              }}
+              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
+            />
 
             <SelectMetaInterests
               value={props.values.interests}

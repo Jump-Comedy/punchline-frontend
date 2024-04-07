@@ -19,6 +19,10 @@ import {
 } from "@store/meta-create-ad-set-slice";
 import dayjs from "dayjs";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useMetaCampaign from "@hooks/meta-campaign";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -38,7 +42,7 @@ export default function Page({ params }: any) {
   const [getMetaAdPixels] = useLazyGetMetaAdPixelsQuery();
   const router = useRouter();
   const [initialValues, setInitialValues] = useState<Inputs>();
-
+  const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
   const metaCreateAdSetState = useSelector(selectMetaCreateAdSetState);
   const [createMetaAdSet] = useCreateMetaAdSetMutation();
   useEffect(() => {
@@ -77,10 +81,28 @@ export default function Page({ params }: any) {
     },
   );
 
-  if (!metaAdPixels || !initialValues || !metaCreateAdSetState)
+  if (
+    !metaAdPixels ||
+    !initialValues ||
+    !metaCreateAdSetState ||
+    !adPlatformCampaign ||
+    !meta_campaign
+  )
     return <div>Loading...</div>;
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/ad-campaigns"} text={"Campaigns"} />
+        <BreadcrumbsLink
+          href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/campaign-details`}
+          text={`${meta_campaign.name} Details`}
+        />
+        <BreadcrumbsLink
+          href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/targeting`}
+          text={`Targeting`}
+        />
+        <BreadcrumbsLastItem text={"Ad Set Details"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Select Details"} />
       <Formik initialValues={initialValues} onSubmit={createMetaAdSetHandler}>
         {(props) => (

@@ -3,14 +3,17 @@ import { Form, Formik } from "formik";
 import React from "react";
 import { FaAnglesRight } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
-import { PageNameNew } from "../../../../../components/page-name-new";
-import useAdPlatformAccounts from "../../../../../hooks/ad-platform-accounts";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
+import { PageNameNew } from "@components/page-name-new";
+import useAdPlatformAccounts from "@hooks/ad-platform-accounts";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useSelector } from "react-redux";
 import ConnectAdPlatforms from "../../../../../components/connect-ad-platforms";
-import { useUpdateMetaAdAccountsMutation } from "../../../../../store/adsSlice";
-import { selectAccount } from "../../../../../store/account-slice";
-import { RadioInput } from "../../../../../components/forms/radio-input";
+import { useUpdateMetaAdAccountsMutation } from "@store/adsSlice";
+import { selectAccount } from "@store/account-slice";
+import { RadioInput } from "@components/forms/radio-input";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 type SelectCampaignPlatformValues = {
   ad_platform_account_id: number;
@@ -44,6 +47,10 @@ export default function Page() {
   if (!adPlatformAccounts) return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/ad-campaigns"} text={"Campaigns"} />
+        <BreadcrumbsLastItem text={"Select Ad Platform"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Select Ad Platforms"}>
         <ConnectAdPlatforms onFacebookSuccess={onFacebookSuccess} />
       </PageNameNew>
