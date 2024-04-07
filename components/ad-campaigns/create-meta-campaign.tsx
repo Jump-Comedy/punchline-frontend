@@ -23,21 +23,30 @@ export default function CreateMetaCampaign({
   const [getMetaAdPixels] = useLazyGetMetaAdPixelsQuery();
   const [getMetaPages] = useLazyGetMetaPagesQuery();
   const [createAdCampaign] = useCreateMetaCampaignMutation();
-  const onSubmit = useToastErrorHandler(async (values: Inputs) => {
-    if (values.campaign_objective === "OUTCOME_SALES") {
-      const pixels = await getMetaAdPixels(adPlatformAccountId).unwrap();
-      if (pixels.data.length === 0) {
-        throw new Error(
-          "No Meta Pixels found for this account - please configure one in Meta first.",
-        );
-      }
+
+  async function validateMetaPixelExists() {
+    const pixels = await getMetaAdPixels(adPlatformAccountId).unwrap();
+    if (pixels.data.length === 0) {
+      throw new Error(
+        "No Meta Pixels found for this account - please configure one in Meta first.",
+      );
     }
+  }
+
+  async function validateFacebookPagesExist() {
     const pages = await getMetaPages(adPlatformAccountId).unwrap();
     if (pages.data.length === 0) {
       throw new Error(
         "No Facebook Pages found for this account - please configure one in Meta first.",
       );
     }
+  }
+
+  const onSubmit = useToastErrorHandler(async (values: Inputs) => {
+    if (values.campaign_objective === "OUTCOME_SALES") {
+      await validateMetaPixelExists();
+    }
+    await validateFacebookPagesExist();
     const payload = {
       name: values.name,
       campaign_objective: values.campaign_objective,
