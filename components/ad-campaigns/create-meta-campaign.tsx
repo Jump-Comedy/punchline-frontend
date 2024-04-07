@@ -5,21 +5,31 @@ import { RadioInput } from "../forms/radio-input";
 import {
   useCreateMetaCampaignMutation,
   useGetMetaCampaignObjectivesQuery,
+  useLazyGetMetaAdPixelsQuery,
 } from "@store/adsSlice";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useRouter } from "next/navigation";
 
 type Inputs = { name: string; campaign_objective: string };
 type CreateMetaCampaignProps = {
-  adPlatformAccountId: number;
+  adPlatformAccountId: string;
 };
 export default function CreateMetaCampaign({
   adPlatformAccountId,
 }: CreateMetaCampaignProps) {
   const router = useRouter();
   const { data: metaCampaignObjectives } = useGetMetaCampaignObjectivesQuery();
+  const [getMetaAdPixels] = useLazyGetMetaAdPixelsQuery();
   const [createAdCampaign] = useCreateMetaCampaignMutation();
   const onSubmit = useToastErrorHandler(async (values: Inputs) => {
+    if (values.campaign_objective === "OUTCOME_SALES") {
+      const pixels = await getMetaAdPixels(adPlatformAccountId).unwrap();
+      if (pixels.data.length === 0) {
+        throw new Error(
+          "No Meta Pixels found for this account - please configure one in Meta first.",
+        );
+      }
+    }
     const payload = {
       name: values.name,
       campaign_objective: values.campaign_objective,

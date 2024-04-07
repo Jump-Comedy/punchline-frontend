@@ -6,9 +6,7 @@ export default function Page({ params }: any) {
   return (
     <>
       <PageNameNew title={"Select Campaign Name & Goal"} />
-      <CreateMetaCampaign
-        adPlatformAccountId={Number(params.adPlatformAccountId)}
-      />
+      <CreateMetaCampaign adPlatformAccountId={params.adPlatformAccountId} />
     </>
   );
 }
