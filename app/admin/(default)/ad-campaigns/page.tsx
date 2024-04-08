@@ -24,7 +24,7 @@ export default function Page() {
           <thead className="bg-gray-50">
             <tr>
               <TableColumn heading={true}>Name</TableColumn>
-              <TableColumn heading={true}>Platforms</TableColumn>
+              <TableColumn heading={true}>Platform</TableColumn>
               <TableColumn heading={true}>Edit</TableColumn>
             </tr>
           </thead>
@@ -33,13 +33,11 @@ export default function Page() {
               <tr key={`${ad.id}`}>
                 <TableColumn>{ad.name}</TableColumn>
                 <TableColumn>
-                  {ad.ad_platform_campaigns
-                    .map((apc) => apc.ad_platform_account.ad_platform.name)
-                    .join(", ")}
+                  {ad.ad_platform_account.ad_platform.name}
                 </TableColumn>
                 <TableColumn>
                   <TableLink
-                    href={`/admin/ad-campaigns/edit/meta/${ad.ad_platform_campaigns[0].id}/ad-sets`}
+                    href={`/admin/ad-campaigns/edit/meta/${ad.id}/ad-sets`}
                   >
                     Edit
                   </TableLink>

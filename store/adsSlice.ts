@@ -2,7 +2,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { adsBaseQuery } from "./customBaseQuery";
 import {
-  AdCampaign,
   AdPlatformAccount,
   AdPlatformCampaign,
   ReferenceData,
@@ -21,9 +20,10 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: AdPlatformAccount[] }) =>
         response.data,
     }),
-    getAdCampaigns: builder.query<AdCampaign[], string>({
+    getAdCampaigns: builder.query<AdPlatformCampaign[], string>({
       query: (accountId) => `/api/accounts/${accountId}/ad-campaigns`,
-      transformResponse: (response: { data: AdCampaign[] }) => response.data,
+      transformResponse: (response: { data: AdPlatformCampaign[] }) =>
+        response.data,
     }),
     getMetaCountries: builder.query<ReferenceData[], void>({
       query: () => `/api/references/meta/countries`,

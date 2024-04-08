@@ -873,14 +873,9 @@ export type ReferenceData = {
   description: string;
 };
 
-export type AdCampaign = {
-  id: number;
-  name: string;
-  ad_platform_campaigns: AdPlatformCampaign[];
-};
-
 export type AdPlatformCampaign = {
   id: string;
+  name: string;
   ad_platform_account: AdPlatformAccount;
 };
 
