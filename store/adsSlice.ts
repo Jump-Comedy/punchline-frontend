@@ -283,11 +283,37 @@ export const adsSlice = createApi({
         body: { field: payload.field, value: payload.value },
       }),
     }),
+    getInstagramActorIdsByPageId: builder.query<
+      { id: number }[],
+      {
+        meta_page_id: string;
+        ad_platform_account_id: string;
+      }
+    >({
+      query: (payload) =>
+        `/api/meta/pages/${payload.meta_page_id}/instagram-actor-ids?ad_platform_account_id=${payload.ad_platform_account_id}`,
+      transformResponse: (response: { data: { id: number }[] }) =>
+        response.data,
+    }),
+    createInstagramActorIdsByPageId: builder.mutation<
+      any,
+      {
+        meta_page_id: string;
+        ad_platform_account_id: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/pages/${payload.meta_page_id}/instagram-actor-ids?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateInstagramActorIdsByPageIdMutation,
+  useLazyGetInstagramActorIdsByPageIdQuery,
   useUpdateMetaAdMutation,
   useUpdateMetaCampaignMutation,
   useUpdateMetaAdSetMutation,

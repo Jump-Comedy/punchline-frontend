@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
+  useCreateInstagramActorIdsByPageIdMutation,
   useCreateMetaAdCreativeMutation,
   useGetCallToActionTypesQuery,
   useGetMetaPagesQuery,
+  useLazyGetInstagramActorIdsByPageIdQuery,
 } from "@store/adsSlice";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
@@ -29,8 +31,33 @@ export default function AdsImageUploader({
   const { data: metaPages } = useGetMetaPagesQuery(adPlatformAccountId);
   const [createMetaAdCreative] = useCreateMetaAdCreativeMutation();
   const { data: callToActionTypes } = useGetCallToActionTypesQuery();
+  const [getInstagramActorIdsByPageId] =
+    useLazyGetInstagramActorIdsByPageIdQuery();
+  const [createInstagramActorIdsByPageId] =
+    useCreateInstagramActorIdsByPageIdMutation();
   const [adCreativeType, setAdCreativeType] = useState(AdCreativeType.IMAGE);
   const [preview, setPreview] = useState(false);
+  const [metaPageId, setMetaPageId] = useState<string>();
+  const [pageHasInstagram, setPageHasInstagram] = useState<boolean>();
+
+  useEffect(() => {
+    if (!metaPageId) return;
+    getInstagramActorIdsByPageId({
+      ad_platform_account_id: adPlatformAccountId,
+      meta_page_id: metaPageId,
+    }).then((r) => {
+      setPageHasInstagram(r.data?.length !== 0);
+    });
+  }, [metaPageId]);
+
+  const createPageBackedAccountHandler = useToastErrorHandler(async () => {
+    if (!metaPageId) return;
+    await createInstagramActorIdsByPageId({
+      ad_platform_account_id: adPlatformAccountId,
+      meta_page_id: metaPageId,
+    }).unwrap();
+    setPageHasInstagram(true);
+  }, "Page-backed Instagram account created successfully. You can now run Instagram ads.");
 
   const createAdCreative = useToastErrorHandler(
     async (values: {
@@ -79,7 +106,7 @@ export default function AdsImageUploader({
           name: "",
           message: "",
           link: "",
-          meta_page_id: metaPages.data[0].id,
+          meta_page_id: "",
           meta_ad_image_url: "",
           ad_creative_type: adCreativeType,
         }}
@@ -112,9 +139,31 @@ export default function AdsImageUploader({
                   label={"Select Page"}
                   options={metaPages.data}
                   name={"meta_page_id"}
+                  onChange={(e: any) => {
+                    props.handleChange(e);
+                    setMetaPageId(e.target.value);
+                  }}
+                  defaultDisplayValue={""}
+                  defaultDisplay={"Select Page"}
                   optionValueField={"id"}
                   optionDisplayField={"name"}
                 />
+                {pageHasInstagram === false && (
+                  <div className={"text-xs"}>
+                    This page does not have an Instagram account linked so
+                    Instagram ads will not run. You can either go to the Meta
+                    and link an Instagram account. Or you can{" "}
+                    <button
+                      className={"link font-semibold"}
+                      type={"button"}
+                      onClick={createPageBackedAccountHandler}
+                    >
+                      click here
+                    </button>{" "}
+                    and create a page-backed IG account to run Instagram ads
+                    without leaving this page.
+                  </div>
+                )}
 
                 <TextInput
                   name={"name"}
