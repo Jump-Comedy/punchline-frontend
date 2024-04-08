@@ -307,11 +307,17 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
+    getSignedCustomAudienceTos: builder.query<string, string>({
+      query: (ad_platform_account_id) =>
+        `/api/meta/signed-custom-audience-tos?ad_platform_account_id=${ad_platform_account_id}`,
+      transformResponse: (response: { data: string }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetSignedCustomAudienceTosQuery,
   useCreateInstagramActorIdsByPageIdMutation,
   useLazyGetInstagramActorIdsByPageIdQuery,
   useUpdateMetaAdMutation,
@@ -339,7 +345,7 @@ export const {
   useLazyGetMetaPagesQuery,
   useLazyGetMetaAdCreativesQuery,
   useCreateCustomAudienceMutation,
-  useLazyGetMetaCustomAudiencesQuery,
+  useGetMetaCustomAudiencesQuery,
   useGetMetaBudgetTypesQuery,
   useLazySearchMetaCitiesQuery,
   useLazySearchMetaInterestsQuery,

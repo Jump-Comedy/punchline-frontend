@@ -1,13 +1,9 @@
 "use client";
 import { PageNameNew } from "@components/page-name-new";
 import { Form, Formik } from "formik";
-import { SelectInput } from "@components/forms/select-input";
 import SelectMetaCities from "@components/forms/select-meta-cities";
 import React, { useEffect, useState } from "react";
-import {
-  useGetAdPlatformCampaignQuery,
-  useLazyGetMetaCustomAudiencesQuery,
-} from "@store/adsSlice";
+import { useGetAdPlatformCampaignQuery } from "@store/adsSlice";
 import SelectAdPlatformsInput from "@components/ad-campaigns/select-ad-platforms-input";
 import { useRouter } from "next/navigation";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
@@ -24,6 +20,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaCampaign from "@hooks/meta-campaign";
+import MetaSelectCustomAudience from "@components/ad-campaigns/meta-select-custom-audience";
 
 type Inputs = {
   platform_ids: string[];
@@ -36,8 +33,6 @@ export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
     params.adPlatformCampaignId,
   );
-  const [getMetaCustomAudiences] = useLazyGetMetaCustomAudiencesQuery();
-  const [metaCustomAudiences, setMetaCustomAudiences] = useState<any[]>();
   const router = useRouter();
   const [initialValues, setInitialValues] = useState<Inputs>();
   const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
@@ -46,12 +41,6 @@ export default function Page({ params }: any) {
   const [refetchCustomAudiences, setRefetchCustomAudiences] = useState(0);
   const [showAudienceBuilder, setShowAudienceBuilder] = useState(false);
 
-  useEffect(() => {
-    if (!adPlatformCampaign) return;
-    getMetaCustomAudiences(adPlatformCampaign.ad_platform_account.id).then(
-      (r) => setMetaCustomAudiences(r.data),
-    );
-  }, [adPlatformCampaign, refetchCustomAudiences, getMetaCustomAudiences]);
   useEffect(() => {
     if (!metaCreateAdSetState) return;
     setInitialValues({
@@ -65,7 +54,6 @@ export default function Page({ params }: any) {
     });
   }, [metaCreateAdSetState]);
   if (
-    !metaCustomAudiences ||
     !initialValues ||
     !metaCreateAdSetState ||
     !adPlatformCampaign ||
@@ -124,30 +112,17 @@ export default function Page({ params }: any) {
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
 
-            <div className={"flex gap-x-2 items-end"}>
-              {metaCustomAudiences.length == 0 ? (
-                <div>No custom audiences exist.</div>
-              ) : (
-                <SelectInput
-                  defaultDisplay={"Select an Audience"}
-                  defaultDisplayValue={""}
-                  label={"Select Audience"}
-                  options={metaCustomAudiences}
-                  name={"custom_audience_ids"}
-                  optionValueField={"id"}
-                  optionDisplayField={"name"}
-                />
-              )}
-              <div className={"pb-2"}>
-                <button
-                  type={"button"}
-                  className={"btn btn-primary btn-sm"}
-                  onClick={() => setShowAudienceBuilder(true)}
-                >
-                  Create New Audience
-                </button>
-              </div>
-            </div>
+            <MetaSelectCustomAudience
+              meta_ad_account_id={
+                adPlatformCampaign.ad_platform_account
+                  .external_ad_account_identifier
+              }
+              render={refetchCustomAudiences}
+              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
+              onShowAudienceBuilder={() => {
+                setShowAudienceBuilder(true);
+              }}
+            />
 
             <div className={"flex justify-center gap-x-3"}>
               <button
