@@ -18,6 +18,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { TextInput } from "@components/forms/text-input";
 import { EditableField } from "@components/forms/editable-field";
+import MetaCampaignStatus from "@components/ad-campaigns/meta-campaign-status";
 
 export default function Page({ params }: any) {
   const { meta_campaign, refetchMetaCampaign } = useMetaCampaign(
@@ -38,17 +39,6 @@ export default function Page({ params }: any) {
     router.push("/admin/ad-campaigns");
   }, "Succesfully deleted");
 
-  const toggleStatus = useToastErrorHandler(async () => {
-    if (!adPlatformCampaign) return;
-
-    await updateMetaCampaign({
-      ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
-      meta_campaign_id: meta_campaign.id,
-      field: "status",
-      value: meta_campaign.status === "ACTIVE" ? "PAUSED" : "ACTIVE",
-    }).unwrap();
-    refetchMetaCampaign();
-  }, "Status updated");
   if (!meta_campaign || !adPlatformCampaign) return <div>Loading...</div>;
   return (
     <>
@@ -91,13 +81,15 @@ export default function Page({ params }: any) {
             <tr>
               <th>Status</th>
               <td>
-                <input
-                  type="checkbox"
-                  onClick={() => {
-                    toggleStatus();
+                <MetaCampaignStatus
+                  adPlatformAccountId={
+                    adPlatformCampaign.ad_platform_account.id
+                  }
+                  metaCampaignId={meta_campaign.id}
+                  status={meta_campaign.status}
+                  onSave={() => {
+                    refetchMetaCampaign();
                   }}
-                  className="toggle toggle-success"
-                  checked={meta_campaign.status === "ACTIVE"}
                 />
               </td>
             </tr>
