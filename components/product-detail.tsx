@@ -167,7 +167,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               )}
               <ProductThumbnail product={product} />
               {!product.is_giftcard && (
-                <div className={"md:block mt-4"}>
+                <div className={"hidden md:block mt-4"}>
                   <MoreFromCategoryLink categories={product.categories} />
                   <Venue venue={product.venueArrangement.venue} />
                 </div>
@@ -269,6 +269,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               <div className="mt-8">
                 {!product.is_giftcard && (
                   <div className={"md:hidden"}>
+                    <MoreFromCategoryLink categories={product.categories} />
                     <Venue venue={product.venueArrangement.venue} />
                   </div>
                 )}
