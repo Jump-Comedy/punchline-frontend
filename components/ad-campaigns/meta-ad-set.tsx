@@ -9,12 +9,12 @@ import { EditableField } from "@components/forms/editable-field";
 import SelectMetaCities from "@components/forms/select-meta-cities";
 import { useUpdateMetaAdSetMutation } from "@store/adsSlice";
 import SelectMetaTimes from "@components/forms/select-meta-times";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import {
   formatAmount,
   fromCentsToDollars,
   fromDollarsToCents,
 } from "@utils/price";
+import MetaAdSetStatus from "@components/ad-campaigns/meta-ad-set-status";
 
 function hasCities(metaAdSet: any) {
   return metaAdSet.targeting.geo_locations?.cities?.length > 0;
@@ -57,16 +57,6 @@ export default function MetaAdSet({
   );
   const [updateMetaAdSet] = useUpdateMetaAdSetMutation();
 
-  const toggleStatus = useToastErrorHandler(async () => {
-    await updateMetaAdSet({
-      ad_platform_account_id: adPlatformAccountId,
-      meta_ad_set_id: metaAdSetId,
-      field: "status",
-      value: meta_ad_set.status === "ACTIVE" ? "PAUSED" : "ACTIVE",
-    }).unwrap();
-    refetchMetaAdSet();
-  }, "Status updated");
-
   if (!meta_ad_set) return <div>Loading...</div>;
   return (
     <div className="overflow-x-auto">
@@ -98,13 +88,13 @@ export default function MetaAdSet({
               <tr>
                 <th>Status</th>
                 <td>
-                  <input
-                    type="checkbox"
-                    onClick={() => {
-                      toggleStatus();
+                  <MetaAdSetStatus
+                    status={meta_ad_set.status}
+                    adPlatformAccountId={adPlatformAccountId}
+                    metaAdSetId={meta_ad_set.id}
+                    onSave={() => {
+                      refetchMetaAdSet();
                     }}
-                    className="toggle toggle-success"
-                    checked={meta_ad_set.status === "ACTIVE"}
                   />
                 </td>
               </tr>
