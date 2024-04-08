@@ -23,7 +23,7 @@ export default function MetaSelectCustomAudience({
 
   useEffect(() => {
     refetchCustomAudiences();
-  }, [render]);
+  }, [render, refetchCustomAudiences]);
 
   if (!metaCustomAudiences || !hasSignedTos) return <div>Loading...</div>;
   return (
@@ -56,7 +56,7 @@ export default function MetaSelectCustomAudience({
       </div>
       {hasSignedTos === "0" && (
         <div className={"text-sm"}>
-          Custom audiences unavailable as you have not signed Meta's Custom
+          Custom audiences unavailable as you have not signed Meta&apos;s Custom
           Audience Terms of Service.{" "}
           <a
             className={"link font-bold"}
