@@ -18,6 +18,7 @@ export default function SelectMetaInterests({
   const [searchMetaInterests] = useLazySearchMetaInterestsQuery();
 
   async function search(search_string: string): Promise<MetaInterest[]> {
+    if (!search_string || search_string.length < 3) return [];
     return await searchMetaInterests({
       search_string,
       ad_platform_account_id: adPlatformAccountId,

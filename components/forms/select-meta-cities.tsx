@@ -21,6 +21,7 @@ export default function SelectMetaCities({
   const [searchMetaCities] = useLazySearchMetaCitiesQuery();
 
   async function search(search_string: string): Promise<MetaCity[]> {
+    if (!search_string || search_string.length < 3) return [];
     return await searchMetaCities({
       search_string,
       ad_platform_account_id: adPlatformAccountId,
