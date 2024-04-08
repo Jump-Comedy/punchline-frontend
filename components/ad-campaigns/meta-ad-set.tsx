@@ -10,6 +10,11 @@ import SelectMetaCities from "@components/forms/select-meta-cities";
 import { useUpdateMetaAdSetMutation } from "@store/adsSlice";
 import SelectMetaTimes from "@components/forms/select-meta-times";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import {
+  formatAmount,
+  fromCentsToDollars,
+  fromDollarsToCents,
+} from "@utils/price";
 
 function hasCities(metaAdSet: any) {
   return metaAdSet.targeting.geo_locations?.cities?.length > 0;
@@ -163,13 +168,17 @@ export default function MetaAdSet({
                   <td>
                     {" "}
                     <EditableField
-                      initialValues={{ daily_budget: meta_ad_set.daily_budget }}
+                      initialValues={{
+                        daily_budget: fromCentsToDollars(
+                          meta_ad_set.daily_budget,
+                        ),
+                      }}
                       saveMessage={"Saved daily budget"}
-                      display={meta_ad_set.daily_budget}
+                      display={formatAmount("", meta_ad_set.daily_budget)}
                       onSave={async (values: any) => {
                         await updateMetaAdSet({
                           field: "daily_budget",
-                          value: values.daily_budget,
+                          value: fromDollarsToCents(values.daily_budget),
                           meta_ad_set_id: meta_ad_set.id,
                           ad_platform_account_id: adPlatformAccountId,
                         }).unwrap();
@@ -184,7 +193,28 @@ export default function MetaAdSet({
               {hasLifetimeBudget(meta_ad_set) && (
                 <tr>
                   <th>Lifetime Budget</th>
-                  <td>{meta_ad_set.lifetime_budget}</td>
+                  <td>
+                    <EditableField
+                      initialValues={{
+                        daily_budget: fromCentsToDollars(
+                          meta_ad_set.lifetime_budget,
+                        ),
+                      }}
+                      saveMessage={"Saved lifetime budget"}
+                      display={formatAmount("", meta_ad_set.lifetime_budget)}
+                      onSave={async (values: any) => {
+                        await updateMetaAdSet({
+                          field: "lifetime_budget",
+                          value: fromDollarsToCents(values.lifetime_budget),
+                          meta_ad_set_id: meta_ad_set.id,
+                          ad_platform_account_id: adPlatformAccountId,
+                        }).unwrap();
+                        refetchMetaAdSet();
+                      }}
+                    >
+                      {(props: any) => <TextInput name={"lifetime_budget"} />}
+                    </EditableField>
+                  </td>
                 </tr>
               )}
             </>

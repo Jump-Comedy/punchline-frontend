@@ -38,3 +38,11 @@ const formatCurrencyAndAmount = (
     Math.round((moneyInSingleUnitsOfCurrency + Number.EPSILON) * 100) / 100;
   return `${prefix}${rounded.toFixed(2)}`;
 };
+
+export const fromCentsToDollars = (cents: number): number => {
+  return cents / 100;
+};
+
+export const fromDollarsToCents = (dollars: number): number => {
+  return dollars * 100;
+};

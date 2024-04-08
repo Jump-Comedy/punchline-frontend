@@ -23,6 +23,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaCampaign from "@hooks/meta-campaign";
+import { fromCentsToDollars, fromDollarsToCents } from "@utils/price";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -59,8 +60,8 @@ export default function Page({ params }: any) {
         start_time: fromUtcString(metaCreateAdSetState.start_time),
         end_time: fromUtcString(metaCreateAdSetState.end_time),
         budget_type: metaCreateAdSetState.budget_type,
-        budget_amount: metaCreateAdSetState.budget_amount,
-        bid_amount: metaCreateAdSetState.bid_amount,
+        budget_amount: fromCentsToDollars(metaCreateAdSetState.budget_amount),
+        bid_amount: fromCentsToDollars(metaCreateAdSetState.bid_amount),
       });
     }
   }, [metaCreateAdSetState, initialValues]);
@@ -70,6 +71,8 @@ export default function Page({ params }: any) {
       await createMetaAdSet({
         ...metaCreateAdSetState,
         ...values,
+        budget_amount: fromDollarsToCents(values.budget_amount),
+        bid_amount: fromDollarsToCents(values.bid_amount),
         start_time: toUtcString(values.start_time),
         end_time: toUtcString(values.end_time),
         ad_platform_campaign_id: Number(params.adPlatformCampaignId),
