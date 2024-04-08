@@ -21,9 +21,6 @@ export const formatRegionAmount = (
   );
 };
 
-export const formatAmountOnly = (amount: number) => {
-  return formatCurrencyAndAmount("", amount);
-};
 const formatCurrencyAndAmount = (
   currency_code: string,
   amount: number,
