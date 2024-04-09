@@ -4,13 +4,16 @@ type FacebookLoginProps = {
   appId: string;
   onSuccess: (authResponse: any) => void;
   onError?: (response: any) => void;
+  state: any;
 };
 export default function FacebookLogin({
   appId,
   onSuccess,
   onError,
+  state,
 }: FacebookLoginProps) {
   const handle = () => {
+    const redirect_uri = `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/public/facebook-login-redirect`;
     // @ts-ignore
     FB.login(
       // @ts-ignore
@@ -31,9 +34,11 @@ export default function FacebookLogin({
         }
       },
       {
-        config_id: "388731807370513",
+        config_id: process.env.NEXT_PUBLIC_FACEBOOK_LOGIN_SYSTEM_USER_CONFIG_ID,
         response_type: "code",
         override_default_response_type: true,
+        state: encodeURIComponent(JSON.stringify({ ...state, redirect_uri })),
+        redirect_uri,
       },
     );
   };
