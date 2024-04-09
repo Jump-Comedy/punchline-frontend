@@ -31,7 +31,7 @@ export default function FacebookLogin({
         }
       },
       {
-        scope: "ads_management,pages_show_list",
+        config_id: "388731807370513",
       },
     );
   };
