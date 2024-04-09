@@ -39,7 +39,6 @@ export default function FacebookLogin({
         response_type: "code",
         override_default_response_type: true,
         state: encodeURIComponent(JSON.stringify({ ...state, redirect_uri })),
-        redirect_uri,
       },
     );
   };
