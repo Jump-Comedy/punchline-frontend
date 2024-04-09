@@ -37,8 +37,7 @@ export default function Page() {
   const onFacebookSuccess = useToastErrorHandler(async (authResponse: any) => {
     if (!account) return;
     await updateMetaAdAccounts({
-      sluat: authResponse.accessToken,
-      user_id: authResponse.userID,
+      code: authResponse.code,
       account_id: account.id,
     }).unwrap();
     fetch();
