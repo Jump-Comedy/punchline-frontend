@@ -38,6 +38,8 @@ export default function FacebookLogin({
         config_id: "388731807370513",
         response_type: "code",
         override_default_response_type: true,
+        state: encodeURIComponent(JSON.stringify({ ...state, redirect_uri })),
+        redirect_uri,
       },
     );
   };
