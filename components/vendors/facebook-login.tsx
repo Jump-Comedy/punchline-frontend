@@ -39,7 +39,7 @@ export default function FacebookLogin({
         response_type: "code",
         override_default_response_type: true,
         state: encodeURIComponent(JSON.stringify({ ...state, redirect_uri })),
-        redirect_uri: encodeURIComponent(
+        redirect_uri: encodeURI(
           "https://amplify.jumpcomedy.com/public/facebook-login-redirect/",
         ),
       },
