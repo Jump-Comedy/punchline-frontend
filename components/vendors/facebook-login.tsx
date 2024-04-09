@@ -31,8 +31,7 @@ export default function FacebookLogin({
         }
       },
       {
-        scope:
-          "ads_management,ads_read, pages_manage_engagement,pages_manage_posts,pages_read_engagement,pages_read_user_content",
+        scope: "ads_management,pages_show_list",
       },
     );
   };
