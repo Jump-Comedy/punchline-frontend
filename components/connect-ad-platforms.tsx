@@ -13,6 +13,7 @@ export default function ConnectAdPlatforms({
   return (
     <>
       <FacebookLogin
+        state={{}}
         appId={process.env.NEXT_PUBLIC_FACEBOOK_APP_ID as string}
         onSuccess={onFacebookSuccess}
         onError={onFacebookError}
