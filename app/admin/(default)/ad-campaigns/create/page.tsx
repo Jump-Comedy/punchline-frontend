@@ -7,7 +7,7 @@ import { PageNameNew } from "@components/page-name-new";
 import useAdPlatformAccounts from "@hooks/ad-platform-accounts";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useSelector } from "react-redux";
-import ConnectAdPlatforms from "../../../../../components/connect-ad-platforms";
+import ConnectAdPlatforms from "@components/connect-ad-platforms";
 import { useUpdateMetaAdAccountsMutation } from "@store/adsSlice";
 import { selectAccount } from "@store/account-slice";
 import { RadioInput } from "@components/forms/radio-input";
