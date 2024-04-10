@@ -14,6 +14,7 @@ import { RadioInput } from "@components/forms/radio-input";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import EmptyListState from "@components/empty-list-state";
 
 type SelectCampaignPlatformValues = {
   ad_platform_account_id: number;
@@ -53,7 +54,7 @@ export default function Page() {
       <PageNameNew title={"Select Ad Platforms"}>
         <ConnectAdPlatforms onFacebookSuccess={onFacebookSuccess} />
       </PageNameNew>
-      {adPlatformAccounts.length !== 0 && (
+      {adPlatformAccounts.length !== 0 ? (
         <Formik
           initialValues={{
             ad_platform_account_id: 0,
@@ -90,6 +91,11 @@ export default function Page() {
             </Form>
           )}
         </Formik>
+      ) : (
+        <EmptyListState
+          list={adPlatformAccounts}
+          message={"No accounts exist - start by connecting a social account."}
+        />
       )}
     </div>
   );
