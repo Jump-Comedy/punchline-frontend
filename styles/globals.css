@@ -110,3 +110,13 @@ ul[role="navigation"] li.selected a {
   min-height: 1000px !important;
   overflow: visible;
 }
+
+.Toastify__toast-container {
+  width: 500px;
+  max-width: 100%
+}
+
+
+.Toastify__toast {
+  font-size: 1.3rem;
+}

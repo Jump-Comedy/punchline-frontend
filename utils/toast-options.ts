@@ -3,7 +3,7 @@ import { ToastOptions, ToastPosition } from "react-toastify";
 const position: ToastPosition = "top-center";
 export const toastOptions: ToastOptions = {
   position,
-  autoClose: 2000,
+  autoClose: 4000,
   hideProgressBar: true,
   closeOnClick: true,
   pauseOnHover: false,
