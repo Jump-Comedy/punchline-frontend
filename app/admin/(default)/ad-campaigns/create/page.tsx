@@ -97,7 +97,7 @@ export default function Page() {
         <EmptyListState
           list={adPlatformAccounts}
           message={
-            "No accounts exist - start by connecting a social account. If you need help in doing this, email info@mycomedytickets.com and we will guide you through this in about 5 minutes over a Zoom call. "
+            "No accounts exist - start by connecting a social account. If you need help in doing this, email info@mycomedytickets.com"
           }
         />
       )}
