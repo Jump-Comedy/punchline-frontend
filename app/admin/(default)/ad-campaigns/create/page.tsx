@@ -15,6 +15,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import EmptyListState from "@components/empty-list-state";
+import AdsHelpMessage from "@components/ad-campaigns/ads-help-message";
 
 type SelectCampaignPlatformValues = {
   ad_platform_account_id: number;
@@ -54,6 +55,7 @@ export default function Page() {
       <PageNameNew title={"Select Ad Platforms"}>
         <ConnectAdPlatforms onFacebookSuccess={onFacebookSuccess} />
       </PageNameNew>
+      <AdsHelpMessage />
       {adPlatformAccounts.length !== 0 ? (
         <Formik
           initialValues={{
