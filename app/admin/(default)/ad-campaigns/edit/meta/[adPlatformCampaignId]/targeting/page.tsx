@@ -147,7 +147,7 @@ export default function Page({ params }: any) {
       {showAudienceBuilder && (
         <dialog className={`modal ${showAudienceBuilder ? "modal-open" : ""}`}>
           <div className="modal-box h-full">
-            <h3 className="font-bold text-lg">Create Audience</h3>
+            <h3 className="font-bold text-lg mb-2">Create Audience</h3>
             <AudienceBuilder
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
               onCancel={() => setShowAudienceBuilder(false)}

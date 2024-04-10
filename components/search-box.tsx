@@ -15,6 +15,7 @@ type SearchBoxProps = {
   searchResultItemsRenderer?: (
     items: MultiSearchResult<any>[],
   ) => React.ReactNode;
+  placeholder?: string;
 };
 
 function SearchBox({
@@ -23,6 +24,7 @@ function SearchBox({
   indexes,
   getSelectableUrl,
   filter,
+  placeholder,
 }: SearchBoxProps) {
   const router = useRouter();
   const [searchResults, setSearchResults] = useState<
@@ -58,6 +60,7 @@ function SearchBox({
     <div className="container mx-auto max-w-xl">
       <div className={"mx-1"}>
         <Autocomplete
+          placeholder={placeholder}
           searchResultItemsRenderer={searchResultItemsRenderer}
           onSelect={onSelect ? onSelect : navigateToSearchResultItem}
           onChange={updateSearchResults}

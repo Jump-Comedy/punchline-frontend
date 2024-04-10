@@ -10,6 +10,7 @@ type Props = {
   searchResultItemsRenderer?: (
     items: MultiSearchResult<any>[],
   ) => React.ReactNode;
+  placeholder?: string;
 };
 
 //we are using dropdown, input and menu component from daisyui
@@ -18,6 +19,7 @@ const Autocomplete = ({
   items,
   onChange,
   onSelect,
+  placeholder,
 }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   return (
@@ -26,7 +28,7 @@ const Autocomplete = ({
         type="text"
         className="input input-bordered w-full"
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search for events"
+        placeholder={placeholder ? placeholder : "Search for events"}
         tabIndex={0}
       />
       <div

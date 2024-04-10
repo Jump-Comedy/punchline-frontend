@@ -28,15 +28,15 @@ export default function MetaSelectCustomAudience({
   if (!metaCustomAudiences || !hasSignedTos) return <div>Loading...</div>;
   return (
     <div className={"flex flex-col gap-y-2"}>
-      <div className={"flex gap-x-2 items-end"}>
+      <div className={"flex gap-x-2 items-center"}>
         {metaCustomAudiences.length == 0 ? (
-          <div>No custom audiences exist.</div>
+          <div>No lookalike audiences exist.</div>
         ) : (
           <SelectInput
             disabled={hasSignedTos === "0"}
-            defaultDisplay={"Select an Audience"}
+            defaultDisplay={"Select an Existing Lookalike Audience"}
             defaultDisplayValue={""}
-            label={"Select Audience"}
+            label={"Select Lookalike Audience"}
             options={metaCustomAudiences}
             name={"custom_audience_ids"}
             optionValueField={"id"}
@@ -50,14 +50,14 @@ export default function MetaSelectCustomAudience({
             className={"btn btn-primary btn-sm"}
             onClick={() => onShowAudienceBuilder()}
           >
-            Create New Audience
+            Create New Lookalike Audience
           </button>
         </div>
       </div>
       {hasSignedTos === "0" && (
         <div className={"text-sm"}>
-          Custom audiences unavailable as you have not signed Meta&apos;s Custom
-          Audience Terms of Service.{" "}
+          Creating lookalike audiences unavailable as you have not signed
+          Meta&apos;s Custom Audience Terms of Service.{" "}
           <a
             className={"link font-bold"}
             target={"_blank"}

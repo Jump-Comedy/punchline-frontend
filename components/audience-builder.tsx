@@ -88,15 +88,21 @@ export default function AudienceBuilder({
   if (!account) return <div>Loading...</div>;
 
   return (
-    <div className={"flex flex-col gap-y-4"}>
+    <div className={"flex flex-col gap-y-4 place-content-between"}>
+      <div className={"label-text"}>Give this audience a name</div>
       <input
         className={"w-full input input-bordered"}
         type={"text"}
         onChange={(e) => setName(e.target.value)}
-        placeholder={"Name for this audience"}
+        placeholder={"Name for this audience so you can recognize it"}
       />
+      <div className={"label-text"}>
+        Search for events, comics and venues. Customers who match them will be
+        used to create look-alike audiences which you can target through ads.
+      </div>
 
       <SearchBox
+        placeholder={"Search for events, comics, venues"}
         key={selected.length}
         indexes={[
           "products-audience-builder",
