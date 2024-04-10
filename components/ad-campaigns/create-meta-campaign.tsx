@@ -8,8 +8,8 @@ import {
   useLazyGetMetaAdPixelsQuery,
   useLazyGetMetaPagesQuery,
 } from "@store/adsSlice";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useRouter } from "next/navigation";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type Inputs = { name: string; campaign_objective: string };
 type CreateMetaCampaignProps = {
@@ -42,19 +42,22 @@ export default function CreateMetaCampaign({
     }
   }
 
-  const onSubmit = useToastErrorHandler(async (values: Inputs) => {
-    if (values.campaign_objective === "OUTCOME_SALES") {
-      await validateMetaPixelExists();
-    }
-    await validateFacebookPagesExist();
-    const payload = {
-      name: values.name,
-      campaign_objective: values.campaign_objective,
-      ad_platform_account_id: adPlatformAccountId,
-    };
-    const campaignId = await createAdCampaign(payload).unwrap();
-    router.push(`/admin/ad-campaigns/edit/meta/${campaignId}/targeting`);
-  });
+  const onSubmit = useErrorHandler(
+    async (values: Inputs) => {
+      if (values.campaign_objective === "OUTCOME_SALES") {
+        await validateMetaPixelExists();
+      }
+      await validateFacebookPagesExist();
+      const payload = {
+        name: values.name,
+        campaign_objective: values.campaign_objective,
+        ad_platform_account_id: adPlatformAccountId,
+      };
+      const campaignId = await createAdCampaign(payload).unwrap();
+      router.push(`/admin/ad-campaigns/edit/meta/${campaignId}/targeting`);
+    },
+    { showLoader: true },
+  );
 
   if (!metaCampaignObjectives) return <div>Loading...</div>;
   return (

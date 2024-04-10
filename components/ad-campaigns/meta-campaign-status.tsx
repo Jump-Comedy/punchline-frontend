@@ -1,6 +1,6 @@
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useUpdateMetaCampaignMutation } from "@store/adsSlice";
 import React from "react";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function MetaCampaignStatus({
   adPlatformAccountId,
@@ -15,15 +15,18 @@ export default function MetaCampaignStatus({
 }) {
   const [updateMetaCampaign] = useUpdateMetaCampaignMutation();
 
-  const toggleStatus = useToastErrorHandler(async () => {
-    await updateMetaCampaign({
-      ad_platform_account_id: adPlatformAccountId,
-      meta_campaign_id: metaCampaignId,
-      field: "status",
-      value: status === "ACTIVE" ? "PAUSED" : "ACTIVE",
-    }).unwrap();
-    onSave();
-  }, "Status updated");
+  const toggleStatus = useErrorHandler(
+    async () => {
+      await updateMetaCampaign({
+        ad_platform_account_id: adPlatformAccountId,
+        meta_campaign_id: metaCampaignId,
+        field: "status",
+        value: status === "ACTIVE" ? "PAUSED" : "ACTIVE",
+      }).unwrap();
+      onSave();
+    },
+    { showLoader: true, successMessage: "Status updated" },
+  );
 
   return (
     <>

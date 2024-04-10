@@ -19,6 +19,7 @@ const siteSlice = createSlice({
       state.site = action.payload;
     },
     setIsLoading(state, action) {
+      console.log("setting paayload ", action.payload);
       state.isLoading = action.payload;
     },
   },

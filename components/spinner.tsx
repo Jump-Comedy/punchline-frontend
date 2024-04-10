@@ -3,7 +3,7 @@ import { selectIsLoading } from "../store/site-slice";
 
 export default function Spinner() {
   const isLoading = useSelector(selectIsLoading);
-
+  console.log("in spinner ", isLoading);
   return (
     <>
       {isLoading && (
