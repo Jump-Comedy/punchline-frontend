@@ -113,9 +113,8 @@ export type ProductVariant = MedusaProductVariant & {
   ticketsSoldCount?: number;
   seatingChart: SeatingChart;
   seatPrices: SeatPrice[];
-  startAt: Date;
-  endAt: Date;
   startsAt: string;
+  stopSellingAt: Date;
   lowInventoryWarningThreshold: number;
   serviceFeeStrategy: ServiceFeeStrategy;
   taxStrategy: TaxStrategy;

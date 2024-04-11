@@ -15,6 +15,12 @@ export function productTransformer(product: Product): Product {
   const today = dayjs.tz(dayjs(), product.venueArrangement.venue.timezone);
   const activeVariants = product.variants.filter((v) => {
     try {
+      if (v.stopSellingAt) {
+        // @ts-ignore
+        if (dayjs.utc().isSameOrAfter(dayjs.utc(new Date(v.stopSellingAt)))) {
+          return false;
+        }
+      }
       const showtime = v.startsAt;
       // @ts-ignore
       const eventDate = dayjs.tz(

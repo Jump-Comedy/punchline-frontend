@@ -64,8 +64,7 @@ export type Show = {
   variantId: string;
   participants: Participant[];
   headliners: Participant[];
-  startAt?: Date;
-  endAt?: Date;
+  stopSellingAt?: Date;
   customerPaysPrice?: number;
   reminderNotificationStrategy: string;
   reminderMessage?: string;
@@ -599,6 +598,27 @@ export function EventFormFields({
                               type="text"
                             />
                           </div>
+                        </div>
+                        <div className="form-control">
+                          <div className={"label"}>
+                            <span className={"label-text"}>
+                              Stop Selling At
+                            </span>
+                          </div>
+                          <DatePicker
+                            selected={props.values.shows[i].stopSellingAt}
+                            showTimeSelect
+                            autoComplete="off"
+                            dateFormat={"MMM d, yyyy h:mm a"}
+                            name={`shows[${i}].stopSellingAt`}
+                            className={"input input-bordered"}
+                            onChange={(date: any) =>
+                              props.setFieldValue(
+                                `shows[${i}].stopSellingAt`,
+                                date,
+                              )
+                            }
+                          />
                         </div>
 
                         <div className={"flex gap-x-2 items-center w-full"}>

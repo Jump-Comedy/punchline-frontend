@@ -88,6 +88,9 @@ export default function Page({ params }: any) {
             serviceFeeStrategy: v.serviceFeeStrategy,
             taxStrategy: v.taxStrategy,
             customerPaysPrice: v.customerPaysPrice,
+            stopSellingAt: v.stopSellingAt
+              ? new Date(v.stopSellingAt)
+              : undefined,
             ticketsSoldCount: v.ticketsSoldCount,
             price: (v.prices.find((p) => !p.price_list) as any).amount / 100, // first price without a price list
             lowInventoryWarningThreshold: v.lowInventoryWarningThreshold
@@ -101,8 +104,6 @@ export default function Page({ params }: any) {
             startDateTime: v.startsAt,
             startDateTimeDate: new Date(v.startsAt),
             variantId: v.id,
-            startAt: v.startAt ? new Date(v.startAt) : undefined,
-            endAt: v.endAt ? new Date(v.endAt) : undefined,
             originalInventoryQuantity:
               v.inventory_quantity + v.ticketsSoldCount,
             seatingChartId: v.seatingChart ? v.seatingChart.id : undefined,
