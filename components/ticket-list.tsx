@@ -179,7 +179,7 @@ export default function TicketList({
                     ).value;
                     navigator.clipboard.writeText(
                       makeSlugUrl(
-                        `store/product/${encryptedProductId}/tickets`,
+                        `store/product/${encodeURIComponent(encryptedProductId)}/tickets`,
                       ),
                     );
                     toast.success("Copied URL!", toastOptions);
