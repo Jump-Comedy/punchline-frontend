@@ -11,9 +11,11 @@ import PriceFields from "@components/price-fields";
 import { formatMoneyAmount } from "../../../../../../../utils/price";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { Product, ProductVariant } from "@models/models";
-import Link from "next/link";
 import _ from "lodash";
 import { useLazyGetProductQuery } from "@store/apiSlice";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const [getProduct] = useLazyGetProductQuery();
@@ -134,16 +136,14 @@ export default function Page({ params }: any) {
   if (!priceLists || !product || !variant) return <></>;
   return (
     <div>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>
-            <Link href={`/admin/events/${product.id}/edit`}>Edit Event</Link>
-          </li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={`Edit ${product.title}`}
+        />
+        <BreadcrumbsLastItem text={"Manage Prices"} />
+      </BreadcrumbsWrapper>
       <PageName
         title={`Price Lists: ${product.title} / ${getVariantShowtimeOnly(variant)}`}
       />
