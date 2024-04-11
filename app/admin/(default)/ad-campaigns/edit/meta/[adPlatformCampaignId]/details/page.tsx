@@ -110,15 +110,17 @@ export default function Page({ params }: any) {
       <Formik initialValues={initialValues} onSubmit={createMetaAdSetHandler}>
         {(props) => (
           <Form className={"flex flex-col gap-y-4"}>
-            <SelectInput
-              label={"Select Pixel"}
-              defaultDisplayValue={""}
-              defaultDisplay={"Select Pixel"}
-              options={metaAdPixels}
-              name={"pixel_id"}
-              optionValueField={"id"}
-              optionDisplayField={(item: any) => `${item.name} - ${item.id}`}
-            />
+            {meta_campaign.objective === "OUTCOME_SALES" && (
+              <SelectInput
+                label={"Select Pixel"}
+                defaultDisplayValue={""}
+                defaultDisplay={"Select Pixel"}
+                options={metaAdPixels}
+                name={"pixel_id"}
+                optionValueField={"id"}
+                optionDisplayField={(item: any) => `${item.name} - ${item.id}`}
+              />
+            )}
 
             <SelectMetaTimes props={props} />
 
