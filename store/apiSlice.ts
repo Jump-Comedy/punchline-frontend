@@ -249,6 +249,11 @@ export const apiSlice = createApi({
       providesTags: ["Product"],
       transformResponse: productTransformer,
     }),
+    getProductByEncryptedId: builder.query<Product, string>({
+      query: (encryptedProductId) =>
+        `/store/products/encrypted-product-id/${encryptedProductId}`,
+      transformResponse: (response: { data: Product }) => response.data,
+    }),
     deleteProduct: builder.mutation({
       query: (productId) => ({
         url: `/admin/products/${productId}`,
@@ -651,6 +656,14 @@ export const apiSlice = createApi({
     }),
     getTicketsForVariant: builder.query<any, string>({
       query: (variantId) => `/admin/variants/${variantId}/tickets`,
+    }),
+    getPublicTicketsForVariant: builder.query<
+      any,
+      { variantId: string; encryptedProductId: string }
+    >({
+      query: (payload) =>
+        `/store/variants/${payload.variantId}/tickets?encryptedProductId=${payload.encryptedProductId}`,
+      transformResponse: (response: { data: any[] }) => response.data,
     }),
     getCities: builder.query<City[], void>({
       query: () => `/store/cities`,
@@ -1778,6 +1791,8 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetProductByEncryptedIdQuery,
+  useLazyGetPublicTicketsForVariantQuery,
   useGetAudienceSizeMutation,
   useGroupTicketsByOrderMutation,
   useLazyGetProfitSharingVariantPaymentAmountsQuery,
