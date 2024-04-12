@@ -365,7 +365,6 @@ export default function CampaignFormFields({
                   <div className={"flex flex-col bg-red-200 rounded p-2"}>
                     <div className={"label font-bold"}>
                       Exclude subscribers who opened the following campaigns
-                      (can only select campaigns in the last 60 days)
                     </div>
 
                     <Select
