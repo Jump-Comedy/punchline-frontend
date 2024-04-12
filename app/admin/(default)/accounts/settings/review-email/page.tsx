@@ -62,9 +62,11 @@ export default function Page() {
     <>
       <ToastContainer />
       <AccountSettingsTab activeId={"review-email"} />
-      <PageName title={"Review Email Settings"} />
+      <PageName title={"After Show Ask Customer for Rating Email Settings"} />
       <p className={"mb-2"}>
-        Please enter the following code somewhere in your email:{" "}
+        After each show we send the customer an email with comic socials and ask
+        for a review which can be seen under the <em>Reviews</em> menu. Please
+        enter the following code somewhere in the email you design below:{" "}
         <strong>RATINGS_WIDGET</strong> (that is where the rating widget will
         appear along with links to any comic socials).
       </p>
@@ -80,7 +82,7 @@ export default function Page() {
           <Form>
             <div className={"flex flex-col gap-y-4 max-w-xl"}>
               <SelectInput
-                label={"Review Email Type"}
+                label={"What type of email should the customer receive?"}
                 name={`reviewEmailStrategy`}
                 optionDisplayField="name"
                 optionValueField="id"

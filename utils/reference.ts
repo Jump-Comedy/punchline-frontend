@@ -29,9 +29,15 @@ export const SEND_SALE_NOTIFICATIONS_STRATEGIES = [
 ];
 
 export const REVIEW_EMAIL_STRATEGIES = [
-  { id: ReviewEmailStrategy.SEND_DEFAULT, name: "Send Default Email" },
-  { id: ReviewEmailStrategy.SEND_CUSTOM, name: "Send Custom Email" },
-  { id: ReviewEmailStrategy.DO_NOT_SEND, name: "Do Not Send " },
+  {
+    id: ReviewEmailStrategy.SEND_DEFAULT,
+    name: "Send Default Email (this ignores the email design below)",
+  },
+  {
+    id: ReviewEmailStrategy.SEND_CUSTOM,
+    name: "Send Custom Email That You Design Below",
+  },
+  { id: ReviewEmailStrategy.DO_NOT_SEND, name: "Do Not Send an Email " },
 ];
 
 export const MARKETING_STRATEGIES = [
