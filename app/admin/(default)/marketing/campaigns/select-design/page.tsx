@@ -1,17 +1,18 @@
 "use client";
 import Link from "next/link";
-import CampaignSteps from "../../../../../../components/campaign-steps";
-import useTemplates from "../../../../../../hooks/templates";
+import CampaignSteps from "@components/campaign-steps";
+import useTemplates from "@hooks/templates";
 import { useEffect, useState } from "react";
-import {
-  EventListFilterTypes,
-  Template,
-} from "../../../../../../models/models";
+import { EventListFilterTypes, Template } from "@models/models";
 import Image from "next/image";
-import useProductsToManage from "../../../../../../hooks/products-to-manage";
+import useProductsToManage from "@hooks/products-to-manage";
 import { Form, Formik } from "formik";
-import { SelectInput } from "../../../../../../components/forms/select-input";
+import { SelectInput } from "@components/forms/select-input";
 import { useRouter } from "next/navigation";
+import { PageNameNew } from "@components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 enum TabType {
   PRODUCT = "product",
@@ -44,6 +45,11 @@ export default function Page() {
   if (!products || !templates) return <div>Loading...</div>;
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/campaigns"} text={"Manage Campaigns"} />
+        <BreadcrumbsLastItem text={"Select Design"} />
+      </BreadcrumbsWrapper>
+      <PageNameNew title={"Select Design"} />
       <CampaignSteps step={1} />
       <div className="join my-4">
         {products.length > 0 && (
