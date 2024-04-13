@@ -206,7 +206,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                               }
                             />
                           </div>
-                          <div className="mt-10 h-14">
+                          <div className="mt-4 mb-8">
                             {!loadingAddToCart && showAddToBag && (
                               <div className={"flex flex-col items-center"}>
                                 <button
