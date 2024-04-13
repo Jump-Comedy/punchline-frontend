@@ -83,7 +83,7 @@ describe("errorHandler", () => {
   it("when alert type is passed, message is dispatched as success", async () => {
     const func = async () => undefined;
     await useErrorHandler(func, {
-      display: "alert",
+      successDisplay: "alert",
       successMessage: "success message",
     })();
     expect(dispatchFake.callCount).to.be.equals(2);

@@ -11,7 +11,8 @@ type DisplayType = "toast" | "alert";
 
 interface Options {
   successMessage?: string;
-  display?: DisplayType;
+  successDisplay?: DisplayType;
+  errorDisplay?: DisplayType;
   onErrorHandler?: (error: any) => void;
   showLoader?: boolean;
 }
@@ -24,17 +25,14 @@ export function useErrorHandler<T extends any[], R>(
 
   return async function (...args: T) {
     let result;
-    console.log("in");
     dispatch(clearMessages());
-    console.log("here");
     if (options?.showLoader) {
-      console.log("showing loader");
       dispatch(setIsLoading(true));
     }
     try {
       result = await func(...args);
       if (options?.successMessage) {
-        if (options?.display === "alert") {
+        if (options?.successDisplay === "alert") {
           dispatch(addSuccess(options.successMessage));
         } else {
           toast.success(options.successMessage, toastOptions);
@@ -45,7 +43,7 @@ export function useErrorHandler<T extends any[], R>(
         options.onErrorHandler(error);
       }
       const errorMessage = extractErrorMessage(error);
-      if (options?.display === "alert") {
+      if (options?.successDisplay === "alert") {
         dispatch(addError(errorMessage));
       } else {
         toast.warning(errorMessage, toastOptions);
