@@ -14,6 +14,14 @@ function messagesWereCleared() {
     "messages/clearMessages",
   );
 }
+
+function onlyBannerMessagesWereCleared() {
+  expect(dispatchFake.firstCall.firstArg.type).to.be.equals(
+    "messages/clearMessages",
+  );
+  expect(dispatchFake.callCount).to.be.equals(1);
+}
+
 function loadWasShown() {
   expect(dispatchFake.getCall(1).firstArg.type).to.be.equals(
     "site/setIsLoading",
@@ -40,10 +48,7 @@ describe("errorHandler", () => {
   it("default options, function value is returned if no error happens", async () => {
     const func = async () => "strawberries";
     expect(await useErrorHandler(func)()).to.be.equals("strawberries");
-    expect(dispatchFake.firstCall.firstArg.type).to.be.equals(
-      "messages/clearMessages",
-    );
-    expect(dispatchFake.callCount).to.be.equals(1);
+    onlyBannerMessagesWereCleared();
     expect(toastWarningFake.callCount).to.be.equals(0);
     expect(toastSuccessFake.callCount).to.be.equals(0);
   });
@@ -52,7 +57,7 @@ describe("errorHandler", () => {
       throw new Error("error message");
     };
     await useErrorHandler(func)();
-    expect(dispatchFake.callCount).to.be.equals(1);
+    onlyBannerMessagesWereCleared();
     expect(toastWarningFake.callCount).to.be.equals(1);
     expect(toastWarningFake.firstCall.firstArg).to.be.equals("error message");
     expect(toastSuccessFake.callCount).to.be.equals(0);
@@ -80,7 +85,7 @@ describe("errorHandler", () => {
       "error message",
     );
   });
-  it("when alert type is passed, message is dispatched as success", async () => {
+  it("when success alert type is passed, message is dispatched as success", async () => {
     const func = async () => undefined;
     await useErrorHandler(func, {
       successDisplay: "alert",
@@ -97,6 +102,26 @@ describe("errorHandler", () => {
     );
     expect(dispatchFake.lastCall.firstArg.payload).to.be.equals(
       "success message",
+    );
+  });
+  it("when error alert type is passed, error message is dispatched as banner", async () => {
+    const func = async () => {
+      throw new Error("error message");
+    };
+    await useErrorHandler(func, {
+      errorDisplay: "alert",
+    })();
+    expect(dispatchFake.callCount).to.be.equals(2);
+    expect(toastWarningFake.callCount).to.be.equals(0);
+    expect(toastSuccessFake.callCount).to.be.equals(0);
+    expect(dispatchFake.firstCall.firstArg.type).to.be.equals(
+      "messages/clearMessages",
+    );
+    expect(dispatchFake.lastCall.firstArg.type).to.be.equals(
+      "messages/addError",
+    );
+    expect(dispatchFake.lastCall.firstArg.payload).to.be.equals(
+      "error message",
     );
   });
   it("loader is shown when showLoader is passed on a success", async () => {
@@ -153,6 +178,7 @@ describe("errorHandler", () => {
       throw Object.assign(new Error(), { data: { error: "e.data.error" } });
     };
     await useErrorHandler(func, {})();
+    onlyBannerMessagesWereCleared();
     expect(toastWarningFake.firstCall.firstArg).to.be.equals("e.data.error");
   });
   it("e.data.error[0] is shown as error message", async () => {
@@ -162,6 +188,7 @@ describe("errorHandler", () => {
       });
     };
     await useErrorHandler(func, {})();
+    onlyBannerMessagesWereCleared();
     expect(toastWarningFake.firstCall.firstArg).to.be.equals("e.data.error[0]");
   });
   it("e.data.error[0].message is shown as error message", async () => {
@@ -171,6 +198,7 @@ describe("errorHandler", () => {
       });
     };
     await useErrorHandler(func, {})();
+    onlyBannerMessagesWereCleared();
     expect(toastWarningFake.firstCall.firstArg).to.be.equals(
       "e.data.error[0].message",
     );

@@ -9,7 +9,7 @@ import {
   useLazyGetMetaPagesQuery,
 } from "@store/adsSlice";
 import { useRouter } from "next/navigation";
-import { useErrorHandler } from "@hooks/error-handler";
+import { useNonModalErrorHandler } from "@hooks/error-handler";
 
 type Inputs = { name: string; campaign_objective: string };
 type CreateMetaCampaignProps = {
@@ -42,7 +42,7 @@ export default function CreateMetaCampaign({
     }
   }
 
-  const onSubmit = useErrorHandler(
+  const onSubmit = useNonModalErrorHandler(
     async (values: Inputs) => {
       if (values.campaign_objective === "OUTCOME_SALES") {
         await validateMetaPixelExists();

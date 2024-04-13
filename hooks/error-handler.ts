@@ -43,7 +43,7 @@ export function useErrorHandler<T extends any[], R>(
         options.onErrorHandler(error);
       }
       const errorMessage = extractErrorMessage(error);
-      if (options?.successDisplay === "alert") {
+      if (options?.errorDisplay === "alert") {
         dispatch(addError(errorMessage));
       } else {
         toast.warning(errorMessage, toastOptions);
@@ -54,6 +54,17 @@ export function useErrorHandler<T extends any[], R>(
     }
     return result;
   };
+}
+
+export function useNonModalErrorHandler<T extends any[], R>(
+  func: Func<T, R>,
+  options?: Options,
+): (...args: T) => Promise<R | undefined> {
+  return useErrorHandler(func, {
+    errorDisplay: "alert",
+    successDisplay: "alert",
+    ...options,
+  });
 }
 
 function extractErrorMessage(e: any) {
