@@ -3,6 +3,7 @@ import { useToastErrorHandler } from "../hooks/toast-error-handler";
 import { useState } from "react";
 import { FaCircleNotch } from "react-icons/fa";
 import * as React from "react";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function ResendTickets({
   orderId,
@@ -32,12 +33,11 @@ export default function ResendTickets({
         <FaCircleNotch className={"fa-spin h-4 w-4"} />
       )}
       {sendingTicketsLoader !== orderId && (
-        <button
-          className={`${className ? className : "link"}`}
-          onClick={() => sendCustomerTicketsHandler(orderId)}
-        >
-          Send Customer Tickets
-        </button>
+        <ConfirmPromptButton
+          classNames={`${className ? className : "link"}`}
+          buttonLabel={"Send Customer Tickets"}
+          onConfirm={() => sendCustomerTicketsHandler(orderId)}
+        />
       )}
     </div>
   );
