@@ -15,6 +15,7 @@ import Head from "next/head";
 import Image from "next/image";
 import {
   FaAddressCard,
+  FaBuysellads,
   FaChair,
   FaEnvelopeSquare,
   FaFileInvoice,
@@ -90,10 +91,10 @@ const nav: NavItem[] = [
   {
     name: "Ad Campaigns",
     href: "/admin/ad-campaigns",
-    icon: FaAddressCard,
+    icon: FaBuysellads,
     current: false,
     roles: [ROLE_ADMIN],
-    privileges: [],
+    privileges: [Privileges.FULL],
   },
   {
     name: "Payments",
