@@ -30,6 +30,7 @@ function onDragStart(event: PIXI.FederatedPointerEvent) {
   obj.dragObjStart.copyFrom(obj.position);
   obj.dragGlobalStart = new PIXI.Point();
   obj.dragGlobalStart.copyFrom(event.data.global);
+  event.stopPropagation();
 }
 
 function onDragEnd(event: any) {
