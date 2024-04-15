@@ -1,3 +1,4 @@
+"use client";
 import { memo, useCallback, useState } from "react";
 import { Hit, MeiliSearch, MultiSearchResult } from "meilisearch";
 import { useRouter } from "next/navigation";

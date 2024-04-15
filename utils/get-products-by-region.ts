@@ -101,9 +101,9 @@ export async function getProductById(id: string): Promise<Product> {
   return product;
 }
 
-export async function getProductBySlug(slug: string) {
+export async function getProductBySlug(slug: string): Promise<Product | null> {
   const productId = await getProductIdBySlug(slug);
-  return await getProductById(productId);
+  return productId ? await getProductById(productId) : null;
 }
 
 export async function getProductIdBySlug(slug: string): Promise<string> {

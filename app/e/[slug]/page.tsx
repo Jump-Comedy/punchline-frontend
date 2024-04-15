@@ -5,15 +5,19 @@ import { generateProductMetadata } from "../../../utils/generate-metadata";
 import {
   getProductBySlug,
   getProductIdBySlug,
-} from "../../../utils/get-products-by-region";
-import Fallback from "../../../components/fallback";
+} from "@utils/get-products-by-region";
+import Fallback from "@components/fallback";
 import { Suspense } from "react";
 import dayjs from "dayjs";
 import { Product } from "@models/models";
+import { notFound } from "next/navigation";
 
 const format = "YYYY-MM-DDTHH:mmZ";
 export default async function Page({ params }: any) {
   const product = await getData(params.slug);
+  if (!product) {
+    return notFound();
+  }
   const jsonLd = getJsonLd(product);
 
   return (
@@ -31,12 +35,16 @@ export default async function Page({ params }: any) {
   );
 }
 
-async function getData(slug: string) {
-  return productTransformer(await getProductBySlug(slug));
+async function getData(slug: string): Promise<Product | null> {
+  const product = await getProductBySlug(slug);
+  return product ? productTransformer(product) : null;
 }
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  return await generateProductMetadata(await getProductIdBySlug(params.slug));
+  const productId = await getProductIdBySlug(params.slug);
+  return productId
+    ? await generateProductMetadata(productId)
+    : { title: "Not Found" };
 }
 
 function getJsonLd(product: Product) {
