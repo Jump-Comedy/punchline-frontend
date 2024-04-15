@@ -94,7 +94,7 @@ const nav: NavItem[] = [
     icon: FaBuysellads,
     current: false,
     roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
+    privileges: [],
   },
   {
     name: "Payments",
