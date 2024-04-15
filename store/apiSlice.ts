@@ -47,7 +47,7 @@ import {
     ReferralFeeAmounts,
     ReferralTransaction,
     ReferredAccountTotal,
-    Review,
+    Review, ReviewAnalyzerResults,
     SeatAllocation,
     SeatingChart,
     Subscriber,
@@ -668,8 +668,9 @@ export const apiSlice = createApi({
         getReviews: builder.query<PaginatedList<Review>, string>({
             query: (productId) => ( {url: `/admin/products/${productId}/reviews`} )
         }),
-        getReviewsByUser: builder.query<PaginatedList<Review>, void>({
-            query: () => ( {url: `/admin/reviews`} )
+        getReviewsByUser: builder.query<ReviewAnalyzerResults, void>({
+            query: () => ( {url: `/admin/reviews`} ),
+            transformResponse: (response: {data: ReviewAnalyzerResults}) => response.data
         }),
         getCustomerReviews: builder.query<PaginatedList<Review>, void>({
             query: () => ( `/store/authenticated/reviews`)
