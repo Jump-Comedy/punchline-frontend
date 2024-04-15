@@ -2,19 +2,21 @@
 import {
   useGetOrderDetailQuery,
   useSwapTicketsMutation,
-} from "../../../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { Form, Formik } from "formik";
-import { SelectInput } from "../../../../../../../components/forms/select-input";
-import { getVariantShowtimeOnly } from "../../../../../../../components/variant-info";
+import { SelectInput } from "@components/forms/select-input";
+import { getVariantShowtimeOnly } from "@components/variant-info";
 import React, { useEffect, useState } from "react";
 import { LineItem, ProductVariant } from "@medusajs/medusa";
-import { PageNameNew } from "../../../../../../../components/page-name-new";
-import useProductsToManage from "../../../../../../../hooks/products-to-manage";
-import { EventListFilterTypes } from "../../../../../../../models/models";
-import { useToastErrorHandler } from "../../../../../../../hooks/toast-error-handler";
+import { PageNameNew } from "@components/page-name-new";
+import useProductsToManage from "@hooks/products-to-manage";
+import { EventListFilterTypes } from "@models/models";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { ToastContainer } from "react-toastify";
-import Link from "next/link";
 import { FaCircleNotch } from "react-icons/fa";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export type SwapValues = {
   variantId: string;
@@ -50,20 +52,18 @@ export default function Page({ params }: any) {
   if (!order || !lineItem || !products) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/analytics/orders"}>Orders</Link>
-          </li>
-          <li>
-            <Link href={"/admin/analytics/orders"}>
-              Orders {order.display_id} Details
-            </Link>
-          </li>
-          <li>Swap Tickets</li>
-        </ul>
-      </div>
-      <PageNameNew title={"Swap Tickets"} />
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={"/admin/analytics/orders"}
+          text={"Manage Orders"}
+        />
+        <BreadcrumbsLink
+          href={`/admin/analytics/orders/${order.id}`}
+          text={`Order ${order.display_id} Details`}
+        />
+        <BreadcrumbsLastItem text={"Swap Tickets"} />
+      </BreadcrumbsWrapper>
+      <PageNameNew title={`Swap Tickets for Order ${order.display_id}`} />
       <div className={"flex w-fit"}>
         <Formik
           initialValues={{

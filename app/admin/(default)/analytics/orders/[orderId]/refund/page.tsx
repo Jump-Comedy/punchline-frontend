@@ -1,10 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { Order } from "@medusajs/medusa";
-import Link from "next/link";
 import { PageNameNew } from "../../../../../../../components/page-name-new";
 import { useMedusa } from "../../../../../../../hooks/medusa";
 import RefundItemForm from "../../../../../../../components/refund-item-form";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 
 export default function Page({ params }: any) {
   const [order, setOrder] = useState<Order | undefined>();
@@ -19,19 +21,17 @@ export default function Page({ params }: any) {
   if (!order) return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/analytics/orders"}>Orders</Link>
-          </li>
-          <li>
-            <Link href={`/admin/analytics/orders/${order.id}`}>
-              Order #{order.display_id} Details
-            </Link>
-          </li>
-          <li>Refund</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={"/admin/analytics/orders"}
+          text={"Manage Orders"}
+        />
+        <BreadcrumbsLink
+          href={`/admin/analytics/orders/${order.id}`}
+          text={`Order ${order.display_id} Details`}
+        />
+        <BreadcrumbsLastItem text={"Refund"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={`Issue Refund for Order #${order.display_id}`} />
       <div className={"flex flex-col gap-y-2"}>
         {order.items.map((item) => (

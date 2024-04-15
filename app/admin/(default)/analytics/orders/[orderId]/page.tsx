@@ -1,13 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useGetOrderDetailQuery } from "../../../../../../store/apiSlice";
-import Head from "next/head";
-import { ViewOrder } from "../../../../../../components/view-order";
-import Link from "next/link";
-import { PageName } from "../../../../../../components/page-name";
-import ResendTickets from "../../../../../../components/resend-tickets";
-import DownloadTickets from "../../../../../../components/download-tickets";
 import * as React from "react";
+import { useEffect, useState } from "react";
+import { useGetOrderDetailQuery } from "@store/apiSlice";
+import { ViewOrder } from "@components/view-order";
+import Link from "next/link";
+import { PageName } from "@components/page-name";
+import ResendTickets from "@components/resend-tickets";
+import DownloadTickets from "@components/download-tickets";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
@@ -20,18 +22,14 @@ export default function Page({ params }: any) {
   if (!order) return <></>;
   return (
     <>
-      <Head>
-        <title>Order #{order.id}</title>
-      </Head>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/analytics/orders"}>Orders</Link>
-          </li>
-          <li>Order #{order.display_id} Details</li>
-        </ul>
-      </div>
-      <PageName title={"Order Details"} />
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={"/admin/analytics/orders"}
+          text={"Manage Orders"}
+        />
+        <BreadcrumbsLastItem text={`Order ${order.display_id} Details`} />
+      </BreadcrumbsWrapper>
+      <PageName title={`Order ${order.display_id} Details`} />
 
       <div className={"flex flex-col gap-y-2 w-fit"}>
         {isRefundable && (
