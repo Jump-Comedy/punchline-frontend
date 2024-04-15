@@ -1,5 +1,5 @@
 "use client";
-
+import { useFeatureFlagEnabled } from "posthog-js/react";
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
 import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
@@ -55,7 +55,7 @@ type AdminLayoutProps = {
   pageName?: string;
 };
 
-const nav: NavItem[] = [
+const getNav = (): NavItem[] => [
   {
     name: "Dashboard",
     href: "/admin/dashboard",
@@ -263,6 +263,12 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
   const posthog = usePostHog();
+  const flagEnabled = useFeatureFlagEnabled("ad_campaigns");
+  const nav = getNav();
+  if (!flagEnabled) {
+    // remove ad campaigns
+    nav.splice(4, 1);
+  }
 
   useEffect(() => {
     if (!loggedIn) return;
