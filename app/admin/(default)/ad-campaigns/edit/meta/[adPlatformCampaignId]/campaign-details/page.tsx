@@ -10,7 +10,6 @@ import {
   useGetAdPlatformCampaignQuery,
   useUpdateMetaCampaignMutation,
 } from "@store/adsSlice";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useRouter } from "next/navigation";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
@@ -19,6 +18,7 @@ import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { TextInput } from "@components/forms/text-input";
 import { EditableField } from "@components/forms/editable-field";
 import MetaCampaignStatus from "@components/ad-campaigns/meta-campaign-status";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const { meta_campaign, refetchMetaCampaign } = useMetaCampaign(
@@ -30,14 +30,31 @@ export default function Page({ params }: any) {
   const [deleteMetaCampaign] = useDeleteMetaCampaignMutation();
   const router = useRouter();
   const [updateMetaCampaign] = useUpdateMetaCampaignMutation();
-  const deleteCampaign = useToastErrorHandler(async () => {
-    if (!adPlatformCampaign) return;
-    await deleteMetaCampaign({
-      ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
-      meta_campaign_id: meta_campaign.id,
-    }).unwrap();
-    router.push("/admin/ad-campaigns");
-  }, "Succesfully deleted");
+  const deleteCampaign = useErrorHandler(
+    async () => {
+      if (!adPlatformCampaign) return;
+      await deleteMetaCampaign({
+        ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
+        meta_campaign_id: meta_campaign.id,
+      }).unwrap();
+      router.push("/admin/ad-campaigns");
+    },
+    { successMessage: "Successfully deleted", showLoader: true },
+  );
+
+  const onNameSave = useErrorHandler(
+    async (values: any) => {
+      if (!adPlatformCampaign) return;
+      await updateMetaCampaign({
+        field: "name",
+        value: values.name,
+        meta_campaign_id: meta_campaign.id,
+        ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
+      }).unwrap();
+      refetchMetaCampaign();
+    },
+    { showLoader: true, successMessage: "Saved campaign name" },
+  );
 
   if (!meta_campaign || !adPlatformCampaign) return <div>Loading...</div>;
   return (
@@ -61,18 +78,8 @@ export default function Page({ params }: any) {
               <td>
                 <EditableField
                   initialValues={{ name: meta_campaign.name }}
-                  saveMessage={"Saved name"}
                   display={meta_campaign.name}
-                  onSave={async (values: any) => {
-                    await updateMetaCampaign({
-                      field: "name",
-                      value: values.name,
-                      meta_campaign_id: meta_campaign.id,
-                      ad_platform_account_id:
-                        adPlatformCampaign.ad_platform_account.id,
-                    }).unwrap();
-                    refetchMetaCampaign();
-                  }}
+                  onSave={onNameSave}
                 >
                   {(props: any) => <TextInput name={"name"} />}
                 </EditableField>
