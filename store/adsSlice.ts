@@ -1,102 +1,357 @@
 // Import the RTK Query methods from the React-specific entry point
-import {createApi} from '@reduxjs/toolkit/query/react'
-import {adsBaseQuery} from "./customBaseQuery";
-import {AdCampaign, AdPlatformAccount, MetaCity, ReferenceData, Ticket} from "../models/models";
-
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { adsBaseQuery } from "./customBaseQuery";
+import {
+  AdPlatformAccount,
+  AdPlatformCampaign,
+  ReferenceData,
+} from "../models/models";
+import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 
 // Define our single API slice object
 export const adsSlice = createApi({
-    // The cache reducer expects to be added at `state.api` (already default - this is optional)
-    reducerPath: 'adsApi',
-    baseQuery: adsBaseQuery,
-    // The "endpoints" represent operations and requests for this server
-    endpoints: builder => ({
-        getAdPlatformAccounts: builder.query<AdPlatformAccount[], string>({
-            query: (accountId) => `/api/accounts/${accountId}/ad-platform-accounts`,
-            transformResponse: (response: {data: AdPlatformAccount[]}) => response.data,
-        }),
-        getAdCampaigns: builder.query<AdCampaign[], string>({
-            query: (accountId) => `/api/accounts/${accountId}/ad-campaigns`,
-            transformResponse: (response: {data: AdCampaign[]}) => response.data,
-        }),
-        getMetaCountries: builder.query<ReferenceData[], void>({
-            query: () => `/api/references/meta/countries`,
-            transformResponse: (response: {data: ReferenceData[]}) => response.data,
-        }),
-        getMetaBudgetTypes: builder.query<ReferenceData[], void>({
-            query: () => `/api/references/meta/budget-types`,
-            transformResponse: (response: {data: ReferenceData[]}) => response.data,
-        }),
-        getMetaCustomAudiences: builder.query<any[], string>({
-            query: (ad_platform_account_id) => `/api/meta/custom-audiences?ad_platform_account_id=${ad_platform_account_id}`,
-            transformResponse: (response: {data: any}) => response.data,
-        }),
-        getMetaAdCreatives: builder.query<any, string>({
-            query: (ad_platform_account_id) => `/api/meta/ad-creatives?ad_platform_account_id=${ad_platform_account_id}`,
-            transformResponse: (response: {data: any}) => response.data,
-        }),
-        getMetaPages: builder.query<any, string>({
-            query: (ad_platform_account_id) => `/api/meta/pages?ad_platform_account_id=${ad_platform_account_id}`,
-            transformResponse: (response: {data: any}) => response.data,
-        }),
-        getMetaAdPixels: builder.query<any, string>({
-            query: (ad_platform_account_id) => `/api/meta/ad-pixels?ad_platform_account_id=${ad_platform_account_id}`,
-            transformResponse: (response: {data: any}) => response.data,
-        }),
-        searchMetaCities: builder.query<MetaCity[], {ad_platform_account_id: number, search_string: string, country_code: string}>({
-            query: (payload) => `/api/meta/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}&country_code=${payload.country_code}`,
-            transformResponse: (response: {data: MetaCity[]}) => response.data,
-        }),
-        getAdPlatformAccount: builder.query<AdPlatformAccount, number>({
-            query: (id) => `/api/ad-platform-accounts/${id}`,
-            transformResponse: (response: {data: AdPlatformAccount}) => response.data,
-        }),
-        updateMetaAdAccounts: builder.mutation<void, any>({
-            query: (payload) => ({
-                url: `/api/meta/update-ad-accounts`,
-                method: 'POST',
-                body: payload
-            })
-        }),
-        createCustomAudience: builder.mutation<any, any>({
-            query: (payload) => ({
-                url: `/api/meta/custom-audiences`,
-                method: 'POST',
-                body: payload
-            })
-        }),
-        createMetaAdCreative: builder.mutation<any, any>({
-            query: (payload) => ({
-                url: `/api/meta/ad-creatives`,
-                method: 'POST',
-                body: payload
-            })
-        }),
-        createMetaCampaign: builder.mutation<any, any>({
-            query: (payload) => ({
-                url: `/api/meta/campaigns`,
-                method: 'POST',
-                body: payload
-            })
-        }),
-    })
-})
-
+  // The cache reducer expects to be added at `state.api` (already default - this is optional)
+  reducerPath: "adsApi",
+  baseQuery: adsBaseQuery,
+  // The "endpoints" represent operations and requests for this server
+  endpoints: (builder) => ({
+    getAdPlatformAccounts: builder.query<AdPlatformAccount[], string>({
+      query: (accountId) => `/api/accounts/${accountId}/ad-platform-accounts`,
+      transformResponse: (response: { data: AdPlatformAccount[] }) =>
+        response.data,
+    }),
+    getAdCampaigns: builder.query<AdPlatformCampaign[], string>({
+      query: (accountId) => `/api/accounts/${accountId}/ad-campaigns`,
+      transformResponse: (response: { data: AdPlatformCampaign[] }) =>
+        response.data,
+    }),
+    getMetaCountries: builder.query<ReferenceData[], void>({
+      query: () => `/api/references/meta/countries`,
+      transformResponse: (response: { data: ReferenceData[] }) => response.data,
+    }),
+    getMetaCampaign: builder.query<any, string>({
+      query: (ad_platform_campaign_id) =>
+        `/api/meta/campaigns/${ad_platform_campaign_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaAdSet: builder.query<
+      any,
+      {
+        ad_platform_account_id?: string;
+        meta_ad_set_id: string;
+        ad_platform_campaign_id?: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/ad-sets/${payload.meta_ad_set_id}`,
+        params: {
+          ad_platform_account_id: payload.ad_platform_account_id,
+          ad_platform_campaign_id: payload.ad_platform_campaign_id,
+        },
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaBudgetTypes: builder.query<ReferenceData[], void>({
+      query: () => `/api/references/meta/budget-types`,
+      transformResponse: (response: { data: ReferenceData[] }) => response.data,
+    }),
+    getMetaCampaignObjectives: builder.query<ReferenceData[], void>({
+      query: () => `/api/references/meta/campaign-objectives`,
+      transformResponse: (response: { data: ReferenceData[] }) => response.data,
+    }),
+    getCallToActionTypes: builder.query<ReferenceData[], void>({
+      query: () => `/api/references/meta/call-to-action-types`,
+      transformResponse: (response: { data: ReferenceData[] }) => response.data,
+    }),
+    getMetaCustomAudiences: builder.query<any[], string>({
+      query: (ad_platform_account_id) =>
+        `/api/meta/custom-audiences?ad_platform_account_id=${ad_platform_account_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaAdCreatives: builder.query<any, string>({
+      query: (ad_platform_account_id) =>
+        `/api/meta/ad-creatives?ad_platform_account_id=${ad_platform_account_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaPages: builder.query<any, string>({
+      query: (ad_platform_account_id) =>
+        `/api/meta/pages?ad_platform_account_id=${ad_platform_account_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaAdPixels: builder.query<any, string>({
+      query: (ad_platform_account_id) =>
+        `/api/meta/ad-pixels?ad_platform_account_id=${ad_platform_account_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaCampaignAdSets: builder.query<any, string>({
+      query: (ad_platform_campaign_id) =>
+        `/api/meta/campaigns/${ad_platform_campaign_id}/ad-sets`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaAdsInAdSets: builder.query<
+      any,
+      { ad_platform_campaign_id: string | number; meta_ad_set_id: string }
+    >({
+      query: (payload) =>
+        `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets/${payload.meta_ad_set_id}/ads`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaAdPreview: builder.query<
+      any,
+      { ad_platform_account_id: string; meta_ad_id: string; ad_format: string }
+    >({
+      query: (payload) =>
+        `/api/meta/ads/${payload.meta_ad_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaAdCreativePreview: builder.query<
+      any,
+      {
+        ad_platform_account_id: string;
+        meta_ad_creative_id: string;
+        ad_format: string;
+      }
+    >({
+      query: (payload) =>
+        `/api/meta/ad-creatives/${payload.meta_ad_creative_id}/preview?ad_format=${payload.ad_format}&ad_platform_account_id=${payload.ad_platform_account_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getMetaObjectStorySpecPreview: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/meta/object-story-spec-preview`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    searchMetaCities: builder.query<
+      MetaCity[],
+      { ad_platform_account_id: string; search_string: string }
+    >({
+      query: (payload) =>
+        `/api/meta/search/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
+      transformResponse: (response: { data: MetaCity[] }) => response.data,
+    }),
+    searchMetaCountries: builder.query<
+      MetaCountry[],
+      { ad_platform_account_id: string; search_string: string }
+    >({
+      query: (payload) =>
+        `/api/meta/search/countries?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
+      transformResponse: (response: { data: MetaCountry[] }) => response.data,
+    }),
+    searchMetaInterests: builder.query<
+      MetaInterest[],
+      { ad_platform_account_id: string; search_string: string }
+    >({
+      query: (payload) =>
+        `/api/meta/search/interests?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
+      transformResponse: (response: { data: MetaInterest[] }) => response.data,
+    }),
+    getAdPlatformAccount: builder.query<AdPlatformAccount, string>({
+      query: (id) => `/api/ad-platform-accounts/${id}`,
+      transformResponse: (response: { data: AdPlatformAccount }) =>
+        response.data,
+    }),
+    getAdPlatformCampaign: builder.query<AdPlatformCampaign, string>({
+      query: (id) => `/api/ad-platform-campaigns/${id}`,
+      transformResponse: (response: { data: AdPlatformCampaign }) =>
+        response.data,
+    }),
+    updateMetaAdAccounts: builder.mutation<void, any>({
+      query: (payload) => ({
+        url: `/api/meta/update-ad-accounts`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    createCustomAudience: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/meta/custom-audiences`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    createMetaAdCreative: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/meta/ad-creatives`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    createMetaCampaign: builder.mutation<number, any>({
+      query: (payload) => ({
+        url: `/api/meta/campaigns`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: number }) => response.data,
+    }),
+    createMetaAdSet: builder.mutation<number, any>({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets`,
+        method: "POST",
+        body: {
+          ...payload,
+          ad_platform_campaign_id: undefined,
+          budget_amount: Number(payload.budget_amount),
+          bid_amount: Number(payload.bid_amount),
+        },
+      }),
+      transformResponse: (response: { data: number }) => response.data,
+    }),
+    createMetaAd: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.ad_platform_campaign_id}/ad-sets/${payload.meta_ad_set_id}/ads`,
+        method: "POST",
+        body: { meta_ad_creative_id: payload.meta_ad_creative_id },
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    deleteAdCreative: builder.mutation<
+      any,
+      { ad_platform_account_id: string; meta_ad_creative_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/ad-creatives/${payload.meta_ad_creative_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "DELETE",
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    deleteMetaCampaign: builder.mutation<
+      any,
+      { ad_platform_account_id: string; meta_campaign_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.meta_campaign_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "DELETE",
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    deleteMetaAd: builder.mutation<
+      any,
+      { ad_platform_account_id: string; meta_ad_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/ads/${payload.meta_ad_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "DELETE",
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    updateMetaAdSet: builder.mutation<
+      any,
+      {
+        field: string;
+        meta_ad_set_id: string;
+        ad_platform_account_id: string;
+        value: any;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/ad-sets/${payload.meta_ad_set_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+        body: { field: payload.field, value: payload.value },
+      }),
+    }),
+    updateMetaCampaign: builder.mutation<
+      any,
+      {
+        field: string;
+        meta_campaign_id: string;
+        ad_platform_account_id: string;
+        value: any;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.meta_campaign_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+        body: { field: payload.field, value: payload.value },
+      }),
+    }),
+    updateMetaAd: builder.mutation<
+      any,
+      {
+        field: string;
+        meta_ad_id: string;
+        ad_platform_account_id: string;
+        value: any;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/ads/${payload.meta_ad_id}?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+        body: { field: payload.field, value: payload.value },
+      }),
+    }),
+    getInstagramActorIdsByPageId: builder.query<
+      { id: number }[],
+      {
+        meta_page_id: string;
+        ad_platform_account_id: string;
+      }
+    >({
+      query: (payload) =>
+        `/api/meta/pages/${payload.meta_page_id}/instagram-actor-ids?ad_platform_account_id=${payload.ad_platform_account_id}`,
+      transformResponse: (response: { data: { id: number }[] }) =>
+        response.data,
+    }),
+    createInstagramActorIdsByPageId: builder.mutation<
+      any,
+      {
+        meta_page_id: string;
+        ad_platform_account_id: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/pages/${payload.meta_page_id}/instagram-actor-ids?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+      }),
+    }),
+    getSignedCustomAudienceTos: builder.query<string, string>({
+      query: (ad_platform_account_id) =>
+        `/api/meta/signed-custom-audience-tos?ad_platform_account_id=${ad_platform_account_id}`,
+      transformResponse: (response: { data: string }) => response.data,
+    }),
+  }),
+});
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-    useCreateMetaCampaignMutation,
-    useGetMetaAdPixelsQuery,
-    useCreateMetaAdCreativeMutation,
-    useGetMetaPagesQuery,
-    useGetMetaAdCreativesQuery,
-    useCreateCustomAudienceMutation,
-    useGetMetaCustomAudiencesQuery,
-    useGetMetaBudgetTypesQuery,
-    useLazyGetAdPlatformAccountQuery,
-    useLazySearchMetaCitiesQuery,
-    useGetMetaCountriesQuery,
-    useLazyGetAdCampaignsQuery,
-    useLazyGetAdPlatformAccountsQuery,
-    useUpdateMetaAdAccountsMutation,
-} = adsSlice
+  useGetSignedCustomAudienceTosQuery,
+  useCreateInstagramActorIdsByPageIdMutation,
+  useLazyGetInstagramActorIdsByPageIdQuery,
+  useUpdateMetaAdMutation,
+  useUpdateMetaCampaignMutation,
+  useUpdateMetaAdSetMutation,
+  useDeleteMetaCampaignMutation,
+  useGetMetaCampaignQuery,
+  useGetMetaAdSetQuery,
+  useCreateMetaAdSetMutation,
+  useDeleteMetaAdMutation,
+  useDeleteAdCreativeMutation,
+  useGetMetaObjectStorySpecPreviewMutation,
+  useLazyGetMetaAdCreativePreviewQuery,
+  useGetCallToActionTypesQuery,
+  useLazyGetMetaAdPreviewQuery,
+  useCreateMetaAdMutation,
+  useLazyGetMetaAdsInAdSetsQuery,
+  useGetMetaCampaignAdSetsQuery,
+  useGetAdPlatformCampaignQuery,
+  useGetMetaCampaignObjectivesQuery,
+  useCreateMetaCampaignMutation,
+  useLazyGetMetaAdPixelsQuery,
+  useCreateMetaAdCreativeMutation,
+  useGetMetaPagesQuery,
+  useLazyGetMetaPagesQuery,
+  useLazyGetMetaAdCreativesQuery,
+  useCreateCustomAudienceMutation,
+  useGetMetaCustomAudiencesQuery,
+  useGetMetaBudgetTypesQuery,
+  useLazySearchMetaCitiesQuery,
+  useLazySearchMetaInterestsQuery,
+  useLazySearchMetaCountriesQuery,
+  useGetMetaCountriesQuery,
+  useLazyGetAdCampaignsQuery,
+  useLazyGetAdPlatformAccountsQuery,
+  useUpdateMetaAdAccountsMutation,
+} = adsSlice;

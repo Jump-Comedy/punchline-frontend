@@ -7,15 +7,15 @@ module.exports = {
   ],
   theme: {
     extend: {
-      colors:{
-        jump: '#C2133E'
-      }
+      colors: {
+        jump: "#C2133E",
+      },
     },
   },
   plugins: [
     // ...
-    require('@tailwindcss/aspect-ratio'),
-    require('@tailwindcss/typography'),
+    require("@tailwindcss/aspect-ratio"),
+    require("@tailwindcss/typography"),
     require("daisyui"),
   ],
   daisyui: {
@@ -28,5 +28,4 @@ module.exports = {
     prefix: "",
     darkTheme: "light",
   },
-
-}
+};

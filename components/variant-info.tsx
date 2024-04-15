@@ -1,73 +1,96 @@
-import {ProductVariant} from "@medusajs/medusa";
-import {toShowtime} from "../utils/date";
-import {Product} from "../models/models";
+import { ProductVariant } from "@medusajs/medusa";
+import { toShowtime } from "../utils/date";
+import { Product } from "../models/models";
 import dayjs from "dayjs";
-dayjs.extend(require('dayjs/plugin/utc'))
-dayjs.extend(require('dayjs/plugin/isSameOrAfter'))
+dayjs.extend(require("dayjs/plugin/utc"));
+dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 type VariantInfoProps = {
-    variant: ProductVariant
-}
+  variant: ProductVariant;
+};
 
-export function VariantInfo({variant}: VariantInfoProps) {
-    return getVariantDisplayTitle(variant)
+export function VariantInfo({ variant }: VariantInfoProps) {
+  return getVariantDisplayTitle(variant);
 }
 
 export const getVariantShowtimeOnly = (variant: ProductVariant) => {
-    return toShowtime(variant.startsAt)
-}
+  return toShowtime(variant.startsAt);
+};
 
 export const getVariantsShowtimeOnly = (product: Product) => {
-    return product.variants.map(v => getVariantShowtimeOnly(v)).join(", ")
-}
+  return product.variants.map((v) => getVariantShowtimeOnly(v)).join(", ");
+};
 
 export const getCondensedShowtimes = (product: Product) => {
-    let result = ""
-    product.variants.forEach( (value, index) => {
-        result += toShowtime(value.startsAt, 'ddd MMM D, h:mm A')
-        if (index !== product.variants.length-1) {
-            result += ", "
-        }
-    })
-    return result
-}
+  let result = "";
+  product.variants.forEach((value, index) => {
+    result += toShowtime(value.startsAt, "ddd MMM D, h:mm A");
+    if (index !== product.variants.length - 1) {
+      result += ", ";
+    }
+  });
+  return result;
+};
 
 export function isUtcShowtimeInFuture(date: Date): boolean {
-    if (!date) return true
-    // @ts-ignore
-    const threeHoursAgo = dayjs.utc().subtract(3, "h")
-    // @ts-ignore
-    return dayjs.utc(date).isSameOrAfter(threeHoursAgo)
+  if (!date) return true;
+  // @ts-ignore
+  const threeHoursAgo = dayjs.utc().subtract(3, "h");
+  // @ts-ignore
+  return dayjs.utc(date).isSameOrAfter(threeHoursAgo);
 }
 
 type ConsolidatedShowTimesOptions = {
-    hidePast?: boolean
-}
-export const consolidatedShowtimes = (product: Product, options?: ConsolidatedShowTimesOptions) => {
-    let showtimes = product.variants.map(v => (
-        {startsAt: v.startsAt, startsAtUtc: v.startsAtUtc}
-    ))
+  hidePast?: boolean;
+};
+export const consolidatedShowtimes = (
+  product: Product,
+  options?: ConsolidatedShowTimesOptions,
+) => {
+  let showtimes = product.variants.map((v) => ({
+    startsAt: v.startsAt,
+    startsAtUtc: v.startsAtUtc,
+  }));
 
-    if (options && options.hidePast === true) {
-        // @ts-ignore
-        const threeHoursAgo = dayjs.utc().subtract(3, "h")
-        // @ts-ignore
-        showtimes = showtimes.filter(s => (s.startsAtUtc && dayjs.utc(s.startsAtUtc).isSameOrAfter(threeHoursAgo)) || !s.startsAtUtc)
-    }
-    const result = showtimes.map(s => (
-        toShowtime(s.startsAt)
-    )).flat()
-    return [...new Set(result)];
-}
+  if (options && options.hidePast === true) {
+    // @ts-ignore
+    const threeHoursAgo = dayjs.utc().subtract(3, "h");
+    // @ts-ignore
+    showtimes = showtimes.filter(
+      (s) =>
+        (s.startsAtUtc &&
+          // @ts-ignore
+          dayjs.utc(s.startsAtUtc).isSameOrAfter(threeHoursAgo)) ||
+        !s.startsAtUtc,
+    );
+  }
+  const result = showtimes.map((s) => toShowtime(s.startsAt)).flat();
+  return [...new Set(result)];
+};
 
-export const getVariantDisplayTitle = (variant: ProductVariant, withFormatting: boolean = true) => {
-    const showtime = toShowtime(variant.startsAt)
-    const title = variant.title
-    if (!title || title.trim() === '' || title === showtime) {
-        return withFormatting === true ? <div className={"text-lg text-accent"}>{showtime}</div> : <>{showtime}</>
-    } else if (showtime && title) {
-        return withFormatting === true ? <><div className={"text-lg text-accent"}>{showtime}</div>
-            <div className={"text-sm"}>{title}</div></> : <>{showtime} / {title}</>
-    } else {
-        return <div/>
-    }
-}
+export const getVariantDisplayTitle = (
+  variant: ProductVariant,
+  withFormatting: boolean = true,
+) => {
+  const showtime = toShowtime(variant.startsAt);
+  const title = variant.title;
+  if (!title || title.trim() === "" || title === showtime) {
+    return withFormatting === true ? (
+      <div className={"text-lg text-accent"}>{showtime}</div>
+    ) : (
+      <>{showtime}</>
+    );
+  } else if (showtime && title) {
+    return withFormatting === true ? (
+      <>
+        <div className={"text-lg text-accent"}>{showtime}</div>
+        <div className={"text-sm"}>{title}</div>
+      </>
+    ) : (
+      <>
+        {showtime} / {title}
+      </>
+    );
+  } else {
+    return <div />;
+  }
+};

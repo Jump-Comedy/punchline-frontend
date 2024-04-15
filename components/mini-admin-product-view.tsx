@@ -1,69 +1,119 @@
 import Image from "next/image";
 import Link from "next/link";
-import {Product, ProductVariant} from "../models/models";
+import { Product, ProductVariant } from "../models/models";
 import * as React from "react";
-import {consolidatedShowtimes, getCondensedShowtimes} from "./variant-info";
+import { consolidatedShowtimes, getCondensedShowtimes } from "./variant-info";
 import Favorite from "./favorite";
 import DraftStatus from "./draft-status";
 
 type MiniAdminProductViewProps = {
-    product: Product,
-    showCounts?: boolean
-    children?: React.ReactNode
-    onFavoriteChange?: () => void
-    showScanOptionOnly?: boolean
-}
-export default function MiniAdminProductView({showScanOptionOnly, product, children, showCounts, onFavoriteChange}: MiniAdminProductViewProps) {
-
-    return <><div key={`${product.id}-xs`} className={"flex flex-col"}>
+  product: Product;
+  showCounts?: boolean;
+  children?: React.ReactNode;
+  onFavoriteChange?: () => void;
+  showScanOptionOnly?: boolean;
+};
+export default function MiniAdminProductView({
+  showScanOptionOnly,
+  product,
+  children,
+  showCounts,
+  onFavoriteChange,
+}: MiniAdminProductViewProps) {
+  return (
+    <>
+      <div key={`${product.id}-xs`} className={"flex flex-col"}>
         <div className={"flex"}>
-            <div className="avatar indicator">
-                <span className="indicator-item indicator-bottom mb-2 mr-3">
-                                            <Favorite resourceId={product.id}
-                                                      resourceType={"product"}
-                                                      onSuccess={onFavoriteChange}
-                                                      active={product.favorites.find(f => f.product?.id === product.id)}
-                                            />
-                </span>
-                <div className="w-24 rounded">
-                    {product.thumbnail && <Image src={product.thumbnail} alt={product.title} width={100} height={100}/>}
-                </div>
+          <div className="avatar indicator">
+            <span className="indicator-item indicator-bottom mb-2 mr-3">
+              <Favorite
+                resourceId={product.id}
+                resourceType={"product"}
+                onSuccess={onFavoriteChange}
+                active={product.favorites.find(
+                  (f) => f.product?.id === product.id,
+                )}
+              />
+            </span>
+            <div className="w-24 rounded">
+              {product.thumbnail && (
+                <Image
+                  src={product.thumbnail}
+                  alt={product.title}
+                  width={100}
+                  height={100}
+                />
+              )}
             </div>
-            {showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
-                <div>
-                    <DraftStatus status={product.status}/>
-                    <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/scan`}>{product.title}</Link>
+          </div>
+          {showScanOptionOnly && (
+            <div className={"flex flex-col p-2 gap-2"}>
+              <div>
+                <DraftStatus status={product.status} />
+                <Link
+                  className={"text-blue-700 text-sm font-bold"}
+                  href={`/admin/events/${product.id}/scan`}
+                >
+                  {product.title}
+                </Link>
+              </div>
+              <div className={"text-xs text-gray-500"}>
+                {consolidatedShowtimes(product, { hidePast: true }).join(", ")}
+              </div>
+            </div>
+          )}
+          {!showScanOptionOnly && (
+            <div className={"flex flex-col p-2 gap-2"}>
+              <DraftStatus status={product.status} />
+              <div>
+                <Link
+                  className={"text-blue-700 text-sm font-bold"}
+                  href={`/admin/events/${product.id}/edit`}
+                >
+                  {product.title}
+                </Link>
+              </div>
+              <div className={"text-xs text-gray-500"}>
+                {getCondensedShowtimes(product)}
+              </div>
+              <div className={"flex gap-x-1"}>
+                <div className={"btn btn-xs"}>
+                  <Link href={`/admin/events/${product.id}/orders`}>
+                    {showCounts
+                      ? product.variants
+                          .map(
+                            (v) => (v as ProductVariant).orderCount as number,
+                          )
+                          .reduce((partialSum, a) => partialSum + a, 0)
+                      : ""}{" "}
+                    Orders
+                  </Link>
                 </div>
-                <div className={"text-xs text-gray-500"}>
-                    {consolidatedShowtimes(product, {hidePast: true}).join(", ")}
+                <div className={"btn btn-xs"}>
+                  <Link href={`/admin/events/${product.id}/tickets`}>
+                    {showCounts
+                      ? product.variants
+                          .map(
+                            (v) =>
+                              (v as ProductVariant).ticketsSoldCount as number,
+                          )
+                          .reduce((partialSum, a) => partialSum + a, 0)
+                      : ""}{" "}
+                    Tickets
+                  </Link>
                 </div>
-            </div>}
-            {!showScanOptionOnly && <div className={"flex flex-col p-2 gap-2"}>
-                <DraftStatus status={product.status}/>
-                <div>
-                    <Link className={"text-blue-700 text-sm font-bold"} href={`/admin/events/${product.id}/edit`}>{product.title}</Link>
+                <div className={"btn btn-xs"}>
+                  <Link href={`/admin/events/${product.id}/sales-summary`}>
+                    Sales
+                  </Link>
                 </div>
-                <div className={"text-xs text-gray-500"}>
-                    {getCondensedShowtimes(product)}
-                </div>
-                <div className={"flex gap-x-1"}>
-                    <div className={"btn btn-xs"}>
-                        <Link href={`/admin/events/${product.id}/orders`}>
-                            {showCounts ? product.variants.map(v => (v as ProductVariant).orderCount as number).reduce((partialSum, a) => partialSum + a, 0) : ''} Orders</Link>
-                    </div>
-                    <div className={"btn btn-xs"}>
-                        <Link href={`/admin/events/${product.id}/tickets`}>
-                            {showCounts ? product.variants.map(v => (v as ProductVariant).ticketsSoldCount as number).reduce((partialSum, a) => partialSum + a, 0) : ''} Tickets</Link>
-                    </div>
-                    <div className={"btn btn-xs"}>
-                        <Link href={`/admin/events/${product.id}/sales-summary`}>
-                            Sales</Link>
-                    </div>
-                    {children}
-                </div>
-            </div>}
+                {children}
+              </div>
+            </div>
+          )}
         </div>
-            </div>
-    <div className={"divider my-0.5"}/></>
-
+      </div>
+      <div className={"divider my-0.5"} />
+    </>
+  );
 }

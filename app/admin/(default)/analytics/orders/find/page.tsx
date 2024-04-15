@@ -1,51 +1,59 @@
 "use client";
-import {OrderTabs} from "../../../../../../components/order-tabs";
-import {PageName} from "../../../../../../components/page-name";
-import {Form, Formik} from "formik";
-import {TextInput} from "../../../../../../components/forms/text-input";
+import { OrderTabs } from "../../../../../../components/order-tabs";
+import { PageName } from "../../../../../../components/page-name";
+import { Form, Formik } from "formik";
+import { TextInput } from "../../../../../../components/forms/text-input";
 import * as React from "react";
-import {useState} from "react";
-import {useLazyFindOrdersQuery} from "../../../../../../store/apiSlice";
-import {Order} from "@medusajs/medusa";
+import { useState } from "react";
+import { useLazyFindOrdersQuery } from "../../../../../../store/apiSlice";
+import { Order } from "@medusajs/medusa";
 import OrderList from "../../../../../../components/order-list";
 
 export type FindOrderValues = {
-    orderDisplayId: string
-    customerEmail: string
-}
+  orderDisplayId: string;
+  customerEmail: string;
+};
 export default function Page() {
+  const [findOrders] = useLazyFindOrdersQuery();
+  const [orders, setOrders] = useState<Order[]>();
 
-    const [findOrders] = useLazyFindOrdersQuery();
-    const [orders, setOrders] = useState<Order[]>()
+  return (
+    <div>
+      <OrderTabs activeId={"find-order"} />
+      <PageName title={"Find Order"} />
 
-    return <div>
-        <OrderTabs activeId={"find-order"}/>
-        <PageName title={"Find Order"}/>
+      <p className={"mt-2 text-sm text-gray-700"}>
+        You can use an Order ID or a customer email to look up an order.
+      </p>
+      <Formik
+        initialValues={{ orderDisplayId: "", customerEmail: "" }}
+        onSubmit={async (values: FindOrderValues) => {
+          try {
+            const orders = await findOrders(values).unwrap();
+            setOrders(orders.items as Order[]);
+          } catch (e: any) {}
+        }}
+      >
+        {(props) => (
+          <Form>
+            <div className={"flex flex-col gap-4 max-w-xs"}>
+              <TextInput label="Order ID" name="orderDisplayId" type="text" />
+              <TextInput
+                label="Customer Email"
+                name="customerEmail"
+                type="text"
+              />
 
-        <p className={"mt-2 text-sm text-gray-700"}>
-            You can use an Order ID or a customer email to look up an order.
-        </p>
-        <Formik initialValues={ { orderDisplayId: '', customerEmail: '' } } onSubmit={async (values: FindOrderValues) => {
-            try {
-                const orders = await findOrders(values).unwrap()
-                setOrders(orders.items as Order[])
-            } catch (e: any) {
-
-            }
-        }
-        }>{props =>
-            <Form>
-                <div className={"flex flex-col gap-4 max-w-xs"}>
-                <TextInput label="Order ID" name="orderDisplayId" type="text" />
-                <TextInput label="Customer Email" name="customerEmail" type="text" />
-
-                <div>
-                    <button className={"btn btn-primary"} type="submit">Find Orders</button>
-                </div>
-
-                </div>
-                <OrderList orders={orders} hideTotals={true}/>
-            </Form>}
-            </Formik>
+              <div>
+                <button className={"btn btn-primary"} type="submit">
+                  Find Orders
+                </button>
+              </div>
+            </div>
+            <OrderList orders={orders} hideTotals={true} />
+          </Form>
+        )}
+      </Formik>
     </div>
-        }
+  );
+}

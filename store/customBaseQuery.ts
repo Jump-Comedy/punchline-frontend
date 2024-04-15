@@ -1,42 +1,46 @@
-import type {BaseQueryFn, FetchArgs, FetchBaseQueryError,} from '@reduxjs/toolkit/query'
-import {fetchBaseQuery} from '@reduxjs/toolkit/query'
+import type {
+  BaseQueryFn,
+  FetchArgs,
+  FetchBaseQueryError,
+} from "@reduxjs/toolkit/query";
+import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 
 const baseQuery = fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
-    prepareHeaders: (headers, { getState, endpoint }) => {
-        const adminUser = (getState() as any).user.admin;
-        if (adminUser) {
-            headers.set('x-medusa-access-token', `${adminUser.api_token}`)
-        }
-        const customer = (getState() as any).user.customer;
-        if (customer && customer.metadata) {
-            headers.set('x-medusa-access-token', `${customer.metadata.api_token}`)
-        }
-        return headers
-    },
-    credentials: 'include', // This allows server to set cookies
-})
+  baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
+  prepareHeaders: (headers, { getState, endpoint }) => {
+    const adminUser = (getState() as any).user.admin;
+    if (adminUser) {
+      headers.set("x-medusa-access-token", `${adminUser.api_token}`);
+    }
+    const customer = (getState() as any).user.customer;
+    if (customer && customer.metadata) {
+      headers.set("x-medusa-access-token", `${customer.metadata.api_token}`);
+    }
+    return headers;
+  },
+  credentials: "include", // This allows server to set cookies
+});
 export const baseQueryWithReauth: BaseQueryFn<
-    string | FetchArgs,
-    unknown,
-    FetchBaseQueryError
-    > = async (args, api, extraOptions) => {
-    return baseQuery(args, api, extraOptions)
-}
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+  return baseQuery(args, api, extraOptions);
+};
 
 export const reportingBaseQuery = fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_REPORTING_SERVICE_BASE_URL as string,
-    credentials: 'include', // This allows server to set cookies
-})
+  baseUrl: process.env.NEXT_PUBLIC_REPORTING_SERVICE_BASE_URL as string,
+  credentials: "include", // This allows server to set cookies
+});
 
 export const adsBaseQuery = fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL as string,
-    prepareHeaders: (headers, { getState, endpoint }) => {
-        const adminUser = (getState() as any).user.admin;
-        if (adminUser) {
-            headers.set('Authorization', `Bearer ${adminUser.api_token}`)
-        }
-        return headers
-    },
-    credentials: 'include',
-})
+  baseUrl: process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL as string,
+  prepareHeaders: (headers, { getState, endpoint }) => {
+    const adminUser = (getState() as any).user.admin;
+    if (adminUser) {
+      headers.set("Authorization", `Bearer ${adminUser.api_token}`);
+    }
+    return headers;
+  },
+  credentials: "include",
+});

@@ -1,67 +1,238 @@
-import ImageUploader from "../image-uploader";
-import React, {useState} from "react";
-import {useCreateMetaAdCreativeMutation, useGetMetaAdCreativesQuery, useGetMetaPagesQuery} from "../../store/adsSlice";
-import Image from "next/image";
-import {Form, Formik} from "formik";
-import {TextInput} from "../forms/text-input";
-import {useToastErrorHandler} from "../../hooks/toast-error-handler";
-import {SelectInput} from "../forms/select-input";
-import MetaAdCreative from "./meta-ad-creative";
+import React, { useEffect, useState } from "react";
+import {
+  useCreateInstagramActorIdsByPageIdMutation,
+  useCreateMetaAdCreativeMutation,
+  useGetCallToActionTypesQuery,
+  useGetMetaPagesQuery,
+  useLazyGetInstagramActorIdsByPageIdQuery,
+} from "@store/adsSlice";
+import { Form, Formik } from "formik";
+import { TextInput } from "@components/forms/text-input";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { SelectInput } from "@components/forms/select-input";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import { ToastContainer } from "react-toastify";
+import { MetaObjectStorySpecPreview } from "@components/ad-campaigns/meta-object-story-spec-preview";
 
-export default function AdsImageUploader({adPlatformAccountId, onSelect}: {adPlatformAccountId: string, onSelect: (adCreative: any) => void}) {
-
-    const {data: metaAdCreatives, refetch: metaAdCreativesRefresh} = useGetMetaAdCreativesQuery(adPlatformAccountId)
-    const {data: metaPages} = useGetMetaPagesQuery(adPlatformAccountId)
-    const [createMetaAdCreative] = useCreateMetaAdCreativeMutation()
-    const [newImage, setNewImage] = useState("")
-    const onImageSelect = (result: {url: string}) => {
-        setNewImage(result.url)
-    }
-    const createAdCreative = useToastErrorHandler(async (values: {
-        link: string,
-        message: string,
-        meta_page_id: string
-        name: string
-    }) => {
-        const payload = {
-            ...values,
-            ad_platform_account_id: adPlatformAccountId,
-            image_url: newImage
-        }
-        const result = await createMetaAdCreative(payload).unwrap()
-        metaAdCreativesRefresh()
-
-    })
-    if (!metaAdCreatives || !metaPages) return <div>Loading...</div>
-    return <div className={"flex flex-col gap-2"}>
-        <Formik initialValues={ {name: "", message: "", link: "", meta_page_id: metaPages.data[0].id} } onSubmit={createAdCreative}><Form className={"bg-gray-100 flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
-            <div className={"font-bold"}>Add New</div>
-            <SelectInput label={"Select Page"}
-                         options={metaPages.data} name={"meta_page_id"}
-                         optionValueField={"id"} optionDisplayField={"name"}/>
-
-            <TextInput name={"name"} label={"Name"} placeholder={"For your reference"}/>
-            <TextInput name={"link"} label={"Link"}/>
-            <TextInput name={"message"} label={"Message"}/>
-            <div className={"flex gap-x-2 items-center justify-between"}>
-                <ImageUploader hideCancelButton={true}  uploadButtonText={"Select Image for Ad"} selectOnUpload={true} hideGallery={true} onClose={() => undefined}
-                               onSelect={onImageSelect}/>
-                <div>
-                    {newImage && <Image src={newImage} alt={"New Image"} width={65} height={65}/>}
-                </div>
-                <div>
-                    <button className={"btn btn-primary"}>Create Ad Creative</button>
-                </div>
-            </div>
-        </Form></Formik>
-
-        <div className={"flex gap-x-2"}>
-            {metaAdCreatives.data.map((ac: any) => <div className={"flex flex-col p-2 bg-gray-100 rounded-xl"} key={ac.id}>
-                <MetaAdCreative adCreative={ac}/>
-                <div><button onClick={() => onSelect(ac)}>Select</button> </div>
-            </div>)}
-        </div>
-
-    </div>
+enum AdCreativeType {
+  IMAGE = "IMAGE",
+  VIDEO = "VIDEO",
 }
 
+export default function AdsImageUploader({
+  adPlatformAccountId,
+  onCreate,
+  onClose,
+}: {
+  adPlatformAccountId: string;
+  onCreate: (adCreative: any) => void;
+  onClose: () => void;
+}) {
+  const { data: metaPages } = useGetMetaPagesQuery(adPlatformAccountId);
+  const [createMetaAdCreative] = useCreateMetaAdCreativeMutation();
+  const { data: callToActionTypes } = useGetCallToActionTypesQuery();
+  const [getInstagramActorIdsByPageId] =
+    useLazyGetInstagramActorIdsByPageIdQuery();
+  const [createInstagramActorIdsByPageId] =
+    useCreateInstagramActorIdsByPageIdMutation();
+  const [adCreativeType, setAdCreativeType] = useState(AdCreativeType.IMAGE);
+  const [preview, setPreview] = useState(false);
+  const [metaPageId, setMetaPageId] = useState<string>();
+  const [pageHasInstagram, setPageHasInstagram] = useState<boolean>();
+
+  useEffect(() => {
+    if (!metaPageId) return;
+    getInstagramActorIdsByPageId({
+      ad_platform_account_id: adPlatformAccountId,
+      meta_page_id: metaPageId,
+    }).then((r) => {
+      setPageHasInstagram(r.data?.length !== 0);
+    });
+  }, [metaPageId]);
+
+  const createPageBackedAccountHandler = useToastErrorHandler(async () => {
+    if (!metaPageId) return;
+    await createInstagramActorIdsByPageId({
+      ad_platform_account_id: adPlatformAccountId,
+      meta_page_id: metaPageId,
+    }).unwrap();
+    setPageHasInstagram(true);
+  }, "Page-backed Instagram account created successfully. You can now run Instagram ads.");
+
+  const createAdCreative = useToastErrorHandler(
+    async (values: {
+      link: string;
+      message: string;
+      ad_creative_type: string;
+      meta_ad_image_url: string;
+      meta_ad_video_url?: string;
+      meta_page_id: string;
+      meta_call_to_action_type?: string;
+      name: string;
+    }) => {
+      const payload = {
+        ...values,
+        ad_platform_account_id: adPlatformAccountId,
+      };
+      const result = await createMetaAdCreative(payload).unwrap();
+      onCreate(result);
+      onClose();
+    },
+    "Ad Creative successfully created.",
+  );
+  if (!metaPages || !callToActionTypes) return <div>Loading...</div>;
+  return (
+    <>
+      <ToastContainer />
+      <div role="tablist" className="tabs tabs-boxed">
+        <a
+          role="tab"
+          onClick={() => setAdCreativeType(AdCreativeType.IMAGE)}
+          className={`tab ${adCreativeType === AdCreativeType.IMAGE ? "tab-active" : ""}`}
+        >
+          Image Ad
+        </a>
+        <a
+          role="tab"
+          onClick={() => setAdCreativeType(AdCreativeType.VIDEO)}
+          className={`tab ${adCreativeType === AdCreativeType.VIDEO ? "tab-active" : ""}`}
+        >
+          Video Ad
+        </a>
+      </div>
+
+      <Formik
+        initialValues={{
+          name: "",
+          message: "",
+          link: "",
+          meta_page_id: "",
+          meta_ad_image_url: "",
+          ad_creative_type: adCreativeType,
+        }}
+        onSubmit={createAdCreative}
+      >
+        {(props) => (
+          <Form>
+            {preview ? (
+              <div className={"justify-center items-center"}>
+                <div className={"flex justify-center"}>
+                  <button
+                    onClick={() => setPreview(false)}
+                    type={"button"}
+                    className={"btn btn-sm m-2"}
+                  >
+                    Close Preview
+                  </button>
+                </div>
+                <MetaObjectStorySpecPreview
+                  params={{
+                    ...props.values,
+                    ad_platform_account_id: adPlatformAccountId,
+                  }}
+                />
+              </div>
+            ) : (
+              <div className={"flex flex-col gap-y-2 max-w-lg p-2 rounded-xl"}>
+                <div className={"font-bold"}>Add New</div>
+                <SelectInput
+                  label={"Select Page"}
+                  options={metaPages.data}
+                  name={"meta_page_id"}
+                  onChange={(e: any) => {
+                    props.handleChange(e);
+                    setMetaPageId(e.target.value);
+                  }}
+                  defaultDisplayValue={""}
+                  defaultDisplay={"Select Page"}
+                  optionValueField={"id"}
+                  optionDisplayField={"name"}
+                />
+                {pageHasInstagram === false && (
+                  <div className={"text-xs"}>
+                    This page does not have an Instagram account linked so
+                    Instagram ads will not run. You can either go to the Meta
+                    and link an Instagram account. Or you can{" "}
+                    <button
+                      className={"link font-semibold"}
+                      type={"button"}
+                      onClick={createPageBackedAccountHandler}
+                    >
+                      click here
+                    </button>{" "}
+                    and create a page-backed IG account to run Instagram ads
+                    without leaving this page.
+                  </div>
+                )}
+
+                <TextInput
+                  name={"name"}
+                  label={"Name"}
+                  placeholder={"For your reference"}
+                />
+                <TextInput
+                  placeholder={"Link to promote"}
+                  name={"link"}
+                  label={"Link"}
+                />
+                <TextInput
+                  name={"message"}
+                  description={"Message in the ad"}
+                  label={"Message"}
+                />
+                <SelectInput
+                  label={"Select CTA"}
+                  defaultDisplayValue={""}
+                  defaultDisplay={"Select CTA"}
+                  options={callToActionTypes}
+                  name={"meta_call_to_action_type"}
+                  optionValueField={"id"}
+                  optionDisplayField={"title"}
+                />
+
+                <div className={"flex gap-x-2 items-center"}>
+                  <div className={"label-text"}>Image</div>
+                  <SingleImageUploadAndDisplay
+                    name={"meta_ad_image_url"}
+                    formProps={props}
+                    onSuccessfulUpload={async (a) => console.log("a is ", a)}
+                  />
+                </div>
+
+                {adCreativeType === AdCreativeType.VIDEO && (
+                  <div className={"flex gap-x-4 items-center"}>
+                    <div className={"label-text"}>Video</div>
+                    <SingleImageUploadAndDisplay
+                      name={"meta_ad_video_url"}
+                      formProps={props}
+                    />
+                  </div>
+                )}
+
+                <div className={"flex justify-end gap-x-2"}>
+                  <button
+                    className={"btn"}
+                    type={"button"}
+                    onClick={() => onClose()}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className={"btn"}
+                    type={"button"}
+                    onClick={() => setPreview(true)}
+                  >
+                    Show Preview
+                  </button>
+                  <button className={"btn btn-primary"}>
+                    Create Ad Creative
+                  </button>
+                </div>
+              </div>
+            )}
+          </Form>
+        )}
+      </Formik>
+    </>
+  );
+}

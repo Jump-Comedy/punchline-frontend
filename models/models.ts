@@ -1,898 +1,887 @@
 import {
-    Customer as MedusaCustomer,
-    LineItem,
-    Order,
-    Product as MedusaProduct,
-    ProductCollection,
-    ProductVariant as MedusaProductVariant,
-    Region,
-    User as MedusaUser
+  Customer as MedusaCustomer,
+  LineItem,
+  Order,
+  Product as MedusaProduct,
+  ProductCollection,
+  ProductVariant as MedusaProductVariant,
+  Region,
+  User as MedusaUser,
 } from "@medusajs/medusa";
-import {PaginationInput} from "../hooks/pagination";
-import {SeatStatus} from "../app/seating-map/seat";
+import { PaginationInput } from "../hooks/pagination";
+import { SeatStatus } from "../app/seating-map/seat";
 
 export interface VenueArrangement {
-    id: string
-    name: string
-    venue: Venue
-    capacity: number
+  id: string;
+  name: string;
+  venue: Venue;
+  capacity: number;
 }
 
 export interface Venue {
-    id: string
-    name: string
-    address: string
-    city: City
-    province: string
-    postalCode: string
-    country: string
-    phone: string
-    slug: string
-    timezone: string
-    arrangements: VenueArrangement[]
-    instagramProfile: string
-    twitterProfile: string
-    tiktokProfile: string
-    thumbnail: string
-    notificationSubscriptions: VenueNotificationSubscription[],
-    ticketStrategy: string
-    analyticsCode: string
-    lat: number
-    lon: number
-    eventDisplayMode: EventDisplayMode
+  id: string;
+  name: string;
+  address: string;
+  city: City;
+  province: string;
+  postalCode: string;
+  country: string;
+  phone: string;
+  slug: string;
+  timezone: string;
+  arrangements: VenueArrangement[];
+  instagramProfile: string;
+  twitterProfile: string;
+  tiktokProfile: string;
+  thumbnail: string;
+  notificationSubscriptions: VenueNotificationSubscription[];
+  ticketStrategy: string;
+  analyticsCode: string;
+  lat: number;
+  lon: number;
+  eventDisplayMode: EventDisplayMode;
 }
 
 export interface Currency {
-    code: string
+  code: string;
 }
 
 export interface Ticket {
-    id: string;
-    productVariant: ProductVariant;
-    order: Order
-    status: string;
-    scannedDeviceId: string
-    seatAllocation: SeatAllocation
-    groupInfo: string
+  id: string;
+  productVariant: ProductVariant;
+  order: Order;
+  status: string;
+  scannedDeviceId: string;
+  seatAllocation: SeatAllocation;
+  groupInfo: string;
 }
 
 export type PaginationContext = PaginationInput & {
-    count: number
-}
+  count: number;
+};
 
 export type PaginatedList<T> = PaginationContext & {
-    items: T[]
-}
+  items: T[];
+};
 
 export type AuthError = {
-    code?: string
-    message: string
-    type: string
-}
+  code?: string;
+  message: string;
+  type: string;
+};
 
-export type User = MedusaUser &  {
-    tips: Tip[]
-    accounts: Account[]
-    paymentDestination: PaymentDestination
-    participant: Participant
-}
+export type User = MedusaUser & {
+  tips: Tip[];
+  accounts: Account[];
+  paymentDestination: PaymentDestination;
+  participant: Participant;
+};
 
 export type Product = MedusaProduct & {
-    account: Account
-    venueArrangement: VenueArrangement
-    venue: PlaceAddress
-    activeVariants: ProductVariant[]
-    inactiveVariants: ProductVariant[]
-    categories: ProductCategory[]
-    productContentBlocks: ProductContentBlock[]
-    gigSheetTemplates: Template[]
-    paymentStrategy: string
-    orderCount: number
-    campaigns: Campaign[]
-    eligibleForContestGiveaway: boolean
-    availableAt: Date
-    externalOrderUrl: string
-    giftCardProductCategoryRestrictions: ProductCategoryRestriction[]
-    passStartsAt: Date
-    passEndsAt: Date
-    isPass: boolean
-    isTaxable: boolean
-    createdBy: User
-    lowInventoryMessage: string
-    favorites: FavoriteProduct[]
-
-}
+  account: Account;
+  venueArrangement: VenueArrangement;
+  venue: PlaceAddress;
+  activeVariants: ProductVariant[];
+  inactiveVariants: ProductVariant[];
+  categories: ProductCategory[];
+  productContentBlocks: ProductContentBlock[];
+  gigSheetTemplates: Template[];
+  paymentStrategy: string;
+  orderCount: number;
+  campaigns: Campaign[];
+  eligibleForContestGiveaway: boolean;
+  availableAt: Date;
+  externalOrderUrl: string;
+  giftCardProductCategoryRestrictions: ProductCategoryRestriction[];
+  passStartsAt: Date;
+  passEndsAt: Date;
+  isPass: boolean;
+  isTaxable: boolean;
+  createdBy: User;
+  lowInventoryMessage: string;
+  favorites: FavoriteProduct[];
+};
 export type VariantParticipant = {
-    id: string
-    variant: ProductVariant
-    participant: Participant
-    role: string
-}
+  id: string;
+  variant: ProductVariant;
+  participant: Participant;
+  role: string;
+};
 export type ProductVariant = MedusaProductVariant & {
-    variantParticipants: VariantParticipant[]
-    orderCount?: number
-    ticketsSoldCount?: number
-    seatingChart: SeatingChart
-    seatPrices: SeatPrice[]
-    startAt: Date
-    endAt: Date
-    startsAt: string
-    lowInventoryWarningThreshold: number
-    serviceFeeStrategy: ServiceFeeStrategy
-    taxStrategy: TaxStrategy
-    customerPaysPrice: number
-    reminderNotificationStrategy: ReminderNotificationStrategy
-    reminderMessage: string
-}
+  variantParticipants: VariantParticipant[];
+  orderCount?: number;
+  ticketsSoldCount?: number;
+  seatingChart: SeatingChart;
+  seatPrices: SeatPrice[];
+  startsAt: string;
+  stopSellingAt: Date;
+  lowInventoryWarningThreshold: number;
+  serviceFeeStrategy: ServiceFeeStrategy;
+  taxStrategy: TaxStrategy;
+  customerPaysPrice: number;
+  reminderNotificationStrategy: ReminderNotificationStrategy;
+  reminderMessage: string;
+};
 
 export type Participant = {
-    id: string
-    name: string
-    picture: string
-    instagramProfile: string
-    twitterProfile: string
-    tiktokProfile: string
-    profile: string
-    slug: string
-    websiteUrl: string
-    contentBlocks: ParticipantContentBlock[]
-}
+  id: string;
+  name: string;
+  picture: string;
+  instagramProfile: string;
+  twitterProfile: string;
+  tiktokProfile: string;
+  profile: string;
+  slug: string;
+  websiteUrl: string;
+  contentBlocks: ParticipantContentBlock[];
+};
 
 export type ParticipantUser = Participant & {
-    user: User
-}
+  user: User;
+};
 
 export const INITIATED_AUTH_FROM_PATH = "initiatedAuthFromPath";
 
 export function classNames(...classes: any) {
-    return classes.filter(Boolean).join(' ')
+  return classes.filter(Boolean).join(" ");
 }
 
 export function isPaymentAccount(obj: any): obj is PaymentAccount {
-    return obj !== undefined && (obj as PaymentAccount).default_currency !== undefined;
+  return (
+    obj !== undefined && (obj as PaymentAccount).default_currency !== undefined
+  );
 }
 export interface PaymentAccount {
-    id: string
-    charges_enabled: boolean
-    default_currency: string
-    details_submitted: boolean
+  id: string;
+  charges_enabled: boolean;
+  default_currency: string;
+  details_submitted: boolean;
 }
 
 export interface AccountLink {
-    url: string
-    created: number
-    expires_at: number
+  url: string;
+  created: number;
+  expires_at: number;
 }
 
 export type ProductPaymentInfo = {
-    transferAmount: number
-    salesAmount: number
-}
+  transferAmount: number;
+  salesAmount: number;
+};
 
 export function isProductPaymentInfo(obj: any): obj is ProductPaymentInfo {
-    return obj !== undefined &&
-        (obj as ProductPaymentInfo).salesAmount !== undefined &&
-        (obj as ProductPaymentInfo).transferAmount !== undefined;
+  return (
+    obj !== undefined &&
+    (obj as ProductPaymentInfo).salesAmount !== undefined &&
+    (obj as ProductPaymentInfo).transferAmount !== undefined
+  );
 }
 
 export type Tip = {
-    amount: number
-    currency: string
-    name: string
-    note: string
-    unitCount: number
-    unitCost: number
-}
+  amount: number;
+  currency: string;
+  name: string;
+  note: string;
+  unitCount: number;
+  unitCost: number;
+};
 
 export type Province = {
-    name: string
-    abbreviation: string
-}
+  name: string;
+  abbreviation: string;
+};
 
 export type Country = {
-    name: string
-    abbreviation: string
-}
+  name: string;
+  abbreviation: string;
+};
 
 export type Follow = {
-    venue: Venue
-}
+  venue: Venue;
+};
 
 export type Customer = MedusaCustomer & {
-    venueFollows: Follow[]
-}
+  venueFollows: Follow[];
+};
 
 export type NotificationType = {
-    id: string
-    description: string
-}
+  id: string;
+  description: string;
+};
 
 export type VenueNotificationSubscription = {
-    id: string
-    notificationType: NotificationType
-    venue: Venue
-}
+  id: string;
+  notificationType: NotificationType;
+  venue: Venue;
+};
 
 export type PaymentDestination = {
-    id: string
-    name: string
-    identifier: string
-    currency: string
-    paymentAccountId: string
-    paymentAccountMetadata: Record<string, unknown>
-    paymentAccount: PaymentAccount
-    enabled: boolean
-    created_at: Date
-}
+  id: string;
+  name: string;
+  identifier: string;
+  currency: string;
+  paymentAccountId: string;
+  paymentAccountMetadata: Record<string, unknown>;
+  paymentAccount: PaymentAccount;
+  enabled: boolean;
+  created_at: Date;
+};
 
 export type Account = {
-    id: string
-    name: string
-    storeUrl: string
-    cmsApiKey: string
-    cmsSecretKey: string
-    productCategories: ProductCategory[]
-    users: User[]
-    paymentDestinations: PaymentDestination[]
-    analyticsCode: string
-    marketingStrategy: string
-    logoImage: string
-    replyToEmail: string
-    fromEmailName: string
-    instagramUrl: string
-    facebookUrl: string
-    twitterUrl: string
-    brandColor1: string
-    brandColor2: string
-    tradableBitsAccountId: string
-    tradableBitsBusinessId: string
-    paymentStrategy: string
-    country: string
-    province: string
-    orderCompleteMessage: string
-    collection: ProductCollection
-    paymentCurrency: string;
-    sendSaleNotificationsStrategy: SendSaleNotificationsStrategy
-    reviewEmailSubject: string
-    reviewEmailEditorContent: string
-    reviewEmailBody: string
-    reviewEmailStrategy: ReviewEmailStrategy
-    chargeTaxesByDefault: boolean
-    reminderNotificationStrategy: ReminderNotificationStrategy
-    alternateOrderNotificationEmail: string
-}
+  id: string;
+  name: string;
+  storeUrl: string;
+  cmsApiKey: string;
+  cmsSecretKey: string;
+  productCategories: ProductCategory[];
+  users: User[];
+  paymentDestinations: PaymentDestination[];
+  analyticsCode: string;
+  marketingStrategy: string;
+  logoImage: string;
+  replyToEmail: string;
+  fromEmailName: string;
+  instagramUrl: string;
+  facebookUrl: string;
+  twitterUrl: string;
+  brandColor1: string;
+  brandColor2: string;
+  tradableBitsAccountId: string;
+  tradableBitsBusinessId: string;
+  paymentStrategy: string;
+  country: string;
+  province: string;
+  orderCompleteMessage: string;
+  collection: ProductCollection;
+  paymentCurrency: string;
+  sendSaleNotificationsStrategy: SendSaleNotificationsStrategy;
+  reviewEmailSubject: string;
+  reviewEmailEditorContent: string;
+  reviewEmailBody: string;
+  reviewEmailStrategy: ReviewEmailStrategy;
+  chargeTaxesByDefault: boolean;
+  reminderNotificationStrategy: ReminderNotificationStrategy;
+  alternateOrderNotificationEmail: string;
+};
 
 export enum ReviewEmailStrategy {
-    SEND_DEFAULT = "send-default",
-    SEND_CUSTOM = "send-custom",
-    DO_NOT_SEND = "do-not-send"
+  SEND_DEFAULT = "send-default",
+  SEND_CUSTOM = "send-custom",
+  DO_NOT_SEND = "do-not-send",
 }
 
 export enum FormModes {
-    CREATE,
-    UPDATE
+  CREATE,
+  UPDATE,
 }
 
 export type ProductCategory = {
-    id: string
-    name: string
-    handle: string
-    description: string
-    created_at: Date
-}
+  id: string;
+  name: string;
+  handle: string;
+  description: string;
+  created_at: Date;
+};
 
 export type TicketGroup = {
-    id: string
-    tickets: Ticket[]
-}
+  id: string;
+  tickets: Ticket[];
+};
 
 export type City = {
-    id: string
-    name: string
-    slug: string
-    thumbnail: string
-}
+  id: string;
+  name: string;
+  slug: string;
+  thumbnail: string;
+};
 
 export type EmailContent = {
-    subject: string
-    body: string
-}
+  subject: string;
+  body: string;
+};
 
 export type ProductsByRegion = {
-    region: Region
-    products: Product[]
-}
+  region: Region;
+  products: Product[];
+};
 
 export interface AnalyticsCode {
-    analyticsCode: string
+  analyticsCode: string;
 }
 
 export type DraftOrderInvite = {
-    id: string
-    code: string
-    draftOrderInviteVariants: DraftOrderInviteVariant[]
-    maxTicketsPerShowPerEmail: number
-    maxTickets: number
-    defaultTicketsPerShowPerEmail: number
-    totalRedemptions: number
-}
+  id: string;
+  code: string;
+  draftOrderInviteVariants: DraftOrderInviteVariant[];
+  maxTicketsPerShowPerEmail: number;
+  maxTickets: number;
+  defaultTicketsPerShowPerEmail: number;
+  totalRedemptions: number;
+};
 
 type DraftOrderInviteVariant = {
-    variant: ProductVariant
-}
+  variant: ProductVariant;
+};
 
 export type Review = {
-    id: string
-    variant: ProductVariant
-    rating: number
-    note: string
-    customer: Customer
-    participant: Participant
-}
+  id: string;
+  variant: ProductVariant;
+  rating: number;
+  note: string;
+  customer: Customer;
+  participant: Participant;
+};
 
 export type MailingList = {
-    id: string
-    account: Account
-    created_at: Date
-    subscriberCount: number
-    slug: string
-
-}
+  id: string;
+  account: Account;
+  created_at: Date;
+  subscriberCount: number;
+  slug: string;
+};
 
 export type Campaign = {
-    name: string
-    id: string
-    account: Account
-    created_at: Date
-    updated_at: Date
-    sentAt: Date
-    template?: Template
-    status: string
-    body: string
-    subject: string
-    editorContent: string
-    fromEmailName: string
-    replyToEmail: string
-    mailingList: MailingList
-    subscriberFilters: SubscriberFilter[]
-    product?: Product
-    scheduledAt?: Date
-    schedule: CampaignSchedule
-    clicks: number
-    opens: number
-    bounced: number
-    filterStrategy: FilterStrategy
-    sendStrategy: SendStrategy
-    sendToSubscriberStartPosition: number
-    sendToSubscriberEndPosition: number
-    sentToCount: number // stored in DB after campaign is sent
-    targetSubscriberCount: number // temporary field when creating campaign
-    unsubscribeCount: number
-    ordersGenerated: number
-    thumbnail: string
-    excludedAudiences: ProductVariant[]
-    excludedOpenedCampaigns: Campaign[]
-}
+  name: string;
+  id: string;
+  account: Account;
+  created_at: Date;
+  updated_at: Date;
+  sentAt: Date;
+  template?: Template;
+  status: string;
+  body: string;
+  subject: string;
+  editorContent: string;
+  fromEmailName: string;
+  replyToEmail: string;
+  mailingList: MailingList;
+  subscriberFilters: SubscriberFilter[];
+  product?: Product;
+  scheduledAt?: Date;
+  schedule: CampaignSchedule;
+  clicks: number;
+  opens: number;
+  bounced: number;
+  filterStrategy: FilterStrategy;
+  sendStrategy: SendStrategy;
+  sendToSubscriberStartPosition: number;
+  sendToSubscriberEndPosition: number;
+  sentToCount: number; // stored in DB after campaign is sent
+  targetSubscriberCount: number; // temporary field when creating campaign
+  unsubscribeCount: number;
+  ordersGenerated: number;
+  thumbnail: string;
+  excludedAudiences: ProductVariant[];
+  excludedOpenedCampaigns: Campaign[];
+};
 
 export type Subscription = {
-    id: string
-    created_at: Date
-    unsubscribed_at: Date
-    subscriber: Subscriber
-    activities: SubscriptionActivity[]
-}
+  id: string;
+  created_at: Date;
+  unsubscribed_at: Date;
+  subscriber: Subscriber;
+  activities: SubscriptionActivity[];
+};
 
 export type Subscriber = {
-    id: string
-    name: string
-    email: string
-    status: string
-    city: string
-    province: string
-    country: string
-    subscriptions: Subscription[]
-}
+  id: string;
+  name: string;
+  email: string;
+  status: string;
+  city: string;
+  province: string;
+  country: string;
+  subscriptions: Subscription[];
+};
 
 export type ApiError = {
-    error: string[]
-}
+  error: string[];
+};
 
 export type PlaceAddress = {
-    id: string
-    name: string
-}
+  id: string;
+  name: string;
+};
 
 export type Feedback = {
-    text: string
-}
+  text: string;
+};
 
 export type ContentBlock = {
-    id: string
-    title: string
-    text: string
-    thumbnail: string
-    url: string
-    created_at: Date
-    displayFormat: string
-    enabled: boolean
-}
+  id: string;
+  title: string;
+  text: string;
+  thumbnail: string;
+  url: string;
+  created_at: Date;
+  displayFormat: string;
+  enabled: boolean;
+};
 
 export type ProductContentBlock = {
-    contentBlock: ContentBlock
-}
+  contentBlock: ContentBlock;
+};
 
 export type LocationResult = {
-    status: string
-    city: string
-    lat: number
-    lon: number
-    country: string
-    countryCode: string
-    region: string
-    regionName: string
-    timezone: string
-}
+  status: string;
+  city: string;
+  lat: number;
+  lon: number;
+  country: string;
+  countryCode: string;
+  region: string;
+  regionName: string;
+  timezone: string;
+};
 
 export type ProductSaleNotificationSubscription = {
-    id: string
-    email: string
-    created_at: Date
-}
+  id: string;
+  email: string;
+  created_at: Date;
+};
 
 export type Game = {
-    id: string
-    name: string
-}
+  id: string;
+  name: string;
+};
 
 export type Contest = {
-    id: string
-    name: string
-    account: Account
-    contestGames: ContestGame[]
-    mailingList: MailingList
-    description: string
-    prizeDescription: string
-    subscribedLostText: string
-    subscribedWonText: string
-    notSubscribedLostText: string
-    notSubscribedWonText: string
-    winProbability: number
-}
+  id: string;
+  name: string;
+  account: Account;
+  contestGames: ContestGame[];
+  mailingList: MailingList;
+  description: string;
+  prizeDescription: string;
+  subscribedLostText: string;
+  subscribedWonText: string;
+  notSubscribedLostText: string;
+  notSubscribedWonText: string;
+  winProbability: number;
+};
 
 export type ContestGame = {
-    contest: Contest
-    game: Contest
-}
+  contest: Contest;
+  game: Contest;
+};
 
 export type ContestEntry = {
-    id: string
-    contest: Contest
-    name: string
-    email: string
-    subscribed: boolean
-    created_at: Date
-    projectedWinner: boolean
-}
+  id: string;
+  contest: Contest;
+  name: string;
+  email: string;
+  subscribed: boolean;
+  created_at: Date;
+  projectedWinner: boolean;
+};
 
 export type ContestGameWinner = {
-    id: string
-    contestEntry: ContestEntry
-    game: Game
-    created_at: Date
-}
+  id: string;
+  contestEntry: ContestEntry;
+  game: Game;
+  created_at: Date;
+};
 
 export type Template = {
-    id: string
-    name: string
-    text: string
-    account: Account
-    allTemplateVariables: TemplateVariable[]
-    created_at: Date
-    editorContent: string
-}
+  id: string;
+  name: string;
+  text: string;
+  account: Account;
+  allTemplateVariables: TemplateVariable[];
+  created_at: Date;
+  editorContent: string;
+};
 
 export type TemplateVariable = {
-    id: string
-    name: string
-    type: string
-    tagName: string
-}
+  id: string;
+  name: string;
+  type: string;
+  tagName: string;
+};
 
 export type CustomImage = {
-    url: string
-}
-
+  url: string;
+};
 
 export type SubscriberFilter = {
-    name: string
-    label: string
-    options: SubscriberFilterOption[]
-    includeEmptyField: boolean
-    hasEmptyField: boolean
-    exclusion: boolean
-}
+  name: string;
+  label: string;
+  options: SubscriberFilterOption[];
+  includeEmptyField: boolean;
+  hasEmptyField: boolean;
+  exclusion: boolean;
+};
 
 export enum SendStrategy {
-    SEND_NOW = "send-now",
-    SEND_LATER = "send-later",
+  SEND_NOW = "send-now",
+  SEND_LATER = "send-later",
 }
 
 export type CampaignSchedule = {
-    dates?: string[] // deprecated
-    payloads: CampaignSchedulePayload[]
-}
+  dates?: string[]; // deprecated
+  payloads: CampaignSchedulePayload[];
+};
 
 export type CampaignSchedulePayload = {
-    date: Date,
-    overrides: {
-        subject: string
-    }
-}
-
+  date: Date;
+  overrides: {
+    subject: string;
+  };
+};
 
 export type SubscriberFilterOption = {
-    name: string
-    value: string
-    selected: boolean
-}
+  name: string;
+  value: string;
+  selected: boolean;
+};
 
 export type SeatingChart = {
-    id: string
-    name: string
-    content: any
-    created_at: Date
-    updated_at: Date
-}
+  id: string;
+  name: string;
+  content: any;
+  created_at: Date;
+  updated_at: Date;
+};
 
 export type SeatAllocation = {
-    seatNumber: string
-    seatId: string
-    selectedInCart: boolean
-    status: SeatStatus
-}
+  seatNumber: string;
+  seatId: string;
+  selectedInCart: boolean;
+  status: SeatStatus;
+};
 
 export type SeatPrice = {
-    currencyCode: string
-    amount: number
-}
+  currencyCode: string;
+  amount: number;
+};
 
 export type ProductCategoryRestriction = {
-    productCategory: ProductCategory
-}
+  productCategory: ProductCategory;
+};
 
 export type PosLocation = {
-    account: Account
-    paymentProcessorLocationId: string
-    readers: CardReader[]
-}
+  account: Account;
+  paymentProcessorLocationId: string;
+  readers: CardReader[];
+};
 
 export type CardReader = {
-    id: string
-    label: string
-}
+  id: string;
+  label: string;
+};
 
 export type PosStatus = {
-    cardReaderId: string
-    paymentStatus: string
-    cardReaderStatus: string
-    cardReaderLabel: string
-}
+  cardReaderId: string;
+  paymentStatus: string;
+  cardReaderStatus: string;
+  cardReaderLabel: string;
+};
 
 export enum FilterStrategy {
-    SEND_TO_ALL = "send-to-all",
-    APPLY_FILTERS = "apply-filters",
-    APPLY_INDEX = "apply-index",
+  SEND_TO_ALL = "send-to-all",
+  APPLY_FILTERS = "apply-filters",
+  APPLY_INDEX = "apply-index",
 }
 
 export type DiscountEmailAction = {
-    id?: string
-    name: string
-    subject: string
-    content: string
-    format: string
-    enabled: boolean
-    created_at: Date
-}
+  id?: string;
+  name: string;
+  subject: string;
+  content: string;
+  format: string;
+  enabled: boolean;
+  created_at: Date;
+};
 
 export type AccountPrivilegesBare = {
-    accountId: string
-    privileges: string[]
-}
+  accountId: string;
+  privileges: string[];
+};
 
 export type Permission = {
-    id: string
-    name: string
-    description: string
-    identifier: string
-}
+  id: string;
+  name: string;
+  description: string;
+  identifier: string;
+};
 
 export type AccountPrivilege = {
-    id: string
-    user: User
-    account: Account
-    permission: Permission
-    updated_at: Date
-}
+  id: string;
+  user: User;
+  account: Account;
+  permission: Permission;
+  updated_at: Date;
+};
 
 export type ReferralAmount = {
-    currency: string
-    amount: number
-}
+  currency: string;
+  amount: number;
+};
 
 export type ReferralTransaction = {
-    id: string
-    lineItem: LineItem
-    payableAmount: number
-    currency: string
-}
+  id: string;
+  lineItem: LineItem;
+  payableAmount: number;
+  currency: string;
+};
 export type Money = {
-    amount: number
-    currency: string
-}
+  amount: number;
+  currency: string;
+};
 
 export type ReferredAccountTotal = {
-    account: Account
-    amounts: Money[]
-}
+  account: Account;
+  amounts: Money[];
+};
 
 export enum PaymentTransactionStatus {
-    settled= "settled",
-    unsettled = "unsettled"
+  settled = "settled",
+  unsettled = "unsettled",
 }
 
 export type ReferralFeeAmounts = {
-    type: PaymentTransactionStatus
-    amounts: Money[]
-}
+  type: PaymentTransactionStatus;
+  amounts: Money[];
+};
 
 export enum SendSaleNotificationsStrategy {
-    DO_NOT_SEND = "do-not-send",
-    SEND = "send"
+  DO_NOT_SEND = "do-not-send",
+  SEND = "send",
 }
 
 export type BatchJobLog = {
-    created_at: Date
-    text: string
-}
+  created_at: Date;
+  text: string;
+};
 
 export type Question = {
-    id: string
-    text: string
-}
+  id: string;
+  text: string;
+};
 
 export type Survey = {
-    id: string
-    title: string
-    introText: string
-    questions: Question[]
-}
+  id: string;
+  title: string;
+  introText: string;
+  questions: Question[];
+};
 
 export interface CreateAccountValues {
-    currencyCode: string
-    countryCode: string
-    accountId?: string
+  currencyCode: string;
+  countryCode: string;
+  accountId?: string;
 }
 
 export interface TriggerType {
-    id: string
-    name: string
-    identifier: string
-    fields: AutomationFields
+  id: string;
+  name: string;
+  identifier: string;
+  fields: AutomationFields;
 }
 
 export interface Automation {
-    id: string
-    name: string
-    trigger: Trigger
-    action: ActionNew
-    enabled: boolean
-    created_at: Date
-    account: Account
+  id: string;
+  name: string;
+  trigger: Trigger;
+  action: ActionNew;
+  enabled: boolean;
+  created_at: Date;
+  account: Account;
 }
 
 export interface Trigger {
-    type: TriggerType
-    values: TriggerValues[]
+  type: TriggerType;
+  values: TriggerValues[];
 }
 
 export interface ActionType {
-    id: string
-    name: string
-    identifier: string
-    fields: AutomationFields
+  id: string;
+  name: string;
+  identifier: string;
+  fields: AutomationFields;
 }
 
 export interface ActionNew {
-    id: string
-    type: ActionType
-    values: ActionValues[]
+  id: string;
+  type: ActionType;
+  values: ActionValues[];
 }
 
 export interface TriggerValues {
-    id: string
-    fieldName: string
-    fieldValue: string
+  id: string;
+  fieldName: string;
+  fieldValue: string;
 }
 
 export interface ActionValues {
-    id: string
-    fieldName: string
-    fieldValue: string
+  id: string;
+  fieldName: string;
+  fieldValue: string;
 }
 
 export enum EventListFilterTypes {
-    SHOW_PAST = "show-past",
-    SHOW_UPCOMING = "show-upcoming",
-    SHOW_ALL = "show-all",
-    SHOW_FAVORITES = "show-favorites",
-    CALENDAR = "calendar"
+  SHOW_PAST = "show-past",
+  SHOW_UPCOMING = "show-upcoming",
+  SHOW_ALL = "show-all",
+  SHOW_FAVORITES = "show-favorites",
+  CALENDAR = "calendar",
 }
 
 export enum TicketStatus {
-    CREATED = "created",
-    REFUNDED = "refunded",
-    CHECKED = "checked"
+  CREATED = "created",
+  REFUNDED = "refunded",
+  CHECKED = "checked",
 }
 
 export enum MarketingStrategy {
-    OPT_IN = "opt-in",
-    ADD_AUTOMATICALLY = "add-automatically"
+  OPT_IN = "opt-in",
+  ADD_AUTOMATICALLY = "add-automatically",
 }
 
 export type UnsubscribeStats = {
-    total: number
-    inLastWeek: number
-    inLastMonth: number
-}
+  total: number;
+  inLastWeek: number;
+  inLastMonth: number;
+};
 
 export enum CampaignStatus {
-    SENT = "sent",
-    DRAFT = "draft",
-    SCHEDULED = "scheduled"
+  SENT = "sent",
+  DRAFT = "draft",
+  SCHEDULED = "scheduled",
 }
 
 export interface Respondent {
-    email: string
+  email: string;
 }
 export interface Answer {
-    respondent: Respondent
-    question: Question
-    text: string
+  respondent: Respondent;
+  question: Question;
+  text: string;
 }
 export interface SurveyResult {
-    respondent: Respondent
-    respondedAt: Date
-    responses: {
-        question: Question,
-        answer: Answer
-    }[]
+  respondent: Respondent;
+  respondedAt: Date;
+  responses: {
+    question: Question;
+    answer: Answer;
+  }[];
 }
 
 export type CalendarEvent = {
-    title: string
-    start: Date
-    end: Date
-    productId: string
-    startTime: string
-    handle: string
-    timezone: string
-    thumbnail: string
-    startsAt: string
-}
+  title: string;
+  start: Date;
+  end: Date;
+  productId: string;
+  startTime: string;
+  handle: string;
+  timezone: string;
+  thumbnail: string;
+  startsAt: string;
+};
 
 export type ParticipantContentBlock = {
-    id: string
-    participant: Participant
-    contentBlock: ContentBlock
-    sortOrder: string
-}
+  id: string;
+  participant: Participant;
+  contentBlock: ContentBlock;
+  sortOrder: string;
+};
 
 export enum ContentBlockDisplayFormat {
-    NO_IMAGE = "no-image",
-    SMALL = "small",
-    BANNER = "banner",
-    HIGHLIGHT = "highlight"
+  NO_IMAGE = "no-image",
+  SMALL = "small",
+  BANNER = "banner",
+  HIGHLIGHT = "highlight",
 }
 
 export type Favorite = {
-    id: string
-    user: User
-}
+  id: string;
+  user: User;
+};
 
 export type FavoriteProduct = Favorite & {
-    product: Product
-}
+  product: Product;
+};
 
 export enum ServiceFeeStrategy {
-    ABSORB = "absorb",
-    PASS_TO_CUSTOMER = "pass-to-customer"
+  ABSORB = "absorb",
+  PASS_TO_CUSTOMER = "pass-to-customer",
 }
 
 export enum TaxStrategy {
-    ABSORB = "absorb",
-    PASS_TO_CUSTOMER = "pass-to-customer"
+  ABSORB = "absorb",
+  PASS_TO_CUSTOMER = "pass-to-customer",
 }
 
 export type ItemServiceFeeInfo = {
-    itemId: string
-    amount: number
-    taxRate: number
-}
+  itemId: string;
+  amount: number;
+  taxRate: number;
+};
 
 export enum ReminderNotificationStrategy {
-    DO_NOT_SEND = "do-not-send",
-    SEND_DEFAULT = "send-default",
+  DO_NOT_SEND = "do-not-send",
+  SEND_DEFAULT = "send-default",
 }
 
 export type SubscriptionActivity = {
-    id: string
-    variant: ProductVariant
-    product: Product
-    participant: Participant
-    venue: Venue
-}
+  id: string;
+  variant: ProductVariant;
+  product: Product;
+  participant: Participant;
+  venue: Venue;
+};
 
 export enum EventDisplayMode {
-    CALENDAR = "calendar",
-    LIST = "list"
+  CALENDAR = "calendar",
+  LIST = "list",
 }
 
 export type AutomationFields = {
-    staticFields: {name: string, type: string}[]
-    dynamicFields: {name: string, type: string}[]
-}
+  staticFields: { name: string; type: string }[];
+  dynamicFields: { name: string; type: string }[];
+};
 
 export type DeferredPaymentAmount = {
-    type: PaymentTransactionStatus
-    amounts: Money[]
-}
+  type: PaymentTransactionStatus;
+  amounts: Money[];
+};
 
 export type VariantPaymentAmounts = {
-    variant: ProductVariant,
-    amounts: DeferredPaymentAmount[],
-    taxAmounts: DeferredPaymentAmount[],
-}
+  variant: ProductVariant;
+  amounts: DeferredPaymentAmount[];
+  taxAmounts: DeferredPaymentAmount[];
+};
 
 export type AdPlatform = {
-    id: number
-    name: string
-    identifier: string
-}
+  id: number;
+  name: string;
+  identifier: string;
+};
 
 export type AdPlatformAccount = {
-    id: number
-    access_token: string
-    ad_platform: AdPlatform
-    external_ad_account_identifier: string
-}
-
-export type MetaCity = {
-    key: string
-    name: string
-    region: string
-}
+  id: string;
+  access_token: string;
+  ad_platform: AdPlatform;
+  external_ad_account_identifier: string;
+};
 
 export type ReferenceData = {
-    id: string
-    key: string
-    description: string
-}
-
-export type AdCampaign = {
-    id: number
-    name: string
-    ad_platform_campaigns: AdPlatformCampaign[]
-}
+  id: string;
+  key: string;
+  title: string;
+  description: string;
+};
 
 export type AdPlatformCampaign = {
-    id: number
-    ad_platform_account: AdPlatformAccount
-}
+  id: string;
+  name: string;
+  ad_platform_account: AdPlatformAccount;
+};
 
 export enum AudienceSegmentType {
-    PARTICIPANT = "participant",
-    VENUE ="venue",
-    PRODUCT = "product"
+  PARTICIPANT = "participant",
+  VENUE = "venue",
+  PRODUCT = "product",
 }
 export type AudienceSegment = {
     id: string
