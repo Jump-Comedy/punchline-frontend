@@ -1,5 +1,6 @@
 import {
-  MetaCity, MetaCountry,
+  MetaCity,
+  MetaCountry,
   MetaInterest,
   metaPlatforms,
   UTC_DATE_FORMAT,
@@ -52,6 +53,7 @@ const metaCreateAdSetSlice = createSlice({
       state.cities = values.cities;
       state.interests = values.interests;
       state.countries = values.countries;
+      state.radius = values.radius;
     },
   },
 });

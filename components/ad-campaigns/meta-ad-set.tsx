@@ -257,49 +257,101 @@ export default function MetaAdSet({
                 </tr>
               )}
               {hasCities(meta_ad_set) && (
-                <tr>
-                  <th>Cities</th>
-                  <td>
-                    <EditableField
-                      initialValues={{
-                        cities: meta_ad_set.targeting.geo_locations.cities,
-                      }}
-                      saveMessage={"Saved cities"}
-                      display={meta_ad_set.targeting.geo_locations.cities
-                        ?.map((c: MetaInterest) => `${c.name}`)
-                        .join(", ")}
-                      onSave={async (values: any) => {
-                        const targeting = {
-                          ...meta_ad_set.targeting,
-                          geo_locations: {
-                            ...meta_ad_set.targeting.geo_locations,
-                            cities: values.cities.map((v: MetaCity) => ({
-                              key: v.key,
-                            })),
-                          },
-                        };
-                        await updateMetaAdSet({
-                          field: "targeting",
-                          value: targeting,
-                          meta_ad_set_id: meta_ad_set.id,
-                          ad_platform_account_id: adPlatformAccountId,
-                        }).unwrap();
-                        refetchMetaAdSet();
-                      }}
-                    >
-                      {(props: any) => (
-                        <SelectMetaCities
-                          label={""}
-                          value={props.values.cities}
-                          adPlatformAccountId={adPlatformAccountId}
-                          onChange={(values: MetaInterest[]) => {
-                            props.setFieldValue("cities", values);
-                          }}
-                        />
-                      )}
-                    </EditableField>
-                  </td>
-                </tr>
+                <>
+                  <tr>
+                    <th>Cities</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          cities: meta_ad_set.targeting.geo_locations.cities,
+                        }}
+                        saveMessage={"Saved cities"}
+                        display={meta_ad_set.targeting.geo_locations.cities
+                          ?.map((c: MetaInterest) => `${c.name}`)
+                          .join(", ")}
+                        onSave={async (values: any) => {
+                          const targeting = {
+                            ...meta_ad_set.targeting,
+                            geo_locations: {
+                              ...meta_ad_set.targeting.geo_locations,
+                              cities: values.cities.map((v: MetaCity) => ({
+                                key: v.key,
+                              })),
+                            },
+                          };
+                          await updateMetaAdSet({
+                            field: "targeting",
+                            value: targeting,
+                            meta_ad_set_id: meta_ad_set.id,
+                            ad_platform_account_id: adPlatformAccountId,
+                          }).unwrap();
+                          refetchMetaAdSet();
+                        }}
+                      >
+                        {(props: any) => (
+                          <SelectMetaCities
+                            label={""}
+                            value={props.values.cities}
+                            adPlatformAccountId={adPlatformAccountId}
+                            onChange={(values: MetaInterest[]) => {
+                              props.setFieldValue("cities", values);
+                            }}
+                          />
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Radius (miles)</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          cities:
+                            meta_ad_set.targeting.geo_locations.cities[0]
+                              .radius,
+                        }}
+                        saveMessage={"Saved radius"}
+                        display={
+                          meta_ad_set.targeting.geo_locations.cities[0].radius
+                        }
+                        onSave={async (values: any) => {
+                          const targeting = {
+                            ...meta_ad_set.targeting,
+                            geo_locations: {
+                              ...meta_ad_set.targeting.geo_locations,
+                              cities:
+                                meta_ad_set.targeting.geo_locations.cities.map(
+                                  (v: MetaCity) => ({
+                                    key: v.key,
+                                    radius: values.radius,
+                                  }),
+                                ),
+                            },
+                          };
+                          await updateMetaAdSet({
+                            field: "targeting",
+                            value: targeting,
+                            meta_ad_set_id: meta_ad_set.id,
+                            ad_platform_account_id: adPlatformAccountId,
+                          }).unwrap();
+                          refetchMetaAdSet();
+                        }}
+                      >
+                        {(props: any) => (
+                          <TextInput
+                            label={""}
+                            name={"radius"}
+                            defaultValue={
+                              meta_ad_set.targeting.geo_locations.cities[0]
+                                .radius
+                            }
+                            adPlatformAccountId={adPlatformAccountId}
+                          />
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+                </>
               )}
               {hasCountries(meta_ad_set) && (
                 <tr>
