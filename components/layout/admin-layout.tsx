@@ -39,6 +39,7 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
+import { FaCircleNodes } from "react-icons/fa6";
 
 type NavItem = {
   name: string;
@@ -155,7 +156,7 @@ const getNav = (): NavItem[] => [
   {
     name: "Automations",
     href: "/admin/automations",
-    icon: FaTh,
+    icon: FaCircleNodes,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
