@@ -5,15 +5,15 @@ import {
   useLazyGetSeatingChartQuery,
   useUnblockSeatsMutation,
   useUpdateSeatPricesMutation,
-} from "../store/apiSlice";
+} from "@store/apiSlice";
 import { useEffect, useState } from "react";
 import {
   OnAdminSeatSelectProps,
   SeatingChartContainer,
-} from "../app/seating-map/seating-chart-container";
+} from "@utils/seating-map/seating-chart-container";
 import SeatingChartForm from "./seating-chart-form";
 import { getVariantDisplayTitle } from "./variant-info";
-import { ProductVariant } from "../models/models";
+import { ProductVariant } from "@models/models";
 import { TextInput } from "./forms/text-input";
 import { Form, Formik } from "formik";
 import Image from "next/image";
@@ -22,7 +22,7 @@ import {
   occupiedImageUrl,
   openImageUrl,
   reservedImageUrl,
-} from "../app/seating-map/seat";
+} from "@utils/seating-map/seat";
 import { useToastErrorHandler } from "../hooks/toast-error-handler";
 
 export type BlockSeatsValues = {

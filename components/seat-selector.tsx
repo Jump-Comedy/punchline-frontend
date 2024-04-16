@@ -1,28 +1,28 @@
 "use client";
 import { useSelector } from "react-redux";
-import { replaceCart, selectCartState } from "../store/cart-slice";
+import { replaceCart, selectCartState } from "@store/cart-slice";
 import { useEffect, useState } from "react";
 import {
   cartNeedsSeatsSelected,
   getNumSeatsNeedingToBeSelected,
   Seating,
-} from "../utils/seating";
+} from "@utils/seating";
 import { Cart } from "@medusajs/medusa";
-import { ProductVariant } from "../models/models";
+import { ProductVariant } from "@models/models";
 import {
   useGetSeatAllocationsMutation,
   useLazyGetProductVariantQuery,
   useLazyGetSeatingChartQuery,
   useReserveSeatsMutation,
-} from "../store/apiSlice";
+} from "@store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
 import { ToastContainer } from "react-toastify";
-import { useAppDispatch } from "../store/store";
-import { SeatingChartContainer } from "../app/seating-map/seating-chart-container";
+import { useAppDispatch } from "@store/store";
+import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { getVariantDisplayTitle } from "./variant-info";
-import { SeatNumberAndId } from "../app/seating-map/seat";
+import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { useRouter } from "next/navigation";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 
 export type ReserveSeatValues = {
   cartId?: string;

@@ -8,7 +8,7 @@ import {
 } from "pixi.js";
 import { reservedImageUrl, Seat, SeatStatus } from "./seat";
 import { setDraggable } from "./make-draggable";
-import { SeatAllocation } from "../../models/models";
+import { SeatAllocation } from "@models/models";
 import { SeatNumberGenerator } from "./seat-number-generator";
 import { Label } from "./label";
 import { v4 as uuidv4 } from "uuid";

@@ -1,6 +1,6 @@
 "use client";
-import SeatingChartForm from "../../../../../components/seating-chart-form";
-import { PageName } from "../../../../../components/page-name";
+import SeatingChartForm from "@components/seating-chart-form";
+import { PageName } from "@components/page-name";
 import Link from "next/link";
 import * as React from "react";
 import { useEffect, useState } from "react";
@@ -10,20 +10,20 @@ import {
   CreateSeatingBlockFromDimensionsInput,
   RowPattern,
   SeatingBlock,
-} from "../../../../seating-map/seating-block";
-import { TextInput } from "../../../../../components/forms/text-input";
+} from "@utils/seating-map/seating-block";
+import { TextInput } from "@components/forms/text-input";
 import { ToastContainer } from "react-toastify";
 import {
   useLazyGetSeatingChartQuery,
   useUpdateSeatingChartMutation,
 } from "@store/apiSlice";
-import { SeatingChartContainer } from "@app/seating-map/seating-chart-container";
+import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { SeatingChart } from "@models/models";
 import { SelectInput } from "@components/forms/select-input";
 import Image from "next/image";
-import { SeatNumberGenerator } from "@app/seating-map/seat-number-generator";
+import { SeatNumberGenerator } from "@utils/seating-map/seat-number-generator";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
-import { Seat } from "@app/seating-map/seat";
+import { Seat } from "@utils/seating-map/seat";
 import { RadioInput } from "@components/forms/radio-input";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";

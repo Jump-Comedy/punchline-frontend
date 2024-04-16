@@ -8,8 +8,8 @@ import {
   Region,
   User as MedusaUser,
 } from "@medusajs/medusa";
-import { PaginationInput } from "../hooks/pagination";
-import { SeatStatus } from "../app/seating-map/seat";
+import { PaginationInput } from "@hooks/pagination";
+import { SeatStatus } from "@utils/seating-map/seat";
 
 export interface VenueArrangement {
   id: string;

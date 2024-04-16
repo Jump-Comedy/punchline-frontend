@@ -2,7 +2,7 @@
 import { Stage } from "@pixi/react";
 import { Application } from "@pixi/app";
 import { useEffect, useRef, useState } from "react";
-import { SeatingChartContainer } from "../app/seating-map/seating-chart-container";
+import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 
 type SeatingChartFromProps = {
   seatingChartContainer?: SeatingChartContainer;
