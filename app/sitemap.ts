@@ -19,12 +19,17 @@ export default async function sitemap() {
     lastModified: v.updated_at,
   }));
 
-  const routes = ["", "/clubs", "/features", "/about", "/comedians"].map(
-    (route) => ({
-      url: `${URL}${route}`,
-      lastModified: new Date().toISOString(),
-    }),
-  );
+  const routes = [
+    "",
+    "/clubs",
+    "/features",
+    "/about",
+    "/comedians",
+    "/store/find-my-tickets",
+  ].map((route) => ({
+    url: `${URL}${route}`,
+    lastModified: new Date().toISOString(),
+  }));
 
   return [...routes, ...events, ...venues, ...productCategories];
 }
