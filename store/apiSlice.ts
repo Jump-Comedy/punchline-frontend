@@ -1786,11 +1786,21 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: number }) => response.data,
     }),
+    sendTicketsFromLastOrderByEmail: builder.mutation<{ data: string }, string>(
+      {
+        query: (email) => ({
+          url: `/store/tickets/latest`,
+          method: "POST",
+          body: { email },
+        }),
+      },
+    ),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
   useLazyGetPublicTicketsForVariantQuery,
   useGetAudienceSizeMutation,
