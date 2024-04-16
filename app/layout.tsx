@@ -1,20 +1,16 @@
 "use client";
-import { Providers } from "../store/providers";
+import { Providers } from "@store/providers";
 import "../styles/globals.css";
 import "@fontsource/roboto/300.css";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
-import { useAppDispatch } from "../store/store";
+import { useAppDispatch } from "@store/store";
 import React, { useEffect } from "react";
-import { fetchCart } from "../store/cart-slice";
 import { usePathname } from "next/navigation";
-import { clearMessages } from "../store/messages-slice";
+import { clearMessages } from "@store/messages-slice";
 import Script from "next/script";
-import { useLazyGetSiteQuery } from "../store/apiSlice";
-import { setSite } from "../store/site-slice";
-import { LocationResult } from "../models/models";
-import Spinner from "../components/spinner";
+import Spinner from "@components/spinner";
 import { PHProvider } from "./providers";
 
 export default function RootLayout({
@@ -62,41 +58,9 @@ export default function RootLayout({
   );
 }
 
-async function getIpToLocation(): Promise<LocationResult | null> {
-  const result = await fetch("https://pro.ip-api.com/json?key=1F6fHO9M03mcW0O");
-  if (result.status === 200) {
-    const data = await result.json();
-    if (data.status === "success") {
-      return data;
-    }
-  }
-  return null;
-}
-
-async function initializeLocation() {
-  let locationData: LocationResult | null;
-  let locationDataString = localStorage.getItem("location");
-  if (!locationDataString) {
-    locationData = await getIpToLocation();
-    if (locationData) {
-      localStorage.setItem("location", JSON.stringify(locationData));
-    }
-  }
-}
-
 function AppWrapper({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
-  const [getSite] = useLazyGetSiteQuery();
   const pathname = usePathname();
-  useEffect(() => {
-    const load = async () => {
-      await initializeLocation();
-      const site = JSON.parse(process.env.NEXT_PUBLIC_STORE_CONFIG as string);
-      dispatch(setSite(site));
-      dispatch(fetchCart());
-    };
-    load();
-  }, [getSite, dispatch]);
 
   useEffect(() => {
     dispatch(clearMessages());

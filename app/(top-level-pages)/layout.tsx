@@ -1,9 +1,5 @@
-import Layout from "../store/layout";
-import RootLayout from "../layout";
+import StoreAppLayout from "../store/layout";
+
 export default function MyLayout({ children }: any) {
-  return (
-    <RootLayout>
-      <Layout>{children}</Layout>
-    </RootLayout>
-  );
+  return <StoreAppLayout>{children}</StoreAppLayout>;
 }
