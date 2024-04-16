@@ -20,8 +20,10 @@ export default function Page() {
       <p className={"mb-2"}>
         This page shows refunds that customers have requested. To issue refunds
         that the customer has not initiated,{" "}
-        <Link href={"/admin/analytics/orders/find"}>click here</Link> and find
-        the order to refund.
+        <Link href={"/admin/analytics/orders/find"} className={"link"}>
+          click here
+        </Link>{" "}
+        and find the order to refund.
       </p>
       <RefundTabs activeId={"refunds-requested"} />
       {returns.items && returns.items.length !== 0 ? (
