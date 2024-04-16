@@ -1,5 +1,5 @@
 "use client";
-import { useFeatureFlagEnabled } from "posthog-js/react";
+import { useFeatureFlagEnabled, usePostHog } from "posthog-js/react";
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
 import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
@@ -22,6 +22,7 @@ import {
   FaGamepad,
   FaGift,
   FaMicrophone,
+  FaPeopleArrows,
   FaPoll,
   FaQrcode,
   FaRegCalendarPlus,
@@ -38,7 +39,6 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { usePostHog } from "posthog-js/react";
 
 type NavItem = {
   name: string;
@@ -179,7 +179,7 @@ const getNav = (): NavItem[] => [
   {
     name: "Referrals",
     href: "/admin/referrals/payable-amounts",
-    icon: FaStar,
+    icon: FaPeopleArrows,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
