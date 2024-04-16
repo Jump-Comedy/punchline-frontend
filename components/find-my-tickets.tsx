@@ -23,8 +23,8 @@ export default function FindMyTickets() {
   return (
     <>
       <p className={"mb-4"}>
-        Enter your email address and we'll send you the latest set of tickets
-        you have ordered using that email
+        Enter your email address and we&apos;ll send you the latest set of
+        tickets you&apos;ve ordered using that email
       </p>
       <Formik initialValues={{ email: "" }} onSubmit={submit}>
         <Form>
