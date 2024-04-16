@@ -34,6 +34,7 @@ type Inputs = {
   budget_type: string;
   bid_amount: number;
   budget_amount: number;
+  bid_strategy: string;
 };
 export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
@@ -62,6 +63,7 @@ export default function Page({ params }: any) {
         budget_type: metaCreateAdSetState.budget_type,
         budget_amount: fromCentsToDollars(metaCreateAdSetState.budget_amount),
         bid_amount: fromCentsToDollars(metaCreateAdSetState.bid_amount),
+        bid_strategy: metaCreateAdSetState.bid_strategy,
       });
     }
   }, [metaCreateAdSetState, initialValues]);
@@ -76,6 +78,7 @@ export default function Page({ params }: any) {
         start_time: toUtcString(values.start_time),
         end_time: toUtcString(values.end_time),
         ad_platform_campaign_id: Number(params.adPlatformCampaignId),
+        bid_strategy: values.bid_strategy,
       }).unwrap();
 
       router.push(

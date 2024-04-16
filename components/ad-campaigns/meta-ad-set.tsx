@@ -187,6 +187,10 @@ export default function MetaAdSet({
                 <th>Billing Event</th>
                 <td>{meta_ad_set.billing_event}</td>
               </tr>
+              <tr>
+                <th>Bid Strategy</th>
+                <td>{meta_ad_set.bid_strategy}</td>
+              </tr>
               {hasDailyBudget(meta_ad_set) && (
                 <tr>
                   <th>Daily Budget</th>

@@ -25,6 +25,7 @@ export interface MetaCreateAdSetState {
   start_time: string | null;
   end_time: string | null;
   platform_ids: string[];
+  bid_strategy: string;
 }
 
 const initialState: MetaCreateAdSetState = {
@@ -40,6 +41,7 @@ const initialState: MetaCreateAdSetState = {
   pixel_id: "",
   radius: 10,
   platform_ids: metaPlatforms.map((m) => m.id),
+  bid_strategy: "LOWEST_COST_WITHOUT_CAP",
 };
 
 const metaCreateAdSetSlice = createSlice({
