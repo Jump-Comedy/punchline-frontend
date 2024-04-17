@@ -81,12 +81,9 @@ export default function Page({ params }: any) {
         bid_strategy: values.bid_strategy,
       }).unwrap();
 
-      router.push(
-        `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`,
-      );
+      window.location.href = `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`;
     },
   );
-
   if (
     !metaAdPixels ||
     !initialValues ||
