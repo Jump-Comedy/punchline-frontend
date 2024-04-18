@@ -11,6 +11,17 @@ export default function Page({ params }: any) {
   return (
     <div>
       <PageNameNew title={`${product.title} Orders`} />
+      <div className={"mb-4"}>
+        As this is a shareable page customer information is hidden. To see
+        customer details including email addresses,{" "}
+        <a
+          href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin`}
+          className={"link"}
+        >
+          please login
+        </a>
+        .
+      </div>
       <TicketList
         product={product}
         encryptedProductId={params.encryptedProductId}
