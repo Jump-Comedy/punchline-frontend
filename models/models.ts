@@ -887,3 +887,15 @@ export type AudienceSegment = {
   id: string;
   type: AudienceSegmentType;
 };
+
+export type AnalyticsElementType = {
+  id: number;
+  name: string;
+};
+export type AnalyticsElement = {
+  id: number;
+  name: string;
+  analytics_element_type: AnalyticsElementType;
+  key: string;
+  secret: string;
+};
