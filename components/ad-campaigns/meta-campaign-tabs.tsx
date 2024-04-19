@@ -5,7 +5,7 @@ export default function MetaCampaignTabs({
   adPlatformCampaignId,
 }: {
   activeId: string;
-  adPlatformCampaignId: number
+  adPlatformCampaignId: number;
 }) {
   const tabs: Tab[] = [
     {
@@ -17,7 +17,7 @@ export default function MetaCampaignTabs({
       id: "campaign-details",
       href: `/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}/campaign-details`,
       name: "Campaign Details",
-    }
+    },
   ];
   const withActive = tabs.map((t) =>
     t.id === activeId ? { ...t, active: true } : t,

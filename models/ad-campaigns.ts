@@ -8,14 +8,13 @@ export type MetaCity = {
   key: string;
   name: string;
   country_code: string;
-  region: string
+  region: string;
 };
 
 export type MetaCountry = {
   country_code: string;
   name: string;
 };
-
 
 export type MetaInterest = {
   id: string;
