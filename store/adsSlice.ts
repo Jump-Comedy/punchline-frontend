@@ -338,11 +338,20 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: AnalyticsElementType[] }) =>
         response.data,
     }),
+    getAnalyticsElementsForPlacedOrder: builder.query<
+      AnalyticsElement[],
+      string
+    >({
+      query: (orderId) => `/store/orders/${orderId}/analytics-elements`,
+      transformResponse: (response: { data: AnalyticsElement[] }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetAnalyticsElementsForPlacedOrderQuery,
   useUpdateAccountAnalyticsElementMutation,
   useCreateAccountAnalyticsElementMutation,
   useGetAnalyticsElementTypesQuery,
