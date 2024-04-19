@@ -48,6 +48,7 @@ import {
   ReferralTransaction,
   ReferredAccountTotal,
   Review,
+  ReviewAnalyzerResults,
   SeatAllocation,
   SeatingChart,
   Subscriber,
@@ -784,6 +785,9 @@ export const apiSlice = createApi({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
     }),
     getReviewsByUser: builder.query<PaginatedList<Review>, void>({
+      query: () => ({ url: `/admin/reviews` }),
+    }),
+    getReviewsByUserNew: builder.query<ReviewAnalyzerResults, void>({
       query: () => ({ url: `/admin/reviews` }),
     }),
     getCustomerReviews: builder.query<PaginatedList<Review>, void>({
@@ -1800,6 +1804,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetReviewsByUserNewQuery,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
   useLazyGetPublicTicketsForVariantQuery,

@@ -1,5 +1,5 @@
 "use client";
-import {useGetReviewsByUserQuery} from "../store/apiSlice";
+import {useGetReviewsByUserNewQuery} from "../store/apiSlice";
 import {RatingBreakdown, Review} from "../models/models";
 import RatingStars from "./rating-stars";
 import {useState} from "react";
@@ -56,7 +56,7 @@ export default function ReviewBreakdown() {
 
     const {
         data: reviews,
-    } = useGetReviewsByUserQuery()
+    } = useGetReviewsByUserNewQuery()
     if (!reviews) {
         return <div>Loading...</div>
     }
