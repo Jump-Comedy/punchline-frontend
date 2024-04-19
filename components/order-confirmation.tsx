@@ -17,6 +17,7 @@ import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import { FaCircleNotch } from "react-icons/fa";
 import downloadFile from "../utils/download-file";
 import { usePostHog } from "posthog-js/react";
+import OrderPlacedTracker from "@components/order-placed-tracker";
 
 export default function OrderConfirmation({ cartId }: { cartId: string }) {
   const [getOrderByCartId] = useLazyGetOrderByCartIdQuery();
@@ -171,6 +172,7 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
           </div>
         </section>
       </div>
+      <OrderPlacedTracker order={order} />
       <OrderCompleteTracker order={order} />
       {order.items.map((item) => (
         <AnalyticsCodeSnippet
