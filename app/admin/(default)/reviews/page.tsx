@@ -1,8 +1,8 @@
 "use client"
 import {useGetReviewsByUserQuery} from "../../../../store/apiSlice";
-import {PageName} from "../../../../components/page-name";
-import ReviewList from "../../../../components/review-list";
-import ReviewBreakdown from "../../../../components/review-breakdown";
+import {PageName} from "@components/page-name";
+import ReviewList from "@components/review-list";
+import ReviewBreakdown from "@components/review-breakdown";
 
 export default function Page() {
     const {data: reviews} = useGetReviewsByUserQuery()
@@ -12,7 +12,7 @@ export default function Page() {
         This page shows reviews left on shows you either organized or performed in.
         Only you can see these, nobody else. These are sorted by most recently submitted.
     </p>
-        <ReviewBreakdown/>
+        {reviews && <ReviewList showThumbnail={true} showDetailShowInfo={true} reviews={reviews.items}/>}
     </>
 
 }
