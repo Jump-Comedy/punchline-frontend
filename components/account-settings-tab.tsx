@@ -11,7 +11,7 @@ export function AccountSettingsTab({ activeId }: { activeId: string }) {
     {
       id: "analytics",
       href: `/admin/accounts/settings/analytics`,
-      name: "Analytics",
+      name: "Analytics Trackers",
     },
   ];
   const withActive = tabs.map((t) =>
