@@ -326,6 +326,13 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
+    updateAccountAnalyticsElement: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/analytics-elements/${payload.id}`,
+        method: "POST",
+        body: { ...payload, id: undefined },
+      }),
+    }),
     getAnalyticsElementTypes: builder.query<AnalyticsElementType[], void>({
       query: () => `/api/analytics-element-types`,
       transformResponse: (response: { data: AnalyticsElementType[] }) =>
@@ -336,6 +343,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateAccountAnalyticsElementMutation,
   useCreateAccountAnalyticsElementMutation,
   useGetAnalyticsElementTypesQuery,
   useLazyGetAccountAnalyticsElementsQuery,

@@ -11,20 +11,25 @@ import { TextInput } from "@components/forms/text-input";
 import {
   useCreateAccountAnalyticsElementMutation,
   useGetAnalyticsElementTypesQuery,
+  useUpdateAccountAnalyticsElementMutation,
 } from "@store/adsSlice";
 import { SelectInput } from "@components/forms/select-input";
 import { useState } from "react";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
+import { AnalyticsElement } from "@models/models";
 
 export default function Page() {
   const { analyticsElements } = useAccountAnalyticsElements();
   const { data: analyticsElementTypes } = useGetAnalyticsElementTypesQuery();
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [analyticsElement, setAnalyticsElement] = useState<AnalyticsElement>();
   const [createAccountAnalyticsElement] =
     useCreateAccountAnalyticsElementMutation();
+  const [updateAccountAnalyticsElement] =
+    useUpdateAccountAnalyticsElementMutation();
 
   const createAccountAnalyticsElementHandler = useErrorHandler(
     async (values: any) => {
@@ -36,6 +41,22 @@ export default function Page() {
       setShowAddModal(false);
     },
     { successMessage: "Element created" },
+  );
+
+  const updateAccountAnalyticsElementHandler = useErrorHandler(
+    async (values: any) => {
+      if (!account || !analyticsElement) return;
+
+      let payload = {
+        ...values,
+        id: analyticsElement.id,
+        account_id: account.id,
+      };
+      console.log("pa ", payload);
+      await updateAccountAnalyticsElement(payload).unwrap();
+      setAnalyticsElement(undefined);
+    },
+    { successMessage: "Element saved" },
   );
 
   if (!analyticsElements || !analyticsElementTypes)
@@ -66,7 +87,14 @@ export default function Page() {
           <tbody className="divide-y divide-gray-200 bg-white">
             {analyticsElements.map((a) => (
               <tr key={a.id}>
-                <TableColumn>{a.name}</TableColumn>
+                <TableColumn>
+                  <button
+                    className={"link"}
+                    onClick={() => setAnalyticsElement(a)}
+                  >
+                    {a.name}
+                  </button>
+                </TableColumn>
                 <TableColumn>{a.analytics_element_type.name}</TableColumn>
                 <TableColumn>{a.key}</TableColumn>
                 <TableColumn>{a.secret}</TableColumn>
@@ -81,43 +109,83 @@ export default function Page() {
         />
       )}
 
-      <dialog className={`modal ${showAddModal ? "modal-open" : ""}`}>
-        <Formik
-          initialValues={{ name: "", key: "", secret: "" }}
-          onSubmit={createAccountAnalyticsElementHandler}
-        >
-          {(props) => (
-            <Form className={"flex flex-col gap-y-4"}>
-              <div className={`modal-box`}>
-                <h3 className="font-bold text-lg">Create Analytics Element</h3>
-                <SelectInput
-                  name={"analytics_element_type_id"}
-                  label={"Type"}
-                  optionValueField={"id"}
-                  optionDisplayField={"name"}
-                  options={analyticsElementTypes}
-                />
-                <TextInput name={"name"} label={"Name"} />
-                <TextInput name={"key"} label={"Key"} />
-                <TextInput name={"secret"} label={"Secret"} />
-                <div className="modal-action">
-                  <div className={"flex items-end gap-x-2"}>
-                    {/* if there is a button in form, it will close the modal */}
-                    <button
-                      className="btn"
-                      type={"button"}
-                      onClick={() => setShowAddModal(false)}
-                    >
-                      Close
-                    </button>
-                    <button className="btn btn-primary">Submit</button>
+      {showAddModal && (
+        <dialog className={`modal ${showAddModal ? "modal-open" : ""}`}>
+          <Formik
+            initialValues={{ name: "", key: "", secret: "" }}
+            onSubmit={createAccountAnalyticsElementHandler}
+          >
+            {(props) => (
+              <Form className={"flex flex-col gap-y-4"}>
+                <div className={`modal-box`}>
+                  <h3 className="font-bold text-lg">
+                    Create Analytics Element
+                  </h3>
+                  <SelectInput
+                    name={"analytics_element_type_id"}
+                    label={"Type"}
+                    optionValueField={"id"}
+                    optionDisplayField={"name"}
+                    options={analyticsElementTypes}
+                  />
+                  <TextInput name={"name"} label={"Name"} />
+                  <TextInput name={"key"} label={"Key"} />
+                  <TextInput name={"secret"} label={"Secret"} />
+                  <div className="modal-action">
+                    <div className={"flex items-end gap-x-2"}>
+                      {/* if there is a button in form, it will close the modal */}
+                      <button
+                        className="btn"
+                        type={"button"}
+                        onClick={() => setShowAddModal(false)}
+                      >
+                        Close
+                      </button>
+                      <button className="btn btn-primary">Submit</button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Form>
-          )}
-        </Formik>
-      </dialog>
+              </Form>
+            )}
+          </Formik>
+        </dialog>
+      )}
+
+      {analyticsElement && (
+        <dialog className={"modal modal-open"}>
+          <Formik
+            initialValues={analyticsElement}
+            onSubmit={updateAccountAnalyticsElementHandler}
+          >
+            {(props) => (
+              <Form className={"flex flex-col gap-y-4"}>
+                <div className={`modal-box`}>
+                  <h3 className="font-bold text-lg">
+                    Update {analyticsElement.analytics_element_type.name}{" "}
+                    Analytics Element
+                  </h3>
+                  <TextInput name={"name"} label={"Name"} />
+                  <TextInput name={"key"} label={"Key"} />
+                  <TextInput name={"secret"} label={"Secret"} />
+                  <div className="modal-action">
+                    <div className={"flex items-end gap-x-2"}>
+                      {/* if there is a button in form, it will close the modal */}
+                      <button
+                        className="btn"
+                        type={"button"}
+                        onClick={() => setShowAddModal(false)}
+                      >
+                        Close
+                      </button>
+                      <button className="btn btn-primary">Submit</button>
+                    </div>
+                  </div>
+                </div>
+              </Form>
+            )}
+          </Formik>
+        </dialog>
+      )}
     </>
   );
 }

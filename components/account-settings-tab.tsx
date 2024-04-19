@@ -8,6 +8,11 @@ export function AccountSettingsTab({ activeId }: { activeId: string }) {
       href: `/admin/accounts/settings/review-email`,
       name: "After Show Ask Customer for Rating Email",
     },
+    {
+      id: "analytics",
+      href: `/admin/accounts/settings/analytics`,
+      name: "Analytics",
+    },
   ];
   const withActive = tabs.map((t) =>
     t.id === activeId ? { ...t, active: true } : t,
