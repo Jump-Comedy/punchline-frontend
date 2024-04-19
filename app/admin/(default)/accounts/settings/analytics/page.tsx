@@ -173,7 +173,7 @@ export default function Page() {
                       <button
                         className="btn"
                         type={"button"}
-                        onClick={() => setShowAddModal(false)}
+                        onClick={() => setAnalyticsElement(undefined)}
                       >
                         Close
                       </button>
