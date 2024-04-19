@@ -9,6 +9,7 @@ import {
   TaxStrategy,
   VariantParticipant,
 } from "./models";
+import { AdditionalCheckoutField } from "@models/models";
 
 export declare module "@medusajs/medusa/dist/models/user" {
   declare interface User {
@@ -38,5 +39,6 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
 export declare module "@medusajs/medusa/dist/models/product" {
   declare interface Product {
     account: Account;
+    additionalCheckoutFields: AdditionalCheckoutField[];
   }
 }

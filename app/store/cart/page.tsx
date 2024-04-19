@@ -39,6 +39,8 @@ export type CartCustomerValues = {
   email: string;
   termsOfService: boolean;
   marketing: boolean;
+  additionalFieldIds?: string[];
+  additionalFieldValues?: string[];
 };
 export default function Page() {
   const router = useRouter();

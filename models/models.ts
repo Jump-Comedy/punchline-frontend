@@ -899,3 +899,9 @@ export type AnalyticsElement = {
   key: string;
   secret: string;
 };
+
+export type AdditionalCheckoutField = {
+  id: string;
+  name: string;
+  type: string;
+};
