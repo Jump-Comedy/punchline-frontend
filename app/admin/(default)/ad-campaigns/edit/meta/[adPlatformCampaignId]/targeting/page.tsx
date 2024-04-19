@@ -21,6 +21,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaCampaign from "@hooks/meta-campaign";
 import MetaSelectCustomAudience from "@components/ad-campaigns/meta-select-custom-audience";
+import { TextInput } from "@components/forms/text-input";
 
 type Inputs = {
   platform_ids: string[];
@@ -102,6 +103,12 @@ export default function Page({ params }: any) {
                 props.setFieldValue("cities", val);
               }}
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
+            />
+
+            <TextInput
+              name={"radius"}
+              label={"City Search Radius in Miles"}
+              defaultValue={10}
             />
 
             <SelectMetaInterests

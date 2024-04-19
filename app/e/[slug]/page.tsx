@@ -1,19 +1,21 @@
-import { productTransformer } from "../../../transformers/getProduct";
 import ProductDetail from "../../../components/product-detail";
 import { Metadata } from "next";
-import { generateProductMetadata } from "../../../utils/generate-metadata";
-import {
-  getProductBySlug,
-  getProductIdBySlug,
-} from "../../../utils/get-products-by-region";
-import Fallback from "../../../components/fallback";
+import Fallback from "@components/fallback";
 import { Suspense } from "react";
 import dayjs from "dayjs";
 import { Product } from "@models/models";
+import { notFound } from "next/navigation";
+import {
+  generateMetadataBySlug,
+  getTransformedProductBySlug,
+} from "@utils/product-page-utils";
 
 const format = "YYYY-MM-DDTHH:mmZ";
 export default async function Page({ params }: any) {
-  const product = await getData(params.slug);
+  const product = await getTransformedProductBySlug(params.slug);
+  if (!product) {
+    return notFound();
+  }
   const jsonLd = getJsonLd(product);
 
   return (
@@ -31,12 +33,8 @@ export default async function Page({ params }: any) {
   );
 }
 
-async function getData(slug: string) {
-  return productTransformer(await getProductBySlug(slug));
-}
-
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  return await generateProductMetadata(await getProductIdBySlug(params.slug));
+  return await generateMetadataBySlug(params.slug);
 }
 
 function getJsonLd(product: Product) {

@@ -214,8 +214,8 @@ export default function StoreLayout({ children }: any) {
           <div className="py-10 md:flex md:items-center md:justify-between">
             <div className="flex gap-4">
               <p className="text-sm text-gray-500">
-                &copy; 2023 All Rights Reserved - A Property of My Comedy
-                Tickets Inc.
+                &copy; {new Date().getFullYear()} All Rights Reserved - A
+                Property of My Comedy Tickets Inc.
               </p>
               <a
                 className={"text-sm text-gray-500"}

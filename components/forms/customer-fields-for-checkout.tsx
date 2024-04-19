@@ -39,7 +39,14 @@ import {
 } from "../../store/apiSlice";
 import { selectPosCardReader } from "../../store/pos-slice";
 import { usePostHog } from "posthog-js/react";
+import _ from "lodash";
 
+function uniqueAdditionalCheckoutFields(cart: Cart) {
+  return _.uniqBy(
+    cart.items.flatMap((i) => i.variant.product.additionalCheckoutFields),
+    (f) => f.id,
+  );
+}
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
   customerFieldValidationHandler?: (error: any) => void;
@@ -108,8 +115,17 @@ export default function CustomerFieldsForCheckout({
   };
 
   const continueToPayment = async (values: CartCustomerValues) => {
+    const additionalCheckoutFields = uniqueAdditionalCheckoutFields(cart).map(
+      (f) => {
+        return {
+          id: f.id,
+          value: _.get(values, f.id),
+        };
+      },
+    );
     await medusa.carts.update(cart.id, {
       context: {
+        additionalCheckoutFields,
         locationInfo: locationInfo ? locationInfo : {},
         marketing: values.marketing ? true : false,
         posPaymentStatus: posLocation ? "waiting" : undefined,
@@ -242,6 +258,7 @@ export default function CustomerFieldsForCheckout({
         {(props) => (
           <Form>
             <CustomerPersonalInfoFields
+              additionalCheckoutFields={uniqueAdditionalCheckoutFields(cart)}
               marketingOptIn={showMarketingOptIn(cart)}
               enableCustomerLogin={site.enableCustomerLogin}
               storeUrl={storeUrl}

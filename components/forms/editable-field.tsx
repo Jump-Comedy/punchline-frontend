@@ -10,7 +10,7 @@ export function EditableField({
   saveMessage,
 }: {
   initialValues: any;
-  saveMessage: string;
+  saveMessage?: string;
   onSave: (value: any) => Promise<void>;
   display: string | React.ReactNode;
   children: any;

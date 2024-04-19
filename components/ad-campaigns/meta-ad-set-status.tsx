@@ -1,6 +1,6 @@
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import React from "react";
 import { useUpdateMetaAdSetMutation } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function MetaAdSetStatus({
   adPlatformAccountId,
@@ -15,15 +15,18 @@ export default function MetaAdSetStatus({
 }) {
   const [updateMetaAdSet] = useUpdateMetaAdSetMutation();
 
-  const toggleStatus = useToastErrorHandler(async () => {
-    await updateMetaAdSet({
-      ad_platform_account_id: adPlatformAccountId,
-      meta_ad_set_id: metaAdSetId,
-      field: "status",
-      value: status === "ACTIVE" ? "PAUSED" : "ACTIVE",
-    }).unwrap();
-    onSave();
-  }, "Status updated");
+  const toggleStatus = useErrorHandler(
+    async () => {
+      await updateMetaAdSet({
+        ad_platform_account_id: adPlatformAccountId,
+        meta_ad_set_id: metaAdSetId,
+        field: "status",
+        value: status === "ACTIVE" ? "PAUSED" : "ACTIVE",
+      }).unwrap();
+      onSave();
+    },
+    { successMessage: "Status updated", showLoader: true },
+  );
 
   return (
     <>

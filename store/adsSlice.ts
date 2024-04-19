@@ -4,6 +4,8 @@ import { adsBaseQuery } from "./customBaseQuery";
 import {
   AdPlatformAccount,
   AdPlatformCampaign,
+  AnalyticsElement,
+  AnalyticsElementType,
   ReferenceData,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
@@ -312,11 +314,31 @@ export const adsSlice = createApi({
         `/api/meta/signed-custom-audience-tos?ad_platform_account_id=${ad_platform_account_id}`,
       transformResponse: (response: { data: string }) => response.data,
     }),
+    getAccountAnalyticsElements: builder.query<AnalyticsElement[], string>({
+      query: (account_id) => `/api/accounts/${account_id}/analytics-elements`,
+      transformResponse: (response: { data: AnalyticsElement[] }) =>
+        response.data,
+    }),
+    createAccountAnalyticsElement: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/analytics-elements`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    getAnalyticsElementTypes: builder.query<AnalyticsElementType[], void>({
+      query: () => `/api/analytics-element-types`,
+      transformResponse: (response: { data: AnalyticsElementType[] }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateAccountAnalyticsElementMutation,
+  useGetAnalyticsElementTypesQuery,
+  useLazyGetAccountAnalyticsElementsQuery,
   useGetSignedCustomAudienceTosQuery,
   useCreateInstagramActorIdsByPageIdMutation,
   useLazyGetInstagramActorIdsByPageIdQuery,

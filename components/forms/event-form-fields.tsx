@@ -602,7 +602,7 @@ export function EventFormFields({
                         <div className="form-control">
                           <div className={"label"}>
                             <span className={"label-text"}>
-                              Stop Selling At
+                              Stop Selling At (optional)
                             </span>
                           </div>
                           <DatePicker

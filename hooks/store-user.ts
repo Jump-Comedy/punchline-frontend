@@ -1,10 +1,10 @@
 import { useSelector } from "react-redux";
-import { selectCustomer } from "../store/user-slice";
+import { selectCustomer } from "@store/user-slice";
 import { useEffect, useState } from "react";
-import { selectCartId, updateCustomerIdInCart } from "../store/cart-slice";
-import { useAppDispatch } from "../store/store";
-import { Customer } from "../models/models";
-import { sendGaEvent } from "../utils/google-analytics";
+import { selectCartId, updateCustomerIdInCart } from "@store/cart-slice";
+import { useAppDispatch } from "@store/store";
+import { Customer } from "@models/models";
+import { sendGaEvent } from "@utils/google-analytics";
 import { usePathname, useRouter } from "next/navigation";
 
 export function useStoreUser() {
@@ -29,7 +29,7 @@ export function useStoreUser() {
       setPictureVar(customer);
       dispatch(updateCustomerIdInCart({ customerId: customer.id, cartId }));
     }
-  }, [customer, cartId]);
+  }, [customer?.id, cartId]);
 
   const setPictureVar = (c: Customer) => {
     let picture =

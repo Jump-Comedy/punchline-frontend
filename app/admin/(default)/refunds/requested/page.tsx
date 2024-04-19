@@ -1,13 +1,13 @@
 "use client";
-import { PageName } from "../../../../../components/page-name";
-import { useGetReturnsQuery } from "../../../../../store/apiSlice";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../components/tables/table-column";
-import CustomerBasicInfo from "../../../../../components/customer-basic-info";
-import { toShowtime } from "../../../../../utils/date";
-import { formatAmount } from "../../../../../utils/price";
-import { RefundTabs } from "../../../../../components/refund-tabs";
-import TableLink from "../../../../../components/tables/table-link";
+import { PageName } from "@components/page-name";
+import { useGetReturnsQuery } from "@store/apiSlice";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import CustomerBasicInfo from "@components/customer-basic-info";
+import { toShowtime } from "@utils/date";
+import { formatAmount } from "@utils/price";
+import { RefundTabs } from "@components/refund-tabs";
+import TableLink from "@components/tables/table-link";
 import Link from "next/link";
 
 export default function Page() {
@@ -17,6 +17,14 @@ export default function Page() {
   return (
     <>
       <PageName title={"Requested Refunds"} />
+      <p className={"mb-2"}>
+        This page shows refunds that customers have requested. To issue refunds
+        that the customer has not initiated,{" "}
+        <Link href={"/admin/analytics/orders/find"} className={"link"}>
+          click here
+        </Link>{" "}
+        and find the order to refund.
+      </p>
       <RefundTabs activeId={"refunds-requested"} />
       {returns.items && returns.items.length !== 0 ? (
         <TableWrapper>

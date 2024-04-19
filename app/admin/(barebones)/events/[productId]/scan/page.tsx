@@ -343,7 +343,10 @@ export default function Page({ params }: any) {
                     }
                   >
                     <div className={"flex justify-between gap-4 text-sm"}>
-                      <div>Order: {t.order.display_id}</div>
+                      <div>
+                        Order: {t.order.display_id}{" "}
+                        {t.order.draft_order_id && <span>(Free)</span>}
+                      </div>
                       <div>Ticket: {t.id.slice(-4)}</div>
                       {t.seatAllocation && (
                         <div>Seat: {t.seatAllocation.seatNumber}</div>

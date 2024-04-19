@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormikProps } from "formik";
 import { CheckboxInput } from "./forms/checkbox-input";
 import { useState } from "react";
+import { AdditionalCheckoutField } from "@models/models";
 
 type CustomerPersonalInfoFieldsProps = {
   loggedIn: boolean;
@@ -12,6 +13,7 @@ type CustomerPersonalInfoFieldsProps = {
   storeUrl: string;
   enableCustomerLogin: boolean;
   marketingOptIn: boolean;
+  additionalCheckoutFields: AdditionalCheckoutField[];
 };
 export default function CustomerPersonalInfoFields({
   props,
@@ -20,6 +22,7 @@ export default function CustomerPersonalInfoFields({
   storeUrl,
   enableCustomerLogin,
   marketingOptIn,
+  additionalCheckoutFields,
 }: CustomerPersonalInfoFieldsProps) {
   const [showTos, setShowTos] = useState(false);
 
@@ -54,6 +57,16 @@ export default function CustomerPersonalInfoFields({
             className={`input w-full ${props.values.email && loggedIn ? "input-disabled focus:ring-0 outline-0 border-none" : "input-bordered "}`}
           />
         </div>
+        {additionalCheckoutFields.map((field) => (
+          <div key={field.id} className="form-control w-full">
+            <TextInput
+              label={field.name}
+              name={field.id}
+              type={"text"}
+              className={`input w-full input-bordered "}`}
+            />
+          </div>
+        ))}
         {enableCustomerLogin && !loggedIn && (
           <div className="mt-1 mb-1">
             <Link

@@ -1,16 +1,18 @@
-import { productTransformer } from "../../../../transformers/getProduct";
-import {
-  getProductBySlug,
-  getProductIdBySlug,
-} from "../../../../utils/get-products-by-region";
 import { Metadata } from "next";
-import { generateProductMetadata } from "../../../../utils/generate-metadata";
 import Image from "next/image";
 import Link from "next/link";
-import { PageName } from "../../../../components/page-name";
+import { PageName } from "@components/page-name";
+import {
+  generateMetadataBySlug,
+  getTransformedProductBySlug,
+} from "@utils/product-page-utils";
+import { notFound } from "next/navigation";
 
 export default async function Page({ params }: any) {
-  const product = await getData(params.slug);
+  const product = await getTransformedProductBySlug(params.slug);
+  if (!product) {
+    return notFound();
+  }
   const comics = product.variants
     .flatMap((v) => v.variantParticipants)
     .map((vp) => vp.participant);
@@ -49,10 +51,6 @@ export default async function Page({ params }: any) {
   );
 }
 
-async function getData(slug: string) {
-  return productTransformer(await getProductBySlug(slug));
-}
-
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  return await generateProductMetadata(await getProductIdBySlug(params.slug));
+  return await generateMetadataBySlug(params.slug);
 }

@@ -12,7 +12,7 @@ import {
 } from "./seating-block";
 import { Serialized } from "./serialized";
 import { Seat, SeatNumberAndId, SeatStatus, selectedImageUrl } from "./seat";
-import { SeatAllocation } from "../../models/models";
+import { SeatAllocation } from "@models/models";
 import { Rubberband } from "./make-rubberband";
 import GenericObject from "./generic-object";
 import { Viewport } from "pixi-viewport";

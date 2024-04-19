@@ -1,18 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
-import { VariantSeating } from "../utils/seating";
-import { ProductVariant } from "../models/models";
+import { VariantSeating } from "@utils/seating";
+import { ProductVariant } from "@models/models";
 import {
   useGetSeatAllocationsMutation,
   useLazyGetProductVariantQuery,
   useLazyGetSeatingChartQuery,
-} from "../store/apiSlice";
+} from "@store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
 import { ToastContainer } from "react-toastify";
-import { SeatingChartContainer } from "../app/seating-map/seating-chart-container";
+import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { getVariantDisplayTitle } from "./variant-info";
-import { SeatNumberAndId } from "../app/seating-map/seat";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { SeatNumberAndId } from "@utils/seating-map/seat";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { ReserveSeatValues } from "./seat-selector";
 
 export default function SeatSelectorForCompTickets({

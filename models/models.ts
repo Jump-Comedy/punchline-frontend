@@ -8,8 +8,8 @@ import {
   Region,
   User as MedusaUser,
 } from "@medusajs/medusa";
-import { PaginationInput } from "../hooks/pagination";
-import { SeatStatus } from "../app/seating-map/seat";
+import { PaginationInput } from "@hooks/pagination";
+import { SeatStatus } from "@utils/seating-map/seat";
 
 export interface VenueArrangement {
   id: string;
@@ -884,9 +884,9 @@ export enum AudienceSegmentType {
   PRODUCT = "product",
 }
 export type AudienceSegment = {
-    id: string
-    type: AudienceSegmentType
-}
+  id: string;
+  type: AudienceSegmentType;
+};
 
 export type ReviewAnalyzerResults = {
     averageRating: number
@@ -906,3 +906,20 @@ export type RatingBreakdown = {
     twoStar: number
     oneStar: number
 }
+export type AnalyticsElementType = {
+  id: number;
+  name: string;
+};
+export type AnalyticsElement = {
+  id: number;
+  name: string;
+  analytics_element_type: AnalyticsElementType;
+  key: string;
+  secret: string;
+};
+
+export type AdditionalCheckoutField = {
+  id: string;
+  name: string;
+  type: string;
+};

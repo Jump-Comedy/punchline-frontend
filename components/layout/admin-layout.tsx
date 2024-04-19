@@ -1,5 +1,5 @@
 "use client";
-
+import { useFeatureFlagEnabled, usePostHog } from "posthog-js/react";
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
 import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
@@ -15,15 +15,16 @@ import Head from "next/head";
 import Image from "next/image";
 import {
   FaAddressCard,
+  FaBuysellads,
   FaChair,
   FaEnvelopeSquare,
   FaFileInvoice,
   FaGamepad,
   FaGift,
   FaMicrophone,
+  FaPeopleArrows,
   FaPoll,
   FaQrcode,
-  FaRegCalendarPlus,
   FaShoppingCart,
   FaStar,
   FaStore,
@@ -37,7 +38,7 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { usePostHog } from "posthog-js/react";
+import { FaCircleNodes, FaHouse } from "react-icons/fa6";
 
 type NavItem = {
   name: string;
@@ -54,11 +55,11 @@ type AdminLayoutProps = {
   pageName?: string;
 };
 
-const nav: NavItem[] = [
+const getNav = (): NavItem[] => [
   {
     name: "Dashboard",
     href: "/admin/dashboard",
-    icon: FaRegCalendarPlus,
+    icon: FaHouse,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.SCANNER],
@@ -90,7 +91,7 @@ const nav: NavItem[] = [
   {
     name: "Ad Campaigns",
     href: "/admin/ad-campaigns",
-    icon: FaAddressCard,
+    icon: FaBuysellads,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [],
@@ -154,7 +155,7 @@ const nav: NavItem[] = [
   {
     name: "Automations",
     href: "/admin/automations",
-    icon: FaTh,
+    icon: FaCircleNodes,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
@@ -178,7 +179,7 @@ const nav: NavItem[] = [
   {
     name: "Referrals",
     href: "/admin/referrals/payable-amounts",
-    icon: FaStar,
+    icon: FaPeopleArrows,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
@@ -262,6 +263,12 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
   const posthog = usePostHog();
+  const flagEnabled = useFeatureFlagEnabled("ad_campaigns");
+  const nav = getNav();
+  if (!flagEnabled) {
+    // remove ad campaigns
+    nav.splice(4, 1);
+  }
 
   useEffect(() => {
     if (!loggedIn) return;
