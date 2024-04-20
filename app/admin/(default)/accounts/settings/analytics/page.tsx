@@ -21,7 +21,7 @@ import { selectAccount } from "@store/account-slice";
 import { AnalyticsElement } from "@models/models";
 
 export default function Page() {
-  const { analyticsElements } = useAccountAnalyticsElements();
+  const { analyticsElements, refetch } = useAccountAnalyticsElements();
   const { data: analyticsElementTypes } = useGetAnalyticsElementTypesQuery();
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -39,6 +39,7 @@ export default function Page() {
         account_id: account.id,
       }).unwrap();
       setShowAddModal(false);
+      refetch();
     },
     { successMessage: "Element created" },
   );
@@ -55,6 +56,7 @@ export default function Page() {
       console.log("pa ", payload);
       await updateAccountAnalyticsElement(payload).unwrap();
       setAnalyticsElement(undefined);
+      refetch();
     },
     { successMessage: "Element saved" },
   );
@@ -111,13 +113,18 @@ export default function Page() {
 
       {showAddModal && (
         <dialog className={`modal ${showAddModal ? "modal-open" : ""}`}>
-          <Formik
-            initialValues={{ name: "", key: "", secret: "" }}
-            onSubmit={createAccountAnalyticsElementHandler}
-          >
-            {(props) => (
-              <Form className={"flex flex-col gap-y-4"}>
-                <div className={`modal-box`}>
+          <div className={`modal-box w-full md:max-w-lg`}>
+            <Formik
+              initialValues={{
+                name: "",
+                key: "",
+                secret: "",
+                analytics_element_type_id: analyticsElementTypes[0].id,
+              }}
+              onSubmit={createAccountAnalyticsElementHandler}
+            >
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
                   <h3 className="font-bold text-lg">
                     Create Analytics Element
                   </h3>
@@ -141,25 +148,25 @@ export default function Page() {
                       >
                         Close
                       </button>
-                      <button className="btn btn-primary">Submit</button>
+                      <button className="btn btn-primary">Save</button>
                     </div>
                   </div>
-                </div>
-              </Form>
-            )}
-          </Formik>
+                </Form>
+              )}
+            </Formik>
+          </div>
         </dialog>
       )}
 
       {analyticsElement && (
         <dialog className={"modal modal-open"}>
-          <Formik
-            initialValues={analyticsElement}
-            onSubmit={updateAccountAnalyticsElementHandler}
-          >
-            {(props) => (
-              <Form className={"flex flex-col gap-y-4"}>
-                <div className={`modal-box`}>
+          <div className={`modal-box w-full md:max-w-lg`}>
+            <Formik
+              initialValues={analyticsElement}
+              onSubmit={updateAccountAnalyticsElementHandler}
+            >
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
                   <h3 className="font-bold text-lg">
                     Update {analyticsElement.analytics_element_type.name}{" "}
                     Analytics Element
@@ -177,13 +184,13 @@ export default function Page() {
                       >
                         Close
                       </button>
-                      <button className="btn btn-primary">Submit</button>
+                      <button className="btn btn-primary">Save</button>
                     </div>
                   </div>
-                </div>
-              </Form>
-            )}
-          </Formik>
+                </Form>
+              )}
+            </Formik>
+          </div>
         </dialog>
       )}
     </>
