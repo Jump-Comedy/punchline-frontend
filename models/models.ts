@@ -922,4 +922,5 @@ export type AdditionalCheckoutField = {
   id: string;
   name: string;
   type: string;
+  validation_schema: { rules: string[] };
 };

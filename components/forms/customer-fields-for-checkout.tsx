@@ -39,14 +39,11 @@ import {
 } from "../../store/apiSlice";
 import { selectPosCardReader } from "../../store/pos-slice";
 import { usePostHog } from "posthog-js/react";
-import _ from "lodash";
+import {
+  getAdditionalCheckoutFields,
+  uniqueAdditionalCheckoutFields,
+} from "@utils/additional-field-validator";
 
-function uniqueAdditionalCheckoutFields(cart: Cart) {
-  return _.uniqBy(
-    cart.items.flatMap((i) => i.variant.product.additionalCheckoutFields),
-    (f) => f.id,
-  );
-}
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
   customerFieldValidationHandler?: (error: any) => void;
@@ -115,14 +112,22 @@ export default function CustomerFieldsForCheckout({
   };
 
   const continueToPayment = async (values: CartCustomerValues) => {
-    const additionalCheckoutFields = uniqueAdditionalCheckoutFields(cart).map(
-      (f) => {
-        return {
-          id: f.id,
-          value: _.get(values, f.id),
-        };
-      },
-    );
+    if (preContinueToPaymentHook) {
+      preContinueToPaymentHook();
+    }
+    let additionalCheckoutFields;
+    try {
+      validateCustomerCartFields(values);
+      additionalCheckoutFields = getAdditionalCheckoutFields(
+        cart,
+        values as any,
+      );
+    } catch (e: any) {
+      if (customerFieldValidationHandler) {
+        customerFieldValidationHandler(e);
+        return;
+      }
+    }
     await medusa.carts.update(cart.id, {
       context: {
         additionalCheckoutFields,
@@ -133,17 +138,6 @@ export default function CustomerFieldsForCheckout({
         posCardReaderId: cardReader ? cardReader?.id : undefined,
       },
     });
-    if (preContinueToPaymentHook) {
-      preContinueToPaymentHook();
-    }
-    try {
-      validateCustomerCartFields(values);
-    } catch (e: any) {
-      if (customerFieldValidationHandler) {
-        customerFieldValidationHandler(e);
-        return;
-      }
-    }
     if (!loggedIn) {
       try {
         const customerId = await createCustomer(values, cart.id, medusa);
