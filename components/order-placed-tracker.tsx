@@ -3,6 +3,7 @@ import { Order } from "@medusajs/medusa";
 import MetaPixelTracker from "@components/vendors/meta-pixel-tracker";
 import TradableBitsPixelTracker from "@components/vendors/tradable-bits-pixel-tracker";
 import React from "react";
+import GoogleTagTracker from "@components/vendors/google-tag-tracker";
 
 export default function OrderPlacedTracker({ order }: { order: Order }) {
   const { data: elements } = useGetAnalyticsElementsForPlacedOrderQuery(
@@ -22,6 +23,13 @@ export default function OrderPlacedTracker({ order }: { order: Order }) {
               order={order}
               pixelId={e.key}
             ></TradableBitsPixelTracker>
+          )}
+          {e.analytics_element_type.name === "Google Tag" && (
+            <GoogleTagTracker
+              order={order}
+              tag={e.name}
+              destination={e.key}
+            ></GoogleTagTracker>
           )}
         </React.Fragment>
       ))}
