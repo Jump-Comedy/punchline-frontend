@@ -112,6 +112,7 @@ export default function CustomerFieldsForCheckout({
   };
 
   const continueToPayment = async (values: CartCustomerValues) => {
+    setLoadingPaymentSection(true);
     if (preContinueToPaymentHook) {
       preContinueToPaymentHook();
     }
@@ -125,8 +126,11 @@ export default function CustomerFieldsForCheckout({
     } catch (e: any) {
       if (customerFieldValidationHandler) {
         customerFieldValidationHandler(e);
+        setLoadingPaymentSection(false);
         return;
       }
+      setLoadingPaymentSection(false);
+      throw e;
     }
     await medusa.carts.update(cart.id, {
       context: {
@@ -260,7 +264,7 @@ export default function CustomerFieldsForCheckout({
               props={props}
               pathname={pathname}
             />
-            {!showPaymentSection && (
+            {!showPaymentSection && !loadingPaymentSection && (
               <div className="mt-4">
                 <button type={"submit"} className="btn btn-primary w-full">
                   {cart.total !== 0 ? "Continue to Payment" : "Confirm Order"}
