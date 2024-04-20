@@ -58,8 +58,10 @@ export const isAvailableForSale = (product: Product): boolean => {
 
 export function formatAvailableDate(product: Product): Date {
   // @ts-ignore
-  return dayjs(product.availableAt)
-     // @ts-ignore
-    .tz(product.venueArrangement.venue.timezone, true)
-    .format("MMM D, YYYY");
+  return (
+    dayjs(product.availableAt)
+      // @ts-ignore
+      .tz(product.venueArrangement.venue.timezone, true)
+      .format("MMM D, YYYY")
+  );
 }

@@ -1,7 +1,7 @@
-import {useLazySearchMetaCountriesQuery} from "@store/adsSlice";
-import {AsyncMultiSelect} from "./async-multi-select";
+import { useLazySearchMetaCountriesQuery } from "@store/adsSlice";
+import { AsyncMultiSelect } from "./async-multi-select";
 import React from "react";
-import {MetaCity, MetaCountry} from "@models/ad-campaigns";
+import { MetaCity, MetaCountry } from "@models/ad-campaigns";
 
 type SelectMetaCountriesProps = {
   adPlatformAccountId: string;
@@ -24,15 +24,13 @@ export default function SelectMetaCountries({
     }).unwrap();
   }
   return (
-      <AsyncMultiSelect
-        getOptionLabel={(country: MetaCountry) =>
-        country.name
-        }
-        getOptionValue={(country: MetaCountry) => country.country_code}
-        onChange={onChange}
-        value={value}
-        getValues={search}
-        label={"Countries"}
-      />
+    <AsyncMultiSelect
+      getOptionLabel={(country: MetaCountry) => country.name}
+      getOptionValue={(country: MetaCountry) => country.country_code}
+      onChange={onChange}
+      value={value}
+      getValues={search}
+      label={"Countries"}
+    />
   );
 }
