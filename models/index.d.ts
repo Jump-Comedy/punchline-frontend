@@ -39,6 +39,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
 export declare module "@medusajs/medusa/dist/models/product" {
   declare interface Product {
     account: Account;
+    displayStrategy: string;
     additionalCheckoutFields: AdditionalCheckoutField[];
   }
 }

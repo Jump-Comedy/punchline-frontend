@@ -21,5 +21,6 @@ export function productsTransformer(response: { products: Product[] }) {
       ) || "1999-01-01T00:00";
     return aMaxStartsAt.localeCompare(bMaxStartsAt);
   });
+  result = result.filter((p) => p.displayStrategy !== "do-not-show-in-lists"); // for Omid's show
   return result;
 }
