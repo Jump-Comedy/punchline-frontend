@@ -5,7 +5,6 @@ import _ from "lodash";
 export function productsTransformer(response: { products: Product[] }) {
   if (!response.products || response.products.length === 0) return [];
   let result = response.products.map((p) => productTransformer(p));
-  console.log("DUMPY ", result);
   // We need to do this as we no longer sort products based on date in backend
   result.sort((a, b) => {
     const aMaxStartsAt =
