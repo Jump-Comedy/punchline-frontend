@@ -925,4 +925,5 @@ export type AdditionalCheckoutField = {
   validation_schema: { rules: string[] };
   account: Account;
   product: Product;
+  is_enabled: boolean;
 };

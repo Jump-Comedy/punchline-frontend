@@ -17,7 +17,7 @@ export function useCheckoutFields() {
     getAdditionalCheckoutFields(account.id).then((r) =>
       setCheckoutFields(r.data),
     );
-  }, [account]);
+  }, [account, render]);
 
   return { checkoutFields, refetch: () => setRender((r) => r + 1) };
 }

@@ -14,10 +14,12 @@ import TableColumn from "@components/tables/table-column";
 import {
   useCreateAdditionalCheckoutFieldMutation,
   useUpdateAdditionalCheckoutFieldMutation,
+  useUpdateIsEnabledForCheckoutFieldMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
+import Toggle from "@components/linktree/toggle";
 
 const CommonFields = ({
   checkoutField,
@@ -51,11 +53,14 @@ export default function Page() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [checkoutField, setCheckoutField] = useState<AdditionalCheckoutField>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
-  const { checkoutFields } = useCheckoutFields();
+  const { checkoutFields, refetch: refreshCheckoutFields } =
+    useCheckoutFields();
   const [createAdditionalCheckoutField] =
     useCreateAdditionalCheckoutFieldMutation();
   const [updateAdditionalCheckoutField] =
     useUpdateAdditionalCheckoutFieldMutation();
+  const [updateIsEnabledForCheckoutField] =
+    useUpdateIsEnabledForCheckoutFieldMutation();
 
   const handleCreateAdditionalCheckoutField = useErrorHandler(
     async (values) => {
@@ -66,6 +71,7 @@ export default function Page() {
         account_id: account?.id,
       }).unwrap();
       setShowAddModal(false);
+      refreshCheckoutFields();
     },
     { successMessage: "Field created" },
   );
@@ -79,8 +85,21 @@ export default function Page() {
         account_id: account?.id,
       }).unwrap();
       setCheckoutField(undefined);
+      refreshCheckoutFields();
     },
     { successMessage: "Field updated" },
+  );
+
+  const handleUpdateIsEnabledForCheckoutField = useErrorHandler(
+    async (id, is_enabled) => {
+      await updateIsEnabledForCheckoutField({
+        id,
+        is_enabled,
+        account_id: account?.id,
+      }).unwrap();
+      refreshCheckoutFields();
+    },
+    { successMessage: "Updated successfully" },
   );
 
   if (!products || !checkoutFields) return <div>Loading...</div>;
@@ -101,6 +120,7 @@ export default function Page() {
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>When to ask</TableColumn>
             <TableColumn heading={true}>Validation</TableColumn>
+            <TableColumn heading={true}>Enabled</TableColumn>
           </tr>
         </thead>
 
@@ -122,6 +142,17 @@ export default function Page() {
                 {field.validation_schema
                   ? field.validation_schema.rules.join(", ")
                   : "No Validation"}
+              </TableColumn>
+              <TableColumn>
+                <Toggle
+                  onClick={() =>
+                    handleUpdateIsEnabledForCheckoutField(
+                      field.id,
+                      !field.is_enabled,
+                    )
+                  }
+                  enabled={field.is_enabled}
+                />
               </TableColumn>
             </tr>
           ))}

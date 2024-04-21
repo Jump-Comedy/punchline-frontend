@@ -369,11 +369,19 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
+    updateIsEnabledForCheckoutField: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/checkout-fields/${payload.id}/enabled`,
+        method: "POST",
+        body: { ...payload, id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateIsEnabledForCheckoutFieldMutation,
   useUpdateAdditionalCheckoutFieldMutation,
   useCreateAdditionalCheckoutFieldMutation,
   useLazyGetAdditionalCheckoutFieldsQuery,
