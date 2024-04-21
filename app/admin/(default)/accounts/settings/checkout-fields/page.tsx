@@ -1,0 +1,213 @@
+"use client";
+import { PageNameNew } from "@components/page-name-new";
+import { Form, Formik } from "formik";
+import { SelectInput } from "@components/forms/select-input";
+import { TextInput } from "@components/forms/text-input";
+import * as React from "react";
+import { useState } from "react";
+import { CheckboxInput } from "@components/forms/checkbox-input";
+import useProductsToManage from "@hooks/products-to-manage";
+import { AdditionalCheckoutField, EventListFilterTypes } from "@models/models";
+import { useCheckoutFields } from "@hooks/checkout-fields";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import {
+  useCreateAdditionalCheckoutFieldMutation,
+  useUpdateAdditionalCheckoutFieldMutation,
+} from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import { selectAccount } from "@store/account-slice";
+import { useSelector } from "react-redux";
+
+const CommonFields = ({
+  checkoutField,
+}: {
+  checkoutField?: AdditionalCheckoutField;
+}) => {
+  return (
+    <>
+      <TextInput name={"name"} label={"Name"} />
+      <CheckboxInput
+        defaultChecked={checkoutField?.validation_schema?.rules?.includes(
+          "required",
+        )}
+        value={"checked"}
+        name={"is_required"}
+        label={"Is Required?"}
+      />
+      <CheckboxInput
+        defaultChecked={checkoutField?.validation_schema?.rules?.includes(
+          "number",
+        )}
+        value={"1"}
+        name={"is_number"}
+        label={"Is Number?"}
+      />
+    </>
+  );
+};
+export default function Page() {
+  const account = useSelector(selectAccount);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [checkoutField, setCheckoutField] = useState<AdditionalCheckoutField>();
+  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
+  const { checkoutFields } = useCheckoutFields();
+  const [createAdditionalCheckoutField] =
+    useCreateAdditionalCheckoutFieldMutation();
+  const [updateAdditionalCheckoutField] =
+    useUpdateAdditionalCheckoutFieldMutation();
+
+  const handleCreateAdditionalCheckoutField = useErrorHandler(
+    async (values) => {
+      await createAdditionalCheckoutField({
+        ...values,
+        is_required: values.is_required ? "1" : "0",
+        is_number: values.is_number ? "1" : "0",
+        account_id: account?.id,
+      }).unwrap();
+      setShowAddModal(false);
+    },
+    { successMessage: "Field created" },
+  );
+
+  const handleUpdateAdditionalCheckoutField = useErrorHandler(
+    async (values) => {
+      await updateAdditionalCheckoutField({
+        ...values,
+        is_required: values.is_required ? "1" : "0",
+        is_number: values.is_number ? "1" : "0",
+        account_id: account?.id,
+      }).unwrap();
+      setCheckoutField(undefined);
+    },
+    { successMessage: "Field updated" },
+  );
+
+  if (!products || !checkoutFields) return <div>Loading...</div>;
+  return (
+    <div>
+      <PageNameNew title={"Checkout Fields"}>
+        <button
+          onClick={() => setShowAddModal(true)}
+          className={"btn btn-primary btn-sm md:btn-md"}
+        >
+          Add Field
+        </button>
+      </PageNameNew>
+
+      <TableWrapper>
+        <thead className="bg-gray-50">
+          <tr>
+            <TableColumn heading={true}>Name</TableColumn>
+            <TableColumn heading={true}>When to ask</TableColumn>
+            <TableColumn heading={true}>Validation</TableColumn>
+          </tr>
+        </thead>
+
+        <tbody className="divide-y divide-gray-200 bg-white">
+          {checkoutFields.map((field) => (
+            <tr key={field.id}>
+              <TableColumn>
+                <button
+                  className={"link"}
+                  onClick={() => setCheckoutField(field)}
+                >
+                  {field.name}
+                </button>
+              </TableColumn>
+              <TableColumn>
+                {field.account ? "Every Time" : field.product.title}
+              </TableColumn>
+              <TableColumn>
+                {field.validation_schema
+                  ? field.validation_schema.rules.join(", ")
+                  : "No Validation"}
+              </TableColumn>
+            </tr>
+          ))}
+        </tbody>
+      </TableWrapper>
+
+      {showAddModal && (
+        <dialog className={`modal ${showAddModal ? "modal-open" : ""}`}>
+          <div className={`modal-box w-full md:max-w-lg`}>
+            <Formik
+              initialValues={{
+                name: "",
+                product_id: "",
+              }}
+              onSubmit={handleCreateAdditionalCheckoutField}
+            >
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
+                  <h3 className="font-bold text-lg">Create Checkout Field</h3>
+                  <SelectInput
+                    defaultDisplayValue={""}
+                    defaultDisplay={"Apply to All Events"}
+                    name={"product_id"}
+                    label={"Event"}
+                    optionValueField={"id"}
+                    optionDisplayField={"title"}
+                    options={products}
+                  />
+                  <CommonFields />
+                  <div className="modal-action">
+                    <div className={"flex items-end gap-x-2"}>
+                      {/* if there is a button in form, it will close the modal */}
+                      <button
+                        className="btn"
+                        type={"button"}
+                        onClick={() => setShowAddModal(false)}
+                      >
+                        Close
+                      </button>
+                      <button className="btn btn-primary">Save</button>
+                    </div>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </dialog>
+      )}
+
+      {checkoutField && (
+        <dialog className={`modal ${checkoutField ? "modal-open" : ""}`}>
+          <div className={`modal-box w-full md:max-w-lg`}>
+            <Formik
+              initialValues={{
+                id: checkoutField.id,
+                name: checkoutField.name,
+                is_required:
+                  checkoutField.validation_schema?.rules?.includes("required"),
+                is_number:
+                  checkoutField.validation_schema?.rules?.includes("number"),
+              }}
+              onSubmit={handleUpdateAdditionalCheckoutField}
+            >
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
+                  <h3 className="font-bold text-lg">Create Checkout Field</h3>
+                  <CommonFields checkoutField={checkoutField} />
+                  <div className="modal-action">
+                    <div className={"flex items-end gap-x-2"}>
+                      {/* if there is a button in form, it will close the modal */}
+                      <button
+                        className="btn"
+                        type={"button"}
+                        onClick={() => setCheckoutField(undefined)}
+                      >
+                        Close
+                      </button>
+                      <button className="btn btn-primary">Save</button>
+                    </div>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </dialog>
+      )}
+    </div>
+  );
+}

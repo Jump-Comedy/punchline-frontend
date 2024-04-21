@@ -2,6 +2,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { adsBaseQuery } from "./customBaseQuery";
 import {
+  AdditionalCheckoutField,
   AdPlatformAccount,
   AdPlatformCampaign,
   AnalyticsElement,
@@ -346,11 +347,36 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: AnalyticsElement[] }) =>
         response.data,
     }),
+    getAdditionalCheckoutFields: builder.query<
+      AdditionalCheckoutField[],
+      string
+    >({
+      query: (account_id) => `/api/accounts/${account_id}/checkout-fields`,
+      transformResponse: (response: { data: AdditionalCheckoutField[] }) =>
+        response.data,
+    }),
+    createAdditionalCheckoutField: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/checkout-fields`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    updateAdditionalCheckoutField: builder.mutation<any, any>({
+      query: (payload) => ({
+        url: `/api/checkout-fields/${payload.id}`,
+        method: "POST",
+        body: { ...payload, id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateAdditionalCheckoutFieldMutation,
+  useCreateAdditionalCheckoutFieldMutation,
+  useLazyGetAdditionalCheckoutFieldsQuery,
   useGetAnalyticsElementsForPlacedOrderQuery,
   useUpdateAccountAnalyticsElementMutation,
   useCreateAccountAnalyticsElementMutation,
