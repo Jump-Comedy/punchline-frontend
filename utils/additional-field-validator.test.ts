@@ -1,6 +1,11 @@
 import { Cart } from "@medusajs/medusa";
-import { getAdditionalCheckoutFields } from "@utils/additional-field-validator";
+import {
+  getAdditionalCheckoutFields,
+  uniqueAdditionalCheckoutFields,
+} from "@utils/additional-field-validator";
 import { AdditionalCheckoutField } from "@models/models";
+const chai = require("chai");
+const expect = chai.expect;
 function createCartWithAdditionalFields(fields: AdditionalCheckoutField[]) {
   return {
     items: [
@@ -22,10 +27,11 @@ describe("additional checkout field validation", () => {
         name: "test",
         type: "number",
         validation_schema: { rules: ["number"] },
+        is_enabled: true,
       },
     ]);
     const f = () => getAdditionalCheckoutFields(cart, { id: "abc" });
-    expect(f).toThrow("test must be a number");
+    expect(f).to.throw("test must be a number");
   });
   it("validates the required aspect of a requited positive number", () => {
     const cart = createCartWithAdditionalFields([
@@ -34,11 +40,12 @@ describe("additional checkout field validation", () => {
         name: "test",
         type: "number",
         validation_schema: { rules: ["required", "number"] },
+        is_enabled: true,
       },
     ]);
     const f = () =>
       getAdditionalCheckoutFields(cart, { id: undefined as unknown as string });
-    expect(f).toThrow("test is required.");
+    expect(f).to.throw("test is required.");
   });
   it("validates the positive aspect of a requited positive number", () => {
     const cart = createCartWithAdditionalFields([
@@ -47,10 +54,11 @@ describe("additional checkout field validation", () => {
         name: "test",
         type: "number",
         validation_schema: { rules: ["positive", "number"] },
+        is_enabled: true,
       },
     ]);
     const f = () => getAdditionalCheckoutFields(cart, { id: "-98" });
-    expect(f).toThrow("test must be a positive number.");
+    expect(f).to.throw("test must be a positive number.");
   });
   it("positive numbers are allowed", () => {
     const cart = createCartWithAdditionalFields([
@@ -59,6 +67,7 @@ describe("additional checkout field validation", () => {
         name: "test",
         type: "number",
         validation_schema: { rules: ["required", "positive", "number"] },
+        is_enabled: true,
       },
     ]);
     getAdditionalCheckoutFields(cart, { id: "999" });
@@ -70,6 +79,7 @@ describe("additional checkout field validation", () => {
         name: "test",
         type: "number",
         validation_schema: undefined as unknown as any,
+        is_enabled: true,
       },
     ]);
     getAdditionalCheckoutFields(cart, { id: "invalid" });
@@ -81,8 +91,30 @@ describe("additional checkout field validation", () => {
         name: "test",
         type: "number",
         validation_schema: { aaa: "hi" } as any,
+        is_enabled: true,
       },
     ]);
     getAdditionalCheckoutFields(cart, { id: "invalid" });
+  });
+  it("when fields are disabled, do not return them", () => {
+    const cart = createCartWithAdditionalFields([
+      {
+        id: "id1",
+        name: "test1",
+        type: "number",
+        validation_schema: { rules: [] },
+        is_enabled: false,
+      },
+      {
+        id: "id2",
+        name: "test2",
+        type: "number",
+        validation_schema: { rules: [] },
+        is_enabled: true,
+      },
+    ]);
+    const result = uniqueAdditionalCheckoutFields(cart);
+    expect(result.length).to.be.equals(1);
+    expect(result[0].name).to.be.equals("test2");
   });
 });

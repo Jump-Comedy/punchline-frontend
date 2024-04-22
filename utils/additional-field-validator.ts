@@ -44,5 +44,5 @@ export function uniqueAdditionalCheckoutFields(cart: Cart) {
   return _.uniqBy(
     cart.items.flatMap((i) => i.variant.product.additionalCheckoutFields),
     (f) => f.id,
-  );
+  ).filter((item) => item.is_enabled);
 }
