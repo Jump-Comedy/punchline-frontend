@@ -59,7 +59,7 @@ export default function Page() {
               { key: "field_value", name: "Value" },
               {
                 key: "order_date",
-                name: "Order",
+                name: "Order Date",
                 renderCell: (params) => (
                   <div>
                     {formatDate(
