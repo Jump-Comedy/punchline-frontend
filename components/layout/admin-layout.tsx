@@ -16,6 +16,7 @@ import Image from "next/image";
 import {
   FaAddressCard,
   FaBuysellads,
+  FaCartPlus,
   FaChair,
   FaEnvelopeSquare,
   FaFileInvoice,
@@ -148,6 +149,14 @@ const getNav = (): NavItem[] => [
     name: "Gift Cards",
     href: "/admin/gift-cards",
     icon: FaGift,
+    current: false,
+    roles: [ROLE_ADMIN],
+    privileges: [Privileges.FULL],
+  },
+  {
+    name: "Checkout Fields",
+    href: "/admin/checkout-fields",
+    icon: FaCartPlus,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],

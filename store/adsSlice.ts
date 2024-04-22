@@ -376,11 +376,18 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
+    getCheckoutFieldReport: builder.query<any[], string>({
+      query: (product_id) =>
+        `/api/products/${product_id}/checkout-field-values`,
+      transformResponse: (response: { data: AdditionalCheckoutField[] }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetCheckoutFieldReportQuery,
   useUpdateIsEnabledForCheckoutFieldMutation,
   useUpdateAdditionalCheckoutFieldMutation,
   useCreateAdditionalCheckoutFieldMutation,

@@ -20,6 +20,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import Toggle from "@components/linktree/toggle";
+import CheckoutFieldsTabs from "@components/checkout-fields-tabs";
 
 const CommonFields = ({
   checkoutField,
@@ -105,6 +106,7 @@ export default function Page() {
   if (!products || !checkoutFields) return <div>Loading...</div>;
   return (
     <div>
+      <CheckoutFieldsTabs activeId={"fields"} />
       <PageNameNew title={"Checkout Fields"}>
         <button
           onClick={() => setShowAddModal(true)}
