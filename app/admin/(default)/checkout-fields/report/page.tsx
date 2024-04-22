@@ -76,7 +76,7 @@ export default function Page() {
           />
         </div>
       )}
-      {report && !report.length && <div>No data</div>}
+      {report && report.length === 0 && <div>No data</div>}
     </div>
   );
 }

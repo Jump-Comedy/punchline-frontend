@@ -116,6 +116,11 @@ export default function Page() {
         </button>
       </PageNameNew>
 
+      <div className={"mb-4"}>
+        On this page you can create fields which the customer will be asked for
+        during check out. You can choose to ask for a field every single time,
+        or you can ask for it when tickets to a particular event are sold.
+      </div>
       <TableWrapper>
         <thead className="bg-gray-50">
           <tr>
@@ -138,7 +143,7 @@ export default function Page() {
                 </button>
               </TableColumn>
               <TableColumn>
-                {field.account ? "Every Time" : field.product.title}
+                {field.account ? "Every Time" : field.product?.title}
               </TableColumn>
               <TableColumn>
                 {field.validation_schema
