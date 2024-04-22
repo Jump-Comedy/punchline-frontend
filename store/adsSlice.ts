@@ -376,9 +376,12 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
-    getCheckoutFieldReport: builder.query<any[], string>({
-      query: (product_id) =>
-        `/api/products/${product_id}/checkout-field-values`,
+    getCheckoutFieldReport: builder.query<
+      any[],
+      { account_id: string; product_id: string }
+    >({
+      query: (payload) =>
+        `/api/products/${payload.product_id}/checkout-field-values?account_id=${payload.account_id}`,
       transformResponse: (response: { data: AdditionalCheckoutField[] }) =>
         response.data,
     }),

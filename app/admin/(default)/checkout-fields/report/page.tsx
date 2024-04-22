@@ -9,14 +9,20 @@ import Select, { SingleValue } from "react-select";
 import "react-data-grid/lib/styles.css";
 import DataGrid from "react-data-grid";
 import { formatDate } from "@utils/date";
+import { useSelector } from "react-redux";
+import { selectAccount } from "@store/account-slice";
 
 export default function Page() {
   const [getCheckoutFieldReport] = useLazyGetCheckoutFieldReportQuery();
   const [report, setReport] = React.useState<any>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
+  const account = useSelector(selectAccount);
 
   const getCheckoutFieldReportForProduct = (id: string) => {
-    getCheckoutFieldReport(id).then((r) => setReport(r.data));
+    if (!account) return;
+    getCheckoutFieldReport({ product_id: id, account_id: account.id }).then(
+      (r) => setReport(r.data),
+    );
   };
 
   if (!products) return <div>Loading...</div>;
