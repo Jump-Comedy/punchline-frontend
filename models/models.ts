@@ -262,6 +262,7 @@ export type Account = {
   chargeTaxesByDefault: boolean;
   reminderNotificationStrategy: ReminderNotificationStrategy;
   alternateOrderNotificationEmail: string;
+  additionalCheckoutFields: AdditionalCheckoutField[];
 };
 
 export enum ReviewEmailStrategy {

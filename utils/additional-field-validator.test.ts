@@ -6,13 +6,19 @@ import {
 import { AdditionalCheckoutField } from "@models/models";
 const chai = require("chai");
 const expect = chai.expect;
-function createCartWithAdditionalFields(fields: AdditionalCheckoutField[]) {
+function createCartWithAdditionalFields(
+  fields: AdditionalCheckoutField[],
+  accountFields: AdditionalCheckoutField[] = [],
+) {
   return {
     items: [
       {
         variant: {
           product: {
             additionalCheckoutFields: fields,
+            account: {
+              additionalCheckoutFields: accountFields,
+            },
           },
         },
       },
@@ -116,5 +122,31 @@ describe("additional checkout field validation", () => {
     const result = uniqueAdditionalCheckoutFields(cart);
     expect(result.length).to.be.equals(1);
     expect(result[0].name).to.be.equals("test2");
+  });
+  it("account level checkout fields are included", () => {
+    const cart = createCartWithAdditionalFields(
+      [
+        {
+          id: "id1",
+          name: "test1",
+          type: "number",
+          validation_schema: { rules: [] },
+          is_enabled: true,
+        },
+      ],
+      [
+        {
+          id: "id2",
+          name: "test2",
+          type: "number",
+          validation_schema: { rules: [] },
+          is_enabled: true,
+        },
+      ],
+    );
+    const result = uniqueAdditionalCheckoutFields(cart);
+    expect(result.length).to.be.equals(2);
+    expect(result[0].name).to.be.equals("test1");
+    expect(result[1].name).to.be.equals("test2");
   });
 });
