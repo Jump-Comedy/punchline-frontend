@@ -330,6 +330,7 @@ export type Review = {
   note: string;
   customer: Customer;
   participant: Participant;
+  created_at: Date;
 };
 
 export type MailingList = {
@@ -892,11 +893,6 @@ export type ReviewAnalyzerResults = {
   averageRating: number;
   totalNumberOfRatings: number;
   ratingBreakdown: RatingBreakdown;
-  fiveStarReviews: Review[];
-  fourStarReviews: Review[];
-  threeStarReviews: Review[];
-  twoStarReviews: Review[];
-  oneStarReviews: Review[];
 };
 
 export type RatingBreakdown = {

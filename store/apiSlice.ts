@@ -787,8 +787,11 @@ export const apiSlice = createApi({
     getReviewsByUser: builder.query<PaginatedList<Review>, void>({
       query: () => ({ url: `/admin/reviews` }),
     }),
-    getReviewsByUserNew: builder.query<ReviewAnalyzerResults, void>({
-      query: () => ({ url: `/admin/reviews` }),
+    getReviewBreakdownByUser: builder.query<ReviewAnalyzerResults, void>({
+      query: () => ({ url: `/admin/reviews/breakdown` }),
+    }),
+    getReviewsByUserAndRating: builder.query<PaginatedList<Review>, number>({
+      query: (rating : number) => ({ url: `/admin/reviews/ratings/${rating}` }),
     }),
     getCustomerReviews: builder.query<PaginatedList<Review>, void>({
       query: () => `/store/authenticated/reviews`,
@@ -1804,7 +1807,8 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useGetReviewsByUserNewQuery,
+  useGetReviewBreakdownByUserQuery,
+  useLazyGetReviewsByUserAndRatingQuery,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
   useLazyGetPublicTicketsForVariantQuery,
