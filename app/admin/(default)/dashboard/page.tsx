@@ -10,7 +10,7 @@ export default function Page() {
   if (!favorites) return <div>Loading...</div>;
   return (
     <div className={"flex flex-col gap-y-4"}>
-      <PageNameNew title={"Welcome to Jump"} />
+      <PageNameNew title={"Welcome to Jump!"} />
       <div className={"flex flex-col gap-y-2"}>
         <div className={"font-bold"}>Quick Links:</div>
         <div className={"flex flex-col md:flex-row gap-2 max-w-xs"}>
