@@ -149,4 +149,29 @@ describe("additional checkout field validation", () => {
     expect(result[0].name).to.be.equals("test1");
     expect(result[1].name).to.be.equals("test2");
   });
+  it("unique field ids are considered across product and account level", () => {
+    const cart = createCartWithAdditionalFields(
+      [
+        {
+          id: "id1",
+          name: "test1",
+          type: "number",
+          validation_schema: { rules: [] },
+          is_enabled: true,
+        },
+      ],
+      [
+        {
+          id: "id1",
+          name: "test2",
+          type: "number",
+          validation_schema: { rules: [] },
+          is_enabled: true,
+        },
+      ],
+    );
+    const result = uniqueAdditionalCheckoutFields(cart);
+    expect(result.length).to.be.equals(1);
+    expect(result[0].name).to.be.equals("test1");
+  });
 });
