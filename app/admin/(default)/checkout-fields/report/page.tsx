@@ -57,6 +57,7 @@ export default function Page() {
                 name: "Name",
               },
               { key: "field_value", name: "Value" },
+              { key: "customer_email", name: "Customer Email" },
               {
                 key: "order_date",
                 name: "Order Date",
