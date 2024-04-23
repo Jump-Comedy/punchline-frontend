@@ -738,6 +738,20 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
+    createDraftOrderInviteWithEmail: builder.mutation<
+      any,
+      {
+        email: string;
+        variants: string[];
+        numberOfTickets: number;
+      }
+    >({
+      query: (payload) => ({
+        url: `/admin/comp-ticket-invites/with-email`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
     updateDraftOrderInvite: builder.mutation<
       DraftOrderInvite,
       UpdateLinkValues
@@ -791,7 +805,7 @@ export const apiSlice = createApi({
       query: () => ({ url: `/admin/reviews/breakdown` }),
     }),
     getReviewsByUserAndRating: builder.query<PaginatedList<Review>, number>({
-      query: (rating : number) => ({ url: `/admin/reviews/ratings/${rating}` }),
+      query: (rating: number) => ({ url: `/admin/reviews/ratings/${rating}` }),
     }),
     getCustomerReviews: builder.query<PaginatedList<Review>, void>({
       query: () => `/store/authenticated/reviews`,
@@ -1807,6 +1821,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateDraftOrderInviteWithEmailMutation,
   useGetReviewBreakdownByUserQuery,
   useLazyGetReviewsByUserAndRatingQuery,
   useSendTicketsFromLastOrderByEmailMutation,

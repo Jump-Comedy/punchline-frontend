@@ -3,6 +3,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { isProduct } from "@guards/isProduct";
 import {
+  useCreateDraftOrderInviteWithEmailMutation,
   useGetDraftOrderInvitesQuery,
   useLazyGetProductQuery,
 } from "@store/apiSlice";
@@ -10,7 +11,6 @@ import { DraftOrderInvite, Product } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import { ToastContainer } from "react-toastify";
-import TableActionHeader from "@components/tables/table-action-header";
 import AddDraftOrderInvite from "@components/add-draft-order-invite";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
@@ -22,6 +22,8 @@ import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { CheckboxInput } from "@components/forms/checkbox-input";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -39,8 +41,10 @@ export type UpdateLinkValues = {
 
 export default function Page({ params }: any) {
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showAddEmailInviteModal, setShowAddEmailInviteModal] = useState(false);
   const [draftOrderInvite, setDraftOrderInvite] = useState<DraftOrderInvite>();
-
+  const [createDraftOrderInviteWithEmail] =
+    useCreateDraftOrderInviteWithEmailMutation();
   const [getProduct] = useLazyGetProductQuery();
   const { data: invites, refetch } = useGetDraftOrderInvitesQuery(
     params.productId,
@@ -56,6 +60,22 @@ export default function Page({ params }: any) {
     };
     load();
   }, [getProduct, params.productId]);
+
+  const createEmailInviteLink = useErrorHandler(
+    async (values: {
+      email: string;
+      variants: string[];
+      numberOfTickets: number;
+    }) => {
+      await createDraftOrderInviteWithEmail(values).unwrap();
+      setShowAddEmailInviteModal(false);
+      refetch();
+    },
+    {
+      successMessage: "Email with comp tickets sent successfully.",
+      showLoader: true,
+    },
+  );
 
   if (!product || !invites) return <div>Loading...</div>;
 
@@ -74,12 +94,20 @@ export default function Page({ params }: any) {
         <EventTabs activeId={"draft-orders"} product={product} />
       </PageNameNew>
 
-      <TableActionHeader
-        title={"Invites"}
-        description={"List of invites created for this event."}
-        onClick={(e: any) => setShowAddModal(true)}
-        linkText={"Add Invite"}
-      />
+      <div className={"flex justify-end gap-x-2"}>
+        <button
+          className={"btn btn-primary btn-sm md:btn-md"}
+          onClick={() => setShowAddEmailInviteModal(true)}
+        >
+          Send Invite via Email
+        </button>
+        <button
+          className={"btn btn-primary btn-sm md:btn-md"}
+          onClick={() => setShowAddModal(true)}
+        >
+          Create Invite Link
+        </button>
+      </div>
 
       {invites.length !== 0 ? (
         <TableWrapper>
@@ -145,6 +173,65 @@ export default function Page({ params }: any) {
             onClose={() => setShowAddModal(false)}
             product={product}
           />
+        </div>
+      )}
+
+      {showAddEmailInviteModal && (
+        <div
+          className={`modal cursor-pointer w-full max-w-full  ${showAddEmailInviteModal ? "modal-open" : ""}`}
+        >
+          <div className="modal-box">
+            <Formik
+              initialValues={{ email: "", variants: [], numberOfTickets: 2 }}
+              onSubmit={createEmailInviteLink}
+            >
+              {(props) => (
+                <Form>
+                  <div className="flex flex-col gap-x-6 gap-y-4">
+                    <div className={"flex flex-col"}>
+                      <div
+                        className={
+                          "block text-sm font-medium leading-6 text-gray-900"
+                        }
+                      >
+                        Which showtimes should this apply to?
+                      </div>
+                      <div>
+                        {product.variants.map((v) => (
+                          <CheckboxInput
+                            value={v.id}
+                            label={getVariantShowtimeOnly(v)}
+                            key={v.id}
+                            name={`variantIds`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <TextInput
+                      label={"Number of Tickets"}
+                      name={"numberOfTickets"}
+                    />
+                    <TextInput label={"Email"} name={"email"} />
+
+                    <div className="modal-action">
+                      <button
+                        className={"btn btn-sm btn-ghost"}
+                        onClick={() => setShowAddEmailInviteModal(false)}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        className={"btn btn-primary btn-sm"}
+                        type={"submit"}
+                      >
+                        Send Email
+                      </button>
+                    </div>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
         </div>
       )}
 
