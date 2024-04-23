@@ -385,11 +385,25 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: AdditionalCheckoutField[] }) =>
         response.data,
     }),
+    createSpoofUser: builder.mutation<any, string>({
+      query: (user_id) => ({
+        url: `/api/users/${user_id}/spoof`,
+        method: "POST",
+      }),
+    }),
+    deleteSpoofUser: builder.mutation<any, void>({
+      query: () => ({
+        url: `/api/users/spoof`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateSpoofUserMutation,
+  useDeleteSpoofUserMutation,
   useLazyGetCheckoutFieldReportQuery,
   useUpdateIsEnabledForCheckoutFieldMutation,
   useUpdateAdditionalCheckoutFieldMutation,

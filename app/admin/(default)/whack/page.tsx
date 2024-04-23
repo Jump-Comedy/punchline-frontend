@@ -4,16 +4,19 @@ import {
   useGetAdminUsersQuery,
   useResetConnectedAccountMutation,
   useSpoofUserMutation,
-} from "../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { User } from "@medusajs/medusa";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { addError, addSuccess } from "../../../../store/messages-slice";
-import { useAppDispatch } from "../../../../store/store";
+import { useAppDispatch } from "@store/store";
 import Head from "next/head";
 import * as React from "react";
 import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../../../../utils/toast-options";
+import { toastOptions } from "@utils/toast-options";
+import {
+  useCreateSpoofUserMutation,
+  useDeleteSpoofUserMutation,
+} from "@store/adsSlice";
 
 export default function Page() {
   const router = useRouter();
@@ -21,6 +24,8 @@ export default function Page() {
 
   const [spoofUser] = useSpoofUserMutation();
   const [deleteSpoofedUser] = useDeleteSpoofedUserMutation();
+  const [spoofAmplifyUser] = useCreateSpoofUserMutation();
+  const [deleteAmplifyUser] = useDeleteSpoofUserMutation();
   const dispatch = useAppDispatch();
 
   const [resetConnectedAccount] = useResetConnectedAccountMutation();
@@ -37,6 +42,7 @@ export default function Page() {
   const spoofUserHandler = async (userId: string) => {
     try {
       await spoofUser(userId).unwrap();
+      await spoofAmplifyUser(userId).unwrap();
       localStorage.removeItem("accountId");
       toast.success(`User spoofed`, toastOptions);
     } catch (e) {
@@ -48,6 +54,7 @@ export default function Page() {
   const deleteSpoofedUserHandler = async () => {
     try {
       await deleteSpoofedUser("none").unwrap();
+      await deleteAmplifyUser().unwrap();
       localStorage.removeItem("accountId");
       toast.success(`Spoofed user removed`, toastOptions);
     } catch (e) {
@@ -62,11 +69,6 @@ export default function Page() {
         <title>Manage Users</title>
       </Head>
       <ToastContainer />
-      <div className="mb-6">
-        <Link href={"/admin/users/create"}>
-          <button className="btn btn-active btn-primary">Create User</button>
-        </Link>
-      </div>
       <td>
         <button
           onClick={(e) => deleteSpoofedUserHandler()}
@@ -80,24 +82,14 @@ export default function Page() {
         <table className="table w-full">
           <thead>
             <tr>
-              <th></th>
               <th>Email</th>
               <th>Spoof</th>
-              <th>Reset Stripe</th>
-              <th>Metadata</th>
             </tr>
           </thead>
           <tbody>
             {users.map((item: User) => (
               <tr key={item.id}>
-                <td>
-                  <button
-                    onClick={(e) => router.push(`/admin/users/${item.id}`)}
-                    className="btn btn-link"
-                  >
-                    Edit
-                  </button>
-                </td>
+                <td>{item.email}</td>
                 <td>
                   <button
                     onClick={(e) => spoofUserHandler(item.id)}
@@ -106,17 +98,6 @@ export default function Page() {
                     Spoof
                   </button>
                 </td>
-                <td>{item.email}</td>
-                <td>
-                  <button
-                    onClick={(e) => resetConnectedAccountHandler(item.id)}
-                    className="btn btn-link"
-                  >
-                    Reset Stripe
-                  </button>
-                </td>
-
-                <td>{JSON.stringify(item.metadata)}</td>
               </tr>
             ))}
           </tbody>
