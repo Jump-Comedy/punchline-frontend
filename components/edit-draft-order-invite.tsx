@@ -45,10 +45,6 @@ export default function EditDraftOrderInvite({
                 label={"Maximum Tickets Overall"}
                 name={"maxTickets"}
               />
-              <TextInput
-                label={"Default Value of Tickets Input Box Customer Sees"}
-                name={"defaultTicketsPerShowPerEmail"}
-              />
               <div className="modal-action">
                 <button
                   className={"btn btn-sm btn-ghost"}

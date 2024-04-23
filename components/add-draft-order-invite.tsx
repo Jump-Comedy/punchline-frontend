@@ -33,7 +33,7 @@ export default function AddDraftOrderInvite({
     maxTicketsPerShowPerEmail: 4,
     variantIds: [],
     maxTickets: 20,
-    defaultTicketsPerShowPerEmail: 4,
+    defaultTicketsPerShowPerEmail: 2,
   });
 
   if (!product) return <div>Loading...</div>;
@@ -69,10 +69,6 @@ export default function AddDraftOrderInvite({
               <TextInput
                 label={"Maximum Tickets Overall"}
                 name={"maxTickets"}
-              />
-              <TextInput
-                label={"Default Value of Tickets Input Box Customer Sees"}
-                name={"defaultTicketsPerShowPerEmail"}
               />
               <div className="modal-action">
                 <button
