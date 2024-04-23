@@ -318,6 +318,7 @@ export type DraftOrderInvite = {
   maxTickets: number;
   defaultTicketsPerShowPerEmail: number;
   totalRedemptions: number;
+  created_at: Date;
 };
 
 type DraftOrderInviteVariant = {

@@ -24,6 +24,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useErrorHandler } from "@hooks/error-handler";
+import { formatDate } from "@utils/date";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -117,8 +118,8 @@ export default function Page({ params }: any) {
               <TableColumn heading={true}>URL</TableColumn>
               <TableColumn heading={true}>Max/Show/Email</TableColumn>
               <TableColumn heading={true}>Max Tickets</TableColumn>
-              <TableColumn heading={true}>Default Tickets</TableColumn>
               <TableColumn heading={true}>Redemptions</TableColumn>
+              <TableColumn heading={true}>Created At</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -154,8 +155,8 @@ export default function Page({ params }: any) {
                 </TableColumn>
                 <TableColumn>{d.maxTicketsPerShowPerEmail}</TableColumn>
                 <TableColumn>{d.maxTickets}</TableColumn>
-                <TableColumn>{d.defaultTicketsPerShowPerEmail}</TableColumn>
                 <TableColumn>{d.totalRedemptions}</TableColumn>
+                <TableColumn>{formatDate(d.created_at)}</TableColumn>
               </tr>
             ))}
           </tbody>
