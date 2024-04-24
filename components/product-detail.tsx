@@ -147,7 +147,11 @@ export default function ProductDetail({ product }: { product: Product }) {
                 "w-full justify-between flex flex-row gap-4 lg:hidden items-center"
               }
             >
-              <div className={"font-extrabold text-2xl md:text-3xl"}>
+              <div
+                className={
+                  "font-extrabold tracking-tight  text-2xl md:text-3xl"
+                }
+              >
                 {product.title}
               </div>
               <div className={"flex-none"}>
