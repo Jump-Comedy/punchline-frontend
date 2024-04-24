@@ -10,11 +10,8 @@ export default function MoreFromCategoryLink({
   console.log(categories);
   if (!categories || !categories.length) return <></>;
   return (
-    <div className={"my-4"}>
-      <Link
-        className={"btn btn-accent w-full"}
-        href={`/${categories[0].handle}`}
-      >
+    <div className={"my-4 text-center text-sm"}>
+      <Link className={"link"} href={`/${categories[0].handle}`}>
         See more events from this creator
       </Link>
     </div>
