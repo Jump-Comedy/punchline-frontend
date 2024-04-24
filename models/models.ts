@@ -100,6 +100,7 @@ export type Product = MedusaProduct & {
   createdBy: User;
   lowInventoryMessage: string;
   favorites: FavoriteProduct[];
+  featured_reviews: FeaturedProductReview[];
 };
 export type VariantParticipant = {
   id: string;
@@ -924,4 +925,10 @@ export type AdditionalCheckoutField = {
   account?: Account;
   product?: Product;
   is_enabled: boolean;
+};
+
+export type FeaturedProductReview = {
+  id: number;
+  product: Product;
+  review: Review;
 };
