@@ -137,13 +137,13 @@ export default function ProductDetail({ product }: { product: Product }) {
           <div className="lg:self-auto w-full lg:w-2/3">
             <div
               className={
-                "w-full justify-between flex flex-row gap-4 lg:hidden items-start"
+                "w-full justify-between flex flex-row gap-4 lg:hidden items-center"
               }
             >
               <div className={"font-extrabold text-2xl md:text-3xl"}>
                 {product.title}
               </div>
-              <div>
+              <div className={"flex-none"}>
                 {product.thumbnail && (
                   <Image
                     alt={product.title}
