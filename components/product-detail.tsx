@@ -32,10 +32,12 @@ import { usePostHog } from "posthog-js/react";
 import { FaSpinner } from "react-icons/fa";
 import MoreFromCategoryLink from "@components/more-from-category-link";
 import Image from "next/image";
-
+import { isMobile } from "react-device-detect";
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
+const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
+const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
 export default function ProductDetail({ product }: { product: Product }) {
   const cart = useCart();
   const router = useRouter();
@@ -45,7 +47,12 @@ export default function ProductDetail({ product }: { product: Product }) {
   const dispatch = useAppDispatch();
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [descriptionCanExpand, setDescriptionCanExpand] = useState(
-    product.description ? product.description.split(" ").length > 40 : false,
+    product.description
+      ? product.description.split(" ").length >
+          (isMobile
+            ? MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR
+            : DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR)
+      : false,
   );
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
@@ -175,7 +182,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 {product.description}
               </h2>
               <div
-                className={`${descriptionCanExpand && !descriptionExpanded ? " h-24 text-opacity-gradient " : ""} text-gray-500 mt-4 space-y-6`}
+                className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-24" : "h-60"}  text-opacity-gradient ` : ""} text-gray-500 mt-4 space-y-6`}
               >
                 <p style={{ whiteSpace: "pre-wrap" }}>{product.description}</p>
               </div>
