@@ -7,7 +7,7 @@ import { Participants } from "./participants";
 import { toast, ToastContainer } from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
 import React, { useCallback, useEffect, useState } from "react";
-import { addLineItemToCart, replaceCart } from "../store/cart-slice";
+import { addLineItemToCart, replaceCart } from "@store/cart-slice";
 import { toastOptions } from "@utils/toast-options";
 import { createAddToCartPayload, sendGaEvent } from "@utils/google-analytics";
 import { useAppDispatch } from "@store/store";
