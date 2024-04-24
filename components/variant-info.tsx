@@ -75,14 +75,14 @@ export const getVariantDisplayTitle = (
   const title = variant.title;
   if (!title || title.trim() === "" || title === showtime) {
     return withFormatting === true ? (
-      <div className={"text-lg text-accent"}>{showtime}</div>
+      <div className={"text-md font-semibold text-jump"}>{showtime}</div>
     ) : (
       <>{showtime}</>
     );
   } else if (showtime && title) {
     return withFormatting === true ? (
       <>
-        <div className={"text-lg text-accent"}>{showtime}</div>
+        <div className={"text-md  font-semibold text-jump"}>{showtime}</div>
         <div className={"text-sm"}>{title}</div>
       </>
     ) : (

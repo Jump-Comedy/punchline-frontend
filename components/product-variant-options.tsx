@@ -16,7 +16,7 @@ function displayPrice(v: ProductVariant) {
   const regularPrice = (v as any).original_price;
   const currency = v.prices[0].currency_code;
   if (calculatedPrice === regularPrice) {
-    return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>;
+    return <div className={"text-2xl"}>{formatMoneyAmount(v.prices[0])}</div>;
   } else if (
     (calculatedPrice !== null && regularPrice == null) ||
     calculatedPrice < regularPrice
@@ -34,7 +34,7 @@ function displayPrice(v: ProductVariant) {
           <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>
             {priceWithPriceList.price_list?.name}
           </div>
-          <div className={"text-3xl"}>
+          <div className={"text-2xl"}>
             {formatMoneyAmount(priceWithPriceList)}
             <div className={"line-through text-sm"}>
               {formatMoneyAmount(priceWithoutPriceList)}
@@ -44,13 +44,13 @@ function displayPrice(v: ProductVariant) {
       );
     } else if (priceWithoutPriceList) {
       return (
-        <div className={"text-3xl"}>
+        <div className={"text-2xl"}>
           {formatMoneyAmount(priceWithoutPriceList)}
         </div>
       );
     }
   }
-  return <div className={"text-3xl"}>{formatMoneyAmount(v.prices[0])}</div>;
+  return <div className={"text-2xl"}>{formatMoneyAmount(v.prices[0])}</div>;
 }
 export default function ProductVariantOptions({
   product,
@@ -83,7 +83,7 @@ export default function ProductVariantOptions({
                 className={({ active }) =>
                   classNames(
                     active ? "ring-2 ring-indigo-500" : "",
-                    "relative block border border-gray-300 rounded-lg p-4 cursor-pointer focus:outline-none",
+                    "relative block border border-gray-300 rounded-lg p-2 cursor-pointer focus:outline-none",
                   )
                 }
               >
@@ -99,7 +99,7 @@ export default function ProductVariantOptions({
                     {!product.is_giftcard && (
                       <RadioGroup.Description
                         as="span"
-                        className="mt-1 text-sm text-gray-500"
+                        className="text-sm text-gray-500"
                       >
                         <StockIndicator
                           inventory_quantity={v.inventory_quantity}
