@@ -119,3 +119,8 @@ ul[role="navigation"] li.selected a {
 .Toastify__toast {
   font-size: 1.3rem;
 }
+
+.text-opacity-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
