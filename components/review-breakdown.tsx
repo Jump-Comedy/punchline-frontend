@@ -1,15 +1,13 @@
 "use client";
 import {
     useGetReviewBreakdownByUserQuery,
-    useGetReviewsByUserQuery,
-    useLazyGetReviewsByUserAndRatingQuery
-} from "../store/apiSlice";
-import {RatingBreakdown, Review} from "../models/models";
+    useLazyGetReviewsByUserQuery
+} from "@store/apiSlice";
+import {RatingBreakdown, Review} from "@models/models";
 import RatingStars from "./rating-stars";
 import {useEffect, useState} from "react";
 import {getVariantShowtimeOnly} from "@components/variant-info";
 import Image from "next/image";
-import {useErrorHandler} from "@hooks/error-handler";
 import {formatDate} from "@utils/date";
 import _ from "lodash";
 
@@ -25,7 +23,6 @@ const RatingBreakdownDisplay = ({
   numberOfRatings,
   onSelect,
 }: ReviewLineProps) => {
-  // do some logic here
   let message = "";
   let ratingPercentage: number = 0;
   if (type === 5) {
@@ -74,126 +71,130 @@ const RatingBreakdownDisplay = ({
 
 export default function ReviewBreakdown() {
 
-  const [getLazyReviewsByUserAndRating] = useLazyGetReviewsByUserAndRatingQuery();
   const [visibleReviews, setVisibleReviews] = useState<Review[]>([]);
-  const {data: recentReviews} = useGetReviewsByUserQuery();
-
-  const getReviewsByUserAndRating = useErrorHandler(async (rating: number) => {
-    return await getLazyReviewsByUserAndRating(rating).unwrap()
-  })
+  const [getReviewsByUser] = useLazyGetReviewsByUserQuery();
+  const [withNotesOnly, setWithNotesOnly] = useState("0");
+  const [rating, setRating] = useState<number>();
   const { data: reviews } = useGetReviewBreakdownByUserQuery();
+
     useEffect(() => {
-        if (!recentReviews) return
-        setVisibleReviews(recentReviews.items)
-    }, [recentReviews])
+        getReviewsByUser({rating, with_notes_only: withNotesOnly}).then(r => setVisibleReviews(r.data?.items as Review[]))
+    }, [withNotesOnly, rating]);
 
-
-  if (!reviews || !recentReviews) {
+  if (!reviews) {
     return <div>Loading...</div>;
   }
 
-
-
   return (
-    <div className={"flex flex-col md:flex-row gap-y-6 md:gap-x-4"}>
-      <div className={"bg-base-100 shadow-xl p-4 h-fit"}>
-        <div>
-          <div className={"text-2xl text-500 font-semibold mb-2"}>
-            Customer Reviews
-          </div>
-          <div className={"flex items-center gap-x-2 mb-2"}>
-            <div>
-              <RatingStars rating={reviews.averageRating}/>
-            </div>
-            <div className={"text-md"}>{_.round(reviews.averageRating, 1)} out of 5</div>
-          </div>
-          <div className={"text-sm text-gray-500 mb-2"}>
-            {reviews.totalNumberOfRatings} ratings
-          </div>
-        </div>
-        <RatingBreakdownDisplay
-          type={5}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
-          onSelect={async (type: number) => {
-            const newReviews = await getReviewsByUserAndRating(type);
-            setVisibleReviews(newReviews?.items as Review[]);
-          }}
-        />
-        <RatingBreakdownDisplay
-          type={4}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
-          onSelect={async (type: number) => {
-            const newReviews = await getReviewsByUserAndRating(type);
-            setVisibleReviews(newReviews?.items as Review[]);
-          }}
-        />
-        <RatingBreakdownDisplay
-          type={3}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
-          onSelect={async (type: number) => {
-            const newReviews = await getReviewsByUserAndRating(type);
-            setVisibleReviews(newReviews?.items as Review[]);
-          }}
-        />
-        <RatingBreakdownDisplay
-          type={2}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
-          onSelect={async (type: number) => {
-            const newReviews = await getReviewsByUserAndRating(type);
-            setVisibleReviews(newReviews?.items as Review[]);
-          }}
-        />
-        <RatingBreakdownDisplay
-          type={1}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
-          onSelect={async (type: number) => {
-            const newReviews = await getReviewsByUserAndRating(type);
-            setVisibleReviews(newReviews?.items as Review[]);
-          }}
-        />
-      </div>
+      <div className={"flex flex-col lg:flex-row gap-y-6 lg:gap-x-4"}>
 
-      <div className={"flex flex-col gap-y-4 w-full"}>
-        <div className={"text-xl text-500 font-semibold"}>Review Details</div>
+          <div className={"bg-base-100 shadow-xl p-4 h-fit"}>
 
-        {visibleReviews.length !== 0 ? visibleReviews.map((r) => (
-          <div key={r.id}>
-            <div className={"flex justify-between shadow-md p-4"}>
               <div>
-                <div className={"flex items-center gap-x-2 mb-2"}>
-                  <div>
-                    <RatingStars rating={r.rating} />
+                  <div className={"text-2xl text-500 font-semibold mb-2"}>
+                      Customer Reviews
                   </div>
-                  <div className={"text-xs"}>
-                    {r.customer.first_name} {r.customer.last_name}
+                  <div className={"flex items-center gap-x-2 mb-2"}>
+                      <div>
+                          <RatingStars rating={reviews.averageRating}/>
+                      </div>
+                      <div className={"text-md"}>{_.round(reviews.averageRating, 1)} out of 5</div>
                   </div>
-                </div>
-                <div className={"text-sm text-gray-500 mb-2"}>
-                  {r.variant.product.title} -{" "}
-                  {getVariantShowtimeOnly(r.variant)}
-                    <div className={"text-xs mt-1"}>Reviewed on {formatDate(r.created_at)}</div>
-                </div>
-                <div>{r.note}</div>
+                  <div className={"text-sm text-gray-500 mb-2"}>
+                      {reviews.totalNumberOfRatings} ratings
+                  </div>
               </div>
-              <div className={"flex-none"}>
-                <Image className={"rounded-box"}
-                  alt={"Image"}
-                  src={r.variant.product.thumbnail as string}
-                  width={100}
-                  height={100}
-                />
-              </div>
-            </div>
+              <RatingBreakdownDisplay
+                  type={5}
+                  ratingBreakdown={reviews.ratingBreakdown}
+                  numberOfRatings={reviews.totalNumberOfRatings}
+                  onSelect={async (type: number) => {
+                      setRating(type)
+
+                  }}
+              />
+              <RatingBreakdownDisplay
+                  type={4}
+                  ratingBreakdown={reviews.ratingBreakdown}
+                  numberOfRatings={reviews.totalNumberOfRatings}
+                  onSelect={async (type: number) => {
+                      setRating(type)
+                  }}
+              />
+              <RatingBreakdownDisplay
+                  type={3}
+                  ratingBreakdown={reviews.ratingBreakdown}
+                  numberOfRatings={reviews.totalNumberOfRatings}
+                  onSelect={async (type: number) => {
+                      setRating(type)
+                  }}
+              />
+              <RatingBreakdownDisplay
+                  type={2}
+                  ratingBreakdown={reviews.ratingBreakdown}
+                  numberOfRatings={reviews.totalNumberOfRatings}
+                  onSelect={async (type: number) => {
+                      setRating(type)
+
+                  }}
+              />
+              <RatingBreakdownDisplay
+                  type={1}
+                  ratingBreakdown={reviews.ratingBreakdown}
+                  numberOfRatings={reviews.totalNumberOfRatings}
+                  onSelect={async (type: number) => {
+                      setRating(type)
+                  }}
+              />
           </div>
-        )) : <div>
-            No reviews to show
-        </div>}
+
+          <div className={"flex flex-col gap-y-4 w-full"}>
+              <div className={"text-xl text-500 font-semibold"}>Review Details</div>
+
+              <div className={"form-control"}>
+                  <div className={"flex gap-x-2 items-center"}>
+                      <input onClick={async (e: any) => {
+                          setWithNotesOnly(e.target.checked ? "1" : "0")
+                      }
+                      } type={"checkbox"} value={"1"} className={"checkbox"}/>
+
+                      <span className={"label-text text-sm"}>Only show reviews with notes</span>
+                  </div>
+              </div>
+
+              {visibleReviews.length !== 0 ? visibleReviews.map((r) => (
+                  <div key={r.id}>
+                      <div className={"flex justify-between shadow-md p-4"}>
+                      <div>
+                                  <div className={"flex items-center gap-x-2 mb-2"}>
+                                      <div>
+                                          <RatingStars rating={r.rating}/>
+                                      </div>
+                                      <div className={"text-xs"}>
+                                          {r.customer.first_name} {r.customer.last_name}
+                                      </div>
+                                  </div>
+                                  <div className={"text-sm text-gray-500 mb-2"}>
+                                      {r.variant.product.title} -{" "}
+                                      {getVariantShowtimeOnly(r.variant)}
+                                      <div className={"text-xs mt-1"}>Reviewed on {formatDate(r.created_at)}</div>
+                                  </div>
+                                  <div className={"whitespace-pre-wrap"}>{r.note}</div>
+                              </div>
+                              <div className={"flex-none"}>
+                                  <Image className={"rounded-box"}
+                                         alt={"Image"}
+                                         src={r.variant.product.thumbnail as string}
+                                         width={100}
+                                         height={100}
+                                  />
+                              </div>
+                          </div>
+                      </div>
+              )) : <div>
+                  No reviews to show
+              </div>}
+          </div>
       </div>
-    </div>
   );
 }
