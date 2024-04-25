@@ -78,7 +78,7 @@ export default function ReviewBreakdown() {
   const { data: reviews } = useGetReviewBreakdownByUserQuery();
 
     useEffect(() => {
-        getReviewsByUser({rating, with_notes_only: withNotesOnly}).then(r => setVisibleReviews(r.data?.items as Review[]))
+        getReviewsByUser({rating, with_notes_only: withNotesOnly}).then((r: any) => setVisibleReviews(r.data?.items as Review[]))
     }, [withNotesOnly, rating]);
 
   if (!reviews) {
