@@ -7,7 +7,6 @@ import {
 import { Order } from "@medusajs/medusa";
 import OrderItems from "./order-items";
 import OrderTotals from "./order-totals";
-import AnalyticsCodeSnippet from "./analytics-code";
 import { Product } from "@models/models";
 import Image from "next/image";
 import { ToastContainer } from "react-toastify";
@@ -174,13 +173,6 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
         </section>
       </div>
       <OrderPlacedTracker order={order} />
-      {order.items.map((item) => (
-        <AnalyticsCodeSnippet
-          order={order}
-          key={item.id}
-          entity={(item.variant.product as Product).account}
-        />
-      ))}
     </>
   );
 }

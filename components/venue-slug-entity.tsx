@@ -8,7 +8,6 @@ import { FollowVenueButton } from "./follow-venue-button";
 import { VenueAddress } from "./venue-address";
 import { EventListWithTabs } from "./event-list-with-tabs";
 import Image from "next/image";
-import AnalyticsCodeSnippet from "./analytics-code";
 
 type VenueSlugEntityProps = {
   venue: VenueObject;
@@ -56,7 +55,6 @@ export default function VenueSlugEntity({
           productsByRegion={productsByRegion}
         />
       </div>
-      <AnalyticsCodeSnippet entity={venue} />
     </>
   );
 }

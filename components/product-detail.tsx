@@ -5,7 +5,6 @@ import { Product, ProductVariant } from "@models/models";
 import { Venue } from "./venue";
 import { Participants } from "./participants";
 import { toast, ToastContainer } from "react-toastify";
-import AnalyticsCodeSnippet from "./analytics-code";
 import React, { useCallback, useEffect, useState } from "react";
 import { addLineItemToCart, replaceCart } from "@store/cart-slice";
 import { toastOptions } from "@utils/toast-options";
@@ -33,6 +32,7 @@ import { FaSpinner } from "react-icons/fa";
 import MoreFromCategoryLink from "@components/more-from-category-link";
 import Image from "next/image";
 import { isMobile } from "react-device-detect";
+
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
@@ -323,7 +323,6 @@ export default function ProductDetail({ product }: { product: Product }) {
         </div>
       </div>
       <ToastContainer />
-      <AnalyticsCodeSnippet entity={product.account} />
     </>
   );
 }
