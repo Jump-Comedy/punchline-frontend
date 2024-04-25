@@ -12,7 +12,6 @@ export default function OrderPlacedTracker({ order }: { order: Order }) {
   if (!elements) return <div>Loading...</div>;
   return (
     <div>
-      zarar {elements.length}
       {elements.map((e) => (
         <React.Fragment key={e.id}>
           {e.analytics_element_type.name === "Meta Pixel" && (
