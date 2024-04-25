@@ -64,6 +64,7 @@ export default function Page({ params }: any) {
               options={product.variants}
             />
             <SelectInput
+              label={"Refund Service Fee"}
               optionDisplayField={"name"}
               optionValueField={"id"}
               name={`refundServiceFee`}

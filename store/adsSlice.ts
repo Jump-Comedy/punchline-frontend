@@ -376,17 +376,34 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
-    getCheckoutFieldReport: builder.query<any[], string>({
-      query: (product_id) =>
-        `/api/products/${product_id}/checkout-field-values`,
+    getCheckoutFieldReport: builder.query<
+      any[],
+      { account_id: string; product_id: string }
+    >({
+      query: (payload) =>
+        `/api/products/${payload.product_id}/checkout-field-values?account_id=${payload.account_id}`,
       transformResponse: (response: { data: AdditionalCheckoutField[] }) =>
         response.data,
+    }),
+    createSpoofUser: builder.mutation<any, string>({
+      query: (user_id) => ({
+        url: `/api/users/${user_id}/spoof`,
+        method: "POST",
+      }),
+    }),
+    deleteSpoofUser: builder.mutation<any, void>({
+      query: () => ({
+        url: `/api/users/spoof`,
+        method: "DELETE",
+      }),
     }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateSpoofUserMutation,
+  useDeleteSpoofUserMutation,
   useLazyGetCheckoutFieldReportQuery,
   useUpdateIsEnabledForCheckoutFieldMutation,
   useUpdateAdditionalCheckoutFieldMutation,

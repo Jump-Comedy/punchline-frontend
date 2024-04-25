@@ -30,7 +30,7 @@ export default function StockIndicator(props: StockIndicatorProps) {
   return (
     <>
       {isInStock(props) && (
-        <div className="mt-6 flex items-center">
+        <div className="mt-2 flex items-center">
           <CheckIcon
             className="flex-shrink-0 w-5 h-5 text-green-500"
             aria-hidden="true"

@@ -12,6 +12,8 @@ import filterProductsByRegion from "../transformers/filter-products-by-region";
 
 export const additionalStoreProductsRelations: string[] = [];
 additionalStoreProductsRelations.push("options");
+additionalStoreProductsRelations.push("featured_reviews");
+additionalStoreProductsRelations.push("featured_reviews.review");
 additionalStoreProductsRelations.push("categories");
 additionalStoreProductsRelations.push("variants");
 additionalStoreProductsRelations.push("variants.options");

@@ -7,7 +7,7 @@ import { Participants } from "./participants";
 import { toast, ToastContainer } from "react-toastify";
 import AnalyticsCodeSnippet from "./analytics-code";
 import React, { useCallback, useEffect, useState } from "react";
-import { addLineItemToCart, replaceCart } from "../store/cart-slice";
+import { addLineItemToCart, replaceCart } from "@store/cart-slice";
 import { toastOptions } from "@utils/toast-options";
 import { createAddToCartPayload, sendGaEvent } from "@utils/google-analytics";
 import { useAppDispatch } from "@store/store";
@@ -31,10 +31,13 @@ import { useCart } from "@hooks/cart";
 import { usePostHog } from "posthog-js/react";
 import { FaSpinner } from "react-icons/fa";
 import MoreFromCategoryLink from "@components/more-from-category-link";
-
+import Image from "next/image";
+import { isMobile } from "react-device-detect";
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
+const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
+const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
 export default function ProductDetail({ product }: { product: Product }) {
   const cart = useCart();
   const router = useRouter();
@@ -42,6 +45,15 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [loadingAddToCart, setLoadingAddToCart] = useState(false);
   const dispatch = useAppDispatch();
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
+  const [descriptionCanExpand, setDescriptionCanExpand] = useState(
+    product.description
+      ? product.description.split(" ").length >
+          (isMobile
+            ? MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR
+            : DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR)
+      : false,
+  );
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
   const [hasPricesForCartRegion, setHasPricesForCartRegion] =
@@ -128,9 +140,34 @@ export default function ProductDetail({ product }: { product: Product }) {
   return (
     <>
       <div className="bg-white">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
-          <div className="lg:max-w-lg lg:self-auto">
-            <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
+          <div className="lg:self-auto w-full lg:w-2/3">
+            <div
+              className={
+                "w-full justify-between flex flex-row gap-4 lg:hidden items-center"
+              }
+            >
+              <div
+                className={
+                  "font-extrabold tracking-tight  text-2xl md:text-3xl"
+                }
+              >
+                {product.title}
+              </div>
+              <div className={"flex-none"}>
+                {product.thumbnail && (
+                  <Image
+                    alt={product.title}
+                    src={product.thumbnail as string}
+                    priority={true}
+                    width={50}
+                    height={50}
+                    className="rounded-xl w-full h-full object-center object-cover"
+                  />
+                )}
+              </div>
+            </div>
+            <h1 className="hidden lg:block text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               {product.title}
             </h1>
             {!product.is_giftcard && !availableForSale && (
@@ -148,26 +185,133 @@ export default function ProductDetail({ product }: { product: Product }) {
               <h2 id="information-heading" className="sr-only">
                 {product.description}
               </h2>
-              <div className="mt-4 space-y-6">
-                <p
-                  className="text-base text-gray-500"
-                  style={{ whiteSpace: "pre-wrap" }}
+              <div
+                className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-24" : "h-60"}  text-opacity-gradient ` : ""} text-gray-500 mt-4 space-y-6`}
+              >
+                <p style={{ whiteSpace: "pre-wrap" }}>{product.description}</p>
+              </div>
+              {!descriptionExpanded && descriptionCanExpand && (
+                <button
+                  className={"mt-2 text-center text-gray-400 text-sm w-full"}
+                  onClick={() => setDescriptionExpanded(true)}
                 >
-                  {product.description}
-                </p>
+                  Read More
+                </button>
+              )}
+
+              <div className="mt-4">
+                <section aria-labelledby="options-heading">
+                  {hasPricesForCartRegion ? (
+                    <form>
+                      <div className="sm:flex sm:justify-between">
+                        <ProductVariantOptions
+                          product={product}
+                          setVariantId={(variantId) => setVariantId(variantId)}
+                        />
+                      </div>
+                      {availableForSale && (
+                        <>
+                          {product.externalOrderUrl ? (
+                            <div className={"mt-10"}>
+                              <Link
+                                href={product.externalOrderUrl}
+                                className={"mb-5 btn btn-secondary btn-block"}
+                              >
+                                Click Here to Purchase Tickets for This Event
+                              </Link>
+                            </div>
+                          ) : (
+                            <>
+                              <div className={"mt-4"}>
+                                <ProductQuantitySelector
+                                  setSelectedQuantity={(quantity) =>
+                                    setSelectedQuantity(quantity)
+                                  }
+                                />
+                              </div>
+                              <div className="mt-4 mb-8">
+                                {!loadingAddToCart && showAddToBag && (
+                                  <div className={"flex flex-col items-center"}>
+                                    <button
+                                      onClick={() => addToCart("checkout")}
+                                      disabled={loadingAddToCart}
+                                      className="mb-3 btn btn-primary btn-block"
+                                      type={"button"}
+                                    >
+                                      Add to Cart & Checkout
+                                    </button>
+                                    <button
+                                      onClick={() => addToCart("")}
+                                      disabled={loadingAddToCart}
+                                      className="mb-3 link"
+                                      type={"button"}
+                                    >
+                                      Add to Cart & Keep Shopping
+                                    </button>
+                                  </div>
+                                )}
+                                {loadingAddToCart && (
+                                  <div
+                                    className={
+                                      "flex items-center place-content-center"
+                                    }
+                                  >
+                                    <FaSpinner className={"fa-spin text-xl"} />
+                                  </div>
+                                )}
+
+                                {!showAddToBag && (
+                                  <button
+                                    disabled={true}
+                                    className="mb-5  btn ghost btn-block"
+                                  >
+                                    Add to Cart
+                                  </button>
+                                )}
+                              </div>
+                            </>
+                          )}
+                        </>
+                      )}
+                    </form>
+                  ) : (
+                    <Message
+                      message={
+                        "There are no prices for this country. Try changing the country in the top-left corner by clicking on the flag."
+                      }
+                      title={"No Prices for Country"}
+                      type={"warning"}
+                    />
+                  )}
+
+                  <div className="mt-10">
+                    <Participants
+                      variantParticipants={selectedVariant?.variantParticipants}
+                    />
+                  </div>
+                  <div className="mt-8">
+                    <div className={"mt-8"}>
+                      <ProductContentBlocks
+                        cards={product.productContentBlocks.map(
+                          (pcb) => pcb.contentBlock,
+                        )}
+                      />
+                    </div>
+                  </div>
+                </section>
               </div>
             </section>
           </div>
 
           {/* Product image */}
-          <div className="mt-10 lg:mt-0 lg:col-start-2 lg:row-span-2">
+          <div className="mt-2 lg:mt-0 lg:col-start-2 lg:row-span-2">
             <div className="aspect-h-1 rounded-lg overflow-hidden">
               {!product.is_giftcard && (
                 <CityName venue={product.venueArrangement.venue} />
               )}
               <ProductThumbnail product={product} />
               {!product.is_giftcard && (
-                <div className={"hidden md:block mt-4"}>
+                <div>
                   <MoreFromCategoryLink categories={product.categories} />
                   <Venue venue={product.venueArrangement.venue} />
                 </div>
@@ -176,113 +320,6 @@ export default function ProductDetail({ product }: { product: Product }) {
           </div>
 
           {/* Product form */}
-          <div className="mt-10">
-            <section aria-labelledby="options-heading">
-              {hasPricesForCartRegion ? (
-                <form>
-                  <div className="sm:flex sm:justify-between">
-                    <ProductVariantOptions
-                      product={product}
-                      setVariantId={(variantId) => setVariantId(variantId)}
-                    />
-                  </div>
-                  {availableForSale && (
-                    <>
-                      {product.externalOrderUrl ? (
-                        <div className={"mt-10"}>
-                          <Link
-                            href={product.externalOrderUrl}
-                            className={"mb-5 btn btn-secondary btn-block"}
-                          >
-                            Click Here to Purchase Tickets for This Event
-                          </Link>
-                        </div>
-                      ) : (
-                        <>
-                          <div className={"mt-4"}>
-                            <ProductQuantitySelector
-                              setSelectedQuantity={(quantity) =>
-                                setSelectedQuantity(quantity)
-                              }
-                            />
-                          </div>
-                          <div className="mt-4 mb-8">
-                            {!loadingAddToCart && showAddToBag && (
-                              <div className={"flex flex-col items-center"}>
-                                <button
-                                  onClick={() => addToCart("checkout")}
-                                  disabled={loadingAddToCart}
-                                  className="mb-3 btn btn-primary btn-block"
-                                  type={"button"}
-                                >
-                                  Add to Cart & Checkout
-                                </button>
-                                <button
-                                  onClick={() => addToCart("")}
-                                  disabled={loadingAddToCart}
-                                  className="mb-3 link"
-                                  type={"button"}
-                                >
-                                  Add to Cart & Keep Shopping
-                                </button>
-                              </div>
-                            )}
-                            {loadingAddToCart && (
-                              <div
-                                className={
-                                  "flex items-center place-content-center"
-                                }
-                              >
-                                <FaSpinner className={"fa-spin text-xl"} />
-                              </div>
-                            )}
-
-                            {!showAddToBag && (
-                              <button
-                                disabled={true}
-                                className="mb-5  btn ghost btn-block"
-                              >
-                                Add to Cart
-                              </button>
-                            )}
-                          </div>
-                        </>
-                      )}
-                    </>
-                  )}
-                </form>
-              ) : (
-                <Message
-                  message={
-                    "There are no prices for this country. Try changing the country in the top-left corner by clicking on the flag."
-                  }
-                  title={"No Prices for Country"}
-                  type={"warning"}
-                />
-              )}
-
-              <div className="mt-10">
-                <Participants
-                  variantParticipants={selectedVariant?.variantParticipants}
-                />
-              </div>
-              <div className="mt-8">
-                {!product.is_giftcard && (
-                  <div className={"md:hidden"}>
-                    <MoreFromCategoryLink categories={product.categories} />
-                    <Venue venue={product.venueArrangement.venue} />
-                  </div>
-                )}
-                <div className={"mt-8"}>
-                  <ProductContentBlocks
-                    cards={product.productContentBlocks.map(
-                      (pcb) => pcb.contentBlock,
-                    )}
-                  />
-                </div>
-              </div>
-            </section>
-          </div>
         </div>
       </div>
       <ToastContainer />

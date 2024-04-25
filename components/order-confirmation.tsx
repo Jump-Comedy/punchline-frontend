@@ -3,21 +3,21 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   useLazyGetOrderByCartIdQuery,
   usePublicDownloadPdfByOrderIdMutation,
-} from "../store/apiSlice";
+} from "@store/apiSlice";
 import { Order } from "@medusajs/medusa";
 import OrderItems from "./order-items";
 import OrderTotals from "./order-totals";
-import { OrderCompleteTracker } from "./order-complete-tracker";
 import AnalyticsCodeSnippet from "./analytics-code";
-import { Product } from "../models/models";
+import { Product } from "@models/models";
 import Image from "next/image";
 import { ToastContainer } from "react-toastify";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import { FaCircleNotch } from "react-icons/fa";
 import downloadFile from "../utils/download-file";
 import { usePostHog } from "posthog-js/react";
 import OrderPlacedTracker from "@components/order-placed-tracker";
+import { createPurchasePayload, sendGaEvent } from "@utils/google-analytics";
 
 export default function OrderConfirmation({ cartId }: { cartId: string }) {
   const [getOrderByCartId] = useLazyGetOrderByCartIdQuery();
@@ -77,6 +77,7 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
         },
       });
     }
+    sendGaEvent("purchase", createPurchasePayload(order));
   }, [posthog, order]);
   if (order === undefined) return <></>;
   return (
@@ -173,7 +174,6 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
         </section>
       </div>
       <OrderPlacedTracker order={order} />
-      <OrderCompleteTracker order={order} />
       {order.items.map((item) => (
         <AnalyticsCodeSnippet
           order={order}

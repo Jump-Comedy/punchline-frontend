@@ -71,18 +71,18 @@ export const getVariantDisplayTitle = (
   variant: ProductVariant,
   withFormatting: boolean = true,
 ) => {
-  const showtime = toShowtime(variant.startsAt);
+  const showtime = toShowtime(variant.startsAt, "ddd MMM D, YYYY h:mm A");
   const title = variant.title;
   if (!title || title.trim() === "" || title === showtime) {
     return withFormatting === true ? (
-      <div className={"text-lg text-accent"}>{showtime}</div>
+      <div className={"text-md font-semibold text-jump"}>{showtime}</div>
     ) : (
       <>{showtime}</>
     );
   } else if (showtime && title) {
     return withFormatting === true ? (
       <>
-        <div className={"text-lg text-accent"}>{showtime}</div>
+        <div className={"text-md  font-semibold text-jump"}>{showtime}</div>
         <div className={"text-sm"}>{title}</div>
       </>
     ) : (

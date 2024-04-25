@@ -123,7 +123,7 @@ export default function StoreLayout({ children }: any) {
                       <span className="sr-only">Jump Comedy</span>
                       <Image
                         priority={true}
-                        className="h-14 w-auto"
+                        className="h-8 w-auto"
                         src={site.logo}
                         alt=""
                         width={450}
@@ -161,7 +161,7 @@ export default function StoreLayout({ children }: any) {
                     <span className="sr-only">JumpComedy.com</span>
                     <Image
                       priority={true}
-                      className="h-10 w-auto"
+                      className="h-7 w-auto"
                       src={site.logo}
                       alt=""
                       width={450}

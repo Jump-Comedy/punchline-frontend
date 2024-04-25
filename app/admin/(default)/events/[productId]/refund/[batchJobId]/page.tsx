@@ -17,6 +17,7 @@ import { formatDate } from "../../../../../../../utils/date";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useProduct from "@hooks/product";
 
 function getPercentageComplete(batchJob: BatchJob): string | React.ReactNode {
   if (batchJob.result) {
@@ -32,7 +33,7 @@ export default function Page({ params }: any) {
   const [batchJobLogs, setBatchJobLogs] = useState<BatchJobLog[]>([]);
   const { medusa } = useMedusa();
   const [refresh, setRefresh] = useState(0);
-
+  const product = useProduct(params.productId);
   useEffect(() => {
     setTimeout(() => setRefresh((r) => r + 1), 5000);
   }, [refresh]);
@@ -50,12 +51,20 @@ export default function Page({ params }: any) {
     load();
   }, [refresh, getBatchJobLogs, medusa.admin.batchJobs, params.batchJobId]);
 
-  if (!batchJob) return <div>Loading...</div>;
+  if (!batchJob || !product) return <div>Loading...</div>;
   return (
     <div>
       <PageName
         title={`Mass Refund Status For for ${batchJob.context.productTitle}`}
       />
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Mass Refund for ${product.title}`} />
+      </BreadcrumbsWrapper>
       <p className={"mb-4"}>
         This page refreshes automatically and shows the latest status of the
         mass refund.

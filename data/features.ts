@@ -124,6 +124,11 @@ export default [
       "When the same customer buys tickets to the same show in two different orders, automatically group them together for easier check-in.",
   },
   {
+    title: "Custom Checkout Fields",
+    description:
+      "Customize what information the customer has to provide during checkout.",
+  },
+  {
     title: "Hassle-free Refunds",
     description:
       "With just a couple clicks you can effortlessly issue refunds for any shows.",

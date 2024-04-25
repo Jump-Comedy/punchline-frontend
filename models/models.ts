@@ -100,6 +100,7 @@ export type Product = MedusaProduct & {
   createdBy: User;
   lowInventoryMessage: string;
   favorites: FavoriteProduct[];
+  featured_reviews: FeaturedProductReview[];
 };
 export type VariantParticipant = {
   id: string;
@@ -262,6 +263,7 @@ export type Account = {
   chargeTaxesByDefault: boolean;
   reminderNotificationStrategy: ReminderNotificationStrategy;
   alternateOrderNotificationEmail: string;
+  additionalCheckoutFields: AdditionalCheckoutField[];
 };
 
 export enum ReviewEmailStrategy {
@@ -317,6 +319,7 @@ export type DraftOrderInvite = {
   maxTickets: number;
   defaultTicketsPerShowPerEmail: number;
   totalRedemptions: number;
+  created_at: Date;
 };
 
 type DraftOrderInviteVariant = {
@@ -919,7 +922,13 @@ export type AdditionalCheckoutField = {
   name: string;
   type: string;
   validation_schema: { rules: string[] };
-  account: Account;
-  product: Product;
+  account?: Account;
+  product?: Product;
   is_enabled: boolean;
+};
+
+export type FeaturedProductReview = {
+  id: number;
+  product: Product;
+  review: Review;
 };

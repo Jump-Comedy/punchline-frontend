@@ -45,7 +45,9 @@ export function useAdminUser(
   useEffect(() => {
     const load = async () => {
       const { data, isError } = await getAdminUser();
+      console.log("Admin user", data);
       if (!isError && isAdminUser(data)) {
+        console.log("Logged in");
         dispatch(setAdmin(data));
         setLoggedInFields(data);
         posthog.identify(

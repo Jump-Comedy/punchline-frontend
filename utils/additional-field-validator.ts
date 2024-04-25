@@ -42,7 +42,11 @@ export function getAdditionalCheckoutFields(
 }
 export function uniqueAdditionalCheckoutFields(cart: Cart) {
   return _.uniqBy(
-    cart.items.flatMap((i) => i.variant.product.additionalCheckoutFields),
+    cart.items.flatMap((i) =>
+      i.variant.product.additionalCheckoutFields.concat(
+        i.variant.product.account.additionalCheckoutFields,
+      ),
+    ),
     (f) => f.id,
-  );
+  ).filter((item) => item.is_enabled);
 }

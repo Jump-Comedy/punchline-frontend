@@ -11,9 +11,6 @@ type VenueProps = {
 export function Venue({ venue }: VenueProps) {
   return (
     <div className={"grid-cols-1  bg-gray-100 p-4"}>
-      <Link className={"btn btn-accent w-full"} href={`/${venue.slug}`}>
-        See more events at {venue.name}
-      </Link>
       <div className="grid grid-cols-2 gap-8">
         <div className={"flex flex-col p-2 gap-y-2"}>
           <h2 className="card-title">{venue.name}</h2>
@@ -27,6 +24,9 @@ export function Venue({ venue }: VenueProps) {
               className="btn btn-outline btn-xs"
             >
               Google Maps
+            </Link>
+            <Link className={"btn btn-outline btn-xs"} href={`/${venue.slug}`}>
+              See more events at this venue
             </Link>
           </div>
         </div>

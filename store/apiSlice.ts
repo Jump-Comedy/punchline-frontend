@@ -738,6 +738,20 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
+    createDraftOrderInviteWithEmail: builder.mutation<
+      any,
+      {
+        email: string;
+        variants: string[];
+        numberOfTickets: number;
+      }
+    >({
+      query: (payload) => ({
+        url: `/admin/comp-ticket-invites/with-email`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
     updateDraftOrderInvite: builder.mutation<
       DraftOrderInvite,
       UpdateLinkValues
@@ -784,8 +798,8 @@ export const apiSlice = createApi({
     getReviews: builder.query<PaginatedList<Review>, string>({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
     }),
-    getReviewsByUser: builder.query<PaginatedList<Review>, {rating?: number, with_notes_only?: string}>({
-      query: (query_params) => ({ url: `/admin/reviews`, params: query_params }),
+    getReviewsByUser: builder.query<PaginatedList<Review>, void>({
+      query: () => ({ url: `/admin/reviews` }),
     }),
     getReviewBreakdownByUser: builder.query<ReviewAnalyzerResults, void>({
       query: () => ({ url: `/admin/reviews/breakdown` }),
@@ -1804,6 +1818,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateDraftOrderInviteWithEmailMutation,
   useGetReviewBreakdownByUserQuery,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
@@ -1930,7 +1945,7 @@ export const {
   useCreateFeedbackMutation,
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,
-  useLazyGetReviewsByUserQuery,
+  useGetReviewsByUserQuery,
   useLazyGetListSubscribersQuery,
   useImportSubscribersIntoListMutation,
   useAddSubscriberToMailingListMutation,
