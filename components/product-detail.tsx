@@ -32,6 +32,7 @@ import { FaSpinner } from "react-icons/fa";
 import MoreFromCategoryLink from "@components/more-from-category-link";
 import Image from "next/image";
 import { isMobile } from "react-device-detect";
+import PageViewTracker from "@components/vendors/page-view-tracker";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -323,6 +324,7 @@ export default function ProductDetail({ product }: { product: Product }) {
         </div>
       </div>
       <ToastContainer />
+      <PageViewTracker analyticsElements={product.account.analytics_elements} />
     </>
   );
 }

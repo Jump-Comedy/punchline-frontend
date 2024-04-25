@@ -33,6 +33,10 @@ additionalStoreProductsRelations.push(
 );
 additionalStoreProductsRelations.push("variants.seatingChart");
 additionalStoreProductsRelations.push("account");
+additionalStoreProductsRelations.push("account.analytics_elements");
+additionalStoreProductsRelations.push(
+  "account.analytics_elements.analytics_element_type",
+);
 additionalStoreProductsRelations.push("productContentBlocks");
 additionalStoreProductsRelations.push("productContentBlocks.contentBlock");
 

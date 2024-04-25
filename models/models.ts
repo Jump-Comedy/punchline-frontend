@@ -264,6 +264,7 @@ export type Account = {
   reminderNotificationStrategy: ReminderNotificationStrategy;
   alternateOrderNotificationEmail: string;
   additionalCheckoutFields: AdditionalCheckoutField[];
+  analytics_elements: AnalyticsElement[];
 };
 
 export enum ReviewEmailStrategy {
