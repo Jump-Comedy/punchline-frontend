@@ -1,7 +1,7 @@
 import { Order } from "@medusajs/medusa";
 import Script from "next/script";
 
-export default function MetaPixelTracker({
+export default function MetaPixelOrderPlacedTracker({
   pixelId,
   order,
 }: {

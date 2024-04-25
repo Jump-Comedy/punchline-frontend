@@ -1,6 +1,6 @@
 import { useGetAnalyticsElementsForPlacedOrderQuery } from "@store/adsSlice";
 import { Order } from "@medusajs/medusa";
-import MetaPixelTracker from "@components/vendors/meta-pixel-tracker";
+import MetaPixelOrderPlacedTracker from "@components/vendors/meta-pixel-order-placed-tracker";
 import TradableBitsPixelTracker from "@components/vendors/tradable-bits-pixel-tracker";
 import React from "react";
 import GoogleTagTracker from "@components/vendors/google-tag-tracker";
@@ -16,7 +16,7 @@ export default function OrderPlacedTracker({ order }: { order: Order }) {
       {elements.map((e) => (
         <React.Fragment key={e.id}>
           {e.analytics_element_type.name === "Meta Pixel" && (
-            <MetaPixelTracker order={order} pixelId={e.key} />
+            <MetaPixelOrderPlacedTracker order={order} pixelId={e.key} />
           )}
           {e.analytics_element_type.name === "Tradable Bits Pixel" && (
             <TradableBitsPixelTracker
