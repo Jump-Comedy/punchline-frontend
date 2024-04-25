@@ -53,6 +53,13 @@ export default function Page() {
             className={"rdg-light"}
             columns={[
               {
+                key: "position",
+                renderCell: (c: any) => {
+                  return report.length - c.rowIdx;
+                },
+                name: "#",
+              },
+              {
                 key: "field_name",
                 name: "Name",
               },
