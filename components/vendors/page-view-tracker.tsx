@@ -11,7 +11,7 @@ export default function PageViewTracker({
     <div>
       {analyticsElements.map((e) => (
         <React.Fragment key={e.id}>
-          {e.analytics_element_type.name === "Meta Pixel" && (
+          {e.analytics_element_type.name === "meta-pixel" && (
             <MetaPixelPageViewTracker pixelId={e.key} />
           )}
         </React.Fragment>

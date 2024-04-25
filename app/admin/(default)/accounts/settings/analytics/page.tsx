@@ -1,6 +1,7 @@
 "use client";
 import { AccountSettingsTab } from "@components/account-settings-tab";
 import * as React from "react";
+import { useState } from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useAccountAnalyticsElements from "@hooks/account-analytics-elements";
 import TableWrapper from "@components/tables/table-wrapper";
@@ -14,11 +15,34 @@ import {
   useUpdateAccountAnalyticsElementMutation,
 } from "@store/adsSlice";
 import { SelectInput } from "@components/forms/select-input";
-import { useState } from "react";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
-import { AnalyticsElement } from "@models/models";
+import { AnalyticsElement, AnalyticsElementType } from "@models/models";
+
+const NameKeySecretFields = ({
+  analyticsElementType,
+}: {
+  analyticsElementType: AnalyticsElementType;
+}) => (
+  <>
+    <TextInput
+      name={"description"}
+      label={"Description"}
+      placeholder={"For your reference only"}
+    />
+
+    {analyticsElementType.name_label && (
+      <TextInput name={"name"} label={analyticsElementType.name_label} />
+    )}
+    {analyticsElementType.key_label && (
+      <TextInput name={"key"} label={analyticsElementType.key_label} />
+    )}
+    {analyticsElementType.secret_label && (
+      <TextInput name={"secret"} label={analyticsElementType.secret_label} />
+    )}
+  </>
+);
 
 export default function Page() {
   const { analyticsElements, refetch } = useAccountAnalyticsElements();
@@ -26,6 +50,8 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
   const [analyticsElement, setAnalyticsElement] = useState<AnalyticsElement>();
+  const [analyticsElementType, setAnalyticsElementType] =
+    useState<AnalyticsElementType>();
   const [createAccountAnalyticsElement] =
     useCreateAccountAnalyticsElementMutation();
   const [updateAccountAnalyticsElement] =
@@ -39,6 +65,7 @@ export default function Page() {
         account_id: account.id,
       }).unwrap();
       setShowAddModal(false);
+      setAnalyticsElementType(undefined);
       refetch();
     },
     { successMessage: "Element created" },
@@ -56,6 +83,7 @@ export default function Page() {
       console.log("pa ", payload);
       await updateAccountAnalyticsElement(payload).unwrap();
       setAnalyticsElement(undefined);
+      setAnalyticsElementType(undefined);
       refetch();
     },
     { successMessage: "Element saved" },
@@ -80,10 +108,8 @@ export default function Page() {
         <TableWrapper>
           <thead className="bg-gray-50">
             <tr>
-              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>Description</TableColumn>
               <TableColumn heading={true}>Type</TableColumn>
-              <TableColumn heading={true}>Key</TableColumn>
-              <TableColumn heading={true}>Secret</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -92,14 +118,25 @@ export default function Page() {
                 <TableColumn>
                   <button
                     className={"link"}
-                    onClick={() => setAnalyticsElement(a)}
+                    onClick={() => {
+                      setAnalyticsElement(a);
+                      setAnalyticsElementType(a.analytics_element_type);
+                    }}
                   >
-                    {a.name}
+                    {a.description}
                   </button>
                 </TableColumn>
-                <TableColumn>{a.analytics_element_type.name}</TableColumn>
-                <TableColumn>{a.key}</TableColumn>
-                <TableColumn>{a.secret}</TableColumn>
+                <TableColumn>
+                  <button
+                    className={"link"}
+                    onClick={() => {
+                      setAnalyticsElement(a);
+                      setAnalyticsElementType(a.analytics_element_type);
+                    }}
+                  >
+                    {a.analytics_element_type.name}
+                  </button>
+                </TableColumn>
               </tr>
             ))}
           </tbody>
@@ -119,7 +156,7 @@ export default function Page() {
                 name: "",
                 key: "",
                 secret: "",
-                analytics_element_type_id: analyticsElementTypes[0].id,
+                analytics_element_type_id: "",
               }}
               onSubmit={createAccountAnalyticsElementHandler}
             >
@@ -130,27 +167,44 @@ export default function Page() {
                   </h3>
                   <SelectInput
                     name={"analytics_element_type_id"}
+                    defaultDisplayValue={""}
+                    defaultDisplay={"Select a Platform"}
                     label={"Type"}
                     optionValueField={"id"}
                     optionDisplayField={"name"}
+                    onChange={(e: any) => {
+                      props.handleChange(e);
+                      setAnalyticsElementType(
+                        analyticsElementTypes.find(
+                          (a) => a.id === Number(e.target.value),
+                        ),
+                      );
+                    }}
                     options={analyticsElementTypes}
                   />
-                  <TextInput name={"name"} label={"Name"} />
-                  <TextInput name={"key"} label={"Key"} />
-                  <TextInput name={"secret"} label={"Secret"} />
-                  <div className="modal-action">
-                    <div className={"flex items-end gap-x-2"}>
-                      {/* if there is a button in form, it will close the modal */}
-                      <button
-                        className="btn"
-                        type={"button"}
-                        onClick={() => setShowAddModal(false)}
-                      >
-                        Close
-                      </button>
-                      <button className="btn btn-primary">Save</button>
-                    </div>
-                  </div>
+                  {analyticsElementType && (
+                    <>
+                      <NameKeySecretFields
+                        analyticsElementType={analyticsElementType}
+                      />
+                      <div className="modal-action">
+                        <div className={"flex items-end gap-x-2"}>
+                          {/* if there is a button in form, it will close the modal */}
+                          <button
+                            className="btn"
+                            type={"button"}
+                            onClick={() => {
+                              setShowAddModal(false);
+                              setAnalyticsElementType(undefined);
+                            }}
+                          >
+                            Close
+                          </button>
+                          <button className="btn btn-primary">Save</button>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </Form>
               )}
             </Formik>
@@ -171,16 +225,21 @@ export default function Page() {
                     Update {analyticsElement.analytics_element_type.name}{" "}
                     Analytics Element
                   </h3>
-                  <TextInput name={"name"} label={"Name"} />
-                  <TextInput name={"key"} label={"Key"} />
-                  <TextInput name={"secret"} label={"Secret"} />
+                  <NameKeySecretFields
+                    analyticsElementType={
+                      analyticsElement.analytics_element_type
+                    }
+                  />
                   <div className="modal-action">
                     <div className={"flex items-end gap-x-2"}>
                       {/* if there is a button in form, it will close the modal */}
                       <button
                         className="btn"
                         type={"button"}
-                        onClick={() => setAnalyticsElement(undefined)}
+                        onClick={() => {
+                          setAnalyticsElementType(undefined);
+                          setAnalyticsElement(undefined);
+                        }}
                       >
                         Close
                       </button>
