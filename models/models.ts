@@ -909,10 +909,15 @@ export type RatingBreakdown = {
 export type AnalyticsElementType = {
   id: number;
   name: string;
+  identifier: string;
+  name_label: string;
+  key_label: string;
+  secret_label: string;
 };
 export type AnalyticsElement = {
   id: number;
   name: string;
+  description: string;
   analytics_element_type: AnalyticsElementType;
   key: string;
   secret: string;

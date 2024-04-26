@@ -4,6 +4,7 @@ import MetaPixelOrderPlacedTracker from "@components/vendors/meta-pixel-order-pl
 import TradableBitsPixelTracker from "@components/vendors/tradable-bits-pixel-tracker";
 import React from "react";
 import GoogleTagTracker from "@components/vendors/google-tag-tracker";
+import { AnalyticsElementType } from "@utils/reference";
 
 export default function OrderPlacedTracker({ order }: { order: Order }) {
   const { data: elements } = useGetAnalyticsElementsForPlacedOrderQuery(
@@ -14,16 +15,19 @@ export default function OrderPlacedTracker({ order }: { order: Order }) {
     <div>
       {elements.map((e) => (
         <React.Fragment key={e.id}>
-          {e.analytics_element_type.name === "Meta Pixel" && (
+          {e.analytics_element_type.name ===
+            AnalyticsElementType.META_PIXEL && (
             <MetaPixelOrderPlacedTracker order={order} pixelId={e.key} />
           )}
-          {e.analytics_element_type.name === "Tradable Bits Pixel" && (
+          {e.analytics_element_type.name ===
+            AnalyticsElementType.TRADABLE_BITS_PIXEL && (
             <TradableBitsPixelTracker
               order={order}
               pixelId={e.key}
             ></TradableBitsPixelTracker>
           )}
-          {e.analytics_element_type.name === "Google Tag" && (
+          {e.analytics_element_type.name ===
+            AnalyticsElementType.GOOGLE_TAG && (
             <GoogleTagTracker
               order={order}
               tag={e.name}

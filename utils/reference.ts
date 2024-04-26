@@ -93,3 +93,9 @@ export const TRUE_OR_FALSE = [
   { id: "false", name: "No" },
   { id: "true", name: "Yes" },
 ];
+
+export enum AnalyticsElementType {
+  META_PIXEL = "meta-pixel",
+  GOOGLE_TAG = "google-tag",
+  TRADABLE_BITS_PIXEL = "tradable-bits-pixel",
+}
