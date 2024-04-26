@@ -307,9 +307,9 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   }, [account]);
 
   const logout = async () => {
-    await logoutAdminUser();
+    logoutAdminUser();
     posthog.reset();
-    router.push("/");
+    window.location.href = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/logout`;
   };
   return (
     <>
