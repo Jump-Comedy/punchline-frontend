@@ -798,11 +798,11 @@ export const apiSlice = createApi({
     getReviews: builder.query<PaginatedList<Review>, string>({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
     }),
-    getReviewsByUser: builder.query<PaginatedList<Review>, {rating?: number, with_notes_only?: string}>({
+    getReviewsByUser: builder.query<PaginatedList<Review>, {rating?: number, with_notes_only?: string, product_id?: string}>({
       query: (params) => ({ url: `/admin/reviews`, params }),
     }),
-    getReviewBreakdownByUser: builder.query<ReviewAnalyzerResults, void>({
-      query: () => ({ url: `/admin/reviews/breakdown` }),
+    getReviewBreakdownByUser: builder.query<ReviewAnalyzerResults, {product_id?: string}>({
+      query: (params) => ({ url: `/admin/reviews/breakdown`, params}),
     }),
     getCustomerReviews: builder.query<PaginatedList<Review>, void>({
       query: () => `/store/authenticated/reviews`,

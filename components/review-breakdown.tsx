@@ -69,16 +69,16 @@ const RatingBreakdownDisplay = ({
   );
 };
 
-export default function ReviewBreakdown() {
+export default function ReviewBreakdown({productId}: {productId?: string}) {
 
   const [visibleReviews, setVisibleReviews] = useState<Review[]>([]);
   const [getReviewsByUser] = useLazyGetReviewsByUserQuery();
   const [withNotesOnly, setWithNotesOnly] = useState("0");
   const [rating, setRating] = useState<number>();
-  const { data: reviews } = useGetReviewBreakdownByUserQuery();
+  const { data: reviews } = useGetReviewBreakdownByUserQuery({product_id: productId});
 
     useEffect(() => {
-        getReviewsByUser({rating, with_notes_only: withNotesOnly}).then((r: any) => setVisibleReviews(r.data?.items as Review[]))
+        getReviewsByUser({rating, with_notes_only: withNotesOnly, product_id: productId}).then((r: any) => setVisibleReviews(r.data?.items as Review[]))
     }, [withNotesOnly, rating]);
 
   if (!reviews) {
