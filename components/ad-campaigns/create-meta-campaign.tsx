@@ -28,7 +28,7 @@ export default function CreateMetaCampaign({
     const pixels = await getMetaAdPixels(adPlatformAccountId).unwrap();
     if (pixels.data.length === 0) {
       throw new Error(
-        "No Meta Pixels found for this account - please configure one in Meta first.",
+        "No Meta Pixels found for this account - please configure one in Meta first. Meta Pixels are used to track how well an ad is performing. Without it you would have no idea if the money you are spending is worth it.",
       );
     }
   }
