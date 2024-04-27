@@ -35,7 +35,7 @@ export default function FacebookLogin({
         }
       },
       {
-        config_id: "1647543286070761",
+        config_id: process.env.NEXT_PUBLIC_FACEBOOK_LOGIN_SYSTEM_USER_CONFIG_ID,
         response_type: "code",
         override_default_response_type: true,
       },
