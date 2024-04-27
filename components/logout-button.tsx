@@ -1,8 +1,8 @@
 import Link from "next/link";
 import React from "react";
-import { useLogoutCustomerMutation } from "../store/apiSlice";
+import { useLogoutCustomerMutation } from "@store/apiSlice";
 import { Menu } from "@headlessui/react";
-import { classNames } from "../models/models";
+import { classNames } from "@models/models";
 
 export default function LogoutButton() {
   const [logoutCustomer] = useLogoutCustomerMutation();
