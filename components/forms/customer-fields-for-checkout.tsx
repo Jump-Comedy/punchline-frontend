@@ -43,6 +43,7 @@ import {
   getAdditionalCheckoutFields,
   uniqueAdditionalCheckoutFields,
 } from "@utils/additional-field-validator";
+import { Message } from "@components/message";
 
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
@@ -266,9 +267,23 @@ export default function CustomerFieldsForCheckout({
             />
             {!showPaymentSection && !loadingPaymentSection && (
               <div className="mt-4">
-                <button type={"submit"} className="btn btn-primary w-full">
-                  {cart.total !== 0 ? "Continue to Payment" : "Confirm Order"}
-                </button>
+                {cart.items.filter(
+                  (i) => i.variant.product.status !== "published",
+                ).length === 0 ? (
+                  <button type={"submit"} className="btn btn-primary w-full">
+                    {cart.total !== 0 ? "Continue to Payment" : "Confirm Order"}
+                  </button>
+                ) : (
+                  <div>
+                    <Message
+                      title={"Draft Products in Cart"}
+                      message={
+                        "You have added products to your cart that are not published."
+                      }
+                      type={"warning"}
+                    />
+                  </div>
+                )}
               </div>
             )}
           </Form>
