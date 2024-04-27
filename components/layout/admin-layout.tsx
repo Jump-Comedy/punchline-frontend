@@ -6,7 +6,7 @@ import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
 import Messages from "../messages";
 import Link from "next/link";
 import { useLogoutAdminUserMutation } from "../../store/apiSlice";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
 import { Privileges, ROLE_ADMIN, useAdminUser } from "../../hooks/admin-user";
 import { classNames } from "../../models/models";
@@ -264,7 +264,6 @@ const getNav = (): NavItem[] => [
 
 export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const router = useRouter();
   const [navigation, setNavigation] = useState<NavItem[]>([]);
   const { loggedIn, hasRole, hasPrivilege, hasFullPrivilege } = useAdminUser();
   const [logoutAdminUser] = useLogoutAdminUserMutation();
@@ -308,6 +307,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
 
   const logout = async () => {
     logoutAdminUser();
+    localStorage.removeItem("accountId");
     posthog.reset();
     window.location.href = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/logout`;
   };
