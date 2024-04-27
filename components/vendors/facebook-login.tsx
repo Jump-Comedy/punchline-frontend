@@ -31,7 +31,10 @@ export default function FacebookLogin({
           if (onError) {
             onError(response);
           }
-          console.log("User cancelled login or did not fully authorize.");
+          console.log(
+            "User cancelled login or did not fully authorize. ",
+            response,
+          );
         }
       },
       {
