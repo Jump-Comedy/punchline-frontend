@@ -12,6 +12,7 @@ import { isProductInStock } from "@utils/cart";
 import { Product } from "@models/models";
 import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
+const geohash = require("ngeohash");
 
 export default async function Page() {
   const ip = headers().get("x-forwarded-for");
@@ -74,8 +75,13 @@ export default async function Page() {
 async function getData(
   ip_address: string = "99.252.40.117",
 ): Promise<Product[]> {
+  const ipRes = await fetch(
+    `https://pro.ip-api.com/json/${ip_address}?key=1F6fHO9M03mcW0O`,
+  );
+  const ipData = await ipRes.json();
+  const hash = geohash.encode(ipData.lat, ipData.lon, 1);
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/events?geohash=d`,
+    `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/events?geohash=${hash}`,
   );
   return (await res.json()).data;
 }

@@ -43,6 +43,7 @@
     "meilisearch": "^0.36.0",
     "next": "^14.1.4",
     "next-redux-wrapper": "^8.0.0",
+    "ngeohash": "^0.6.3",
     "pixi-viewport": "^5.0.2",
     "pixi.js": "^7.2.4",
     "posthog-js": "^1.96.1",
