@@ -19,8 +19,7 @@ export default function MetaPixelOrderPlacedTracker({
   return (
     <>
       <Script
-        strategy={"afterInteractive"}
-        id={`meta-pixel-${order.id}`}
+        id={`${Math.random()}`}
         dangerouslySetInnerHTML={{
           __html: pixelCode,
         }}
