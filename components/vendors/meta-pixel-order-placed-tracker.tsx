@@ -8,6 +8,7 @@ export default function MetaPixelOrderPlacedTracker({
   pixelId: string;
   order: Order;
 }) {
+  console.log("pixel id ", pixelId);
   const pixelCode = `
       fbq('init', '${pixelId}'); 
       fbq('track', 'PageView'); 
