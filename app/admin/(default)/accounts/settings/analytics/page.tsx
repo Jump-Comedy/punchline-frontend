@@ -241,7 +241,7 @@ export default function Page() {
                           setAnalyticsElement(undefined);
                         }}
                       >
-                        Close
+                        Cancel
                       </button>
                       <button className="btn btn-primary">Save</button>
                     </div>
