@@ -23,6 +23,7 @@ export class Rubberband {
   private onDragStart(event: PIXI.FederatedPointerEvent) {
     this.dragging = 1;
     this.startMousePoint = event.getLocalPosition(this.mainObject);
+    event.stopPropagation();
   }
 
   private onDragEnd(event: PIXI.FederatedPointerEvent) {
