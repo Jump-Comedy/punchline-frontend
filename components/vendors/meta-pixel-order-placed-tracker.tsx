@@ -9,11 +9,13 @@ export default function MetaPixelOrderPlacedTracker({
   order: Order;
 }) {
   const subtotal = order.subtotal / 100;
+  const subtotalWithDecimal = subtotal.toFixed(2);
   const pixelCode = `
       fbq('init', '${pixelId}'); 
       fbq('track', 'PageView'); 
-      fbq('track', 'Purchase', {value: ${subtotal.toFixed(2)}, currency: '${order.currency_code.toUpperCase()}'});
+      fbq('track', 'Purchase', {value: ${subtotalWithDecimal}, currency: '${order.currency_code.toUpperCase()}'});
   `;
+  console.log(pixelCode);
   return (
     <>
       <Script
