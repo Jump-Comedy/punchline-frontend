@@ -9,7 +9,10 @@ export const isVariantInStock = (variant: ProductVariant) => {
 };
 
 export const isProductInStock = (product: Product) => {
-  return product.activeVariants.find((v) => isVariantInStock(v)) !== undefined;
+  const variantsToCheck = product.activeVariants
+    ? product.activeVariants
+    : product.variants;
+  return variantsToCheck.find((v) => isVariantInStock(v)) !== undefined;
 };
 
 export const validateCustomerCartFields = (values: CartCustomerValues) => {

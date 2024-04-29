@@ -1,19 +1,81 @@
 import { headers } from "next/headers";
+import React from "react";
+import { CityName } from "@components/city-name";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  consolidatedShowtimes,
+  firstVariant,
+} from "@utils/event-display-helpers";
+import StockIndicator from "@components/stock-indicator";
+import { isProductInStock } from "@utils/cart";
+import { Product } from "@models/models";
+import { formatMoneyAmount } from "@utils/price";
+import { MoneyAmount } from "@medusajs/medusa";
 
 export default async function Page() {
   const ip = headers().get("x-forwarded-for");
-  const data = getData(ip);
+  const products = await getData(ip as string);
 
   return (
-    <p>
-      IP Address:
-      {` ${ip}` || " Not found"}
-      {` ${data}`}
-    </p>
+    <>
+      <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+        {products.length !== 0 &&
+          products.map((product, index) => (
+            <React.Fragment key={product.id}>
+              {product.variants.length !== 0 && (
+                <div className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden">
+                  {" "}
+                  <CityName venue={product.venueArrangement.venue} />
+                  <div className="bg-gray-200">
+                    <Image
+                      priority={index < 12}
+                      src={product.thumbnail as string}
+                      alt={product.title}
+                      width={500}
+                      height={500}
+                    />
+                  </div>
+                  <div className="flex-1 p-4 space-y-2 flex flex-col">
+                    <h3 className="text-sm font-medium text-gray-900">
+                      <Link href={`/e/${product.handle}`}>
+                        <span aria-hidden="true" className="absolute inset-0" />
+                        {product.title}
+                      </Link>
+                    </h3>
+                    <div className="flex-1 flex flex-col justify-end">
+                      {consolidatedShowtimes(product, false).map((v) => (
+                        <p
+                          key={v}
+                          className="text-xs md:text-sm italic text-gray-500"
+                        >
+                          {v}
+                        </p>
+                      ))}
+                      <p className="text-base font-medium text-gray-900">
+                        {formatMoneyAmount(
+                          firstVariant(product.variants)
+                            ?.prices[0] as MoneyAmount,
+                        )}
+                      </p>
+                    </div>
+                    <StockIndicator inStock={isProductInStock(product)} />
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        {products.length === 0 && <div>No events found.</div>}
+      </div>
+    </>
   );
 }
 
-async function getData(ipAddress: string | null) {
-  console.log("ip address is ", ipAddress);
-  return "from server";
+async function getData(
+  ip_address: string = "99.252.40.117",
+): Promise<Product[]> {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/events?geohash=d`,
+  );
+  return (await res.json()).data;
 }
