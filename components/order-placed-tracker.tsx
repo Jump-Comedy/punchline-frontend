@@ -15,18 +15,18 @@ export default function OrderPlacedTracker({ order }: { order: Order }) {
     <div>
       {elements.map((e) => (
         <React.Fragment key={e.id}>
-          {e.analytics_element_type.name ===
+          {e.analytics_element_type.identifier ===
             AnalyticsElementType.META_PIXEL && (
             <MetaPixelOrderPlacedTracker order={order} pixelId={e.key} />
           )}
-          {e.analytics_element_type.name ===
+          {e.analytics_element_type.identifier ===
             AnalyticsElementType.TRADABLE_BITS_PIXEL && (
             <TradableBitsPixelTracker
               order={order}
               pixelId={e.key}
             ></TradableBitsPixelTracker>
           )}
-          {e.analytics_element_type.name ===
+          {e.analytics_element_type.identifier ===
             AnalyticsElementType.GOOGLE_TAG && (
             <GoogleTagTracker
               order={order}
