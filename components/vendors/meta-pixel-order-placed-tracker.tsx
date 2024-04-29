@@ -1,5 +1,6 @@
 import { Order } from "@medusajs/medusa";
 import Script from "next/script";
+import _ from "lodash";
 
 export default function MetaPixelOrderPlacedTracker({
   pixelId,
@@ -8,17 +9,11 @@ export default function MetaPixelOrderPlacedTracker({
   pixelId: string;
   order: Order;
 }) {
-  console.log(
-    "pixel id ",
-    pixelId,
-    order.subtotal,
-    order.subtotal / 100,
-    order.currency_code,
-  );
+  const subtotal = _.round(order.subtotal / 100, 2);
   const pixelCode = `
       fbq('init', '${pixelId}'); 
       fbq('track', 'PageView'); 
-      fbq('track', 'Purchase', {value: ${order.subtotal / 100}, currency: '${order.currency_code.toUpperCase()}'});
+      fbq('track', 'Purchase', {value: ${subtotal}, currency: '${order.currency_code.toUpperCase()}'});
   `;
 
   return (
