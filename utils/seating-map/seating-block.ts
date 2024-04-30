@@ -74,7 +74,7 @@ function addSeatHoverLabels(s: Seat, parent: any) {
   const rectangleHeight = 20;
   let textToShow = s.rowLabel + s.seatLabel;
   if (s.price) {
-    textToShow += ` (${s.currency_code.toUpperCase()} $${s.price / 100})`;
+    textToShow += `(${s.currency_code.toUpperCase()} $${s.price / 100})`;
   }
 
   s.onpointerover = (e) => {
@@ -283,18 +283,34 @@ export class SeatingBlock extends Container {
           c.seatNumber,
           allocation ? allocation.status : SeatStatus.OPEN,
         );
-        Object.assign(seat, c);
         if (!draggable) {
           await seat.setDetailedTextures();
         }
-        sb.addChild(seat);
-        seatHeight = seat.height;
-        seatWidth = seat.width;
+
         const price = seat_prices.find((sp) => sp.seat_identifier === seat.id);
+        let text;
         if (price) {
           seat.price = price.amount;
           seat.currency_code = price.currency_code;
+          text = new Label(`${price.amount / 100}`, {
+            fontFamily: "Arial",
+            fontSize: 7,
+            fill: 0x000000,
+            align: "center",
+          });
+          text.interactive = false;
+          text.eventMode = "none";
         }
+        Object.assign(seat, c);
+        sb.addChild(seat);
+        if (text) {
+          sb.addChild(text);
+          text.x = (seat.x + seat.x + seat.width) / 2 - 5;
+          text.y = (seat.y + seat.y + seat.width) / 2 - 5;
+        }
+
+        seatHeight = seat.height;
+        seatWidth = seat.width;
         addSeatHoverLabels(seat, sb);
         if (seat.xIndex === 0) {
           sb.addChild(
