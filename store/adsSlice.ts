@@ -8,6 +8,7 @@ import {
   AnalyticsElement,
   AnalyticsElementType,
   ReferenceData,
+  SeatPrice,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 
@@ -397,11 +398,17 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
+    getSeatPrices: builder.query<any[], string>({
+      query: (variant_id) => `/store/variants/${variant_id}/seat-prices`,
+      transformResponse: (response: { data: SeatPrice[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetSeatPricesQuery,
+  useLazyGetSeatPricesQuery,
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
   useLazyGetCheckoutFieldReportQuery,
