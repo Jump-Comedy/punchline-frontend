@@ -1,18 +1,11 @@
-import {
-  Container,
-  FederatedPointerEvent,
-  Graphics,
-  Point,
-  Sprite,
-  Texture,
-} from "pixi.js";
-import { reservedImageUrl, Seat, SeatStatus } from "./seat";
+import { Container, FederatedPointerEvent, Graphics, Point } from "pixi.js";
+import { Seat, SeatStatus } from "./seat";
 import { setDraggable } from "./make-draggable";
-import { SeatAllocation } from "@models/models";
+import { SeatAllocation, SeatPrice } from "@models/models";
 import { SeatNumberGenerator } from "./seat-number-generator";
 import { Label } from "./label";
 import { v4 as uuidv4 } from "uuid";
-import { ActionButton } from "./action-button";
+
 export enum ColumnPattern {
   A_Z = "A-Z",
   Z_A = "Z-A",
@@ -79,7 +72,11 @@ function addSeatEditOption(s: Seat, parent: any, onSeatEditHandler: any) {
 
 function addSeatHoverLabels(s: Seat, parent: any) {
   const rectangleHeight = 20;
-  const textToShow = s.rowLabel + s.seatLabel;
+  let textToShow = s.rowLabel + s.seatLabel;
+  if (s.price) {
+    textToShow += ` (${s.currency_code.toUpperCase()} $${s.price / 100})`;
+  }
+
   s.onpointerover = (e) => {
     if (seatMarker) parent.removeChild(seatMarker);
     seatMarker = new Container();
@@ -206,6 +203,7 @@ export class SeatingBlock extends Container {
     draggable: boolean,
     onSeatEditHandler: any,
     onSeatingBlockEditHandler: any,
+    seat_prices: SeatPrice[],
   ) {
     const sb = new SeatingBlock();
     sb.interactive = true;
@@ -229,6 +227,11 @@ export class SeatingBlock extends Container {
         const seat = await Seat.createNonInteractiveSeat();
         Object.assign(seat, c);
         sb.addChild(seat);
+        const price = seat_prices.find((sp) => sp.seat_identifier === seat.id);
+        if (price) {
+          seat.price = price.amount;
+          seat.currency_code = price.currency_code;
+        }
         addSeatHoverLabels(seat, sb);
         addSeatEditOption(seat, sb, onSeatEditHandler);
         if (seat.xIndex === 0) {
@@ -257,6 +260,7 @@ export class SeatingBlock extends Container {
     seatAllocations: SeatAllocation[],
     draggable: boolean,
     showSeatingLabels: boolean,
+    seat_prices: SeatPrice[],
   ) {
     const sb = new SeatingBlock();
     sb.interactive = false;
@@ -286,6 +290,11 @@ export class SeatingBlock extends Container {
         sb.addChild(seat);
         seatHeight = seat.height;
         seatWidth = seat.width;
+        const price = seat_prices.find((sp) => sp.seat_identifier === seat.id);
+        if (price) {
+          seat.price = price.amount;
+          seat.currency_code = price.currency_code;
+        }
         addSeatHoverLabels(seat, sb);
         if (seat.xIndex === 0) {
           sb.addChild(

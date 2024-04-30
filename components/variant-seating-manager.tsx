@@ -24,6 +24,7 @@ import {
   reservedImageUrl,
 } from "@utils/seating-map/seat";
 import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useGetSeatPricesQuery } from "@store/adsSlice";
 
 export type BlockSeatsValues = {
   seatIds: string[];
@@ -46,6 +47,7 @@ export default function VariantSeatingManager({
     useState<SeatingChartContainer | null>();
   const [getVariant] = useLazyGetProductVariantQuery();
   const [getSeatAllocations] = useGetSeatAllocationsMutation();
+  const { data: seat_prices } = useGetSeatPricesQuery(variantId);
   const [getSeatingChart] = useLazyGetSeatingChartQuery();
   const [blockSeats] = useBlockSeatsMutation();
   const [unblockSeats] = useUnblockSeatsMutation();
@@ -96,6 +98,7 @@ export default function VariantSeatingManager({
   }, "Seats unblocked");
 
   useEffect(() => {
+    if (!seat_prices) return;
     const load = async () => {
       const variant = await getVariant(variantId).unwrap();
       setVariant(variant);
@@ -110,11 +113,19 @@ export default function VariantSeatingManager({
         draggable: false,
         manageSeats: true,
         onAdminSeatSelect,
+        seat_prices,
       });
       setSeatingChartContainer(seatingChartContainer1);
     };
     load();
-  }, [getVariant, getSeatAllocations, getSeatingChart, render, variantId]);
+  }, [
+    seat_prices,
+    getVariant,
+    getSeatAllocations,
+    getSeatingChart,
+    render,
+    variantId,
+  ]);
 
   if (!seatingChartContainer || !variant) return <></>;
   return (
@@ -135,6 +146,15 @@ export default function VariantSeatingManager({
           <div className={"flex flex-col gap-2 items-center"}>
             <div className={"flex gap-x-2 items-center w-full justify-between"}>
               <div className={"flex gap-x-2"}>
+                <button
+                  onClick={() => {
+                    setShowPriceDialog(true);
+                  }}
+                  disabled={!selectedSeats.openSeats.length}
+                  className={"btn btn-primary"}
+                >
+                  Set Prices
+                </button>
                 <button
                   onClick={blockSeatsHandler}
                   disabled={!selectedSeats.openSeats.length}
@@ -197,9 +217,6 @@ export default function VariantSeatingManager({
             </div>
             <SeatingChartForm seatingChartContainer={seatingChartContainer} />
           </div>
-          {/*
-                    <button onClick={() => setShowPriceDialog(true)} disabled={!selectedSeats.openSeats.length && !selectedSeats.blockedSeats.length} className={"btn btn-primary"}>Set Price</button>
-*/}
         </div>
       </dialog>
 

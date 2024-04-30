@@ -23,6 +23,7 @@ import { getVariantDisplayTitle } from "./variant-info";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { useRouter } from "next/navigation";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
 
 export type ReserveSeatValues = {
   cartId?: string;
@@ -41,6 +42,8 @@ export default function SeatSelector() {
   const [reserveSeats] = useReserveSeatsMutation();
   const [getSeatingChart] = useLazyGetSeatingChartQuery();
   const [lineItemId, setLineItemId] = useState<string>();
+  const [getSeatPrices] = useLazyGetSeatPricesQuery();
+
   const router = useRouter();
   const cart = useSelector(selectCartState) as Cart;
   const dispatch = useAppDispatch();
@@ -72,6 +75,7 @@ export default function SeatSelector() {
         const seatingChart = await getSeatingChart(
           variant.seatingChart.id,
         ).unwrap();
+        const seat_prices = await getSeatPrices(variant.id).unwrap();
         const lineItemId = cart.items.find((i) => i.variant_id === variant.id);
         setLineItemId(lineItemId ? lineItemId.id : undefined);
         setSeatingChartContainer(
@@ -84,12 +88,20 @@ export default function SeatSelector() {
             draggable: false,
             selectable: false,
             seatPicking: true,
+            seat_prices,
           }),
         );
       }
     };
     load();
-  }, [showSeatSelector, cart, getSeatAllocations, getSeatingChart, getVariant]);
+  }, [
+    showSeatSelector,
+    cart,
+    getSeatPrices,
+    getSeatAllocations,
+    getSeatingChart,
+    getVariant,
+  ]);
 
   const saveSeatSelection = useToastErrorHandler(async () => {
     const params = {
