@@ -580,10 +580,10 @@ export const apiSlice = createApi({
     }),
     getProductDetail: builder.query<
       Product,
-      { productId: string; regionId: string }
+      { productId: string; regionId: string; cart_id: string }
     >({
       query: (params) =>
-        `/store/products/${params.productId}?region_id=${params.regionId}&expand=${additionalStoreProductsRelations.join(",")}`,
+        `/store/products/${params.productId}?cart_id=${params.cart_id}&region_id=${params.regionId}&expand=${additionalStoreProductsRelations.join(",")}`,
       transformResponse: (response: { product: Product }) =>
         productTransformer(response.product),
     }),
