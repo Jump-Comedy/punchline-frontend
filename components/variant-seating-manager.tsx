@@ -151,21 +151,21 @@ export default function VariantSeatingManager({
                     setShowPriceDialog(true);
                   }}
                   disabled={!selectedSeats.openSeats.length}
-                  className={"btn btn-primary"}
+                  className={"btn btn-primary btn-sm"}
                 >
                   Set Prices
                 </button>
                 <button
                   onClick={blockSeatsHandler}
                   disabled={!selectedSeats.openSeats.length}
-                  className={"btn btn-primary"}
+                  className={"btn btn-primary btn-sm"}
                 >
                   Block
                 </button>
                 <button
                   onClick={unblockSeatsHandler}
                   disabled={!selectedSeats.blockedSeats.length}
-                  className={"btn btn-primary"}
+                  className={"btn btn-primary btn-sm"}
                 >
                   Unblock
                 </button>
