@@ -70,7 +70,7 @@ export class SeatingChartContainer extends Container {
     seatSelectionsRequired?: number;
     seatAllocations?: SeatAllocation[];
     savedState?: CreateSeatingBlockFromSavedStateInput[];
-    seat_prices: SeatPrice[];
+    seat_prices?: SeatPrice[];
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void;
   }) {
     super();
