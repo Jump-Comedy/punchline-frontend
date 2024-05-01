@@ -13,8 +13,6 @@ export default function FacebookLogin({
   state,
 }: FacebookLoginProps) {
   const handle = () => {
-    const redirect_uri = `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/public/facebook-login-redirect`;
-    console.log("redirect uri ", redirect_uri);
     // @ts-ignore
     FB.login(
       // @ts-ignore
