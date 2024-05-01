@@ -402,12 +402,22 @@ export const adsSlice = createApi({
       query: (variant_id) => `/store/variants/${variant_id}/seat-prices`,
       transformResponse: (response: { data: SeatPrice[] }) => response.data,
     }),
+    getPriceBasedVariantPriceRange: builder.query<
+      { from_amount: number; to_amount: number },
+      { variant_id: string; currency_code: string }
+    >({
+      query: (payload) =>
+        `/store/variants/${payload.variant_id}/price-ranges/${payload.currency_code}`,
+      transformResponse: (response: {
+        data: { from_amount: number; to_amount: number };
+      }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useGetSeatPricesQuery,
+  useLazyGetPriceBasedVariantPriceRangeQuery,
   useLazyGetSeatPricesQuery,
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
