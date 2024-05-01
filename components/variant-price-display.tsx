@@ -47,12 +47,13 @@ function displayPrice(v: ProductVariant) {
 }
 
 function displayPriceRange(
+  variant: ProductVariant,
   range: { from_amount: number; to_amount: number },
   currency_code: string,
 ) {
   let display;
   if (!range.from_amount && !range.to_amount) {
-    display = "No Price";
+    return displayPrice(variant);
   } else if (
     range.from_amount &&
     range.to_amount &&
@@ -93,7 +94,7 @@ export default function VariantPriceDisplay({
       {!variant.seatingChart && displayPrice(variant)}
       {variant.seatingChart &&
         priceRange !== undefined &&
-        displayPriceRange(priceRange, cart.region.currency_code)}
+        displayPriceRange(variant, priceRange, cart.region.currency_code)}
     </div>
   );
 }
