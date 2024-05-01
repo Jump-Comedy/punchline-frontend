@@ -24,7 +24,7 @@ import {
   reservedImageUrl,
 } from "@utils/seating-map/seat";
 import { useToastErrorHandler } from "../hooks/toast-error-handler";
-import { useGetSeatPricesQuery } from "@store/adsSlice";
+import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
 
 export type BlockSeatsValues = {
   seatIds: string[];
@@ -47,7 +47,7 @@ export default function VariantSeatingManager({
     useState<SeatingChartContainer | null>();
   const [getVariant] = useLazyGetProductVariantQuery();
   const [getSeatAllocations] = useGetSeatAllocationsMutation();
-  const { data: seat_prices } = useGetSeatPricesQuery(variantId);
+  const [getSeatPrices] = useLazyGetSeatPricesQuery();
   const [getSeatingChart] = useLazyGetSeatingChartQuery();
   const [blockSeats] = useBlockSeatsMutation();
   const [unblockSeats] = useUnblockSeatsMutation();
@@ -98,7 +98,6 @@ export default function VariantSeatingManager({
   }, "Seats unblocked");
 
   useEffect(() => {
-    if (!seat_prices) return;
     const load = async () => {
       const variant = await getVariant(variantId).unwrap();
       setVariant(variant);
@@ -106,6 +105,7 @@ export default function VariantSeatingManager({
       const seatingChart = await getSeatingChart(
         variant.seatingChart.id,
       ).unwrap();
+      const seat_prices = await getSeatPrices(variant.id).unwrap();
       const seatingChartContainer1 = new SeatingChartContainer({
         seatAllocations,
         savedState: seatingChart.content,
@@ -119,7 +119,7 @@ export default function VariantSeatingManager({
     };
     load();
   }, [
-    seat_prices,
+    getSeatPrices,
     getVariant,
     getSeatAllocations,
     getSeatingChart,
