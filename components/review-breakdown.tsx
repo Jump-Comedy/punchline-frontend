@@ -13,6 +13,7 @@ import Select, {MultiValue} from "react-select";
 import {useErrorHandler} from "@hooks/error-handler";
 import {usePostFeaturedReviewMutation} from "@store/adsSlice";
 import {CheckIcon} from "@heroicons/react/solid";
+import { useFeatureFlagEnabled } from 'posthog-js/react'
 
 type ReviewLineProps = {
   ratingBreakdown: RatingBreakdown;
@@ -104,6 +105,8 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
   const [selectedProducts, setSelectedProducts] = useState<Product[]>()
   const [render, setRender] = useState(0)
+  const flagEnabled = useFeatureFlagEnabled('feature_reviews_for_event')
+
   useEffect(() => {
     getReviewsByUser({
       rating,
@@ -236,7 +239,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                           width={100}
                           height={100}
                       />
-                      {r.featured_on_products.length !== 0 ? (
+                      {flagEnabled && <>{r.featured_on_products.length !== 0 ? (
                           <div className="flex items-center pt-2">
                             <CheckIcon
                                 className="flex-shrink-0 w-5 h-5 text-green-500"
@@ -252,7 +255,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                                 </button>
                               </div>
                           )
-                      }
+                      }</>}
 
                     </div>
                   </div>
