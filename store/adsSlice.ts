@@ -1,6 +1,6 @@
 // Import the RTK Query methods from the React-specific entry point
-import { createApi } from "@reduxjs/toolkit/query/react";
-import { adsBaseQuery } from "./customBaseQuery";
+import {createApi} from "@reduxjs/toolkit/query/react";
+import {adsBaseQuery} from "./customBaseQuery";
 import {
   AdditionalCheckoutField,
   AdPlatformAccount,
@@ -9,7 +9,7 @@ import {
   AnalyticsElementType,
   ReferenceData,
 } from "../models/models";
-import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
+import {MetaCity, MetaCountry, MetaInterest} from "@models/ad-campaigns";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -397,11 +397,19 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
+    postFeaturedReview: builder.mutation<any, {review_id: string, product_id: string}>({
+      query: (payload) => ({
+        url: `/api/reviews/${payload.review_id}/feature`,
+        method: "POST",
+        body: {product_id: payload.product_id},
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  usePostFeaturedReviewMutation,
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
   useLazyGetCheckoutFieldReportQuery,

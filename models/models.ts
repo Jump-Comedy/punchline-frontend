@@ -335,6 +335,7 @@ export type Review = {
   customer: Customer;
   participant: Participant;
   created_at: Date;
+  featured_on_products: FeaturedProductReview[]
 };
 
 export type MailingList = {
