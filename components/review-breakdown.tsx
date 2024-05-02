@@ -113,17 +113,12 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   }, [withNotesOnly, rating, render]);
 
   const featureReview = useErrorHandler(async () => {
-    if (!review || !selectedProducts || selectedProducts?.length === 0) {
-      setSelectedProducts(undefined);
-      setReview(undefined);
-      throw new Error("Please select a review")
-    } else{
-      await postFeaturedReview({ review_id: review.id, product_ids: selectedProducts.map(p => p.id) }).unwrap();
-      setSelectedProducts(undefined);
-      setReview(undefined);
-      setRender(r => r + 1)
-    }
-  }, {successMessage: "Reviews featured"},);
+    if (!review || !selectedProducts) return
+    await postFeaturedReview({ review_id: review.id, product_ids: selectedProducts.map(p => p.id) }).unwrap();
+    setSelectedProducts(undefined);
+    setReview(undefined);
+    setRender(r => r + 1)
+  }, {successMessage: "Reviews updated"},);
 
   if (!reviews || !products) {
     return <div>Loading...</div>;
