@@ -20,7 +20,6 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { usePostFeaturedReviewMutation } from "@store/adsSlice";
 import { CheckIcon } from "@heroicons/react/solid";
 import CustomerReview from "@components/customer-review";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 type ReviewLineProps = {
   ratingBreakdown: RatingBreakdown;
@@ -112,7 +111,6 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
   const [selectedProducts, setSelectedProducts] = useState<Product[]>();
   const [render, setRender] = useState(0);
-  const flagEnabled = useFeatureFlagEnabled("feature_reviews_for_event");
 
   useEffect(() => {
     getReviewsByUser({
@@ -233,34 +231,30 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                     width={100}
                     height={100}
                   />
-                  {flagEnabled && (
-                    <>
-                      {r.featured_on_products.length !== 0 ? (
-                        <div className="flex items-center pt-2">
-                          <CheckIcon
-                            className="flex-shrink-0 w-5 h-5 text-green-500"
-                            aria-hidden="true"
-                          />
-                          <div>
-                            <button
-                              className={"btn  btn-xs"}
-                              onClick={() => setReview(r)}
-                            >
-                              Featured
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="flex items-center pl-5  pt-2">
-                          <button
-                            className={"btn  btn-xs"}
-                            onClick={() => setReview(r)}
-                          >
-                            Feature
-                          </button>
-                        </div>
-                      )}
-                    </>
+                  {r.featured_on_products.length !== 0 ? (
+                    <div className="flex items-center pt-2">
+                      <CheckIcon
+                        className="flex-shrink-0 w-5 h-5 text-green-500"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <button
+                          className={"btn  btn-xs"}
+                          onClick={() => setReview(r)}
+                        >
+                          Featured
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center pl-5  pt-2">
+                      <button
+                        className={"btn  btn-xs"}
+                        onClick={() => setReview(r)}
+                      >
+                        Feature
+                      </button>
+                    </div>
                   )}
                 </div>
               </div>
