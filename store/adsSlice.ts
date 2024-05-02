@@ -404,11 +404,11 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
-    postFeaturedReview: builder.mutation<any, {review_id: string, product_id: string}>({
+    postFeaturedReview: builder.mutation<any, {review_id: string, product_ids: string[]}>({
       query: (payload) => ({
         url: `/api/reviews/${payload.review_id}/feature`,
         method: "POST",
-        body: {product_id: payload.product_id},
+        body: {product_ids: payload.product_ids},
       }),
     }),
     getSeatPrices: builder.query<any[], string>({

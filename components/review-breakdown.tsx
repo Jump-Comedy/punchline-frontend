@@ -103,16 +103,14 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
   const [selectedProducts, setSelectedProducts] = useState<Product[]>()
-
+  const [render, setRender] = useState(0)
   useEffect(() => {
     getReviewsByUser({
       rating,
       with_notes_only: withNotesOnly,
       product_id: productId,
     }).then((r: any) => setVisibleReviews(r.data?.items as Review[]));
-  }, [withNotesOnly, rating]);
-
-
+  }, [withNotesOnly, rating, render]);
 
   const featureReview = useErrorHandler(async () => {
     if (!review || !selectedProducts || selectedProducts?.length === 0) {
@@ -120,9 +118,10 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       setReview(undefined);
       throw new Error("Please select a review")
     } else{
-      await postFeaturedReview({ review_id: review.id, product_id: selectedProducts[0].id }).unwrap();
+      await postFeaturedReview({ review_id: review.id, product_ids: selectedProducts.map(p => p.id) }).unwrap();
       setSelectedProducts(undefined);
       setReview(undefined);
+      setRender(r => r + 1)
     }
   }, {successMessage: "Reviews featured"},);
 
