@@ -39,7 +39,6 @@ export default function TradableBitsGamePlayedTriggerDetails({
         automation.trigger,
         values,
       );
-      console.log("pay laod is ", payload);
       await addTriggerToAutomation(payload).unwrap();
       router.push(`/admin/automations/${automationId}/action-details`);
     },

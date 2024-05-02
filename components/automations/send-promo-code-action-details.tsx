@@ -64,7 +64,6 @@ export function extractAutomationValues(
   }
   result["automationId"] = automation.id;
   result["accountId"] = automation.account.id;
-  console.log("result is ", result);
   return result;
 }
 

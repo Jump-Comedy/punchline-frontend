@@ -79,7 +79,6 @@ export default function Page({ params }: any) {
                     placeholder={"Enter at least 5 characters"}
                     onChange={(e: any) => {
                       props.handleChange(e);
-                      console.log("setting to ", e.target.value);
                       setQuery(e.target.value);
                     }}
                     name={"q"}

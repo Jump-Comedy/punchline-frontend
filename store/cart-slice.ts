@@ -405,7 +405,6 @@ const cartSlice = createSlice({
         updateLineItemQuantity.rejected,
         (state, action: PayloadAction<any>) => {
           state.status = "failed";
-          console.log("action is ", JSON.stringify(action, null, 2));
           state.error = action.payload;
         },
       )
