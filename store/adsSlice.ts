@@ -1,6 +1,6 @@
 // Import the RTK Query methods from the React-specific entry point
-import {createApi} from "@reduxjs/toolkit/query/react";
-import {adsBaseQuery} from "./customBaseQuery";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { adsBaseQuery } from "./customBaseQuery";
 import {
   AdditionalCheckoutField,
   AdPlatformAccount,
@@ -8,8 +8,9 @@ import {
   AnalyticsElement,
   AnalyticsElementType,
   ReferenceData,
+  SeatPrice,
 } from "../models/models";
-import {MetaCity, MetaCountry, MetaInterest} from "@models/ad-campaigns";
+import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -31,6 +32,12 @@ export const adsSlice = createApi({
     getMetaCountries: builder.query<ReferenceData[], void>({
       query: () => `/api/references/meta/countries`,
       transformResponse: (response: { data: ReferenceData[] }) => response.data,
+    }),
+    getMetaBusinesses: builder.query<{ id: string; name: string }[], string>({
+      query: (access_token) =>
+        `/api/meta/businesses?access_token=${access_token}`,
+      transformResponse: (response: { data: { id: string; name: string }[] }) =>
+        response.data,
     }),
     getMetaCampaign: builder.query<any, string>({
       query: (ad_platform_campaign_id) =>
@@ -404,12 +411,29 @@ export const adsSlice = createApi({
         body: {product_id: payload.product_id},
       }),
     }),
+    getSeatPrices: builder.query<any[], string>({
+      query: (variant_id) => `/store/variants/${variant_id}/seat-prices`,
+      transformResponse: (response: { data: SeatPrice[] }) => response.data,
+    }),
+    getPriceBasedVariantPriceRange: builder.query<
+      { from_amount: number; to_amount: number },
+      { variant_id: string; currency_code: string }
+    >({
+      query: (payload) =>
+        `/store/variants/${payload.variant_id}/price-ranges/${payload.currency_code}`,
+      transformResponse: (response: {
+        data: { from_amount: number; to_amount: number };
+      }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  usePostFeaturedReviewMutation,
+    usePostFeaturedReviewMutation,
+  useLazyGetMetaBusinessesQuery,
+  useLazyGetPriceBasedVariantPriceRangeQuery,
+  useLazyGetSeatPricesQuery,
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
   useLazyGetCheckoutFieldReportQuery,

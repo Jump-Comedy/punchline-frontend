@@ -13,8 +13,6 @@ export default function FacebookLogin({
   state,
 }: FacebookLoginProps) {
   const handle = () => {
-    const redirect_uri = `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/public/facebook-login-redirect`;
-    console.log("redirect uri ", redirect_uri);
     // @ts-ignore
     FB.login(
       // @ts-ignore
@@ -38,9 +36,8 @@ export default function FacebookLogin({
         }
       },
       {
-        config_id: process.env.NEXT_PUBLIC_FACEBOOK_LOGIN_SYSTEM_USER_CONFIG_ID,
-        response_type: "code",
-        override_default_response_type: true,
+        scope:
+          "ads_management,ads_read,pages_manage_engagement,pages_manage_posts,business_management,pages_show_list",
       },
     );
   };

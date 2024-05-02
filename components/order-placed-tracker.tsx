@@ -10,7 +10,6 @@ export default function OrderPlacedTracker({ order }: { order: Order }) {
   const { data: elements } = useGetAnalyticsElementsForPlacedOrderQuery(
     order.id,
   );
-  console.log("elements ", elements);
   if (!elements) return <div>Loading...</div>;
   return (
     <div>

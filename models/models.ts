@@ -557,8 +557,9 @@ export type SeatAllocation = {
 };
 
 export type SeatPrice = {
-  currencyCode: string;
+  currency_code: string;
   amount: number;
+  seat_identifier: string;
 };
 
 export type ProductCategoryRestriction = {

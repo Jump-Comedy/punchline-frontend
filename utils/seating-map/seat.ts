@@ -24,6 +24,8 @@ export class Seat extends Sprite {
   status: SeatStatus = SeatStatus.OPEN;
   id: string = "";
   seatNumber: string = "";
+  price: number = 0;
+  currency_code: string = "";
   rowLabel: string = "";
   seatLabel: string = "";
   originalRowLabel: string = "";

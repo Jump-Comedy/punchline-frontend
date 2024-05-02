@@ -8,17 +8,18 @@ export default function MetaPixelOrderPlacedTracker({
   pixelId: string;
   order: Order;
 }) {
-  console.log("pixel id ", pixelId);
+  const subtotal = order.subtotal / 100;
+  const subtotalWithDecimal = subtotal.toFixed(2);
   const pixelCode = `
-      fbq('init', '${pixelId}'); 
-      fbq('track', 'PageView'); 
-      fbq('track', 'Purchase', {value: ${order.subtotal / 100}, currency: '${order.currency_code.toUpperCase()}'});
+      fbq("init", "${pixelId}"); 
+      fbq("track", "PageView"); 
+      fbq("track", "Purchase", {value: ${subtotalWithDecimal}, currency: "${order.currency_code.toUpperCase()}"});
   `;
-
+  console.log(pixelCode);
   return (
     <>
       <Script
-        id={`meta-pixel-${order.id}`}
+        id={`${Math.random()}`}
         dangerouslySetInnerHTML={{
           __html: pixelCode,
         }}

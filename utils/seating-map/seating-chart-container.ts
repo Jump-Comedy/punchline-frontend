@@ -12,7 +12,7 @@ import {
 } from "./seating-block";
 import { Serialized } from "./serialized";
 import { Seat, SeatNumberAndId, SeatStatus, selectedImageUrl } from "./seat";
-import { SeatAllocation } from "@models/models";
+import { SeatAllocation, SeatPrice } from "@models/models";
 import { Rubberband } from "./make-rubberband";
 import GenericObject from "./generic-object";
 import { Viewport } from "pixi-viewport";
@@ -28,6 +28,7 @@ export class SeatingChartContainer extends Container {
   seatSelectionsRequired: number;
   seatsSelected: SeatNumberAndId[] = [];
   seatAllocations: SeatAllocation[];
+  seat_prices: SeatPrice[];
   savedState: any[];
   showSeatingLabels: boolean;
   seatPicking: boolean;
@@ -53,6 +54,7 @@ export class SeatingChartContainer extends Container {
     },
     seatAllocations = [],
     savedState = [],
+    seat_prices = [],
     onAdminSeatSelect = (props: OnAdminSeatSelectProps) =>
       console.log("not implemented"),
   }: {
@@ -68,6 +70,7 @@ export class SeatingChartContainer extends Container {
     seatSelectionsRequired?: number;
     seatAllocations?: SeatAllocation[];
     savedState?: CreateSeatingBlockFromSavedStateInput[];
+    seat_prices?: SeatPrice[];
     onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void;
   }) {
     super();
@@ -79,6 +82,7 @@ export class SeatingChartContainer extends Container {
     this.showSeatingLabels = showSeatingLabels;
     this.savedState = savedState;
     this.seatAllocations = seatAllocations;
+    this.seat_prices = seat_prices;
     this.seatSelectionsRequired = seatSelectionsRequired;
     this.interactive = true;
     this.onSeatingChartUpdate = onSeatingChartUpdate;
@@ -226,6 +230,7 @@ export class SeatingChartContainer extends Container {
           this.seatAllocations,
           this.draggable,
           this.showSeatingLabels,
+          this.seat_prices,
         );
       } else if (s.type === "SeatingBlock") {
         newElement = await SeatingBlock.createSeatingBlockFromSavedState(
@@ -233,6 +238,7 @@ export class SeatingChartContainer extends Container {
           this.draggable,
           this.onSeatEditHandler,
           this.onSeatingBlockEditHandler,
+          this.seat_prices,
         );
       } else if (s.type === "GenericObject") {
         newElement = new GenericObject(s, this.showDeleteOptionOnObjects);

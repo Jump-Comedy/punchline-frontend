@@ -1,57 +1,16 @@
-import { MoneyAmount, ProductOption } from "@medusajs/medusa";
+import { ProductOption } from "@medusajs/medusa";
 import { RadioGroup } from "@headlessui/react";
-import { classNames, Product, ProductVariant } from "../models/models";
+import { classNames, Product, ProductVariant } from "@models/models";
 import { VariantInfo } from "./variant-info";
-import { formatMoneyAmount } from "../utils/price";
 import StockIndicator from "./stock-indicator";
 import React from "react";
+import VariantPriceDisplay from "@components/variant-price-display";
 
 type ProductVariantOptionsProps = {
   product: Product;
   setVariantId: (variantId: string) => void;
 };
 
-function displayPrice(v: ProductVariant) {
-  const calculatedPrice = (v as any).calculated_price;
-  const regularPrice = (v as any).original_price;
-  const currency = v.prices[0].currency_code;
-  if (calculatedPrice === regularPrice) {
-    return <div className={"text-2xl"}>{formatMoneyAmount(v.prices[0])}</div>;
-  } else if (
-    (calculatedPrice !== null && regularPrice == null) ||
-    calculatedPrice < regularPrice
-  ) {
-    // find which price list calculatedPrice belongs to and get its name
-    const priceWithPriceList = v.prices.find(
-      (p) => p.price_list && p.currency_code === currency,
-    );
-    const priceWithoutPriceList = v.prices.find(
-      (p) => !p.price_list && p.currency_code === currency,
-    );
-    if (priceWithPriceList && priceWithoutPriceList) {
-      return (
-        <div>
-          <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>
-            {priceWithPriceList.price_list?.name}
-          </div>
-          <div className={"text-2xl"}>
-            {formatMoneyAmount(priceWithPriceList)}
-            <div className={"line-through text-sm"}>
-              {formatMoneyAmount(priceWithoutPriceList)}
-            </div>
-          </div>
-        </div>
-      );
-    } else if (priceWithoutPriceList) {
-      return (
-        <div className={"text-2xl"}>
-          {formatMoneyAmount(priceWithoutPriceList)}
-        </div>
-      );
-    }
-  }
-  return <div className={"text-2xl"}>{formatMoneyAmount(v.prices[0])}</div>;
-}
 export default function ProductVariantOptions({
   product,
   setVariantId,
@@ -94,7 +53,7 @@ export default function ProductVariantOptions({
                       className="text-base font-medium text-gray-900"
                     >
                       {!product.is_giftcard && <VariantInfo variant={v} />}
-                      {displayPrice(v)}
+                      <VariantPriceDisplay variant={v} />
                     </RadioGroup.Label>
                     {!product.is_giftcard && (
                       <RadioGroup.Description
