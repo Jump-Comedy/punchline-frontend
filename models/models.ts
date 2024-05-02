@@ -122,6 +122,8 @@ export type ProductVariant = MedusaProductVariant & {
   customerPaysPrice: number;
   reminderNotificationStrategy: ReminderNotificationStrategy;
   reminderMessage: string;
+  pay_what_you_like_label: string;
+  is_pay_what_you_like: boolean;
 };
 
 export type Participant = {
@@ -335,7 +337,7 @@ export type Review = {
   customer: Customer;
   participant: Participant;
   created_at: Date;
-  featured_on_products: FeaturedProductReview[]
+  featured_on_products: FeaturedProductReview[];
 };
 
 export type MailingList = {
