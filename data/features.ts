@@ -48,6 +48,11 @@ export default [
       'Control at which level you want to display "low inventory" messages.',
   },
   {
+    title: "Pay What You Want Pricing",
+    description:
+      "Let customers pay what they like for shows while setting a minimum.",
+  },
+  {
     title: "Link to Non-Jump Site for Orders",
     description:
       "Host some of your shows on other sites? You can still keep your show listings together and we will link to the order page on the external site",
