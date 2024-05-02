@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import Medusa from "@medusajs/medusa-js";
 import { AppState } from "./store";
+import { endpoints } from "./apiSlice";
 import { Cart, Region } from "@medusajs/medusa";
 import { rejectOrThrowError } from "../utils/display-errors";
 import { LocationResult } from "../models/models";
@@ -17,6 +18,7 @@ export const addLineItemToCart = createAsyncThunk(
       variant_id: string;
       quantity: number;
       cartId: string;
+      pay_what_you_can_price?: number;
     },
     thunkAPI,
   ) => {
@@ -25,6 +27,23 @@ export const addLineItemToCart = createAsyncThunk(
         variant_id: payload.variant_id,
         quantity: payload.quantity,
       });
+      if (payload.pay_what_you_can_price) {
+        const line_item = response.cart.items.find(
+          (i) => i.variant_id === payload.variant_id,
+        );
+        if (!line_item) {
+          return rejectOrThrowError(
+            new Error("Could not find line item"),
+            thunkAPI,
+          );
+        }
+        await thunkAPI.dispatch(
+          endpoints.updatePriceForPayWhatYouLikeLineItem.initiate({
+            line_item_id: line_item.id,
+            price: payload.pay_what_you_can_price,
+          }),
+        );
+      }
       return addShippingOption(response.cart);
     } catch (e: any) {
       return rejectOrThrowError(e, thunkAPI);
@@ -55,6 +74,7 @@ export const updateLineItemQuantity = createAsyncThunk(
       lineItemId: string;
       cartId: string;
       quantity: number;
+      pay_what_you_can_price?: number;
     },
     thunkAPI,
   ) => {

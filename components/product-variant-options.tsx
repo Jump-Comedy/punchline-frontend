@@ -9,11 +9,13 @@ import VariantPriceDisplay from "@components/variant-price-display";
 type ProductVariantOptionsProps = {
   product: Product;
   setVariantId: (variantId: string) => void;
+  onPayWhatYouCanPriceChange?: (price: number) => void;
 };
 
 export default function ProductVariantOptions({
   product,
   setVariantId,
+  onPayWhatYouCanPriceChange,
 }: ProductVariantOptionsProps) {
   return (
     <>
@@ -53,7 +55,10 @@ export default function ProductVariantOptions({
                       className="text-base font-medium text-gray-900"
                     >
                       {!product.is_giftcard && <VariantInfo variant={v} />}
-                      <VariantPriceDisplay variant={v} />
+                      <VariantPriceDisplay
+                        variant={v}
+                        onPayWhatYouCanPriceChange={onPayWhatYouCanPriceChange}
+                      />
                     </RadioGroup.Label>
                     {!product.is_giftcard && (
                       <RadioGroup.Description

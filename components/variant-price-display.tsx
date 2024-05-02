@@ -69,8 +69,10 @@ function displayPriceRange(
 
 export default function VariantPriceDisplay({
   variant,
+  onPayWhatYouCanPriceChange,
 }: {
   variant: ProductVariant;
+  onPayWhatYouCanPriceChange?: (price: number) => void;
 }) {
   const cart = useCart();
   const [getPriceBasedVariantPriceRange] =
@@ -90,11 +92,40 @@ export default function VariantPriceDisplay({
   }, [cart?.region]);
   if (!cart || !cart.region) return <></>;
   return (
-    <div>
-      {!variant.seatingChart && displayPrice(variant)}
-      {variant.seatingChart &&
-        priceRange !== undefined &&
-        displayPriceRange(variant, priceRange, cart.region.currency_code)}
-    </div>
+    <>
+      {!variant.is_pay_what_you_like && (
+        <div>
+          {!variant.seatingChart && displayPrice(variant)}
+          {variant.seatingChart &&
+            priceRange !== undefined &&
+            displayPriceRange(variant, priceRange, cart.region.currency_code)}
+        </div>
+      )}
+      {onPayWhatYouCanPriceChange && variant.is_pay_what_you_like && (
+        <div
+          className={
+            "flex flex-col bg-gray-100 p-2 rounded-xl my-2 items-center"
+          }
+        >
+          <div className={"text-sm font-normal"}>
+            {variant.pay_what_you_like_label}
+          </div>
+          <div className={"flex gap-x-2 items-center"}>
+            <div>{cart.region.currency_code.toUpperCase()}</div>
+            <div>
+              <input
+                onKeyUp={(e: any) =>
+                  onPayWhatYouCanPriceChange(e.target.value * 100)
+                }
+                min={variant.prices[0].amount / 100}
+                type={"number"}
+                className={"input input-bordered w-20 h-8"}
+                defaultValue={variant.prices[0].amount / 100}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

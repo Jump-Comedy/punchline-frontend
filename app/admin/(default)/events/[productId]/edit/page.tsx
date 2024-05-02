@@ -88,6 +88,8 @@ export default function Page({ params }: any) {
             serviceFeeStrategy: v.serviceFeeStrategy,
             taxStrategy: v.taxStrategy,
             customerPaysPrice: v.customerPaysPrice,
+            is_pay_what_you_like: v.is_pay_what_you_like,
+            pay_what_you_like_label: v.pay_what_you_like_label,
             stopSellingAt: v.stopSellingAt
               ? new Date(v.stopSellingAt)
               : undefined,

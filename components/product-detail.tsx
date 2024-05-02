@@ -47,6 +47,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [loadingAddToCart, setLoadingAddToCart] = useState(false);
   const dispatch = useAppDispatch();
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
+  const [payWhatYouCanPrice, setPayWhatYouCanPrice] = useState<number>();
   const [descriptionCanExpand, setDescriptionCanExpand] = useState(
     product.description
       ? product.description.split(" ").length >
@@ -87,6 +88,7 @@ export default function ProductDetail({ product }: { product: Product }) {
     const lineItem = {
       variant_id: selectedVariant?.id as string,
       quantity: selectedQuantity,
+      pay_what_you_can_price: payWhatYouCanPrice,
     };
     const result = await dispatch(
       addLineItemToCart({ ...lineItem, cartId: cart.id as string }),
@@ -207,6 +209,9 @@ export default function ProductDetail({ product }: { product: Product }) {
                       <div className="sm:flex sm:justify-between">
                         <ProductVariantOptions
                           product={product}
+                          onPayWhatYouCanPriceChange={(price) =>
+                            setPayWhatYouCanPrice(price)
+                          }
                           setVariantId={(variantId) => setVariantId(variantId)}
                         />
                       </div>

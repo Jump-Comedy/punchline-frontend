@@ -33,6 +33,8 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     customerPaysPrice: number;
     reminderNotificationStrategy: ReminderNotificationStrategy;
     reminderMessage: string;
+    pay_what_you_like_label: string;
+    is_pay_what_you_like: boolean;
   }
 }
 

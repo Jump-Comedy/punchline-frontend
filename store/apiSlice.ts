@@ -1819,6 +1819,16 @@ export const apiSlice = createApi({
         }),
       },
     ),
+    updatePriceForPayWhatYouLikeLineItem: builder.mutation<
+      any,
+      { line_item_id: string; price: number }
+    >({
+      query: (payload) => ({
+        url: `/store/line-items/${payload.line_item_id}/pay-what-you-like`,
+        method: "POST",
+        body: { price: payload.price },
+      }),
+    }),
   }),
 });
 
@@ -2057,6 +2067,7 @@ export const {
   useLazyGetProductQuery,
   useLazyGetOrderByCartIdQuery,
   useLazyGetProductSalesSummaryQuery,
+  endpoints,
 } = apiSlice;
 
 function cacheBusterQueryParams(): { cache: number } {

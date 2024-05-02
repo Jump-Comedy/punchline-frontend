@@ -68,6 +68,8 @@ export type Show = {
   customerPaysPrice?: number;
   reminderNotificationStrategy: string;
   reminderMessage?: string;
+  is_pay_what_you_like?: boolean;
+  pay_what_you_like_label?: string;
 };
 export type EventValues = {
   id?: string;
@@ -619,6 +621,25 @@ export function EventFormFields({
                               )
                             }
                           />
+                        </div>
+                        <div className="form-control flex flex-col gap-y-2">
+                          <CheckboxInput
+                            defaultChecked={
+                              props.values.shows[i].is_pay_what_you_like
+                            }
+                            value={true}
+                            name={`shows[${i}].is_pay_what_you_like`}
+                            label={
+                              "Pay what you like (if checked, specify minimum in Price)"
+                            }
+                          />
+                          {props.values.shows[i].is_pay_what_you_like && (
+                            <TextInput
+                              placeholder={"e.g., Pay What You Like or Donate"}
+                              name={`shows[${i}].pay_what_you_like_label`}
+                              label={"Call to Action"}
+                            />
+                          )}
                         </div>
 
                         <div className={"flex gap-x-2 items-center w-full"}>
