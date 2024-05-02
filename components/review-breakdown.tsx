@@ -267,7 +267,9 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
 
       {review && (
         <dialog className={`modal modal-open`}>
-          <div className={`modal-box`}>
+          <div
+            className={`modal-box h-full md:h-fit w-full md:max-w-lg overflow-visible`}
+          >
             <h3 className="font-bold text-lg">Feature a Review</h3>
             <div className={"pt-2"}>
               <p>Select an event page to feature this review on</p>
