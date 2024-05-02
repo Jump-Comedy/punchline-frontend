@@ -84,6 +84,14 @@ export const updateLineItemQuantity = createAsyncThunk(
         update.lineItemId,
         { quantity: update.quantity },
       );
+      if (update.pay_what_you_can_price) {
+        await thunkAPI.dispatch(
+          endpoints.updatePriceForPayWhatYouLikeLineItem.initiate({
+            line_item_id: update.lineItemId,
+            price: update.pay_what_you_can_price,
+          }),
+        );
+      }
       return addShippingOption(response.cart);
     } catch (e: any) {
       return rejectOrThrowError(e, thunkAPI);

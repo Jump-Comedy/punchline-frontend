@@ -28,6 +28,8 @@ export default function CartItems({
   const [quantityMap, setQuantityMap] = useState<Map<string, number>>(
     new Map(),
   );
+  const [payWhatYouLikeOriginalAmountMap, setPayWhatYouLikeOriginalAmountMap] =
+    useState<Map<string, number>>(new Map());
   const dispatch = useAppDispatch();
   const [deleteItemLoadingIndicator, setDeleteItemLoadingIndicator] =
     useState("");
@@ -51,7 +53,12 @@ export default function CartItems({
       setUpdateItemLoadingIndicator("");
     }
     const result = await dispatch(
-      updateLineItemQuantity({ lineItemId, quantity, cartId: cart.id }),
+      updateLineItemQuantity({
+        lineItemId,
+        quantity,
+        cartId: cart.id,
+        pay_what_you_can_price: payWhatYouLikeOriginalAmountMap.get(lineItemId),
+      }),
     );
     if (updateQuantity) updateQuantity(result);
     setUpdateItemLoadingIndicator("");
@@ -139,6 +146,14 @@ export default function CartItems({
                       setQuantityMap((qm) => {
                         qm.set(item.id, parseInt(e.target.value));
                         return qm;
+                      });
+                      setPayWhatYouLikeOriginalAmountMap((pm) => {
+                        pm.set(
+                          item.id,
+                          item.metadata
+                            ?.pay_what_you_like_original_amount as unknown as number,
+                        );
+                        return pm;
                       });
                     }}
                     defaultValue={item.quantity}
