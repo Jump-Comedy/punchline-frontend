@@ -1,19 +1,26 @@
 "use client";
-import {useGetReviewBreakdownByUserQuery, useLazyGetReviewsByUserQuery,} from "@store/apiSlice";
-import {EventListFilterTypes, Product, RatingBreakdown, Review} from "@models/models";
+import {
+  useGetReviewBreakdownByUserQuery,
+  useLazyGetReviewsByUserQuery,
+} from "@store/apiSlice";
+import {
+  EventListFilterTypes,
+  Product,
+  RatingBreakdown,
+  Review,
+} from "@models/models";
 import RatingStars from "./rating-stars";
 import * as React from "react";
-import {useEffect, useState} from "react";
-import {getVariantShowtimeOnly} from "@components/variant-info";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import {formatDate} from "@utils/date";
 import _ from "lodash";
 import useProductsToManage from "@hooks/products-to-manage";
-import Select, {MultiValue} from "react-select";
-import {useErrorHandler} from "@hooks/error-handler";
-import {usePostFeaturedReviewMutation} from "@store/adsSlice";
-import {CheckIcon} from "@heroicons/react/solid";
-import { useFeatureFlagEnabled } from 'posthog-js/react'
+import Select, { MultiValue } from "react-select";
+import { useErrorHandler } from "@hooks/error-handler";
+import { usePostFeaturedReviewMutation } from "@store/adsSlice";
+import { CheckIcon } from "@heroicons/react/solid";
+import CustomerReview from "@components/customer-review";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 type ReviewLineProps = {
   ratingBreakdown: RatingBreakdown;
@@ -100,12 +107,12 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const { data: reviews } = useGetReviewBreakdownByUserQuery({
     product_id: productId,
   });
-  const [review, setReview] = useState<Review>()
+  const [review, setReview] = useState<Review>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
-  const [selectedProducts, setSelectedProducts] = useState<Product[]>()
-  const [render, setRender] = useState(0)
-  const flagEnabled = useFeatureFlagEnabled('feature_reviews_for_event')
+  const [selectedProducts, setSelectedProducts] = useState<Product[]>();
+  const [render, setRender] = useState(0);
+  const flagEnabled = useFeatureFlagEnabled("feature_reviews_for_event");
 
   useEffect(() => {
     getReviewsByUser({
@@ -115,13 +122,19 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
     }).then((r: any) => setVisibleReviews(r.data?.items as Review[]));
   }, [withNotesOnly, rating, render]);
 
-  const featureReview = useErrorHandler(async () => {
-    if (!review || !selectedProducts) return
-    await postFeaturedReview({ review_id: review.id, product_ids: selectedProducts.map(p => p.id) }).unwrap();
-    setSelectedProducts(undefined);
-    setReview(undefined);
-    setRender(r => r + 1)
-  }, {successMessage: "Reviews updated"},);
+  const featureReview = useErrorHandler(
+    async () => {
+      if (!review || !selectedProducts) return;
+      await postFeaturedReview({
+        review_id: review.id,
+        product_ids: selectedProducts.map((p) => p.id),
+      }).unwrap();
+      setSelectedProducts(undefined);
+      setReview(undefined);
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Reviews updated" },
+  );
 
   if (!reviews || !products) {
     return <div>Loading...</div>;
@@ -208,77 +221,70 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
         </div>
 
         {visibleReviews.length !== 0 ? (
-            visibleReviews.map((r) => (
-                <div key={r.id}>
-                  <div className={"flex justify-between shadow-md p-4"}>
-                    <div>
-                      <div className={"flex items-center gap-x-2 mb-2"}>
-                        <div>
-                          <RatingStars rating={r.rating}/>
+          visibleReviews.map((r) => (
+            <div key={r.id}>
+              <div className={"flex justify-between shadow-md p-4"}>
+                <CustomerReview review={r} customer={r.customer} />
+                <div className={"flex-none"}>
+                  <Image
+                    className={"rounded-box"}
+                    alt={"Image"}
+                    src={r.variant.product.thumbnail as string}
+                    width={100}
+                    height={100}
+                  />
+                  {flagEnabled && (
+                    <>
+                      {r.featured_on_products.length !== 0 ? (
+                        <div className="flex items-center pt-2">
+                          <CheckIcon
+                            className="flex-shrink-0 w-5 h-5 text-green-500"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <button
+                              className={"btn  btn-xs"}
+                              onClick={() => setReview(r)}
+                            >
+                              Featured
+                            </button>
+                          </div>
                         </div>
-                        <div className={"text-xs"}>
-                          {r.customer.first_name} {r.customer.last_name}
+                      ) : (
+                        <div className="flex items-center pl-5  pt-2">
+                          <button
+                            className={"btn  btn-xs"}
+                            onClick={() => setReview(r)}
+                          >
+                            Feature
+                          </button>
                         </div>
-                      </div>
-                      <div className={"text-sm text-gray-500 mb-2"}>
-                        {r.variant.product.title} -{" "}
-                        {getVariantShowtimeOnly(r.variant)}
-                        <div className={"text-xs mt-1"}>
-                          Reviewed on {formatDate(r.created_at)}
-                        </div>
-                      </div>
-                      <div className={"whitespace-pre-wrap"}>
-                        {r.note}
-                      </div>
-                    </div>
-                    <div className={"flex-none"}>
-                      <Image
-                          className={"rounded-box"}
-                          alt={"Image"}
-                          src={r.variant.product.thumbnail as string}
-                          width={100}
-                          height={100}
-                      />
-                      {flagEnabled && <>{r.featured_on_products.length !== 0 ? (
-                          <div className="flex items-center pt-2">
-                            <CheckIcon
-                                className="flex-shrink-0 w-5 h-5 text-green-500"
-                                aria-hidden="true"
-                            />
-                            <div>
-                              <button className={"btn  btn-xs"} onClick={() => setReview(r)}>Featured
-                              </button>
-                            </div>
-                          </div>) : (
-                              <div className="flex items-center pl-5  pt-2">
-                                <button className={"btn  btn-xs"} onClick={() => setReview(r)}>Feature
-                                </button>
-                              </div>
-                          )
-                      }</>}
-
-                    </div>
-                  </div>
+                      )}
+                    </>
+                  )}
                 </div>
-            ))
+              </div>
+            </div>
+          ))
         ) : (
-            <div>No reviews to show</div>
+          <div>No reviews to show</div>
         )}
       </div>
 
-      {review && <dialog className={`modal modal-open`}>
-        <div className={`modal-box`}>
-          <h3 className="font-bold text-lg">Feature a Review</h3>
-          <div className={"pt-2"}>
-            <p>
-              Select an event page to feature this review on
-            </p>
-          </div>
-          <div className={"flex-col pt-4"}>
-            <div>
-              <Select
+      {review && (
+        <dialog className={`modal modal-open`}>
+          <div className={`modal-box`}>
+            <h3 className="font-bold text-lg">Feature a Review</h3>
+            <div className={"pt-2"}>
+              <p>Select an event page to feature this review on</p>
+            </div>
+            <div className={"flex-col pt-4"}>
+              <div>
+                <Select
                   isMulti={true}
-                  defaultValue={review.featured_on_products.map(fop => fop.product)}
+                  defaultValue={review.featured_on_products.map(
+                    (fop) => fop.product,
+                  )}
                   placeholder={"Select an event"}
                   classNamePrefix="select"
                   getOptionLabel={(option) => option.title}
@@ -292,15 +298,28 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                       setSelectedProducts(e);
                     }
                   }}
-              />
-            </div>
-            <div className={"pt-8 grid grid-cols-2 gap-2"}>
-              <button type={"button"} className={"btn"} onClick={() => setReview(undefined)}>Cancel</button>
-              <button type={"button"} className={"btn btn-primary"} onClick={() => featureReview()}>Submit</button>
+                />
+              </div>
+              <div className={"pt-8 grid grid-cols-2 gap-2"}>
+                <button
+                  type={"button"}
+                  className={"btn"}
+                  onClick={() => setReview(undefined)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type={"button"}
+                  className={"btn btn-primary"}
+                  onClick={() => featureReview()}
+                >
+                  Submit
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </dialog>}
+        </dialog>
+      )}
     </div>
   );
 }

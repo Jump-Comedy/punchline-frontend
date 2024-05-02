@@ -33,6 +33,7 @@ import MoreFromCategoryLink from "@components/more-from-category-link";
 import Image from "next/image";
 import { isMobile } from "react-device-detect";
 import PageViewTracker from "@components/vendors/page-view-tracker";
+import CustomerReview from "@components/customer-review";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -185,6 +186,18 @@ export default function ProductDetail({ product }: { product: Product }) {
             )}
 
             <section aria-labelledby="information-heading" className="mt-4">
+              {product.featured_reviews.length !== 0 && (
+                <div className={"flex flex-col gap-y-2"}>
+                  {product.featured_reviews.map((featured_review) => (
+                    <CustomerReview
+                      key={featured_review.id}
+                      review={featured_review.review}
+                      showProductTitle={false}
+                      showInCard={true}
+                    />
+                  ))}
+                </div>
+              )}
               <h2 id="information-heading" className="sr-only">
                 {product.description}
               </h2>
