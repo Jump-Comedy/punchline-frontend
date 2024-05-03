@@ -18,13 +18,7 @@ export default function FacebookLogin({
       // @ts-ignore
       function (response) {
         if (response.authResponse) {
-          console.log(
-            "User is logged in and granted permission!",
-            response.authResponse,
-          );
           onSuccess(response.authResponse);
-          // You can now post events to Facebook using the Facebook Graph API
-          // Use the 'response.authResponse.accessToken' to make API requests
         } else {
           if (onError) {
             onError(response);
