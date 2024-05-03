@@ -50,6 +50,7 @@ export default function Page() {
           variantId: "",
           participants: [],
           reminderNotificationStrategy: account.reminderNotificationStrategy,
+          is_pay_what_you_like: false,
         },
       ],
       thumbnail: "https://i.imgur.com/Z4mnGwR.png",
