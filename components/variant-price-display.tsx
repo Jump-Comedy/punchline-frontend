@@ -104,13 +104,15 @@ export default function VariantPriceDisplay({
       {onPayWhatYouCanPriceChange && variant.is_pay_what_you_like && (
         <div
           className={
-            "flex flex-col bg-gray-100 p-2 rounded-xl my-2 items-center"
+            "flex flex-col bg-gray-100 p-2 rounded-xl gap-2 my-2 items-center"
           }
         >
-          <div className={"text-sm font-normal"}>
-            {variant.pay_what_you_like_label}
-          </div>
-          <div className={"flex gap-x-2 items-center"}>
+          {variant.pay_what_you_like_label && (
+            <div className={"font-semibold text-lg"}>
+              {variant.pay_what_you_like_label}
+            </div>
+          )}
+          <div className={"flex gap-x-2 text-lg items-center"}>
             <div>{cart.region.currency_code.toUpperCase()}</div>
             <div>
               <input
@@ -122,7 +124,7 @@ export default function VariantPriceDisplay({
                 }}
                 min={variant.prices[0].amount / 100}
                 type={"number"}
-                className={"input input-bordered w-20 h-8"}
+                className={"input input-bordered w-28 h-10"}
                 defaultValue={variant.prices[0].amount / 100}
               />
             </div>
