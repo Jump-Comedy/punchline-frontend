@@ -114,9 +114,12 @@ export default function VariantPriceDisplay({
             <div>{cart.region.currency_code.toUpperCase()}</div>
             <div>
               <input
-                onKeyUp={(e: any) =>
-                  onPayWhatYouCanPriceChange(e.target.value * 100)
-                }
+                onChange={(e: any) => {
+                  const amount = e.target.value * 100;
+                  if (amount >= variant.prices[0].amount) {
+                    onPayWhatYouCanPriceChange(e.target.value * 100);
+                  }
+                }}
                 min={variant.prices[0].amount / 100}
                 type={"number"}
                 className={"input input-bordered w-20 h-8"}
