@@ -283,30 +283,34 @@ export class SeatingBlock extends Container {
           c.seatNumber,
           allocation ? allocation.status : SeatStatus.OPEN,
         );
+        Object.assign(seat, c);
+
         if (!draggable) {
           await seat.setDetailedTextures();
         }
-
-        const price = seat_prices.find((sp) => sp.seat_identifier === seat.id);
-        let text;
-        if (price) {
-          seat.price = price.amount;
-          seat.currency_code = price.currency_code;
-          text = new Label(`${price.amount / 100}`, {
-            fontFamily: "Arial",
-            fontSize: 7,
-            fill: 0x000000,
-            align: "center",
-          });
-          text.interactive = false;
-          text.eventMode = "none";
-        }
-        Object.assign(seat, c);
-        sb.addChild(seat);
-        if (text) {
-          sb.addChild(text);
-          text.x = (seat.x + seat.x + seat.width) / 2 - 5;
-          text.y = (seat.y + seat.y + seat.width) / 2 - 5;
+        if (seat.visible) {
+          const price = seat_prices.find(
+            (sp) => sp.seat_identifier === seat.id,
+          );
+          let text;
+          if (price) {
+            seat.price = price.amount;
+            seat.currency_code = price.currency_code;
+            text = new Label(`${price.amount / 100}`, {
+              fontFamily: "Arial",
+              fontSize: 7,
+              fill: 0x000000,
+              align: "center",
+            });
+            text.interactive = false;
+            text.eventMode = "none";
+          }
+          sb.addChild(seat);
+          if (text) {
+            sb.addChild(text);
+            text.x = (seat.x + seat.x + seat.width) / 2 - 5;
+            text.y = (seat.y + seat.y + seat.width) / 2 - 5;
+          }
         }
 
         seatHeight = seat.height;
