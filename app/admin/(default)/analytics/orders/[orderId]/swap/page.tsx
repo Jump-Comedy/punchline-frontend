@@ -24,7 +24,7 @@ export type SwapValues = {
 };
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
-  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING, 20);
+  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING, 50);
   const [lineItem, setLineItem] = useState<LineItem>();
   const [variants, setVariants] = useState<ProductVariant[]>();
   const [variant, setVariant] = useState<ProductVariant>();
