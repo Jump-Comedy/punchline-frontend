@@ -75,13 +75,21 @@ export default async function Page() {
 async function getData(
   ip_address: string = "99.252.40.117",
 ): Promise<Product[]> {
-  const ipRes = await fetch(
-    `https://pro.ip-api.com/json/${ip_address}?key=1F6fHO9M03mcW0O`,
-  );
-  const ipData = await ipRes.json();
-  const hash = geohash.encode(ipData.lat, ipData.lon, 1);
+  let lat, lon;
+  try {
+    const ipRes = await fetch(
+      `https://pro.ip-api.com/json/${ip_address}?key=1F6fHO9M03mcW0O`,
+    );
+    const ipData = await ipRes.json();
+    lat = ipData.lat;
+    lon = ipData.lon;
+  } catch (e: any) {
+    // toronto
+    lat = 43.6532;
+    lon = 79.3832;
+  }
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/events?geohash=${hash}`,
+    `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/events?latitude=${lat}&longitude=${lon}`,
   );
   return (await res.json()).data;
 }
