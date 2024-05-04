@@ -12,7 +12,6 @@ import { isProductInStock } from "@utils/cart";
 import { Product } from "@models/models";
 import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
-const geohash = require("ngeohash");
 
 export default async function Page() {
   const ip = headers().get("x-forwarded-for");
