@@ -12,6 +12,8 @@ import { isProductInStock } from "@utils/cart";
 import { Product } from "@models/models";
 import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
+import { Metadata } from "next";
+import SearchBox from "@components/search-box";
 
 export default async function Page() {
   const ip = headers().get("x-forwarded-for");
@@ -19,6 +21,9 @@ export default async function Page() {
 
   return (
     <>
+      <div className={"mb-4"}>
+        <SearchBox indexes={["products"]} />
+      </div>
       <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
         {products.length !== 0 &&
           products.map((product, index) => (
@@ -92,3 +97,34 @@ async function getData(
   );
   return (await res.json()).data;
 }
+
+export const metadata: Metadata = {
+  title:
+    "Jump Comedy: Tickets, Campaign & Venue Management, Content Management and more",
+  description:
+    "Jump Comedy is a one-stop shop for comedy-goers, club owners and promoters.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  keywords: [
+    "comedy",
+    "shows",
+    "canada",
+    "vancouver",
+    "toronto",
+    "comedy shows",
+  ],
+  openGraph: {
+    images: [
+      {
+        url: "https://i.imgur.com/VuRvaoH.png",
+        href: "https://i.imgur.com/VuRvaoH.png",
+      },
+    ],
+  },
+};
