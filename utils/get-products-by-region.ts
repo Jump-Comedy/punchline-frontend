@@ -6,7 +6,7 @@ import {
   Venue,
 } from "@models/models";
 import { Region } from "@medusajs/medusa";
-import { get } from "./fetch";
+import { amplifyGet, get } from "./fetch";
 import { productsTransformer } from "../transformers/getProducts";
 import filterProductsByRegion from "../transformers/filter-products-by-region";
 
@@ -59,13 +59,13 @@ export async function getProductsByRegion(slug: string): Promise<{
   }
   const regionsData: { regions: Region[] } = await get("/store/regions");
   let products = await get(`/store/products/slug/${slug}`);
-  const slugEntity = await get(`/store/slugs/${slug}`);
+  const slugEntity = await amplifyGet(`/store/slugs/${slug}`);
   products = productsTransformer({ products: products.items });
   const productsByRegion = regionsData.regions.map((r) => ({
     region: r,
     products: filterProductsByRegion(products, r),
   }));
-  return { productsByRegion, slugEntity };
+  return { productsByRegion, slugEntity: slugEntity.data };
 }
 
 export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
