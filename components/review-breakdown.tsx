@@ -102,6 +102,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [visibleReviews, setVisibleReviews] = useState<Review[]>([]);
   const [getReviewsByUser] = useLazyGetReviewsByUserQuery();
   const [withNotesOnly, setWithNotesOnly] = useState("0");
+  const [featuredReviewsOnly, setFeaturedReviewsOnly] = useState("0");
   const [rating, setRating] = useState<number>();
   const { data: reviews } = useGetReviewBreakdownByUserQuery({
     product_id: productId,
@@ -117,22 +118,17 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       rating,
       with_notes_only: withNotesOnly,
       product_id: productId,
+      featured_review_only: featuredReviewsOnly
     }).then((r: any) => setVisibleReviews(r.data?.items as Review[]));
-  }, [withNotesOnly, rating, render]);
+  }, [withNotesOnly, featuredReviewsOnly, rating, render]);
 
-  const featureReview = useErrorHandler(
-    async () => {
-      if (!review || !selectedProducts) return;
-      await postFeaturedReview({
-        review_id: review.id,
-        product_ids: selectedProducts.map((p) => p.id),
-      }).unwrap();
-      setSelectedProducts(undefined);
-      setReview(undefined);
-      setRender((r) => r + 1);
-    },
-    { successMessage: "Reviews updated" },
-  );
+  const featureReview = useErrorHandler(async () => {
+    if (!review || !selectedProducts) return
+    await postFeaturedReview({ review_id: review.id, product_ids: selectedProducts.map(p => p.id) }).unwrap();
+    setSelectedProducts(undefined);
+    setReview(undefined);
+    setRender(r => r + 1)
+  }, {successMessage: "Reviews updated", showLoader: true},);
 
   if (!reviews || !products) {
     return <div>Loading...</div>;
@@ -201,20 +197,37 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       <div className={"flex flex-col gap-y-4 w-full"}>
         <div className={"text-xl text-500 font-semibold"}>Review Details</div>
 
-        <div className={"form-control"}>
-          <div className={"flex gap-x-2 items-center"}>
-            <input
-              onClick={async (e: any) => {
-                setWithNotesOnly(e.target.checked ? "1" : "0");
-              }}
-              type={"checkbox"}
-              value={"1"}
-              className={"checkbox"}
-            />
+        <div className={"grid grid-cols-1 md:grid-cols-2 gap-2 auto-cols-min justify-self-start"}>
+          <div className={"form-control"}>
+            <div className={"flex gap-x-2 items-center"}>
+              <input
+                  onClick={async (e: any) => {
+                    setWithNotesOnly(e.target.checked ? "1" : "0");
+                  }}
+                  type={"checkbox"}
+                  value={"1"}
+                  className={"checkbox"}
+              />
+              <span className={"label-text text-sm"}>
+                Only show reviews with notes
+              </span>
+            </div>
+          </div>
 
-            <span className={"label-text text-sm"}>
-              Only show reviews with notes
-            </span>
+          <div className={"form-control"}>
+            <div className={"flex gap-x-2 items-center"}>
+              <input
+                  onClick={async (e: any) => {
+                    setFeaturedReviewsOnly(e.target.checked ? "1" : "0");
+                  }}
+                  type={"checkbox"}
+                  value={"1"}
+                  className={"checkbox"}
+              />
+              <span className={"label-text text-sm"}>
+                Only show featured reviews
+              </span>
+            </div>
           </div>
         </div>
 

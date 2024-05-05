@@ -800,7 +800,7 @@ export const apiSlice = createApi({
     }),
     getReviewsByUser: builder.query<
       PaginatedList<Review>,
-      { rating?: number; with_notes_only?: string; product_id?: string }
+      { rating?: number; with_notes_only?: string; product_id?: string; featured_review_only?: string; }
     >({
       query: (params) => ({ url: `/admin/reviews`, params }),
     }),
