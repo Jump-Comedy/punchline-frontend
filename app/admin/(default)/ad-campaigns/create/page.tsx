@@ -64,6 +64,7 @@ export default function Page() {
       setMetaBusinesses([]);
       fetch();
     },
+    { showLoader: true },
   );
 
   if (!adPlatformAccounts) return <div>Loading...</div>;
