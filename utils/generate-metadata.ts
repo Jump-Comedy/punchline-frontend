@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { productTransformer } from "../transformers/getProduct";
-import { getProductById } from "./get-products-by-region";
+import { getProductById } from "./get-products-helpers";
+import { amplifyGet } from "@utils/fetch";
+import { Participant, ProductCategory } from "@models/models";
 
 export async function generateProductMetadata(
   productId: string,
@@ -34,6 +36,34 @@ export async function generateProductMetadata(
         ? product.venueArrangement.venue.name
         : "gift cards",
     ].concat(comics),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
+    },
+  };
+}
+
+function getSlugDescription(obj: any): string {
+  if ("description" in obj && (obj as ProductCategory).description) {
+    return obj.description;
+  } else if ("profile" in obj && (obj as Participant).profile) {
+    return obj.profile;
+  }
+  return obj.name;
+}
+
+export async function generateSlugEntityMetadata(
+  slug: string,
+): Promise<Metadata> {
+  const slugEntity: { name: string } = await amplifyGet(`/store/slugs/${slug}`);
+  return {
+    title: slugEntity.name,
+    description: getSlugDescription(slugEntity),
+    keywords: ["comedy", "shows", slugEntity.name],
     robots: {
       index: true,
       follow: true,

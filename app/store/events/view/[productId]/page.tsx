@@ -3,7 +3,7 @@ import { productTransformer } from "../../../../../transformers/getProduct";
 import ProductDetail from "../../../../../components/product-detail";
 import { Metadata } from "next";
 import { generateProductMetadata } from "../../../../../utils/generate-metadata";
-import { getProductById } from "../../../../../utils/get-products-by-region";
+import { getProductById } from "@utils/get-products-helpers";
 
 export default async function Page({ params }: any) {
   const product = await getData(params.productId);

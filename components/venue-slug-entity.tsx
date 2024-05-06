@@ -1,7 +1,7 @@
 import * as React from "react";
 import {
   EventDisplayMode,
-  ProductsByRegion,
+  Product,
   Venue as VenueObject,
 } from "../models/models";
 import { FollowVenueButton } from "./follow-venue-button";
@@ -11,12 +11,12 @@ import Image from "next/image";
 
 type VenueSlugEntityProps = {
   venue: VenueObject;
-  productsByRegion: ProductsByRegion[];
+  products: Product[];
 };
 
 export default function VenueSlugEntity({
   venue,
-  productsByRegion,
+  products,
 }: VenueSlugEntityProps) {
   return (
     <>
@@ -44,15 +44,14 @@ export default function VenueSlugEntity({
       </div>
       <div className={"mt-8"}>
         <EventListWithTabs
+          basePath={`/${venue.slug}`}
           eventDisplayMode={
             venue.eventDisplayMode
               ? venue.eventDisplayMode
               : EventDisplayMode.LIST
           }
           showEventDisplayOptions={true}
-          id={"venue-event-list"}
-          name={`${venue.name} Event List`}
-          productsByRegion={productsByRegion}
+          products={products}
         />
       </div>
     </>

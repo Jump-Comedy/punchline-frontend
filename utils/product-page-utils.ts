@@ -2,7 +2,7 @@ import { Product } from "@models/models";
 import {
   getProductBySlug,
   getProductIdBySlug,
-} from "@utils/get-products-by-region";
+} from "@utils/get-products-helpers";
 import { productTransformer } from "../transformers/getProduct";
 import { Metadata } from "next";
 import { generateProductMetadata } from "@utils/generate-metadata";

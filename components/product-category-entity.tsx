@@ -1,18 +1,14 @@
-import {
-  EventDisplayMode,
-  ProductCategory,
-  ProductsByRegion,
-} from "../models/models";
+import { EventDisplayMode, Product, ProductCategory } from "@models/models";
 import { EventListWithTabs } from "./event-list-with-tabs";
 import * as React from "react";
 
 type ProductCategoryEntityProps = {
   productCategory: ProductCategory;
-  productsByRegion: ProductsByRegion[];
+  products: Product[];
 };
 export default function ProductCategoryEntity({
   productCategory,
-  productsByRegion,
+  products,
 }: ProductCategoryEntityProps) {
   return (
     <div>
@@ -27,11 +23,10 @@ export default function ProductCategoryEntity({
         </div>
       </div>
       <EventListWithTabs
+        basePath={`/${productCategory.handle}`}
         showEventDisplayOptions={true}
         eventDisplayMode={EventDisplayMode.LIST}
-        id={"category-event-list"}
-        name={`${productCategory.name} Event List`}
-        productsByRegion={productsByRegion}
+        products={products}
       />
     </div>
   );

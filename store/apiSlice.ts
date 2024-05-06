@@ -78,38 +78,35 @@ import {
   StoreCustomersRes,
   StorePostCustomersReq,
 } from "@medusajs/medusa";
-import { baseQueryWithReauth } from "./customBaseQuery";
-import { PaginationInput } from "../hooks/pagination";
+import { baseQueryWithReauth } from "@store/customBaseQuery";
+import { PaginationInput } from "@hooks/pagination";
 import { productTransformer } from "../transformers/getProduct";
-import { EventValues } from "../components/forms/event-form-fields";
-import { VenueValues } from "../components/forms/venue-form-fields";
-import {
-  UnknownCountInput,
-  UnknownCountList,
-} from "../hooks/unknown-count-list";
-import { JoinTicketGroupValues } from "../app/store/join-group/[ticketGroupId]/page";
-import { CityValues } from "../components/city-form-fields";
-import { FindOrderValues } from "../app/admin/(default)/analytics/orders/find/page";
+import { EventValues } from "@components/forms/event-form-fields";
+import { VenueValues } from "@components/forms/venue-form-fields";
+import { UnknownCountInput, UnknownCountList } from "@hooks/unknown-count-list";
+import { JoinTicketGroupValues } from "@app/store/join-group/[ticketGroupId]/page";
+import { CityValues } from "@components/city-form-fields";
+import { FindOrderValues } from "@app/admin/(default)/analytics/orders/find/page";
 import {
   CreateLinkValues,
   UpdateLinkValues,
-} from "../app/admin/(default)/events/[productId]/draft-orders/page";
-import { CreateDraftOrderValues } from "../app/store/claim-tickets/[code]/page";
-import { GetSingleReviewValues, ReviewValues } from "../components/rating";
-import { CampaignValues } from "../components/campaign-form-fields";
-import { MailingListSubscriberValues } from "../components/mailing-list-sign-up";
-import { ContentBlockValues } from "../components/content-block-form-fields";
-import { ProductNotificationValues } from "../components/product-notification-form-fields";
-import { ContestValues } from "../components/contest-form-fields";
-import { ContestFormValues } from "../components/contest";
-import { TemplateValues } from "../components/template-form-fields";
-import { ReserveSeatValues } from "../components/seat-selector";
+} from "@app/admin/(default)/events/[productId]/draft-orders/page";
+import { CreateDraftOrderValues } from "@app/store/claim-tickets/[code]/page";
+import { GetSingleReviewValues, ReviewValues } from "@components/rating";
+import { CampaignValues } from "@components/campaign-form-fields";
+import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
+import { ContentBlockValues } from "@components/content-block-form-fields";
+import { ProductNotificationValues } from "@components/product-notification-form-fields";
+import { ContestValues } from "@components/contest-form-fields";
+import { ContestFormValues } from "@components/contest";
+import { TemplateValues } from "@components/template-form-fields";
+import { ReserveSeatValues } from "@components/seat-selector";
 import {
   BlockSeatsValues,
   SeatPricesValues,
 } from "../components/variant-seating-manager";
 import { GiftCardValues } from "../components/gift-card-form-fields";
-import { additionalStoreProductsRelations } from "../utils/get-products-by-region";
+import { additionalStoreProductsRelations } from "@utils/get-products-helpers";
 import { DiscountEmailActionValues } from "../components/discount-email-action-form-fields";
 import { AccountPrivilegeValues } from "../components/account-privilege-form-fields";
 import { NotifyWhenProductAvailableValues } from "../components/notify-when-product-available-form";
@@ -800,7 +797,12 @@ export const apiSlice = createApi({
     }),
     getReviewsByUser: builder.query<
       PaginatedList<Review>,
-      { rating?: number; with_notes_only?: string; product_id?: string; featured_review_only?: string; }
+      {
+        rating?: number;
+        with_notes_only?: string;
+        product_id?: string;
+        featured_review_only?: string;
+      }
     >({
       query: (params) => ({ url: `/admin/reviews`, params }),
     }),

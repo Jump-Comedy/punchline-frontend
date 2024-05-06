@@ -1,66 +1,27 @@
-"use client";
-import React, { useState } from "react";
-import { EventDisplayMode, ProductsByRegion } from "../models/models";
+import { EventDisplayMode, Product } from "@models/models";
 import { EventList } from "./event-list";
+import EventListTabButtons from "@components/event-list-tab-buttons";
 
 type EventListWithTabsProps = {
-  productsByRegion: ProductsByRegion[];
-  id?: string;
-  name?: string;
+  products: Product[];
   showEventDisplayOptions?: boolean;
   eventDisplayMode?: EventDisplayMode;
+  basePath: string;
 };
 export function EventListWithTabs({
-  productsByRegion,
-  id,
-  name,
+  products,
   eventDisplayMode,
+  basePath,
   showEventDisplayOptions,
 }: EventListWithTabsProps) {
-  const [showUpcoming, setShowUpcoming] = useState(true);
-
   return (
     <div>
-      <div className="tabs tabs-bordered mb-6">
-        <a
-          href={"#"}
-          className={`tab tab-lg tab-bordered ${showUpcoming ? "tab-active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            setShowUpcoming(true);
-          }}
-        >
-          Upcoming
-        </a>
-        <a
-          href={"#"}
-          className={`tab tab-lg tab-bordered ${showUpcoming ? "" : "tab-active"}`}
-          onClick={(e) => {
-            e.preventDefault();
-            setShowUpcoming(false);
-          }}
-        >
-          Past
-        </a>
-      </div>
-      {showUpcoming && (
-        <EventList
-          showEventDisplayOptions={showEventDisplayOptions}
-          eventDisplayMode={eventDisplayMode}
-          id={id}
-          showPast={false}
-          productsByRegion={productsByRegion}
-        />
-      )}
-      {!showUpcoming && (
-        <EventList
-          showEventDisplayOptions={false}
-          eventDisplayMode={EventDisplayMode.LIST}
-          name={name}
-          showPast={true}
-          productsByRegion={productsByRegion}
-        />
-      )}
+      <EventListTabButtons basePath={basePath} />
+      <EventList
+        showEventDisplayOptions={showEventDisplayOptions}
+        eventDisplayMode={eventDisplayMode}
+        products={products}
+      />
     </div>
   );
 }

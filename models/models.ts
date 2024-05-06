@@ -305,15 +305,6 @@ export type EmailContent = {
   body: string;
 };
 
-export type ProductsByRegion = {
-  region: Region;
-  products: Product[];
-};
-
-export interface AnalyticsCode {
-  analyticsCode: string;
-}
-
 export type DraftOrderInvite = {
   id: string;
   code: string;

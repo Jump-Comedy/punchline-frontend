@@ -1,14 +1,6 @@
-import {
-  Participant,
-  Product,
-  ProductCategory,
-  ProductsByRegion,
-  Venue,
-} from "@models/models";
+import { Participant, Product, ProductCategory, Venue } from "@models/models";
 import { Region } from "@medusajs/medusa";
 import { amplifyGet, get } from "./fetch";
-import { productsTransformer } from "../transformers/getProducts";
-import filterProductsByRegion from "../transformers/filter-products-by-region";
 
 export const additionalStoreProductsRelations: string[] = [];
 additionalStoreProductsRelations.push("options");
@@ -41,13 +33,16 @@ additionalStoreProductsRelations.push(
 additionalStoreProductsRelations.push("productContentBlocks");
 additionalStoreProductsRelations.push("productContentBlocks.contentBlock");
 
-export async function getProductsByRegion(slug: string): Promise<{
-  productsByRegion: ProductsByRegion[];
+export async function getProductsBySlug(
+  slug: string,
+  { show_past_only }: { show_past_only?: boolean } = { show_past_only: false },
+): Promise<{
+  products: Product[];
   slugEntity: ProductCategory | Participant | Venue;
 }> {
   if (!slug || slug === "null") {
     return {
-      productsByRegion: [],
+      products: [],
       slugEntity: {
         id: "",
         name: "",
@@ -57,48 +52,23 @@ export async function getProductsByRegion(slug: string): Promise<{
       },
     };
   }
-  const regionsData: { regions: Region[] } = await get("/store/regions");
-  let products = await get(`/store/products/slug/${slug}`);
+  const products = await amplifyGet(
+    `/store/slugs/${slug}/events?${show_past_only ? "show_past_only=1" : ""}`,
+  );
   const slugEntity = await amplifyGet(`/store/slugs/${slug}`);
-  products = productsTransformer({ products: products.items });
-  const productsByRegion = regionsData.regions.map((r) => ({
-    region: r,
-    products: filterProductsByRegion(products, r),
-  }));
-  return { productsByRegion, slugEntity: slugEntity.data };
+  return { products: products.data, slugEntity: slugEntity.data };
 }
 
-export async function getAllProductsByRegion(): Promise<ProductsByRegion[]> {
-  const config = JSON.parse(process.env.NEXT_PUBLIC_STORE_CONFIG as string);
-  if (config.slug) {
-    const { productsByRegion } = await getProductsByRegion(config.slug);
-    return productsByRegion;
-  }
+export async function getAllGiftCardsByRegion(): Promise<Product[]> {
   const regionsData: { regions: Region[] } = await get("/store/regions");
-  const productsByRegion: ProductsByRegion[] = [];
-  for (const r of regionsData.regions) {
-    const ps = await get(`/store/products?region_id=${r.id}`);
-    productsByRegion.push({
-      products: filterProductsByRegion(productsTransformer(ps), r),
-      region: r,
-    });
-  }
-  return productsByRegion;
-}
-
-export async function getAllGiftCardsByRegion(): Promise<ProductsByRegion[]> {
-  const regionsData: { regions: Region[] } = await get("/store/regions");
-  const productsByRegion: ProductsByRegion[] = [];
+  let products: Product[] = [];
   for (const r of regionsData.regions) {
     const ps = await get(
       `/store/products?is_giftcard=true&limit=500&region_id=${r.id}`,
     );
-    productsByRegion.push({
-      products: filterProductsByRegion(productsTransformer(ps), r),
-      region: r,
-    });
+    products = products.concat(ps.products);
   }
-  return productsByRegion;
+  return products;
 }
 
 export async function getProductById(id: string): Promise<Product> {

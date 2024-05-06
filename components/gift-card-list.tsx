@@ -1,23 +1,13 @@
 "use client";
-import { useRegionalProducts } from "../hooks/use-regional-products";
-import { ProductsByRegion } from "../models/models";
+import { Product } from "@models/models";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  createSelectItemPayload,
-  sendGaEvent,
-} from "../utils/google-analytics";
-import { formatMoneyAmount } from "../utils/price";
+import { createSelectItemPayload, sendGaEvent } from "@utils/google-analytics";
+import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
 
-export function GiftCardList({
-  productsByRegion,
-}: {
-  productsByRegion: ProductsByRegion[];
-}) {
-  const products = useRegionalProducts(productsByRegion, false);
-
+export function GiftCardList({ products }: { products: Product[] }) {
   if (!products) return <div>Loading...</div>;
   return (
     <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">

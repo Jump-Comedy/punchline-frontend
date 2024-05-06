@@ -1,25 +1,21 @@
 import * as React from "react";
-import { City, ProductsByRegion } from "../models/models";
+import { City, Product } from "@models/models";
 import { EventListWithTabs } from "./event-list-with-tabs";
 
 type CitySlugEntityProps = {
   city: City;
-  productsByRegion: ProductsByRegion[];
+  products: Product[];
 };
 
 export default function CitySlugEntity({
   city,
-  productsByRegion,
+  products,
 }: CitySlugEntityProps) {
   return (
     <>
       <h1 className={"text-4xl"}>{city.name}</h1>
       <div className={"mt-8"}>
-        <EventListWithTabs
-          id={"city-event-list"}
-          name={`${city.name} Event List`}
-          productsByRegion={productsByRegion}
-        />
+        <EventListWithTabs basePath={`/${city.slug}`} products={products} />
       </div>
     </>
   );
