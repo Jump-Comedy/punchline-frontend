@@ -1,8 +1,8 @@
-import { Product } from "../models/models";
+import { Product } from "@models/models";
 import Image from "next/image";
 import * as React from "react";
-import { consolidatedShowtimes } from "../utils/event-display-helpers";
-import { get } from "../utils/fetch";
+import { consolidatedShowtimes } from "@utils/event-display-helpers";
+import { amplifyGet } from "@utils/fetch";
 import Link from "next/link";
 
 type MiniEventListProps = {
@@ -43,5 +43,5 @@ export default async function MiniEventList({ slug }: MiniEventListProps) {
 }
 
 async function getData(slug: string): Promise<Product[]> {
-  return (await get(`/store/products/slug/${slug}`)).items;
+  return (await amplifyGet(`/store/slugs/${slug}/events`)).data;
 }
