@@ -95,7 +95,7 @@ const getNav = (): NavItem[] => [
     icon: FaBuysellads,
     current: false,
     roles: [ROLE_ADMIN],
-    privileges: [],
+    privileges: [Privileges.FULL],
   },
   {
     name: "Payments",
@@ -271,12 +271,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
   const posthog = usePostHog();
-  const flagEnabled = useFeatureFlagEnabled("ad_campaigns");
   const nav = getNav();
-  if (!flagEnabled) {
-    // remove ad campaigns
-    nav.splice(4, 1);
-  }
 
   useEffect(() => {
     if (!loggedIn) return;
