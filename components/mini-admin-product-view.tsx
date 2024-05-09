@@ -74,7 +74,7 @@ export default function MiniAdminProductView({
                 </Link>
               </div>
               <div className={"text-xs text-gray-500"}>
-                {getCondensedShowtimes(product)}
+                {consolidatedShowtimes(product, { hidePast: true })}
               </div>
               <div className={"flex gap-x-1"}>
                 <div className={"btn btn-xs"}>
