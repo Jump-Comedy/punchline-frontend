@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Puck, Render } from "@measured/puck";
+import { Puck, Render, usePuck } from "@measured/puck";
 import "@measured/puck/puck.css";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Heading } from "@utils/puck/components/heading";
@@ -10,6 +10,7 @@ import { Image } from "@utils/puck/components/image";
 import { VerticalSpace } from "@utils/puck/components/vertical-space";
 import _ from "lodash";
 import { RichText } from "@utils/puck/components/rich-text";
+import Link from "next/link";
 
 type HtmlBuilderProps = {
   onSave: (data: string, html: string) => void;
@@ -26,6 +27,27 @@ type HtmlBuilderProps = {
   };
   initial_data?: any;
 };
+
+function ActionButtons({ onSave }: { onSave: (data: any) => void }) {
+  const puck = usePuck();
+
+  return (
+    <div className={"flex gap-x-2"}>
+      <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
+        Back to Campaigns
+      </Link>
+      <button
+        onClick={() => {
+          onSave(puck.appState.data);
+        }}
+        type={"button"}
+        className={"btn btn-sm btn-primary"}
+      >
+        Save & Continue
+      </button>
+    </div>
+  );
+}
 export default function HtmlBuilder2({
   event_replacement_vars,
   initial_data,
@@ -60,8 +82,9 @@ export default function HtmlBuilder2({
       "VENUE_ADDRESS_TOKEN",
       event_replacement_vars.venue_address,
     );
-    console.log("daddd ", data);
     data = JSON.parse(data);
+  } else if (initial_data) {
+    data = JSON.parse(initial_data);
   }
 
   const config = {
@@ -92,7 +115,14 @@ export default function HtmlBuilder2({
 
   return (
     <div className={"mt-20 pt-20 bg-red-400"}>
-      <Puck headerTitle={title} config={config} data={data} onPublish={save} />
+      <Puck
+        overrides={{
+          headerActions: ({ children }) => <ActionButtons onSave={save} />,
+        }}
+        headerTitle={title}
+        config={config}
+        data={data}
+      />
     </div>
   );
 }
