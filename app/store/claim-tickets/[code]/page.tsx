@@ -1,34 +1,30 @@
 "use client";
-import { PageName } from "../../../../components/page-name";
+import { PageName } from "@components/page-name";
 import {
   useCreateCustomerMutation,
   useCreateDraftOrderMutation,
   useGetDraftOrderInviteVariantsQuery,
-} from "../../../../store/apiSlice";
-import { toShowtimeShort } from "../../../../utils/date";
-import { TextInput } from "../../../../components/forms/text-input";
+} from "@store/apiSlice";
+import { toShowtimeShort } from "@utils/date";
+import { TextInput } from "@components/forms/text-input";
 import { Form, Formik } from "formik";
-import CustomerPersonalInfoFields from "../../../../components/customer-personal-info-fields";
-import useCustomerInfoValues from "../../../../hooks/customer-info-values";
+import CustomerPersonalInfoFields from "@components/customer-personal-info-fields";
+import useCustomerInfoValues from "@hooks/customer-info-values";
 import { usePathname } from "next/navigation";
-import { validateCustomerCartFields } from "../../../../utils/cart";
-import {
-  addError,
-  addSuccess,
-  clearMessages,
-} from "../../../../store/messages-slice";
-import { CartCustomerValues } from "../../cart/page";
-import { scrollToTop } from "../../../../utils/scroll-to-top";
-import { useAppDispatch } from "../../../../store/store";
+import { validateCustomerCartFields } from "@utils/cart";
+import { addError, addSuccess, clearMessages } from "@store/messages-slice";
+import { CartCustomerValues } from "@app/store/cart/page";
+import { scrollToTop } from "@utils/scroll-to-top";
+import { useAppDispatch } from "@store/store";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { selectSite } from "../../../../store/site-slice";
-import SeatSelectorForCompTickets from "../../../../components/seat-selector-for-comp-tickets";
-import { VariantSeating } from "../../../../utils/seating";
-import { ReserveSeatValues } from "../../../../components/seat-selector";
+import { selectSite } from "@store/site-slice";
+import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
+import { VariantSeating } from "@utils/seating";
+import { ReserveSeatValues } from "@components/seat-selector";
 import { usePostHog } from "posthog-js/react";
-import { useCart } from "../../../../hooks/cart";
+import { useCart } from "@hooks/cart";
 
 export type CreateDraftOrderValues = {
   utmCampaign?: string;
@@ -149,6 +145,10 @@ export default function Page({ params }: any) {
   return (
     <>
       <PageName title={"Comp Tickets"} />
+      <p className={"mb-10"}>
+        You have been sent free tickets. To claim them, please enter the
+        information below.
+      </p>
       <Formik
         enableReinitialize={true}
         initialValues={{
