@@ -13,6 +13,7 @@ import { RichText } from "@utils/puck/components/rich-text";
 
 type HtmlBuilderProps = {
   onSave: (data: string, html: string) => void;
+  title?: string;
   event_replacement_vars?: {
     logo: string;
     thumbnail: string;
@@ -29,6 +30,7 @@ export default function HtmlBuilder2({
   event_replacement_vars,
   initial_data,
   onSave,
+  title,
 }: HtmlBuilderProps) {
   let data;
   // Describe the initial data
@@ -90,12 +92,7 @@ export default function HtmlBuilder2({
 
   return (
     <div className={"mt-20 pt-20 bg-red-400"}>
-      <Puck
-        headerTitle={"Email Builder"}
-        config={config}
-        data={data}
-        onPublish={save}
-      />
+      <Puck headerTitle={title} config={config} data={data} onPublish={save} />
     </div>
   );
 }
