@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
-import ReactQuill from "react-quill";
+"use client";
+import React, { useEffect, useMemo, useState } from "react";
+
 import "react-quill/dist/quill.snow.css";
 import { ComponentConfig } from "@measured/puck";
+import dynamic from "next/dynamic";
 
 export type RichTextProps = {
   html: string;
@@ -15,6 +17,10 @@ function MyQuill({
   onChange: (value: string) => void;
 }) {
   const [value, setValue] = useState(defaultValue);
+  const ReactQuill = useMemo(
+    () => dynamic(() => import("react-quill"), { ssr: false }),
+    [],
+  );
   useEffect(() => {
     onChange(value);
   }, [value]);
