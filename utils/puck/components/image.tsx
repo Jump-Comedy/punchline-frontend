@@ -6,7 +6,7 @@ import ImageUploaderModal from "@components/image-uploader-modal";
 export type ImageProps = {
   url: string;
   size: string;
-  align: "text-left" | "text-center" | "text-right";
+  align: "left" | "center" | "right";
 };
 
 export const Image: ComponentConfig<ImageProps> = {
@@ -38,6 +38,11 @@ export const Image: ComponentConfig<ImageProps> = {
       ],
     },
   },
+  defaultProps: {
+    align: "center",
+    size: "350px",
+    url: "",
+  },
 
   render: ({ url, size, align }: any) => {
     return (
@@ -51,9 +56,9 @@ export const Image: ComponentConfig<ImageProps> = {
             />
           </div>
         ) : (
-          <tr className={"p-2 w-full border bo-1"}>
-            <td>Select Image from Sidebar</td>
-          </tr>
+          <div className={"p-2 text-center w-full border b-1"}>
+            Select Image from Sidebar
+          </div>
         )}
       </>
     );

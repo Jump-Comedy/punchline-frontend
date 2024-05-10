@@ -35,8 +35,6 @@ export const RichText: ComponentConfig<RichTextProps> = {
     html: {
       type: "custom",
       render: ({ name, onChange, value }) => {
-        console.log("name ", name);
-        console.log("value ", value);
         return (
           <MyQuill
             defaultValue={value}
@@ -50,6 +48,16 @@ export const RichText: ComponentConfig<RichTextProps> = {
   },
 
   render: ({ html }: any) => {
-    return <div dangerouslySetInnerHTML={{ __html: html }}></div>;
+    return (
+      <>
+        {html && html.length > 0 && html !== "<p><br></p>" ? (
+          <div dangerouslySetInnerHTML={{ __html: html }}></div>
+        ) : (
+          <div className={"p-2 text-center w-full border b-1"}>
+            Start typing text in the sidebar.
+          </div>
+        )}
+      </>
+    );
   },
 };

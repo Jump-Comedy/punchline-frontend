@@ -35,7 +35,7 @@ export const Heading: ComponentConfig<HeadingProps> = {
     },
   },
   defaultProps: {
-    align: "left",
+    align: "center",
     text: "Heading",
     size: "32px",
     padding: "4px",
