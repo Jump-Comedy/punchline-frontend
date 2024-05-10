@@ -4,7 +4,7 @@ import { selectIsLoading } from "../store/site-slice";
 export default function Spinner() {
   const isLoading = useSelector(selectIsLoading);
   return (
-    <>
+    <div>
       {isLoading && (
         <dialog className="modal modal-open">
           <div className="modal-box bg-black opacity-75">
@@ -19,6 +19,6 @@ export default function Spinner() {
           </div>
         </dialog>
       )}
-    </>
+    </div>
   );
 }
