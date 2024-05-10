@@ -1,10 +1,15 @@
-/* eslint-disable @next/next/no-img-element */
 import React from "react";
 import { ComponentConfig } from "@measured/puck";
+import ColorPicker from "@components/forms/color-picker";
 
 export type ButtonGroupProps = {
   align?: "right" | "left" | "center";
-  buttons: { label: string; href: string }[];
+  buttons: {
+    label: string;
+    href: string;
+    backgroundColor: string;
+    textColor: string;
+  }[];
   padding: string;
   size: string;
 };
@@ -18,10 +23,46 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
       arrayFields: {
         label: { type: "text" },
         href: { type: "text" },
+        backgroundColor: {
+          type: "custom",
+          label: "Background Color",
+          render: ({ name, onChange, value }) => {
+            return (
+              <div>
+                <ColorPicker
+                  value={value}
+                  label={"Background Color"}
+                  onChange={(color: string) => {
+                    onChange(color);
+                  }}
+                />
+              </div>
+            );
+          },
+        },
+        textColor: {
+          type: "custom",
+          label: "Text Color",
+          render: ({ name, onChange, value }) => {
+            return (
+              <div>
+                <ColorPicker
+                  value={value}
+                  label={"Text Color"}
+                  onChange={(color: string) => {
+                    onChange(color);
+                  }}
+                />
+              </div>
+            );
+          },
+        },
       },
       defaultItemProps: {
         label: "Button",
         href: "#",
+        backgroundColor: "blue",
+        textColor: "white",
       },
     },
     align: {
@@ -36,7 +77,14 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
     size: { type: "text" },
   },
   defaultProps: {
-    buttons: [{ label: "Learn more", href: "#" }],
+    buttons: [
+      {
+        label: "Learn more",
+        href: "#",
+        backgroundColor: "blue",
+        textColor: "white",
+      },
+    ],
     padding: "4px",
     size: "16px",
   },
@@ -48,8 +96,8 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
             style={{
               fontSize: `${size}`,
               padding: "7px",
-              color: "white",
-              background: "blue",
+              color: `${button.textColor}`,
+              background: `${button.backgroundColor}`,
               borderRadius: "10px",
               marginRight: "5px",
             }}
