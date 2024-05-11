@@ -18,6 +18,7 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
   label: "Button Group",
   fields: {
     buttons: {
+      label: "Individual Button Config",
       type: "array",
       getItemSummary: (item) => item.label || "Button",
       arrayFields: {
@@ -66,6 +67,7 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
       },
     },
     align: {
+      label: "Alignment",
       type: "radio",
       options: [
         { label: "left", value: "left" },
@@ -73,8 +75,8 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
         { label: "right", value: "right" },
       ],
     },
-    padding: { type: "text" },
-    size: { type: "text" },
+    padding: { type: "text", label: "Padding" },
+    size: { type: "text", label: "Font Size" },
   },
   defaultProps: {
     buttons: [
@@ -85,8 +87,9 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
         textColor: "white",
       },
     ],
-    padding: "4px",
-    size: "16px",
+    padding: "10px",
+    size: "20px",
+    align: "center",
   },
   render: ({ align, buttons, padding, size }) => {
     return (
@@ -94,7 +97,7 @@ export const ButtonGroup: ComponentConfig<ButtonGroupProps> = {
         {buttons.map((button, i) => (
           <a
             style={{
-              fontSize: `${size}`,
+              fontSize: size,
               padding: "7px",
               color: `${button.textColor}`,
               background: `${button.backgroundColor}`,
