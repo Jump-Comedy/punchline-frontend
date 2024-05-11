@@ -7,6 +7,8 @@ import dynamic from "next/dynamic";
 
 export type RichTextProps = {
   html: string;
+  align: "left" | "right" | "center";
+  padding: string;
 };
 
 function MyQuill({
@@ -51,13 +53,29 @@ export const RichText: ComponentConfig<RichTextProps> = {
         );
       },
     },
+    align: {
+      type: "radio",
+      options: [
+        { label: "Left", value: "left" },
+        { label: "Center", value: "center" },
+        { label: "Right", value: "right" },
+      ],
+    },
+    padding: { type: "text", label: "Padding" },
+  },
+  defaultProps: {
+    align: "center",
+    html: "",
+    padding: "12px",
   },
 
-  render: ({ html }: any) => {
+  render: ({ html, align, padding }: any) => {
     return (
       <>
         {html && html.length > 0 && html !== "<p><br></p>" ? (
-          <div dangerouslySetInnerHTML={{ __html: html }}></div>
+          <div style={{ padding, textAlign: align }}>
+            <div dangerouslySetInnerHTML={{ __html: html }}></div>
+          </div>
         ) : (
           <div className={"p-2 text-center w-full border b-1"}>
             Start typing text in the sidebar.
