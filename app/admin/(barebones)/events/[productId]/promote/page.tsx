@@ -1,0 +1,97 @@
+"use client";
+import {
+  useCreateCampaignMutation,
+  useGetProductQuery,
+  useLazyGetCampaignQuery,
+  useUpdateCampaignEmailContentMutation,
+} from "@store/apiSlice";
+import { useSelector } from "react-redux";
+import { selectAccount } from "@store/account-slice";
+import useTemplates from "@hooks/templates";
+import React, { useEffect, useState } from "react";
+import { FilterStrategy, SendStrategy } from "@models/models";
+import { toast } from "react-toastify";
+import { toastOptions } from "@utils/toast-options";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
+import { getVenueAddress } from "@utils/venue";
+import { makeSlugUrl } from "@utils/slug";
+import { getCondensedShowtimes } from "@components/variant-info";
+import HtmlBuilder2 from "@components/html-builder2";
+
+export default function Page({ params }: any) {
+  const { data: product } = useGetProductQuery(params.productId);
+  const searchParams = useSearchParams() as ReadonlyURLSearchParams;
+  const campaignId = searchParams.get("campaignId");
+  const account = useSelector(selectAccount);
+  const { templates } = useTemplates("event-promo");
+  const [createCampaign] = useCreateCampaignMutation();
+  const [updateCampaignEmailContent] = useUpdateCampaignEmailContentMutation();
+  const [getCampaign] = useLazyGetCampaignQuery();
+  const [design, setDesign] = useState<string>();
+  const router = useRouter();
+
+  const next = async (design: string, html: string) => {
+    // @ts-ignore
+    try {
+      let campaign;
+      if (campaignId) {
+        campaign = await updateCampaignEmailContent({
+          id: campaignId,
+          body: html,
+          editorContent: JSON.stringify(design),
+        }).unwrap();
+      } else {
+        campaign = await createCampaign({
+          productId: product?.id,
+          accountId: account?.id,
+          name: product?.title,
+          editorContent: JSON.stringify(design),
+          body: html,
+          filterStrategy: FilterStrategy.SEND_TO_ALL,
+          sendStrategy: SendStrategy.SEND_NOW,
+          schedule: {
+            payloads: [],
+          },
+          subscriberFilters: [],
+        }).unwrap();
+      }
+      router.push(`/admin/events/${product?.id}/promote/${campaign.id}`);
+    } catch (e: any) {
+      toast.warning(e.data.error[0], toastOptions);
+    }
+  };
+
+  useEffect(() => {
+    if (templates) {
+      setDesign(templates[0].editorContent);
+    } else if (campaignId) {
+      getCampaign(campaignId).then((result) => {
+        setDesign(result.data?.editorContent);
+      });
+    }
+  }, [campaignId, getCampaign, templates]);
+
+  if (!product || !design) return <div>Loading...</div>;
+  return (
+    <div className={"mt-32"}>
+      <HtmlBuilder2
+        title={`Campaign for ${product.title}`}
+        onSave={next}
+        initial_data={design}
+        event_replacement_vars={{
+          logo: account?.logoImage
+            ? account.logoImage
+            : "https://www.jumpcomedy.com/_next/image?url=https%3A%2F%2Fi.imgur.com%2FaQbAt4c.png&w=1080&q=75",
+          thumbnail: product.thumbnail as string,
+          title: product.title,
+          description: product.description as string,
+          venue_name: product.venueArrangement.venue.name,
+          venue_address: getVenueAddress(product.venueArrangement.venue),
+          permalink: `${makeSlugUrl(`e/${product.handle}`)}`,
+          showtime: getCondensedShowtimes(product),
+        }}
+      />
+    </div>
+  );
+}
