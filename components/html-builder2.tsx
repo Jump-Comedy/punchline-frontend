@@ -11,6 +11,7 @@ import { VerticalSpace } from "@utils/puck/components/vertical-space";
 import _ from "lodash";
 import { RichText } from "@utils/puck/components/rich-text";
 import Link from "next/link";
+import { SingleButton } from "@utils/puck/components/single-button";
 
 type HtmlBuilderProps = {
   onSave: (data: string, html: string) => void;
@@ -105,7 +106,15 @@ export default function HtmlBuilder2({
   }
 
   const config = {
-    components: { Heading, ButtonGroup, Text, RichText, Image, VerticalSpace },
+    components: {
+      Heading,
+      Text,
+      RichText,
+      SingleButton,
+      ButtonGroup,
+      Image,
+      VerticalSpace,
+    },
     root: {
       render: ({ children }: any) => {
         return (
