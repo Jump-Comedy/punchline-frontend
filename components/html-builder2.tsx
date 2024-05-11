@@ -76,6 +76,7 @@ export default function HtmlBuilder2({
     data = initial_data;
     data = _.replace(initial_data, /CTA_TOKEN/g, "Get Tickets!");
     data = _.replace(data, "THUMBNAIL_TOKEN", event_replacement_vars.thumbnail);
+    data = _.replace(data, "SHOWTIME_TOKEN", event_replacement_vars.showtime);
     data = _.replace(data, "TITLE_TOKEN", event_replacement_vars.title);
     data = _.replace(
       data,
