@@ -14,6 +14,7 @@ import Link from "next/link";
 
 type HtmlBuilderProps = {
   onSave: (data: string, html: string) => void;
+  onTemplateSave?: (data: string, html: string) => void;
   title?: string;
   event_replacement_vars?: {
     logo: string;
@@ -28,7 +29,13 @@ type HtmlBuilderProps = {
   initial_data?: any;
 };
 
-function ActionButtons({ onSave }: { onSave: (data: any) => void }) {
+function ActionButtons({
+  onSave,
+  onTemplateSave,
+}: {
+  onSave: (data: any) => void;
+  onTemplateSave: (data: any) => void;
+}) {
   const puck = usePuck();
 
   return (
@@ -36,6 +43,14 @@ function ActionButtons({ onSave }: { onSave: (data: any) => void }) {
       <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
         Back to Campaigns
       </Link>
+      {onTemplateSave && (
+        <button
+          className={"btn btn-sm"}
+          onClick={() => onTemplateSave(puck.appState.data)}
+        >
+          Save as Template
+        </button>
+      )}
       <button
         onClick={() => {
           onSave(puck.appState.data);
@@ -53,6 +68,7 @@ export default function HtmlBuilder2({
   initial_data,
   onSave,
   title,
+  onTemplateSave,
 }: HtmlBuilderProps) {
   let data;
   // Describe the initial data
@@ -108,16 +124,29 @@ export default function HtmlBuilder2({
   };
 
   // Save the data to your database
-  const save = (data: any) => {
+  const internalSave = (data: any) => {
     const html = renderToStaticMarkup(<Render config={config} data={data} />);
     onSave(data, `<html><body>${html}</body></html>`);
+  };
+
+  // Save the data to your database
+  const internalTemplateSave = (data: any) => {
+    if (onTemplateSave) {
+      const html = renderToStaticMarkup(<Render config={config} data={data} />);
+      onTemplateSave(data, `<html><body>${html}</body></html>`);
+    }
   };
 
   return (
     <div className={"mt-20 pt-20 bg-red-400"}>
       <Puck
         overrides={{
-          headerActions: ({ children }) => <ActionButtons onSave={save} />,
+          headerActions: ({ children }) => (
+            <ActionButtons
+              onSave={internalSave}
+              onTemplateSave={internalTemplateSave}
+            />
+          ),
         }}
         headerTitle={title}
         config={config}
