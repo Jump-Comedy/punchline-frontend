@@ -3,15 +3,18 @@ import { UpcomingEvents } from "@components/puck/page-builder/components/upcomin
 import React from "react";
 import { SubscribeToMailingList } from "@components/puck/page-builder/components/subscribe-to-mailing-list";
 import { ComicProfile } from "@components/puck/page-builder/components/comic-profile";
+import { FlexColumns } from "@components/puck/page-builder/components/flexColumns";
 
 const config: Config = {
   components: {
     UpcomingEvents,
     SubscribeToMailingList,
     ComicProfile,
+    FlexColumns,
   },
 
   root: {
+    fields: {},
     render: ({ children }: any) => {
       return (
         <div
