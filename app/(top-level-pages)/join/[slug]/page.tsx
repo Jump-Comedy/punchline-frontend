@@ -7,7 +7,10 @@ export default async function Page({ params }: any) {
     <div>
       <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
         <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm flex flex-col gap-8">
-          <MailingListSignUp mailingList={list} />
+          <MailingListSignUp
+            mailingListId={list.id}
+            mailingListName={list.name}
+          />
         </div>
       </div>
     </div>

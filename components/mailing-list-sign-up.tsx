@@ -18,11 +18,13 @@ export type MailingListSubscriberValues = {
 };
 
 type MailingListSignUpProps = {
-  mailingList: { name: string; id: string };
+  mailingListId: string;
+  mailingListName?: string;
 };
 
 export default function MailingListSignUp({
-  mailingList,
+  mailingListId,
+  mailingListName,
 }: MailingListSignUpProps) {
   const [subscribe, subscribeStatus] = useAddSubscriberToMailingListMutation();
   const locationInfo = useLocationInfo();
@@ -30,7 +32,7 @@ export default function MailingListSignUp({
   return (
     <Formik
       enableReinitialize={true}
-      initialValues={{ name: "", email: "", id: mailingList.id, locationInfo }}
+      initialValues={{ name: "", email: "", id: mailingListId, locationInfo }}
       onSubmit={async (values: MailingListSubscriberValues) => {
         try {
           await subscribe(values).unwrap();
@@ -53,9 +55,11 @@ export default function MailingListSignUp({
         <Form className={"flex flex-col gap-y-4"}>
           <ToastContainer />
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-            <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
-              Join {mailingList.name}
-            </h2>
+            {mailingListName && (
+              <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
+                Join {mailingListName}
+              </h2>
+            )}
           </div>
 
           <TextInput label={"Name"} name={"name"} />
