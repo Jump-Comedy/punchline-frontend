@@ -11,7 +11,6 @@ export default function SelectMailingListId({
   const account = useSelector(selectAccount);
   const [getMailingListsByAccountId] = useLazyGetMailingListsByAccountIdQuery();
   useEffect(() => {
-    console.log("Here.....d");
     if (!account) return;
     getMailingListsByAccountId(account.id).then((r) => {
       if (r.data && r.data.length) {
