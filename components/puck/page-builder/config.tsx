@@ -2,11 +2,13 @@ import { Config } from "@measured/puck";
 import { UpcomingEvents } from "@components/puck/page-builder/components/upcoming-events";
 import React from "react";
 import { SubscribeToMailingList } from "@components/puck/page-builder/components/subscribe-to-mailing-list";
+import { ComicProfile } from "@components/puck/page-builder/components/comic-profile";
 
 const config: Config = {
   components: {
     UpcomingEvents,
     SubscribeToMailingList,
+    ComicProfile,
   },
 
   root: {

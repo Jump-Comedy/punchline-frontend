@@ -8,11 +8,15 @@ import {
   AnalyticsElement,
   AnalyticsElementType,
   Brand,
+  City,
   MailingList,
   Page,
+  Participant,
   Product,
+  ProductCategory,
   ReferenceData,
   SeatPrice,
+  Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 
@@ -465,6 +469,15 @@ export const adsSlice = createApi({
         `/store/events/filter?account_id=${payload.account_id}&type=${payload.type}`,
       transformResponse: (response: { data: Product[] }) => response.data,
     }),
+    getSlugEntityBySlug: builder.query<
+      Participant | ProductCategory | Venue | City,
+      string
+    >({
+      query: (slug) => `/store/slugs/${slug}`,
+      transformResponse: (response: {
+        data: Participant | ProductCategory | Venue | City;
+      }) => response.data,
+    }),
     getMailingListsByAccountId: builder.query<MailingList[], string>({
       query: (account_id) => `/api/accounts/${account_id}/mailing-lists`,
       transformResponse: (response: { data: MailingList[] }) => response.data,
@@ -484,6 +497,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetSlugEntityBySlugQuery,
   useLazyGetMailingListsByAccountIdQuery,
   useGetPageBySlugQuery,
   useUpdatePageEditorContentMutation,
