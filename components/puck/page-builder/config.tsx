@@ -3,7 +3,8 @@ import { UpcomingEvents } from "@components/puck/page-builder/components/upcomin
 import React from "react";
 import { SubscribeToMailingList } from "@components/puck/page-builder/components/subscribe-to-mailing-list";
 import { ComicProfile } from "@components/puck/page-builder/components/comic-profile";
-import { FlexColumns } from "@components/puck/page-builder/components/flexColumns";
+import { FlexColumns } from "@components/puck/page-builder/components/flex-columns";
+import { RichText } from "@utils/puck/components/rich-text";
 
 const config: Config = {
   components: {
@@ -11,6 +12,7 @@ const config: Config = {
     SubscribeToMailingList,
     ComicProfile,
     FlexColumns,
+    RichText,
   },
 
   root: {

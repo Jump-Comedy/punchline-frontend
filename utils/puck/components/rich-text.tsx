@@ -39,6 +39,7 @@ function MyQuill({
   );
 }
 export const RichText: ComponentConfig<RichTextProps> = {
+  label: "Rich Text",
   fields: {
     html: {
       type: "custom",

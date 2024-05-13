@@ -9,6 +9,7 @@ export type ComicProfileProps = {
 };
 
 export const ComicProfile: ComponentConfig<ComicProfileProps> = {
+  label: "Comic Profile",
   fields: {
     slug: {
       type: "custom",

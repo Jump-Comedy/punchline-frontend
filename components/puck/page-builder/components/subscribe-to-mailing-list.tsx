@@ -10,6 +10,7 @@ export type SubscribeToMailingListProps = {
 
 export const SubscribeToMailingList: ComponentConfig<SubscribeToMailingListProps> =
   {
+    label: "Subscribe to Mailing List",
     fields: {
       mailing_list_id: {
         type: "custom",

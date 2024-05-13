@@ -10,6 +10,7 @@ export type EventProps = {
 };
 
 export const UpcomingEvents: ComponentConfig<EventProps> = {
+  label: "Upcoming Events",
   fields: {
     event_count: {
       label: "# of Events",
