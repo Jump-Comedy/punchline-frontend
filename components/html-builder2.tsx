@@ -41,6 +41,15 @@ function ActionButtons({
 
   return (
     <div className={"flex gap-x-2"}>
+      <button
+        onClick={() => {
+          onSave(puck.appState.data);
+        }}
+        type={"button"}
+        className={"btn btn-sm btn-primary"}
+      >
+        Save & Continue
+      </button>
       <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
         Back to Campaigns
       </Link>
@@ -52,15 +61,6 @@ function ActionButtons({
           Save as Template
         </button>
       )}
-      <button
-        onClick={() => {
-          onSave(puck.appState.data);
-        }}
-        type={"button"}
-        className={"btn btn-sm btn-primary"}
-      >
-        Save & Continue
-      </button>
     </div>
   );
 }
