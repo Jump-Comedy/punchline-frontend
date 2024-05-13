@@ -9,7 +9,10 @@ export default function Page({ params }: any) {
   if (!page) return <div>Loading...</div>;
   return (
     <div>
-      <Render config={config} data={page.editor_content as any} />
+      <Render
+        config={config}
+        data={structuredClone(page).editor_content as any}
+      />
     </div>
   );
 }
