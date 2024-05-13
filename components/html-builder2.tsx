@@ -148,7 +148,7 @@ export default function HtmlBuilder2({
   };
 
   return (
-    <div className={"mt-20 pt-20 bg-red-400"}>
+    <div className={"mt-20 pt-20"}>
       <Puck
         overrides={{
           headerActions: ({ children }) => (

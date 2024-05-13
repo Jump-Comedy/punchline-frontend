@@ -933,3 +933,16 @@ export type FeaturedProductReview = {
   product: Product;
   review: Review;
 };
+
+export type Page = {
+  id: number;
+  name: string;
+  slug: string;
+  editor_content: string;
+};
+export type Brand = {
+  id: number;
+  name: string;
+  slug: string;
+  pages: Page[];
+};

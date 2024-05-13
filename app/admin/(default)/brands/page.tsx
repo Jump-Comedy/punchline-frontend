@@ -1,0 +1,102 @@
+"use client";
+import useBrands from "@hooks/brands";
+import { PageNameNew } from "@components/page-name-new";
+import React, { useState } from "react";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import EmptyListState from "@components/empty-list-state";
+import { Form, Formik } from "formik";
+import { TextInput } from "@components/forms/text-input";
+import { useCreateBrandMutation } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import { selectAccount } from "@store/account-slice";
+import { useSelector } from "react-redux";
+import Link from "next/link";
+
+export default function Page() {
+  const { brands, refetch: refetchBrands } = useBrands();
+  const account = useSelector(selectAccount);
+  const [createBrand] = useCreateBrandMutation();
+  const [showAddModal, setShowAddModal] = useState(false);
+
+  const handleCreateBrand = useErrorHandler(
+    async (values: any) => {
+      if (!account) return;
+      await createBrand({ ...values, account_id: account.id }).unwrap();
+      setShowAddModal(false);
+      refetchBrands();
+    },
+    { successMessage: "Brand created" },
+  );
+  if (!brands) return <div>Loading...</div>;
+  return (
+    <>
+      <PageNameNew title={"Brands"}>
+        <button
+          onClick={() => setShowAddModal(true)}
+          className={"btn btn-sm md:btn-md btn-primary"}
+        >
+          Create Brand
+        </button>
+      </PageNameNew>
+
+      {brands.length > 0 ? (
+        <TableWrapper>
+          <thead className="bg-gray-50">
+            <TableColumn heading={true}>Name</TableColumn>
+            <TableColumn heading={true}>URL</TableColumn>
+            <TableColumn heading={true}>Pages</TableColumn>
+          </thead>
+          <tbody className="divide-y divide-gray-200 bg-white">
+            {brands.map((b) => (
+              <tr key={b.id}>
+                <TableColumn>{b.name}</TableColumn>
+                <TableColumn>{b.slug}</TableColumn>
+                <TableColumn>
+                  <Link className={"link"} href={`/admin/brands/${b.id}/pages`}>
+                    Manage Pages
+                  </Link>
+                </TableColumn>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrapper>
+      ) : (
+        <EmptyListState list={brands} message={"No brands exist"} />
+      )}
+
+      {showAddModal && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <h3 className="font-bold text-lg">Create Brand</h3>
+            <p className="py-4">Enter a name and a URL to create a brand.</p>
+
+            <Formik onSubmit={handleCreateBrand} initialValues={{}}>
+              <Form className={"flex flex-col gap-y-4"}>
+                <TextInput name={"name"} label={"Brand Name"} />
+
+                <div className={"flex join items-center"}>
+                  <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
+                    https://jumpcomedy.com/b/
+                  </div>
+                  <TextInput additionalClassNames={"join-item"} name={"slug"} />
+                </div>
+
+                <div className="modal-action">
+                  {/* if there is a button in form, it will close the modal */}
+                  <button
+                    className="btn"
+                    onClick={() => setShowAddModal(false)}
+                  >
+                    Close
+                  </button>
+                  <button className={"btn btn-primary"}>Create</button>
+                </div>
+              </Form>
+            </Formik>
+          </div>
+        </dialog>
+      )}
+    </>
+  );
+}

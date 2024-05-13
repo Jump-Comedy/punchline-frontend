@@ -146,6 +146,14 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
+    name: "Brands & Pages",
+    href: "/admin/brands",
+    icon: FaTh,
+    current: false,
+    roles: [ROLE_ADMIN],
+    privileges: [],
+  },
+  {
     name: "Gift Cards",
     href: "/admin/gift-cards",
     icon: FaGift,

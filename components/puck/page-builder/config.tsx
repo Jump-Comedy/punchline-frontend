@@ -1,0 +1,28 @@
+import { Config } from "@measured/puck";
+import { UpcomingEvents } from "@components/puck/page-builder/components/upcoming-events";
+import React from "react";
+import { SubscribeToMailingList } from "@components/puck/page-builder/components/subscribe-to-mailing-list";
+
+const config: Config = {
+  components: {
+    UpcomingEvents,
+    SubscribeToMailingList,
+  },
+
+  root: {
+    render: ({ children }: any) => {
+      return (
+        <div
+          style={{
+            padding: "10px",
+            margin: "auto",
+          }}
+        >
+          {children}
+        </div>
+      );
+    },
+  },
+};
+
+export default config;

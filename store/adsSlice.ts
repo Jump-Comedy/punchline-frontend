@@ -7,6 +7,10 @@ import {
   AdPlatformCampaign,
   AnalyticsElement,
   AnalyticsElementType,
+  Brand,
+  MailingList,
+  Page,
+  Product,
   ReferenceData,
   SeatPrice,
 } from "../models/models";
@@ -404,11 +408,14 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
-    postFeaturedReview: builder.mutation<any, {review_id: string, product_ids: string[]}>({
+    postFeaturedReview: builder.mutation<
+      any,
+      { review_id: string; product_ids: string[] }
+    >({
       query: (payload) => ({
         url: `/api/reviews/${payload.review_id}/feature`,
         method: "POST",
-        body: {product_ids: payload.product_ids},
+        body: { product_ids: payload.product_ids },
       }),
     }),
     getSeatPrices: builder.query<any[], string>({
@@ -425,12 +432,67 @@ export const adsSlice = createApi({
         data: { from_amount: number; to_amount: number };
       }) => response.data,
     }),
+    getBrands: builder.query<Brand[], string>({
+      query: (account_id) => `/api/accounts/${account_id}/brands`,
+      transformResponse: (response: { data: Brand[] }) => response.data,
+    }),
+    getBrand: builder.query<Brand, { account_id: string; brand_id: number }>({
+      query: (payload) =>
+        `/api/brands/${payload.brand_id}?account_id=${payload.account_id}`,
+      transformResponse: (response: { data: Brand }) => response.data,
+    }),
+    getPage: builder.query<Page, { account_id: string; page_id: number }>({
+      query: (payload) =>
+        `/api/pages/${payload.page_id}?account_id=${payload.account_id}`,
+      transformResponse: (response: { data: Page }) => response.data,
+    }),
+    getPageBySlug: builder.query<Page, string>({
+      query: (slug) => `/store/pages/slug/${slug}`,
+      transformResponse: (response: { data: Page }) => response.data,
+    }),
+    createBrand: builder.mutation<
+      Brand,
+      { name: string; slug: string; account_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/brands?account_id=${payload.account_id}`,
+        method: "POST",
+        body: { ...payload, account_id: undefined },
+      }),
+    }),
+    findEvents: builder.query<Product[], { account_id: string; type: string }>({
+      query: (payload) =>
+        `/store/events/filter?account_id=${payload.account_id}&type=${payload.type}`,
+      transformResponse: (response: { data: Product[] }) => response.data,
+    }),
+    getMailingListsByAccountId: builder.query<MailingList[], string>({
+      query: (account_id) => `/api/accounts/${account_id}/mailing-lists`,
+      transformResponse: (response: { data: MailingList[] }) => response.data,
+    }),
+    updatePageEditorContent: builder.mutation<
+      Brand,
+      { page_id: number; editor_content: string }
+    >({
+      query: (payload) => ({
+        url: `/api/pages/${payload.page_id}/editor-content`,
+        method: "POST",
+        body: { ...payload, page_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-    usePostFeaturedReviewMutation,
+  useLazyGetMailingListsByAccountIdQuery,
+  useGetPageBySlugQuery,
+  useUpdatePageEditorContentMutation,
+  useLazyFindEventsQuery,
+  useLazyGetPageQuery,
+  useLazyGetBrandQuery,
+  useCreateBrandMutation,
+  useLazyGetBrandsQuery,
+  usePostFeaturedReviewMutation,
   useLazyGetMetaBusinessesQuery,
   useLazyGetPriceBasedVariantPriceRangeQuery,
   useLazyGetSeatPricesQuery,
