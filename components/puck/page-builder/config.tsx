@@ -6,6 +6,7 @@ import { ComicProfile } from "@components/puck/page-builder/components/comic-pro
 import { FlexColumns } from "@components/puck/page-builder/components/flex-columns";
 import { RichText } from "@utils/puck/components/rich-text";
 import { NotifyVenue } from "@components/puck/page-builder/components/notify-venue";
+import { BrandLogo } from "@components/puck/page-builder/components/brand-logo";
 
 const config: Config = {
   components: {
@@ -15,6 +16,7 @@ const config: Config = {
     FlexColumns,
     RichText,
     NotifyVenue,
+    BrandLogo,
   },
 
   root: {
