@@ -110,6 +110,7 @@ export default function Page({ params }: any) {
     ticketId: string,
     options?: { from_scanner?: boolean; check_in_order?: boolean },
   ) => {
+    console.log("options are ", options);
     try {
       let scannedDeviceId = localStorage.getItem("deviceId");
       if (!scannedDeviceId) {
@@ -149,9 +150,10 @@ export default function Page({ params }: any) {
                     ticket_id: ticketId,
                     scanned_device_id: scannedDeviceId as string,
                   }).unwrap();
-                  toast.success("Order checked in", {
+                  await updateTickets();
+                  toast.success("Full Order Checked In", {
                     ...toastOptions,
-                    delay: 1000,
+                    autoClose: 1000,
                   });
                 }}
               >
@@ -161,7 +163,7 @@ export default function Page({ params }: any) {
           </div>,
           {
             position: "top-center",
-            autoClose: 200,
+            autoClose: 2000,
             hideProgressBar: true,
             progress: undefined,
           },
@@ -181,24 +183,28 @@ export default function Page({ params }: any) {
           </div>,
           {
             position: "top-center",
-            autoClose: 200,
+            autoClose: 2000,
             hideProgressBar: true,
             progress: undefined,
           },
         );
       }
-      if (variant) {
-        setTickets(
-          (await getTickets({ variantId: variant?.id as string }))
-            .data as Ticket[],
-        );
-      } else {
-        setTickets(
-          (await getTickets({ productId: params.productId })).data as Ticket[],
-        );
-      }
+      await updateTickets();
     } catch (e: any) {
       toast.error("Ticket not checked in!!! " + e.toString(), toastOptions);
+    }
+  };
+
+  const updateTickets = async () => {
+    if (variant) {
+      setTickets(
+        (await getTickets({ variantId: variant?.id as string }))
+          .data as Ticket[],
+      );
+    } else {
+      setTickets(
+        (await getTickets({ productId: params.productId })).data as Ticket[],
+      );
     }
   };
 
