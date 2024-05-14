@@ -361,7 +361,12 @@ export function EventFormFields({
                 )}
                 <div className={"form-control"}>
                   <div className={"label"}>
-                    <span className={"label-text"}>Venue</span>
+                    <span className={"label-text"}>
+                      Venue{" "}
+                      {!initialValues.venue?.name && (
+                        <span>(start typing a name)</span>
+                      )}
+                    </span>
                   </div>
                   <Places
                     name={"providerPlaceId"}
