@@ -5,6 +5,7 @@ import { SubscribeToMailingList } from "@components/puck/page-builder/components
 import { ComicProfile } from "@components/puck/page-builder/components/comic-profile";
 import { FlexColumns } from "@components/puck/page-builder/components/flex-columns";
 import { RichText } from "@utils/puck/components/rich-text";
+import { NotifyVenue } from "@components/puck/page-builder/components/notify-venue";
 
 const config: Config = {
   components: {
@@ -13,6 +14,7 @@ const config: Config = {
     ComicProfile,
     FlexColumns,
     RichText,
+    NotifyVenue,
   },
 
   root: {
