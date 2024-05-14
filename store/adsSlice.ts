@@ -41,12 +41,6 @@ export const adsSlice = createApi({
       query: () => `/api/references/meta/countries`,
       transformResponse: (response: { data: ReferenceData[] }) => response.data,
     }),
-    getMetaBusinesses: builder.query<{ id: string; name: string }[], string>({
-      query: (access_token) =>
-        `/api/meta/businesses?access_token=${access_token}`,
-      transformResponse: (response: { data: { id: string; name: string }[] }) =>
-        response.data,
-    }),
     getMetaCampaign: builder.query<any, string>({
       query: (ad_platform_campaign_id) =>
         `/api/meta/campaigns/${ad_platform_campaign_id}`,
@@ -507,7 +501,6 @@ export const {
   useCreateBrandMutation,
   useLazyGetBrandsQuery,
   usePostFeaturedReviewMutation,
-  useLazyGetMetaBusinessesQuery,
   useLazyGetPriceBasedVariantPriceRangeQuery,
   useLazyGetSeatPricesQuery,
   useCreateSpoofUserMutation,
