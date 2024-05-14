@@ -489,11 +489,24 @@ export const adsSlice = createApi({
         body: { ...payload, page_id: undefined },
       }),
     }),
+    checkInOrder: builder.mutation<
+      { status: string },
+      { ticket_id: string; scanned_device_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/tickets/${payload.ticket_id}/check-in-order`,
+        method: "POST",
+        body: { ...payload, ticket_id: undefined },
+        transformResponse: (response: { data: { status: string } }) =>
+          response.data,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCheckInOrderMutation,
   useGetSlugEntityBySlugQuery,
   useLazyGetMailingListsByAccountIdQuery,
   useGetPageBySlugsQuery,

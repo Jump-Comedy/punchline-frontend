@@ -5,26 +5,27 @@ import {
   useLazyGetProductVariantQuery,
   useLazyGetTicketsQuery,
   useUndoCheckInTicketMutation,
-} from "../../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Product, Ticket, TicketStatus } from "../../../../../../models/models";
+import { Product, Ticket, TicketStatus } from "@models/models";
 import { toast, ToastContainer } from "react-toastify";
 import { ProductVariant } from "@medusajs/medusa";
 import Link from "next/link";
-import { isProduct } from "../../../../../../guards/isProduct";
-import { toastOptions } from "../../../../../../utils/toast-options";
+import { isProduct } from "@guards/isProduct";
+import { toastOptions } from "@utils/toast-options";
 import {
   getVariantShowtimeOnly,
   getVariantsShowtimeOnly,
   isUtcShowtimeInFuture,
-} from "../../../../../../components/variant-info";
+} from "@components/variant-info";
 import { FaCheck, FaExclamation, FaQrcode } from "react-icons/fa";
-import { PageName } from "../../../../../../components/page-name";
+import { PageName } from "@components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from "uuid";
-import getCustomerName from "../../../../../../utils/get-customer-name";
+import getCustomerName from "@utils/get-customer-name";
 import _ from "lodash";
+import { useCheckInOrderMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   let qrScanner: QrScanner;
@@ -40,6 +41,7 @@ export default function Page({ params }: any) {
   const [ticketsScannedFromDevice, setTicketsScannedFromDevice] = useState(0);
 
   const [checkIn] = useCheckInTicketMutation();
+  const [checkInOrder] = useCheckInOrderMutation();
   const [undoCheckIn] = useUndoCheckInTicketMutation();
   const [getProduct] = useLazyGetProductQuery();
   const [product, setProduct] = useState<Product>();
@@ -106,7 +108,7 @@ export default function Page({ params }: any) {
 
   const checkInByTicketId = async (
     ticketId: string,
-    fromScanner: boolean = false,
+    options?: { from_scanner?: boolean; check_in_order?: boolean },
   ) => {
     try {
       let scannedDeviceId = localStorage.getItem("deviceId");
@@ -114,21 +116,48 @@ export default function Page({ params }: any) {
         scannedDeviceId = uuidv4();
         localStorage.setItem("deviceId", scannedDeviceId);
       }
-      const ticketAndStatus = await checkIn({
-        ticketId,
-        scannedDeviceId,
-      }).unwrap();
+      let ticketAndStatus: { status: string };
+      if (!options?.check_in_order) {
+        ticketAndStatus = await checkIn({
+          ticketId,
+          scannedDeviceId,
+        }).unwrap();
+      } else {
+        ticketAndStatus = await checkInOrder({
+          ticket_id: ticketId,
+          scanned_device_id: scannedDeviceId,
+        }).unwrap();
+      }
       if (
-        fromScanner &&
+        options?.from_scanner &&
         ticketAndStatus.status === TicketStatus.CHECKED.toString()
       ) {
         toast(
           <div
             className={
-              "flex place-content-center h-screen w-screen items-center bg-green-600 text-center"
+              "flex flex-col place-content-center h-screen w-screen items-center bg-green-600 text-center"
             }
           >
-            <FaCheck className={"text-9xl text-white"} />
+            <div>
+              <FaCheck className={"text-9xl text-white"} />
+            </div>
+            {!options?.check_in_order && (
+              <button
+                className={"btn btn-primary"}
+                onClick={async () => {
+                  await checkInOrder({
+                    ticket_id: ticketId,
+                    scanned_device_id: scannedDeviceId as string,
+                  }).unwrap();
+                  toast.success("Order checked in", {
+                    ...toastOptions,
+                    delay: 1000,
+                  });
+                }}
+              >
+                Check In Whole Order
+              </button>
+            )}
           </div>,
           {
             position: "top-center",
@@ -138,7 +167,8 @@ export default function Page({ params }: any) {
           },
         );
       } else if (
-        (fromScanner && ticketAndStatus.status === "already-checked") ||
+        (options?.from_scanner &&
+          ticketAndStatus.status === "already-checked") ||
         ticketAndStatus.status === "refunded"
       ) {
         toast(
@@ -195,7 +225,7 @@ export default function Page({ params }: any) {
     qrScanner = new QrScanner(
       scannerRef.current as any,
       async (result: any) => {
-        throttledCheckInByTicketId(result.data, true);
+        throttledCheckInByTicketId(result.data, { from_scanner: true });
       },
       {
         onDecodeError: (result: any) => {
@@ -322,16 +352,26 @@ export default function Page({ params }: any) {
                   </div>
                   <div className={"text-right"}>
                     {t.status !== TicketStatus.CHECKED.toString() ? (
-                      <button
-                        className="w-32 inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
-                        onClick={(e) => checkInByTicketId(t.id)}
-                      >
-                        Check In
-                      </button>
+                      <div className={"flex flex-col gap-y-2 items-end"}>
+                        <button
+                          className="w-28 btn btn-xs btn-primary"
+                          onClick={(e) => checkInByTicketId(t.id)}
+                        >
+                          Check In
+                        </button>
+                        <button
+                          className="w-28 btn btn-xs"
+                          onClick={(e) =>
+                            checkInByTicketId(t.id, { check_in_order: true })
+                          }
+                        >
+                          Check In Order
+                        </button>
+                      </div>
                     ) : (
                       <button
                         onClick={(e) => undoCheckInByTicketId(t.id)}
-                        className="w-32 inline-flex items-center justify-center rounded-md border border-transparent bg-green-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
+                        className="w-28 btn btn-xs bg-green-600 text-white"
                       >
                         Checked In
                       </button>
