@@ -16,10 +16,12 @@ export default function Profile({
 }) {
   return (
     <div className={"flex mx-auto max-w-xl flex-col gap-y-4 items-center py-4"}>
-      <ParticipantAvatarAndHighlights
-        participantContentBlocks={participantContentBlocks}
-        participant={participant}
-      />
+      <div className={"bg-gray-200"}>
+        <ParticipantAvatarAndHighlights
+          participantContentBlocks={participantContentBlocks}
+          participant={participant}
+        />
+      </div>
       <Tip participant={participant} />
       <LinkList
         participantContentBlocks={participantContentBlocks}

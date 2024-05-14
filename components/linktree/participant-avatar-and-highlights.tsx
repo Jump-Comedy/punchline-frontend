@@ -12,7 +12,7 @@ export default function ParticipantAvatarAndHighlights({
   participantContentBlocks: ParticipantContentBlock[];
 }) {
   return (
-    <div className={"flex gap-x-4 bg-gray-200 w-full p-4"}>
+    <div className={"flex gap-x-4 w-full p-4"}>
       <div className={"flex gap-6 items-center  place-content-center w-full"}>
         <div>
           <Avatar participant={participant} />
