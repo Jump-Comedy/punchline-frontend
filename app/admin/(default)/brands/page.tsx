@@ -12,12 +12,18 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import Link from "next/link";
+import SmallThumbnail from "@components/small-thumbnail";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 
 export default function Page() {
   const { brands, refetch: refetchBrands } = useBrands();
   const account = useSelector(selectAccount);
   const [createBrand] = useCreateBrandMutation();
   const [showAddModal, setShowAddModal] = useState(false);
+
+  const onImageValidationFailed = useErrorHandler(async (e: Error) => {
+    throw e;
+  });
 
   const handleCreateBrand = useErrorHandler(
     async (values: any) => {
@@ -43,6 +49,7 @@ export default function Page() {
       {brands.length > 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
+            <th></th>
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>URL</TableColumn>
             <TableColumn heading={true}>Pages</TableColumn>
@@ -50,6 +57,9 @@ export default function Page() {
           <tbody className="divide-y divide-gray-200 bg-white">
             {brands.map((b) => (
               <tr key={b.id}>
+                <TableColumn>
+                  <SmallThumbnail title={b.name} url={b.thumbnail as string} />
+                </TableColumn>
                 <TableColumn>{b.name}</TableColumn>
                 <TableColumn>{b.slug}</TableColumn>
                 <TableColumn>
@@ -69,30 +79,46 @@ export default function Page() {
         <dialog className="modal modal-open">
           <div className="modal-box">
             <h3 className="font-bold text-lg">Create Brand</h3>
-            <p className="py-4">Enter a name and a URL to create a brand.</p>
+            <p className="py-4">
+              Provide a name, logo, and URL to create a brand.
+            </p>
 
             <Formik onSubmit={handleCreateBrand} initialValues={{}}>
-              <Form className={"flex flex-col gap-y-4"}>
-                <TextInput name={"name"} label={"Brand Name"} />
-
-                <div className={"flex join items-center"}>
-                  <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
-                    https://jumpcomedy.com/b/
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
+                  <TextInput name={"name"} label={"Brand Name"} />
+                  <div>
+                    <span className={"label-text"}>Brand Logo</span>
+                    <SingleImageUploadAndDisplay
+                      onValidationFailed={onImageValidationFailed}
+                      validateSquare={true}
+                      formProps={props}
+                    />
                   </div>
-                  <TextInput additionalClassNames={"join-item"} name={"slug"} />
-                </div>
+                  <div className={"flex join items-center"}>
+                    <div
+                      className={"join-item bg-gray-200 p-3 text-sm rounded"}
+                    >
+                      https://jumpcomedy.com/b/
+                    </div>
+                    <TextInput
+                      additionalClassNames={"join-item"}
+                      name={"slug"}
+                    />
+                  </div>
 
-                <div className="modal-action">
-                  {/* if there is a button in form, it will close the modal */}
-                  <button
-                    className="btn"
-                    onClick={() => setShowAddModal(false)}
-                  >
-                    Close
-                  </button>
-                  <button className={"btn btn-primary"}>Create</button>
-                </div>
-              </Form>
+                  <div className="modal-action">
+                    {/* if there is a button in form, it will close the modal */}
+                    <button
+                      className="btn"
+                      onClick={() => setShowAddModal(false)}
+                    >
+                      Close
+                    </button>
+                    <button className={"btn btn-primary"}>Create</button>
+                  </div>
+                </Form>
+              )}
             </Formik>
           </div>
         </dialog>
