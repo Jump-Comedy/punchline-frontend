@@ -3,9 +3,15 @@ import React from "react";
 import { ComponentConfig } from "@measured/puck";
 import ComicProfileDisplay from "@components/puck/page-builder/data-components/comic-profile-display";
 import SelectParticipantSlug from "@components/puck/page-builder/components/select-participant-slug";
+import {
+  SpacingProps,
+  spacingStyleProps,
+} from "@components/puck/page-builder/formatting/spacing";
+import SelectSpacing from "@components/puck/page-builder/components/select-spacing";
 
 export type ComicProfileProps = {
   slug: string;
+  spacing: SpacingProps;
 };
 
 export const ComicProfile: ComponentConfig<ComicProfileProps> = {
@@ -17,9 +23,15 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
         return <SelectParticipantSlug onSelectSlug={onChange} />;
       },
     },
+    spacing: {
+      type: "custom",
+      render: ({ onChange, field, value }) => {
+        return <SelectSpacing values={value} onChange={onChange} />;
+      },
+    },
   },
 
-  render: ({ slug }: ComicProfileProps) => {
+  render: ({ slug, spacing }: ComicProfileProps) => {
     if (!slug)
       return (
         <div className={"p-2 text-center w-full border b-1"}>
@@ -27,7 +39,7 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
         </div>
       );
     return (
-      <div>
+      <div style={{ ...spacingStyleProps(spacing) }}>
         <ComicProfileDisplay slug={slug} />
       </div>
     );
