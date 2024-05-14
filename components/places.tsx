@@ -28,6 +28,7 @@ export default function Places({
   return (
     <div>
       <GooglePlacesAutocomplete
+        minLengthAutocomplete={3}
         selectProps={{
           name,
           value,
