@@ -39,7 +39,7 @@ export default function VenueSlugEntity({
           </div>
         </div>
         <div className={"flex"}>
-          <FollowVenueButton venue={venue} />
+          <FollowVenueButton venueId={venue.id} />
         </div>
       </div>
       <div className={"mt-8"}>

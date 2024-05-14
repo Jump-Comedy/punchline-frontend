@@ -1,19 +1,17 @@
 "use client";
-import { useStoreUser } from "../hooks/store-user";
+import { useStoreUser } from "@hooks/store-user";
 import {
   useFollowVenueMutation,
   useUnfollowVenueMutation,
-} from "../store/apiSlice";
-import { useAppDispatch } from "../store/store";
-import { setCustomer } from "../store/user-slice";
-import { addError } from "../store/messages-slice";
+} from "@store/apiSlice";
+import { useAppDispatch } from "@store/store";
+import { setCustomer } from "@store/user-slice";
 import Link from "next/link";
 import * as React from "react";
-import { Customer, Venue } from "../models/models";
+import { Customer } from "@models/models";
+import { usePathname } from "next/navigation";
+import { useErrorHandler } from "@hooks/error-handler";
 
-type FollowVenueButtonProps = {
-  venue: Venue;
-};
 const isFollowingVenue = (customer: Customer, venueId: string) => {
   if (!customer) return false;
   return (
@@ -21,50 +19,43 @@ const isFollowingVenue = (customer: Customer, venueId: string) => {
   );
 };
 
-export function FollowVenueButton({ venue }: FollowVenueButtonProps) {
+export function FollowVenueButton({ venueId }: { venueId: string }) {
   const { customer } = useStoreUser();
+  const pathname = usePathname();
 
   const [followVenue] = useFollowVenueMutation();
   const [unfollowVenue] = useUnfollowVenueMutation();
   const dispatch = useAppDispatch();
 
-  const follow = async (venueId: string) => {
-    try {
-      const customer = await followVenue(venueId).unwrap();
-      await dispatch(setCustomer(customer));
-    } catch (e: any) {
-      dispatch(addError(e.data.error));
-    }
-  };
+  const follow = useErrorHandler(async (venueId: string) => {
+    const customer = await followVenue(venueId).unwrap();
+    dispatch(setCustomer(customer));
+  });
 
-  const unfollow = async (venueId: string) => {
-    try {
-      const customer = await unfollowVenue(venueId).unwrap();
-      await dispatch(setCustomer(customer));
-    } catch (e: any) {
-      dispatch(addError(e.data.error));
-    }
-  };
+  const unfollow = useErrorHandler(async (venueId: string) => {
+    const customer = await unfollowVenue(venueId).unwrap();
+    dispatch(setCustomer(customer));
+  });
 
   return (
     <div>
-      {customer && isFollowingVenue(customer, venue.id) ? (
+      {customer && isFollowingVenue(customer, venueId) ? (
         <button
           className={"btn btn-accent btn-md"}
-          onClick={(e) => unfollow(venue.id)}
+          onClick={(e) => unfollow(venueId)}
         >
-          Following {venue.name}
+          Following
         </button>
       ) : customer ? (
         <button
           className={"btn btn-accent btn-md"}
-          onClick={(e) => follow(venue.id)}
+          onClick={() => follow(venueId)}
         >
           Notify Me for New Shows
         </button>
       ) : (
         <Link
-          href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${venue.slug}`}
+          href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=/${pathname}`}
           className={"btn btn-accent btn-md"}
         >
           Notify Me for New Shows
