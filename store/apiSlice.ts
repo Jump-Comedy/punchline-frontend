@@ -216,9 +216,9 @@ export const apiSlice = createApi({
         url: `/admin/tickets/${payload.ticketId}/check-in`,
         method: "POST",
         body: { scannedDeviceId: payload.scannedDeviceId },
-        transformResponse: (response: { data: { status: string } }) =>
-          response.data,
       }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
     }),
     undoCheckInTicket: builder.mutation<
       { ticket: Ticket; status: string },

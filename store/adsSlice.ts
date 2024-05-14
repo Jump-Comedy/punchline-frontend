@@ -497,9 +497,9 @@ export const adsSlice = createApi({
         url: `/api/tickets/${payload.ticket_id}/check-in-order`,
         method: "POST",
         body: { ...payload, ticket_id: undefined },
-        transformResponse: (response: { data: { status: string } }) =>
-          response.data,
       }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
     }),
   }),
 });
