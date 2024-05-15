@@ -27,6 +27,7 @@ export default function SelectSpacing({
   values: SpacingProps;
   onChange: any;
 }) {
+  if (!values) return <div></div>;
   return (
     <div className={"flex flex-col gap-y-6"}>
       <div className={"flex flex-col gap-2 text-center"}>

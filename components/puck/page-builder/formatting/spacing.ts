@@ -35,6 +35,7 @@ export const spacingDefaults = {
 };
 
 export function spacingStyleProps(props: SpacingProps) {
+  if (!props) return {};
   return {
     paddingTop: `${props.padding_top}px`,
     paddingRight: `${props.padding_right}px`,
