@@ -634,7 +634,7 @@ export function EventFormFields({
                             }
                             value={true}
                             name={`shows[${i}].is_pay_what_you_like`}
-                            label={"Pay what you like"}
+                            label={"Pay what you like (price field is minimum)"}
                           />
                           {props.values.shows[i].is_pay_what_you_like && (
                             <TextInput
