@@ -3,7 +3,7 @@ import { ComponentConfig } from "@measured/puck";
 import { DropZone } from "@measured/puck";
 
 export type ColumnsProps = {
-  distribution: "auto" | "manual";
+  distribution: "start" | "center" | "end" | "between";
   spacing: "none" | "small" | "medium" | "large" | "xl";
   columns: {
     align: "center" | "left" | "right";
@@ -18,12 +18,20 @@ export const FlexColumns: ComponentConfig<ColumnsProps> = {
       type: "radio",
       options: [
         {
-          value: "auto",
-          label: "Auto",
+          value: "start",
+          label: "Left",
         },
         {
-          value: "manual",
-          label: "Manual",
+          value: "center",
+          label: "Center",
+        },
+        {
+          value: "end",
+          label: "Right",
+        },
+        {
+          value: "between",
+          label: "Stretch",
         },
       ],
     },
@@ -72,7 +80,7 @@ export const FlexColumns: ComponentConfig<ColumnsProps> = {
   },
   defaultProps: {
     columns: [{ align: "left" }, { align: "left" }],
-    distribution: "auto",
+    distribution: "start",
     spacing: "medium",
   },
   render: ({ columns, distribution, spacing }) => {
@@ -115,12 +123,5 @@ function spacingToGap(spacing: string): string {
 }
 
 function distributionToFlexType(distribution: string): string {
-  switch (distribution) {
-    case "auto":
-      return "justify-center";
-    case "manual":
-      return "justify-start";
-    default:
-      return "justify-start";
-  }
+  return `justify-${distribution}`;
 }
