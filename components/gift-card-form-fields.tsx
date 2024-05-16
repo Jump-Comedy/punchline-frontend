@@ -78,7 +78,9 @@ export default function GiftCardFormFields({
               {!initialValues.id && (
                 <CheckboxInput
                   name={"isPass"}
-                  label={"This is a pass"}
+                  label={
+                    "Is Pass? (valid for unlimited shows within certain dates)"
+                  }
                   checked={props.values.isPass}
                 />
               )}
