@@ -129,6 +129,7 @@ export default function GiftCardFormFields({
                       Pass Start Date
                     </div>
                     <DatePicker
+                      className={"input input-bordered"}
                       selected={props.values.passStartsAt}
                       showTimeSelect
                       autoComplete="off"
@@ -145,6 +146,7 @@ export default function GiftCardFormFields({
                     </div>
                     <DatePicker
                       selected={props.values.passEndsAt}
+                      className={"input input-bordered"}
                       showTimeSelect
                       autoComplete="off"
                       dateFormat={"MMM d, yyyy h:mm a"}
