@@ -1,13 +1,19 @@
 import React from "react";
 import { ComponentConfig } from "@measured/puck";
 import { DropZone } from "@measured/puck";
+import {
+  containerDefaults,
+  ContainerOptions,
+  spacingStyleProps,
+} from "@components/puck/page-builder/formatting/container-options";
+import SelectContainerOptions from "@components/puck/page-builder/components/select-container-options";
 
 export type ColumnsProps = {
   distribution: "start" | "center" | "end" | "between";
   spacing: "none" | "small" | "medium" | "large" | "xl";
-  columns: {
-    align: "center" | "left" | "right";
-  }[];
+  columns: {}[];
+  align: "items-start" | "items-center" | "items-end";
+  container_options: ContainerOptions;
 };
 
 export const FlexColumns: ComponentConfig<ColumnsProps> = {
@@ -61,41 +67,58 @@ export const FlexColumns: ComponentConfig<ColumnsProps> = {
         },
       ],
     },
+    align: {
+      label: "Alignment",
+      type: "radio",
+      options: [
+        {
+          value: "items-start",
+          label: "Top",
+        },
+        {
+          value: "items-center",
+          label: "Center",
+        },
+        {
+          value: "items-end",
+          label: "Bottom",
+        },
+      ],
+    },
+    container_options: {
+      type: "custom",
+      render: ({ onChange, field, value }) => {
+        return <SelectContainerOptions values={value} onChange={onChange} />;
+      },
+    },
     columns: {
       label: "Columns",
       getItemSummary: (item, index) => `Column #${(index ? index : 0) + 1}`,
       type: "array",
-      arrayFields: {
-        align: {
-          label: "Align",
-          type: "radio",
-          options: [
-            { value: "left", label: "Left" },
-            { value: "center", label: "Center" },
-            { value: "right", label: "Right" },
-          ],
-        },
-      },
+      arrayFields: {},
     },
   },
   defaultProps: {
-    columns: [{ align: "left" }, { align: "left" }],
+    columns: [{}, {}],
     distribution: "start",
     spacing: "medium",
+    align: "items-center",
+    container_options: containerDefaults,
   },
-  render: ({ columns, distribution, spacing }) => {
+  render: ({ columns, align, container_options, distribution, spacing }) => {
     return (
       <div
-        className={`flex flex-col md:flex-row ${spacingToGap(spacing)} ${distributionToFlexType(distribution)}`}
+        style={{ ...spacingStyleProps(container_options) }}
+        className={`flex flex-col ${align} md:flex-row ${spacingToGap(spacing)} ${distributionToFlexType(distribution)}`}
       >
         {columns.map((item, idx) => (
-          <div
-            key={idx}
-            style={{ minWidth: "50px" }}
-            className={`text-${item.align}`}
-          >
+          <div key={idx} style={{ minWidth: "50px" }}>
             <DropZone
-              style={{ borderStyle: "dotted", borderWidth: "1px" }}
+              style={{
+                minHeight: "20px",
+                borderStyle: "dotted",
+                borderWidth: "1px",
+              }}
               zone={`column-${idx}`}
             />
           </div>

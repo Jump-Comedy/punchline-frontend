@@ -4,14 +4,14 @@ import { ComponentConfig } from "@measured/puck";
 import ComicProfileDisplay from "@components/puck/page-builder/data-components/comic-profile-display";
 import SelectParticipantSlug from "@components/puck/page-builder/components/select-participant-slug";
 import {
-  SpacingProps,
+  ContainerOptions,
   spacingStyleProps,
-} from "@components/puck/page-builder/formatting/spacing";
-import SelectSpacing from "@components/puck/page-builder/components/select-spacing";
+} from "@components/puck/page-builder/formatting/container-options";
+import SelectContainerOptions from "@components/puck/page-builder/components/select-container-options";
 
 export type ComicProfileProps = {
   slug: string;
-  spacing: SpacingProps;
+  container_options: ContainerOptions;
 };
 
 export const ComicProfile: ComponentConfig<ComicProfileProps> = {
@@ -23,15 +23,15 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
         return <SelectParticipantSlug onSelectSlug={onChange} />;
       },
     },
-    spacing: {
+    container_options: {
       type: "custom",
       render: ({ onChange, field, value }) => {
-        return <SelectSpacing values={value} onChange={onChange} />;
+        return <SelectContainerOptions values={value} onChange={onChange} />;
       },
     },
   },
 
-  render: ({ slug, spacing }: ComicProfileProps) => {
+  render: ({ slug, container_options }: ComicProfileProps) => {
     if (!slug)
       return (
         <div className={"p-2 text-center w-full border b-1"}>
@@ -39,7 +39,7 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
         </div>
       );
     return (
-      <div style={{ ...spacingStyleProps(spacing) }}>
+      <div style={{ ...spacingStyleProps(container_options) }}>
         <ComicProfileDisplay slug={slug} />
       </div>
     );

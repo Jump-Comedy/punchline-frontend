@@ -7,6 +7,7 @@ import { FlexColumns } from "@components/puck/page-builder/components/flex-colum
 import { RichText } from "@utils/puck/components/rich-text";
 import { NotifyVenue } from "@components/puck/page-builder/components/notify-venue";
 import { BrandLogo } from "@components/puck/page-builder/components/brand-logo";
+import { VerticalSpace } from "@utils/puck/components/vertical-space";
 
 const config: Config = {
   components: {
@@ -17,6 +18,7 @@ const config: Config = {
     RichText,
     NotifyVenue,
     BrandLogo,
+    VerticalSpace,
   },
 
   root: {

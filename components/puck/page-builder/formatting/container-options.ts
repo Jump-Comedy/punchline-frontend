@@ -1,4 +1,4 @@
-export type SpacingProps = {
+export type ContainerOptions = {
   margin_top: string;
   margin_right: string;
   margin_bottom: string;
@@ -16,7 +16,7 @@ export type SpacingProps = {
   border_radius: string;
 };
 
-export const spacingDefaults = {
+export const containerDefaults = {
   padding_top: "0",
   padding_right: "0",
   padding_bottom: "0",
@@ -34,7 +34,7 @@ export const spacingDefaults = {
   border_radius: "5",
 };
 
-export function spacingStyleProps(props: SpacingProps) {
+export function spacingStyleProps(props: ContainerOptions) {
   if (!props) return {};
   return {
     paddingTop: `${props.padding_top}px`,
