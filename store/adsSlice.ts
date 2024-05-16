@@ -444,13 +444,6 @@ export const adsSlice = createApi({
         `/api/pages/${payload.page_id}?account_id=${payload.account_id}`,
       transformResponse: (response: { data: Page }) => response.data,
     }),
-    getPageBySlugs: builder.query<
-      Page,
-      { brand_slug: string; page_slug: string }
-    >({
-      query: (params) => ({ url: `/store/pages`, params }),
-      transformResponse: (response: { data: Page }) => response.data,
-    }),
     createBrand: builder.mutation<
       Brand,
       { name: string; slug: string; account_id: string }
@@ -509,7 +502,6 @@ export const {
   useCheckInOrderMutation,
   useGetSlugEntityBySlugQuery,
   useLazyGetMailingListsByAccountIdQuery,
-  useGetPageBySlugsQuery,
   useUpdatePageEditorContentMutation,
   useLazyFindEventsQuery,
   useLazyGetPageQuery,

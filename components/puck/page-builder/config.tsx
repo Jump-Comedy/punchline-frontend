@@ -1,4 +1,4 @@
-import { Config } from "@measured/puck";
+import { Config, DefaultRootProps } from "@measured/puck";
 import { UpcomingEvents } from "@components/puck/page-builder/components/upcoming-events";
 import React from "react";
 import { SubscribeToMailingList } from "@components/puck/page-builder/components/subscribe-to-mailing-list";
@@ -22,7 +22,11 @@ const config: Config = {
   },
 
   root: {
-    fields: {},
+    fields: {
+      title: { type: "text", label: "Page Title" },
+      description: { type: "textarea", label: "Description" },
+      keywords: { type: "text", label: "Keywords" },
+    },
     render: ({ children }: any) => {
       return (
         <div

@@ -1,21 +1,25 @@
-"use client";
-import { useGetPageBySlugsQuery } from "@store/adsSlice";
-import { Render } from "@measured/puck";
 import React from "react";
-import config from "@components/puck/page-builder/config";
+import { amplifyGet } from "@utils/fetch";
+import { Page } from "@models/models";
+import PageWrapper from "@components/puck/page-wrapper";
+import { Metadata } from "next";
 
-export default function Page({ params }: any) {
-  const { data: page } = useGetPageBySlugsQuery({
-    brand_slug: params.brandSlug,
-    page_slug: params.pageSlug,
-  });
-  if (!page) return <div>Loading...</div>;
-  return (
-    <div>
-      <Render
-        config={config}
-        data={structuredClone(page).editor_content as any}
-      />
-    </div>
+export default async function MyPage({ params }: any) {
+  const page = await getPage(params.brandSlug, params.pageSlug);
+  return <PageWrapper page={page} />;
+}
+
+async function getPage(brandSlug: string, pageSlug: string): Promise<Page> {
+  const res = await amplifyGet(
+    `/store/pages?brand_slug=${brandSlug}&page_slug=${pageSlug}`,
   );
+  return res.data;
+}
+
+export async function generateMetadata({ params }: any): Promise<Metadata> {
+  const page = await getPage(params.brandSlug, params.pageSlug);
+  return {
+    title: (page.editor_content as any)?.root?.title,
+    description: (page.editor_content as any)?.root?.description,
+  };
 }
