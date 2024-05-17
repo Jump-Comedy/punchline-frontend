@@ -144,17 +144,17 @@ export default function CustomerFieldsForCheckout({
       },
     });
     if (!loggedIn) {
-      // try {
-      //   const customerId = await createCustomer(values, cart.id, medusa);
-      //   if (customerId) {
-      //     posthog.identify(customerId, { email: values.email });
-      //   }
-      // } catch (e: any) {
-      await medusa.carts.update(cart.id, {
-        email: values.email,
-      });
-      posthog.identify(cart.email, { email: cart.email });
-      // }
+      try {
+        const customerId = await createCustomer(values, cart.id, medusa);
+        if (customerId) {
+          posthog.identify(customerId, { email: values.email });
+        }
+      } catch (e: any) {
+        await medusa.carts.update(cart.id, {
+          email: values.email,
+        });
+        posthog.identify(cart.email, { email: cart.email });
+      }
     }
     sendGaEvent("begin_checkout", createBeginCheckoutPayload(cart as Cart));
     if (cart.total !== 0) {
