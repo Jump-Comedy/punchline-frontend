@@ -26,7 +26,6 @@ export default function ImageUploader({
   const [images, setImages] = React.useState<CustomImage[]>();
   const [uploadSingleImage] = useUploadSingleImageMutation();
   const [getImages] = useLazyGetImagesQuery();
-  const maxNumber = 69;
   const [render, setRender] = useState(0);
 
   useEffect(() => {
@@ -66,12 +65,7 @@ export default function ImageUploader({
 
   return (
     <div className="App">
-      <ImageUploading
-        multiple
-        value={images}
-        onChange={onChange}
-        maxNumber={maxNumber}
-      >
+      <ImageUploading multiple value={images} onChange={onChange}>
         {({
           imageList,
           onImageUpload,
