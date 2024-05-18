@@ -29,6 +29,7 @@ export type GiftCardValues = {
   passStartsAt?: Date;
   passEndsAt?: Date;
   price?: number;
+  reservation_option_on_checkout: boolean;
 };
 
 type GiftCardFormFields = {
@@ -126,6 +127,13 @@ export default function GiftCardFormFields({
                   <div className={"w-36"}>
                     <TextInput label="Price" name="price" />
                   </div>
+                  <CheckboxInput
+                    name={"reservation_option_on_checkout"}
+                    label={
+                      "Provide option on checkout to reserve tickets for all eligible shows when purchasing this pass."
+                    }
+                    checked={props.values.reservation_option_on_checkout}
+                  />
                   <div className="form-control w-full max-w-xs">
                     <div className={"text-sm mb-1 font-semibold"}>
                       Pass Start Date

@@ -38,6 +38,7 @@ export default function Page() {
         submitButtonText={"Create Gift Card"}
         onSubmit={createHandler}
         initialValues={{
+          reservation_option_on_checkout: false,
           isPass: false,
           status: "draft",
           title: "",

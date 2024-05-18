@@ -39,6 +39,8 @@ export default function Page({ params }: any) {
         submitButtonText={"Update Gift Card"}
         onSubmit={updateHandler}
         initialValues={{
+          reservation_option_on_checkout:
+            product.reservation_option_on_checkout,
           isPass: product.isPass,
           price: product.variants[0].prices[0].amount / 100,
           passStartsAt: product.passStartsAt
