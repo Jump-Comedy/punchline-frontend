@@ -8,12 +8,14 @@ import { RichText } from "@utils/puck/components/rich-text";
 import { NotifyVenue } from "@components/puck/page-builder/components/notify-venue";
 import { BrandLogo } from "@components/puck/page-builder/components/brand-logo";
 import { VerticalSpace } from "@utils/puck/components/vertical-space";
+import { Container } from "@components/puck/page-builder/components/container";
 
 const config: Config = {
   components: {
     UpcomingEvents,
     SubscribeToMailingList,
     ComicProfile,
+    Container,
     FlexColumns,
     RichText,
     NotifyVenue,
