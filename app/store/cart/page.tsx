@@ -250,7 +250,7 @@ export default function Page() {
                         setShowGiftCardForm(true);
                       }}
                     >
-                      Have a gift card?
+                      Have a gift card or pass?
                     </a>
                   </li>
                 )}
