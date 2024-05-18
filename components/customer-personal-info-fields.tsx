@@ -74,7 +74,7 @@ export default function CustomerPersonalInfoFields({
               href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${storeUrl}${pathname}`}
               className="btn-link a-sign-in-link"
             >
-              or Sign In (social logins available)
+              {/*or Sign In (social logins available)*/}
             </Link>
           </div>
         )}
