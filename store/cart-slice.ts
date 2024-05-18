@@ -44,27 +44,28 @@ export const addLineItemToCart = createAsyncThunk(
           }),
         );
       }
-      return addShippingOption(response.cart);
+      return addShippingOption(response.cart.id);
     } catch (e: any) {
       return rejectOrThrowError(e, thunkAPI);
     }
   },
 );
 
-async function addShippingOption(cart: Partial<Cart>) {
-  const shippingOptions = (
-    await medusa.shippingOptions.listCartOptions(cart.id as string)
-  ).shipping_options;
+export async function addShippingOption(cartId: string) {
+  const shippingOptions = (await medusa.shippingOptions.listCartOptions(cartId))
+    .shipping_options;
   const serviceFeesOption = shippingOptions.find(
     (so) => so.provider_id === "service-fees",
   );
   if (serviceFeesOption) {
-    const response = await medusa.carts.addShippingMethod(cart.id as string, {
+    const response = await medusa.carts.addShippingMethod(cartId, {
       option_id: serviceFeesOption.id as string,
     });
     return response.cart;
+  } else {
+    const cart_response = await medusa.carts.retrieve(cartId);
+    return cart_response.cart;
   }
-  return cart;
 }
 
 export const updateLineItemQuantity = createAsyncThunk(
@@ -92,7 +93,7 @@ export const updateLineItemQuantity = createAsyncThunk(
           }),
         );
       }
-      return addShippingOption(response.cart);
+      return addShippingOption(response.cart.id);
     } catch (e: any) {
       return rejectOrThrowError(e, thunkAPI);
     }
@@ -112,7 +113,7 @@ export const deleteLineItemFromCart = createAsyncThunk(
       payload.cartId,
       payload.lineItemId,
     );
-    return addShippingOption(response.cart);
+    return addShippingOption(response.cart.id);
   },
 );
 
@@ -144,7 +145,7 @@ export const addPromoCode = createAsyncThunk(
     const response = await medusa.carts.update(payload.cartId, {
       discounts: [{ code: payload.discountCode }],
     });
-    const cart = await addShippingOption(response.cart);
+    const cart = await addShippingOption(response.cart.id);
     await thunkAPI.dispatch(replaceCart(cart));
     return cart;
   },
@@ -162,7 +163,7 @@ export const addGiftCardCode = createAsyncThunk(
     const response = await medusa.carts.update(payload.cartId, {
       gift_cards: [{ code: payload.giftCardCode }],
     });
-    const cart = await addShippingOption(response.cart);
+    const cart = await addShippingOption(response.cart.id);
     await thunkAPI.dispatch(replaceCart(cart));
     return cart;
   },
@@ -181,7 +182,7 @@ export const removePromoCode = createAsyncThunk(
       payload.cartId,
       payload.discountCode,
     );
-    const cart = await addShippingOption(response.cart);
+    const cart = await addShippingOption(response.cart.id);
     await thunkAPI.dispatch(replaceCart(cart));
     return cart;
   },
@@ -191,7 +192,7 @@ export const removeGiftCardCode = createAsyncThunk(
   "medusa/carts/remove-gift-card-code",
   async (cartId: string, thunkAPI) => {
     const response = await medusa.carts.update(cartId, { gift_cards: [] });
-    const cart = await addShippingOption(response.cart);
+    const cart = await addShippingOption(response.cart.id);
     await thunkAPI.dispatch(replaceCart(cart));
     return cart;
   },

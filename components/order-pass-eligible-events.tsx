@@ -14,6 +14,7 @@ import {
   useAddGiftCardCodesByOrderIdMutation,
   useReserveSeatsMutation,
 } from "@store/apiSlice";
+import { addShippingOption } from "@store/cart-slice";
 
 type EventStatus = {
   reserved: boolean;
@@ -36,29 +37,55 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
   const [addGiftCardCodesByOrderId] = useAddGiftCardCodesByOrderIdMutation();
   const { medusa } = useMedusa();
 
+  const addGiftCardsAndCompleteCart = async (cart_id: string) => {
+    await addGiftCardCodesByOrderId({ order_id: order.id, cart_id }).unwrap();
+    await medusa.carts.complete(cart_id);
+  };
+  const createCartAndAddLineItem = async (
+    variant_id: string,
+    quantity: number,
+  ): Promise<string> => {
+    const cart_response = await medusa.carts.create({
+      region_id: order.region_id,
+    });
+    const cart_id = cart_response.cart.id;
+    await medusa.carts.lineItems.create(cart_id, {
+      quantity,
+      variant_id,
+    });
+    await medusa.carts.update(cart_id, {
+      customer_id: order.customer_id,
+    });
+    await addShippingOption(cart_response.cart.id);
+    return cart_response.cart.id;
+  };
+
+  const handleReserveTickets = useErrorHandler(
+    async (variant_id: string, quantity) => {
+      const cart_id = await createCartAndAddLineItem(variant_id, quantity);
+      await addGiftCardsAndCompleteCart(cart_id);
+    },
+    {
+      successMessage: "Tickets reserved!",
+    },
+  );
+
   const handleReserveSeats = useErrorHandler(
     async (variant_id: string, seatNumbersAndIds: SeatNumberAndId[]) => {
-      const cart_response = await medusa.carts.create({
-        region_id: order.region_id,
-      });
-      const cart_id = cart_response.cart.id;
-      await medusa.carts.lineItems.create(cart_id, {
-        quantity: seatNumbersAndIds.length,
+      const cart_id = await createCartAndAddLineItem(
         variant_id,
-      });
+        seatNumbersAndIds.length,
+      );
+
       await reserveSeats({
         variantId: variant_id,
         cartId: cart_id,
         seatNumbersAndIds,
       }).unwrap();
-      await medusa.carts.update(cart_id, {
-        customer_id: order.customer_id,
-      });
-      await addGiftCardCodesByOrderId({ order_id: order.id, cart_id }).unwrap();
-      await medusa.carts.complete(cart_id);
+      await addGiftCardsAndCompleteCart(cart_id);
     },
     {
-      successMessage: "Tickets reserved!",
+      successMessage: "Seats reserved!",
     },
   );
 
@@ -101,7 +128,14 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
                   !eventStatus.get(v.id)?.has_seating && (
                     <button
                       className={"btn btn-primary btn-sm"}
-                      onClick={() => {}}
+                      onClick={() => {
+                        handleReserveTickets(
+                          v.id,
+                          order.items
+                            .map((i) => i.quantity)
+                            .reduce((partialSum, a) => partialSum + a, 0),
+                        );
+                      }}
                     >
                       Reserve Tickets
                     </button>
