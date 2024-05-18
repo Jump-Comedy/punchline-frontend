@@ -1833,11 +1833,22 @@ export const apiSlice = createApi({
         body: { price: payload.price },
       }),
     }),
+    addGiftCardCodesByOrderId: builder.mutation<
+      any,
+      { cart_id: string; order_id: string }
+    >({
+      query: (payload) => ({
+        url: `/store/carts/${payload.cart_id}/add-gift-card-codes-by-order-id`,
+        method: "POST",
+        body: { order_id: payload.order_id },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useAddGiftCardCodesByOrderIdMutation,
   useCreateDraftOrderInviteWithEmailMutation,
   useGetReviewBreakdownByUserQuery,
   useSendTicketsFromLastOrderByEmailMutation,

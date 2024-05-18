@@ -472,6 +472,11 @@ export const adsSlice = createApi({
       query: (account_id) => `/api/accounts/${account_id}/mailing-lists`,
       transformResponse: (response: { data: MailingList[] }) => response.data,
     }),
+    getPassEligibleEventsForOrder: builder.query<Product[], string>({
+      query: (order_id) =>
+        `/api/orders/${order_id}/reservation-eligible-events`,
+      transformResponse: (response: { data: Product[] }) => response.data,
+    }),
     updatePageEditorContent: builder.mutation<
       Brand,
       { page_id: number; editor_content: string }
@@ -499,6 +504,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetPassEligibleEventsForOrderQuery,
   useCheckInOrderMutation,
   useGetSlugEntityBySlugQuery,
   useLazyGetMailingListsByAccountIdQuery,

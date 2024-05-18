@@ -44,5 +44,7 @@ export declare module "@medusajs/medusa/dist/models/product" {
     displayStrategy: string;
     additionalCheckoutFields: AdditionalCheckoutField[];
     featured_reviews: FeaturedProductReview[];
+    isPass: boolean;
+    reservation_option_on_checkout: boolean;
   }
 }

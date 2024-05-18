@@ -5,8 +5,6 @@ import {
   usePublicDownloadPdfByOrderIdMutation,
 } from "@store/apiSlice";
 import { Order } from "@medusajs/medusa";
-import OrderItems from "./order-items";
-import OrderTotals from "./order-totals";
 import { Product } from "@models/models";
 import Image from "next/image";
 import { ToastContainer } from "react-toastify";
@@ -17,7 +15,13 @@ import downloadFile from "../utils/download-file";
 import { usePostHog } from "posthog-js/react";
 import OrderPlacedTracker from "@components/order-placed-tracker";
 import { createPurchasePayload, sendGaEvent } from "@utils/google-analytics";
+import OrderPassEligibleEvents from "@components/order-pass-eligible-events";
 
+function hasPassesWithReservationOptions(order: Order) {
+  return order.items
+    .flatMap((i) => i.variant.product)
+    .some((p) => p.isPass && p.reservation_option_on_checkout);
+}
 export default function OrderConfirmation({ cartId }: { cartId: string }) {
   const [getOrderByCartId] = useLazyGetOrderByCartIdQuery();
   const [order, setOrder] = useState<Order | undefined>();
@@ -155,22 +159,11 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
           </p>
         </div>
 
-        <section
-          aria-labelledby="order-heading"
-          className="mt-10 sm:mt-0 border-t border-gray-200 sm:border-none"
-        >
-          <h2 id="order-heading" className="sr-only">
-            Your order
-          </h2>
-
-          <h3 className="sr-only">Items</h3>
-          <OrderItems order={order} />
-
-          <div className="sm:ml-40 sm:pl-6">
-            <h3 className="sr-only">Summary</h3>
-            <OrderTotals order={order} />
+        {hasPassesWithReservationOptions(order) && (
+          <div className="mt-10 sm:mt-0 border-t border-gray-200 sm:border-none">
+            <OrderPassEligibleEvents order={order} />
           </div>
-        </section>
+        )}
       </div>
       <OrderPlacedTracker order={order} />
     </>
