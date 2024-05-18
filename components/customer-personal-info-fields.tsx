@@ -67,17 +67,6 @@ export default function CustomerPersonalInfoFields({
             />
           </div>
         ))}
-        {enableCustomerLogin && !loggedIn && (
-          <div className="mt-1 mb-1">
-            <Link
-              target={"_top"}
-              href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${storeUrl}${pathname}`}
-              className="btn-link a-sign-in-link"
-            >
-              {/*or Sign In (social logins available)*/}
-            </Link>
-          </div>
-        )}
         <div>
           <CheckboxInput
             name={"termsOfService"}
