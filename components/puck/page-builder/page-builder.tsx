@@ -5,20 +5,14 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { useUpdatePageEditorContentMutation } from "@store/adsSlice";
 import Link from "next/link";
 import config from "./config";
+import { Page } from "@models/models";
+
 type PageBuilderProps = {
   title: string;
-  editor_content: any;
-  page_id: number;
-  brand_id: number;
+  page: Page;
 };
 
-function ActionButtons({
-  page_id,
-  brand_id,
-}: {
-  page_id: number;
-  brand_id: number;
-}) {
+function ActionButtons({ page }: { page: Page }) {
   const puck = usePuck();
   const [updatePageEditorContent] = useUpdatePageEditorContentMutation();
   const handleUpdatePageEditorContent = useErrorHandler(
@@ -33,12 +27,22 @@ function ActionButtons({
 
   return (
     <div className={"flex gap-x-2"}>
-      <Link href={`/admin/brands/${brand_id}/pages`} className={"btn btn-sm"}>
+      <Link
+        target={"_blank"}
+        href={`/b/${page.brand.slug}/${page.slug}`}
+        className={"btn btn-sm"}
+      >
+        Preview
+      </Link>
+      <Link
+        href={`/admin/brands/${page.brand.id}/pages`}
+        className={"btn btn-sm"}
+      >
         View All Pages
       </Link>
       <button
         onClick={() => {
-          handleUpdatePageEditorContent(page_id, puck.appState.data);
+          handleUpdatePageEditorContent(page.id, puck.appState.data);
         }}
         type={"button"}
         className={"btn btn-sm btn-primary"}
@@ -49,23 +53,16 @@ function ActionButtons({
   );
 }
 
-export default function PageBuilder({
-  brand_id,
-  page_id,
-  title,
-  editor_content,
-}: PageBuilderProps) {
+export default function PageBuilder({ title, page }: PageBuilderProps) {
   return (
     <div className={"mt-20 pt-20"}>
       <Puck
         overrides={{
-          headerActions: ({ children }) => (
-            <ActionButtons brand_id={brand_id} page_id={page_id} />
-          ),
+          headerActions: ({ children }) => <ActionButtons page={page} />,
         }}
         headerTitle={title}
         config={config}
-        data={editor_content ? editor_content : {}}
+        data={page.editor_content ? (page.editor_content as any) : {}}
       />
     </div>
   );

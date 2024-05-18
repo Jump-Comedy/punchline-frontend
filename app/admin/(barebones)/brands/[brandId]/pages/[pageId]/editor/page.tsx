@@ -10,12 +10,7 @@ export default function Page({ params }: any) {
   if (!page || !account) return <div>Loading...</div>;
   return (
     <div>
-      <PageBuilder
-        brand_id={params.brandId}
-        page_id={page.id}
-        title={page.name}
-        editor_content={page.editor_content}
-      />
+      <PageBuilder page={page} title={page.name} />
     </div>
   );
 }

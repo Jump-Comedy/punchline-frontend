@@ -939,6 +939,7 @@ export type Page = {
   name: string;
   slug: string;
   editor_content: string;
+  brand: Brand;
 };
 export type Brand = {
   id: number;
