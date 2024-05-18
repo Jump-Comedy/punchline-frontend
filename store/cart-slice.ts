@@ -160,10 +160,13 @@ export const addGiftCardCode = createAsyncThunk(
     },
     thunkAPI,
   ) => {
-    const response = await medusa.carts.update(payload.cartId, {
-      gift_cards: [{ code: payload.giftCardCode }],
+    const c = await medusa.carts.retrieve(payload.cartId);
+    const gift_cards = c.cart.gift_cards.map((gc) => ({ code: gc.code }));
+    gift_cards.push({ code: payload.giftCardCode });
+    await medusa.carts.update(payload.cartId, {
+      gift_cards,
     });
-    const cart = await addShippingOption(response.cart.id);
+    const cart = await addShippingOption(payload.cartId);
     await thunkAPI.dispatch(replaceCart(cart));
     return cart;
   },
