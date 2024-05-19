@@ -5,6 +5,7 @@ export default function JsonLd({ jsonLd }: { jsonLd: any }) {
     <>
       {jsonLd && (
         <Script
+          id={"json-ld-data"}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
