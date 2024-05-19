@@ -29,7 +29,10 @@ function MyQuill({
   return (
     <ReactQuill
       modules={{
-        toolbar: [["bold", "italic", "underline", "strike"]],
+        toolbar: [
+          ["bold", "italic", "underline", "strike"],
+          [{ color: [] }, { background: [] }],
+        ],
       }}
       style={{ height: "400px" }}
       theme="snow"
