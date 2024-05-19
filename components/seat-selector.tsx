@@ -152,11 +152,15 @@ export default function SeatSelector() {
                 </div>
                 <div className="font-bold text-lg text-center flex flex-col gap-y-2">
                   <div>
-                    Please select{" "}
-                    <span className={"font-bold"}>
-                      {seatingChartContainer.seatSelectionsRequired}
-                    </span>{" "}
-                    seats.
+                    Selected {seatsSelected.length} of{" "}
+                    {seatingChartContainer.seatSelectionsRequired} seats .
+                  </div>
+                  <div className={"h-10"}>
+                    {seatsSelected.map((s) => (
+                      <span className={"badge badge-secondary mr-2"}>
+                        {s.seatNumber}
+                      </span>
+                    ))}
                   </div>
                   <div className={"text-gray-500 text-xs"}>
                     You have 10 minutes to checkout after selecting seats. For
