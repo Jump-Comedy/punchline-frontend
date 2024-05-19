@@ -157,7 +157,10 @@ export default function SeatSelector() {
                   </div>
                   <div className={"h-10"}>
                     {seatsSelected.map((s) => (
-                      <span className={"badge badge-secondary mr-2"}>
+                      <span
+                        key={s.seatId}
+                        className={"badge badge-secondary mr-2"}
+                      >
                         {s.seatNumber}
                       </span>
                     ))}
