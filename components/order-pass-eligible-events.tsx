@@ -15,6 +15,7 @@ import {
   useReserveSeatsMutation,
 } from "@store/apiSlice";
 import { addShippingOption } from "@store/cart-slice";
+import { FaCheck } from "react-icons/fa";
 
 type EventStatus = {
   reserved: boolean;
@@ -60,10 +61,23 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
     return cart_response.cart.id;
   };
 
+  const markVariantAsReserved = (variant_id: string) => {
+    setEventStatus((eventStatus) => {
+      if (!eventStatus) return;
+      const newMap = new Map(eventStatus);
+      newMap.set(variant_id, {
+        reserved: true,
+        has_seating: !!newMap.get(variant_id)?.has_seating,
+      });
+      return newMap;
+    });
+  };
+
   const handleReserveTickets = useErrorHandler(
     async (variant_id: string, quantity) => {
       const cart_id = await createCartAndAddLineItem(variant_id, quantity);
       await addGiftCardsAndCompleteCart(cart_id);
+      markVariantAsReserved(variant_id);
     },
     {
       successMessage: "Tickets reserved!",
@@ -83,6 +97,7 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
         seatNumbersAndIds,
       }).unwrap();
       await addGiftCardsAndCompleteCart(cart_id);
+      markVariantAsReserved(variant_id);
     },
     {
       successMessage: "Seats reserved!",
@@ -122,7 +137,12 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
               </div>
               <div>
                 {eventStatus.get(v.id)?.reserved && (
-                  <div>Tickets Reserved!</div>
+                  <div className={"flex gap-x-2 items-center"}>
+                    <div>
+                      <FaCheck className={"text-green-600"} />
+                    </div>
+                    <div>Tickets Reserved!</div>
+                  </div>
                 )}
                 {!eventStatus.get(v.id)?.reserved &&
                   !eventStatus.get(v.id)?.has_seating && (
