@@ -1,43 +1,39 @@
 "use client";
 import { Form, Formik } from "formik";
-import { CartCustomerValues } from "../../app/store/cart/page";
+import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
 import { usePathname } from "next/navigation";
 import { BeatLoader } from "react-spinners";
 import { Elements } from "@stripe/react-stripe-js";
 import { Stripe } from "@stripe/stripe-js";
 import StripePaymentForm from "../Form";
-import { formatRegionAmount } from "../../utils/price";
+import { formatRegionAmount } from "@utils/price";
 import {
   getStripePaymentProviderId,
   loadStripeByRegion,
-} from "../../utils/load-stripe";
+} from "@utils/load-stripe";
 import React, { useEffect, useState } from "react";
-import { createCustomer, validateCustomerCartFields } from "../../utils/cart";
+import { createCustomer, validateCustomerCartFields } from "@utils/cart";
 import {
   createBeginCheckoutPayload,
   sendGaEvent,
-} from "../../utils/google-analytics";
+} from "@utils/google-analytics";
 import { Cart } from "@medusajs/medusa";
-import {
-  completeCart,
-  replaceCart,
-  selectCartState,
-} from "../../store/cart-slice";
-import { useMedusa } from "../../hooks/medusa";
-import { useAppDispatch } from "../../store/store";
+import { completeCart, replaceCart, selectCartState } from "@store/cart-slice";
+import { useMedusa } from "@hooks/medusa";
+import { useAppDispatch } from "@store/store";
 import { useSelector } from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
-import { selectSite } from "../../store/site-slice";
-import { MarketingStrategy, PosStatus, Product } from "../../models/models";
+import { selectSite } from "@store/site-slice";
+import { MarketingStrategy, PosStatus, Product } from "@models/models";
 import useLocationInfo from "../../hooks/location-info";
-import { usePosLocation } from "../../hooks/pos-context";
+import { usePosLocation } from "@hooks/pos-context";
 import {
   useGetPosCartStatusMutation,
   useSendPaymentPromptToPosMutation,
   useSimulatePaymentMutation,
-} from "../../store/apiSlice";
-import { selectPosCardReader } from "../../store/pos-slice";
+} from "@store/apiSlice";
+import { selectPosCardReader } from "@store/pos-slice";
 import { usePostHog } from "posthog-js/react";
 import {
   getAdditionalCheckoutFields,

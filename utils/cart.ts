@@ -1,5 +1,5 @@
-import { Product, ProductVariant } from "../models/models";
-import { CartCustomerValues } from "../app/store/cart/page";
+import { Product, ProductVariant } from "@models/models";
+import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
 import { boolean, object, string } from "yup";
 import Medusa from "@medusajs/medusa-js";
 import { Cart } from "@medusajs/medusa";

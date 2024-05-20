@@ -4,18 +4,18 @@ import {
   useElements,
   useStripe,
 } from "@stripe/react-stripe-js";
-import { completeCart, selectCartState } from "../store/cart-slice";
-import { useAppDispatch } from "../store/store";
+import { completeCart, selectCartState } from "@store/cart-slice";
+import { useAppDispatch } from "@store/store";
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { StripeElements } from "@stripe/stripe-js";
-import { addError, clearMessages } from "../store/messages-slice";
+import { addError, clearMessages } from "@store/messages-slice";
 import { BeatLoader } from "react-spinners";
 import { toast, ToastContainer } from "react-toastify";
-import { CartCustomerValues } from "../app/store/cart/page";
+import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
 import { Cart } from "@medusajs/medusa";
-import { useLazyCheckInventoryQuery } from "../store/apiSlice";
+import { useLazyCheckInventoryQuery } from "@store/apiSlice";
 import _ from "lodash";
 
 type FormProps = {

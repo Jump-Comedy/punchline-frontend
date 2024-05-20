@@ -11,9 +11,19 @@ export function middleware(request: NextRequest) {
 
   // Add the client's IP address to the request headers using the 'x-forwarded-for' field
   requestHeaders.set("x-forwarded-for", ip);
+  let hostname = request.headers.get("host");
+  if (!hostname) {
+    hostname = process.env.NEXT_PUBLIC_ROOT_DOMAIN as string;
+  }
+  const url = request.nextUrl;
+  const searchParams = request.nextUrl.searchParams.toString();
+  // Get the pathname of the request (e.g. /, /about, /blog/first-post)
+  const path = `${url.pathname}${
+    searchParams.length > 0 ? `?${searchParams}` : ""
+  }`;
+  const rewritePath = `/b/${hostname}${path}`;
 
-  // Return a new request object with the updated headers using NextResponse.next()
-  return NextResponse.next({
+  return NextResponse.rewrite(new URL(rewritePath, request.url), {
     request: {
       headers: requestHeaders,
     },
@@ -21,5 +31,15 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/",
+  matcher: [
+    /*
+     * Match all paths except for:
+     * 1. /api routes
+     * 2. /_next (Next.js internals)
+     * 3. /admin
+     * 4. /_static (inside /public)
+     * 5. all root files inside /public (e.g. /favicon.ico)
+     */
+    "/((?!api/|_next/|admin|_static/|_vercel|[\\w-]+\\.\\w+).*)",
+  ],
 };
