@@ -8,12 +8,21 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import Link from "next/link";
 import EmptyListState from "@components/empty-list-state";
+import { useCreatePageMutation } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
-  const { brand } = useBrand(params.brandId);
+  const { brand, refetch: refreshBrands } = useBrand(params.brandId);
   const [showAddModal, setShowAddModal] = useState(false);
-
-  const handleCreatePage = () => undefined;
+  const [createPage] = useCreatePageMutation();
+  const handleCreatePage = useErrorHandler(
+    async (values) => {
+      await createPage({ ...values, brand_id: params.brandId }).unwrap();
+      setShowAddModal(false);
+      refreshBrands();
+    },
+    { successMessage: "Page created" },
+  );
 
   if (!brand) return <div>Loading...</div>;
   return (

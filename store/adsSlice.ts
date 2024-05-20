@@ -454,6 +454,16 @@ export const adsSlice = createApi({
         body: { ...payload, account_id: undefined },
       }),
     }),
+    createPage: builder.mutation<
+      Brand,
+      { name: string; slug: string; brand_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/pages`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
     findEvents: builder.query<Product[], { account_id: string; type: string }>({
       query: (payload) =>
         `/store/events/filter?account_id=${payload.account_id}&type=${payload.type}`,
@@ -504,6 +514,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreatePageMutation,
   useGetPassEligibleEventsForOrderQuery,
   useCheckInOrderMutation,
   useGetSlugEntityBySlugQuery,
