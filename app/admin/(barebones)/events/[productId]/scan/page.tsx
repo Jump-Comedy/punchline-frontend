@@ -110,7 +110,6 @@ export default function Page({ params }: any) {
     ticketId: string,
     options?: { from_scanner?: boolean; check_in_order?: boolean },
   ) => {
-    console.log("options are ", options);
     try {
       let scannedDeviceId = localStorage.getItem("deviceId");
       if (!scannedDeviceId) {
