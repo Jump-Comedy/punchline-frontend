@@ -948,3 +948,8 @@ export type Brand = {
   thumbnail: string;
   pages: Page[];
 };
+
+export type Label = {
+  id: number;
+  name: string;
+};

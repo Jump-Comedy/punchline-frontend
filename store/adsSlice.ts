@@ -9,6 +9,7 @@ import {
   AnalyticsElementType,
   Brand,
   City,
+  Label,
   MailingList,
   Page,
   Participant,
@@ -444,6 +445,17 @@ export const adsSlice = createApi({
         `/api/pages/${payload.page_id}?account_id=${payload.account_id}`,
       transformResponse: (response: { data: Page }) => response.data,
     }),
+    getLabels: builder.query<Label[], string>({
+      query: (account_id) => `/api/labels?account_id=${account_id}`,
+      transformResponse: (response: { data: Label[] }) => response.data,
+    }),
+    createLabel: builder.mutation<Brand, { name: string; account_id: string }>({
+      query: (payload) => ({
+        url: `/api/labels`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
     createBrand: builder.mutation<
       Brand,
       { name: string; slug: string; account_id: string }
@@ -514,6 +526,8 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateLabelMutation,
+  useLazyGetLabelsQuery,
   useCreatePageMutation,
   useGetPassEligibleEventsForOrderQuery,
   useCheckInOrderMutation,

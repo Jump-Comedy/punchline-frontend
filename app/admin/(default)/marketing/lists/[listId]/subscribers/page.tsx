@@ -103,6 +103,7 @@ export default function Page({ params }: any) {
               <TableColumn heading={true}>City</TableColumn>
               <TableColumn heading={true}>Province</TableColumn>
               <TableColumn heading={true}>Country</TableColumn>
+              <TableColumn heading={true}>Labels</TableColumn>
               <TableColumn heading={true}>Edit</TableColumn>
               <TableColumn heading={true}>Activities</TableColumn>
             </thead>
@@ -113,6 +114,7 @@ export default function Page({ params }: any) {
                   <TableColumn>{s.subscriber.email}</TableColumn>
                   <TableColumn>{s.subscriber.city}</TableColumn>
                   <TableColumn>{s.subscriber.province}</TableColumn>
+                  <TableColumn>{s.subscriber.country}</TableColumn>
                   <TableColumn>{s.subscriber.country}</TableColumn>
                   <TableColumn>
                     <EditSubscriber
