@@ -15,9 +15,9 @@ describe("get rewrite path", () => {
         `/b/${root_domain}/e/abc`,
       );
     });
-    it("non-core sub-page on root domain", () => {
-      expect(getRewritePath(root_domain, root_domain, "/abc")).to.be.equals(
-        `/b/${root_domain}/abc`,
+    it("branded sub-page on root domain", () => {
+      expect(getRewritePath(root_domain, root_domain, "/b/abc")).to.be.equals(
+        `/b/${root_domain}/b/abc`,
       );
     });
   });
@@ -35,7 +35,7 @@ describe("get rewrite path", () => {
         );
       }
     });
-    it("non-core sub-page on non-root domain", () => {
+    it("branded sub-page on non-root domain", () => {
       expect(
         getRewritePath(root_domain, non_root_domain, "/custom-page"),
       ).to.be.equals(`/b/${non_root_domain}/b/custom-page`);
