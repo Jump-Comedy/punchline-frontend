@@ -1,6 +1,7 @@
 // middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import getRewritePath from "@utils/get-rewrite-path";
 
 export function middleware(request: NextRequest) {
   // Clone the request headers so that we don't modify the original headers object
@@ -21,8 +22,11 @@ export function middleware(request: NextRequest) {
   const path = `${url.pathname}${
     searchParams.length > 0 ? `?${searchParams}` : ""
   }`;
-  const rewritePath = `/b/${hostname}${path}`;
-
+  const rewritePath = getRewritePath(
+    process.env.NEXT_PUBLIC_ROOT_DOMAIN as string,
+    hostname,
+    path,
+  );
   return NextResponse.rewrite(new URL(rewritePath, request.url), {
     request: {
       headers: requestHeaders,
