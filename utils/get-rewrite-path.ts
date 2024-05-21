@@ -4,6 +4,7 @@ export default function getRewritePath(
   path: string,
 ) {
   let rewritePath;
+  console.log("ROOT: ", root_domain, "HOST: ", hostname, "PATH: ", path);
   if (hostname === root_domain) {
     rewritePath = `/b/${hostname}${path}`;
   } else {
@@ -19,6 +20,6 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b${path}`;
     }
   }
-  console.log("ROOT: ", root_domain, "HOST: ", hostname, "PATH: ", path);
+  console.log("REWRITE PATH ", rewritePath);
   return rewritePath;
 }
