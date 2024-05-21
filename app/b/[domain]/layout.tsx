@@ -28,7 +28,8 @@ async function getIpToLocation(): Promise<LocationResult | null> {
   }
   return null;
 }
-export default function Layout({ children }: any) {
+export default function Layout({ children, params }: any) {
+  const domain = decodeURIComponent(params.domain);
   const dispatch = useAppDispatch();
   const site = useSelector(selectSite);
   useEffect(() => {
@@ -46,11 +47,15 @@ export default function Layout({ children }: any) {
     dispatch(fetchCart());
   }, [site]);
 
-  return (
-    <StoreLayout>
-      <div className="max-w-2xl mx-auto pb-24 pt-4 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-        {children}
-      </div>
-    </StoreLayout>
-  );
+  if (domain === process.env.NEXT_PUBLIC_ROOT_DOMAIN) {
+    return (
+      <StoreLayout>
+        <div className="max-w-2xl mx-auto pb-24 pt-4 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+          {children}
+        </div>
+      </StoreLayout>
+    );
+  } else {
+    return <div>{children}</div>;
+  }
 }

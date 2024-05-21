@@ -5,7 +5,10 @@ import PageWrapper from "@components/puck/page-wrapper";
 import { Metadata } from "next";
 
 export default async function MyPage({ params }: any) {
-  const page = await getPage(params.brandSlug, params.pageSlug);
+  const page = await getPage(
+    decodeURIComponent(params.domain),
+    decodeURIComponent(params.pageSlug),
+  );
   return <PageWrapper page={page} />;
 }
 
