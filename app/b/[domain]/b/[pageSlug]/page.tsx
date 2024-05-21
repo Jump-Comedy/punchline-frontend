@@ -20,7 +20,10 @@ async function getPage(brandSlug: string, pageSlug: string): Promise<Page> {
 }
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  const page = await getPage(params.brandSlug, params.pageSlug);
+  const page = await getPage(
+    decodeURIComponent(params.domain),
+    params.pageSlug,
+  );
   return {
     title: (page.editor_content as any)?.root?.title,
     description: (page.editor_content as any)?.root?.description,
