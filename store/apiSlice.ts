@@ -1843,11 +1843,22 @@ export const apiSlice = createApi({
         body: { order_id: payload.order_id },
       }),
     }),
+    addToGuestList: builder.mutation<
+      any,
+      { variant_id: string; name: string; number_of_tickets: number }
+    >({
+      query: (payload) => ({
+        url: `/admin/comp-ticket-invites/add-to-guest-list`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useAddToGuestListMutation,
   useAddGiftCardCodesByOrderIdMutation,
   useCreateDraftOrderInviteWithEmailMutation,
   useGetReviewBreakdownByUserQuery,

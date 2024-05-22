@@ -3,6 +3,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { isProduct } from "@guards/isProduct";
 import {
+  useAddToGuestListMutation,
   useCreateDraftOrderInviteWithEmailMutation,
   useGetDraftOrderInvitesQuery,
   useLazyGetProductQuery,
@@ -25,6 +26,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { formatDate } from "@utils/date";
+import { SelectInput } from "@components/forms/select-input";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -43,9 +45,11 @@ export type UpdateLinkValues = {
 export default function Page({ params }: any) {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showAddEmailInviteModal, setShowAddEmailInviteModal] = useState(false);
+  const [showAddToGuestListModal, setShowAddToGuestListModal] = useState(false);
   const [draftOrderInvite, setDraftOrderInvite] = useState<DraftOrderInvite>();
   const [createDraftOrderInviteWithEmail] =
     useCreateDraftOrderInviteWithEmailMutation();
+  const [addToGuestList] = useAddToGuestListMutation();
   const [getProduct] = useLazyGetProductQuery();
   const { data: invites, refetch } = useGetDraftOrderInvitesQuery(
     params.productId,
@@ -61,6 +65,21 @@ export default function Page({ params }: any) {
     };
     load();
   }, [getProduct, params.productId]);
+
+  const addToGuestListHandler = useErrorHandler(
+    async (values: {
+      name: string;
+      variant_id: string;
+      number_of_tickets: number;
+    }) => {
+      await addToGuestList(values).unwrap();
+      setShowAddToGuestListModal(false);
+    },
+    {
+      successMessage: "Added to guest list. No emails were sent.",
+      showLoader: true,
+    },
+  );
 
   const createEmailInviteLink = useErrorHandler(
     async (values: {
@@ -96,6 +115,12 @@ export default function Page({ params }: any) {
       </PageNameNew>
 
       <div className={"flex justify-end gap-x-2"}>
+        <button
+          className={"btn btn-primary btn-sm md:btn-md"}
+          onClick={() => setShowAddToGuestListModal(true)}
+        >
+          Add to Guest List
+        </button>
         <button
           className={"btn btn-primary btn-sm md:btn-md"}
           onClick={() => setShowAddEmailInviteModal(true)}
@@ -174,6 +199,72 @@ export default function Page({ params }: any) {
             onClose={() => setShowAddModal(false)}
             product={product}
           />
+        </div>
+      )}
+
+      {showAddToGuestListModal && (
+        <div
+          className={`modal cursor-pointer w-full max-w-full  ${showAddToGuestListModal ? "modal-open" : ""}`}
+        >
+          <div className="modal-box">
+            <Formik
+              initialValues={{
+                name: "",
+                variant_id: product.variants[0].id,
+                number_of_tickets: 2,
+              }}
+              onSubmit={addToGuestListHandler}
+            >
+              {(props) => (
+                <Form>
+                  <div className="flex flex-col gap-x-6 gap-y-4">
+                    <div className={"flex flex-col"}>
+                      <div
+                        className={
+                          "block text-sm font-medium leading-6 text-gray-900"
+                        }
+                      >
+                        The name will be added to the guest list. No emails will
+                        be sent.
+                      </div>
+                    </div>
+                    <TextInput
+                      placeholder={"Name of guest"}
+                      name={"name"}
+                      label={"Name"}
+                    />
+                    <SelectInput
+                      label={"Showtime"}
+                      options={product.variants}
+                      optionValueField={"id"}
+                      optionDisplayField={(v: any) => getVariantShowtimeOnly(v)}
+                      name={`variant_id`}
+                    />
+
+                    <TextInput
+                      label={"Number of Tickets"}
+                      name={"number_of_tickets"}
+                    />
+
+                    <div className="modal-action">
+                      <button
+                        className={"btn btn-sm btn-ghost"}
+                        onClick={() => setShowAddToGuestListModal(false)}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        className={"btn btn-primary btn-sm"}
+                        type={"submit"}
+                      >
+                        Add to Guest List
+                      </button>
+                    </div>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
         </div>
       )}
 
