@@ -176,6 +176,7 @@ export default function Page({ params }: any) {
                   <TableColumn>
                     {s.labels.map((l) => (
                       <span
+                        key={l.id}
                         onClick={async () => {
                           await handleRemoveLabel(s.id, l.id);
                         }}
