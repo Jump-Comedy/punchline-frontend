@@ -32,7 +32,7 @@ export default function Page({ params }: any) {
     const campaign = await updateCampaign(values).unwrap();
     await updateCampaignLabels({
       campaign_id: values.id as string,
-      label_ids: values.labels.map((v) => v.id),
+      label_ids: values.labels ? values.labels.map((v) => v.id) : [],
     }).unwrap();
     router.push(`/admin/events/${product?.id}/promote/${campaign.id}/review`);
   });

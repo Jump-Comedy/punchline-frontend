@@ -56,7 +56,7 @@ export type CampaignValues = {
     id: string;
     title: string;
   }[];
-  labels: Label[];
+  labels?: Label[];
 };
 
 type CampaignFormFieldsProps = {
