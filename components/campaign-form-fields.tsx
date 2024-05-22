@@ -10,6 +10,7 @@ import {
   CampaignStatus,
   EventListFilterTypes,
   FilterStrategy,
+  Label,
   SendStrategy,
   SubscriberFilter,
   SubscriberFilterOption,
@@ -26,6 +27,7 @@ import _ from "lodash";
 import useProductsToManage from "../hooks/products-to-manage";
 import { getVariantShowtimeOnly } from "./variant-info";
 import useCampaigns from "../hooks/campaigns";
+import useLabels from "@hooks/labels";
 
 export type CampaignValues = {
   id?: string;
@@ -54,6 +56,7 @@ export type CampaignValues = {
     id: string;
     title: string;
   }[];
+  labels: Label[];
 };
 
 type CampaignFormFieldsProps = {
@@ -66,6 +69,7 @@ export default function CampaignFormFields({
   formProps,
 }: CampaignFormFieldsProps) {
   const account = useSelector(selectAccount);
+  const { labels } = useLabels();
   const [subscriberFilters, setSubscriberFilters] = useState<
     SubscriberFilter[]
   >(initialValues.subscriberFilters);
@@ -80,7 +84,7 @@ export default function CampaignFormFields({
   useEffect(() => {
     formProps.values.subscriberFilters = subscriberFilters;
   }, [subscriberFilters]);
-  if (!account || !upcomingProducts || !sentCampaigns)
+  if (!account || !upcomingProducts || !sentCampaigns || !labels)
     return <div>Loading...</div>;
   return (
     <>
@@ -143,6 +147,25 @@ export default function CampaignFormFields({
                     From those subscribers, <strong>any</strong> matching the{" "}
                     <span className={"rounded bg-red-200 p-1"}>red</span>{" "}
                     criteria are excluded.
+                  </div>
+                )}
+
+                {formProps.values.filterStrategy ===
+                  FilterStrategy.APPLY_FILTERS && (
+                  <div className={"flex flex-col bg-green-200 rounded p-2"}>
+                    <div className={"label font-bold"}>
+                      Filter by which labels a subscriber has been tagged with{" "}
+                    </div>
+                    <Select
+                      isMulti
+                      defaultValue={initialValues.labels}
+                      getOptionLabel={(v: Label) => v.name}
+                      getOptionValue={(v: Label) => v.id as unknown as string}
+                      onChange={(labels: MultiValue<Label>) => {
+                        formProps.setFieldValue("labels", labels);
+                      }}
+                      options={labels}
+                    />
                   </div>
                 )}
 

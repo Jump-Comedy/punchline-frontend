@@ -15,17 +15,24 @@ import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { selectAccount } from "../../../../../../store/account-slice";
 import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
+import { useUpdateCampaignLabelsMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   const [updateCampaign] = useUpdateCampaignMutation();
   const account = useSelector(selectAccount);
   const initialValues = useCampaignInitialValues(params.campaignId);
+  const [updateCampaignLabels] = useUpdateCampaignLabelsMutation();
+
   const router = useRouter();
 
   const saveChanges = useToastErrorHandler(
     async (values: CampaignValues, nextAction: string) => {
       values.accountId = account?.id;
       const campaignResult = await updateCampaign(values).unwrap();
+      await updateCampaignLabels({
+        campaign_id: values.id as string,
+        label_ids: values.labels.map((v) => v.id),
+      }).unwrap();
       if (nextAction === "exit") {
         router.push("/admin/marketing/campaigns");
       } else if (nextAction === "next") {

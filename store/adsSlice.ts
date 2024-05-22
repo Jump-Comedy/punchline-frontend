@@ -8,6 +8,7 @@ import {
   AnalyticsElement,
   AnalyticsElementType,
   Brand,
+  Campaign,
   City,
   Label,
   MailingList,
@@ -550,11 +551,29 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    getCampaignFromAmplify: builder.query<Campaign, string>({
+      query: (campaign_id) => ({ url: `/api/campaigns/${campaign_id}` }),
+      transformResponse: (response: { data: Campaign }) => response.data,
+    }),
+    updateCampaignLabels: builder.mutation<
+      { status: string },
+      { campaign_id: string; label_ids: number[] }
+    >({
+      query: (payload) => ({
+        url: `/api/campaigns/${payload.campaign_id}/labels`,
+        method: "POST",
+        body: { ...payload, campaign_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateCampaignLabelsMutation,
+  useLazyGetCampaignFromAmplifyQuery,
   useRemoveLabelMutation,
   useLazyGetSubscriberQuery,
   useAssignLabelsMutation,

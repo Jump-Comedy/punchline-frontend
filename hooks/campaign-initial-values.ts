@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
-import { CampaignValues } from "../components/campaign-form-fields";
-import { useLazyGetCampaignQuery } from "../store/apiSlice";
+import { toastOptions } from "@utils/toast-options";
+import { CampaignValues } from "@components/campaign-form-fields";
+import { useLazyGetCampaignQuery } from "@store/apiSlice";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../store/account-slice";
-import { getVariantShowtimeOnly } from "../components/variant-info";
+import { selectAccount } from "@store/account-slice";
+import { getVariantShowtimeOnly } from "@components/variant-info";
+import { useLazyGetCampaignFromAmplifyQuery } from "@store/adsSlice";
 
 export default function useCampaignInitialValues(campaignId: string) {
   const [initialValues, setInitialValues] = useState<CampaignValues>();
   const [getCampaign] = useLazyGetCampaignQuery();
+  const [getCampaignFromAmplify] = useLazyGetCampaignFromAmplifyQuery();
   const account = useSelector(selectAccount);
 
   useEffect(() => {
@@ -17,6 +19,8 @@ export default function useCampaignInitialValues(campaignId: string) {
     const load = async () => {
       try {
         const campaign = await getCampaign(campaignId).unwrap();
+        const amplify_campaign =
+          await getCampaignFromAmplify(campaignId).unwrap();
         setInitialValues({
           id: campaign.id,
           name: campaign.name,
@@ -51,6 +55,7 @@ export default function useCampaignInitialValues(campaignId: string) {
               title: a.name,
             }),
           ),
+          labels: amplify_campaign.labels,
         });
       } catch (e: any) {
         toast.warning("Could not load campaign ", toastOptions);

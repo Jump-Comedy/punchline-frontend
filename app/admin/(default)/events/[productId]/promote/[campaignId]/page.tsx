@@ -17,10 +17,12 @@ import { FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
 import PromoteEventsHeader from "../../../../../../../components/promote-event-header";
 import CampaignSteps from "../../../../../../../components/campaign-steps";
 import { useToastErrorHandler } from "../../../../../../../hooks/toast-error-handler";
+import { useUpdateCampaignLabelsMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
   const [updateCampaign] = useUpdateCampaignMutation();
+  const [updateCampaignLabels] = useUpdateCampaignLabelsMutation();
   const initialValues = useCampaignInitialValues(params.campaignId);
   const router = useRouter();
   const account = useSelector(selectAccount);
@@ -28,6 +30,10 @@ export default function Page({ params }: any) {
   const update = useToastErrorHandler(async (values: CampaignValues) => {
     values.accountId = account?.id;
     const campaign = await updateCampaign(values).unwrap();
+    await updateCampaignLabels({
+      campaign_id: values.id as string,
+      label_ids: values.labels.map((v) => v.id),
+    }).unwrap();
     router.push(`/admin/events/${product?.id}/promote/${campaign.id}/review`);
   });
 
