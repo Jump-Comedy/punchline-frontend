@@ -380,6 +380,7 @@ export type Subscription = {
   unsubscribed_at: Date;
   subscriber: Subscriber;
   activities: SubscriptionActivity[];
+  labels: Label[];
 };
 
 export type Subscriber = {

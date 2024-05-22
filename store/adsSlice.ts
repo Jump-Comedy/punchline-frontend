@@ -521,11 +521,24 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    assignLabels: builder.mutation<
+      { status: string },
+      { subscription_ids: string[]; label_ids: number[] }
+    >({
+      query: (payload) => ({
+        url: `/api/labels/assign`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useAssignLabelsMutation,
   useCreateLabelMutation,
   useLazyGetLabelsQuery,
   useCreatePageMutation,

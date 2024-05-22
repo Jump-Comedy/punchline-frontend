@@ -8,6 +8,10 @@ import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
+import TableColumn from "@components/tables/table-column";
+import TableWrapper from "@components/tables/table-wrapper";
+import EmptyListState from "@components/empty-list-state";
+import { MarketingTabs } from "@components/mailing-list-tabs";
 
 export default function Page() {
   const { labels, refetch } = useLabels();
@@ -28,6 +32,7 @@ export default function Page() {
 
   return (
     <div>
+      <MarketingTabs activeId={"labels"} />
       <PageNameNew title={"Labels"}>
         <button
           onClick={() => setShowAddModal(true)}
@@ -37,12 +42,29 @@ export default function Page() {
         </button>
       </PageNameNew>
 
-      {JSON.stringify(labels)}
+      {labels.length !== 0 ? (
+        <TableWrapper>
+          <thead>
+            <tr>
+              <TableColumn heading={true}>Name</TableColumn>
+            </tr>
+          </thead>
+          <tbody>
+            {labels.map((label) => (
+              <tr key={label.id}>
+                <TableColumn>{label.name}</TableColumn>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrapper>
+      ) : (
+        <EmptyListState list={labels} message={"No labels exist"} />
+      )}
 
       {showAddModal && (
         <dialog className="modal modal-open">
           <div className="modal-box">
-            <h3 className="font-bold text-lg">Create Labek</h3>
+            <h3 className="font-bold text-lg">Create Label</h3>
             <p className="py-4">Enter a label name.</p>
 
             <Formik onSubmit={handleCreateLabel} initialValues={{}}>
