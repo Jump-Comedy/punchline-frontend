@@ -14,7 +14,6 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
   const [createLabel] = useCreateLabelMutation();
-  if (!labels) return <div>Loading...</div>;
 
   const handleCreateLabel = useErrorHandler(
     async (values) => {
@@ -25,6 +24,8 @@ export default function Page() {
     },
     { successMessage: "Label created" },
   );
+  if (!labels) return <div>Loading...</div>;
+
   return (
     <div>
       <PageNameNew title={"Labels"}>
