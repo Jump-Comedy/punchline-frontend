@@ -1,11 +1,9 @@
-import {
-  useLazyGetSubscriberQuery,
-  useLazyGetSubscriptionActivitiesQuery,
-} from "../store/apiSlice";
+import { useLazyGetSubscriptionActivitiesQuery } from "../store/apiSlice";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { Subscriber, SubscriptionActivity } from "../models/models";
 import { getVariantShowtimeOnly } from "./variant-info";
+import { useLazyGetSubscriberQuery } from "@store/adsSlice";
 
 type ViewSubscriptionActivities = {
   subscriberId: string;

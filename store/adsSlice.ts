@@ -17,6 +17,7 @@ import {
   ProductCategory,
   ReferenceData,
   SeatPrice,
+  Subscriber,
   Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
@@ -533,11 +534,16 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    getSubscriber: builder.query<Subscriber, string>({
+      query: (subscriberId) => ({ url: `/api/subscribers/${subscriberId}` }),
+      transformResponse: (response: { data: Subscriber }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetSubscriberQuery,
   useAssignLabelsMutation,
   useCreateLabelMutation,
   useLazyGetLabelsQuery,

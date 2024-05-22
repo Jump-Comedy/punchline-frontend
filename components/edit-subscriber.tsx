@@ -1,17 +1,15 @@
 import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
-import {
-  useLazyGetSubscriberQuery,
-  useSaveSubscriberMutation,
-} from "../store/apiSlice";
+import { useSaveSubscriberMutation } from "@store/apiSlice";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import CountryField from "./forms/countries-field";
 import ProvincesField from "./forms/provinces-field";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { ToastContainer } from "react-toastify";
-import { Subscriber } from "../models/models";
+import { Subscriber } from "@models/models";
 import ParticipantsField from "./forms/participants-field";
+import { useLazyGetSubscriberQuery } from "@store/adsSlice";
 
 type EditSubscriberProps = {
   subscriberId: string;

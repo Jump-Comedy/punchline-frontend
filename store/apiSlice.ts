@@ -1770,10 +1770,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Order }) => response.data,
     }),
-    getSubscriber: builder.query<Subscriber, string>({
-      query: (subscriberId) => ({ url: `/admin/subscribers/${subscriberId}` }),
-      transformResponse: (response: { data: Subscriber }) => response.data,
-    }),
     saveSubscriber: builder.mutation<Subscriber, SubscriberValues>({
       query: (payload) => ({
         url: `/admin/subscribers/${payload.subscriberId}`,
@@ -1874,7 +1870,6 @@ export const {
   useLazyGetAllParticipantsQuery,
   useLazyGetSubscriptionActivitiesQuery,
   useSaveSubscriberMutation,
-  useLazyGetSubscriberQuery,
   useUpdateParticipantProfileMutation,
   useSwapTicketsMutation,
   useGetCustomerPaysPriceMutation,
