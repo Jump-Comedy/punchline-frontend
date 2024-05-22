@@ -372,7 +372,8 @@ export type Campaign = {
   thumbnail: string;
   excludedAudiences: ProductVariant[];
   excludedOpenedCampaigns: Campaign[];
-  labels: Label[];
+  included_labels: Label[];
+  excluded_labels: Label[];
 };
 
 export type Subscription = {

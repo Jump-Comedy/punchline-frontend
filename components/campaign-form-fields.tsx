@@ -56,7 +56,8 @@ export type CampaignValues = {
     id: string;
     title: string;
   }[];
-  labels?: Label[];
+  included_labels?: Label[];
+  excluded_labels?: Label[];
 };
 
 type CampaignFormFieldsProps = {
@@ -158,11 +159,11 @@ export default function CampaignFormFields({
                     </div>
                     <Select
                       isMulti
-                      defaultValue={initialValues.labels}
+                      defaultValue={initialValues.included_labels}
                       getOptionLabel={(v: Label) => v.name}
                       getOptionValue={(v: Label) => v.id as unknown as string}
                       onChange={(labels: MultiValue<Label>) => {
-                        formProps.setFieldValue("labels", labels);
+                        formProps.setFieldValue("included_labels", labels);
                       }}
                       options={labels}
                     />
@@ -343,6 +344,25 @@ export default function CampaignFormFields({
                       </div>
                     ),
                   )}
+
+                {formProps.values.filterStrategy ===
+                  FilterStrategy.APPLY_FILTERS && (
+                  <div className={"flex flex-col bg-red-200 rounded p-2"}>
+                    <div className={"label font-bold"}>
+                      Exclude subscribers tagged with the following labels{" "}
+                    </div>
+                    <Select
+                      isMulti
+                      defaultValue={initialValues.excluded_labels}
+                      getOptionLabel={(v: Label) => v.name}
+                      getOptionValue={(v: Label) => v.id as unknown as string}
+                      onChange={(labels: MultiValue<Label>) => {
+                        formProps.setFieldValue("excluded_labels", labels);
+                      }}
+                      options={labels}
+                    />
+                  </div>
+                )}
 
                 {formProps.values.filterStrategy ===
                   FilterStrategy.APPLY_FILTERS && (

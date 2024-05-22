@@ -55,7 +55,8 @@ export default function useCampaignInitialValues(campaignId: string) {
               title: a.name,
             }),
           ),
-          labels: amplify_campaign.labels,
+          included_labels: amplify_campaign.included_labels,
+          excluded_labels: amplify_campaign.excluded_labels,
         });
       } catch (e: any) {
         toast.warning("Could not load campaign ", toastOptions);

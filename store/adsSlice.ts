@@ -557,7 +557,11 @@ export const adsSlice = createApi({
     }),
     updateCampaignLabels: builder.mutation<
       { status: string },
-      { campaign_id: string; label_ids: number[] }
+      {
+        campaign_id: string;
+        included_label_ids: number[];
+        excluded_label_ids: number[];
+      }
     >({
       query: (payload) => ({
         url: `/api/campaigns/${payload.campaign_id}/labels`,

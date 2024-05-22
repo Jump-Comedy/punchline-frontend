@@ -31,7 +31,12 @@ export default function Page({ params }: any) {
       const campaignResult = await updateCampaign(values).unwrap();
       await updateCampaignLabels({
         campaign_id: values.id as string,
-        label_ids: values.labels ? values.labels.map((v) => v.id) : [],
+        included_label_ids: values.included_labels
+          ? values.included_labels.map((v) => v.id)
+          : [],
+        excluded_label_ids: values.excluded_labels
+          ? values.excluded_labels.map((v) => v.id)
+          : [],
       }).unwrap();
       if (nextAction === "exit") {
         router.push("/admin/marketing/campaigns");
