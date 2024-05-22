@@ -538,11 +538,24 @@ export const adsSlice = createApi({
       query: (subscriberId) => ({ url: `/api/subscribers/${subscriberId}` }),
       transformResponse: (response: { data: Subscriber }) => response.data,
     }),
+    removeLabel: builder.mutation<
+      { status: string },
+      { subscription_id: string; label_id: number[] }
+    >({
+      query: (payload) => ({
+        url: `/api/labels/remove`,
+        method: "DELETE",
+        body: payload,
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useRemoveLabelMutation,
   useLazyGetSubscriberQuery,
   useAssignLabelsMutation,
   useCreateLabelMutation,

@@ -23,8 +23,12 @@ import { TextInput } from "@components/forms/text-input";
 import { PageNameNew } from "@components/page-name-new";
 import useLabels from "@hooks/labels";
 import Select, { MultiValue } from "react-select";
-import { useAssignLabelsMutation } from "@store/adsSlice";
+import {
+  useAssignLabelsMutation,
+  useRemoveLabelMutation,
+} from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import { FaX } from "react-icons/fa6";
 
 export default function Page({ params }: any) {
   const [getListSubscribers, status] = useLazyGetListSubscribersQuery();
@@ -39,6 +43,17 @@ export default function Page({ params }: any) {
     defaultPaginationInput,
   );
   const [assignLabels] = useAssignLabelsMutation();
+  const [removeLabel] = useRemoveLabelMutation();
+  const handleRemoveLabel = useErrorHandler(
+    async (subscription_id, label_id) => {
+      await removeLabel({
+        subscription_id,
+        label_id,
+      }).unwrap();
+      loadItems(paginationInput);
+    },
+    { successMessage: "Labels updated" },
+  );
   const handleAssignLabels = useErrorHandler(
     async () => {
       await assignLabels({
@@ -160,7 +175,14 @@ export default function Page({ params }: any) {
                   <TableColumn>{s.subscriber.country}</TableColumn>
                   <TableColumn>
                     {s.labels.map((l) => (
-                      <span className={"badge badge-sm mr-.5"}>{l.name}</span>
+                      <span
+                        onClick={async () => {
+                          await handleRemoveLabel(s.id, l.id);
+                        }}
+                        className={"badge badge-md flex gap-x-1"}
+                      >
+                        <FaX className={"text-xs"} /> <span>{l.name}</span>
+                      </span>
                     ))}
                   </TableColumn>
                   <TableColumn>
