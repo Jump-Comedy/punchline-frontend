@@ -91,7 +91,6 @@ export default function Page() {
                     <span className={"label-text"}>Brand Logo</span>
                     <SingleImageUploadAndDisplay
                       onValidationFailed={onImageValidationFailed}
-                      validateSquare={true}
                       formProps={props}
                     />
                   </div>
