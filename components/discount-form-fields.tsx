@@ -128,7 +128,7 @@ export function DiscountFormFields({
               )}
               <div className="form-control w-full">
                 <SelectInput
-                  label="Select Allocation"
+                  label="Allocation (Item discounts each ticket in order, Total discounts the order total)"
                   className="select w-full select-bordered"
                   name="rule.allocation"
                   options={["total", "item"]}
