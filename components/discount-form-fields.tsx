@@ -110,7 +110,7 @@ export function DiscountFormFields({
               </div>
               <div className="form-control w-full">
                 <TextInput
-                  label="Usage Limit (Leave blank for unlimited)"
+                  label="Usage Limit (How many orders this can be applied to - leave blank for unlimited)"
                   type="text"
                   name={"usage_limit"}
                   className="input input-bordered w-full"
