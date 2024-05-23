@@ -5,6 +5,7 @@ import { setSite } from "@store/site-slice";
 import { fetchCart } from "@store/cart-slice";
 import { LocationResult } from "@models/models";
 import { useAppDispatch } from "@store/store";
+import { useGetBrandByDomainQuery } from "@store/adsSlice";
 
 async function initializeLocation() {
   let locationData: LocationResult | null;
@@ -29,19 +30,21 @@ async function getIpToLocation(): Promise<LocationResult | null> {
 }
 export default function Layout({ children, params }: any) {
   const domain = decodeURIComponent(params.domain);
-  const site = JSON.parse(process.env.NEXT_PUBLIC_STORE_CONFIG as string);
+  const { data: site } = useGetBrandByDomainQuery(domain);
 
   const dispatch = useAppDispatch();
 
   useEffect(() => {
+    if (!site) return;
     const load = async () => {
       await initializeLocation();
       dispatch(fetchCart());
       dispatch(setSite(site));
     };
     load();
-  }, []);
+  }, [site]);
 
+  if (!site) return <></>;
   return (
     <StoreLayout>
       <div className="max-w-2xl mx-auto pb-24 pt-4 px-4 sm:px-6 lg:max-w-7xl lg:px-8">

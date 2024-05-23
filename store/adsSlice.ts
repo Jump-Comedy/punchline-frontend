@@ -571,11 +571,16 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    getBrandByDomain: builder.query<any, string>({
+      query: (domain) => ({ url: `/store/brands/${domain}` }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetBrandByDomainQuery,
   useUpdateCampaignLabelsMutation,
   useLazyGetCampaignFromAmplifyQuery,
   useRemoveLabelMutation,
