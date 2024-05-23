@@ -1,13 +1,16 @@
 "use client";
-import { PageName } from "../../../../../components/page-name";
+import { PageName } from "@components/page-name";
 import * as React from "react";
 import GiftCardFormFields, {
   GiftCardValues,
-} from "../../../../../components/gift-card-form-fields";
-import { useAddGiftCardMutation } from "../../../../../store/apiSlice";
+} from "@components/gift-card-form-fields";
+import { useAddGiftCardMutation } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page() {
   const [addGiftCard] = useAddGiftCardMutation();
@@ -32,6 +35,13 @@ export default function Page() {
 
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={"/admin/gift-cards"}
+          text={"Manage Gift Cards"}
+        />
+        <BreadcrumbsLastItem text={`Create Gift Card`} />
+      </BreadcrumbsWrapper>
       <PageName title={"Create Gift Card"} />
       <ToastContainer />
       <GiftCardFormFields
