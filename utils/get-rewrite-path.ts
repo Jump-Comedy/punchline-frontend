@@ -19,5 +19,6 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b${path}`;
     }
   }
+  console.log("HOST, ROOT, PATH ", hostname, root_domain, rewritePath);
   return rewritePath;
 }
