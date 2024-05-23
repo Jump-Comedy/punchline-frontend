@@ -15,10 +15,20 @@ describe("get rewrite path", () => {
         `/b/${root_domain}/e/abc`,
       );
     });
-    it("branded sub-page on root domain", () => {
+    it("branded sub-page on root domain when brand slug is not domain", () => {
       expect(getRewritePath(root_domain, root_domain, "/b/abc")).to.be.equals(
         `/b/${root_domain}/b/abc`,
       );
+    });
+    it("branded sub-page on root domain when brand slug is a domain (index page)", () => {
+      expect(
+        getRewritePath(root_domain, root_domain, "/b/abc.com"),
+      ).to.be.equals(`/b/abc.com/b/index`);
+    });
+    it("branded sub-page on root domain when brand slug is a domain (non-index page)", () => {
+      expect(
+        getRewritePath(root_domain, root_domain, "/b/abc.com/sub-page"),
+      ).to.be.equals(`/b/abc.com/b/sub-page`);
     });
   });
   describe("non-root domain is hostname", () => {
