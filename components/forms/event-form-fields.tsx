@@ -94,6 +94,7 @@ export type EventValues = {
   externalOrderUrl?: string;
   lowInventoryMessage?: string;
   isTaxable: boolean;
+  add_to_cart_message?: string;
 };
 const emptyShow: Show = {
   startDateTime: "",
@@ -482,6 +483,14 @@ export function EventFormFields({
                         defaultChecked={props.values.isTaxable}
                         label={"Is Taxable?"}
                         name={`isTaxable`}
+                      />
+                      <TextInput
+                        textarea={true}
+                        name="add_to_cart_message"
+                        label={"Add to Cart Message"}
+                        placeholder={
+                          "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
+                        }
                       />
 
                       {account?.tradableBitsAccountId && (

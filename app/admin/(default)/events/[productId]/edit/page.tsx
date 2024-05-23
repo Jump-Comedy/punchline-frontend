@@ -54,6 +54,7 @@ export default function Page({ params }: any) {
       description: product.description as string,
       status: product.status,
       accountId: product.account.id,
+      add_to_cart_message: product.add_to_cart_message,
       thumbnail: product.thumbnail
         ? product.thumbnail
         : "https://i.imgur.com/Z4mnGwR.png",

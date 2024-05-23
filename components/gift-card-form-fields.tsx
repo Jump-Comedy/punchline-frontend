@@ -177,6 +177,15 @@ export default function GiftCardFormFields({
                 defaultDisplay="Choose a Category"
                 options={productCategories}
               />
+
+              <TextInput
+                textarea={true}
+                name="add_to_cart_message"
+                label={"Add to Cart Message"}
+                placeholder={
+                  "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
+                }
+              />
             </div>
             <div className={"flex flex-col gap-y-4"}>
               <EventPreviewLinks

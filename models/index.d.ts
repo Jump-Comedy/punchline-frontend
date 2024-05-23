@@ -46,5 +46,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     featured_reviews: FeaturedProductReview[];
     isPass: boolean;
     reservation_option_on_checkout: boolean;
+    add_to_cart_message: string;
   }
 }

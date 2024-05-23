@@ -47,6 +47,9 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [loadingAddToCart, setLoadingAddToCart] = useState(false);
   const dispatch = useAppDispatch();
+  const [addToCartMessageRead, setAddToCartMessageRead] = useState(false);
+  const [showAddToCartMessage, setShowAddToCartMessage] = useState(false);
+  const [action, setAction] = useState("");
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [payWhatYouCanPrice, setPayWhatYouCanPrice] = useState<number>();
   const [descriptionCanExpand, setDescriptionCanExpand] = useState(
@@ -83,8 +86,20 @@ export default function ProductDetail({ product }: { product: Product }) {
     });
   }, [posthog]);
 
-  const addToCart = async (action: string) => {
-    if (!cart) return;
+  const addToCart = async (
+    action: string,
+    options?: { skip_add_to_cart_message_check?: boolean },
+  ) => {
+    if (
+      product.add_to_cart_message &&
+      product.add_to_cart_message.trim() !== "" &&
+      !addToCartMessageRead &&
+      !options?.skip_add_to_cart_message_check
+    ) {
+      setShowAddToCartMessage(true);
+      setAction(action);
+      return;
+    }
     setLoadingAddToCart(true);
     const lineItem = {
       variant_id: selectedVariant?.id as string,
@@ -92,7 +107,7 @@ export default function ProductDetail({ product }: { product: Product }) {
       pay_what_you_can_price: payWhatYouCanPrice,
     };
     const result = await dispatch(
-      addLineItemToCart({ ...lineItem, cartId: cart.id as string }),
+      addLineItemToCart({ ...lineItem, cartId: cart?.id as string }),
     );
     if (isApiError(result.payload)) {
       toastWarning(result.payload);
@@ -341,6 +356,26 @@ export default function ProductDetail({ product }: { product: Product }) {
           {/* Product form */}
         </div>
       </div>
+      {showAddToCartMessage && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <div className="flex flex-col items-center text-center">
+              <p className="py-4 text-2xl">{product.add_to_cart_message}</p>
+
+              <button
+                className={"btn btn-primary"}
+                onClick={() => {
+                  setAddToCartMessageRead(true);
+                  setShowAddToCartMessage(false);
+                  addToCart(action, { skip_add_to_cart_message_check: true });
+                }}
+              >
+                Acknowledge
+              </button>
+            </div>
+          </div>
+        </dialog>
+      )}
       <ToastContainer />
       <PageViewTracker analyticsElements={product.account.analytics_elements} />
     </>
