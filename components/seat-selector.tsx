@@ -24,6 +24,7 @@ import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { useRouter } from "next/navigation";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
+import SeatsSelectedStatus from "@components/seats-selected-status";
 
 export type ReserveSeatValues = {
   cartId?: string;
@@ -151,20 +152,12 @@ export default function SeatSelector() {
                   </div>
                 </div>
                 <div className="font-bold text-lg text-center flex flex-col gap-y-2">
-                  <div>
-                    Selected {seatsSelected.length} of{" "}
-                    {seatingChartContainer.seatSelectionsRequired} seats .
-                  </div>
-                  <div className={"h-10"}>
-                    {seatsSelected.map((s) => (
-                      <span
-                        key={s.seatId}
-                        className={"badge badge-secondary mr-2"}
-                      >
-                        {s.seatNumber}
-                      </span>
-                    ))}
-                  </div>
+                  <SeatsSelectedStatus
+                    seatsSelected={seatsSelected}
+                    seatSelectionsRequired={
+                      seatingChartContainer.seatSelectionsRequired
+                    }
+                  />
                   <div className={"text-gray-500 text-xs"}>
                     You have 10 minutes to checkout after selecting seats. For
                     support, contact info@mycomedytickets.com
