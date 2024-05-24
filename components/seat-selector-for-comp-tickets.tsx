@@ -14,6 +14,7 @@ import { getVariantDisplayTitle } from "./variant-info";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { ReserveSeatValues } from "./seat-selector";
+import SeatsSelectedStatus from "@components/seats-selected-status";
 
 export default function SeatSelectorForCompTickets({
   variantSeating,
@@ -112,13 +113,12 @@ export default function SeatSelectorForCompTickets({
                   </div>
                 </div>
                 <div className="font-bold text-lg text-center flex flex-col gap-y-2">
-                  <div>
-                    Please select{" "}
-                    <span className={"font-bold"}>
-                      {seatingChartContainer.seatSelectionsRequired}
-                    </span>{" "}
-                    seats.
-                  </div>
+                  <SeatsSelectedStatus
+                    seatsSelected={seatsSelected}
+                    seatSelectionsRequired={
+                      seatingChartContainer.seatSelectionsRequired
+                    }
+                  />
                   <div className={"text-gray-500 text-xs"}>
                     You have 10 minutes to checkout after selecting seats. For
                     support, contact info@mycomedytickets.com
