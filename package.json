@@ -15,7 +15,7 @@
     "@fontsource/roboto": "^4.5.8",
     "@headlessui/react": "^1.7.14",
     "@heroicons/react": "1.0.6",
-    "@measured/puck": "^0.15.0-canary.46aa8ff",
+    "@measured/puck": "^0.15.0-canary.e0448f0",
     "@medusajs/medusa-js": "6.1.4",
     "@pixi/react": "^7.1.0",
     "@reduxjs/toolkit": "^1.9.1",
