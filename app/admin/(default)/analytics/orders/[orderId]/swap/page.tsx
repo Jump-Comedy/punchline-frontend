@@ -1,6 +1,7 @@
 "use client";
 import {
   useGetOrderDetailQuery,
+  useLazyGetProductVariantQuery,
   useSwapTicketsMutation,
 } from "@store/apiSlice";
 import { Form, Formik } from "formik";
@@ -17,19 +18,52 @@ import { FaCircleNotch } from "react-icons/fa";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
+import { SeatNumberAndId } from "@utils/seating-map/seat";
+import { ReserveSeatValues } from "@components/seat-selector";
+import { VariantSeating } from "@utils/seating";
 
 export type SwapValues = {
   variantId: string;
   lineItemId: string;
+  seatSelections: SeatNumberAndId[];
 };
+
+function getSeatSelectionsRequired(lineItem: LineItem): number {
+  return lineItem.fulfilled_quantity || 0 - (lineItem.returned_quantity || 0);
+}
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
   const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING, 50);
   const [lineItem, setLineItem] = useState<LineItem>();
   const [variants, setVariants] = useState<ProductVariant[]>();
   const [variant, setVariant] = useState<ProductVariant>();
+  const [variantId, setVariantId] = useState<string>();
   const [swapTickets] = useSwapTicketsMutation();
   const [swappingLoader, setSwappingLoader] = useState(false);
+  const [seatSelections, setSeatSelections] = useState<SeatNumberAndId[]>([]);
+  const [getProductVariant] = useLazyGetProductVariantQuery();
+  const [variantSeating, setVariantSeating] = useState<VariantSeating>();
+  const [determinedSeatingStatus, setDeterminedSeatingStatus] = useState(false);
+
+  useEffect(() => {
+    if (!variantId || !lineItem) return;
+    setDeterminedSeatingStatus(false);
+    getProductVariant(variantId).then((r) => {
+      const variant = r.data;
+      if (variant) {
+        setVariant(r.data);
+        if (variant.seatingChart) {
+          setVariantSeating({
+            seatSelectionsRequired: getSeatSelectionsRequired(lineItem),
+            variantId: variant.id,
+            seatSelections: [],
+          });
+        }
+        setDeterminedSeatingStatus(true);
+      }
+    });
+  }, [variantId, lineItem]);
 
   useEffect(() => {
     if (!order) return;
@@ -40,7 +74,7 @@ export default function Page({ params }: any) {
     async (values: SwapValues) => {
       if (!order) return;
       setSwappingLoader(true);
-      await swapTickets(values).unwrap();
+      await swapTickets({ ...values, seatSelections }).unwrap();
       setSwappingLoader(false);
     },
     "Successfully swapped tickets. Customer has been emailed.",
@@ -69,6 +103,7 @@ export default function Page({ params }: any) {
           initialValues={{
             variantId: "",
             lineItemId: lineItem.id,
+            seatSelections: [],
           }}
           onSubmit={createSwap}
         >
@@ -115,11 +150,6 @@ export default function Page({ params }: any) {
                         );
                         if (product) {
                           setVariants(product.variants);
-                          setVariant(product.variants[0]);
-                          props.setFieldValue(
-                            "variantId",
-                            product.variants[0].id,
-                          );
                         }
                       }}
                       optionDisplayField="title"
@@ -129,13 +159,13 @@ export default function Page({ params }: any) {
 
                     {variants && (
                       <SelectInput
+                        defaultDisplayValue={""}
+                        defaultDisplay={"Select a Show"}
                         label={"Showtime to Swap In"}
                         name={`variantId`}
-                        onChange={(e: any) => {
+                        onChange={async (e: any) => {
                           props.handleChange(e);
-                          setVariant(
-                            variants?.find((v) => v.id === e.target.value),
-                          );
+                          setVariantId(e.target.value);
                         }}
                         optionDisplayField={(v: ProductVariant) =>
                           getVariantShowtimeOnly(v)
@@ -149,7 +179,7 @@ export default function Page({ params }: any) {
                 <div>
                   {variant && (
                     <>
-                      {!swappingLoader && (
+                      {!swappingLoader && determinedSeatingStatus && (
                         <button type={"submit"} className={"btn btn-primary"}>
                           Swap Tickets
                         </button>
@@ -165,6 +195,17 @@ export default function Page({ params }: any) {
           )}
         </Formik>
       </div>
+      {variantSeating && (
+        <SeatSelectorForCompTickets
+          variantSeating={variantSeating}
+          onSeatsSelected={(values: ReserveSeatValues) => {
+            setSeatSelections(values.seatNumbersAndIds);
+          }}
+          onCancel={() => {
+            setVariant(undefined);
+          }}
+        />
+      )}
       <ToastContainer />
     </>
   );

@@ -262,7 +262,8 @@ export const apiSlice = createApi({
       invalidatesTags: ["Products"],
     }),
     getProductVariant: builder.query<ProductVariant, string>({
-      query: (productVariantId) => `/store/variants/${productVariantId}`,
+      query: (productVariantId) =>
+        `/store/variants/${productVariantId}?expand=seatingChart,product`,
       transformResponse: (response: { variant: ProductVariant }) =>
         response.variant,
     }),
