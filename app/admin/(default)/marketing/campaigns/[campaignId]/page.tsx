@@ -1,27 +1,26 @@
 "use client";
-import { useUpdateCampaignMutation } from "../../../../../../store/apiSlice";
-import { toast, ToastContainer } from "react-toastify";
+import { useUpdateCampaignMutation } from "@store/apiSlice";
+import { ToastContainer } from "react-toastify";
 import CampaignFormFields, {
   CampaignValues,
-} from "../../../../../../components/campaign-form-fields";
+} from "@components/campaign-form-fields";
 import * as React from "react";
-import CampaignSteps from "../../../../../../components/campaign-steps";
-import { toastOptions } from "../../../../../../utils/toast-options";
-import useCampaignInitialValues from "../../../../../../hooks/campaign-initial-values";
+import CampaignSteps from "@components/campaign-steps";
+import useCampaignInitialValues from "@hooks/campaign-initial-values";
 import { Form, Formik } from "formik";
 import Link from "next/link";
 import { FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../../store/account-slice";
-import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
-import { useUpdateCampaignLabelsMutation } from "@store/adsSlice";
+import { selectAccount } from "@store/account-slice";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   const [updateCampaign] = useUpdateCampaignMutation();
   const account = useSelector(selectAccount);
   const initialValues = useCampaignInitialValues(params.campaignId);
-  const [updateCampaignLabels] = useUpdateCampaignLabelsMutation();
+  const [updateCampaignAmplify] = useUpdateCampaignAmplifyMutation();
 
   const router = useRouter();
 
@@ -29,8 +28,11 @@ export default function Page({ params }: any) {
     async (values: CampaignValues, nextAction: string) => {
       values.accountId = account?.id;
       const campaignResult = await updateCampaign(values).unwrap();
-      await updateCampaignLabels({
+      await updateCampaignAmplify({
         campaign_id: values.id as string,
+        included_variant_ids: values.included_variants
+          ? values.included_variants.map((v) => v.id)
+          : [],
         included_label_ids: values.included_labels
           ? values.included_labels.map((v) => v.id)
           : [],

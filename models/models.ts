@@ -374,6 +374,7 @@ export type Campaign = {
   excludedOpenedCampaigns: Campaign[];
   included_labels: Label[];
   excluded_labels: Label[];
+  included_variants: ProductVariant[];
 };
 
 export type Subscription = {

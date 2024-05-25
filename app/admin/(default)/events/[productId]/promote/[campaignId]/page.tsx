@@ -1,28 +1,25 @@
 "use client";
-import {
-  useGetProductQuery,
-  useUpdateCampaignMutation,
-} from "../../../../../../../store/apiSlice";
+import { useGetProductQuery, useUpdateCampaignMutation } from "@store/apiSlice";
 import CampaignFormFields, {
   CampaignValues,
-} from "../../../../../../../components/campaign-form-fields";
+} from "@components/campaign-form-fields";
 import * as React from "react";
-import useCampaignInitialValues from "../../../../../../../hooks/campaign-initial-values";
+import useCampaignInitialValues from "@hooks/campaign-initial-values";
 import { Form, Formik } from "formik";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../../../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import Link from "next/link";
 import { FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
-import PromoteEventsHeader from "../../../../../../../components/promote-event-header";
-import CampaignSteps from "../../../../../../../components/campaign-steps";
-import { useToastErrorHandler } from "../../../../../../../hooks/toast-error-handler";
-import { useUpdateCampaignLabelsMutation } from "@store/adsSlice";
+import PromoteEventsHeader from "@components/promote-event-header";
+import CampaignSteps from "@components/campaign-steps";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
   const [updateCampaign] = useUpdateCampaignMutation();
-  const [updateCampaignLabels] = useUpdateCampaignLabelsMutation();
+  const [updateCampaignAmplify] = useUpdateCampaignAmplifyMutation();
   const initialValues = useCampaignInitialValues(params.campaignId);
   const router = useRouter();
   const account = useSelector(selectAccount);
@@ -30,8 +27,11 @@ export default function Page({ params }: any) {
   const update = useToastErrorHandler(async (values: CampaignValues) => {
     values.accountId = account?.id;
     const campaign = await updateCampaign(values).unwrap();
-    await updateCampaignLabels({
+    await updateCampaignAmplify({
       campaign_id: values.id as string,
+      included_variant_ids: values.included_variants
+        ? values.included_variants.map((v) => v.id)
+        : [],
       included_label_ids: values.included_labels
         ? values.included_labels.map((v) => v.id)
         : [],

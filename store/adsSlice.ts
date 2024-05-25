@@ -555,16 +555,17 @@ export const adsSlice = createApi({
       query: (campaign_id) => ({ url: `/api/campaigns/${campaign_id}` }),
       transformResponse: (response: { data: Campaign }) => response.data,
     }),
-    updateCampaignLabels: builder.mutation<
+    updateCampaignAmplify: builder.mutation<
       { status: string },
       {
         campaign_id: string;
+        included_variant_ids: string[];
         included_label_ids: number[];
         excluded_label_ids: number[];
       }
     >({
       query: (payload) => ({
-        url: `/api/campaigns/${payload.campaign_id}/labels`,
+        url: `/api/campaigns/${payload.campaign_id}`,
         method: "POST",
         body: { ...payload, campaign_id: undefined },
       }),
@@ -581,7 +582,7 @@ export const adsSlice = createApi({
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
   useGetBrandByDomainQuery,
-  useUpdateCampaignLabelsMutation,
+  useUpdateCampaignAmplifyMutation,
   useLazyGetCampaignFromAmplifyQuery,
   useRemoveLabelMutation,
   useLazyGetSubscriberQuery,

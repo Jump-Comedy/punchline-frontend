@@ -11,13 +11,14 @@ import {
   EventListFilterTypes,
   FilterStrategy,
   Label,
+  ProductVariant,
   SendStrategy,
   SubscriberFilter,
   SubscriberFilterOption,
-} from "../models/models";
+} from "@models/models";
 import { CheckboxInput } from "./forms/checkbox-input";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import { RadioInput } from "./forms/radio-input";
 import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
@@ -52,6 +53,7 @@ export type CampaignValues = {
     id: string;
     title: string;
   }[];
+  included_variants?: ProductVariant[];
   excludedOpenedCampaigns?: {
     id: string;
     title: string;
@@ -75,9 +77,7 @@ export default function CampaignFormFields({
     SubscriberFilter[]
   >(initialValues.subscriberFilters);
   const { campaigns: sentCampaigns } = useCampaigns(CampaignStatus.SENT);
-  const upcomingProducts = useProductsToManage(
-    EventListFilterTypes.SHOW_UPCOMING,
-  );
+  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   function isStrategy(strategy: SendStrategy): boolean {
     return strategy.toString() === formProps.values.sendStrategy?.toString();
   }
@@ -85,7 +85,7 @@ export default function CampaignFormFields({
   useEffect(() => {
     formProps.values.subscriberFilters = subscriberFilters;
   }, [subscriberFilters]);
-  if (!account || !upcomingProducts || !sentCampaigns || !labels)
+  if (!account || !allProducts || !sentCampaigns || !labels)
     return <div>Loading...</div>;
   return (
     <>
@@ -166,6 +166,50 @@ export default function CampaignFormFields({
                         formProps.setFieldValue("included_labels", labels);
                       }}
                       options={labels}
+                    />
+                  </div>
+                )}
+
+                {formProps.values.filterStrategy ===
+                  FilterStrategy.APPLY_FILTERS && (
+                  <div className={"flex flex-col bg-green-200 rounded p-2"}>
+                    <div className={"label font-bold"}>
+                      Include subscribers who purchased tickets to the following
+                      shows
+                    </div>
+
+                    <Select
+                      isMulti
+                      defaultValue={initialValues.included_variants?.map(
+                        (v) => ({
+                          id: v.id,
+                          title: `${v.product.title} - ${getVariantShowtimeOnly(v)}`,
+                        }),
+                      )}
+                      getOptionLabel={(v: { id: string; title: string }) =>
+                        v.title
+                      }
+                      getOptionValue={(v: { id: string; title: string }) =>
+                        v.id
+                      }
+                      onChange={(
+                        variants: MultiValue<{ id: string; title: string }>,
+                      ) => {
+                        if (variants) {
+                          formProps.setFieldValue(
+                            "included_variants",
+                            variants.map((v) => ({
+                              id: v.id,
+                            })),
+                          );
+                        }
+                      }}
+                      options={allProducts.flatMap((p) =>
+                        p.variants.map((v) => ({
+                          id: v.id,
+                          title: `${p.title} - ${getVariantShowtimeOnly(v)}`,
+                        })),
+                      )}
                     />
                   </div>
                 )}
@@ -393,7 +437,7 @@ export default function CampaignFormFields({
                           );
                         }
                       }}
-                      options={upcomingProducts.flatMap((p) =>
+                      options={allProducts.flatMap((p) =>
                         p.variants.map((v) => ({
                           id: v.id,
                           title: `${p.title} - ${getVariantShowtimeOnly(v)}`,
