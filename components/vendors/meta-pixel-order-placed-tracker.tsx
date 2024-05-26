@@ -15,7 +15,6 @@ export default function MetaPixelOrderPlacedTracker({
       fbq("track", "PageView"); 
       fbq("track", "Purchase", {value: ${subtotalWithDecimal}, currency: "${order.currency_code.toUpperCase()}"});
   `;
-  console.log(pixelCode);
   return (
     <>
       <Script
