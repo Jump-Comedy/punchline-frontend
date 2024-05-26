@@ -50,7 +50,10 @@ export default function SeatingChartForm({
     <>
       <div className={"flex"}>
         <div ref={stageContainer} className={"flex flex-col w-full max-w-full"}>
-          <Stage options={{ backgroundColor: "#eee" }} onMount={setApp}></Stage>
+          <Stage
+            options={{ backgroundColor: 0xeeeeee }}
+            onMount={setApp}
+          ></Stage>
         </div>
       </div>
       <dialog className={`modal ${loading ? "modal-open" : ""}`}>
