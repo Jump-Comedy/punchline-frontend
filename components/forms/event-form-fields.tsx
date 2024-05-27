@@ -1008,7 +1008,7 @@ export function EventFormFields({
                             props.setFieldValue(
                               "description",
                               props.values.description +
-                                "\n\n" +
+                                "\n" +
                                 participantWhoseProfileCanBeAddedToDescription.profile,
                             );
                             setParticipantWhoseProfileCanBeAddedToDescription(

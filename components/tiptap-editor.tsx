@@ -1,14 +1,13 @@
 import { Color } from "@tiptap/extension-color";
 import ListItem from "@tiptap/extension-list-item";
 import TextStyle from "@tiptap/extension-text-style";
-import { EditorProvider, useCurrentEditor } from "@tiptap/react";
+import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import React from "react";
-import { generateHTML, generateJSON } from "@tiptap/html";
+import React, { useEffect } from "react";
+import { generateHTML } from "@tiptap/html";
+import { FaBold, FaItalic } from "react-icons/fa6";
 
-const MenuBar = () => {
-  const { editor } = useCurrentEditor();
-
+const MenuBar = ({ editor }: { editor: any }) => {
   if (!editor) {
     return null;
   }
@@ -22,9 +21,12 @@ const MenuBar = () => {
           return false;
         }}
         disabled={!editor.can().chain().focus().toggleBold().run()}
-        className={`btn btn-xs ${editor.isActive("bold") ? "is-active" : ""}`}
       >
-        bold
+        {editor.isActive("bold") ? (
+          <FaBold className={"bg-gray-800 text-white rounded p-0.5"} />
+        ) : (
+          <FaBold className={"bg-gray-100 text-black rounded p-0.5"} />
+        )}
       </button>
       <button
         onClick={(e) => {
@@ -33,9 +35,12 @@ const MenuBar = () => {
           return false;
         }}
         disabled={!editor.can().chain().focus().toggleItalic().run()}
-        className={`btn btn-xs ${editor.isActive("italic") ? "is-active" : ""}`}
       >
-        italic
+        {editor.isActive("italic") ? (
+          <FaItalic className={"bg-gray-800 text-white rounded p-0.5"} />
+        ) : (
+          <FaItalic className={"bg-gray-100 text-black rounded p-0.5"} />
+        )}{" "}
       </button>
     </div>
   );
@@ -43,7 +48,6 @@ const MenuBar = () => {
 
 const extensions = [
   Color.configure({ types: [TextStyle.name, ListItem.name] }),
-  //  TextStyle.configure({ types: [ListItem.name] }),
   StarterKit.configure({
     paragraph: {
       HTMLAttributes: {
@@ -62,16 +66,20 @@ const extensions = [
 ];
 
 export default ({ content, onUpdate }: { content: string; onUpdate: any }) => {
+  const editor = useEditor({
+    extensions,
+    content,
+    onUpdate: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
+  });
+
+  useEffect(() => {
+    if (!editor) return;
+    editor.commands.setContent(content);
+  }, [content]);
   return (
     <div className={"border-2 rounded p-2 min-h-40"}>
-      <EditorProvider
-        onUpdate={(e) => {
-          onUpdate(generateHTML(e.editor.getJSON(), extensions));
-        }}
-        slotBefore={<MenuBar />}
-        extensions={extensions}
-        content={generateJSON(content, extensions)}
-      ></EditorProvider>
+      <MenuBar editor={editor} />
+      <EditorContent editor={editor} />
     </div>
   );
 };
