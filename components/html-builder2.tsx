@@ -73,6 +73,7 @@ export default function HtmlBuilder2({
 }: HtmlBuilderProps) {
   let data;
   // Describe the initial data
+  console.log("initial data ", initial_data);
   if (initial_data && event_replacement_vars) {
     data = initial_data;
     data = _.replace(initial_data, /CTA_TOKEN/g, "Get Tickets!");
@@ -100,6 +101,7 @@ export default function HtmlBuilder2({
       "VENUE_ADDRESS_TOKEN",
       event_replacement_vars.venue_address,
     );
+    console.log("data after parsing is ", data);
     data = JSON.parse(data);
   } else if (initial_data) {
     data = JSON.parse(initial_data);
