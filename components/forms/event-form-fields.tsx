@@ -386,7 +386,12 @@ export function EventFormFields({
                   />
                 </div>
                 <TextInput label="Event Title" name="title" type="text" />
-                <TextInput label="Description" name="description" type="text" />
+                <TextInput
+                  textarea={true}
+                  label="Description"
+                  name="description"
+                  type="text"
+                />
 
                 <CurrencyField />
 
