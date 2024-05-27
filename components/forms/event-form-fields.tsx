@@ -3,8 +3,7 @@ import { TextInput } from "./text-input";
 import { TrashIcon } from "@heroicons/react/solid";
 import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
-import { useFeatureFlagEnabled } from "posthog-js/react";
-
+import "react-quill/dist/quill.snow.css";
 import {
   useGetCustomerPaysPriceMutation,
   useInviteParticipantMutation,
@@ -152,8 +151,6 @@ export function EventFormFields({
   const [submitting, setSubmitting] = useState(false);
   const seatingCharts = useSeatingCharts();
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
-  const tipTapEditorEnabled = useFeatureFlagEnabled("tiptap_editor");
-
   const [
     variantIdForSeatingChartManagement,
     setVariantIdForSeatingChartManagement,
@@ -389,25 +386,15 @@ export function EventFormFields({
                   />
                 </div>
                 <TextInput label="Event Title" name="title" type="text" />
-
-                {tipTapEditorEnabled ? (
-                  <div className={"mb-10"}>
-                    <div className={"label-text mb-1"}>Description</div>
-                    <TiptapEditor
-                      onUpdate={(html: string) => {
-                        props.setFieldValue("description", html);
-                      }}
-                      content={props.values.description as string}
-                    />
-                  </div>
-                ) : (
-                  <TextInput
-                    textarea={true}
-                    label="Description"
-                    name="description"
-                    type="text"
+                <div className={"mb-10"}>
+                  <div className={"label-text mb-1"}>Description</div>
+                  <TiptapEditor
+                    onUpdate={(html: string) => {
+                      props.setFieldValue("description", html);
+                    }}
+                    content={props.values.description as string}
                   />
-                )}
+                </div>
 
                 <CurrencyField />
 
