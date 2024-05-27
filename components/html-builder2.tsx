@@ -89,7 +89,11 @@ export default function HtmlBuilder2({
       data,
       "DESCRIPTION_TOKEN",
       // @ts-ignore
-      _.replace(event_replacement_vars.description, /\n/g, ""),
+      _.replace(
+        _.replace(event_replacement_vars.description, /\n/g, ""),
+        /"/g,
+        '\\"',
+      ),
     );
     data = _.replace(
       data,
