@@ -1,6 +1,8 @@
 "use client";
 import { useGetOrderDetailQuery } from "@store/apiSlice";
 import OrderPassEligibleEvents from "@components/order-pass-eligible-events";
+import { PageNameNew } from "@components/page-name-new";
+import React from "react";
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
@@ -8,6 +10,8 @@ export default function Page({ params }: any) {
   if (!order) return <div>Loading...</div>;
   return (
     <div>
+      <PageNameNew title={"Manage Your Pass"} />
+
       <OrderPassEligibleEvents order={order} />
     </div>
   );

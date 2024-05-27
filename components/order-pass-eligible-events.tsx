@@ -1,10 +1,10 @@
 import { useGetPassEligibleEventsForOrderQuery } from "@store/adsSlice";
 import { GiftCard, Order } from "@medusajs/medusa";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { VariantSeating } from "@utils/seating";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import Image from "next/image";
-import { toShowtimeShort } from "@utils/date";
+import { formatDate, toShowtimeShort } from "@utils/date";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useMedusa } from "@hooks/medusa";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
@@ -17,7 +17,7 @@ import { addShippingOption } from "@store/cart-slice";
 import { Form, Formik, useFormikContext } from "formik";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { toastOptions } from "@utils/toast-options";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import { Product, ProductVariant } from "@models/models";
 
 type ReservableShowValues = {
@@ -26,6 +26,26 @@ type ReservableShowValues = {
   seat_selection_required: boolean;
   selected_seats: SeatNumberAndId[];
 };
+
+function redeemed(pass: GiftCard, variant: ProductVariant): boolean {
+  return (
+    variant.passes_and_orders.find((pno) => pno.pass.id === pass.id)?.orders
+      .length !== 0
+  );
+}
+
+function redeemedInfo(
+  pass: GiftCard,
+  variant: ProductVariant,
+): { display_id: number; created_at: Date }[] {
+  return variant.passes_and_orders
+    .filter((pno) => pno.pass.id === pass.id)
+    .flatMap((pno) => pno.orders)
+    .map((o) => ({
+      display_id: o.display_id,
+      created_at: o.created_at,
+    }));
+}
 
 const Fields = ({
   event,
@@ -41,70 +61,82 @@ const Fields = ({
   const { values, submitForm, setFieldValue } =
     useFormikContext<ReservableShowValues>();
 
-  useEffect(() => {
-    if (values.selected_seats.length === 0) return;
-    submitForm();
-  }, [values]);
-
   return (
     <>
-      <div className="flex w-full place-content-between flex-col md:flex-row items-center gap-4">
-        <div>
+      <ToastContainer />
+      <div className="card lg:card-side bg-base-100 shadow-xl">
+        <figure>
+          {" "}
           <Image
-            className="h-16 w-16 rounded-full"
-            height={200}
-            width={200}
+            alt={""}
             src={event.thumbnail as string}
-            alt={event.title}
+            width={300}
+            height={300}
           />
-        </div>
-        <div className={"flex flex-col items-center"}>
-          <h1 className="text-xl font-bold text-gray-900">{event.title}</h1>
-          <p className="text-sm font-medium text-gray-500">
-            <span className="text-gray-900">
-              {toShowtimeShort(variant.startsAt)}
-            </span>
+        </figure>
+        <div className="card-body">
+          <h2 className="card-title">{event.title}</h2>
+          <p>{toShowtimeShort(variant.startsAt)}</p>
+          <p>
+            {passes.map((p) => (
+              <div key={p.id}>
+                {redeemed(p, variant) ? (
+                  <CheckboxInput
+                    name={"redeemed"}
+                    disabled={true}
+                    checked={true}
+                    label={
+                      <div className={"text-sm"}>
+                        {p.code} redeemed in{" "}
+                        {redeemedInfo(p, variant).map((info) => (
+                          <div>
+                            Order ID {info.display_id} on{" "}
+                            {formatDate(info.created_at)}
+                          </div>
+                        ))}
+                      </div>
+                    }
+                  />
+                ) : (
+                  <CheckboxInput
+                    defaultChecked={redeemed(p, variant)}
+                    name={"pass_ids"}
+                    value={p.code}
+                    label={p.code}
+                  />
+                )}
+              </div>
+            ))}
           </p>
-        </div>
-      </div>
-      <div>
-        {passes.map((p) => (
-          <div key={p.id}>
-            <CheckboxInput
-              defaultChecked={
-                variant.passes_and_orders.find((pno) => pno.pass.id === p.id)
-                  ?.orders.length !== 0
-              }
-              name={"pass_ids"}
-              value={p.code}
-              label={p.code}
-            />
+          <div className="card-actions justify-end">
+            <div>
+              {!values.seat_selection_required && (
+                <button className={"btn btn-primary btn-sm"}>
+                  Reserve Tickets
+                </button>
+              )}
+              {values.seat_selection_required && (
+                <button
+                  type={"button"}
+                  className={"btn btn-sm btn-primary"}
+                  onClick={() => {
+                    if (values.pass_ids.length === 0) {
+                      toast.warning("Selected passes first.");
+                      return;
+                    }
+                    setVariantSeating({
+                      seatSelectionsRequired: values.pass_ids.length,
+                      variantId: variant.id,
+                      seatSelections: [],
+                    });
+                  }}
+                >
+                  Reserve Seats
+                </button>
+              )}
+            </div>
           </div>
-        ))}
-      </div>
-      <div>
-        {!values.seat_selection_required && (
-          <button className={"btn btn-primary btn-sm"}>Reserve Tickets</button>
-        )}
-        {values.seat_selection_required && (
-          <button
-            type={"button"}
-            className={"btn btn-sm btn-primary"}
-            onClick={() => {
-              if (values.pass_ids.length === 0) {
-                toast.warning("Selected passes first.");
-                return;
-              }
-              setVariantSeating({
-                seatSelectionsRequired: values.pass_ids.length,
-                variantId: variant.id,
-                seatSelections: [],
-              });
-            }}
-          >
-            Reserve Seats
-          </button>
-        )}
+        </div>
       </div>
       {variantSeating && (
         <SeatSelectorForCompTickets
@@ -114,6 +146,7 @@ const Fields = ({
               "selected_seats",
               reserveSeatValues.seatNumbersAndIds,
             );
+            setTimeout(async () => await submitForm(), 500);
           }}
           onCancel={() => {
             setVariantSeating(undefined);
@@ -125,7 +158,9 @@ const Fields = ({
   );
 };
 export default function OrderPassEligibleEvents({ order }: { order: Order }) {
-  const { data: passes_info } = useGetPassEligibleEventsForOrderQuery(order.id);
+  const { data: passes_info, refetch } = useGetPassEligibleEventsForOrderQuery(
+    order.id,
+  );
   const [reserveSeats] = useReserveSeatsMutation();
   const [addGiftCardCodesByOrderId] = useAddGiftCardCodesByOrderIdMutation();
   const { medusa } = useMedusa();
@@ -184,7 +219,6 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
 
   const submitHandler = useErrorHandler(
     async (values: ReservableShowValues) => {
-      console.log("values ", values);
       if (values.seat_selection_required) {
         if (values.selected_seats.length !== values.pass_ids.length) {
           toast.warning("Incorrect number of seats selected", toastOptions);
@@ -195,45 +229,55 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
           values.pass_ids,
           values.selected_seats,
         );
+        refetch();
       } else {
         await handleReserveTickets(values.variant_id, values.pass_ids);
+        refetch();
       }
     },
-    { successMessage: "Tickets reserved!" },
+    { successMessage: "Tickets reserved!", showLoader: true },
   );
   if (!passes_info) return <div>Loading...</div>;
   return (
     <div>
-      <div>
-        {passes_info.passes.map((p) => (
-          <div key={p.id}>{p.code}</div>
+      <div className={"mb-4"}>
+        <p className={"mb-4"}>
+          The following passes are being managed as part of this order:
+        </p>
+        <ol className={"list-decimal list-inside"}>
+          {passes_info.passes.map((p) => (
+            <li key={p.id}>{p.code}</li>
+          ))}
+        </ol>
+      </div>
+
+      <div className={"flex flex-col gap-4 max-w-2xl"}>
+        {passes_info.events.map((reservation_eligible_event) => (
+          <React.Fragment key={reservation_eligible_event.id}>
+            {reservation_eligible_event.variants.map((variant) => (
+              <React.Fragment key={variant.id}>
+                <Formik
+                  initialValues={{
+                    variant_id: variant.id,
+                    pass_ids: [],
+                    seat_selection_required: !!variant.seatingChart,
+                    selected_seats: [],
+                  }}
+                  onSubmit={submitHandler}
+                >
+                  <Form>
+                    <Fields
+                      event={reservation_eligible_event}
+                      passes={passes_info.passes}
+                      variant={variant}
+                    />
+                  </Form>
+                </Formik>
+              </React.Fragment>
+            ))}
+          </React.Fragment>
         ))}
       </div>
-      {passes_info.events.map((reservation_eligible_event) => (
-        <div key={reservation_eligible_event.id}>
-          {reservation_eligible_event.variants.map((variant) => (
-            <div key={variant.id} className={"flex gap-8"}>
-              <Formik
-                initialValues={{
-                  variant_id: variant.id,
-                  pass_ids: [],
-                  seat_selection_required: !!variant.seatingChart,
-                  selected_seats: [],
-                }}
-                onSubmit={submitHandler}
-              >
-                <Form>
-                  <Fields
-                    event={reservation_eligible_event}
-                    passes={passes_info.passes}
-                    variant={variant}
-                  />
-                </Form>
-              </Formik>
-            </div>
-          ))}
-        </div>
-      ))}
     </div>
   );
 }
