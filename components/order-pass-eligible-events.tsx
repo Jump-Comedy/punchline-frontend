@@ -89,7 +89,7 @@ const Fields = ({
                       <div className={"text-sm"}>
                         {p.code} redeemed in{" "}
                         {redeemedInfo(p, variant).map((info) => (
-                          <div>
+                          <div key={info.display_id}>
                             Order ID {info.display_id} on{" "}
                             {formatDate(info.created_at)}
                           </div>
