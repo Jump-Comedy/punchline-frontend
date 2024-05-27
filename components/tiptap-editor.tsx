@@ -65,7 +65,13 @@ const extensions = [
   }),
 ];
 
-export default ({ content, onUpdate }: { content: string; onUpdate: any }) => {
+export default function TiptapEditor({
+  content,
+  onUpdate,
+}: {
+  content: string;
+  onUpdate: any;
+}) {
   const editor = useEditor({
     extensions,
     content,
@@ -82,4 +88,4 @@ export default ({ content, onUpdate }: { content: string; onUpdate: any }) => {
       <EditorContent editor={editor} />
     </div>
   );
-};
+}
