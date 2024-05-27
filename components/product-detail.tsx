@@ -219,12 +219,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               <div
                 className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-24" : "h-60"}  text-opacity-gradient ` : ""} text-gray-500 mt-4 space-y-6`}
               >
-                <div
-                  style={{ whiteSpace: "pre-wrap" }}
-                  dangerouslySetInnerHTML={{
-                    __html: product.description as string,
-                  }}
-                ></div>
+                <p style={{ whiteSpace: "pre-wrap" }}>{product.description}</p>
               </div>
               {!descriptionExpanded && descriptionCanExpand && (
                 <button

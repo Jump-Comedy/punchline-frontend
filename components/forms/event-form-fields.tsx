@@ -3,7 +3,6 @@ import { TextInput } from "./text-input";
 import { TrashIcon } from "@heroicons/react/solid";
 import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
-import "react-quill/dist/quill.snow.css";
 import {
   useGetCustomerPaysPriceMutation,
   useInviteParticipantMutation,
@@ -43,7 +42,6 @@ import EditReminderMessage from "../edit-reminder-message";
 import { FaExpand, FaMinus, FaPlus } from "react-icons/fa";
 import { FaMinimize } from "react-icons/fa6";
 import { ActionMeta } from "react-select";
-import TiptapEditor from "@components/tiptap-editor";
 
 type EventFormFieldsProps = {
   onSubmit: (a: EventValues) => void;
@@ -161,7 +159,6 @@ export function EventFormFields({
     setVariantIndexToCustomerPaysPriceText,
   ] = useState(new Map<number, string>());
   const [reminderMessageIndex, setReminderMessageIndex] = useState(-1);
-
   const [
     participantWhoseProfileCanBeAddedToDescription,
     setParticipantWhoseProfileCanBeAddedToDescription,
@@ -386,15 +383,8 @@ export function EventFormFields({
                   />
                 </div>
                 <TextInput label="Event Title" name="title" type="text" />
-                <div className={"mb-10"}>
-                  <div className={"label-text mb-1"}>Description</div>
-                  <TiptapEditor
-                    onUpdate={(html: string) => {
-                      props.setFieldValue("description", html);
-                    }}
-                    content={props.values.description as string}
-                  />
-                </div>
+
+                <TextInput label="Description" name="description" textarea />
 
                 <CurrencyField />
 
