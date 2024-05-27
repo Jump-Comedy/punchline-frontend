@@ -386,15 +386,7 @@ export function EventFormFields({
                   />
                 </div>
                 <TextInput label="Event Title" name="title" type="text" />
-                <div className={"mb-10"}>
-                  <div className={"label-text mb-1"}>Description</div>
-                  <TiptapEditor
-                    onUpdate={(html: string) => {
-                      props.setFieldValue("description", html);
-                    }}
-                    content={props.values.description as string}
-                  />
-                </div>
+                <TextInput label="Description" name="description" type="text" />
 
                 <CurrencyField />
 
@@ -1008,7 +1000,7 @@ export function EventFormFields({
                             props.setFieldValue(
                               "description",
                               props.values.description +
-                                "\n" +
+                                "\n\n" +
                                 participantWhoseProfileCanBeAddedToDescription.profile,
                             );
                             setParticipantWhoseProfileCanBeAddedToDescription(
