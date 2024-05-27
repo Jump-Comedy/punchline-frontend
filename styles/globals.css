@@ -124,3 +124,8 @@ ul[role="navigation"] li.selected a {
   @apply bg-clip-text text-transparent;
   background-image: linear-gradient(to bottom, black 0%, transparent 100%);
 }
+
+
+[contenteditable] {
+  outline: 0px solid transparent;
+}
