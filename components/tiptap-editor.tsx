@@ -45,11 +45,6 @@ const extensions = [
   Color.configure({ types: [TextStyle.name, ListItem.name] }),
   //  TextStyle.configure({ types: [ListItem.name] }),
   StarterKit.configure({
-    paragraph: {
-      HTMLAttributes: {
-        class: "mb-2",
-      },
-    },
     bulletList: {
       keepMarks: true,
       keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
@@ -63,7 +58,7 @@ const extensions = [
 
 export default ({ content, onUpdate }: { content: string; onUpdate: any }) => {
   return (
-    <div className={"border-2 rounded p-2 min-h-40"}>
+    <div className={"border-2 rounded p-2"}>
       <EditorProvider
         onUpdate={(e) => {
           onUpdate(generateHTML(e.editor.getJSON(), extensions));
