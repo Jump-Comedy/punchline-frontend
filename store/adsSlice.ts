@@ -577,11 +577,27 @@ export const adsSlice = createApi({
       query: (domain) => ({ url: `/store/brands/${domain}` }),
       transformResponse: (response: { data: any }) => response.data,
     }),
+    emailPassLink: builder.mutation<
+      { status: string },
+      {
+        order_display_id: string;
+        email: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/store/passes/send-link`,
+        method: "POST",
+        body: { ...payload },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useEmailPassLinkMutation,
   useGetBrandByDomainQuery,
   useUpdateCampaignAmplifyMutation,
   useLazyGetCampaignFromAmplifyQuery,
