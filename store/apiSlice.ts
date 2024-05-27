@@ -1832,12 +1832,12 @@ export const apiSlice = createApi({
     }),
     addGiftCardCodesByOrderId: builder.mutation<
       any,
-      { cart_id: string; order_id: string }
+      { cart_id: string; gift_card_codes: string[] }
     >({
       query: (payload) => ({
-        url: `/store/carts/${payload.cart_id}/add-gift-card-codes-by-order-id`,
+        url: `/store/carts/${payload.cart_id}/add-gift-card-codes`,
         method: "POST",
-        body: { order_id: payload.order_id },
+        body: { gift_card_codes: payload.gift_card_codes },
       }),
     }),
     addToGuestList: builder.mutation<

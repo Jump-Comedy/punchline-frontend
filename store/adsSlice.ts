@@ -14,6 +14,7 @@ import {
   MailingList,
   Page,
   Participant,
+  PassesInfo,
   Product,
   ProductCategory,
   ReferenceData,
@@ -496,10 +497,10 @@ export const adsSlice = createApi({
       query: (account_id) => `/api/accounts/${account_id}/mailing-lists`,
       transformResponse: (response: { data: MailingList[] }) => response.data,
     }),
-    getPassEligibleEventsForOrder: builder.query<Product[], string>({
+    getPassEligibleEventsForOrder: builder.query<PassesInfo, string>({
       query: (order_id) =>
-        `/api/orders/${order_id}/reservation-eligible-events`,
-      transformResponse: (response: { data: Product[] }) => response.data,
+        `/store/orders/${order_id}/reservation-eligible-events`,
+      transformResponse: (response: { data: PassesInfo }) => response.data,
     }),
     updatePageEditorContent: builder.mutation<
       Brand,

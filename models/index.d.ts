@@ -10,6 +10,7 @@ import {
   VariantParticipant,
 } from "./models";
 import { AdditionalCheckoutField, FeaturedProductReview } from "@models/models";
+import { GiftCard, Order } from "@medusajs/medusa";
 
 export declare module "@medusajs/medusa/dist/models/user" {
   declare interface User {
@@ -35,6 +36,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     reminderMessage: string;
     pay_what_you_like_label: string;
     is_pay_what_you_like: boolean;
+    passes_and_orders: { orders: Order[]; pass: GiftCard }[];
   }
 }
 

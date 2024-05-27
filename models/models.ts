@@ -1,5 +1,6 @@
 import {
   Customer as MedusaCustomer,
+  GiftCard,
   LineItem,
   Order,
   Product as MedusaProduct,
@@ -956,4 +957,9 @@ export type Brand = {
 export type Label = {
   id: number;
   name: string;
+};
+
+export type PassesInfo = {
+  events: Product[];
+  passes: GiftCard[];
 };
