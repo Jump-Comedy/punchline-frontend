@@ -5,7 +5,7 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import React, { useEffect } from "react";
 import { generateHTML } from "@tiptap/html";
-import { FaBold, FaItalic, FaListUl } from "react-icons/fa6";
+import { FaBold, FaItalic, FaListOl, FaListUl } from "react-icons/fa6";
 
 const MenuBar = ({ editor }: { editor: any }) => {
   if (!editor) {
@@ -56,6 +56,20 @@ const MenuBar = ({ editor }: { editor: any }) => {
           <FaListUl className={"bg-gray-100 text-black rounded p-0.5"} />
         )}{" "}
       </button>
+
+      <button
+        onClick={(e) => {
+          editor.chain().focus().toggleOrderedList().run();
+          e.preventDefault();
+          return false;
+        }}
+      >
+        {editor.isActive("orderedList") ? (
+          <FaListOl className={"bg-gray-800 text-white rounded p-0.5"} />
+        ) : (
+          <FaListOl className={"bg-gray-100 text-black rounded p-0.5"} />
+        )}{" "}
+      </button>
     </div>
   );
 };
@@ -71,6 +85,13 @@ const extensions = [
     bulletList: {
       HTMLAttributes: {
         class: "list-disc list-inside",
+      },
+      keepMarks: true,
+      keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
+    },
+    orderedList: {
+      HTMLAttributes: {
+        class: "list-decimal list-inside",
       },
       keepMarks: true,
       keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
