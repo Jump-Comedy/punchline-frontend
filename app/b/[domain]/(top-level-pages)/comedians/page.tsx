@@ -59,6 +59,7 @@ async function getData(): Promise<Participant[]> {
 }
 
 export const metadata: Metadata = {
-  title: "Comedians | Jump Comedy",
-  description: "Comics with shows on JumpComedy.com",
+  title: "Book a Comic | Jump Comedy",
+  description:
+    "Comics with shows on JumpComedy.com - to book comics, email info@mycomedytickets.com",
 };
