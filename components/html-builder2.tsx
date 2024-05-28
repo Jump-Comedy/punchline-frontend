@@ -13,6 +13,9 @@ import { RichText } from "@utils/puck/components/rich-text";
 import Link from "next/link";
 import { SingleButton } from "@utils/puck/components/single-button";
 
+function escapeHtml(text: string) {
+  return _.replace(_.replace(text, /\n/g, ""), /"/g, '\\"');
+}
 type HtmlBuilderProps = {
   onSave: (data: string, html: string) => void;
   onTemplateSave?: (data: string, html: string) => void;
@@ -73,13 +76,16 @@ export default function HtmlBuilder2({
 }: HtmlBuilderProps) {
   let data;
   // Describe the initial data
-  console.log("initial data ", initial_data);
   if (initial_data && event_replacement_vars) {
     data = initial_data;
     data = _.replace(initial_data, /CTA_TOKEN/g, "Get Tickets!");
     data = _.replace(data, "THUMBNAIL_TOKEN", event_replacement_vars.thumbnail);
     data = _.replace(data, "SHOWTIME_TOKEN", event_replacement_vars.showtime);
-    data = _.replace(data, "TITLE_TOKEN", event_replacement_vars.title);
+    data = _.replace(
+      data,
+      "TITLE_TOKEN",
+      escapeHtml(event_replacement_vars.title),
+    );
     data = _.replace(
       data,
       /PERMALINK_TOKEN/g,
@@ -88,24 +94,18 @@ export default function HtmlBuilder2({
     data = _.replace(
       data,
       "DESCRIPTION_TOKEN",
-      // @ts-ignore
-      _.replace(
-        _.replace(event_replacement_vars.description, /\n/g, ""),
-        /"/g,
-        '\\"',
-      ),
+      escapeHtml(event_replacement_vars.description),
     );
     data = _.replace(
       data,
       "VENUE_NAME_TOKEN",
-      event_replacement_vars.venue_name,
+      escapeHtml(event_replacement_vars.venue_name),
     );
     data = _.replace(
       data,
       "VENUE_ADDRESS_TOKEN",
-      event_replacement_vars.venue_address,
+      escapeHtml(event_replacement_vars.venue_address),
     );
-    console.log("data after parsing is ", data);
     data = JSON.parse(data);
   } else if (initial_data) {
     data = JSON.parse(initial_data);
