@@ -12,6 +12,10 @@ export default async function Page() {
   return (
     <div>
       <PageName title={"Comedians"} />
+      <p className={"mb-6"}>
+        To book a comic for private events, parties or other special occasions,
+        email info@mycomedytickets.com.
+      </p>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-full place-items-stretch">
         {participants
           .filter((p) => !p.name.toLowerCase().includes("zarar"))
