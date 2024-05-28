@@ -602,11 +602,21 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    unsubscribeSubscriptions: builder.mutation<{ status: string }, string[]>({
+      query: (subscription_ids) => ({
+        url: `/api/subscriptions/unsubscribe`,
+        method: "POST",
+        body: { subscription_ids },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUnsubscribeSubscriptionsMutation,
   useEmailPassLinkMutation,
   useGetBrandByDomainQuery,
   useUpdateCampaignAmplifyMutation,

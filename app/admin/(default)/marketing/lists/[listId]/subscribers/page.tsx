@@ -26,6 +26,7 @@ import Select, { MultiValue } from "react-select";
 import {
   useAssignLabelsMutation,
   useRemoveLabelMutation,
+  useUnsubscribeSubscriptionsMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { FaX } from "react-icons/fa6";
@@ -44,6 +45,14 @@ export default function Page({ params }: any) {
   );
   const [assignLabels] = useAssignLabelsMutation();
   const [removeLabel] = useRemoveLabelMutation();
+  const [unsubscribeSubscriptions] = useUnsubscribeSubscriptionsMutation();
+  const handleUnsubscribe = useErrorHandler(
+    async (subscription_ids) => {
+      await unsubscribeSubscriptions(subscription_ids).unwrap();
+      loadItems(paginationInput);
+    },
+    { successMessage: "Unsubscribed successfully" },
+  );
   const handleRemoveLabel = useErrorHandler(
     async (subscription_id, label_id) => {
       await removeLabel({
@@ -124,14 +133,24 @@ export default function Page({ params }: any) {
           )}
         </Formik>
       </PageNameNew>
-      <button
-        type={"button"}
-        disabled={subscriptionIds.length === 0}
-        className={`btn btn-secondary btn-xs`}
-        onClick={() => setShowAssignLabelsModal(true)}
-      >
-        Assign Labels
-      </button>
+      <div className={"flex gap-x-2"}>
+        <button
+          type={"button"}
+          disabled={subscriptionIds.length === 0}
+          className={`btn btn-secondary btn-xs`}
+          onClick={() => setShowAssignLabelsModal(true)}
+        >
+          Assign Labels
+        </button>
+        <button
+          type={"button"}
+          disabled={subscriptionIds.length === 0}
+          className={`btn btn-secondary btn-xs`}
+          onClick={() => handleUnsubscribe(subscriptionIds)}
+        >
+          Remove From List
+        </button>
+      </div>
       {subscribers.length !== 0 ? (
         <>
           <TableWrapper>
