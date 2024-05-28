@@ -49,10 +49,12 @@ export default function Page() {
       {brands.length > 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
-            <th></th>
-            <TableColumn heading={true}>Name</TableColumn>
-            <TableColumn heading={true}>URL</TableColumn>
-            <TableColumn heading={true}>Pages</TableColumn>
+            <tr>
+              <th></th>
+              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>URL</TableColumn>
+              <TableColumn heading={true}>Pages</TableColumn>
+            </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {brands.map((b) => (
