@@ -3,17 +3,17 @@ import { Product } from "@models/models";
 import { useLazyFindEventsQuery } from "@store/adsSlice";
 
 type EventsProps = {
-  type: string;
-  account_id: string;
+  type?: string;
+  account_id?: string;
 };
-export default function useEvents({ account_id, type }: EventsProps) {
+export default function useEvents(props: EventsProps) {
   const [findEvents] = useLazyFindEventsQuery();
   const [events, setEvents] = useState<Product[]>();
   const [render, setRender] = useState(0);
 
   useEffect(() => {
-    findEvents({ type, account_id: account_id }).then((d) => setEvents(d.data));
-  }, [type, render]);
+    findEvents(props).then((d) => setEvents(d.data));
+  }, [props.type, props.account_id, render]);
 
   const refetch = () => setRender((r) => r + 1);
 

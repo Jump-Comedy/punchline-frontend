@@ -1,4 +1,4 @@
-import { Product } from "@models/models";
+import { LocationResult, Product } from "@models/models";
 import {
   getProductBySlug,
   getProductIdBySlug,
@@ -67,6 +67,31 @@ export function getJsonLd(product: Product) {
     }
   } catch (e: any) {
     return null;
+  }
+  return null;
+}
+
+export async function initializeLocation() {
+  let locationData: LocationResult | null;
+  let locationDataString = localStorage.getItem("location");
+  if (!locationDataString) {
+    locationData = await getIpToLocation();
+    if (locationData) {
+      localStorage.setItem("location", JSON.stringify(locationData));
+    }
+    return locationData;
+  } else {
+    return JSON.parse(locationDataString);
+  }
+}
+
+async function getIpToLocation(): Promise<LocationResult | null> {
+  const result = await fetch("https://pro.ip-api.com/json?key=1F6fHO9M03mcW0O");
+  if (result.status === 200) {
+    const data = await result.json();
+    if (data.status === "success") {
+      return data;
+    }
   }
   return null;
 }

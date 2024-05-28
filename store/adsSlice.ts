@@ -479,9 +479,19 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
-    findEvents: builder.query<Product[], { account_id: string; type: string }>({
-      query: (payload) =>
-        `/store/events/filter?account_id=${payload.account_id}&type=${payload.type}`,
+    findEvents: builder.query<
+      Product[],
+      {
+        account_id?: string;
+        type?: string;
+        latitude?: number;
+        longitude?: number;
+      }
+    >({
+      query: (params) => ({
+        url: `/store/events`,
+        params,
+      }),
       transformResponse: (response: { data: Product[] }) => response.data,
     }),
     getSlugEntityBySlug: builder.query<
