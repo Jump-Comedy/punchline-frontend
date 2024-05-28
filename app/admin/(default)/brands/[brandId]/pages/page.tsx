@@ -39,10 +39,12 @@ export default function Page({ params }: any) {
       {brand.pages.length > 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
-            <TableColumn heading={true}>Name</TableColumn>
-            <TableColumn heading={true}>URL</TableColumn>
-            <TableColumn heading={true}>Edit</TableColumn>
-            <TableColumn heading={true}>View</TableColumn>
+            <tr>
+              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>URL</TableColumn>
+              <TableColumn heading={true}>Edit</TableColumn>
+              <TableColumn heading={true}>View</TableColumn>
+            </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {brand.pages.map((p) => (
