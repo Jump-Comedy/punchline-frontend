@@ -125,7 +125,11 @@ ul[role="navigation"] li.selected a {
   background-image: linear-gradient(to bottom, black 0%, transparent 100%);
 }
 
-
+/* For TipTap editor */
 [contenteditable] {
   outline: 0px solid transparent;
 }
+
+/* For TipTap editor */
+li > p { margin: 0 !important; display: inline;}
+

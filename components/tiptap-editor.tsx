@@ -5,7 +5,7 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import React, { useEffect } from "react";
 import { generateHTML } from "@tiptap/html";
-import { FaBold, FaItalic } from "react-icons/fa6";
+import { FaBold, FaItalic, FaListUl } from "react-icons/fa6";
 
 const MenuBar = ({ editor }: { editor: any }) => {
   if (!editor) {
@@ -42,6 +42,20 @@ const MenuBar = ({ editor }: { editor: any }) => {
           <FaItalic className={"bg-gray-100 text-black rounded p-0.5"} />
         )}{" "}
       </button>
+
+      <button
+        onClick={(e) => {
+          editor.chain().focus().toggleBulletList().run();
+          e.preventDefault();
+          return false;
+        }}
+      >
+        {editor.isActive("bulletList") ? (
+          <FaListUl className={"bg-gray-800 text-white rounded p-0.5"} />
+        ) : (
+          <FaListUl className={"bg-gray-100 text-black rounded p-0.5"} />
+        )}{" "}
+      </button>
     </div>
   );
 };
@@ -55,10 +69,9 @@ const extensions = [
       },
     },
     bulletList: {
-      keepMarks: true,
-      keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
-    },
-    orderedList: {
+      HTMLAttributes: {
+        class: "list-disc list-inside",
+      },
       keepMarks: true,
       keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
     },
