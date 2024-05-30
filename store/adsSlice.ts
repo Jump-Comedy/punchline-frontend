@@ -10,6 +10,7 @@ import {
   Brand,
   Campaign,
   City,
+  DomainConfig,
   Label,
   MailingList,
   Page,
@@ -623,11 +624,16 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    getDomainConfig: builder.query<DomainConfig, string>({
+      query: (domain) => ({ url: `/api/domains/${domain}/config` }),
+      transformResponse: (response: { data: DomainConfig }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetDomainConfigQuery,
   useAddBrandDomainMutation,
   useUnsubscribeSubscriptionsMutation,
   useEmailPassLinkMutation,

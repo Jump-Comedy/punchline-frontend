@@ -6,6 +6,7 @@ import { useAddBrandDomainMutation } from "@store/adsSlice";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
+import DomainStatus from "@components/domain-status";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -34,14 +35,23 @@ export default function Page({ params }: any) {
             <tr>
               <th>Domain</th>
               <td>
-                <EditableField
-                  initialValues={{ domain: brand.domain }}
-                  display={brand.domain}
-                  onSave={handleUpdateBrandDomain}
-                  emptyDisplay={"Add Domain"}
-                >
-                  {(props: any) => <TextInput name={"domain"} />}
-                </EditableField>
+                <div className={"flex items-center gap-x-2"}>
+                  <div>
+                    <EditableField
+                      initialValues={{ domain: brand.domain }}
+                      display={brand.domain}
+                      onSave={handleUpdateBrandDomain}
+                      emptyDisplay={"Add Domain"}
+                    >
+                      {(props: any) => <TextInput name={"domain"} />}
+                    </EditableField>
+                  </div>
+                  {brand.domain && (
+                    <div>
+                      <DomainStatus domain={brand.domain} />
+                    </div>
+                  )}
+                </div>
               </td>
             </tr>
           </tbody>

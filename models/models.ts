@@ -964,3 +964,13 @@ export type PassesInfo = {
   events: Product[];
   passes: GiftCard[];
 };
+
+// Taken from: https://github.com/vercel/platforms/blob/29e20e790eaf17d4d5051c23a69636dce724c174/lib/types.ts
+export interface DomainConfig {
+  /** How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `null`: Domain is not resolving to Vercel. */
+  configuredBy?: ("CNAME" | "A" | "http") | null;
+  /** Which challenge types the domain can use for issuing certs. */
+  acceptedChallenges?: ("dns-01" | "http-01")[];
+  /** Whether or not the domain is configured AND we can automatically generate a TLS certificate. */
+  misconfigured: boolean;
+}
