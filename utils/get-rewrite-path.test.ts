@@ -25,6 +25,15 @@ describe("get rewrite path", () => {
         getRewritePath(root_domain, root_domain, "/b/brand-slug/sub-page"),
       ).to.be.equals(`/b/brand-slug/b/sub-page`);
     });
+    it("brand's non-index deep sub-page", () => {
+      expect(
+        getRewritePath(
+          root_domain,
+          root_domain,
+          "/b/brand-slug/sub-page/sub-sub-page",
+        ),
+      ).to.be.equals(`/b/brand-slug/b/index?page=/sub-page/sub-sub-page`);
+    });
   });
   describe("non-root domain is hostname", () => {
     it("brand's index page on non-root domain", () => {

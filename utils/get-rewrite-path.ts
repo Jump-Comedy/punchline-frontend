@@ -2,7 +2,7 @@ export default function getRewritePath(
   root_domain: string,
   hostname: string,
   path: string,
-) {
+): string {
   let rewritePath;
   if (hostname === root_domain) {
     if (path.startsWith("/b")) {
@@ -11,6 +11,9 @@ export default function getRewritePath(
         rewritePath = `/b/${parts[2]}/b/index`;
       } else if (parts.length === 4) {
         rewritePath = `/b/${parts[2]}/b/${parts[3]}`;
+      } else {
+        rewritePath = `${path}`;
+        rewritePath = `/b/${parts[2]}/b/index?page=/${skipElements(parts, 3).join("/")}`;
       }
     } else {
       rewritePath = `/b/${root_domain}${path}`;
@@ -29,4 +32,14 @@ export default function getRewritePath(
     }
   }
   return rewritePath;
+}
+
+function skipElements<T>(arr: T[], n: number): T[] {
+  // Check if n is greater than the length of the array
+  if (n >= arr.length) {
+    return [];
+  }
+
+  // Use the slice method to skip the first n elements
+  return arr.slice(n);
 }

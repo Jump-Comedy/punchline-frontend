@@ -628,11 +628,24 @@ export const adsSlice = createApi({
       query: (domain) => ({ url: `/api/domains/${domain}/config` }),
       transformResponse: (response: { data: DomainConfig }) => response.data,
     }),
+    redeemTicket: builder.mutation<
+      { status: string },
+      { variant_id: string; redeemed_by: string; code: string }
+    >({
+      query: (payload) => ({
+        url: `/store/tickets/redeem`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useRedeemTicketMutation,
   useLazyGetDomainConfigQuery,
   useAddBrandDomainMutation,
   useUnsubscribeSubscriptionsMutation,

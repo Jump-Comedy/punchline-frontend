@@ -10,6 +10,7 @@ import Image from "next/image";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { ToastContainer } from "react-toastify";
 import { FaCheckCircle } from "react-icons/fa";
+import { useRedeemTicketMutation } from "@store/adsSlice";
 
 export default function RedeemTicket({
   button_label,
@@ -25,9 +26,12 @@ export default function RedeemTicket({
   const { medusa } = useMedusa();
   const searchParams = useSearchParams();
   const show_id = searchParams.get("show_id");
+  const redeemed_by = searchParams.get("redeemed_by");
   const [variant, setVariant] = useState<ProductVariant>();
   const [success, setSuccess] = useState(false);
+  const [redeemTicket] = useRedeemTicketMutation();
   const handleRedeemTicket = useErrorHandler(async (values) => {
+    await redeemTicket(values).unwrap();
     setSuccess(true);
   });
 
@@ -78,7 +82,11 @@ export default function RedeemTicket({
             <>
               <p>{intro_text}</p>
               <Formik
-                initialValues={{ code: string, variant_id: variant.id }}
+                initialValues={{
+                  code: string,
+                  variant_id: variant.id,
+                  redeemed_by,
+                }}
                 onSubmit={handleRedeemTicket}
               >
                 <Form>
