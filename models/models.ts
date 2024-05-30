@@ -952,6 +952,7 @@ export type Brand = {
   slug: string;
   thumbnail: string;
   pages: Page[];
+  domain: string;
 };
 
 export type Label = {

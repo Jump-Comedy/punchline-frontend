@@ -8,12 +8,14 @@ export function EditableField({
   children,
   onSave,
   saveMessage,
+  emptyDisplay,
 }: {
   initialValues: any;
   saveMessage?: string;
   onSave: (value: any) => Promise<void>;
   display: string | React.ReactNode;
   children: any;
+  emptyDisplay?: string;
 }) {
   const [editing, setEditing] = useState(false);
 
@@ -37,6 +39,7 @@ export function EditableField({
                     }}
                   >
                     {display}
+                    {!display && emptyDisplay && <div>{emptyDisplay}</div>}
                   </button>
                 </div>
               )}

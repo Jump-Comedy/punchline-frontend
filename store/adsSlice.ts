@@ -611,11 +611,24 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    addBrandDomain: builder.mutation<
+      { status: string },
+      { brand_id: number; domain: string }
+    >({
+      query: (payload) => ({
+        url: `/api/brands/${payload.brand_id}/domains`,
+        method: "POST",
+        body: { domain: payload.domain },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useAddBrandDomainMutation,
   useUnsubscribeSubscriptionsMutation,
   useEmailPassLinkMutation,
   useGetBrandByDomainQuery,
