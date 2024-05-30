@@ -1,5 +1,3 @@
-import _ from "lodash";
-
 export default function getRewritePath(
   root_domain: string,
   hostname: string,
@@ -7,11 +5,15 @@ export default function getRewritePath(
 ) {
   let rewritePath;
   if (hostname === root_domain) {
-    const parts = extractPartsIfBrandIsDomain(path);
-    if (!parts) {
-      rewritePath = `/b/${hostname}${path}`;
+    if (path.startsWith("/b")) {
+      let parts = path.split("/");
+      if (parts.length === 3) {
+        rewritePath = `/b/${parts[2]}/b/index`;
+      } else if (parts.length === 4) {
+        rewritePath = `/b/${parts[2]}/b/${parts[3]}`;
+      }
     } else {
-      rewritePath = `/b/${parts.term}/b${parts.remainingPath === "/" ? "/index" : parts.remainingPath}`;
+      rewritePath = `/b/${root_domain}${path}`;
     }
   } else {
     if (path === "/") {
@@ -27,36 +29,4 @@ export default function getRewritePath(
     }
   }
   return rewritePath;
-}
-
-function extractPartsIfBrandIsDomain(
-  path: string,
-): { term: string; remainingPath: string } | null {
-  // Ensure the input starts with /b
-  if (!path.startsWith("/b")) {
-    return null;
-  }
-
-  // Split the path by slashes
-  const parts = path.split("/");
-
-  // Ensure there are at least three parts ('' for leading slash, first term, second term)
-  if (parts.length < 3) {
-    return null;
-  }
-
-  // Get the term in the second position
-  const secondTerm = parts[2];
-
-  // Check if the second term contains a period
-  if (secondTerm.includes(".")) {
-    // Construct the remaining path
-    const remainingPath = "/" + parts.slice(3).join("/");
-    return {
-      term: secondTerm,
-      remainingPath: remainingPath || "/", // Ensure the remaining path is at least '/'
-    };
-  }
-
-  return null;
 }

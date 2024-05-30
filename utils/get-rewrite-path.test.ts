@@ -15,24 +15,19 @@ describe("get rewrite path", () => {
         `/b/${root_domain}/e/abc`,
       );
     });
-    it("branded sub-page on root domain when brand slug is not domain", () => {
-      expect(getRewritePath(root_domain, root_domain, "/b/abc")).to.be.equals(
-        `/b/${root_domain}/b/abc`,
-      );
-    });
-    it("branded sub-page on root domain when brand slug is a domain (index page)", () => {
+    it("brand's index page on root domain", () => {
       expect(
-        getRewritePath(root_domain, root_domain, "/b/abc.com"),
-      ).to.be.equals(`/b/abc.com/b/index`);
+        getRewritePath(root_domain, root_domain, "/b/brand-slug"),
+      ).to.be.equals(`/b/brand-slug/b/index`);
     });
-    it("branded sub-page on root domain when brand slug is a domain (non-index page)", () => {
+    it("brand's non-index sub-page on root domain", () => {
       expect(
-        getRewritePath(root_domain, root_domain, "/b/abc.com/sub-page"),
-      ).to.be.equals(`/b/abc.com/b/sub-page`);
+        getRewritePath(root_domain, root_domain, "/b/brand-slug/sub-page"),
+      ).to.be.equals(`/b/brand-slug/b/sub-page`);
     });
   });
   describe("non-root domain is hostname", () => {
-    it("main page on non-root domain", () => {
+    it("brand's index page on non-root domain", () => {
       expect(getRewritePath(root_domain, non_root_domain, "/")).to.be.equals(
         `/b/${non_root_domain}/b/index`,
       );
@@ -45,7 +40,7 @@ describe("get rewrite path", () => {
         );
       }
     });
-    it("branded sub-page on non-root domain", () => {
+    it("brand's sub-page on non-root domain", () => {
       expect(
         getRewritePath(root_domain, non_root_domain, "/custom-page"),
       ).to.be.equals(`/b/${non_root_domain}/b/custom-page`);
