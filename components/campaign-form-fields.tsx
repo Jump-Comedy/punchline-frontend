@@ -29,6 +29,9 @@ import useProductsToManage from "../hooks/products-to-manage";
 import { getVariantShowtimeOnly } from "./variant-info";
 import useCampaigns from "../hooks/campaigns";
 import useLabels from "@hooks/labels";
+import VariantSelector, {
+  SelectedVariantInfo,
+} from "@components/variant-selector";
 
 export type CampaignValues = {
   id?: string;
@@ -178,38 +181,22 @@ export default function CampaignFormFields({
                       shows
                     </div>
 
-                    <Select
-                      isMulti
+                    <VariantSelector
                       defaultValue={initialValues.included_variants?.map(
                         (v) => ({
                           id: v.id,
                           title: `${v.product.title} - ${getVariantShowtimeOnly(v)}`,
                         }),
                       )}
-                      getOptionLabel={(v: { id: string; title: string }) =>
-                        v.title
-                      }
-                      getOptionValue={(v: { id: string; title: string }) =>
-                        v.id
-                      }
-                      onChange={(
-                        variants: MultiValue<{ id: string; title: string }>,
-                      ) => {
-                        if (variants) {
-                          formProps.setFieldValue(
-                            "included_variants",
-                            variants.map((v) => ({
-                              id: v.id,
-                            })),
-                          );
-                        }
+                      isMulti={true}
+                      onChange={(variant_info) => {
+                        formProps.setFieldValue(
+                          "included_variants",
+                          (variant_info as SelectedVariantInfo[]).map((v) => ({
+                            id: v.id,
+                          })),
+                        );
                       }}
-                      options={allProducts.flatMap((p) =>
-                        p.variants.map((v) => ({
-                          id: v.id,
-                          title: `${p.title} - ${getVariantShowtimeOnly(v)}`,
-                        })),
-                      )}
                     />
                   </div>
                 )}
@@ -415,34 +402,17 @@ export default function CampaignFormFields({
                       Exclude subscribers who purchased tickets to the following
                       shows
                     </div>
-
-                    <Select
-                      isMulti
+                    <VariantSelector
                       defaultValue={initialValues.excludedAudiences}
-                      getOptionLabel={(v: { id: string; title: string }) =>
-                        v.title
-                      }
-                      getOptionValue={(v: { id: string; title: string }) =>
-                        v.id
-                      }
-                      onChange={(
-                        variants: MultiValue<{ id: string; title: string }>,
-                      ) => {
-                        if (variants) {
-                          formProps.setFieldValue(
-                            "excludedAudiences",
-                            variants.map((v) => ({
-                              id: v.id,
-                            })),
-                          );
-                        }
+                      isMulti={true}
+                      onChange={(variant_info) => {
+                        formProps.setFieldValue(
+                          "excludedAudiences",
+                          (variant_info as SelectedVariantInfo[]).map((v) => ({
+                            id: v.id,
+                          })),
+                        );
                       }}
-                      options={allProducts.flatMap((p) =>
-                        p.variants.map((v) => ({
-                          id: v.id,
-                          title: `${p.title} - ${getVariantShowtimeOnly(v)}`,
-                        })),
-                      )}
                     />
                   </div>
                 )}
