@@ -2,21 +2,23 @@
 import React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useBrand from "@hooks/brand";
-import { useAddBrandDomainMutation } from "@store/adsSlice";
+import { useUpdateBrandSettingMutation } from "@store/adsSlice";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import DomainStatus from "@components/domain-status";
-
+import Image from "next/image";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
 
-  const [updateBrandDomain] = useAddBrandDomainMutation();
-  const handleUpdateBrandDomain = useErrorHandler(
+  const [updateBrandSetting] = useUpdateBrandSettingMutation();
+  const handleUpdateBrandSetting = useErrorHandler(
     async (values) => {
       if (!brand) return;
-      await updateBrandDomain({
-        domain: values.domain,
+      await updateBrandSetting({
+        value: values.value,
+        name: values.name,
         brand_id: brand.id,
       }).unwrap();
       refetch();
@@ -38,12 +40,12 @@ export default function Page({ params }: any) {
                 <div className={"flex items-center gap-x-2"}>
                   <div>
                     <EditableField
-                      initialValues={{ domain: brand.domain }}
+                      initialValues={{ value: brand.domain, name: "domain" }}
                       display={brand.domain}
-                      onSave={handleUpdateBrandDomain}
+                      onSave={handleUpdateBrandSetting}
                       emptyDisplay={"Add Domain"}
                     >
-                      {(props: any) => <TextInput name={"domain"} />}
+                      {(props: any) => <TextInput name={"value"} />}
                     </EditableField>
                   </div>
                   {brand.domain && (
@@ -51,6 +53,43 @@ export default function Page({ params }: any) {
                       <DomainStatus domain={brand.domain} />
                     </div>
                   )}
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>Domain</th>
+              <td>
+                <div className={"flex items-center gap-x-2"}>
+                  <div>
+                    <EditableField
+                      initialValues={{
+                        value: brand.thumbnail,
+                        name: "thumbnail",
+                      }}
+                      display={
+                        <>
+                          {brand.thumbnail ? (
+                            <Image
+                              alt={brand.name}
+                              width={200}
+                              height={200}
+                              src={brand.thumbnail}
+                            />
+                          ) : (
+                            "Add Thumbnail"
+                          )}
+                        </>
+                      }
+                      onSave={handleUpdateBrandSetting}
+                    >
+                      {(props: any) => (
+                        <SingleImageUploadAndDisplay
+                          formProps={props}
+                          name={"value"}
+                        />
+                      )}
+                    </EditableField>
+                  </div>
                 </div>
               </td>
             </tr>

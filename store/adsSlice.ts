@@ -612,14 +612,14 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
-    addBrandDomain: builder.mutation<
+    updateBrandSetting: builder.mutation<
       { status: string },
-      { brand_id: number; domain: string }
+      { brand_id: number; name: string; value: string }
     >({
       query: (payload) => ({
-        url: `/api/brands/${payload.brand_id}/domains`,
+        url: `/api/brands/${payload.brand_id}/settings`,
         method: "POST",
-        body: { domain: payload.domain },
+        body: { ...payload, brand_id: undefined },
       }),
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
@@ -647,7 +647,7 @@ export const adsSlice = createApi({
 export const {
   useRedeemTicketMutation,
   useLazyGetDomainConfigQuery,
-  useAddBrandDomainMutation,
+  useUpdateBrandSettingMutation,
   useUnsubscribeSubscriptionsMutation,
   useEmailPassLinkMutation,
   useGetBrandByDomainQuery,
