@@ -43,7 +43,7 @@ export default function SingleImageUploadAndDisplay({
         </div>
       ) : (
         <div
-          className={`flex ${!layout || layout === "horizontal" ? "flex-row gap-x-4" : "flex-col gap-y-4"} items-center pt-6`}
+          className={`flex ${!layout || layout === "horizontal" ? "flex-row gap-x-4" : "flex-col gap-y-4"} items-center`}
         >
           <div>
             {formProps.values[fieldName] &&

@@ -29,7 +29,7 @@ export function EditableField({
       <Formik initialValues={initialValues} onSubmit={save}>
         {(props) => (
           <Form>
-            <div className={"flex gap-x-2 items-center"}>
+            <div className={"flex flex-col md:flex-row gap-x-2 items-center"}>
               {!editing && (
                 <div>
                   <button
@@ -44,9 +44,13 @@ export function EditableField({
                 </div>
               )}
               {editing && (
-                <>
+                <div className={"flex flex-col md:flex-row gap-2"}>
                   <div>{children(props)}</div>
-                  <div>
+                  <div
+                    className={
+                      "flex flex-row gap-2 items-center justify-center"
+                    }
+                  >
                     <button
                       type={"button"}
                       onClick={() => setEditing(false)}
@@ -54,11 +58,9 @@ export function EditableField({
                     >
                       Cancel
                     </button>
-                  </div>
-                  <div>
                     <button className={"btn btn-xs btn-accent"}>Save</button>
                   </div>
-                </>
+                </div>
               )}
             </div>
           </Form>

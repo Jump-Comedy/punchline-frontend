@@ -37,7 +37,9 @@ export default function Page({ params }: any) {
             <tr>
               <th>Domain</th>
               <td>
-                <div className={"flex items-center gap-x-2"}>
+                <div
+                  className={"flex flex-col md:flex-row items-center gap-x-2"}
+                >
                   <div>
                     <EditableField
                       initialValues={{ value: brand.domain, name: "domain" }}
@@ -57,7 +59,7 @@ export default function Page({ params }: any) {
               </td>
             </tr>
             <tr>
-              <th>Domain</th>
+              <th>Brand Logo</th>
               <td>
                 <div className={"flex items-center gap-x-2"}>
                   <div>
@@ -76,7 +78,7 @@ export default function Page({ params }: any) {
                               src={brand.thumbnail}
                             />
                           ) : (
-                            "Add Thumbnail"
+                            "Add Logo"
                           )}
                         </>
                       }
