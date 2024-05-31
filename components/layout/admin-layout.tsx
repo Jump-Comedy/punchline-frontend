@@ -90,7 +90,7 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
-    name: "Ad Campaigns",
+    name: "Ad Campaigns (Beta)",
     href: "/admin/ad-campaigns",
     icon: FaBuysellads,
     current: false,
@@ -146,12 +146,12 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
-    name: "Brands & Pages",
+    name: "Brands & Pages (Beta)",
     href: "/admin/brands",
     icon: FaTh,
     current: false,
     roles: [ROLE_ADMIN],
-    privileges: [],
+    privileges: [Privileges.FULL],
   },
   {
     name: "Gift Cards",
