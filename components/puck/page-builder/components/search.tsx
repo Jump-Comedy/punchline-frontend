@@ -29,6 +29,7 @@ export const Search: ComponentConfig<SearchProps> = {
 
   render: ({ account_id }: SearchProps) => {
     if (account_id) {
+      console.log("RETURNING SEARCH FOR ACCOUNT ID ", account_id);
       return (
         <SearchBox
           indexes={["products"]}
@@ -36,6 +37,8 @@ export const Search: ComponentConfig<SearchProps> = {
         />
       );
     } else {
+      console.log("RETURNIGN SEAARCCH ALL PRODUCTS ", account_id);
+
       return <SearchBox indexes={["products"]} />;
     }
   },
