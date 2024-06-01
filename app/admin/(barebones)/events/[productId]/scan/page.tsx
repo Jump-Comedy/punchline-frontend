@@ -162,7 +162,7 @@ export default function Page({ params }: any) {
           </div>,
           {
             position: "top-center",
-            autoClose: 1000,
+            autoClose: 2000,
             hideProgressBar: true,
             progress: undefined,
           },
