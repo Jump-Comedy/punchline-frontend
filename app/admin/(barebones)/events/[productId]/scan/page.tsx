@@ -323,6 +323,9 @@ export default function Page({ params }: any) {
                 <input
                   type={"checkbox"}
                   className={"checkbox"}
+                  defaultChecked={
+                    localStorage.getItem("checkInFullOrder") === "true"
+                  }
                   onChange={(e) => {
                     localStorage.setItem(
                       "checkInFullOrder",
