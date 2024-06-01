@@ -43,6 +43,10 @@ export function AddDiscount({
       } else {
         newValues.usage_limit = Number(newValues.usage_limit);
       }
+      newValues.metadata = {
+        usage_count_strategy: newValues.usage_count_strategy,
+      };
+      newValues.usage_count_strategy = undefined;
       newValues.applyToCollection = undefined;
       await addDiscountByProductId(newValues).unwrap();
       onComplete();
@@ -57,6 +61,7 @@ export function AddDiscount({
       onClose={onClose}
       onSubmit={createDiscount}
       initialValues={{
+        usage_count_strategy: "order",
         applyToCollection: !productId,
         code: "",
         regions: [],

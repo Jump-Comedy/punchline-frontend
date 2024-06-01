@@ -16,6 +16,8 @@ export type DiscountValues = {
   applyToCollection?: boolean;
   starts_at?: Date;
   ends_at?: Date;
+  usage_count_strategy?: string;
+  metadata?: Record<string, unknown>;
 };
 type Condition = {
   operator: string;
@@ -96,7 +98,7 @@ export function DiscountFormFields({
               )}
               <div className="form-control w-full">
                 <TextInput
-                  label="Discount"
+                  label="What is the value of the discount?"
                   name="rule.value"
                   type="text"
                   onChange={(v: any) => {
@@ -110,10 +112,29 @@ export function DiscountFormFields({
               </div>
               <div className="form-control w-full">
                 <TextInput
-                  label="Usage Limit (How many orders this can be applied to - leave blank for unlimited)"
+                  label="How many times can this code be used?"
                   type="text"
                   name={"usage_limit"}
                   className="input input-bordered w-full"
+                />
+              </div>
+              <div className="form-control w-full">
+                <SelectInput
+                  label="How should usage be counted?"
+                  className="select w-full select-bordered"
+                  name="usage_count_strategy"
+                  optionValueField={"id"}
+                  optionDisplayField={"name"}
+                  options={[
+                    {
+                      id: "order",
+                      name: "1 order = 1 use",
+                    },
+                    {
+                      id: "item",
+                      name: "1 ticket sold = 1 use",
+                    },
+                  ]}
                 />
               </div>
               {FormModes.CREATE === mode && (
@@ -128,10 +149,18 @@ export function DiscountFormFields({
               )}
               <div className="form-control w-full">
                 <SelectInput
-                  label="Allocation (Item discounts each ticket in order, Total discounts the order total)"
+                  label="How should the discount be applied?"
                   className="select w-full select-bordered"
                   name="rule.allocation"
-                  options={["total", "item"]}
+                  optionValueField={"id"}
+                  optionDisplayField={"name"}
+                  options={[
+                    { id: "total", name: "Discount applied to order total" },
+                    {
+                      id: "item",
+                      name: "Discount applied to each ticket in order",
+                    },
+                  ]}
                 />
               </div>
               <DatePickerField

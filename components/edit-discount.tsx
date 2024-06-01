@@ -33,6 +33,9 @@ export function EditDiscount({
       const discount = (await getDiscount(discountId)).data;
       if (isDiscount(discount)) {
         setInitialValues({
+          usage_count_strategy: discount.metadata?.usage_count_strategy
+            ? (discount.metadata.usage_count_strategy as string)
+            : "order",
           code: discount.code,
           regions: [discount.regions[0].id],
           usage_limit: discount.usage_limit,
@@ -67,6 +70,10 @@ export function EditDiscount({
       }
       const { type, ...ruleWithoutType } = newValues.rule;
       newValues.rule = ruleWithoutType;
+      newValues.metadata = {
+        usage_count_strategy: newValues.usage_count_strategy,
+      };
+      newValues.usage_count_strategy = undefined;
       await updateDiscount({ body: newValues, discountId }).unwrap();
       toast.success(`Promo code updated`, toastOptions);
       onComplete();
