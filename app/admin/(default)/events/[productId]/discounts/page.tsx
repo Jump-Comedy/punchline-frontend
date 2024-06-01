@@ -25,10 +25,6 @@ export default function Page({ params }: any) {
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}
         />
-        <BreadcrumbsLink
-          href={`/admin/events/${product.id}/edit`}
-          text={"Edit Event"}
-        />
         <BreadcrumbsLastItem text={`Promo Codes for ${product.title}`} />
       </BreadcrumbsWrapper>
       <PageNameNew title={"Promo Codes"}>
