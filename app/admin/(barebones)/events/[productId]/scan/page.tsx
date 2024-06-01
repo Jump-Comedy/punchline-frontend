@@ -138,31 +138,20 @@ export default function Page({ params }: any) {
               "flex flex-col place-content-center h-screen w-screen items-center bg-green-600 text-center"
             }
           >
-            <div>
-              <FaCheck className={"text-9xl text-white"} />
+            <div className={"flex flex-col gap-y-4 items-center"}>
+              <div>
+                <FaCheck className={"text-9xl text-white"} />
+              </div>
+              <div className={"text-2xl text-white"}>
+                {options.check_in_order
+                  ? "Full Order Checked In"
+                  : "Single Ticket Checked In"}
+              </div>
             </div>
-            {!options?.check_in_order && (
-              <button
-                className={"btn btn-primary"}
-                onClick={async () => {
-                  await checkInOrder({
-                    ticket_id: ticketId,
-                    scanned_device_id: scannedDeviceId as string,
-                  }).unwrap();
-                  await updateTickets();
-                  toast.success("Full Order Checked In", {
-                    ...toastOptions,
-                    autoClose: 1000,
-                  });
-                }}
-              >
-                Check In Whole Order
-              </button>
-            )}
           </div>,
           {
             position: "top-center",
-            autoClose: 2000,
+            autoClose: 200,
             hideProgressBar: true,
             progress: undefined,
           },
@@ -230,7 +219,10 @@ export default function Page({ params }: any) {
     qrScanner = new QrScanner(
       scannerRef.current as any,
       async (result: any) => {
-        throttledCheckInByTicketId(result.data, { from_scanner: true });
+        throttledCheckInByTicketId(result.data, {
+          from_scanner: true,
+          check_in_order: localStorage.getItem("checkInFullOrder") === "true",
+        });
       },
       {
         onDecodeError: (result: any) => {
@@ -326,6 +318,25 @@ export default function Page({ params }: any) {
                 <FaQrcode className={"text-4xl"} />
               </button>
             </div>
+            {showScanner && (
+              <div className={"flex items-center gap-x-2 col-span-5"}>
+                <input
+                  type={"checkbox"}
+                  className={"checkbox"}
+                  onChange={(e) => {
+                    localStorage.setItem(
+                      "checkInFullOrder",
+                      e.target.checked + "",
+                    );
+                  }}
+                />
+                <div className={"text-xs "}>
+                  Enable Order Check-In. When checked, this checks in all
+                  tickets in the order when scanning a single ticket from that
+                  order.
+                </div>
+              </div>
+            )}
           </div>
           {showScanner && (
             <div>
