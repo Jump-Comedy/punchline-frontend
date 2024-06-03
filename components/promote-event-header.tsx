@@ -10,7 +10,10 @@ export default function PromoteEventsHeader({ product }: { product: Product }) {
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/campaigns"} text={"Manage Campaigns"} />
+        <BreadcrumbsLink
+          href={"/admin/marketing/campaigns"}
+          text={"Manage Campaigns"}
+        />
         <BreadcrumbsLastItem text={`Email Campaign for ${product.title}`} />
       </BreadcrumbsWrapper>
       <PageNameNew title={`Email Campaign for ${product.title}`}>
