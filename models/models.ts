@@ -974,3 +974,13 @@ export interface DomainConfig {
   /** Whether or not the domain is configured AND we can automatically generate a TLS certificate. */
   misconfigured: boolean;
 }
+
+export type MenuItem = {
+  id: string;
+  label: string;
+  url: string;
+  target: string;
+  menu_id: string;
+  page_id: string | null;
+  page: Page;
+};

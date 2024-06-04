@@ -13,6 +13,7 @@ import {
   DomainConfig,
   Label,
   MailingList,
+  MenuItem,
   Page,
   Participant,
   PassesInfo,
@@ -640,11 +641,57 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    createMenu: builder.mutation<void, CreateMenuRequest>({
+      query: ({ brand_id, menu_name }) => ({
+        url: "/api/menus",
+        method: "POST",
+        body: { brand_id, menu_name },
+      }),
+    }),
+    createMenuItem: builder.mutation<void, any>({
+      query: (payload) => ({
+        url: "/api/menu_items",
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    updateMenuItem: builder.mutation<void, any>({
+      query: (payload) => ({
+        url: `/api/menu_items/${payload.menu_item_id}`,
+        method: "POST",
+        body: { ...payload, menu_item_id: undefined },
+      }),
+    }),
+    deleteMenuItem: builder.mutation<void, string>({
+      query: (menu_item_id) => ({
+        url: `/api/menu_items/${menu_item_id}`,
+        method: "DELETE",
+      }),
+    }),
+    deleteMenu: builder.mutation<void, string>({
+      query: (menu_id) => ({
+        url: `/api/menus/${menu_id}`,
+        method: "DELETE",
+      }),
+    }),
+    getMenusByBrand: builder.query<MenuResponse, number>({
+      query: (brand_id) => `/api/brands/${brand_id}/menus`,
+    }),
+    getMenuItemsByMenu: builder.query<{ data: MenuItem[] }, string>({
+      query: (menu_id) => `/api/menus/${menu_id}/items`,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateMenuMutation,
+  useGetMenuItemsByMenuQuery,
+  useCreateMenuItemMutation,
+  useUpdateMenuItemMutation,
+  useDeleteMenuItemMutation,
+  useDeleteMenuMutation,
+  useGetMenusByBrandQuery,
   useRedeemTicketMutation,
   useLazyGetDomainConfigQuery,
   useUpdateBrandSettingMutation,
@@ -722,3 +769,19 @@ export const {
   useLazyGetAdPlatformAccountsQuery,
   useUpdateMetaAdAccountsMutation,
 } = adsSlice;
+
+interface CreateMenuRequest {
+  brand_id: string;
+  menu_name: string;
+}
+
+interface Menu {
+  id: string;
+  name: string;
+  brand_id: string;
+  // Other fields...
+}
+
+interface MenuResponse {
+  data: Menu[];
+}

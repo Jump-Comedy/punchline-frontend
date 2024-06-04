@@ -55,6 +55,7 @@ export default function Page() {
               <TableColumn heading={true}>Slug</TableColumn>
               <TableColumn heading={true}>Domain</TableColumn>
               <TableColumn heading={true}>Pages</TableColumn>
+              <TableColumn heading={true}>Menus</TableColumn>
               <TableColumn heading={true}>Settings</TableColumn>
             </tr>
           </thead>
@@ -70,6 +71,11 @@ export default function Page() {
                 <TableColumn>
                   <Link className={"link"} href={`/admin/brands/${b.id}/pages`}>
                     Manage Pages
+                  </Link>
+                </TableColumn>
+                <TableColumn>
+                  <Link className={"link"} href={`/admin/brands/${b.id}/menus`}>
+                    Manage Menus
                   </Link>
                 </TableColumn>
                 <TableColumn>
