@@ -89,7 +89,7 @@ export default function DomainStatus({ domain }: { domain: string }) {
             </p>
             <pre>CNAME mysubdomain cname.vercel-dns.com.</pre>
             <p className={"mt-4"}>
-              It may take upto an hour after you make the change for it to be
+              It may take upto 48 hours after you make the change for it to be
               reflected on this page. For help with this, contact
               info@mycomedytickets.com
             </p>
