@@ -82,6 +82,7 @@ export default function Page({ params }: any) {
       shows: product.variants
         .map((v) => {
           return {
+            id: v.id,
             hideDetails:
               v.startsAtUtc &&
               !isUtcShowtimeInFuture(v.startsAtUtc) &&

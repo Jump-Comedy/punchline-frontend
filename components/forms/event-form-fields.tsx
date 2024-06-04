@@ -40,7 +40,7 @@ import UpdateProductThumbnail from "../update-product-thumbnail";
 import _ from "lodash";
 import { formatAmount } from "../../utils/price";
 import EditReminderMessage from "../edit-reminder-message";
-import { FaExpand, FaMinus, FaPlus } from "react-icons/fa";
+import { FaCopy, FaExpand, FaInfo, FaMinus, FaPlus } from "react-icons/fa";
 import { FaMinimize } from "react-icons/fa6";
 import { ActionMeta } from "react-select";
 import TiptapEditor from "@components/tiptap-editor";
@@ -52,6 +52,7 @@ type EventFormFieldsProps = {
 };
 
 export type Show = {
+  id?: string;
   startDateTime: string;
   startDateTimeDate: Date;
   hideDetails?: boolean;
@@ -151,6 +152,7 @@ export function EventFormFields({
   const [submitting, setSubmitting] = useState(false);
   const seatingCharts = useSeatingCharts();
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
+  const [showVariantInfo, setShowVariantInfo] = useState<Show>();
   const [
     variantIdForSeatingChartManagement,
     setVariantIdForSeatingChartManagement,
@@ -584,17 +586,28 @@ export function EventFormFields({
                             ? toShowtime(show.startDateTime)
                             : "Create New Show"}
                         </a>
-                        <a
-                          className="justify-self-end align-middle inline-block"
-                          href="#"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            props.values.shows.splice(i, 1);
-                            setRender((r) => r + 1);
-                          }}
-                        >
-                          <TrashIcon className="h-5 w-5" aria-hidden="true" />
-                        </a>
+
+                        <div className={"flex gap-x-2"}>
+                          <a
+                            className="justify-self-end align-middle inline-block"
+                            href="#"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              props.values.shows.splice(i, 1);
+                              setRender((r) => r + 1);
+                            }}
+                          >
+                            <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                          </a>
+                          {show.id && (
+                            <button
+                              type={"button"}
+                              onClick={() => setShowVariantInfo(show)}
+                            >
+                              <FaInfo className="h-5 w-5" aria-hidden="true" />
+                            </button>
+                          )}
+                        </div>
                       </div>
                       <div
                         key={i}
@@ -1050,6 +1063,50 @@ export function EventFormFields({
           onClose={() => setVariantIdForSeatingChartManagement("")}
           variantId={variantIdForSeatingChartManagement}
         />
+      )}
+
+      {showVariantInfo && (
+        <dialog id="my_modal_1" className="modal modal-open">
+          <div className="modal-box">
+            <h3 className="font-bold text-lg">Info</h3>
+            <table className={"table"}>
+              <tbody>
+                <tr>
+                  <th>Show ID</th>
+                  <td>
+                    <div className={"flex items-center gap-x-2"}>
+                      <div>{showVariantInfo.id}</div>
+                      <button
+                        type={"button"}
+                        onClick={() => {
+                          navigator.clipboard.writeText(
+                            showVariantInfo.id as string,
+                          );
+                          toast.success("Copied Show ID!", toastOptions);
+                        }}
+                      >
+                        <FaCopy />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div className="modal-action">
+              <form method="dialog">
+                {/* if there is a button in form, it will close the modal */}
+                <button
+                  type={"button"}
+                  onClick={() => setShowVariantInfo(undefined)}
+                  className="btn"
+                >
+                  Close
+                </button>
+              </form>
+            </div>
+          </div>
+        </dialog>
       )}
     </>
   );
