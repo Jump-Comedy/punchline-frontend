@@ -28,17 +28,17 @@ function ActionButtons({ page }: { page: Page }) {
   return (
     <div className={"flex gap-x-2"}>
       <Link
+        href={`/admin/brands/${page.brand.id}/pages`}
+        className={"btn btn-sm"}
+      >
+        Go Back
+      </Link>
+      <Link
         target={"_blank"}
         href={`/b/${page.brand.slug}/${page.slug}`}
         className={"btn btn-sm"}
       >
         Preview
-      </Link>
-      <Link
-        href={`/admin/brands/${page.brand.id}/pages`}
-        className={"btn btn-sm"}
-      >
-        View All Pages
       </Link>
       <button
         onClick={() => {
