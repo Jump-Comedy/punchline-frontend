@@ -102,6 +102,36 @@ const nextConfig = {
         destination: "/store/play/:contestId",
         permanent: true,
       },
+      {
+        source: "/underground-comedy-club",
+        destination: "/x/underground-comedy-club",
+        permanent: true,
+      },
+      {
+        source: "/hecklers",
+        destination: "/x/hecklers",
+        permanent: true,
+      },
+      {
+        source: "/jondore",
+        destination: "/x/jondore",
+        permanent: true,
+      },
+      {
+        source: "/nickreynoldson",
+        destination: "/x/nickreynoldson",
+        permanent: true,
+      },
+      {
+        source: "/nickreynoldson",
+        destination: "/x/nickreynoldson",
+        permanent: true,
+      },
+      {
+        source: "/garrettjamieson",
+        destination: "/x/garrettjamieson",
+        permanent: true,
+      },
     ];
   },
 };
