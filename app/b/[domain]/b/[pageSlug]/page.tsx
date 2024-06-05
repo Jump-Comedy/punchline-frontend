@@ -9,7 +9,6 @@ export default async function MyPage({ params }: any) {
     decodeURIComponent(params.domain),
     decodeURIComponent(params.pageSlug),
   );
-  console.log("Got page as ", page);
   return <PageWrapper page={page} />;
 }
 
@@ -17,7 +16,6 @@ async function getPage(brandSlug: string, pageSlug: string): Promise<Page> {
   const res = await amplifyGet(
     `/store/pages?brand_slug=${brandSlug}&page_slug=${pageSlug}`,
   );
-  console.log("Got data as ", res.data);
   return res.data;
 }
 
@@ -27,7 +25,8 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     params.pageSlug,
   );
   return {
-    title: (page.editor_content as any)?.root?.title,
-    description: (page.editor_content as any)?.root?.description,
+    title: (page.editor_content as any)?.root?.props?.title,
+    description: (page.editor_content as any)?.root?.props?.description,
+    keywords: (page.editor_content as any)?.root?.props?.keywords,
   };
 }
