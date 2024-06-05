@@ -100,13 +100,14 @@ export default function Page({ params }: any) {
               </td>
             </tr>
             <tr>
-              <th>Menu</th>
+              <th>Default Menu</th>
               <td>
                 <div className={"flex items-center gap-x-2"}>
                   <div>
                     <>
                       {menus.length !== 0 ? (
                         <EditableField
+                          saveMessage={"Successfully updated default menu"}
                           valueType={"integer"}
                           initialValues={{
                             value: brand.default_menu?.id,
