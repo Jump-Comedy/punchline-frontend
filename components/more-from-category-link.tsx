@@ -11,7 +11,7 @@ export default function MoreFromCategoryLink({
   if (!categories || !categories.length) return <></>;
   return (
     <div className={"my-4 text-center text-sm"}>
-      <Link className={"link"} href={`/${categories[0].handle}`}>
+      <Link className={"link"} href={`/x/${categories[0].handle}`}>
         See more events from this creator
       </Link>
     </div>

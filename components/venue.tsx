@@ -25,7 +25,10 @@ export function Venue({ venue }: VenueProps) {
             >
               Google Maps
             </Link>
-            <Link className={"btn btn-outline btn-xs"} href={`/${venue.slug}`}>
+            <Link
+              className={"btn btn-outline btn-xs"}
+              href={`/x/${venue.slug}`}
+            >
               See more events at this venue
             </Link>
           </div>
