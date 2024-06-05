@@ -9,8 +9,12 @@ import { useErrorHandler } from "@hooks/error-handler";
 import DomainStatus from "@components/domain-status";
 import Image from "next/image";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import { SelectInput } from "@components/forms/select-input";
+import useMenus from "@hooks/menus";
+import Link from "next/link";
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
+  const { menus } = useMenus(params.brandId);
 
   const [updateBrandSetting] = useUpdateBrandSettingMutation();
   const handleUpdateBrandSetting = useErrorHandler(
@@ -25,7 +29,7 @@ export default function Page({ params }: any) {
     },
     { successMessage: "Successfully updated domain name." },
   );
-  if (!brand) return <div>Loading...</div>;
+  if (!brand || !menus) return <div>Loading...</div>;
 
   return (
     <div>
@@ -91,6 +95,50 @@ export default function Page({ params }: any) {
                         />
                       )}
                     </EditableField>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>Menu</th>
+              <td>
+                <div className={"flex items-center gap-x-2"}>
+                  <div>
+                    <>
+                      {menus.length !== 0 ? (
+                        <EditableField
+                          valueType={"integer"}
+                          initialValues={{
+                            value: brand.default_menu?.id,
+                            name: "default_menu_id",
+                          }}
+                          display={brand.default_menu?.name}
+                          onSave={handleUpdateBrandSetting}
+                          emptyDisplay={"Set Default Menu"}
+                        >
+                          {(props: any) => (
+                            <SelectInput
+                              defaultDisplay={"Select Menu"}
+                              defaultDisplayValue={""}
+                              name={"value"}
+                              options={menus}
+                              optionValueField={"id"}
+                              optionDisplayField={"name"}
+                            />
+                          )}
+                        </EditableField>
+                      ) : (
+                        <div>
+                          You have not created any menus to set as default,{" "}
+                          <Link
+                            href={`/admin/brands/${brand.id}/menus`}
+                            className={"link"}
+                          >
+                            create one.
+                          </Link>
+                        </div>
+                      )}
+                    </>
                   </div>
                 </div>
               </td>

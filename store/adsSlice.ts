@@ -13,6 +13,7 @@ import {
   DomainConfig,
   Label,
   MailingList,
+  Menu,
   MenuItem,
   Page,
   Participant,
@@ -585,7 +586,7 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
-    getBrandByDomain: builder.query<any, string>({
+    getBrandByDomain: builder.query<Brand, string>({
       query: (domain) => ({ url: `/store/brands/${domain}` }),
       transformResponse: (response: { data: any }) => response.data,
     }),
@@ -674,7 +675,7 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
-    getMenusByBrand: builder.query<MenuResponse, number>({
+    getMenusByBrand: builder.query<{ data: Menu[] }, number>({
       query: (brand_id) => `/api/brands/${brand_id}/menus`,
     }),
     getMenuItemsByMenu: builder.query<{ data: MenuItem[] }, string>({
@@ -773,15 +774,4 @@ export const {
 interface CreateMenuRequest {
   brand_id: string;
   menu_name: string;
-}
-
-interface Menu {
-  id: string;
-  name: string;
-  brand_id: string;
-  // Other fields...
-}
-
-interface MenuResponse {
-  data: Menu[];
 }

@@ -9,6 +9,7 @@ export function EditableField({
   onSave,
   saveMessage,
   emptyDisplay,
+  valueType = "string",
 }: {
   initialValues: any;
   saveMessage?: string;
@@ -16,11 +17,18 @@ export function EditableField({
   display: string | React.ReactNode;
   children: any;
   emptyDisplay?: string;
+  valueType?: "string" | "integer";
 }) {
   const [editing, setEditing] = useState(false);
 
   const save = useToastErrorHandler(async (values: any) => {
-    await onSave(values);
+    let newValues;
+    if (valueType === "integer") {
+      newValues = { ...values, value: Number(values.value) };
+    } else {
+      newValues = { ...values };
+    }
+    await onSave(newValues);
     setEditing(false);
   }, saveMessage);
 

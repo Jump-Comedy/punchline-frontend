@@ -953,6 +953,14 @@ export type Brand = {
   thumbnail: string;
   pages: Page[];
   domain: string;
+  default_menu: Menu;
+};
+
+export type Menu = {
+  id: string;
+  name: string;
+  brand_id: string;
+  menu_items: MenuItem[];
 };
 
 export type Label = {
@@ -983,4 +991,5 @@ export type MenuItem = {
   menu_id: string;
   page_id: string | null;
   page: Page;
+  resolved_url: string;
 };
