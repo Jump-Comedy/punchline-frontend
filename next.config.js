@@ -32,6 +32,76 @@ const nextConfig = {
         destination: "/admin/dashboard",
         permanent: true,
       },
+      {
+        source: "/signup",
+        destination: "/store/signup",
+        permanent: true,
+      },
+      {
+        source: "/login",
+        destination: "/store/login",
+        permanent: true,
+      },
+      {
+        source: "/comedians",
+        destination: "/store/comedians",
+        permanent: true,
+      },
+      {
+        source: "/privacy/data-deletion-instructions",
+        destination: "/store/privacy/data-deletion-instructions",
+        permanent: true,
+      },
+      {
+        source: "/clubs",
+        destination: "/store/clubs",
+        permanent: true,
+      },
+      {
+        source: "/cities",
+        destination: "/store/cities",
+        permanent: true,
+      },
+      {
+        source: "/gift-cards",
+        destination: "/store/gift-cards",
+        permanent: true,
+      },
+      {
+        source: "/unsubscribe",
+        destination: "/store/unsubscribe",
+        permanent: true,
+      },
+      {
+        source: "/survey/snowed-in",
+        destination: "/store/snowed-in",
+        permanent: true,
+      },
+      {
+        source: "/surveys/:surveyId",
+        destination: "/store/surveys/:surveyId",
+        permanent: true,
+      },
+      {
+        source: "/join/:slug",
+        destination: "/store/join/:slug",
+        permanent: true,
+      },
+      {
+        source: "/about",
+        destination: "/store/about",
+        permanent: true,
+      },
+      {
+        source: "/features",
+        destination: "/store/features",
+        permanent: true,
+      },
+      {
+        source: "/play/:contestId",
+        destination: "/store/play/:contestId",
+        permanent: true,
+      },
     ];
   },
 };
