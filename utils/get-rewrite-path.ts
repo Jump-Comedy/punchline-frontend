@@ -12,7 +12,6 @@ export default function getRewritePath(
       } else if (parts.length === 4) {
         rewritePath = `/b/${parts[2]}/b/${parts[3]}`;
       } else {
-        rewritePath = `${path}`;
         rewritePath = `/b/${parts[2]}/b/index?page=/${skipElements(parts, 3).join("/")}`;
       }
     } else {
