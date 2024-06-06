@@ -586,9 +586,8 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
-    getBrandByDomain: builder.query<Brand, string>({
+    getBrandByDomain: builder.query<{ status: string; data?: Brand }, string>({
       query: (domain) => ({ url: `/store/brands/${domain}` }),
-      transformResponse: (response: { data: any }) => response.data,
     }),
     emailPassLink: builder.mutation<
       { status: string },

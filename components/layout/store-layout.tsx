@@ -3,22 +3,24 @@ import { Dialog, Transition } from "@headlessui/react";
 import { MenuIcon, XIcon } from "@heroicons/react/outline";
 import StoreNav from "../store-nav";
 import Messages from "../messages";
-import { useLazyGetCustomerUserQuery } from "../../store/apiSlice";
-import { useAppDispatch } from "../../store/store";
-import { Customer } from "../../models/models";
-import { setCustomer } from "../../store/user-slice";
-import { useStoreUser } from "../../hooks/store-user";
+import { useLazyGetCustomerUserQuery } from "@store/apiSlice";
+import { useAppDispatch } from "@store/store";
+import { Customer, MenuItem } from "@models/models";
+import { setCustomer } from "@store/user-slice";
+import { useStoreUser } from "@hooks/store-user";
 import Link from "next/link";
 import Image from "next/image";
 import RegionSelector from "../region-selector";
 import { useSelector } from "react-redux";
-import { selectSite } from "../../store/site-slice";
+import { selectBrand } from "@store/site-slice";
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
 import CartCompleteError from "../cart-complete-error";
 import { usePostHog } from "posthog-js/react";
 import UtmCampaignDetector from "../utm-campaign-detector";
 import Fallback from "../fallback";
+import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
+import getMenuItemResolvedLabel from "@utils/get-menu-item-resolved-label";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -40,8 +42,8 @@ export default function StoreLayout({ children }: any) {
     }
   }, [getCustomerUser, dispatch, loggedIn, posthog]);
 
-  const site = useSelector(selectSite);
-  if (!site) return <></>;
+  const brand = useSelector(selectBrand);
+  if (!brand) return <></>;
   return (
     <div className="bg-white">
       <Suspense fallback={<Fallback />}>
@@ -86,16 +88,18 @@ export default function StoreLayout({ children }: any) {
                   <XIcon className="h-6 w-6" aria-hidden="true" />
                 </button>
               </div>
-
               <div className="border-t border-gray-200 py-6 px-4 space-y-6">
-                {site.menu.main.map((page: any) => (
-                  <div key={page.title} className="flow-root">
+                {brand.default_menu?.menu_items.map((menu_item: MenuItem) => (
+                  <div
+                    key={getMenuItemResolvedLabel(menu_item)}
+                    className="flow-root"
+                  >
                     <Link
                       onClick={() => setMobileMenuOpen(false)}
-                      href={page.path}
+                      href={getMenuItemResolvedUrl(menu_item)}
                       className="-m-2 p-2 block font-medium text-gray-900"
                     >
-                      {page.title}
+                      {getMenuItemResolvedLabel(menu_item)}
                     </Link>
                   </div>
                 ))}
@@ -120,11 +124,11 @@ export default function StoreLayout({ children }: any) {
                   {/* Logo (lg+) */}
                   <div className="hidden lg:flex lg:items-center">
                     <Link href="/">
-                      <span className="sr-only">Jump Comedy</span>
+                      <span className="sr-only">{brand.name}</span>
                       <Image
                         priority={true}
                         className="h-8 w-auto"
-                        src={site.logo}
+                        src={brand.thumbnail}
                         alt=""
                         width={450}
                         height={100}
@@ -133,15 +137,17 @@ export default function StoreLayout({ children }: any) {
                   </div>
 
                   <div className="hidden h-full lg:flex">
-                    {site.menu.main.map((page: any) => (
-                      <Link
-                        key={page.title}
-                        href={page.path}
-                        className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
-                      >
-                        {page.title}
-                      </Link>
-                    ))}
+                    {brand.default_menu?.menu_items.map(
+                      (menu_item: MenuItem) => (
+                        <Link
+                          key={getMenuItemResolvedLabel(menu_item)}
+                          href={getMenuItemResolvedUrl(menu_item)}
+                          className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
+                        >
+                          {getMenuItemResolvedLabel(menu_item)}
+                        </Link>
+                      ),
+                    )}
                   </div>
 
                   {/* Mobile menu and search (lg-) */}
@@ -162,7 +168,7 @@ export default function StoreLayout({ children }: any) {
                     <Image
                       priority={true}
                       className="h-7 w-auto"
-                      src={site.logo}
+                      src={brand.thumbnail}
                       alt=""
                       width={450}
                       height={100}
@@ -202,7 +208,7 @@ export default function StoreLayout({ children }: any) {
                     priority={true}
                     width={450}
                     height={100}
-                    src={site.logo}
+                    src={brand.thumbnail}
                     alt=""
                     className="h-8 w-auto"
                   />

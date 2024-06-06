@@ -24,7 +24,6 @@ import { useAppDispatch } from "@store/store";
 import { useSelector } from "react-redux";
 import useCustomerInfoValues from "../../hooks/customer-info-values";
 import CustomerPersonalInfoFields from "../customer-personal-info-fields";
-import { selectSite } from "@store/site-slice";
 import { MarketingStrategy, PosStatus, Product } from "@models/models";
 import useLocationInfo from "../../hooks/location-info";
 import { usePosLocation } from "@hooks/pos-context";
@@ -65,7 +64,6 @@ export default function CustomerFieldsForCheckout({
   const dispatch = useAppDispatch();
   const cart = useSelector(selectCartState) as Cart;
   const { customerInfoInitialValues, loggedIn } = useCustomerInfoValues();
-  const site = useSelector(selectSite);
   const locationInfo = useLocationInfo();
   const [sendPaymentPromptToPos] = useSendPaymentPromptToPosMutation();
   const [simulatePayment] = useSimulatePaymentMutation();
@@ -241,8 +239,6 @@ export default function CustomerFieldsForCheckout({
       });
   };
 
-  if (!site) return <></>;
-
   return (
     <>
       <Formik
@@ -255,7 +251,7 @@ export default function CustomerFieldsForCheckout({
             <CustomerPersonalInfoFields
               additionalCheckoutFields={uniqueAdditionalCheckoutFields(cart)}
               marketingOptIn={showMarketingOptIn(cart)}
-              enableCustomerLogin={site.enableCustomerLogin}
+              enableCustomerLogin={true}
               storeUrl={storeUrl}
               loggedIn={loggedIn}
               props={props}

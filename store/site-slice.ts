@@ -1,13 +1,14 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { AppState } from "./store";
+import { Brand } from "@models/models";
 
 export interface SiteState {
-  site: any;
+  brand?: Brand;
   isLoading: boolean;
 }
 
 const initialState: SiteState = {
-  site: undefined,
+  brand: undefined,
   isLoading: false,
 };
 
@@ -15,8 +16,8 @@ const siteSlice = createSlice({
   name: "site",
   initialState,
   reducers: {
-    setSite(state, action) {
-      state.site = action.payload;
+    setBrand(state, action) {
+      state.brand = action.payload;
     },
     setIsLoading(state, action) {
       state.isLoading = action.payload;
@@ -24,9 +25,10 @@ const siteSlice = createSlice({
   },
 });
 
-export const selectSite = (state: AppState): any => state.site.site;
+export const selectBrand = (state: AppState): Brand | undefined =>
+  state.site.brand;
 export const selectIsLoading = (state: AppState): any => state.site.isLoading;
 
-export const { setSite, setIsLoading } = siteSlice.actions;
+export const { setBrand, setIsLoading } = siteSlice.actions;
 
 export default siteSlice.reducer;
