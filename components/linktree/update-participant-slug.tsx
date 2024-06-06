@@ -54,7 +54,7 @@ export default function UpdateParticipantSlug({
             {editing && (
               <div className={"flex join items-center"}>
                 <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
-                  https://jumpcomedy.com/
+                  https://jumpcomedy.com/x/
                 </div>
                 <TextInput
                   additionalClassNames={"text-sm join-item"}
