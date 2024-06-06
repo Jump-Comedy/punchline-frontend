@@ -19,7 +19,6 @@ import { useAppDispatch } from "@store/store";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { selectSite } from "@store/site-slice";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import { VariantSeating } from "@utils/seating";
 import { ReserveSeatValues } from "@components/seat-selector";
@@ -49,7 +48,6 @@ export default function Page({ params }: any) {
   const [createCustomer] = useCreateCustomerMutation();
   const [claimTicketsLoader, setClaimTicketsLoader] = useState(false);
   const [ticketsClaimed, setTicketsClaimed] = useState(false);
-  const site = useSelector(selectSite);
   const [
     variantIdsWhereSeatingHasBeenSelected,
     setVariantIdsWhereSeatingHasBeenSelected,
@@ -140,7 +138,6 @@ export default function Page({ params }: any) {
     setVariantIdsWhereSeatingHasBeenSelected([]);
     setClaimTicketsLoader(false);
   };
-  if (!site) return <></>;
   if (isLoading || !invite || !cart) return <div>Loading...</div>;
   return (
     <>
@@ -169,7 +166,7 @@ export default function Page({ params }: any) {
               <CustomerPersonalInfoFields
                 additionalCheckoutFields={[]}
                 marketingOptIn={false}
-                enableCustomerLogin={site.enableCustomerLogin}
+                enableCustomerLogin={true}
                 storeUrl={storeUrl}
                 loggedIn={loggedIn}
                 props={props}
