@@ -24,7 +24,7 @@ export default function getRewritePath(
     } else if (
       path.startsWith("/e/") ||
       path.startsWith("/store/") ||
-      path.startsWith("/join/")
+      path.startsWith("/x/")
     ) {
       rewritePath = `/b/${hostname}${path}`;
     } else {
