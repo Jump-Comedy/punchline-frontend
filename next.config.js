@@ -21,7 +21,16 @@ const nextConfig = {
   reactStrictMode: false,
   swcMinify: true,
   async redirects() {
-    return [
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/slugs/legacy`,
+    );
+    const slugs = (await response.json()).data;
+    const slug_redirects = slugs.map((s) => ({
+      source: `/${s}`,
+      destination: `/x/${s}`,
+      permanent: true,
+    }));
+    const core_redirects = [
       {
         source: "/store/events/list",
         destination: "/",
@@ -102,37 +111,8 @@ const nextConfig = {
         destination: "/store/play/:contestId",
         permanent: true,
       },
-      {
-        source: "/underground-comedy-club",
-        destination: "/x/underground-comedy-club",
-        permanent: true,
-      },
-      {
-        source: "/hecklers",
-        destination: "/x/hecklers",
-        permanent: true,
-      },
-      {
-        source: "/jondore",
-        destination: "/x/jondore",
-        permanent: true,
-      },
-      {
-        source: "/nickreynoldson",
-        destination: "/x/nickreynoldson",
-        permanent: true,
-      },
-      {
-        source: "/nickreynoldson",
-        destination: "/x/nickreynoldson",
-        permanent: true,
-      },
-      {
-        source: "/garrettjamieson",
-        destination: "/x/garrettjamieson",
-        permanent: true,
-      },
     ];
+    return slug_redirects.concat(core_redirects);
   },
 };
 
