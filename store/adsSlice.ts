@@ -10,8 +10,12 @@ import {
   Brand,
   Campaign,
   City,
+  Contest,
+  ContestEntry,
   DomainConfig,
+  Game,
   Label,
+  LocationResult,
   MailingList,
   Menu,
   MenuItem,
@@ -701,11 +705,68 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
+    getContest: builder.query<Contest, string>({
+      query: (id) => ({ url: `/store/contests/${id}` }),
+      transformResponse: (response: { data: Contest }) => response.data,
+    }),
+    createContest: builder.mutation<Contest, CreateContestRequest>({
+      query: (payload) => ({
+        url: `/api/contests`,
+        method: "POST",
+        body: payload,
+        transformResponse: (response: { data: Contest }) => response.data,
+      }),
+    }),
+    getGames: builder.query<Game[], void>({
+      query: () => ({ url: `/api/games` }),
+      transformResponse: (response: { data: Game[] }) => response.data,
+    }),
+    getContests: builder.query<Contest[], string>({
+      query: (account_id) => ({ url: `/api/contests`, params: { account_id } }),
+      transformResponse: (response: { data: Contest[] }) => response.data,
+    }),
+    updateContest: builder.mutation<Contest, UpdateContestRequest>({
+      query: (payload) => ({
+        url: `/api/contests/${payload.id}`,
+        method: "POST",
+        body: { ...payload, id: undefined },
+        transformResponse: (response: { data: Contest }) => response.data,
+      }),
+    }),
+    createContestEntry: builder.mutation<
+      ContestEntry,
+      CreateContestEntryRequest
+    >({
+      query: (payload) => ({
+        url: `/store/contest-entries`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: ContestEntry }) => response.data,
+    }),
+    getContestEntries: builder.query<ContestEntry[], string>({
+      query: (id) => ({ url: `/api/contests/${id}/contest-entries` }),
+      transformResponse: (response: { data: ContestEntry[] }) => response.data,
+    }),
+    completeContestEntry: builder.mutation<{ status: string }, string>({
+      query: (contest_entry_id) => ({
+        url: `/store/contest-entries/${contest_entry_id}/complete`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCompleteContestEntryMutation,
+  useGetContestEntriesQuery,
+  useCreateContestEntryMutation,
+  useUpdateContestMutation,
+  useLazyGetContestsQuery,
+  useGetGamesQuery,
+  useCreateContestMutation,
+  useGetContestQuery,
   useUpdatePrizeMutation,
   useCreatePrizeMutation,
   useLazyGetPrizesQuery,
@@ -813,4 +874,28 @@ export type UpdatePrizeRequest = {
   max_winners: number;
   win_probability: number;
   id: number;
+};
+
+export type CreateContestRequest = {
+  name: string;
+  game_id: number;
+  account_id: string;
+};
+
+export type UpdateContestRequest = {
+  id: number;
+  name: string;
+  game_id: number;
+  description: string;
+  subscribed_lost_text: string;
+  not_subscribed_lost_text: string;
+};
+
+export type CreateContestEntryRequest = {
+  location_info?: LocationResult;
+  contest_id: number;
+  name: "";
+  email: "";
+  subscribed: boolean;
+  termsOfService: boolean;
 };

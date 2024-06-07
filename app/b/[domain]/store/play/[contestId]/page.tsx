@@ -1,16 +1,16 @@
-import { get } from "@utils/fetch";
-import Contest from "@components/contest";
+import { amplifyGet } from "@utils/fetch";
+import PlayContest from "@components/play-contest";
 
 export default async function Page({ params }: any) {
   const contest = await getData(params.contestId);
 
   return (
     <div className={"sm:px-40"}>
-      <Contest values={{ ...contest }} />
+      <PlayContest contest={contest} />
     </div>
   );
 }
 
 async function getData(contestId: string) {
-  return (await get(`/store/contests/${contestId}`)).data;
+  return (await amplifyGet(`/store/contests/${contestId}`)).data;
 }

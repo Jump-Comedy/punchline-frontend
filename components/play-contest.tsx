@@ -1,51 +1,44 @@
 "use client";
-import { ContestValues } from "./contest-form-fields";
 import { PageName } from "./page-name";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { CheckboxInput } from "./forms/checkbox-input";
 import Link from "next/link";
-import Button from "./forms/button";
-import { useRef, useState } from "react";
+import React, { useState } from "react";
 import { ToastContainer } from "react-toastify";
-import { useCreateContestEntryMutation } from "../store/apiSlice";
-import { ContestEntry, LocationResult } from "../models/models";
-import ContestGames from "./contest-games";
+import { Contest, ContestEntry } from "@models/models";
 import useLocationInfo from "../hooks/location-info";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import {
+  CreateContestEntryRequest,
+  useCreateContestEntryMutation,
+} from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import ContestGames from "@components/contest-games";
 
-type ContestProps = {
-  values: ContestValues;
-};
-
-type ToSValues = {
-  subscribed: boolean;
-  termsOfService: boolean;
-  locationInfo?: LocationResult;
-};
-
-export type ContestFormValues = ContestValues & ToSValues;
-export default function Contest({ values }: ContestProps) {
+export default function PlayContest({ contest }: { contest: Contest }) {
   const [showTos, setShowTos] = useState(false);
   const [createContestEntry] = useCreateContestEntryMutation();
   const [contestEntry, setContestEntry] = useState<ContestEntry>();
   const locationInfo = useLocationInfo();
-  const submitForm = useToastErrorHandler(async (values: ContestFormValues) => {
-    values.locationInfo = locationInfo;
-    const contestEntry = await createContestEntry(values).unwrap();
-    setContestEntry(contestEntry);
-  });
+  const submitForm = useErrorHandler(
+    async (values: CreateContestEntryRequest) => {
+      values.location_info = locationInfo;
+      const contestEntry = await createContestEntry(values).unwrap();
+      setContestEntry(contestEntry);
+    },
+  );
 
   return (
     <div>
-      <PageName title={values.name} />
-      {!contestEntry && <p className={"mb-6"}>{values.description}</p>}
+      <PageName title={contest.name} />
+      {!contestEntry && <p className={"mb-6"}>{contest.description}</p>}
       <ToastContainer />
       {!contestEntry && (
         <Formik
           initialValues={{
-            ...values,
+            contest_id: contest.id,
             name: "",
+            email: "",
             subscribed: false,
             termsOfService: false,
           }}
@@ -57,7 +50,7 @@ export default function Contest({ values }: ContestProps) {
               <TextInput name={"email"} label={"Email"} />
               <div>
                 <CheckboxInput
-                  name={"termsOfService"}
+                  name={"tos_accepted"}
                   label={
                     <span>
                       I agree to the{" "}
@@ -81,13 +74,13 @@ export default function Contest({ values }: ContestProps) {
               <div>
                 <CheckboxInput
                   name={"subscribed"}
-                  label={`${values.prizeDescription ? values.prizeDescription : ""} Send me an occasional email about comedy events relevant to me.`}
+                  label={
+                    "Send me an occasional email about comedy events relevant to me."
+                  }
                 />
               </div>
               <div className={"text-center"}>
-                <Button>
-                  <div className={"w-52"}>Play</div>
-                </Button>
+                <button className={"btn-primary btn"}>Play</button>
               </div>
             </Form>
           )}
@@ -121,9 +114,10 @@ export default function Contest({ values }: ContestProps) {
         </form>
       </dialog>
 
-      {contestEntry && contestEntry.contest.contestGames.length !== 0 && (
-        <ContestGames contestEntry={contestEntry} />
+      {contestEntry && (
+        <ContestGames contest={contest} contestEntry={contestEntry} />
       )}
+      {contestEntry && <div>Time to play the game</div>}
     </div>
   );
 }

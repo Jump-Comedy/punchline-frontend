@@ -1,19 +1,15 @@
 "use client";
-import {
-  useGetContestEntriesQuery,
-  useGetContestQuery,
-} from "../../../../../../store/apiSlice";
-import TableWrapper from "../../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../../components/tables/table-column";
-import { formatDate } from "../../../../../../utils/date";
-import EmptyListState from "../../../../../../components/empty-list-state";
-import { PageName } from "../../../../../../components/page-name";
-import Link from "next/link";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import { formatDate } from "@utils/date";
+import EmptyListState from "@components/empty-list-state";
+import { PageName } from "@components/page-name";
 import * as React from "react";
-import { ContestTabs } from "../../../../../../components/contest-tabs";
+import { ContestTabs } from "@components/contest-tabs";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { useGetContestEntriesQuery, useGetContestQuery } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   const { data: entries } = useGetContestEntriesQuery(params.contestId);
@@ -34,6 +30,7 @@ export default function Page({ params }: any) {
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>Email</TableColumn>
             <TableColumn heading={true}>Subscribed</TableColumn>
+            <TableColumn heading={true}>Winner</TableColumn>
             <TableColumn heading={true}>Created</TableColumn>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -42,7 +39,16 @@ export default function Page({ params }: any) {
                 <TableColumn>{e.name}</TableColumn>
                 <TableColumn>{e.email}</TableColumn>
                 <TableColumn>{e.subscribed ? "Yes" : "No"}</TableColumn>
-                <TableColumn>{formatDate(e.created_at)}</TableColumn>
+                <TableColumn>
+                  {e.prize ? (
+                    <div className={"badge badge-success text-white"}>
+                      {e.prize.name}
+                    </div>
+                  ) : (
+                    "No"
+                  )}
+                </TableColumn>
+                <TableColumn>{formatDate(e.inserted_at)}</TableColumn>
               </tr>
             ))}
           </tbody>

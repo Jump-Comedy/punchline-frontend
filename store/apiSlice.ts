@@ -13,9 +13,6 @@ import {
   Campaign,
   City,
   ContentBlock,
-  Contest,
-  ContestEntry,
-  ContestGameWinner,
   Country,
   CreateAccountValues,
   Currency,
@@ -27,7 +24,6 @@ import {
   EventListFilterTypes,
   Favorite,
   Feedback,
-  Game,
   MailingList,
   NotificationType,
   PaginatedList,
@@ -97,8 +93,6 @@ import { CampaignValues } from "@components/campaign-form-fields";
 import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
 import { ContentBlockValues } from "@components/content-block-form-fields";
 import { ProductNotificationValues } from "@components/product-notification-form-fields";
-import { ContestValues } from "@components/contest-form-fields";
-import { ContestFormValues } from "@components/contest";
 import { TemplateValues } from "@components/template-form-fields";
 import { ReserveSeatValues } from "@components/seat-selector";
 import {
@@ -1018,63 +1012,6 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
     }),
-    getGames: builder.query<Game[], void>({
-      query: () => ({ url: `/admin/games` }),
-      transformResponse: (response: { data: Game[] }) => response.data,
-    }),
-    createContest: builder.mutation<Contest, ContestValues>({
-      query: (payload) => ({
-        url: `/admin/contests`,
-        method: "POST",
-        body: payload,
-        transformResponse: (response: { data: Contest }) => response.data,
-      }),
-    }),
-    updateContest: builder.mutation<Contest, ContestValues>({
-      query: (payload) => ({
-        url: `/admin/contests/${payload.id}`,
-        method: "PUT",
-        body: payload,
-        transformResponse: (response: { data: Contest }) => response.data,
-      }),
-    }),
-    getContests: builder.query<Contest[], void>({
-      query: () => ({ url: `/admin/contests` }),
-      transformResponse: (response: { data: Contest[] }) => response.data,
-    }),
-    getContest: builder.query<Contest, string>({
-      query: (id) => ({ url: `/store/contests/${id}` }),
-      transformResponse: (response: { data: Contest }) => response.data,
-    }),
-    createContestEntry: builder.mutation<ContestEntry, ContestFormValues>({
-      query: (payload) => ({
-        url: `/store/contests/${payload.id}/contest-entry`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: ContestEntry }) => response.data,
-    }),
-    completeContestEntry: builder.mutation<
-      ContestGameWinner,
-      { contestEntryId: string; gameId: string }
-    >({
-      query: (payload) => ({
-        url: `/store/contest-entry/${payload.contestEntryId}/complete`,
-        method: "POST",
-        body: { gameId: payload.gameId },
-      }),
-      transformResponse: (response: { data: ContestGameWinner }) =>
-        response.data,
-    }),
-    getContestEntries: builder.query<ContestEntry[], string>({
-      query: (id) => ({ url: `/admin/contests/${id}/entries` }),
-      transformResponse: (response: { data: ContestEntry[] }) => response.data,
-    }),
-    getContestWinners: builder.query<ContestGameWinner[], string>({
-      query: (id) => ({ url: `/admin/contests/${id}/winners` }),
-      transformResponse: (response: { data: ContestGameWinner[] }) =>
-        response.data,
-    }),
     getTemplate: builder.query<Template, string>({
       query: (id) => ({ url: `/admin/templates/${id}` }),
       transformResponse: (response: { data: Template }) => response.data,
@@ -1962,15 +1899,6 @@ export const {
   useParseTemplateMutation,
   useLazyGetTemplateQuery,
   useGetTemplateQuery,
-  useGetContestWinnersQuery,
-  useGetContestEntriesQuery,
-  useUpdateContestMutation,
-  useCompleteContestEntryMutation,
-  useCreateContestEntryMutation,
-  useGetContestQuery,
-  useGetContestsQuery,
-  useCreateContestMutation,
-  useGetGamesQuery,
   useDeleteNotificationSubscriptionMutation,
   useCreateProductSaleNotificationMutation,
   useGetProductSaleNotificationSubscriptionsQuery,

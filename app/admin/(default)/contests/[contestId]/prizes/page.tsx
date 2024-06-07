@@ -36,7 +36,10 @@ export default function Page({ params }: any) {
 
   const handleCreatePrize = useErrorHandler(
     async (values) => {
-      await createPrize({ ...values, contest_id: params.contestId }).unwrap();
+      await createPrize({
+        ...values,
+        contest_id: Number(params.contestId),
+      }).unwrap();
       setShowAddModal(false);
       refetch();
     },

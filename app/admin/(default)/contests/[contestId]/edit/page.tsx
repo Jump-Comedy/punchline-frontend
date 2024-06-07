@@ -1,42 +1,35 @@
 "use client";
-import ContestFormFields, {
-  ContestValues,
-} from "../../../../../../components/contest-form-fields";
-import { useAppDispatch } from "../../../../../../store/store";
-import { addError, addSuccess } from "../../../../../../store/messages-slice";
-import { scrollToTop } from "../../../../../../utils/scroll-to-top";
-import { PageName } from "../../../../../../components/page-name";
-import {
-  useGetContestQuery,
-  useUpdateContestMutation,
-} from "../../../../../../store/apiSlice";
-import { ContestTabs } from "../../../../../../components/contest-tabs";
+import { PageName } from "@components/page-name";
+import { ContestTabs } from "@components/contest-tabs";
 import Link from "next/link";
 import * as React from "react";
-import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../../store/account-slice";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import {
+  UpdateContestRequest,
+  useGetContestQuery,
+  useGetGamesQuery,
+  useUpdateContestMutation,
+} from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import { Form, Formik } from "formik";
+import { TextInput } from "@components/forms/text-input";
+import { SelectInput } from "@components/forms/select-input";
 
 export default function Page({ params }: any) {
-  const account = useSelector(selectAccount);
-  const dispatch = useAppDispatch();
-
+  const { data: games } = useGetGamesQuery();
   const [updateContest] = useUpdateContestMutation();
-  const { data: contest } = useGetContestQuery(params.contestId);
+  const { data: contest, refetch } = useGetContestQuery(params.contestId);
 
-  const updateContestHandler = async (values: ContestValues) => {
-    try {
+  const handleUpdateContest = useErrorHandler(
+    async (values: UpdateContestRequest) => {
       await updateContest(values).unwrap();
-      dispatch(addSuccess("Successfully updated contest."));
-      scrollToTop();
-    } catch (e: any) {
-      dispatch(addError(e.data.error));
-      scrollToTop();
-    }
-  };
-  if (!contest || !account) return <div>Loading...</div>;
+      refetch();
+    },
+    { successMessage: "Contest saved" },
+  );
+  if (!contest || !games) return <div>Loading...</div>;
   return (
     <div>
       <BreadcrumbsWrapper>
@@ -45,23 +38,70 @@ export default function Page({ params }: any) {
       </BreadcrumbsWrapper>
       <ContestTabs activeId={"edit"} contestId={params.contestId} />
       <PageName title={"Edit Contest"} />
-      <ContestFormFields
-        initialValues={{
-          id: contest.id,
-          accountId: account.id,
-          name: contest.name,
-          gameId: contest.contestGames[0].game.id,
-          winProbability: contest.winProbability,
-          prizeDescription: contest.prizeDescription,
-          description: contest.description,
-          subscribedLostText: contest.subscribedLostText,
-          subscribedWonText: contest.subscribedWonText,
-          notSubscribedLostText: contest.notSubscribedLostText,
-          notSubscribedWonText: contest.notSubscribedWonText,
-        }}
-        onSubmit={updateContestHandler}
-        submitButtonText={"Save Contest"}
-      />
+      <div className={"flex flex-row gap-x-6"}>
+        <div className={"flex flex-col w-1/2"}>
+          <Formik
+            initialValues={{
+              id: contest.id,
+              name: contest.name,
+              game_id: contest.game.id,
+              description: contest.description,
+              not_subscribed_lost_text: contest.not_subscribed_lost_text,
+              subscribed_lost_text: contest.subscribed_lost_text,
+            }}
+            onSubmit={handleUpdateContest}
+          >
+            {(props) => (
+              <Form className={"flex flex-col gap-y-6"}>
+                <TextInput label={"Name"} name={"name"} />
+                <TextInput
+                  textarea={true}
+                  label={"Description"}
+                  name={"description"}
+                />
+                <SelectInput
+                  defaultDisplay={"Select a Game"}
+                  defaultDisplayValue={""}
+                  label="Game"
+                  name="game_id"
+                  options={games}
+                  optionValueField={"id"}
+                  optionDisplayField={"name"}
+                />
+                <div className={"divider text-lg"}>Customer Messages</div>
+                <p>
+                  The below messages are seen by the customer on the screen
+                  after they complete the contest but lose. To configure
+                  messages the customer sees if they won,{" "}
+                  <Link href={`/admin/contests/${contest.id}/prizes`}>
+                    go to Prizes
+                  </Link>
+                  .
+                </p>
+                <TextInput
+                  textarea={true}
+                  label={
+                    "Message for people who subscribed and lost the contest."
+                  }
+                  name={"subscribed_lost_text"}
+                />
+                <TextInput
+                  textarea={true}
+                  label={
+                    "Message for people who did not subscribe and lost the contest."
+                  }
+                  name={"not_subscribed_lost_text"}
+                />
+                <div className={"flex flex-row gap-4"}>
+                  <button type="submit" className={"btn btn-primary"}>
+                    Save Contest
+                  </button>
+                </div>
+              </Form>
+            )}
+          </Formik>
+        </div>
+      </div>
     </div>
   );
 }

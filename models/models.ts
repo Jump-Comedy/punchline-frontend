@@ -445,45 +445,30 @@ export type ProductSaleNotificationSubscription = {
 };
 
 export type Game = {
-  id: string;
+  id: number;
   name: string;
+  identifier: string;
 };
 
 export type Contest = {
-  id: string;
+  id: number;
   name: string;
   account: Account;
-  contestGames: ContestGame[];
-  mailingList: MailingList;
+  game: Game;
   description: string;
-  prizeDescription: string;
-  subscribedLostText: string;
-  subscribedWonText: string;
-  notSubscribedLostText: string;
-  notSubscribedWonText: string;
-  winProbability: number;
-};
-
-export type ContestGame = {
-  contest: Contest;
-  game: Contest;
+  subscribed_lost_text: string;
+  not_subscribed_lost_text: string;
+  win_probability: number;
 };
 
 export type ContestEntry = {
   id: string;
-  contest: Contest;
   name: string;
   email: string;
   subscribed: boolean;
-  created_at: Date;
-  projectedWinner: boolean;
-};
-
-export type ContestGameWinner = {
-  id: string;
-  contestEntry: ContestEntry;
-  game: Game;
-  created_at: Date;
+  prize: Prize;
+  inserted_at: Date;
+  contest: Contest;
 };
 
 export type Template = {

@@ -17,11 +17,6 @@ export function ContestTabs({ activeId, contestId }: ContestTabsProps) {
       name: "Contest Entries",
     },
     {
-      id: "winners",
-      href: `/admin/contests/${contestId}/winners`,
-      name: "Contest Winners",
-    },
-    {
       id: "prizes",
       href: `/admin/contests/${contestId}/prizes`,
       name: "Prizes",

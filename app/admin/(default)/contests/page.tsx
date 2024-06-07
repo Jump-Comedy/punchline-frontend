@@ -1,30 +1,31 @@
 "use client";
-import TableActionHeader from "../../../../components/tables/table-action-header";
 import TableColumn from "../../../../components/tables/table-column";
 import TableWrapper from "../../../../components/tables/table-wrapper";
-import { useGetContestsQuery } from "../../../../store/apiSlice";
 import EmptyListState from "../../../../components/empty-list-state";
 import TableLink from "../../../../components/tables/table-link";
 import QrCode from "../../../../components/qr-code";
 import { makeSlugUrl } from "../../../../utils/slug";
 import Link from "next/link";
 import { FaLink } from "react-icons/fa";
+import { PageNameNew } from "@components/page-name-new";
+import { useState } from "react";
+import CreateContest from "@components/create-contest";
+import useContests from "@hooks/contests";
 
 export default function Page() {
-  const { data: contests } = useGetContestsQuery();
-
+  const { contests, refetch } = useContests();
+  const [showAddModal, setShowAddModal] = useState(false);
   if (!contests) return <div>Loading...</div>;
   return (
     <>
-      <TableActionHeader
-        linkHref={"/admin/contests/create"}
-        linkText={"Create Contest"}
-        title={"Contests"}
-        description={
-          "Contests are a great way for audiences to have fun while increasing your marketing reach."
-        }
-      />
-
+      <PageNameNew title={"Manage Contests"}>
+        <button
+          onClick={() => setShowAddModal(true)}
+          className={"btn btn-primary btn-sm md:btn-md"}
+        >
+          Create Contest
+        </button>
+      </PageNameNew>
       {contests.length !== 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
@@ -32,7 +33,6 @@ export default function Page() {
             <TableColumn heading={true}>Game</TableColumn>
             <TableColumn heading={true}>Winners</TableColumn>
             <TableColumn heading={true}>Entries</TableColumn>
-            <TableColumn heading={true}>Account</TableColumn>
             <TableColumn heading={true}>Download QR Code</TableColumn>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -43,9 +43,7 @@ export default function Page() {
                     {c.name}
                   </TableLink>
                 </TableColumn>
-                <TableColumn>
-                  {c.contestGames.map((cg) => cg.game.name)}
-                </TableColumn>
+                <TableColumn>{c.game.name}</TableColumn>
                 <TableColumn>
                   <TableLink href={`/admin/contests/${c.id}/winners`}>
                     Winners
@@ -56,7 +54,6 @@ export default function Page() {
                     Entries
                   </TableLink>
                 </TableColumn>
-                <TableColumn>{c.account.name}</TableColumn>
                 <TableColumn>
                   <div className={"flex items-center gap-x-2"}>
                     <QrCode
@@ -76,6 +73,16 @@ export default function Page() {
         </TableWrapper>
       ) : (
         <EmptyListState list={contests} message={"No contests exist."} />
+      )}
+
+      {showAddModal && (
+        <CreateContest
+          onCancel={() => setShowAddModal(false)}
+          onSuccess={() => {
+            refetch();
+            setShowAddModal(false);
+          }}
+        />
       )}
     </>
   );

@@ -3,18 +3,18 @@ import { selectAccount } from "../../store/account-slice";
 import {
   useAddTriggerToAutomationMutation,
   useGetAutomationQuery,
-  useGetContestsQuery,
-} from "../../store/apiSlice";
+} from "@store/apiSlice";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import { Form, Formik } from "formik";
 import * as React from "react";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { SelectInput } from "../forms/select-input";
 import {
   extractAutomationValues,
   getAutomationPayload,
 } from "./send-promo-code-action-details";
+import useContests from "@hooks/contests";
 
 export default function ContestGamePlayedTriggerDetails({
   automationId,
@@ -25,7 +25,7 @@ export default function ContestGamePlayedTriggerDetails({
   const [addTriggerToAutomation] = useAddTriggerToAutomationMutation();
   const router = useRouter();
   const { data: automation } = useGetAutomationQuery(automationId);
-  const { data: contests } = useGetContestsQuery();
+  const { contests } = useContests();
 
   const save = useToastErrorHandler(async (values: any) => {
     if (!automation) return;
