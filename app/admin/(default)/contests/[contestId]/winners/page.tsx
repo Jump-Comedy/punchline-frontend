@@ -8,9 +8,11 @@ import TableWrapper from "../../../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../../../components/tables/table-column";
 import { formatDate } from "../../../../../../utils/date";
 import EmptyListState from "../../../../../../components/empty-list-state";
-import Link from "next/link";
 import * as React from "react";
 import { ContestTabs } from "../../../../../../components/contest-tabs";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: winners } = useGetContestWinnersQuery(params.contestId);
@@ -19,15 +21,12 @@ export default function Page({ params }: any) {
   if (!winners || !contest) return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/contests"} text={"Manage Contests"} />
+        <BreadcrumbsLastItem text={"Contest Winners"} />
+      </BreadcrumbsWrapper>
+
       <ContestTabs activeId={"winners"} contestId={params.contestId} />
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/contests"}>Manage Contests</Link>
-          </li>
-          <li>Winners for {contest.name}</li>
-        </ul>
-      </div>
       <PageName title={"Contest Winners"} />
       {winners.length !== 0 ? (
         <TableWrapper>

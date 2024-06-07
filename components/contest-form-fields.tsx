@@ -6,6 +6,7 @@ import * as React from "react";
 import { useState } from "react";
 import { SelectInput } from "./forms/select-input";
 import Contest from "./contest";
+import Link from "next/link";
 
 type ContestFormFieldsProps = {
   initialValues: ContestValues;
@@ -54,29 +55,24 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                 label={"Description"}
                 name={"description"}
               />
-              {!previewValues.id && (
-                <SelectInput
-                  defaultDisplay={"Select a Game"}
-                  defaultDisplayValue={""}
-                  label="Game"
-                  name="gameId"
-                  options={games}
-                  optionValueField={"id"}
-                  optionDisplayField={"name"}
-                />
-              )}
-              <TextInput
-                label={"Win Probability (%)"}
-                name={"winProbability"}
-              />
-              <TextInput
-                label={"Guaranteed Prize Description (leave blank if none)"}
-                name={"prizeDescription"}
+              <SelectInput
+                defaultDisplay={"Select a Game"}
+                defaultDisplayValue={""}
+                label="Game"
+                name="gameId"
+                options={games}
+                optionValueField={"id"}
+                optionDisplayField={"name"}
               />
               <div className={"divider text-lg"}>Customer Messages</div>
               <p>
                 The below messages are seen by the customer on the screen after
-                they complete the contest.
+                they complete the contest but lose. To configure messages the
+                customer sees if they won,{" "}
+                <Link href={`/admin/contests/${previewValues.id}/prizes`}>
+                  go to Prizes
+                </Link>
+                .
               </p>
               <TextInput
                 textarea={true}
@@ -84,18 +80,6 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                   "Message for people who subscribed and lost the contest."
                 }
                 name={"subscribedLostText"}
-              />
-              <TextInput
-                textarea={true}
-                label={"Message for people who subscribed and won the contest."}
-                name={"subscribedWonText"}
-              />
-              <TextInput
-                textarea={true}
-                label={
-                  "Message for people who did not subscribe and won the contest."
-                }
-                name={"notSubscribedWonText"}
               />
               <TextInput
                 textarea={true}
@@ -112,22 +96,13 @@ export default function ContestFormFields(formProps: ContestFormFieldsProps) {
                 >
                   Preview
                 </Button>
-                <Button type="submit">{formProps.submitButtonText}</Button>
+                <button type="submit" className={"btn btn-primary"}>
+                  {formProps.submitButtonText}
+                </button>
               </div>
             </Form>
           )}
         </Formik>
-      </div>
-      <div className={"p-5"}>
-        <div className={"font-bold text-sm mb-6"}>
-          This is a preview of what the customer will see. You can use the
-          &apos;Preview&apos; button at the bottom of the screen to refresh this
-          view.
-        </div>
-
-        <div className={"bg-gray-100 p-10 rounded-xl"}>
-          <Contest values={previewValues} />
-        </div>
       </div>
     </div>
   );

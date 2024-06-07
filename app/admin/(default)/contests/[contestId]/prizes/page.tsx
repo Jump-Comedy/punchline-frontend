@@ -15,6 +15,9 @@ import {
   useUpdatePrizeMutation,
 } from "@store/adsSlice";
 import { Prize } from "@models/models";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 const PrizeFields = () => (
   <>
@@ -56,6 +59,11 @@ export default function Page({ params }: any) {
 
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/contests"} text={"Manage Contests"} />
+        <BreadcrumbsLastItem text={"Contest Prizes"} />
+      </BreadcrumbsWrapper>
+
       <ContestTabs activeId={"prizes"} contestId={params.contestId} />
       <PageNameNew title={"Prizes"}>
         <button

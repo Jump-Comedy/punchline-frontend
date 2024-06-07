@@ -15,6 +15,9 @@ import Link from "next/link";
 import * as React from "react";
 import { useSelector } from "react-redux";
 import { selectAccount } from "../../../../../../store/account-slice";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const account = useSelector(selectAccount);
@@ -36,15 +39,11 @@ export default function Page({ params }: any) {
   if (!contest || !account) return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/contests"} text={"Manage Contests"} />
+        <BreadcrumbsLastItem text={"Edit Contest"} />
+      </BreadcrumbsWrapper>
       <ContestTabs activeId={"edit"} contestId={params.contestId} />
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/contests"}>Manage Contests</Link>
-          </li>
-          <li>Edit {contest.name}</li>
-        </ul>
-      </div>
       <PageName title={"Edit Contest"} />
       <ContestFormFields
         initialValues={{

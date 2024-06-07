@@ -11,6 +11,9 @@ import { PageName } from "../../../../../../components/page-name";
 import Link from "next/link";
 import * as React from "react";
 import { ContestTabs } from "../../../../../../components/contest-tabs";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { data: entries } = useGetContestEntriesQuery(params.contestId);
@@ -19,15 +22,11 @@ export default function Page({ params }: any) {
   if (!entries || !contest) return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/contests"} text={"Manage Contests"} />
+        <BreadcrumbsLastItem text={"Contest Entries"} />
+      </BreadcrumbsWrapper>
       <ContestTabs activeId={"entries"} contestId={params.contestId} />
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/contests"}>Manage Contests</Link>
-          </li>
-          <li>Entries for {contest.name}</li>
-        </ul>
-      </div>
       <PageName title={"Contest Entries"} />
       {entries.length !== 0 ? (
         <TableWrapper>
