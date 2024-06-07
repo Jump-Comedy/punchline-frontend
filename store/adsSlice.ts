@@ -18,6 +18,7 @@ import {
   Page,
   Participant,
   PassesInfo,
+  Prize,
   Product,
   ProductCategory,
   ReferenceData,
@@ -680,11 +681,34 @@ export const adsSlice = createApi({
     getMenuItemsByMenu: builder.query<{ data: MenuItem[] }, string>({
       query: (menu_id) => `/api/menus/${menu_id}/items`,
     }),
+    getPrizes: builder.query<Prize[], string>({
+      query: (contest_id) => ({
+        url: `/api/contests/${contest_id}/prizes`,
+      }),
+      transformResponse: (response: { data: Prize[] }) => response.data,
+    }),
+    createPrize: builder.mutation<Prize, CreatePrizeRequest>({
+      query: (payload) => ({
+        url: `/api/contests/${payload.contest_id}/prizes`,
+        method: "POST",
+        body: { ...payload, contest_id: undefined },
+      }),
+    }),
+    updatePrize: builder.mutation<Prize, UpdatePrizeRequest>({
+      query: (payload) => ({
+        url: `/api/prizes/${payload.id}`,
+        method: "POST",
+        body: { ...payload, id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdatePrizeMutation,
+  useCreatePrizeMutation,
+  useLazyGetPrizesQuery,
   useCreateMenuMutation,
   useGetMenuItemsByMenuQuery,
   useCreateMenuItemMutation,
@@ -774,3 +798,19 @@ interface CreateMenuRequest {
   brand_id: string;
   menu_name: string;
 }
+
+type CreatePrizeRequest = {
+  name: string;
+  winner_message: string;
+  max_winners: number;
+  win_probability: number;
+  contest_id: string;
+};
+
+export type UpdatePrizeRequest = {
+  name: string;
+  winner_message: string;
+  max_winners: number;
+  win_probability: number;
+  id: number;
+};

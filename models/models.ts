@@ -993,3 +993,11 @@ export type MenuItem = {
   page: Page;
   resolved_url: string;
 };
+
+export type Prize = {
+  id: number;
+  name: string;
+  winner_message: string;
+  max_winners: number;
+  win_probability: number;
+};
