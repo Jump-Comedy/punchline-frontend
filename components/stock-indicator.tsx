@@ -18,13 +18,13 @@ export default function StockIndicator(props: StockIndicatorProps) {
       props.inventory_quantity !== undefined &&
       props.lowInventoryWarningThreshold !== undefined &&
       props.inventory_quantity <= props.lowInventoryWarningThreshold &&
-      props.inventory_quantity !== 0
+      props.inventory_quantity > 0
     );
   };
   const isOutOfStock = (props: StockIndicatorProps) => {
     return (
       props.inStock === false ||
-      (props.inventory_quantity !== undefined && props.inventory_quantity === 0)
+      (props.inventory_quantity !== undefined && props.inventory_quantity <= 0)
     );
   };
   return (
