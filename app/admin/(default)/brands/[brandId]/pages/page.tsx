@@ -10,6 +10,9 @@ import Link from "next/link";
 import EmptyListState from "@components/empty-list-state";
 import { useCreatePageMutation } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const { brand, refetch: refreshBrands } = useBrand(params.brandId);
@@ -27,6 +30,10 @@ export default function Page({ params }: any) {
   if (!brand) return <div>Loading...</div>;
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/brands"} text={"Manage Brands"} />
+        <BreadcrumbsLastItem text={`Manage Pages for ${brand.name}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Pages"}>
         <button
           onClick={() => setShowAddModal(true)}
@@ -35,7 +42,6 @@ export default function Page({ params }: any) {
           Create Page
         </button>
       </PageNameNew>
-
       {brand.pages.length > 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
@@ -75,7 +81,6 @@ export default function Page({ params }: any) {
       ) : (
         <EmptyListState list={brand.pages} message={"No pages exist"} />
       )}
-
       {showAddModal && (
         <dialog className="modal modal-open">
           <div className="modal-box">

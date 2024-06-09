@@ -12,6 +12,9 @@ import {
   useUpdateMenuItemMutation,
 } from "@store/adsSlice";
 import { MenuItem } from "@models/models";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 const MenuItemForm = ({
   props,
@@ -112,9 +115,18 @@ export default function Page({ params }: any) {
   );
   const [menuItem, setMenuItem] = useState<MenuItem>();
   const [render, setRender] = useState(0);
-
+  const { brand } = useBrand(params.brandId);
+  if (!brand) return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/brands"} text={"Manage Brands"} />
+        <BreadcrumbsLink
+          href={`/admin/brands/${params.brandId}/menus`}
+          text={`Menus for ${brand.name}`}
+        />
+        <BreadcrumbsLastItem text={`Menu Items`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Menu Items"}>
         <button
           className={"btn btn-primary btn-sm md:btn-md"}

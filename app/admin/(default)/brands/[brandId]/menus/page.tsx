@@ -6,11 +6,16 @@ import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useCreateMenuMutation } from "@store/adsSlice";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useBrand from "@hooks/brand";
 
 export default function Page({ params }: any) {
   const [showAddModal, setShowAddModal] = useState(false);
   const [createMenu] = useCreateMenuMutation();
   const [render, setRender] = useState(0);
+  const { brand } = useBrand(params.brandId);
 
   const handleCreateMenu = useErrorHandler(
     async (values) => {
@@ -20,8 +25,13 @@ export default function Page({ params }: any) {
     },
     { successMessage: "Menu created" },
   );
+  if (!brand) return <div>Loading...</div>;
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/brands"} text={"Manage Brands"} />
+        <BreadcrumbsLastItem text={`Manage Menus for ${brand.name}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Menus"}>
         <button
           onClick={() => setShowAddModal(true)}
