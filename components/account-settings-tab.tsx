@@ -2,7 +2,7 @@ import Tabs, { Tab } from "./tabs";
 
 export function AccountSettingsTab({ activeId }: { activeId: string }) {
   const tabs: Tab[] = [
-    { id: "basic", href: `/admin/accounts/settings`, name: "Basic Settings" },
+    { id: "basic", href: `/admin/accounts/settings`, name: "Account Settings" },
     {
       id: "review-email",
       href: `/admin/accounts/settings/review-email`,
