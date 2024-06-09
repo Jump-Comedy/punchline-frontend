@@ -27,7 +27,9 @@ const MenuItemForm = ({
   return (
     <dialog className="modal modal-open">
       <div className="modal-box">
-        <h3 className="font-bold text-lg">Create Menu</h3>
+        <h3 className="font-bold text-lg">
+          {props.initialValues.menu_item_id ? "Edit Menu" : "Create Menu"}
+        </h3>
         <div className={"flex flex-col gap-6"}>
           <SelectInput
             defaultDisplay={"Select Page"}
@@ -68,7 +70,9 @@ const MenuItemForm = ({
             <button type="button" className="btn" onClick={() => onCancel()}>
               Close
             </button>
-            <button className="btn btn-primary">Create</button>
+            <button className="btn btn-primary">
+              {props.initialValues.menu_item_id ? "Save" : "Create"}
+            </button>
           </div>
         </div>
       </div>
@@ -90,11 +94,7 @@ export default function Page({ params }: any) {
   const [updateMenuItem] = useUpdateMenuItemMutation();
   const handleCreateMenuItem = useErrorHandler(
     async (values) => {
-      console.log("values ", values);
-
       const newValues = prepareValuesForSubmission(values);
-      console.log("new v", newValues);
-
       await createMenuItem(newValues).unwrap();
       setShowAddModal(false);
       setRender((r) => r + 1);
@@ -103,11 +103,7 @@ export default function Page({ params }: any) {
   );
   const handleUpdateMenuItem = useErrorHandler(
     async (values) => {
-      console.log("values ", values);
-
       const newValues = prepareValuesForSubmission(values);
-      console.log("new v", newValues);
-
       await updateMenuItem(newValues).unwrap();
       setMenuItem(undefined);
       setRender((r) => r + 1);
