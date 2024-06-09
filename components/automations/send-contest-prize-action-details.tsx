@@ -1,11 +1,11 @@
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import {
   useAddActionToAutomationMutation,
   useGetAutomationQuery,
-} from "../../store/apiSlice";
+} from "@store/apiSlice";
 import { Form, Formik } from "formik";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
+import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { TextInput } from "../forms/text-input";
 import { useRouter } from "next/navigation";
 import {
@@ -73,15 +73,6 @@ export default function SendContestPrizeActionDetails({
         onSubmit={save}
       >
         <Form className={"flex flex-col gap-y-4 max-w-md"}>
-          <TextInput
-            name={"winnerDiscountValue"}
-            label={"Winner Promo Code Value"}
-          />
-          <TextInput
-            name={"winnerPromoCodeDescription"}
-            label={"Winner Promo Code Description"}
-          />
-
           <TextInput
             name={"marketingOptInDiscountPercentage"}
             label={"Marketing Opt In Promo Code Percentage"}
