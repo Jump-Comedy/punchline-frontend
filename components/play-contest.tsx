@@ -74,6 +74,7 @@ export default function PlayContest({ contest }: { contest: Contest }) {
               <div>
                 <CheckboxInput
                   name={"subscribed"}
+                  value={true}
                   label={
                     "Send me an occasional email about comedy events relevant to me."
                   }
