@@ -118,7 +118,6 @@ export default function PlayContest({ contest }: { contest: Contest }) {
       {contestEntry && (
         <ContestGames contest={contest} contestEntry={contestEntry} />
       )}
-      {contestEntry && <div>Time to play the game</div>}
     </div>
   );
 }

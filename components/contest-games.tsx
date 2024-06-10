@@ -6,6 +6,14 @@ import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useCompleteContestEntryMutation } from "@store/adsSlice";
 
+function getSectionCount(probability: number) {
+  if (probability <= 0 || probability > 1) {
+    throw new Error(
+      "Probability must be between 0 and 1 (exclusive of 0 and inclusive of 1).",
+    );
+  }
+  return Math.round(1 / probability);
+}
 export default function ContestGames({
   contestEntry,
   contest,
@@ -24,23 +32,13 @@ export default function ContestGames({
       <ToastContainer />
       {!showResults && (
         <SpinWheel
-          sectionCount={Math.floor(100 / (contest.win_probability * 100))}
+          sectionCount={getSectionCount(contest.win_probability)}
           win={!!contestEntry.prize}
           onGameComplete={isWinner}
         />
       )}
       {showResults && (
         <div>
-          {contestEntry.prize && (
-            <div className={"text-3xl font-bold"}>
-              Congratulations, you won!
-            </div>
-          )}
-          {!contestEntry.prize && (
-            <div className={"text-3xl font-bold"}>
-              Sorry, better luck next time!
-            </div>
-          )}
           {contestEntry.prize && (
             <div className={"text-lg mt-4"}>
               {contestEntry.prize.winner_message}
