@@ -34,6 +34,7 @@ export default function Page() {
   useEffect(() => {
     if (!account) return;
     setInitialValues({
+      is_virtual: false,
       currencyCode: "cad",
       title: "",
       description: "",

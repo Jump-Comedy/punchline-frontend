@@ -51,6 +51,7 @@ export default function Page({ params }: any) {
   const productToInitialValues = (product: Product): EventValues => {
     return {
       id: product.id,
+      is_virtual: product.is_virtual,
       description: product.description as string,
       status: product.status,
       accountId: product.account.id,

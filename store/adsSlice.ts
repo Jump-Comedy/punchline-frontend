@@ -754,11 +754,16 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
+    getVirtualEvents: builder.query<Venue[], void>({
+      query: () => ({ url: `/api/venues?is_virtual=true` }),
+      transformResponse: (response: { data: Venue[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetVirtualEventsQuery,
   useCompleteContestEntryMutation,
   useGetContestEntriesQuery,
   useCreateContestEntryMutation,

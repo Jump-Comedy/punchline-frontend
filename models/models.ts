@@ -41,6 +41,7 @@ export interface Venue {
   lat: number;
   lon: number;
   eventDisplayMode: EventDisplayMode;
+  providerPlaceId?: string;
 }
 
 export interface Currency {
