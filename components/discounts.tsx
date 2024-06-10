@@ -52,12 +52,14 @@ export default function Discounts({
   return (
     <>
       <ToastContainer />
-      <TableActionHeader
-        linkText={"Create Promo Code"}
-        title={"Promo Codes"}
-        onClick={(e: any) => setShowAddModal(true)}
-        description={""}
-      />
+      <div className={"flex justify-end"}>
+        <button
+          onClick={() => setShowAddModal(true)}
+          className={"btn btn-primary btn-sm md:btn-md"}
+        >
+          Create Promo Code
+        </button>
+      </div>
 
       {showAddModal && (
         <div
@@ -94,7 +96,6 @@ export default function Discounts({
               <TableColumn heading={true}>Usage Limit</TableColumn>
               <TableColumn heading={true}>Usage Count</TableColumn>
               <TableColumn heading={true}>Date Created</TableColumn>
-              {productId && <TableColumn heading={true}>Emails</TableColumn>}
               <TableColumn heading={true}>Edit</TableColumn>
               <TableColumn heading={true}>Delete</TableColumn>
             </tr>
@@ -125,15 +126,6 @@ export default function Discounts({
                 <TableColumn>
                   {formatDate(d.created_at as unknown as string)}
                 </TableColumn>
-                {productId && (
-                  <TableColumn>
-                    <TableLink
-                      href={`/admin/events/${productId}/discounts/${d.id}/actions`}
-                    >
-                      Emails
-                    </TableLink>
-                  </TableColumn>
-                )}
                 <TableColumn>
                   <TableLink
                     href={"#"}
