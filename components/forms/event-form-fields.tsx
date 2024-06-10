@@ -44,6 +44,7 @@ import { FaCopy, FaExpand, FaInfo, FaMinus, FaPlus } from "react-icons/fa";
 import { FaMinimize } from "react-icons/fa6";
 import { ActionMeta } from "react-select";
 import TiptapEditor from "@components/tiptap-editor";
+import SelectVirtualEvent from "@components/select-virtual-event";
 
 type EventFormFieldsProps = {
   onSubmit: (a: EventValues) => void;
@@ -98,6 +99,7 @@ export type EventValues = {
   lowInventoryMessage?: string;
   isTaxable: boolean;
   add_to_cart_message?: string;
+  is_virtual?: boolean;
 };
 const emptyShow: Show = {
   startDateTime: "",
@@ -365,28 +367,75 @@ export function EventFormFields({
                     ))}
                   </div>
                 )}
-                <div className={"form-control"}>
-                  <div className={"label"}>
-                    <span className={"label-text"}>
-                      Venue{" "}
-                      {!initialValues.venue?.name && (
-                        <span>(start typing a name)</span>
-                      )}
+                {!props.values.is_virtual && (
+                  <div className={"form-control"}>
+                    <div className={"label"}>
+                      <span className={"label-text"}>
+                        Venue{" "}
+                        {!initialValues.venue?.name && (
+                          <span>(start typing a name)</span>
+                        )}
+                      </span>
+                    </div>
+
+                    <Places
+                      name={"providerPlaceId"}
+                      defaultValue={{
+                        label: initialValues.venue
+                          ? initialValues.venue.name
+                          : "",
+                        value: initialValues.venue
+                          ? initialValues.venue.id
+                          : "",
+                      }}
+                      onChange={(pa: PlaceAddress) => {
+                        props.setFieldValue("providerPlaceId", pa.id);
+                      }}
+                    />
+                    <span className={"label-text mt-1"}>
+                      <button
+                        type={"button"}
+                        className={"link"}
+                        onClick={() => props.setFieldValue("is_virtual", true)}
+                      >
+                        Virtual event?
+                      </button>
                     </span>
                   </div>
-                  <Places
-                    name={"providerPlaceId"}
-                    defaultValue={{
-                      label: initialValues.venue
-                        ? initialValues.venue.name
-                        : "",
-                      value: initialValues.venue ? initialValues.venue.id : "",
-                    }}
-                    onChange={(pa: PlaceAddress) => {
-                      props.setFieldValue("providerPlaceId", pa.id);
-                    }}
-                  />
-                </div>
+                )}
+                {props.values.is_virtual && (
+                  <div className={"form-control"}>
+                    <div className={"label"}>
+                      <span className={"label-text"}>
+                        Virtual Venue{" "}
+                        {!initialValues.venue?.name && (
+                          <span>(start typing a name)</span>
+                        )}
+                      </span>
+                    </div>
+                    <SelectVirtualEvent
+                      venue={{
+                        id: initialValues.venue?.id as string,
+                        label: initialValues.venue?.name as string,
+                      }}
+                      onSelect={(venue) => {
+                        if (venue) {
+                          props.setFieldValue("providerPlaceId", venue.id);
+                        }
+                      }}
+                    />
+                    <span className={"label-text mt-1"}>
+                      <button
+                        type={"button"}
+                        className={"link"}
+                        onClick={() => props.setFieldValue("is_virtual", false)}
+                      >
+                        Physical venue?
+                      </button>
+                    </span>
+                  </div>
+                )}
+
                 <TextInput label="Event Title" name="title" type="text" />
                 <div className={"mb-10"}>
                   <div className={"label-text mb-1"}>Description</div>
