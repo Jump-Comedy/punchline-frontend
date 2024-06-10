@@ -109,7 +109,7 @@ export default function TiptapEditor({
   const editor = useEditor({
     extensions,
     content,
-    onUpdate: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
+    onBlur: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
   });
 
   useEffect(() => {
