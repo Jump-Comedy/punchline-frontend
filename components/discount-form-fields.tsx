@@ -69,7 +69,7 @@ export function DiscountFormFields({
 }: DiscountFormFieldsProps) {
   const { data: regions = [] } = useGetRegionsQuery();
   const product = useProduct(productId);
-  if (productId && !product) return <>Loading...</>;
+  if (productId && !product) return <div>Loading...</div>;
 
   return (
     <div className={`modal-box w-full`}>
