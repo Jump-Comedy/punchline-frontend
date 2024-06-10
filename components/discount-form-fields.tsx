@@ -6,6 +6,11 @@ import { useGetRegionsQuery } from "../store/apiSlice";
 import { FormModes } from "../models/models";
 import { CheckboxInput } from "./forms/checkbox-input";
 import DatePickerField from "./date-picker-field";
+import VariantSelector, {
+  SelectedVariantInfo,
+} from "@components/variant-selector";
+import useProduct from "@hooks/product";
+import { getVariantDisplayTitle } from "@components/variant-info";
 
 export type DiscountValues = {
   id?: string;
@@ -17,6 +22,7 @@ export type DiscountValues = {
   starts_at?: Date;
   ends_at?: Date;
   usage_count_strategy?: string;
+  variant_ids?: string[];
   metadata?: Record<string, unknown>;
 };
 type Condition = {
@@ -38,6 +44,7 @@ type DiscountFormFieldsProps = {
   initialValues: DiscountValues;
   submitButtonText: string;
   mode: FormModes;
+  productId?: string;
 };
 
 export const multiplyDiscountAmountsBy100 = (
@@ -53,6 +60,7 @@ export const multiplyDiscountAmountsBy100 = (
 };
 
 export function DiscountFormFields({
+  productId,
   onClose,
   onSubmit,
   initialValues,
@@ -60,9 +68,11 @@ export function DiscountFormFields({
   mode = FormModes.CREATE,
 }: DiscountFormFieldsProps) {
   const { data: regions = [] } = useGetRegionsQuery();
+  const product = useProduct(productId);
+  if (productId && !product) return <>Loading...</>;
 
   return (
-    <div className={`modal-box w-full md:w-4/12 max-w-full`}>
+    <div className={`modal-box w-full`}>
       <Formik initialValues={initialValues} onSubmit={onSubmit}>
         {(props) => (
           <Form>
@@ -94,6 +104,34 @@ export function DiscountFormFields({
                     type="text"
                     className="input input-bordered w-full"
                   />
+                </div>
+              )}
+              {!props.values.applyToCollection && product && (
+                <div className={"mt-3"}>
+                  <div className={"form-control w-full"}>
+                    <div className={"label-text mb-2"}>
+                      Do you want to apply to specific shows? (leave blank for
+                      all of them)
+                    </div>
+                    <VariantSelector
+                      defaultValue={product.variants
+                        .filter((v) =>
+                          initialValues.variant_ids?.includes(v.id),
+                        )
+                        .map((v) => ({
+                          id: v.id,
+                          title: getVariantDisplayTitle(v, false),
+                        }))}
+                      isMulti={true}
+                      onChange={(v) => {
+                        props.setFieldValue(
+                          "variant_ids",
+                          (v as SelectedVariantInfo[]).map((v) => v.id),
+                        );
+                      }}
+                      productId={product.id}
+                    />
+                  </div>
                 </div>
               )}
               <div className="form-control w-full">

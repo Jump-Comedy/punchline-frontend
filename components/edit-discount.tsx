@@ -15,6 +15,7 @@ import { toast } from "react-toastify";
 import { toastOptions } from "../utils/toast-options";
 
 type EditDiscountProps = {
+  productId?: string;
   discountId: string;
   onClose: () => void;
   onComplete: () => void;
@@ -23,6 +24,7 @@ export function EditDiscount({
   onComplete,
   onClose,
   discountId,
+  productId,
 }: EditDiscountProps) {
   const [updateDiscount] = useUpdateDiscountMutation();
   const [getDiscount] = useLazyGetDiscountQuery();
@@ -36,6 +38,7 @@ export function EditDiscount({
           usage_count_strategy: discount.metadata?.usage_count_strategy
             ? (discount.metadata.usage_count_strategy as string)
             : "order",
+          variant_ids: discount.metadata?.variant_ids as string[],
           code: discount.code,
           regions: [discount.regions[0].id],
           usage_limit: discount.usage_limit,
@@ -72,8 +75,10 @@ export function EditDiscount({
       newValues.rule = ruleWithoutType;
       newValues.metadata = {
         usage_count_strategy: newValues.usage_count_strategy,
+        variant_ids: newValues.variant_ids,
       };
       newValues.usage_count_strategy = undefined;
+      newValues.variant_ids = undefined;
       await updateDiscount({ body: newValues, discountId }).unwrap();
       toast.success(`Promo code updated`, toastOptions);
       onComplete();
@@ -82,9 +87,9 @@ export function EditDiscount({
       toast.warning(`Promo code could not be updated`, toastOptions);
     }
   };
-  if (!initialValues) return <>Loading...</>;
   return (
     <DiscountFormFields
+      productId={productId}
       mode={FormModes.UPDATE}
       onClose={onClose}
       onSubmit={updateDiscountHandler}

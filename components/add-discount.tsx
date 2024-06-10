@@ -45,9 +45,12 @@ export function AddDiscount({
       }
       newValues.metadata = {
         usage_count_strategy: newValues.usage_count_strategy,
+        variant_ids: newValues.variant_ids,
       };
       newValues.usage_count_strategy = undefined;
       newValues.applyToCollection = undefined;
+      newValues.variant_ids = undefined;
+
       await addDiscountByProductId(newValues).unwrap();
       onComplete();
       onClose();
@@ -57,6 +60,7 @@ export function AddDiscount({
   if (!account) return <></>;
   return (
     <DiscountFormFields
+      productId={productId}
       mode={FormModes.CREATE}
       onClose={onClose}
       onSubmit={createDiscount}

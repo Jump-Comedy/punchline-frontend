@@ -1,9 +1,14 @@
 import useProductsToManage from "@hooks/products-to-manage";
-import { EventListFilterTypes } from "@models/models";
+import { EventListFilterTypes, Product } from "@models/models";
 import Select, { MultiValue, SingleValue } from "react-select";
-import { getVariantShowtimeOnly } from "@components/variant-info";
+import {
+  getVariantDisplayTitle,
+  getVariantShowtimeOnly,
+} from "@components/variant-info";
 import * as React from "react";
+import { useEffect, useState } from "react";
 import _ from "lodash";
+import { useLazyGetProductQuery } from "@store/apiSlice";
 
 export type SelectedVariantInfo = { id: string; title: string };
 
@@ -11,16 +16,30 @@ export default function VariantSelector({
   onChange,
   defaultValue,
   isMulti,
+  productId,
+  showVariantTitle,
 }: {
+  productId?: string;
   defaultValue?: any;
   isMulti: boolean;
+  showVariantTitle?: boolean;
   onChange: (
     selected_variant: SelectedVariantInfo | SelectedVariantInfo[],
   ) => void;
 }) {
+  const [getProduct] = useLazyGetProductQuery();
   const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL);
+  const [products, setProducts] = useState<Product[]>();
 
-  if (!allProducts) return <div>Loading...</div>;
+  useEffect(() => {
+    if (productId) {
+      getProduct(productId).then((r) => setProducts([r.data as Product]));
+    } else {
+      setProducts(allProducts);
+    }
+  }, [allProducts]);
+
+  if (!products) return <div>Loading...</div>;
   return (
     <div>
       <Select
@@ -46,10 +65,10 @@ export default function VariantSelector({
             }
           }
         }}
-        options={allProducts.flatMap((p) =>
+        options={products.flatMap((p) =>
           p.variants.map((v) => ({
             id: v.id,
-            title: `${p.title} - ${getVariantShowtimeOnly(v)}`,
+            title: `${p.title} - ${showVariantTitle ? getVariantDisplayTitle(v, false) : getVariantShowtimeOnly(v)}`,
           })),
         )}
       />

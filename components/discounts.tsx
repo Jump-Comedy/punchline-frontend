@@ -62,9 +62,7 @@ export default function Discounts({
       </div>
 
       {showAddModal && (
-        <div
-          className={`modal cursor-pointer w-full max-w-full  ${showAddModal ? "modal-open" : ""}`}
-        >
+        <div className={`modal ${showAddModal ? "modal-open" : ""}`}>
           <AddDiscount
             onClose={addModalClose}
             productId={productId}
@@ -73,10 +71,9 @@ export default function Discounts({
         </div>
       )}
       {showEditModal && discountIdBeingEdited && (
-        <div
-          className={`modal cursor-pointer w-full max-w-full  ${showEditModal ? "modal-open" : ""}`}
-        >
+        <div className={`modal ${showEditModal ? "modal-open" : ""}`}>
           <EditDiscount
+            productId={productId}
             onClose={editModalClose}
             discountId={discountIdBeingEdited}
             onComplete={() => onChange()}
