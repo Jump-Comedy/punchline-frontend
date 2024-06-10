@@ -5,6 +5,8 @@ import SpinWheel from "./spin-wheel";
 import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useCompleteContestEntryMutation } from "@store/adsSlice";
+import dayjs from "dayjs";
+import { Message } from "@components/message";
 
 function getSectionCount(probability: number) {
   if (probability <= 0 || probability > 1) {
@@ -12,7 +14,7 @@ function getSectionCount(probability: number) {
       "Probability must be between 0 and 1 (exclusive of 0 and inclusive of 1).",
     );
   }
-  return Math.round(1 / probability);
+  return Math.max(2, Math.round(1 / probability));
 }
 export default function ContestGames({
   contestEntry,
@@ -41,7 +43,16 @@ export default function ContestGames({
         <div>
           {contestEntry.prize && (
             <div className={"text-lg mt-4"}>
-              {contestEntry.prize.winner_message}
+              <div className={"flex flex-col gap-4"}>
+                <div className={"badge badge-primary"}>
+                  Date Won: {dayjs().format("YYYY-MM-DD HH:mm:ss A")}
+                </div>
+                <Message
+                  message={contestEntry.prize.winner_message}
+                  title={"Congrats!"}
+                  type={"success"}
+                />
+              </div>
             </div>
           )}
           {contestEntry.subscribed && !contestEntry.prize && (
