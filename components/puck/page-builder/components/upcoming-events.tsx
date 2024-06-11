@@ -2,7 +2,7 @@ import React from "react";
 
 import { ComponentConfig } from "@measured/puck";
 import { amplifyGet } from "@utils/http";
-import { Venue } from "@models/models";
+import { EventDisplayMode, Venue } from "@models/models";
 import SelectAccountId from "@components/puck/page-builder/components/select-account-id";
 import { Message } from "@components/message";
 import EventDisplay from "@components/puck/page-builder/data-components/event-display";
@@ -12,6 +12,7 @@ export type EventProps = {
   account?: string;
   source: "account" | "venue";
   show_calendar_option: boolean;
+  default_display_view: EventDisplayMode;
 };
 
 export const UpcomingEvents: ComponentConfig<EventProps> = {
@@ -23,6 +24,14 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
       options: [
         { label: "Yes", value: true },
         { label: "No", value: false },
+      ],
+    },
+    default_display_view: {
+      type: "radio",
+      label: "Default Display View",
+      options: [
+        { label: "Calendar", value: "calendar" },
+        { label: "Images", value: "list" },
       ],
     },
     source: {
@@ -58,8 +67,15 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
   defaultProps: {
     source: "account",
     show_calendar_option: false,
+    default_display_view: EventDisplayMode.LIST,
   },
-  render: ({ venue, account, source, show_calendar_option }: EventProps) => {
+  render: ({
+    venue,
+    account,
+    source,
+    show_calendar_option,
+    default_display_view,
+  }: EventProps) => {
     if (source == "venue" && !venue) {
       return error(
         "You have selected Venue as the source, so please select a venue.",
@@ -68,6 +84,7 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
     if (source === "account" && account) {
       return (
         <EventDisplay
+          default_display_view={default_display_view}
           show_calendar_option={show_calendar_option}
           account_id={account}
           event_count={10}
@@ -76,6 +93,7 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
     } else if (source === "venue" && venue) {
       return (
         <EventDisplay
+          default_display_view={default_display_view}
           show_calendar_option={show_calendar_option}
           slug={venue.slug}
           event_count={10}
