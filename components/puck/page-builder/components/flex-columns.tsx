@@ -115,10 +115,11 @@ export const FlexColumns: ComponentConfig<ColumnsProps> = {
           <div key={idx} style={{ minWidth: "50px" }}>
             <DropZone
               style={{
-                minHeight: "100px",
-                minWidth: "100px",
+                minHeight: "200px",
+                minWidth: "200px",
                 borderStyle: "dotted",
                 borderWidth: "1px",
+                margin: "10px",
               }}
               zone={`column-${idx}`}
             />
