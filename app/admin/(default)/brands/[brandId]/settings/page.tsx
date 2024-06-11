@@ -12,6 +12,9 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import { SelectInput } from "@components/forms/select-input";
 import useMenus from "@hooks/menus";
 import Link from "next/link";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
   const { menus } = useMenus(params.brandId);
@@ -33,6 +36,10 @@ export default function Page({ params }: any) {
 
   return (
     <div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/brands"} text={"Manage Brands"} />
+        <BreadcrumbsLastItem text={`Manage Settings for ${brand.name}`} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Brand Settings"} />
 
       <div className="overflow-x-auto">
