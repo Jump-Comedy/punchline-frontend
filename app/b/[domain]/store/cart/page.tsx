@@ -24,11 +24,12 @@ import CartItems from "@components/cart-items";
 import { addError, clearMessages } from "@store/messages-slice";
 import { scrollToTop } from "@utils/scroll-to-top";
 import { isApiError } from "@guards/isApiError";
-import { toastWarning } from "@utils/display-errors";
+import { throwIfError, toastWarning } from "@utils/display-errors";
 import { FaCircleNotch } from "react-icons/fa";
 import * as React from "react";
 import { Product } from "@models/models";
 import slugify from "slugify";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type CartCustomerValues = {
   firstName: string;
@@ -76,21 +77,24 @@ export default function Page() {
     dispatch(clearMessages());
   };
 
-  const applyPromoCode = async (e: any) => {
-    setApplyPromoCodeLoadingIndicator(true);
-    e.preventDefault();
-    if (promoCode.trim() !== "") {
-      const result = await dispatch(
-        addPromoCode({ discountCode: promoCode.trim(), cartId: cart.id }),
-      );
-      if (!result.payload) {
-        toast.warning("Could not apply promo code", toastOptions);
-      } else {
-        toast.success("Promo code applied", toastOptions);
+  const applyPromoCode = useErrorHandler(
+    async (e: any) => {
+      setApplyPromoCodeLoadingIndicator(true);
+      e.preventDefault();
+      if (promoCode.trim() !== "") {
+        throwIfError(
+          await dispatch(
+            addPromoCode({ discountCode: promoCode.trim(), cartId: cart.id }),
+          ),
+        );
       }
-    }
-    setApplyPromoCodeLoadingIndicator(false);
-  };
+      setApplyPromoCodeLoadingIndicator(false);
+    },
+    {
+      successMessage: "Promo Code Applied",
+      onErrorHandler: () => setApplyPromoCodeLoadingIndicator(false),
+    },
+  );
 
   const applyGiftCardCode = async (e: any) => {
     setApplyGiftCardLoadingIndicator(true);

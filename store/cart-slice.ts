@@ -142,12 +142,16 @@ export const addPromoCode = createAsyncThunk(
     },
     thunkAPI,
   ) => {
-    const response = await medusa.carts.update(payload.cartId, {
-      discounts: [{ code: payload.discountCode }],
-    });
-    const cart = await addShippingOption(response.cart.id);
-    await thunkAPI.dispatch(replaceCart(cart));
-    return cart;
+    try {
+      const response = await medusa.carts.update(payload.cartId, {
+        discounts: [{ code: payload.discountCode }],
+      });
+      const cart = await addShippingOption(response.cart.id);
+      await thunkAPI.dispatch(replaceCart(cart));
+      return cart;
+    } catch (e) {
+      return rejectOrThrowError(e, thunkAPI);
+    }
   },
 );
 
