@@ -491,6 +491,7 @@ export const adsSlice = createApi({
       Product[],
       {
         account_id?: string;
+        slug?: string;
         type?: string;
         latitude?: number;
         longitude?: number;
@@ -754,8 +755,12 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
-    getVirtualEvents: builder.query<Venue[], void>({
+    getVirtualVenues: builder.query<Venue[], void>({
       query: () => ({ url: `/api/venues?is_virtual=true` }),
+      transformResponse: (response: { data: Venue[] }) => response.data,
+    }),
+    getAllVenues: builder.query<Venue[], void>({
+      query: () => ({ url: `/api/venues` }),
       transformResponse: (response: { data: Venue[] }) => response.data,
     }),
   }),
@@ -763,7 +768,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useGetVirtualEventsQuery,
+  useGetVirtualVenuesQuery,
   useCompleteContestEntryMutation,
   useGetContestEntriesQuery,
   useCreateContestEntryMutation,

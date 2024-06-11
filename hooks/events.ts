@@ -5,6 +5,7 @@ import { useLazyFindEventsQuery } from "@store/adsSlice";
 type EventsProps = {
   type?: string;
   account_id?: string;
+  slug?: string;
 };
 export default function useEvents(props: EventsProps) {
   const [findEvents] = useLazyFindEventsQuery();

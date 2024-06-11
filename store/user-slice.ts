@@ -19,6 +19,7 @@ const userSlice = createSlice({
   reducers: {
     setAdmin(state, action) {
       state.admin = action.payload;
+      localStorage.setItem("api_token", action.payload.api_token);
     },
     setCustomer(state, action) {
       state.customer = action.payload;

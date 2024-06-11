@@ -1,4 +1,4 @@
-import { useGetVirtualEventsQuery } from "@store/adsSlice";
+import { useGetVirtualVenuesQuery } from "@store/adsSlice";
 import Select, { SingleValue } from "react-select";
 
 type SelectVirtualEventProps = {
@@ -9,7 +9,7 @@ export default function SelectVirtualEvent({
   onSelect,
   venue,
 }: SelectVirtualEventProps) {
-  const { data: venues } = useGetVirtualEventsQuery();
+  const { data: venues } = useGetVirtualVenuesQuery();
 
   if (!venues) return <div>Loading...</div>;
 
