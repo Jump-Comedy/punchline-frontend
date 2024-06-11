@@ -6,10 +6,12 @@ export default function EventDisplay({
   account_id,
   event_count,
   slug,
+  show_calendar_option,
 }: {
   account_id?: string;
   slug?: string;
   event_count: number;
+  show_calendar_option: boolean;
 }) {
   const { events, refetch } = useEvents({ account_id, slug, type: "upcoming" });
 
@@ -20,7 +22,10 @@ export default function EventDisplay({
   if (!events) return <div>Loading...</div>;
   return (
     <div>
-      <EventList showEventDisplayOptions={false} products={events} />
+      <EventList
+        showEventDisplayOptions={show_calendar_option}
+        products={events}
+      />
     </div>
   );
 }

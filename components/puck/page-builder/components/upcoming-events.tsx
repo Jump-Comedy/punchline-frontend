@@ -11,11 +11,20 @@ export type EventProps = {
   venue?: Venue;
   account?: string;
   source: "account" | "venue";
+  show_calendar_option: boolean;
 };
 
 export const UpcomingEvents: ComponentConfig<EventProps> = {
   label: "Upcoming Events",
   fields: {
+    show_calendar_option: {
+      type: "radio",
+      label: "Show Calendar Option",
+      options: [
+        { label: "Yes", value: true },
+        { label: "No", value: false },
+      ],
+    },
     source: {
       type: "select",
       label: "Source",
@@ -48,17 +57,30 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
   },
   defaultProps: {
     source: "account",
+    show_calendar_option: false,
   },
-  render: ({ venue, account, source }: EventProps) => {
+  render: ({ venue, account, source, show_calendar_option }: EventProps) => {
     if (source == "venue" && !venue) {
       return error(
         "You have selected Venue as the source, so please select a venue.",
       );
     }
     if (source === "account" && account) {
-      return <EventDisplay account_id={account} event_count={10} />;
+      return (
+        <EventDisplay
+          show_calendar_option={show_calendar_option}
+          account_id={account}
+          event_count={10}
+        />
+      );
     } else if (source === "venue" && venue) {
-      return <EventDisplay slug={venue.slug} event_count={10} />;
+      return (
+        <EventDisplay
+          show_calendar_option={show_calendar_option}
+          slug={venue.slug}
+          event_count={10}
+        />
+      );
     } else {
       return error("No source found");
     }
