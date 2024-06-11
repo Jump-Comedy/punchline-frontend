@@ -729,7 +729,7 @@ export function EventFormFields({
                         <div className={"flex gap-x-2 items-center w-full"}>
                           <div
                             className={
-                              "flex flex-col md:flex-row w-full md:items-end"
+                              "flex flex-col md:flex-row w-full md:items-center"
                             }
                           >
                             <div className={"w-56"}>
@@ -782,7 +782,7 @@ export function EventFormFields({
                                 type="text"
                               />
                             </div>
-                            <div className={"flex flex-col mb-1"}>
+                            <div className={"flex flex-col"}>
                               <div className={"flex gap-x-2"}>
                                 <div
                                   className={
