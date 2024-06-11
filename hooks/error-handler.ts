@@ -10,7 +10,7 @@ type Func<T extends any[], R> = (...args: T) => Promise<R | undefined>;
 type DisplayType = "toast" | "alert";
 
 interface Options {
-  successMessage?: string;
+  successMessage?: string | React.ReactNode;
   successDisplay?: DisplayType;
   errorDisplay?: DisplayType;
   onErrorHandler?: (error: any) => void;

@@ -1,9 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { AppState } from "./store";
+import React from "react";
 
 export interface MessagesState {
   errors: string[];
-  success: string[];
+  success: (string | React.ReactNode)[];
 }
 
 const initialState: MessagesState = {
@@ -50,7 +51,7 @@ const messagesSlice = createSlice({
 
 export const selectErrors = (state: AppState): string[] =>
   state.messages.errors;
-export const selectSuccess = (state: AppState): string[] =>
+export const selectSuccess = (state: AppState): (string | React.ReactNode)[] =>
   state.messages.success;
 
 export const { addError, addSuccess, clearMessages } = messagesSlice.actions;

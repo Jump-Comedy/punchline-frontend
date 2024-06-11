@@ -40,7 +40,16 @@ export default function Page({ params }: any) {
         product: multiplyAmountsBy100AndConvertNumbers(values),
       }).unwrap();
       setInitialValues(productToInitialValues(event));
-      dispatch(addSuccess("Event updated"));
+      dispatch(
+        addSuccess(
+          <div>
+            Event updated -{" "}
+            <a target={"_blank"} className={"link"} href={`/e/${event.handle}`}>
+              view event in new window
+            </a>
+          </div>,
+        ),
+      );
       scrollToTop();
     } catch (e: any) {
       dispatch(addError(e.data.error));
