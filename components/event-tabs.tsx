@@ -93,20 +93,31 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
   }
   return (
     <div className={"flex just justify-end pr-2"}>
-      <div className="dropdown dropdown-end">
-        <label tabIndex={0} className="m-1 btn">
-          More Options
-        </label>
-        <ul
-          tabIndex={0}
-          className="p-2 shadow menu dropdown-content z-[1] bg-base-200 rounded-box w-64"
-        >
-          {tabs.map((t) => (
-            <li key={t.id}>
-              <Link href={t.href}>{t.name}</Link>
-            </li>
-          ))}
-        </ul>
+      <div className={"flex flex-col"}>
+        <div className="dropdown dropdown-end">
+          <label tabIndex={0} className="m-1 btn">
+            More Options
+          </label>
+          <ul
+            tabIndex={0}
+            className="p-2 shadow menu dropdown-content z-[1] bg-base-200 rounded-box w-64"
+          >
+            {tabs.map((t) => (
+              <li key={t.id}>
+                <Link href={t.href}>{t.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={"text-center"}>
+          <Link
+            target={"_blank"}
+            className={"text-xs"}
+            href={`/e/${product.handle}`}
+          >
+            View Event Page
+          </Link>
+        </div>
       </div>
     </div>
   );
