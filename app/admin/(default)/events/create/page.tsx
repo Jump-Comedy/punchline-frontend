@@ -4,21 +4,23 @@ import { useEffect, useState } from "react";
 import {
   useAddEventMutation,
   useGetProductCategoriesForUserQuery,
-} from "../../../../../store/apiSlice";
-import { useAppDispatch } from "../../../../../store/store";
-import { addError, addSuccess } from "../../../../../store/messages-slice";
-import { useMedusa } from "../../../../../hooks/medusa";
+} from "@store/apiSlice";
+import { useAppDispatch } from "@store/store";
+import { addError, addSuccess } from "@store/messages-slice";
+import { useMedusa } from "@hooks/medusa";
 import {
   EventFormFields,
   EventValues,
   multiplyAmountsBy100AndConvertNumbers,
-} from "../../../../../components/forms/event-form-fields";
+} from "@components/forms/event-form-fields";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { validateImage } from "../../../../../utils/validate-image";
+import { validateImage } from "@utils/validate-image";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../store/account-slice";
-import { PageNameNew } from "../../../../../components/page-name-new";
+import { selectAccount } from "@store/account-slice";
+import { PageNameNew } from "@components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page() {
   const { data: productCategories = [] } = useGetProductCategoriesForUserQuery({
@@ -95,14 +97,13 @@ export default function Page() {
     return <div>Loading...</div>;
   return (
     <>
-      <div className="text-sm breadcrumbs">
-        <ul>
-          <li>
-            <Link href={"/admin/events"}>Manage Events</Link>
-          </li>
-          <li>Create Event</li>
-        </ul>
-      </div>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={"/admin/events/upcoming"}
+          text={"Manage Events"}
+        />
+        <BreadcrumbsLastItem text={"Create Event"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Create Event"} />
       <EventFormFields
         submitButtonText={"Create Event"}
