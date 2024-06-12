@@ -13,12 +13,14 @@ import {
   ContainerOptions,
   spacingStyleProps,
 } from "@components/puck/page-builder/formatting/container-options";
+import tailwindAlign from "@components/puck/page-builder/fields/tailwind-align";
 
 export type BrandLogoProps = {
   url?: string;
   width: string;
   rounding: string;
   container_options: ContainerOptions;
+  tailwind_align: string;
 };
 
 export const BrandLogo: ComponentConfig<BrandLogoProps> = {
@@ -30,6 +32,7 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
         return <SelectBrandLogo onSelectBrandLogo={onChange} />;
       },
     },
+    tailwind_align: tailwindAlign,
     width: {
       type: "text",
       label: "Image Width",
@@ -45,9 +48,16 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
     rounding: "",
     width: "",
     container_options: containerDefaults,
+    tailwind_align: "justify-left",
   },
 
-  render: ({ url, width, rounding, container_options }: BrandLogoProps) => {
+  render: ({
+    url,
+    width,
+    rounding,
+    container_options,
+    tailwind_align,
+  }: BrandLogoProps) => {
     if (!url)
       return (
         <div className={"p-2 text-center w-full border b-1"}>
@@ -55,7 +65,10 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
         </div>
       );
     return (
-      <div style={{ ...spacingStyleProps(container_options) }}>
+      <div
+        className={`flex ${tailwind_align}`}
+        style={{ ...spacingStyleProps(container_options) }}
+      >
         <Image
           className={rounding}
           style={{ width: suffixPixel(width) }}

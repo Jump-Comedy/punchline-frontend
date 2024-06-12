@@ -9,10 +9,12 @@ import {
 import axios from "axios";
 import { Participant } from "@models/models";
 import container from "@components/puck/page-builder/fields/container";
+import tailwindAlign from "@components/puck/page-builder/fields/tailwind-align";
 
 export type ComicProfileProps = {
   participant: Participant;
   container_options: ContainerOptions;
+  tailwind_align: string;
 };
 
 export const ComicProfile: ComponentConfig<ComicProfileProps> = {
@@ -34,10 +36,15 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
           : participants.filter((p) => p.name.toLowerCase().includes(query));
       },
     },
+    tailwind_align: tailwindAlign,
     container_options: container,
   },
 
-  render: ({ participant, container_options }: ComicProfileProps) => {
+  render: ({
+    participant,
+    container_options,
+    tailwind_align,
+  }: ComicProfileProps) => {
     if (!participant)
       return (
         <div className={"p-2 text-center w-full border b-1"}>
@@ -45,7 +52,10 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
         </div>
       );
     return (
-      <div style={{ ...spacingStyleProps(container_options) }}>
+      <div
+        className={`flex ${tailwind_align}`}
+        style={{ ...spacingStyleProps(container_options) }}
+      >
         <ComicProfileDisplay slug={participant.slug} />
       </div>
     );
