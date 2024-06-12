@@ -55,7 +55,7 @@ export default function RedeemTicket({
   return (
     <div>
       <ToastContainer />
-      <div className="card lg:card-side bg-base-100 shadow-xl">
+      <div className="card lg:card-side shadow-xl">
         <figure>
           <Image
             width={400}

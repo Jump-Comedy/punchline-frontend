@@ -5,12 +5,19 @@ import VariantSelector, {
   SelectedVariantInfo,
 } from "@components/variant-selector";
 import RedeemTicket from "@components/redeem-ticket";
+import {
+  containerDefaults,
+  ContainerOptions,
+  spacingStyleProps,
+} from "@components/puck/page-builder/formatting/container-options";
+import container from "@components/puck/page-builder/fields/container";
 
 export type RedeemTicketsProps = {
   button_label: string;
   success_message: string;
   intro_text: string;
   variant_id: string;
+  container_options: ContainerOptions;
 };
 
 export const RedeemTickets: ComponentConfig<RedeemTicketsProps> = {
@@ -44,12 +51,14 @@ export const RedeemTickets: ComponentConfig<RedeemTicketsProps> = {
         );
       },
     },
+    container_options: container,
   },
   defaultProps: {
     variant_id: "",
     intro_text: "Please enter the code from your ticket.",
     success_message: "You have successfully redeemed you code!",
     button_label: "Redeem Code",
+    container_options: containerDefaults,
   },
 
   render: ({
@@ -57,9 +66,10 @@ export const RedeemTickets: ComponentConfig<RedeemTicketsProps> = {
     success_message,
     variant_id,
     intro_text,
+    container_options,
   }: RedeemTicketsProps) => {
     return (
-      <div>
+      <div style={{ ...spacingStyleProps(container_options) }}>
         <RedeemTicket
           intro_text={intro_text}
           button_label={button_label}
