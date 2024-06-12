@@ -27,16 +27,10 @@ export default function getRewritePath(
       path.startsWith("/join/")
     ) {
       rewritePath = `/b/${hostname}${path}`;
-    } else if (path.startsWith("/.well-known/")) {
-      rewritePath = `/_static/domains/${hostname}${path}`;
     } else {
       rewritePath = `/b/${hostname}/b${path}`;
     }
   }
-  console.log("PATH: ", path);
-  console.log("ROOT: ", root_domain);
-  console.log("HOST: ", hostname);
-  console.log("REWRITE: ", rewritePath);
   return rewritePath;
 }
 
