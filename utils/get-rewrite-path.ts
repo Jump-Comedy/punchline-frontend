@@ -31,6 +31,7 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b${path}`;
     }
   }
+  console.log(`${path} vs ${rewritePath}`);
   return rewritePath;
 }
 
