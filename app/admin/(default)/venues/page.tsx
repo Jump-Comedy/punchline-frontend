@@ -1,16 +1,16 @@
 "use client";
 import * as React from "react";
-import { useGetVenuesQuery } from "../../../../store/apiSlice";
 import Head from "next/head";
-import { Venue } from "../../../../models/models";
+import { Venue } from "@models/models";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import TableColumn from "../../../../components/tables/table-column";
 import TableLink from "../../../../components/tables/table-link";
 import TableActionHeader from "../../../../components/tables/table-action-header";
-import { PageName } from "../../../../components/page-name";
+import { PageName } from "@components/page-name";
+import { useGetAllVenuesQuery } from "@store/adsSlice";
 
 export default function Page() {
-  const { data: venues } = useGetVenuesQuery();
+  const { data: venues } = useGetAllVenuesQuery();
   return (
     <>
       <Head>

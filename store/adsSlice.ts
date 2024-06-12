@@ -778,6 +778,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetAllVenuesQuery,
   useReorderMenuItemMutation,
   useGetVirtualVenuesQuery,
   useCompleteContestEntryMutation,

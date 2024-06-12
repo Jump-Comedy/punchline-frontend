@@ -192,9 +192,6 @@ export const apiSlice = createApi({
       query: () => "/admin/currencies",
       transformResponse: (response: { currencies: any }) => response.currencies,
     }),
-    getVenues: builder.query<Venue[], void>({
-      query: () => "/admin/venues",
-    }),
     getTickets: builder.query<
       Ticket[],
       { productId?: string; variantId?: string }
@@ -1987,7 +1984,6 @@ export const {
   useLazyGetTransfersForConnectedAccountQuery,
   useCancelTipPaymentIntentMutation,
   useCreateTipPaymentIntentMutation,
-  useGetVenuesQuery,
   useLazyGetVenueQuery,
   useUpdateVenueMutation,
   useLazyGetParticipantQuery,

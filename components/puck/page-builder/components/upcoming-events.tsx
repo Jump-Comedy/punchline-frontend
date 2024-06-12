@@ -1,11 +1,11 @@
 import React from "react";
 
 import { ComponentConfig } from "@measured/puck";
-import { amplifyGet } from "@utils/http";
 import { EventDisplayMode, Venue } from "@models/models";
 import SelectAccountId from "@components/puck/page-builder/components/select-account-id";
 import { Message } from "@components/message";
 import EventDisplay from "@components/puck/page-builder/data-components/event-display";
+import venue from "@components/puck/page-builder/fields/venue";
 
 export type EventProps = {
   venue?: Venue;
@@ -42,23 +42,7 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
         { label: "Venue", value: "venue" },
       ],
     },
-    venue: {
-      type: "external",
-      label: "Venue",
-      showSearch: true,
-      getItemSummary: (item: Venue) => item.name,
-      mapRow: (item: Venue) => ({
-        Name: item.name,
-        Address: `${item.address} ${item.province} ${item.country}`,
-      }),
-      fetchList: async ({ query }) => {
-        const result = await amplifyGet("/api/venues");
-        const venues = result.data as Venue[];
-        return !query
-          ? venues
-          : venues.filter((p) => p.name.toLowerCase().includes(query));
-      },
-    },
+    venue,
     account: {
       type: "custom",
       render: ({ onChange }) => <SelectAccountId onSelectAccount={onChange} />,
