@@ -656,14 +656,14 @@ export const adsSlice = createApi({
     }),
     createMenuItem: builder.mutation<void, any>({
       query: (payload) => ({
-        url: "/api/menu_items",
+        url: "/api/menu-items",
         method: "POST",
         body: payload,
       }),
     }),
     updateMenuItem: builder.mutation<void, any>({
       query: (payload) => ({
-        url: `/api/menu_items/${payload.menu_item_id}`,
+        url: `/api/menu-items/${payload.menu_item_id}`,
         method: "POST",
         body: { ...payload, menu_item_id: undefined },
       }),
@@ -680,7 +680,7 @@ export const adsSlice = createApi({
     }),
     deleteMenuItem: builder.mutation<void, string>({
       query: (menu_item_id) => ({
-        url: `/api/menu_items/${menu_item_id}`,
+        url: `/api/menu-items/${menu_item_id}`,
         method: "DELETE",
       }),
     }),

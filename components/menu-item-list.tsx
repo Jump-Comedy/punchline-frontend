@@ -7,12 +7,14 @@ import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
 import { MenuItem } from "@models/models";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 interface MenuItemListProps {
   menu_id: string;
   render: number;
   onEdit: (menu_item: MenuItem) => void;
   onReorder: (menu_item: MenuItem, direction: "up" | "down") => void;
+  onDelete: (menu_item: MenuItem) => void;
 }
 
 const MenuItemList: React.FC<MenuItemListProps> = ({
@@ -20,6 +22,7 @@ const MenuItemList: React.FC<MenuItemListProps> = ({
   render,
   onEdit,
   onReorder,
+  onDelete,
 }) => {
   const { menu_items, refetch } = useMenuItems(menu_id);
   useEffect(() => {
@@ -39,6 +42,7 @@ const MenuItemList: React.FC<MenuItemListProps> = ({
               <TableColumn heading={true}>Page</TableColumn>
               <TableColumn heading={true}>Label</TableColumn>
               <TableColumn heading={true}>Edit</TableColumn>
+              <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -70,6 +74,13 @@ const MenuItemList: React.FC<MenuItemListProps> = ({
                   <button onClick={() => onEdit(m)} className={"link"}>
                     Edit
                   </button>
+                </TableColumn>
+                <TableColumn>
+                  <ConfirmPromptButton
+                    buttonLabel={"Delete"}
+                    onConfirm={() => onDelete(m)}
+                    classNames={"btn btn-warning btn-xs"}
+                  />
                 </TableColumn>
               </tr>
             ))}

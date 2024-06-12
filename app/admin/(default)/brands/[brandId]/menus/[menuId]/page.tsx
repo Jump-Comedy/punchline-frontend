@@ -9,6 +9,7 @@ import useBrand from "@hooks/brand";
 import { useErrorHandler } from "@hooks/error-handler";
 import {
   useCreateMenuItemMutation,
+  useDeleteMenuItemMutation,
   useReorderMenuItemMutation,
   useUpdateMenuItemMutation,
 } from "@store/adsSlice";
@@ -97,6 +98,7 @@ export default function Page({ params }: any) {
   const [createMenuItem] = useCreateMenuItemMutation();
   const [updateMenuItem] = useUpdateMenuItemMutation();
   const [reorderMenuItem] = useReorderMenuItemMutation();
+  const [deleteMenuItem] = useDeleteMenuItemMutation();
   const handleCreateMenuItem = useErrorHandler(
     async (values) => {
       const newValues = prepareValuesForSubmission(values);
@@ -119,6 +121,13 @@ export default function Page({ params }: any) {
     await reorderMenuItem({ menu_item_id, direction }).unwrap();
     setRender((r) => r + 1);
   });
+  const handleDeleteMenuItem = useErrorHandler(
+    async (menu_item_id) => {
+      await deleteMenuItem(menu_item_id).unwrap();
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Deleted Menu Item" },
+  );
   const [menuItem, setMenuItem] = useState<MenuItem>();
   const [render, setRender] = useState(0);
   const { brand } = useBrand(params.brandId);
@@ -149,6 +158,7 @@ export default function Page({ params }: any) {
         onReorder={(menu_item, direction) =>
           handleReorder(menu_item.id, direction)
         }
+        onDelete={(menu_item) => handleDeleteMenuItem(menu_item.id)}
       />
 
       {showAddModal && (
