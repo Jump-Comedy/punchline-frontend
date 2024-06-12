@@ -30,12 +30,14 @@ export const Container: ComponentConfig<ContainerProps> = {
       <div style={{ ...spacingStyleProps(container_options) }}>
         <DropZone
           style={{
-            minHeight: "100px",
-            minWidth: "100px",
+            minHeight: "150px",
+            minWidth: "150px",
             borderStyle: "dotted",
+            backgroundColor: "#eee",
+            margin: "10px",
             borderWidth: "1px",
           }}
-          zone={`contasdfainer}`}
+          zone={`container}`}
         />
       </div>
     );

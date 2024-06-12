@@ -116,7 +116,7 @@ export const FlexColumns: ComponentConfig<ColumnsProps> = {
             <DropZone
               style={{
                 minHeight: "200px",
-                minWidth: "200px",
+                minWidth: "300px",
                 borderStyle: "dotted",
                 borderWidth: "1px",
                 margin: "10px",
