@@ -55,7 +55,7 @@ export function FollowVenueButton({ venueId }: { venueId: string }) {
         </button>
       ) : (
         <Link
-          href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${pathname}`}
+          href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${window.location.href}`}
           className={"btn btn-accent btn-md"}
         >
           Notify Me for New Shows
