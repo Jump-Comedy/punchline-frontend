@@ -28,7 +28,7 @@ export default function getRewritePath(
     ) {
       rewritePath = `/b/${hostname}${path}`;
     } else if (path.startsWith("/.well-known/")) {
-      rewritePath = `/b/${hostname}/static/${hostname}${path}`;
+      rewritePath = `/_static/domains/${hostname}${path}`;
     } else {
       rewritePath = `/b/${hostname}/b${path}`;
     }

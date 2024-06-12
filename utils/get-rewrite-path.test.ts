@@ -62,7 +62,7 @@ describe("get rewrite path", () => {
           "/.well-known/apple-developer-merchantid-domain-association",
         ),
       ).to.be.equals(
-        `/b/${non_root_domain}/static/${non_root_domain}/.well-known/apple-developer-merchantid-domain-association`,
+        `/_static/domains/${non_root_domain}/.well-known/apple-developer-merchantid-domain-association`,
       );
     });
   });
