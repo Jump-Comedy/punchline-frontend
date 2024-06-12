@@ -6,9 +6,9 @@ import {
   ContainerOptions,
   spacingStyleProps,
 } from "@components/puck/page-builder/formatting/container-options";
-import SelectContainerOptions from "@components/puck/page-builder/components/select-container-options";
 import axios from "axios";
 import { Participant } from "@models/models";
+import container from "@components/puck/page-builder/fields/container";
 
 export type ComicProfileProps = {
   participant: Participant;
@@ -34,12 +34,7 @@ export const ComicProfile: ComponentConfig<ComicProfileProps> = {
           : participants.filter((p) => p.name.toLowerCase().includes(query));
       },
     },
-    container_options: {
-      type: "custom",
-      render: ({ onChange, field, value }) => {
-        return <SelectContainerOptions values={value} onChange={onChange} />;
-      },
-    },
+    container_options: container,
   },
 
   render: ({ participant, container_options }: ComicProfileProps) => {

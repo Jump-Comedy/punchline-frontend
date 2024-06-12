@@ -3,17 +3,22 @@ import React from "react";
 import { ComponentConfig } from "@measured/puck";
 import SelectBrandLogo from "@components/puck/page-builder/components/select-brand-logo";
 import Image from "next/image";
-import SelectImageOptions from "@components/puck/page-builder/components/select-image-options";
 import {
-  imageClassNames,
-  imageDefaults,
-  ImageProps,
-  imageStyleProps,
+  imageOptions,
+  suffixPixel,
 } from "@components/puck/page-builder/formatting/image-options";
+import container from "@components/puck/page-builder/fields/container";
+import {
+  containerDefaults,
+  ContainerOptions,
+  spacingStyleProps,
+} from "@components/puck/page-builder/formatting/container-options";
 
 export type BrandLogoProps = {
   url?: string;
-  image: ImageProps;
+  width: string;
+  rounding: string;
+  container_options: ContainerOptions;
 };
 
 export const BrandLogo: ComponentConfig<BrandLogoProps> = {
@@ -25,18 +30,24 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
         return <SelectBrandLogo onSelectBrandLogo={onChange} />;
       },
     },
-    image: {
-      type: "custom",
-      render: ({ onChange, field, value }) => {
-        return <SelectImageOptions values={value} onChange={onChange} />;
-      },
+    width: {
+      type: "text",
+      label: "Image Width",
     },
+    rounding: {
+      label: "Rounding",
+      type: "select",
+      options: imageOptions,
+    },
+    container_options: container,
   },
   defaultProps: {
-    image: imageDefaults,
+    rounding: "",
+    width: "",
+    container_options: containerDefaults,
   },
 
-  render: ({ url, image }: BrandLogoProps) => {
+  render: ({ url, width, rounding, container_options }: BrandLogoProps) => {
     if (!url)
       return (
         <div className={"p-2 text-center w-full border b-1"}>
@@ -44,10 +55,10 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
         </div>
       );
     return (
-      <div>
+      <div style={{ ...spacingStyleProps(container_options) }}>
         <Image
-          className={imageClassNames(image)}
-          style={{ ...imageStyleProps(image) }}
+          className={rounding}
+          style={{ width: suffixPixel(width) }}
           alt={""}
           src={url}
           width={400}

@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { SketchPicker } from "react-color";
+import { CompactPicker } from "react-color";
 
 type ColorPickerProps = {
   label?: string;
@@ -27,7 +27,7 @@ export default function ColorPicker({
           {label}
         </label>
       )}
-      <SketchPicker
+      <CompactPicker
         color={hex}
         onChange={(color) => {
           setHex(color.hex);

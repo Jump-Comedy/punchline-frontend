@@ -52,5 +52,6 @@ export function spacingStyleProps(props: ContainerOptions) {
     backgroundColor: `${props.background_color}`,
     borderColor: `${props.border_color}`,
     borderRadius: `${props.border_radius}px`,
+    borderStyle: "solid",
   };
 }
