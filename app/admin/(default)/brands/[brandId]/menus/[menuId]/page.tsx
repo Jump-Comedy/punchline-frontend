@@ -9,6 +9,7 @@ import useBrand from "@hooks/brand";
 import { useErrorHandler } from "@hooks/error-handler";
 import {
   useCreateMenuItemMutation,
+  useReorderMenuItemMutation,
   useUpdateMenuItemMutation,
 } from "@store/adsSlice";
 import { MenuItem } from "@models/models";
@@ -95,6 +96,7 @@ export default function Page({ params }: any) {
   const [showAddModal, setShowAddModal] = useState(false);
   const [createMenuItem] = useCreateMenuItemMutation();
   const [updateMenuItem] = useUpdateMenuItemMutation();
+  const [reorderMenuItem] = useReorderMenuItemMutation();
   const handleCreateMenuItem = useErrorHandler(
     async (values) => {
       const newValues = prepareValuesForSubmission(values);
@@ -113,6 +115,10 @@ export default function Page({ params }: any) {
     },
     { successMessage: "Menu item created" },
   );
+  const handleReorder = useErrorHandler(async (menu_item_id, direction) => {
+    await reorderMenuItem({ menu_item_id, direction }).unwrap();
+    setRender((r) => r + 1);
+  });
   const [menuItem, setMenuItem] = useState<MenuItem>();
   const [render, setRender] = useState(0);
   const { brand } = useBrand(params.brandId);
@@ -140,6 +146,9 @@ export default function Page({ params }: any) {
         onEdit={(menu_item) => setMenuItem(menu_item)}
         menu_id={params.menuId}
         render={render}
+        onReorder={(menu_item, direction) =>
+          handleReorder(menu_item.id, direction)
+        }
       />
 
       {showAddModal && (

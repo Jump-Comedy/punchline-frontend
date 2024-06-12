@@ -668,6 +668,16 @@ export const adsSlice = createApi({
         body: { ...payload, menu_item_id: undefined },
       }),
     }),
+    reorderMenuItem: builder.mutation<
+      void,
+      { menu_item_id: number; direction: "up" | "down" }
+    >({
+      query: (payload) => ({
+        url: `/api/menu-items/${payload.menu_item_id}/reorder`,
+        method: "POST",
+        body: { direction: payload.direction },
+      }),
+    }),
     deleteMenuItem: builder.mutation<void, string>({
       query: (menu_item_id) => ({
         url: `/api/menu_items/${menu_item_id}`,
@@ -768,6 +778,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useReorderMenuItemMutation,
   useGetVirtualVenuesQuery,
   useCompleteContestEntryMutation,
   useGetContestEntriesQuery,
