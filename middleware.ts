@@ -44,6 +44,6 @@ export const config = {
      * 4. /_static (inside /public)
      * 5. all root files inside /public (e.g. /favicon.ico)
      */
-    "/((?!api/|_next/|admin|_static/|_vercel|[\\w-]+\\.\\w+).*)",
+    "/((?!api/|_next/|admin|_static/|domains|_vercel|[\\w-]+\\.\\w+).*)",
   ],
 };

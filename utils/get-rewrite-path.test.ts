@@ -54,5 +54,16 @@ describe("get rewrite path", () => {
         getRewritePath(root_domain, non_root_domain, "/custom-page"),
       ).to.be.equals(`/b/${non_root_domain}/b/custom-page`);
     });
+    it(".well-known can be served using static files", () => {
+      expect(
+        getRewritePath(
+          root_domain,
+          non_root_domain,
+          "/.well-known/apple-developer-merchantid-domain-association",
+        ),
+      ).to.be.equals(
+        `/domains/${non_root_domain}/.well-known/apple-developer-merchantid-domain-association`,
+      );
+    });
   });
 });
