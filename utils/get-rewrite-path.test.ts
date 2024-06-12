@@ -34,6 +34,17 @@ describe("get rewrite path", () => {
         ),
       ).to.be.equals(`/b/brand-slug/b/index?page=/sub-page/sub-sub-page`);
     });
+    it(".well-known can be served using static files", () => {
+      expect(
+        getRewritePath(
+          root_domain,
+          root_domain,
+          "/.well-known/apple-developer-merchantid-domain-association",
+        ),
+      ).to.be.equals(
+        `/domains/${root_domain}/.well-known/apple-developer-merchantid-domain-association`,
+      );
+    });
   });
   describe("non-root domain is hostname", () => {
     it("brand's index page on non-root domain", () => {

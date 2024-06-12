@@ -14,6 +14,8 @@ export default function getRewritePath(
       } else {
         rewritePath = `/b/${parts[2]}/b/index?page=/${skipElements(parts, 3).join("/")}`;
       }
+    } else if (path.startsWith("/.well-known/")) {
+      rewritePath = `/domains/${hostname}${path}`;
     } else {
       rewritePath = `/b/${root_domain}${path}`;
     }
