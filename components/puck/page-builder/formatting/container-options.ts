@@ -37,21 +37,25 @@ export const containerDefaults = {
 export function spacingStyleProps(props: ContainerOptions) {
   if (!props) return {};
   return {
-    paddingTop: `${props.padding_top}px`,
-    paddingRight: `${props.padding_right}px`,
-    paddingBottom: `${props.padding_bottom}px`,
-    paddingLeft: `${props.padding_left}px`,
-    marginTop: `${props.margin_top}px`,
-    marginRight: `${props.margin_right}px`,
-    marginBottom: `${props.margin_bottom}px`,
-    marginLeft: `${props.margin_left}px`,
-    borderTopWidth: `${props.border_width_top}px`,
-    borderRightWidth: `${props.border_width_right}px`,
-    borderBottomWidth: `${props.border_width_bottom}px`,
-    borderLeftWidth: `${props.border_width_left}px`,
-    backgroundColor: `${props.background_color}`,
-    borderColor: `${props.border_color}`,
-    borderRadius: `${props.border_radius}px`,
+    paddingTop: toPxOrUndefined(props.padding_top),
+    paddingRight: toPxOrUndefined(props.padding_right),
+    paddingBottom: toPxOrUndefined(props.padding_bottom),
+    paddingLeft: toPxOrUndefined(props.padding_left),
+    marginTop: toPxOrUndefined(props.margin_top),
+    marginRight: toPxOrUndefined(props.margin_right),
+    marginBottom: toPxOrUndefined(props.margin_bottom),
+    marginLeft: toPxOrUndefined(props.margin_left),
+    borderTopWidth: toPxOrUndefined(props.border_width_top),
+    borderRightWidth: toPxOrUndefined(props.border_width_right),
+    borderBottomWidth: toPxOrUndefined(props.border_width_bottom),
+    borderLeftWidth: toPxOrUndefined(props.border_width_left),
+    backgroundColor: toPxOrUndefined(props.background_color),
+    borderColor: props.border_color ? props.border_color : undefined,
+    borderRadius: toPxOrUndefined(props.border_radius),
     borderStyle: "solid",
   };
+}
+
+function toPxOrUndefined(value: any) {
+  return value ? `${value}px` : undefined;
 }
