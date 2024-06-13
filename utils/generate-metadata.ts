@@ -3,6 +3,7 @@ import { productTransformer } from "../transformers/getProduct";
 import { getProductById } from "./get-products-helpers";
 import { amplifyGet } from "@utils/fetch";
 import { Participant, ProductCategory } from "@models/models";
+const striptags = require("striptags");
 
 export async function generateProductMetadata(
   productId: string,
@@ -20,7 +21,7 @@ export async function generateProductMetadata(
     },
     openGraph: {
       title: product.title,
-      description: product.description as string,
+      description: striptags(product.description as string),
       type: "website",
       url: `https://www.jumpcomedy.com/e/${product.handle}`,
       images: [
