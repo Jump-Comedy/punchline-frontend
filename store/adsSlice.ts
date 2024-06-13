@@ -931,4 +931,5 @@ export type CreateContestEntryRequest = {
 export type GetReviewsRequest = {
   account_id?: string;
   count?: number;
+  with_notes?: boolean;
 };

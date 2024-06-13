@@ -3,7 +3,7 @@ import CustomerReview from "@components/customer-review";
 import Link from "next/link";
 
 export default function RecentReviews() {
-  const { reviews } = useReviews({ count: 3 });
+  const { reviews } = useReviews({ count: 3, with_notes: true });
   if (!reviews) return <div></div>;
   return (
     <div>
