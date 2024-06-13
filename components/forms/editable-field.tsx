@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { Form, Formik } from "formik";
+import Editable from "@components/editable";
 
 export function EditableField({
   initialValues,
@@ -31,49 +32,19 @@ export function EditableField({
     await onSave(newValues);
     setEditing(false);
   }, saveMessage);
-
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={save}>
         {(props) => (
           <Form>
-            <div className={"flex flex-col md:flex-row gap-x-2 items-center"}>
-              {!editing && (
-                <div className={"flex gap-x-2"}>
-                  <div>
-                    {display}
-                    {!display && emptyDisplay && <div>{emptyDisplay}</div>}
-                  </div>
-                  <button
-                    className={"link text-sm"}
-                    onClick={() => {
-                      setEditing(true);
-                    }}
-                  >
-                    Edit
-                  </button>
-                </div>
-              )}
-              {editing && (
-                <div className={"flex flex-col md:flex-row gap-2"}>
-                  <div>{children(props)}</div>
-                  <div
-                    className={
-                      "flex flex-row gap-2 items-center justify-center"
-                    }
-                  >
-                    <button
-                      type={"button"}
-                      onClick={() => setEditing(false)}
-                      className={"btn btn-xs"}
-                    >
-                      Cancel
-                    </button>
-                    <button className={"btn btn-xs btn-accent"}>Save</button>
-                  </div>
-                </div>
-              )}
-            </div>
+            <Editable
+              editing={editing}
+              setEditing={setEditing}
+              display={display}
+              emptyDisplay={emptyDisplay}
+            >
+              {children(props)}
+            </Editable>
           </Form>
         )}
       </Formik>
