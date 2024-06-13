@@ -17,9 +17,6 @@ export default function Page() {
           <Link className={"btn btn-sm"} href={"/admin/events/upcoming"}>
             Manage Events
           </Link>
-          <Link className={"btn btn-sm"} href={"/admin/categories"}>
-            Set Custom URL For Your Shows
-          </Link>
           <Link className={"btn btn-sm"} href={"/admin/events/create"}>
             Create Event
           </Link>
