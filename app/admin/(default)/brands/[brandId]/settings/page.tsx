@@ -30,7 +30,7 @@ export default function Page({ params }: any) {
       }).unwrap();
       refetch();
     },
-    { successMessage: "Successfully updated domain name." },
+    { successMessage: "Updated setting" },
   );
   if (!brand || !menus) return <div>Loading...</div>;
 
