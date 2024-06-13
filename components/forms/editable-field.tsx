@@ -39,15 +39,18 @@ export function EditableField({
           <Form>
             <div className={"flex flex-col md:flex-row gap-x-2 items-center"}>
               {!editing && (
-                <div>
+                <div className={"flex gap-x-2"}>
+                  <div>
+                    {display}
+                    {!display && emptyDisplay && <div>{emptyDisplay}</div>}
+                  </div>
                   <button
-                    className={"link"}
+                    className={"link text-sm"}
                     onClick={() => {
                       setEditing(true);
                     }}
                   >
-                    {display}
-                    {!display && emptyDisplay && <div>{emptyDisplay}</div>}
+                    Edit
                   </button>
                 </div>
               )}
