@@ -26,6 +26,7 @@ import {
   Product,
   ProductCategory,
   ReferenceData,
+  Review,
   SeatPrice,
   Subscriber,
   Venue,
@@ -773,11 +774,16 @@ export const adsSlice = createApi({
       query: () => ({ url: `/api/venues` }),
       transformResponse: (response: { data: Venue[] }) => response.data,
     }),
+    getReviews: builder.query<Review[], GetReviewsRequest>({
+      query: (params) => ({ url: `/api/reviews`, params }),
+      transformResponse: (response: { data: Review[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetReviewsQuery,
   useGetAllVenuesQuery,
   useReorderMenuItemMutation,
   useGetVirtualVenuesQuery,
@@ -920,4 +926,9 @@ export type CreateContestEntryRequest = {
   email: "";
   subscribed: boolean;
   termsOfService: boolean;
+};
+
+export type GetReviewsRequest = {
+  account_id?: string;
+  count?: number;
 };

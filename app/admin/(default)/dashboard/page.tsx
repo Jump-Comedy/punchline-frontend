@@ -4,6 +4,7 @@ import { PageNameNew } from "../../../../components/page-name-new";
 import { useGetFavoritesQuery } from "../../../../store/apiSlice";
 import React from "react";
 import MiniAdminProductView from "../../../../components/mini-admin-product-view";
+import RecentReviews from "@components/recent-reviews";
 
 export default function Page() {
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
@@ -27,6 +28,9 @@ export default function Page() {
             Find Orders
           </Link>
         </div>
+      </div>
+      <div className={"max-w-lg"}>
+        <RecentReviews />
       </div>
       {favorites.products && favorites.products.length !== 0 && (
         <div className={"flex flex-col gap-y-2 max-w-md"}>
