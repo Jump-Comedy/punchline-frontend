@@ -1,7 +1,6 @@
 import React from "react";
 
 import { ComponentConfig } from "@measured/puck";
-import SelectBrandLogo from "@components/puck/page-builder/components/select-brand-logo";
 import Image from "next/image";
 import {
   imageOptions,
@@ -14,24 +13,21 @@ import {
   spacingStyleProps,
 } from "@components/puck/page-builder/formatting/container-options";
 import tailwindAlign from "@components/puck/page-builder/fields/tailwind-align";
+import brand from "@components/puck/page-builder/fields/brand";
+import { Brand } from "@models/models";
 
 export type BrandLogoProps = {
-  url?: string;
   width: string;
   rounding: string;
   container_options: ContainerOptions;
   tailwind_align: string;
+  brand?: Brand;
 };
 
 export const BrandLogo: ComponentConfig<BrandLogoProps> = {
   label: "Brand Logo",
   fields: {
-    url: {
-      type: "custom",
-      render: ({ onChange }) => {
-        return <SelectBrandLogo onSelectBrandLogo={onChange} />;
-      },
-    },
+    brand: brand,
     tailwind_align: tailwindAlign,
     width: {
       type: "text",
@@ -52,13 +48,13 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
   },
 
   render: ({
-    url,
+    brand,
     width,
     rounding,
     container_options,
     tailwind_align,
   }: BrandLogoProps) => {
-    if (!url)
+    if (!brand)
       return (
         <div className={"p-2 text-center w-full border b-1"}>
           Select a brand from the sidebar
@@ -73,7 +69,7 @@ export const BrandLogo: ComponentConfig<BrandLogoProps> = {
           className={rounding}
           style={{ width: suffixPixel(width) }}
           alt={""}
-          src={url}
+          src={brand.thumbnail}
           width={400}
           height={400}
         />
