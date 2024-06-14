@@ -1,7 +1,7 @@
 import * as React from "react";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import downloadFile from "../utils/download-file";
-import { usePublicDownloadPdfByOrderIdMutation } from "../store/apiSlice";
+import { usePublicDownloadPdfByOrderIdMutation } from "@store/apiSlice";
 import { useRef } from "react";
 
 export default function DownloadTickets({
@@ -14,10 +14,13 @@ export default function DownloadTickets({
   const [downloadPdfByOrderId] = usePublicDownloadPdfByOrderIdMutation();
   const downloadLinkRef = useRef<any>(null);
 
-  const downloadTickets = useToastErrorHandler(async (orderId: string) => {
-    const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
-    await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
-  }, "Tickets Downloaded");
+  const downloadTickets = useErrorHandler(
+    async (orderId: string) => {
+      const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
+      await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
+    },
+    { successMessage: "Tickets Downloaded" },
+  );
   return (
     <>
       <button
