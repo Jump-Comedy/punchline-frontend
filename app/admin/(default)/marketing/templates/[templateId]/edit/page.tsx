@@ -2,18 +2,18 @@
 import {
   useLazyGetTemplateQuery,
   useUpdateTemplateMutation,
-} from "../../../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import TemplateFormFields, {
   TemplateValues,
-} from "../../../../../../../components/template-form-fields";
+} from "@components/template-form-fields";
 import { ToastContainer } from "react-toastify";
-import { FormModes, Template } from "../../../../../../../models/models";
-import { PageName } from "../../../../../../../components/page-name";
+import { FormModes, Template } from "@models/models";
+import { PageName } from "@components/page-name";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { CampaignTemplatePreamble } from "../../../../../../../components/campaign-template-preamble";
-import { MarketingTabs } from "../../../../../../../components/mailing-list-tabs";
-import { useToastErrorHandler } from "../../../../../../../hooks/toast-error-handler";
+import { CampaignTemplatePreamble } from "@components/campaign-template-preamble";
+import { MarketingTabs } from "@components/mailing-list-tabs";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const [updateTemplate] = useUpdateTemplateMutation();
@@ -26,7 +26,7 @@ export default function Page({ params }: any) {
     };
     load();
   }, [params.templateId, getTemplate]);
-  const updateTemplateHandler = useToastErrorHandler(
+  const updateTemplateHandler = useErrorHandler(
     async (values: TemplateValues) => {
       await updateTemplate({
         ...values,
@@ -35,7 +35,7 @@ export default function Page({ params }: any) {
       }).unwrap();
       window.location.replace("/admin/marketing/templates/");
     },
-    "Successfully updated template",
+    { successMessage: "Successfully updated template" },
   );
 
   if (!template) return <div>Loading...</div>;
