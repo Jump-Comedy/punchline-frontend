@@ -9,7 +9,7 @@ import { validateImage } from "@utils/validate-image";
 import { useMedusa } from "@hooks/medusa";
 import { useAppDispatch } from "@store/store";
 import useProduct from "@hooks/product";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { ToastContainer } from "react-toastify";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
@@ -20,18 +20,21 @@ export default function Page({ params }: any) {
   const [updateGiftCard] = useUpdateGiftCardMutation();
   const { medusa } = useMedusa();
   const dispatch = useAppDispatch();
-  const updateHandler = useToastErrorHandler(async (values: GiftCardValues) => {
-    if (!(await validateImage(dispatch, medusa, values))) return;
-    if (values.isPass) {
-      values.denominations[0].value = values.price as number;
-    }
-    const newValues = structuredClone(values);
-    newValues.denominations = newValues.denominations.map((d) => ({
-      ...d,
-      value: d.value * 100,
-    }));
-    await updateGiftCard(newValues).unwrap();
-  }, "Gift card updated");
+  const updateHandler = useErrorHandler(
+    async (values: GiftCardValues) => {
+      if (!(await validateImage(dispatch, medusa, values))) return;
+      if (values.isPass) {
+        values.denominations[0].value = values.price as number;
+      }
+      const newValues = structuredClone(values);
+      newValues.denominations = newValues.denominations.map((d) => ({
+        ...d,
+        value: d.value * 100,
+      }));
+      await updateGiftCard(newValues).unwrap();
+    },
+    { successMessage: "Gift card updated" },
+  );
 
   if (!product) return <div>Loading...</div>;
   return (
