@@ -87,6 +87,8 @@ export default function Page() {
             addPromoCode({ discountCode: promoCode.trim(), cartId: cart.id }),
           ),
         );
+      } else {
+        throw Error("Please enter a promo code.");
       }
       setApplyPromoCodeLoadingIndicator(false);
     },
