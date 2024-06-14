@@ -2,11 +2,11 @@ import { ToastContainer } from "react-toastify";
 import {
   useGetProductCategoryQuery,
   useUpdateProductCategoryMutation,
-} from "../store/apiSlice";
-import { FormModes } from "../models/models";
+} from "@store/apiSlice";
+import { FormModes } from "@models/models";
 import * as React from "react";
 import CategoryFormFields from "./category-form-fields";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type EditCategoryProps = {
   categoryId: string;
@@ -17,13 +17,16 @@ export default function EditCategory(props: EditCategoryProps) {
   const [updateProductCategory] = useUpdateProductCategoryMutation();
   const { data: category } = useGetProductCategoryQuery(props.categoryId);
 
-  const updateCategoryHandler = useToastErrorHandler(async (values: any) => {
-    await updateProductCategory({
-      ...values,
-      productCategoryId: props.categoryId,
-    }).unwrap();
-    props.onComplete();
-  }, "Category updated");
+  const updateCategoryHandler = useErrorHandler(
+    async (values: any) => {
+      await updateProductCategory({
+        ...values,
+        productCategoryId: props.categoryId,
+      }).unwrap();
+      props.onComplete();
+    },
+    { successMessage: "Category updated" },
+  );
 
   if (!category) return <div>Loading...</div>;
   return (
