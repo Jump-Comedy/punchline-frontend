@@ -1,30 +1,27 @@
 "use client";
-import { PageName } from "../../../../../../../../components/page-name";
-import TableActionHeader from "../../../../../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../../../../components/tables/table-column";
-import useDiscountEmailActions from "../../../../../../../../hooks/discount-email-actions";
+import { PageName } from "@components/page-name";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import useDiscountEmailActions from "@hooks/discount-email-actions";
 import * as React from "react";
 import { useState } from "react";
-import {
-  DiscountEmailAction,
-  FormModes,
-} from "../../../../../../../../models/models";
+import { DiscountEmailAction, FormModes } from "@models/models";
 import DiscountEmailActionFormFields, {
   DiscountEmailActionValues,
-} from "../../../../../../../../components/discount-email-action-form-fields";
-import EmptyListState from "../../../../../../../../components/empty-list-state";
+} from "@components/discount-email-action-form-fields";
+import EmptyListState from "@components/empty-list-state";
 import {
   useCreateDiscountCodeEmailActionMutation,
   useDeleteDiscountCodeEmailActionMutation,
   useSaveDiscountCodeEmailActionMutation,
-} from "../../../../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
-import { formatDate } from "../../../../../../../../utils/date";
-import { EventTabs } from "../../../../../../../../components/event-tabs";
+import { formatDate } from "@utils/date";
+import { EventTabs } from "@components/event-tabs";
 import Link from "next/link";
-import useProduct from "../../../../../../../../hooks/product";
-import { useToastErrorHandler } from "../../../../../../../../hooks/toast-error-handler";
+import useProduct from "@hooks/product";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const product = useProduct(params.productId);
@@ -38,27 +35,30 @@ export default function Page({ params }: any) {
   const [save] = useSaveDiscountCodeEmailActionMutation();
   const [doDelete] = useDeleteDiscountCodeEmailActionMutation();
 
-  const deleteHandler = useToastErrorHandler(async (id: string) => {
-    await doDelete(id).unwrap();
-    refetch();
-  }, "Successfully deleted");
+  const deleteHandler = useErrorHandler(
+    async (id: string) => {
+      await doDelete(id).unwrap();
+      refetch();
+    },
+    { successMessage: "Successfully deleted" },
+  );
 
-  const updateHandler = useToastErrorHandler(
+  const updateHandler = useErrorHandler(
     async (values: DiscountEmailActionValues) => {
       await save(values).unwrap();
       refetch();
       setDiscountEmailAction(undefined);
     },
-    "Successfully updated",
+    { successMessage: "Successfully updated" },
   );
 
-  const addHandler = useToastErrorHandler(
+  const addHandler = useErrorHandler(
     async (values: DiscountEmailActionValues) => {
       await add(values).unwrap();
       refetch();
       setShowAddModal(false);
     },
-    "Successfully created",
+    { successMessage: "Successfully created" },
   );
 
   if (!discountEmailActions || !product) return <div>Loading...</div>;
