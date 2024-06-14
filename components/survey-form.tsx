@@ -1,9 +1,9 @@
 "use client";
-import { Survey } from "../models/models";
+import { Survey } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
-import { useSubmitSurveyMutation } from "../store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import { useSubmitSurveyMutation } from "@store/apiSlice";
 import { useState } from "react";
 import { Message } from "./message";
 import useLocationInfo from "../hooks/location-info";
@@ -13,7 +13,7 @@ export default function SurveyForm({ survey }: { survey: Survey }) {
   const [submitSurvey] = useSubmitSurveyMutation();
   const [submitted, setSubmitted] = useState(false);
   const locationInfo = useLocationInfo();
-  const submit = useToastErrorHandler(async (values) => {
+  const submit = useErrorHandler(async (values) => {
     await submitSurvey({
       ...values,
       locationInfo,
