@@ -4,9 +4,9 @@ import { useState } from "react";
 import {
   useAddFavoriteMutation,
   useDeleteFavoriteMutation,
-} from "../store/apiSlice";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
-import { Favorite } from "../models/models";
+} from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import { Favorite } from "@models/models";
 import { ToastContainer } from "react-toastify";
 
 type FavoriteProps = {
@@ -25,7 +25,7 @@ export default function Favorite({
   const [deleteFavorite] = useDeleteFavoriteMutation();
   const [internalActive, setInternalActive] = useState(active);
 
-  const toggle = useToastErrorHandler(async () => {
+  const toggle = useErrorHandler(async () => {
     if (internalActive) {
       await deleteFavorite(internalActive.id).unwrap();
       setInternalActive(undefined);
