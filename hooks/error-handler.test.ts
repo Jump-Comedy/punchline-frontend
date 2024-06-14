@@ -1,6 +1,6 @@
 import Sinon, { SinonStatic } from "sinon";
 import { useErrorHandler } from "@hooks/error-handler";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 
 const sinon: SinonStatic = require("sinon");
 const chai = require("chai");
@@ -39,7 +39,7 @@ describe("errorHandler", () => {
     toastWarningFake = sinon.fake();
     toastSuccessFake = sinon.fake();
     dispatchFake = sinon.fake();
-    sinon.replace(toast, "warning", toastWarningFake);
+    sinon.replace(toast, "error", toastWarningFake);
     sinon.replace(toast, "success", toastSuccessFake);
   });
   afterEach(() => {

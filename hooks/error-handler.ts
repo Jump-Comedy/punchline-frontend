@@ -1,9 +1,9 @@
 import { useAppDispatch } from "@store/store";
 import { addError, addSuccess, clearMessages } from "@store/messages-slice";
-import { toast } from "react-toastify";
-import { toastOptions } from "@utils/toast-options";
 import { setIsLoading } from "@store/site-slice";
 import _ from "lodash";
+import toast from "react-hot-toast";
+import React from "react";
 
 type Func<T extends any[], R> = (...args: T) => Promise<R | undefined>;
 
@@ -35,7 +35,13 @@ export function useErrorHandler<T extends any[], R>(
         if (options?.successDisplay === "alert") {
           dispatch(addSuccess(options.successMessage));
         } else {
-          toast.success(options.successMessage, toastOptions);
+          if (React.isValidElement(options.successMessage)) {
+            toast.custom(options.successMessage);
+          } else if (_.isString(options.successMessage)) {
+            toast.success(options.successMessage);
+          } else {
+            console.log("Could not toast ", options.successMessage);
+          }
         }
       }
     } catch (error) {
@@ -46,7 +52,7 @@ export function useErrorHandler<T extends any[], R>(
       if (options?.errorDisplay === "alert") {
         dispatch(addError(errorMessage));
       } else {
-        toast.warning(errorMessage, toastOptions);
+        toast.error(errorMessage);
       }
     }
     if (options?.showLoader) {

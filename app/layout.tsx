@@ -12,6 +12,7 @@ import { clearMessages } from "@store/messages-slice";
 import Script from "next/script";
 import Spinner from "@components/spinner";
 import { PHProvider } from "./providers";
+import { Toaster } from "react-hot-toast";
 
 export default function RootLayout({
   children,
@@ -47,6 +48,7 @@ export default function RootLayout({
           <PHProvider>
             <Providers>
               <AppWrapper>
+                <Toaster />
                 <Spinner />
                 {children}
               </AppWrapper>
