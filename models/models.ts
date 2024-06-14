@@ -461,6 +461,8 @@ export type Contest = {
   not_subscribed_lost_text: string;
   win_probability: number;
   thumbnail: string;
+  marketing_opt_in_prompt: string;
+  terms: string;
 };
 
 export type ContestEntry = {

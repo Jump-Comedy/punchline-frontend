@@ -920,6 +920,8 @@ export type UpdateContestRequest = {
   subscribed_lost_text: string;
   not_subscribed_lost_text: string;
   thumbnail?: string;
+  marketing_opt_in_prompt?: string;
+  terms?: string;
 };
 
 export type CreateContestEntryRequest = {

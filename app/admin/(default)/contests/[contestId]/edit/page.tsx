@@ -50,6 +50,8 @@ export default function Page({ params }: any) {
               not_subscribed_lost_text: contest.not_subscribed_lost_text,
               subscribed_lost_text: contest.subscribed_lost_text,
               thumbnail: contest.thumbnail,
+              terms: contest.terms,
+              marketing_opt_in_prompt: contest.marketing_opt_in_prompt,
             }}
             onSubmit={handleUpdateContest}
           >
@@ -76,6 +78,17 @@ export default function Page({ params }: any) {
                   optionValueField={"id"}
                   optionDisplayField={"name"}
                 />
+                <TextInput
+                  label={
+                    "Marketing Opt-In Text (appears next to opt-in checkbox)"
+                  }
+                  name={"marketing_opt_in_prompt"}
+                />
+                <TextInput
+                  textarea={true}
+                  label={"Terms & Conditions"}
+                  name={"terms"}
+                />
                 <div className={"divider text-lg"}>Customer Messages</div>
                 <p>
                   The below messages are seen by the customer on the screen
@@ -94,11 +107,10 @@ export default function Page({ params }: any) {
                   name={"subscribed_lost_text"}
                 />
                 <TextInput
-                  textarea={true}
                   label={
                     "Message for people who did not subscribe and lost the contest."
                   }
-                  name={"not_subscribed_lost_text"}
+                  name={"marketing_blurb"}
                 />
                 <div className={"flex flex-row gap-4"}>
                   <button type="submit" className={"btn btn-primary"}>
