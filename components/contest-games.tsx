@@ -8,6 +8,8 @@ import { useCompleteContestEntryMutation } from "@store/adsSlice";
 import dayjs from "dayjs";
 import { Message } from "@components/message";
 
+import Image from "next/image";
+
 function getSectionCount(probability: number) {
   if (probability <= 0 || probability > 1) {
     throw new Error(
@@ -44,6 +46,14 @@ export default function ContestGames({
           {contestEntry.prize && (
             <div className={"text-lg mt-4"}>
               <div className={"flex flex-col gap-4"}>
+                {contestEntry.prize.thumbnail && (
+                  <Image
+                    alt={contestEntry.prize.name}
+                    width={400}
+                    height={400}
+                    src={contestEntry.prize.thumbnail}
+                  />
+                )}
                 <div className={"badge badge-primary"}>
                   Date Won: {dayjs().format("YYYY-MM-DD HH:mm:ss A")}
                 </div>

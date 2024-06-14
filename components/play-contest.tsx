@@ -14,6 +14,7 @@ import {
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import ContestGames from "@components/contest-games";
+import Image from "next/image";
 
 export default function PlayContest({ contest }: { contest: Contest }) {
   const [showTos, setShowTos] = useState(false);
@@ -31,6 +32,14 @@ export default function PlayContest({ contest }: { contest: Contest }) {
   return (
     <div>
       <PageName title={contest.name} />
+      {contest.thumbnail && (
+        <Image
+          alt={contest.thumbnail}
+          width={400}
+          height={400}
+          src={contest.thumbnail}
+        />
+      )}
       {!contestEntry && <p className={"mb-6"}>{contest.description}</p>}
       <ToastContainer />
       {!contestEntry && (
