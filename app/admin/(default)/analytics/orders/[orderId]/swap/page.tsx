@@ -22,6 +22,7 @@ import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-ticke
 import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { ReserveSeatValues } from "@components/seat-selector";
 import { VariantSeating } from "@utils/seating";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type SwapValues = {
   variantId: string;
@@ -70,16 +71,17 @@ export default function Page({ params }: any) {
     setLineItem(order.items[0]);
   }, [order]);
 
-  const createSwap = useToastErrorHandler(
+  const createSwap = useErrorHandler(
     async (values: SwapValues) => {
       if (!order) return;
       setSwappingLoader(true);
       await swapTickets({ ...values, seatSelections }).unwrap();
       setSwappingLoader(false);
     },
-    "Successfully swapped tickets. Customer has been emailed.",
-    () => {
-      setSwappingLoader(false);
+    {
+      successMessage:
+        "Successfully swapped tickets. Customer has been emailed.",
+      onErrorHandler: () => setSwappingLoader(false),
     },
   );
 
