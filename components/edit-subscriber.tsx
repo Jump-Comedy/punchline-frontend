@@ -5,7 +5,7 @@ import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import CountryField from "./forms/countries-field";
 import ProvincesField from "./forms/provinces-field";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { ToastContainer } from "react-toastify";
 import { Subscriber } from "@models/models";
 import ParticipantsField from "./forms/participants-field";
@@ -57,14 +57,17 @@ export default function EditSubscriber({
   }, [render]);
 
   const save = useCallback(
-    useToastErrorHandler(async (values: SubscriberValues) => {
-      await saveSubscriber(values).unwrap();
-      setEditing(false);
-      if (onUpdate) {
-        onUpdate();
-      }
-      setRender((r) => r + 1);
-    }, "Subscriber saved"),
+    useErrorHandler(
+      async (values: SubscriberValues) => {
+        await saveSubscriber(values).unwrap();
+        setEditing(false);
+        if (onUpdate) {
+          onUpdate();
+        }
+        setRender((r) => r + 1);
+      },
+      { successMessage: "Subscriber saved" },
+    ),
     [],
   );
 
