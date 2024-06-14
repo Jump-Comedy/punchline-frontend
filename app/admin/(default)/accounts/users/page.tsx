@@ -1,23 +1,23 @@
 "use client";
-import useAccountPrivileges from "../../../../../hooks/account-privileges";
-import TableActionHeader from "../../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../components/tables/table-column";
+import useAccountPrivileges from "@hooks/account-privileges";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
 import { useState } from "react";
-import { AccountPrivilege, FormModes } from "../../../../../models/models";
+import { AccountPrivilege, FormModes } from "@models/models";
 import AccountPrivilegeFormFields, {
   AccountPrivilegeValues,
-} from "../../../../../components/account-privilege-form-fields";
-import { selectAccount } from "../../../../../store/account-slice";
+} from "@components/account-privilege-form-fields";
+import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
 import {
   useAddAccountPrivilegeMutation,
   useDeleteAccountPrivilegeMutation,
   useUpdateAccountPrivilegeMutation,
-} from "../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
-import { formatDate } from "../../../../../utils/date";
+import { formatDate } from "@utils/date";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const { accountPrivileges, refetch } = useAccountPrivileges();
@@ -28,30 +28,30 @@ export default function Page() {
   const [updateAccountPrivilege] = useUpdateAccountPrivilegeMutation();
   const [deleteAccountPrivilege] = useDeleteAccountPrivilegeMutation();
 
-  const addHandler = useToastErrorHandler(
+  const addHandler = useErrorHandler(
     async (values: AccountPrivilegeValues) => {
       await addAccountPrivilege(values).unwrap();
       setShowAddModal(false);
       refetch();
     },
-    "Access added",
+    { successMessage: "Access added" },
   );
 
-  const updateHandler = useToastErrorHandler(
+  const updateHandler = useErrorHandler(
     async (values: AccountPrivilegeValues) => {
       await updateAccountPrivilege(values).unwrap();
       setAccountPrivilege(undefined);
       refetch();
     },
-    "Access updated",
+    { successMessage: "Access updated" },
   );
 
-  const deleteHandler = useToastErrorHandler(
+  const deleteHandler = useErrorHandler(
     async (accountPrivilegeId: string) => {
       await deleteAccountPrivilege(accountPrivilegeId).unwrap();
       refetch();
     },
-    "Access deleted",
+    { successMessage: "Access deleted" },
   );
 
   if (!accountPrivileges || !account) return <div>Loading...</div>;
