@@ -16,10 +16,10 @@ import { EventTabs } from "@components/event-tabs";
 import { PageNameNew } from "@components/page-name-new";
 import useProduct from "@hooks/product";
 import { FaCheckCircle } from "react-icons/fa";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type SendEmailValues = {
   productId: string;
@@ -38,7 +38,7 @@ export default function Page({ params }: any) {
   const [emailCount, setEmailCount] = useState();
   const [emailSent, setEmailSent] = useState(false);
 
-  const sendEmail = useToastErrorHandler(async (values: SendEmailValues) => {
+  const sendEmail = useErrorHandler(async (values: SendEmailValues) => {
     if (variantId) {
       await sendEmailByProductVariant({ ...values, variantId }).unwrap();
     } else {
