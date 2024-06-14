@@ -1,9 +1,9 @@
 import { Form, Formik } from "formik";
 import SingleImageUploadAndDisplay from "./single-image-upload-and-display";
 import React, { useCallback } from "react";
-import { Participant } from "../../models/models";
-import { useUpdateParticipantProfilePictureMutation } from "../../store/apiSlice";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
+import { Participant } from "@models/models";
+import { useUpdateParticipantProfilePictureMutation } from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type UpdateParticipantProfilePictureProps = {
   participant: Participant;
@@ -17,12 +17,15 @@ export default function UpdateParticipantProfilePicture({
     useUpdateParticipantProfilePictureMutation();
 
   const updateProfilePictureHandler = useCallback(
-    useToastErrorHandler(async (values: { thumbnail: string }) => {
-      await updateParticipantProfilePicture({
-        participantId: participant.id,
-        thumbnail: values.thumbnail,
-      }).unwrap();
-    }, "Profile picture updated"),
+    useErrorHandler(
+      async (values: { thumbnail: string }) => {
+        await updateParticipantProfilePicture({
+          participantId: participant.id,
+          thumbnail: values.thumbnail,
+        }).unwrap();
+      },
+      { successMessage: "Profile picture updated" },
+    ),
     [participant],
   );
 
