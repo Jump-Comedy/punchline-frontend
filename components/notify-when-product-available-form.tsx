@@ -4,9 +4,9 @@ import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import useLocationInfo from "../hooks/location-info";
 import { useState } from "react";
-import { LocationResult } from "../models/models";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
-import { useCreateProductAvailableNotificationMutation } from "../store/apiSlice";
+import { LocationResult } from "@models/models";
+import { useErrorHandler } from "@hooks/error-handler";
+import { useCreateProductAvailableNotificationMutation } from "@store/apiSlice";
 
 export type NotifyWhenProductAvailableValues = {
   name: string;
@@ -25,7 +25,7 @@ export default function NotifyWhenProductAvailableForm({
   const [createProductAvailableNotification] =
     useCreateProductAvailableNotificationMutation();
 
-  const onSubmit = useToastErrorHandler(
+  const onSubmit = useErrorHandler(
     async (values: NotifyWhenProductAvailableValues) => {
       values.locationInfo = locationInfo;
       await createProductAvailableNotification(values).unwrap();
