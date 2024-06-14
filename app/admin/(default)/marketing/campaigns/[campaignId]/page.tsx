@@ -13,7 +13,7 @@ import { FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
@@ -24,7 +24,7 @@ export default function Page({ params }: any) {
 
   const router = useRouter();
 
-  const saveChanges = useToastErrorHandler(
+  const saveChanges = useErrorHandler(
     async (values: CampaignValues, nextAction: string) => {
       values.accountId = account?.id;
       const campaignResult = await updateCampaign(values).unwrap();
