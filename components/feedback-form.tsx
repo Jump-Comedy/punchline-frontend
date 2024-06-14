@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import { useCreateFeedbackMutation } from "../store/apiSlice";
+import { useCreateFeedbackMutation } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type FeedbackFormValues = {
   text: string;
@@ -12,12 +12,12 @@ export default function FeedbackForm() {
   const [showModal, setShowModal] = useState(false);
   const [createFeedback] = useCreateFeedbackMutation();
 
-  const sendFeedback = useToastErrorHandler(
+  const sendFeedback = useErrorHandler(
     async (values: FeedbackFormValues) => {
       await createFeedback(values).unwrap();
       setShowModal(false);
     },
-    "Feedback sent - thank you!",
+    { successMessage: "Feedback sent - thank you!" },
   );
   return (
     <>
