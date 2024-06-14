@@ -1,14 +1,17 @@
 "use client";
 import { PageName } from "@components/page-name";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { useResendVerificationEmailMutation } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
 
 export default function Page({ params }: any) {
   const [resendVerificationEmail] = useResendVerificationEmailMutation();
-  const resendHandler = useToastErrorHandler(async () => {
-    await resendVerificationEmail(decodeURIComponent(params.sub)).unwrap();
-  }, "Email resent");
+  const resendHandler = useErrorHandler(
+    async () => {
+      await resendVerificationEmail(decodeURIComponent(params.sub)).unwrap();
+    },
+    { successMessage: "Email resent" },
+  );
   return (
     <div>
       <PageName title={"Verify your email"} />
