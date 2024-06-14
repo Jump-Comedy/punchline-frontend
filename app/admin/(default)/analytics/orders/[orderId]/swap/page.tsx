@@ -12,7 +12,6 @@ import { LineItem, ProductVariant } from "@medusajs/medusa";
 import { PageNameNew } from "@components/page-name-new";
 import useProductsToManage from "@hooks/products-to-manage";
 import { EventListFilterTypes } from "@models/models";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { ToastContainer } from "react-toastify";
 import { FaCircleNotch } from "react-icons/fa";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
