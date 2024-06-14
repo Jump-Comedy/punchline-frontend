@@ -8,7 +8,7 @@ import {
 } from "@store/adsSlice";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { SelectInput } from "@components/forms/select-input";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { ToastContainer } from "react-toastify";
@@ -50,16 +50,22 @@ export default function AdsImageUploader({
     });
   }, [metaPageId]);
 
-  const createPageBackedAccountHandler = useToastErrorHandler(async () => {
-    if (!metaPageId) return;
-    await createInstagramActorIdsByPageId({
-      ad_platform_account_id: adPlatformAccountId,
-      meta_page_id: metaPageId,
-    }).unwrap();
-    setPageHasInstagram(true);
-  }, "Page-backed Instagram account created successfully. You can now run Instagram ads.");
+  const createPageBackedAccountHandler = useErrorHandler(
+    async () => {
+      if (!metaPageId) return;
+      await createInstagramActorIdsByPageId({
+        ad_platform_account_id: adPlatformAccountId,
+        meta_page_id: metaPageId,
+      }).unwrap();
+      setPageHasInstagram(true);
+    },
+    {
+      successMessage:
+        "Page-backed Instagram account created successfully. You can now run Instagram ads.",
+    },
+  );
 
-  const createAdCreative = useToastErrorHandler(
+  const createAdCreative = useErrorHandler(
     async (values: {
       link: string;
       message: string;
@@ -78,7 +84,7 @@ export default function AdsImageUploader({
       onCreate(result);
       onClose();
     },
-    "Ad Creative successfully created.",
+    { successMessage: "Ad Creative successfully created." },
   );
   if (!metaPages || !callToActionTypes) return <div>Loading...</div>;
   return (
