@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { Form, Formik } from "formik";
 import Editable from "@components/editable";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export function EditableField({
   initialValues,
@@ -22,16 +22,19 @@ export function EditableField({
 }) {
   const [editing, setEditing] = useState(false);
 
-  const save = useToastErrorHandler(async (values: any) => {
-    let newValues;
-    if (valueType === "integer") {
-      newValues = { ...values, value: Number(values.value) };
-    } else {
-      newValues = { ...values };
-    }
-    await onSave(newValues);
-    setEditing(false);
-  }, saveMessage);
+  const save = useErrorHandler(
+    async (values: any) => {
+      let newValues;
+      if (valueType === "integer") {
+        newValues = { ...values, value: Number(values.value) };
+      } else {
+        newValues = { ...values };
+      }
+      await onSave(newValues);
+      setEditing(false);
+    },
+    { successMessage: saveMessage },
+  );
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={save}>
