@@ -1,30 +1,30 @@
 "use client";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../components/tables/table-column";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
 import {
   useDeleteCampaignMutation,
   useLazyGetCampaignsQuery,
-} from "../../../../../store/apiSlice";
-import { formatDate, MONTH_DAY_TIME_FORMAT } from "../../../../../utils/date";
-import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
-import EmptyListState from "../../../../../components/empty-list-state";
-import TableLink from "../../../../../components/tables/table-link";
+} from "@store/apiSlice";
+import { formatDate, MONTH_DAY_TIME_FORMAT } from "@utils/date";
+import { MarketingTabs } from "@components/mailing-list-tabs";
+import EmptyListState from "@components/empty-list-state";
+import TableLink from "@components/tables/table-link";
 import Link from "next/link";
 import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
-import { Campaign, CampaignStatus } from "../../../../../models/models";
+import { Campaign, CampaignStatus } from "@models/models";
 import ReactPaginate from "react-paginate";
 import {
   defaultPaginationInput,
   PaginationInput,
   usePagination,
-} from "../../../../../hooks/pagination";
+} from "@hooks/pagination";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../store/account-slice";
-import { PageNameNew } from "../../../../../components/page-name-new";
+import { selectAccount } from "@store/account-slice";
+import { PageNameNew } from "@components/page-name-new";
 import Image from "next/image";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
-import ConfirmPromptButton from "../../../../../components/confirm-prompt-button";
+import { useErrorHandler } from "@hooks/error-handler";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 const defaultThumbnail =
   "https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -128,10 +128,13 @@ export default function Page() {
     [getCampaigns, account, status, render],
   );
 
-  const deleteCampaignHandler = useToastErrorHandler(async (id: string) => {
-    await deleteCampaign(id).unwrap();
-    setRender((r) => r + 1);
-  }, "Successfully deleted");
+  const deleteCampaignHandler = useErrorHandler(
+    async (id: string) => {
+      await deleteCampaign(id).unwrap();
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Successfully deleted" },
+  );
 
   useEffect(() => {
     if (!account) return;

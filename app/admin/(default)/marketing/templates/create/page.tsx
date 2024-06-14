@@ -1,25 +1,25 @@
 "use client";
 import TemplateFormFields, {
   TemplateValues,
-} from "../../../../../../components/template-form-fields";
+} from "@components/template-form-fields";
 import { ToastContainer } from "react-toastify";
-import { FormModes } from "../../../../../../models/models";
-import { PageName } from "../../../../../../components/page-name";
+import { FormModes } from "@models/models";
+import { PageName } from "@components/page-name";
 import * as React from "react";
-import { CampaignTemplatePreamble } from "../../../../../../components/campaign-template-preamble";
-import { MarketingTabs } from "../../../../../../components/mailing-list-tabs";
-import { useCreateTemplateMutation } from "../../../../../../store/apiSlice";
-import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
+import { CampaignTemplatePreamble } from "@components/campaign-template-preamble";
+import { MarketingTabs } from "@components/mailing-list-tabs";
+import { useCreateTemplateMutation } from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const [createGigSheet] = useCreateTemplateMutation();
 
-  const addTemplateHandler = useToastErrorHandler(
+  const addTemplateHandler = useErrorHandler(
     async (values: TemplateValues) => {
       await createGigSheet({ ...values, type: "campaign-template" }).unwrap();
       window.location.replace("/admin/marketing/templates/");
     },
-    "Successfully created template",
+    { successMessage: "Successfully created template" },
   );
 
   return (
