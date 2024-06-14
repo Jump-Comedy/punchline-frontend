@@ -1,11 +1,11 @@
 import { Form, Formik } from "formik";
-import { makeSlugUrl } from "../../utils/slug";
+import { makeSlugUrl } from "@utils/slug";
 import React, { useState } from "react";
-import { Participant } from "../../models/models";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
+import { Participant } from "@models/models";
 import { TextInput } from "../forms/text-input";
-import { useUpdateParticipantSlugMutation } from "../../store/apiSlice";
+import { useUpdateParticipantSlugMutation } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type UpdateProfileUrlProps = {
   participant: Participant;
@@ -17,16 +17,19 @@ export default function UpdateParticipantSlug({
 }: UpdateProfileUrlProps) {
   const [editing, setEditing] = useState(false);
   const [updateParticipantSlug] = useUpdateParticipantSlugMutation();
-  const onSave = useToastErrorHandler(async (values) => {
-    await updateParticipantSlug({
-      slug: values.slug,
-      participantId: participant.id,
-    }).unwrap();
-    setEditing(false);
-    if (onSuccess) {
-      onSuccess();
-    }
-  }, "URL updated");
+  const onSave = useErrorHandler(
+    async (values) => {
+      await updateParticipantSlug({
+        slug: values.slug,
+        participantId: participant.id,
+      }).unwrap();
+      setEditing(false);
+      if (onSuccess) {
+        onSuccess();
+      }
+    },
+    { successMessage: "URL updated" },
+  );
 
   return (
     <>
@@ -40,7 +43,7 @@ export default function UpdateParticipantSlug({
             {!editing && (
               <div className={"flex join items-center"}>
                 <div className={"join-item bg-gray-200 p-3"}>
-                  {makeSlugUrl(participant.slug)}
+                  {makeSlugUrl(`x/${participant.slug}`)}
                 </div>
                 <button
                   type={"button"}
