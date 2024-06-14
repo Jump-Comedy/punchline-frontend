@@ -3,23 +3,21 @@ import {
   useDeleteNotificationSubscriptionMutation,
   useGetProductQuery,
   useGetProductSaleNotificationSubscriptionsQuery,
-} from "../../../../../../store/apiSlice";
-import { PageName } from "../../../../../../components/page-name";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import Link from "next/link";
+} from "@store/apiSlice";
+import { EventTabs } from "@components/event-tabs";
 import * as React from "react";
 import { useState } from "react";
-import TableWrapper from "../../../../../../components/tables/table-wrapper";
-import EmptyListState from "../../../../../../components/empty-list-state";
-import TableColumn from "../../../../../../components/tables/table-column";
-import { formatDate } from "../../../../../../utils/date";
-import AddProductNotification from "../../../../../../components/add-product-notification";
-import TableActionHeader from "../../../../../../components/tables/table-action-header";
-import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
-import { PageNameNew } from "../../../../../../components/page-name-new";
+import TableWrapper from "@components/tables/table-wrapper";
+import EmptyListState from "@components/empty-list-state";
+import TableColumn from "@components/tables/table-column";
+import { formatDate } from "@utils/date";
+import AddProductNotification from "@components/add-product-notification";
+import TableActionHeader from "@components/tables/table-action-header";
+import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const { data: items, refetch } =
@@ -29,12 +27,12 @@ export default function Page({ params }: any) {
   const [showAddModal, setShowAddModal] = useState(false);
   const { data: product } = useGetProductQuery(params.productId);
 
-  const deleteNotificationSubscriptionHandler = useToastErrorHandler(
+  const deleteNotificationSubscriptionHandler = useErrorHandler(
     async (id: string) => {
       await deleteNotificationSubscription(id).unwrap();
       refetch();
     },
-    "Successfully deleted",
+    { successMessage: "Successfully deleted" },
   );
   if (!items || !product) return <div>Loading...</div>;
   return (
