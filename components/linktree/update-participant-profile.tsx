@@ -1,9 +1,9 @@
-import { Participant } from "../../models/models";
-import { useUpdateParticipantProfileMutation } from "../../store/apiSlice";
+import { Participant } from "@models/models";
+import { useUpdateParticipantProfileMutation } from "@store/apiSlice";
 import React, { useCallback, useState } from "react";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { Form, Formik } from "formik";
-import { TextInput } from "../forms/text-input";
+import { TextInput } from "@components/forms/text-input";
 
 type UpdateParticipantNameProps = {
   participant: Participant;
@@ -16,16 +16,19 @@ export default function UpdateParticipantProfile({
   const [updateParticipantProfile] = useUpdateParticipantProfileMutation();
   const [editing, setEditing] = useState(false);
   const updateProfileNameHandler = useCallback(
-    useToastErrorHandler(async (values: { name: string; profile: string }) => {
-      await updateParticipantProfile({
-        participantId: participant.id,
-        ...values,
-      }).unwrap();
-      setEditing(false);
-      if (onSuccess) {
-        onSuccess();
-      }
-    }, "Profile updated"),
+    useErrorHandler(
+      async (values: { name: string; profile: string }) => {
+        await updateParticipantProfile({
+          participantId: participant.id,
+          ...values,
+        }).unwrap();
+        setEditing(false);
+        if (onSuccess) {
+          onSuccess();
+        }
+      },
+      { successMessage: "Profile updated" },
+    ),
     [participant],
   );
 
