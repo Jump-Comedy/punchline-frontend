@@ -11,7 +11,6 @@ import {
   useLazyGetMetaAdsInAdSetsQuery,
   useUpdateMetaAdMutation,
 } from "@store/adsSlice";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { PageNameNew } from "@components/page-name-new";
 import Link from "next/link";
 import MetaAdSetTabs from "@components/ad-campaigns/meta-ad-set-tabs";
@@ -20,6 +19,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
 import useMetaCampaign from "@hooks/meta-campaign";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const [getAds] = useLazyGetMetaAdsInAdSetsQuery();
@@ -37,7 +37,7 @@ export default function Page({ params }: any) {
   const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
   const [updateAd] = useUpdateMetaAdMutation();
 
-  const toggleStatus = useToastErrorHandler(
+  const toggleStatus = useErrorHandler(
     async (metaAdId: string, status: string) => {
       if (!adPlatformCampaign) return;
       await updateAd({
@@ -48,7 +48,7 @@ export default function Page({ params }: any) {
       }).unwrap();
       setRenderAds((r) => r + 1);
     },
-    "Status updated",
+    { successMessage: "Status updated" },
   );
 
   useEffect(() => {
@@ -59,14 +59,17 @@ export default function Page({ params }: any) {
     }).then((r) => setAds(r.data));
   }, [adPlatformCampaign, renderAds, getAds, params.metaAdSetId]);
 
-  const deleteAdHandler = useToastErrorHandler(async (adId: string) => {
-    if (!adPlatformCampaign) return;
-    await deleteMetaAd({
-      meta_ad_id: adId,
-      ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
-    }).unwrap();
-    setRenderAds((r) => r + 1);
-  }, "Deleted successfully");
+  const deleteAdHandler = useErrorHandler(
+    async (adId: string) => {
+      if (!adPlatformCampaign) return;
+      await deleteMetaAd({
+        meta_ad_id: adId,
+        ad_platform_account_id: adPlatformCampaign.ad_platform_account.id,
+      }).unwrap();
+      setRenderAds((r) => r + 1);
+    },
+    { successMessage: "Deleted successfully" },
+  );
 
   if (!ads || !adPlatformCampaign || !meta_campaign || !meta_ad_set)
     return <div>Loading...</div>;
