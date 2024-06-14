@@ -1,15 +1,15 @@
 "use client";
-import { useAddDiscountByProductIdMutation } from "../store/apiSlice";
+import { useAddDiscountByProductIdMutation } from "@store/apiSlice";
 import * as React from "react";
 import {
   DiscountFormFields,
   DiscountValues,
   multiplyDiscountAmountsBy100,
 } from "./discount-form-fields";
-import { FormModes } from "../models/models";
+import { FormModes } from "@models/models";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../store/account-slice";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { selectAccount } from "@store/account-slice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type AddDiscountProps = {
   productId?: string;
@@ -24,7 +24,7 @@ export function AddDiscount({
   const account = useSelector(selectAccount);
   const [addDiscountByProductId] = useAddDiscountByProductIdMutation();
 
-  const createDiscount = useToastErrorHandler(
+  const createDiscount = useErrorHandler(
     async (values: DiscountValues) => {
       if (
         values.applyToCollection &&
@@ -55,7 +55,7 @@ export function AddDiscount({
       onComplete();
       onClose();
     },
-    "Promo code added",
+    { successMessage: "Promo code added" },
   );
   if (!account) return <></>;
   return (

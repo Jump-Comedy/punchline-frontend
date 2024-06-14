@@ -9,10 +9,9 @@ import {
   DiscountValues,
   multiplyDiscountAmountsBy100,
 } from "./discount-form-fields";
-import { isDiscount } from "../guards/isDiscount";
-import { FormModes } from "../models/models";
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
+import { isDiscount } from "@guards/isDiscount";
+import { FormModes } from "@models/models";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type EditDiscountProps = {
   productId?: string;
@@ -63,8 +62,8 @@ export function EditDiscount({
     load();
   }, [getDiscount, discountId]);
 
-  const updateDiscountHandler = async (values: DiscountValues) => {
-    try {
+  const updateDiscountHandler = useErrorHandler(
+    async (values: DiscountValues) => {
       const newValues = multiplyDiscountAmountsBy100(values);
       if (!newValues.usage_limit) {
         newValues.usage_limit = null;
@@ -80,13 +79,11 @@ export function EditDiscount({
       newValues.usage_count_strategy = undefined;
       newValues.variant_ids = undefined;
       await updateDiscount({ body: newValues, discountId }).unwrap();
-      toast.success(`Promo code updated`, toastOptions);
       onComplete();
       onClose();
-    } catch (e: any) {
-      toast.warning(`Promo code could not be updated`, toastOptions);
-    }
-  };
+    },
+    { successMessage: "Promo code updated." },
+  );
   if (!initialValues) return <div>Loading...</div>;
   return (
     <DiscountFormFields
