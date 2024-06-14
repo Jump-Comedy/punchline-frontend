@@ -1,19 +1,19 @@
 "use client";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import { Message } from "../message";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
 import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Form, Formik } from "formik";
 import {
   useAddTriggerToAutomationMutation,
   useGetAutomationQuery,
-} from "../../store/apiSlice";
+} from "@store/apiSlice";
 import {
   extractAutomationValues,
   getAutomationPayload,
 } from "./send-promo-code-action-details";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type AutomationTriggerActionValues = {
   accountId: string;
@@ -31,7 +31,7 @@ export default function TradableBitsGamePlayedTriggerDetails({
   const router = useRouter();
   const { data: automation } = useGetAutomationQuery(automationId);
 
-  const save = useToastErrorHandler(
+  const save = useErrorHandler(
     async (values: AutomationTriggerActionValues) => {
       if (!account || !automation) return;
       const payload = getAutomationPayload(
