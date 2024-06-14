@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import {
   useAddTriggerToAutomationMutation,
   useGetAutomationQuery,
@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import { Form, Formik } from "formik";
 import * as React from "react";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { SelectInput } from "../forms/select-input";
 import {
   extractAutomationValues,
@@ -27,7 +27,7 @@ export default function ContestGamePlayedTriggerDetails({
   const { data: automation } = useGetAutomationQuery(automationId);
   const { contests } = useContests();
 
-  const save = useToastErrorHandler(async (values: any) => {
+  const save = useErrorHandler(async (values: any) => {
     if (!automation) return;
     await addTriggerToAutomation(
       getAutomationPayload(automation, automation.trigger, values),
