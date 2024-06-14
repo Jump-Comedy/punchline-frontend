@@ -5,7 +5,6 @@ import { FaAnglesRight } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 import { PageNameNew } from "@components/page-name-new";
 import useAdPlatformAccounts from "@hooks/ad-platform-accounts";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useSelector } from "react-redux";
 import ConnectAdPlatforms from "@components/connect-ad-platforms";
 import { useUpdateMetaAdAccountsMutation } from "@store/adsSlice";
@@ -16,6 +15,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import EmptyListState from "@components/empty-list-state";
 import AdsHelpMessage from "@components/ad-campaigns/ads-help-message";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type SelectCampaignPlatformValues = {
   ad_platform_account_id: number;
@@ -27,7 +27,7 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [updateMetaAdAccounts] = useUpdateMetaAdAccountsMutation();
 
-  const onSubmit = useToastErrorHandler(
+  const onSubmit = useErrorHandler(
     async (values: SelectCampaignPlatformValues) => {
       router.push(
         `/admin/ad-campaigns/create/meta/${values.ad_platform_account_id}/campaign-name`,
@@ -35,14 +35,17 @@ export default function Page() {
     },
   );
 
-  const onFacebookSuccess = useToastErrorHandler(async (authResponse: any) => {
-    if (!account) return;
-    await updateMetaAdAccounts({
-      code: authResponse.code,
-      account_id: account.id,
-    }).unwrap();
-    fetch();
-  }, "Accounts added successfully");
+  const onFacebookSuccess = useErrorHandler(
+    async (authResponse: any) => {
+      if (!account) return;
+      await updateMetaAdAccounts({
+        code: authResponse.code,
+        account_id: account.id,
+      }).unwrap();
+      fetch();
+    },
+    { successMessage: "Accounts added successfully" },
+  );
 
   if (!adPlatformAccounts) return <div>Loading...</div>;
   return (
