@@ -1,20 +1,23 @@
 "use client";
-import { useSendTestEmailMutation } from "../store/apiSlice";
+import { useSendTestEmailMutation } from "@store/apiSlice";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { useState } from "react";
-import { useAdminUser } from "../hooks/admin-user";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useAdminUser } from "@hooks/admin-user";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function SendTestEmail({ campaignId }: { campaignId: string }) {
   const [open, setOpen] = useState(false);
   const { email } = useAdminUser();
   const [sendTestEmail] = useSendTestEmailMutation();
 
-  const submit = useToastErrorHandler(async (values) => {
-    await sendTestEmail({ campaignId, email: values.email }).unwrap();
-    setOpen(false);
-  }, "Test email successfully sent");
+  const submit = useErrorHandler(
+    async (values) => {
+      await sendTestEmail({ campaignId, email: values.email }).unwrap();
+      setOpen(false);
+    },
+    { successMessage: "Test email successfully sent" },
+  );
 
   if (!email) return <div>Loading...</div>;
   return (
