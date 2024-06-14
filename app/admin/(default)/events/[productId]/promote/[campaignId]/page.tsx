@@ -13,8 +13,8 @@ import Link from "next/link";
 import { FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
 import PromoteEventsHeader from "@components/promote-event-header";
 import CampaignSteps from "@components/campaign-steps";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
@@ -24,7 +24,7 @@ export default function Page({ params }: any) {
   const router = useRouter();
   const account = useSelector(selectAccount);
 
-  const update = useToastErrorHandler(async (values: CampaignValues) => {
+  const update = useErrorHandler(async (values: CampaignValues) => {
     values.accountId = account?.id;
     const campaign = await updateCampaign(values).unwrap();
     await updateCampaignAmplify({
