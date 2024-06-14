@@ -12,7 +12,7 @@ import { ToastContainer } from "react-toastify";
 import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { getVariantDisplayTitle } from "./variant-info";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { ReserveSeatValues } from "./seat-selector";
 import SeatsSelectedStatus from "@components/seats-selected-status";
 
@@ -69,7 +69,7 @@ export default function SeatSelectorForCompTickets({
     variantSeating,
   ]);
 
-  const saveSeatSelection = useToastErrorHandler(async () => {
+  const saveSeatSelection = useErrorHandler(async () => {
     const params = {
       variantId: variant?.id as string,
       seatNumbersAndIds: seatsSelected,
