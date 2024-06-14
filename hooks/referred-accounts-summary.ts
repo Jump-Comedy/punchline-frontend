@@ -1,9 +1,9 @@
 import { useSelector } from "react-redux";
-import { selectAccount } from "../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import { useEffect, useState } from "react";
-import { ReferredAccountTotal } from "../models/models";
-import { useGetReferredAccountsSummaryMutation } from "../store/apiSlice";
-import { useToastErrorHandler } from "./toast-error-handler";
+import { ReferredAccountTotal } from "@models/models";
+import { useGetReferredAccountsSummaryMutation } from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export function useReferredAccountSummary() {
   const account = useSelector(selectAccount);
@@ -11,7 +11,7 @@ export function useReferredAccountSummary() {
     useState<ReferredAccountTotal[]>();
   const [getReferredAccountsSummary] = useGetReferredAccountsSummaryMutation();
 
-  const load = useToastErrorHandler(async (accountId: string) => {
+  const load = useErrorHandler(async (accountId: string) => {
     setReferredAccountTotals(
       await getReferredAccountsSummary(accountId).unwrap(),
     );
