@@ -22,7 +22,7 @@ import { SeatingChart } from "@models/models";
 import { SelectInput } from "@components/forms/select-input";
 import Image from "next/image";
 import { SeatNumberGenerator } from "@utils/seating-map/seat-number-generator";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { Seat } from "@utils/seating-map/seat";
 import { RadioInput } from "@components/forms/radio-input";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
@@ -71,7 +71,7 @@ export default function Page({ params }: any) {
     setEditSeatingBlockCallback({ fn: cb });
   };
 
-  const addSection = useToastErrorHandler(
+  const addSection = useErrorHandler(
     async (values: CreateSeatingBlockFromDimensionsInput) => {
       new SeatNumberGenerator(
         values.rowPattern,
@@ -86,14 +86,17 @@ export default function Page({ params }: any) {
     },
   );
 
-  const save = useToastErrorHandler(async () => {
-    const result = seatingChartContainer?.toJson();
-    await updateSeatingChart({
-      id: seatingChart?.id,
-      name: seatingChart?.name,
-      content: result,
-    }).unwrap();
-  }, "Seating chart updated");
+  const save = useErrorHandler(
+    async () => {
+      const result = seatingChartContainer?.toJson();
+      await updateSeatingChart({
+        id: seatingChart?.id,
+        name: seatingChart?.name,
+        content: result,
+      }).unwrap();
+    },
+    { successMessage: "Seating chart updated" },
+  );
 
   if (!seatingChartContainer || !seatingChart) return <div>Loading...</div>;
   return (
