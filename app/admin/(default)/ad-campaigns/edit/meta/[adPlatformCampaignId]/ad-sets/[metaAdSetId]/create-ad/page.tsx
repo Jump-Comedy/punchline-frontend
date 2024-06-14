@@ -3,7 +3,6 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import SmallThumbnail from "@components/small-thumbnail";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
 import React, { useEffect, useState } from "react";
 import {
   useCreateMetaAdMutation,
@@ -22,6 +21,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaCampaign from "@hooks/meta-campaign";
 import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
@@ -48,18 +48,21 @@ export default function Page({ params }: any) {
     );
   }, [adPlatformCampaign, render, getAdCreatives]);
 
-  const createAd = useToastErrorHandler(async (meta_ad_creative_id: number) => {
-    await createMetaAd({
-      ad_platform_campaign_id: params.adPlatformCampaignId,
-      meta_ad_set_id: params.metaAdSetId,
-      meta_ad_creative_id: meta_ad_creative_id,
-    }).unwrap();
-    router.push(
-      `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets/${params.metaAdSetId}/ads`,
-    );
-  }, "Ad Created Successfully");
+  const createAd = useErrorHandler(
+    async (meta_ad_creative_id: number) => {
+      await createMetaAd({
+        ad_platform_campaign_id: params.adPlatformCampaignId,
+        meta_ad_set_id: params.metaAdSetId,
+        meta_ad_creative_id: meta_ad_creative_id,
+      }).unwrap();
+      router.push(
+        `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets/${params.metaAdSetId}/ads`,
+      );
+    },
+    { successMessage: "Ad Created Successfully" },
+  );
 
-  const deleteAdCreativeHandler = useToastErrorHandler(
+  const deleteAdCreativeHandler = useErrorHandler(
     async (adCreativeId: string) => {
       if (!adPlatformCampaign) return;
       await deleteAdCreative({
@@ -68,7 +71,7 @@ export default function Page({ params }: any) {
       }).unwrap();
       setRender((r) => r + 1);
     },
-    "Deleted successfully",
+    { successMessage: "Deleted successfully" },
   );
 
   if (!adPlatformCampaign || !adCreatives || !meta_campaign || !meta_ad_set)
