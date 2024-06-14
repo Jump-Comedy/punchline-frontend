@@ -9,7 +9,7 @@ export default function SmallThumbnail({
 }: {
   title: string;
   url: string;
-  showPlaceholder: boolean;
+  showPlaceholder?: boolean;
 }) {
   return (
     <div>
