@@ -1,9 +1,9 @@
-import { useCreateProductSaleNotificationMutation } from "../store/apiSlice";
-import { FormModes } from "../models/models";
+import { useCreateProductSaleNotificationMutation } from "@store/apiSlice";
+import { FormModes } from "@models/models";
 import ProductNotificationFormFields, {
   ProductNotificationValues,
 } from "./product-notification-form-fields";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type AddProductNotificationProps = {
   onClose: () => void;
@@ -17,12 +17,12 @@ export default function AddProductNotification(
   const [createProductSaleNotification] =
     useCreateProductSaleNotificationMutation();
 
-  const createHandler = useToastErrorHandler(
+  const createHandler = useErrorHandler(
     async (values: ProductNotificationValues) => {
       await createProductSaleNotification(values).unwrap();
       props.onComplete();
     },
-    "Event notification created",
+    { successMessage: "Event notification created" },
   );
 
   return (
