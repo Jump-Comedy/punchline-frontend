@@ -15,7 +15,7 @@ import Link from "next/link";
 import LinkButton from "@components/forms/link-button";
 import { ToastContainer } from "react-toastify";
 import downloadFile from "@utils/download-file";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const { customer } = useStoreUser();
@@ -31,10 +31,13 @@ export default function Page() {
   };
   const downloadLinkRef = useRef<any>(null);
 
-  const downloadTickets = useToastErrorHandler(async (orderId: string) => {
-    const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
-    await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
-  }, "Tickets Downloaded");
+  const downloadTickets = useErrorHandler(
+    async (orderId: string) => {
+      const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
+      await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
+    },
+    { successMessage: "Tickets Downloaded" },
+  );
 
   const { pageCount, initialize, handlePageChange } = usePagination({
     loadItems,
