@@ -1,19 +1,19 @@
 "use client";
-import { PageName } from "../../../../../components/page-name";
-import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
+import { PageName } from "@components/page-name";
+import { MarketingTabs } from "@components/mailing-list-tabs";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { TextInput } from "../../../../../components/forms/text-input";
+import { TextInput } from "@components/forms/text-input";
 import { Form, Formik } from "formik";
-import { useUpdateBrandSettingsMutation } from "../../../../../store/apiSlice";
-import { uploadImage } from "../../../../../utils/validate-image";
-import { useMedusa } from "../../../../../hooks/medusa";
+import { useUpdateBrandSettingsMutation } from "@store/apiSlice";
+import { uploadImage } from "@utils/validate-image";
+import { useMedusa } from "@hooks/medusa";
 import { useSelector } from "react-redux";
-import { selectAccount, setAccount } from "../../../../../store/account-slice";
-import { useAppDispatch } from "../../../../../store/store";
-import ColorPicker from "../../../../../components/forms/color-picker";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
-import SingleImageUploadAndDisplay from "../../../../../components/linktree/single-image-upload-and-display";
+import { selectAccount, setAccount } from "@store/account-slice";
+import { useAppDispatch } from "@store/store";
+import ColorPicker from "@components/forms/color-picker";
+import { useErrorHandler } from "@hooks/error-handler";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 
 export type BrandSettings = {
   id: string;
@@ -31,14 +31,20 @@ export default function Page() {
   const { medusa } = useMedusa();
   const dispatch = useAppDispatch();
 
-  const submit = useToastErrorHandler(async (values: BrandSettings) => {
-    const result = await uploadImage(medusa, { thumbnail: values.logoImage });
-    if (result) {
-      values.logoImage = result;
-    }
-    const acc = await updateAccountSettings({ ...account, ...values }).unwrap();
-    dispatch(setAccount(acc));
-  }, "Settings updated");
+  const submit = useErrorHandler(
+    async (values: BrandSettings) => {
+      const result = await uploadImage(medusa, { thumbnail: values.logoImage });
+      if (result) {
+        values.logoImage = result;
+      }
+      const acc = await updateAccountSettings({
+        ...account,
+        ...values,
+      }).unwrap();
+      dispatch(setAccount(acc));
+    },
+    { successMessage: "Settings updated" },
+  );
   useEffect(() => {
     if (!account) return;
     setInitialValues({
