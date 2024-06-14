@@ -3,11 +3,11 @@ import { selectAccount } from "../../store/account-slice";
 import {
   useAddActionToAutomationMutation,
   useGetAutomationQuery,
-} from "../../store/apiSlice";
+} from "@store/apiSlice";
 import HtmlBuilder from "../html-builder";
 import { useCallback, useState } from "react";
 import { Form, Formik, FormikValues } from "formik";
-import { useToastErrorHandler } from "../../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { HtmlExport } from "react-email-editor";
 import {
   ActionNew,
@@ -15,12 +15,12 @@ import {
   Automation,
   Trigger,
   TriggerValues,
-} from "../../models/models";
+} from "@models/models";
 import { TextInput } from "../forms/text-input";
 import { useRouter } from "next/navigation";
 import { AutomationTriggerActionValues } from "./tradable-bits-game-played-trigger-details";
 import { SelectInput } from "../forms/select-input";
-import { TRUE_OR_FALSE } from "../../utils/reference";
+import { TRUE_OR_FALSE } from "@utils/reference";
 
 type SendPromoCodeActionDetailsProps = {
   automationId: string;
@@ -98,7 +98,7 @@ export default function SendPromoCodeActionDetails({
   const [addActionToAutomation] = useAddActionToAutomationMutation();
   const router = useRouter();
 
-  const save = useToastErrorHandler(async (values: FormikValues) => {
+  const save = useErrorHandler(async (values: FormikValues) => {
     if (!account || !automation) return;
     // @ts-ignore
     editor.exportHtml(async (data: HtmlExport) => {
