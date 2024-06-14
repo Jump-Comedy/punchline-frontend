@@ -16,6 +16,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import { SelectInput } from "@components/forms/select-input";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -48,11 +49,18 @@ export default function Page({ params }: any) {
               description: contest.description,
               not_subscribed_lost_text: contest.not_subscribed_lost_text,
               subscribed_lost_text: contest.subscribed_lost_text,
+              thumbnail: contest.thumbnail,
             }}
             onSubmit={handleUpdateContest}
           >
             {(props) => (
               <Form className={"flex flex-col gap-y-6"}>
+                <SingleImageUploadAndDisplay
+                  instructions={"Contest Image"}
+                  formProps={props}
+                  name={"thumbnail"}
+                />
+
                 <TextInput label={"Name"} name={"name"} />
                 <TextInput
                   textarea={true}

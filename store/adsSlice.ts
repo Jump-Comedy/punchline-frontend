@@ -894,6 +894,7 @@ type CreatePrizeRequest = {
   max_winners: number;
   win_probability: number;
   contest_id: string;
+  thumbnail?: string;
 };
 
 export type UpdatePrizeRequest = {
@@ -902,6 +903,7 @@ export type UpdatePrizeRequest = {
   max_winners: number;
   win_probability: number;
   id: number;
+  thumbnail?: string;
 };
 
 export type CreateContestRequest = {
@@ -917,6 +919,7 @@ export type UpdateContestRequest = {
   description: string;
   subscribed_lost_text: string;
   not_subscribed_lost_text: string;
+  thumbnail?: string;
 };
 
 export type CreateContestEntryRequest = {

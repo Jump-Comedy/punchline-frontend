@@ -460,6 +460,7 @@ export type Contest = {
   subscribed_lost_text: string;
   not_subscribed_lost_text: string;
   win_probability: number;
+  thumbnail: string;
 };
 
 export type ContestEntry = {
@@ -986,4 +987,5 @@ export type Prize = {
   winner_message: string;
   max_winners: number;
   win_probability: number;
+  thumbnail: string;
 };

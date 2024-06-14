@@ -8,9 +8,10 @@ import { makeSlugUrl } from "../../../../utils/slug";
 import Link from "next/link";
 import { FaLink } from "react-icons/fa";
 import { PageNameNew } from "@components/page-name-new";
-import { useState } from "react";
+import React, { useState } from "react";
 import CreateContest from "@components/create-contest";
 import useContests from "@hooks/contests";
+import SmallThumbnail from "@components/small-thumbnail";
 
 export default function Page() {
   const { contests, refetch } = useContests();
@@ -29,6 +30,7 @@ export default function Page() {
       {contests.length !== 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
+            <TableColumn heading={true}>Image</TableColumn>
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>Game</TableColumn>
             <TableColumn heading={true}>Winners</TableColumn>
@@ -38,6 +40,14 @@ export default function Page() {
           <tbody className="divide-y divide-gray-200 bg-white">
             {contests.map((c) => (
               <tr key={c.id}>
+                <TableColumn>
+                  <SmallThumbnail
+                    title={"Image"}
+                    url={c.thumbnail}
+                    showPlaceholder={true}
+                  />
+                </TableColumn>
+
                 <TableColumn>
                   <TableLink href={`/admin/contests/${c.id}/edit`}>
                     {c.name}

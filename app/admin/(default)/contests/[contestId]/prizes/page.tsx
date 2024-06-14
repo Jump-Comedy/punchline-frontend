@@ -6,7 +6,7 @@ import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
 import React, { useState } from "react";
 import { ContestTabs } from "@components/contest-tabs";
-import { Form, Formik } from "formik";
+import { Form, Formik, FormikProps } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import {
@@ -18,9 +18,16 @@ import { Prize } from "@models/models";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import SmallThumbnail from "@components/small-thumbnail";
 
-const PrizeFields = () => (
+const PrizeFields = ({ props }: { props: FormikProps<any> }) => (
   <>
+    <SingleImageUploadAndDisplay
+      instructions={"Prize Image"}
+      name={"thumbnail"}
+      formProps={props}
+    />
     <TextInput name={"name"} label={"Name"} />
     <TextInput name={"winner_message"} label={"Winner Message"} />
     <TextInput name={"win_probability"} label={"Win Probability"} />
@@ -81,6 +88,7 @@ export default function Page({ params }: any) {
         <TableWrapper>
           <thead className="bg-gray-50">
             <tr>
+              <TableColumn heading={true}>Image</TableColumn>
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Win Probability</TableColumn>
               <TableColumn heading={true}>Max Winners</TableColumn>
@@ -90,6 +98,13 @@ export default function Page({ params }: any) {
           <tbody className="divide-y divide-gray-200 bg-white">
             {prizes.map((p) => (
               <tr key={p.id}>
+                <TableColumn>
+                  <SmallThumbnail
+                    title={"Image"}
+                    url={p.thumbnail}
+                    showPlaceholder={true}
+                  />
+                </TableColumn>
                 <TableColumn>
                   <button className={"link"} onClick={() => setPrize(p)}>
                     {p.name}
@@ -115,7 +130,7 @@ export default function Page({ params }: any) {
             <Formik onSubmit={handleCreatePrize} initialValues={{}}>
               {(props) => (
                 <Form className={"flex flex-col gap-y-4"}>
-                  <PrizeFields />
+                  <PrizeFields props={props} />
                   <div className="modal-action">
                     {/* if there is a button in form, it will close the modal */}
                     <button
@@ -147,7 +162,7 @@ export default function Page({ params }: any) {
             >
               {(props) => (
                 <Form className={"flex flex-col gap-y-4"}>
-                  <PrizeFields />
+                  <PrizeFields props={props} />
                   <div className="modal-action">
                     {/* if there is a button in form, it will close the modal */}
                     <button className="btn" onClick={() => setPrize(undefined)}>
