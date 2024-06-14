@@ -1,5 +1,5 @@
-import { useSendCustomerTicketsMutation } from "../store/apiSlice";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useSendCustomerTicketsMutation } from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 import { useState } from "react";
 import { FaCircleNotch } from "react-icons/fa";
 import * as React from "react";
@@ -15,15 +15,15 @@ export default function ResendTickets({
   const [sendCustomerTickets] = useSendCustomerTicketsMutation();
   const [sendingTicketsLoader, setSendingTicketsLoader] = useState("");
 
-  const sendCustomerTicketsHandler = useToastErrorHandler(
+  const sendCustomerTicketsHandler = useErrorHandler(
     async (orderId: string) => {
       setSendingTicketsLoader(orderId);
       await sendCustomerTickets(orderId).unwrap();
       setSendingTicketsLoader("");
     },
-    "Sent tickets to customer",
-    (e: any) => {
-      setSendingTicketsLoader("");
+    {
+      successMessage: "Sent tickets to customer",
+      onErrorHandler: () => setSendingTicketsLoader(""),
     },
   );
 
