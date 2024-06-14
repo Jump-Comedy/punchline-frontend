@@ -23,8 +23,8 @@ import {
   openImageUrl,
   reservedImageUrl,
 } from "@utils/seating-map/seat";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
 import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type BlockSeatsValues = {
   seatIds: string[];
@@ -64,7 +64,7 @@ export default function VariantSeatingManager({
     setSelectedSeats(selectedSeats);
   };
 
-  const updatePrices = useToastErrorHandler(
+  const updatePrices = useErrorHandler(
     async (values: SeatPricesValues) => {
       const newValues = structuredClone(values);
       newValues.prices = newValues.prices.map((p) => ({
@@ -76,26 +76,32 @@ export default function VariantSeatingManager({
       setShowPriceDialog(false);
       setRender((r) => r + 1);
     },
-    "Prices updated",
+    { successMessage: "Prices updated" },
   );
 
-  const blockSeatsHandler = useToastErrorHandler(async () => {
-    await blockSeats({
-      seatIds: selectedSeats.openSeats.map((s) => s.id),
-      variantId: variant?.id as string,
-    }).unwrap();
-    setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
-    setRender((r) => r + 1);
-  }, "Seats blocked");
+  const blockSeatsHandler = useErrorHandler(
+    async () => {
+      await blockSeats({
+        seatIds: selectedSeats.openSeats.map((s) => s.id),
+        variantId: variant?.id as string,
+      }).unwrap();
+      setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Seats blocked" },
+  );
 
-  const unblockSeatsHandler = useToastErrorHandler(async () => {
-    await unblockSeats({
-      seatIds: selectedSeats.blockedSeats.map((s) => s.id),
-      variantId: variant?.id as string,
-    }).unwrap();
-    setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
-    setRender((r) => r + 1);
-  }, "Seats unblocked");
+  const unblockSeatsHandler = useErrorHandler(
+    async () => {
+      await unblockSeats({
+        seatIds: selectedSeats.blockedSeats.map((s) => s.id),
+        variantId: variant?.id as string,
+      }).unwrap();
+      setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Seats unblocked" },
+  );
 
   useEffect(() => {
     const load = async () => {
