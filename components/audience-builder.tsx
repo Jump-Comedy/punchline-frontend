@@ -3,14 +3,14 @@ import { MultiSearchResult } from "meilisearch";
 import React, { useEffect, useState } from "react";
 import structuredClone from "@ungap/structured-clone";
 import _ from "lodash";
-import { AudienceSegmentType } from "../models/models";
-import { useGetAudienceSizeMutation } from "../store/apiSlice";
+import { AudienceSegmentType } from "@models/models";
+import { useGetAudienceSizeMutation } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useAdminUser } from "@hooks/admin-user";
 import { useCreateCustomAudienceMutation } from "@store/adsSlice";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type AudienceSelectorSelectedItem = {
   id: string;
@@ -56,20 +56,23 @@ export default function AudienceBuilder({
   const account = useSelector(selectAccount);
   const user = useAdminUser();
   const [createCustomAudience] = useCreateCustomAudienceMutation();
-  const createAudience = useToastErrorHandler(async () => {
-    if (!account || !user) return;
-    const payload = {
-      audience_name: name,
-      audience_segments: selected,
-      ad_platform_account_id: adPlatformAccountId,
-      provider: "medusa",
-      provider_action: "get-emails-by-audience-segment",
-      account_id: account.id,
-      provider_api_token: user.apiToken,
-    };
-    const result = await createCustomAudience(payload).unwrap();
-    onCreate(result.data.meta_audience_id);
-  }, "Audience created");
+  const createAudience = useErrorHandler(
+    async () => {
+      if (!account || !user) return;
+      const payload = {
+        audience_name: name,
+        audience_segments: selected,
+        ad_platform_account_id: adPlatformAccountId,
+        provider: "medusa",
+        provider_action: "get-emails-by-audience-segment",
+        account_id: account.id,
+        provider_api_token: user.apiToken,
+      };
+      const result = await createCustomAudience(payload).unwrap();
+      onCreate(result.data.meta_audience_id);
+    },
+    { successMessage: "Audience created" },
+  );
 
   useEffect(() => {
     if (selected.length === 0) {
