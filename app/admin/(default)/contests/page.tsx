@@ -33,7 +33,6 @@ export default function Page() {
             <TableColumn heading={true}>Image</TableColumn>
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>Game</TableColumn>
-            <TableColumn heading={true}>Winners</TableColumn>
             <TableColumn heading={true}>Entries</TableColumn>
             <TableColumn heading={true}>Download QR Code</TableColumn>
           </thead>
@@ -54,11 +53,6 @@ export default function Page() {
                   </TableLink>
                 </TableColumn>
                 <TableColumn>{c.game.name}</TableColumn>
-                <TableColumn>
-                  <TableLink href={`/admin/contests/${c.id}/winners`}>
-                    Winners
-                  </TableLink>
-                </TableColumn>
                 <TableColumn>
                   <TableLink href={`/admin/contests/${c.id}/entries`}>
                     Entries
