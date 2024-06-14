@@ -1,15 +1,15 @@
 import { useSelector } from "react-redux";
-import { selectAccount } from "../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import {
   useCreateAutomationMutation,
   useGetActionTypesQuery,
   useGetTriggerTypesQuery,
-} from "../store/apiSlice";
+} from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { SelectInput } from "./forms/select-input";
 
 type CreateAutomationValues = {
@@ -28,13 +28,11 @@ export default function CreateAutomation({ onClose }: CreateAutomationProps) {
   const { data: triggerTypes } = useGetTriggerTypesQuery();
   const { data: actionTypes } = useGetActionTypesQuery();
   const router = useRouter();
-  const submit = useToastErrorHandler(
-    async (values: CreateAutomationValues) => {
-      const seatingChart = await createAutomation(values).unwrap();
-      onClose();
-      router.push(`/admin/automations/${seatingChart.id}/trigger-details`);
-    },
-  );
+  const submit = useErrorHandler(async (values: CreateAutomationValues) => {
+    const seatingChart = await createAutomation(values).unwrap();
+    onClose();
+    router.push(`/admin/automations/${seatingChart.id}/trigger-details`);
+  });
 
   if (!account || !triggerTypes || !actionTypes) return <div>Loading...</div>;
   return (
