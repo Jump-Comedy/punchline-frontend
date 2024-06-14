@@ -85,7 +85,9 @@ export default function PlayContest({ contest }: { contest: Contest }) {
                   name={"subscribed"}
                   value={true}
                   label={
-                    "Send me an occasional email about comedy events relevant to me."
+                    contest.marketing_opt_in_prompt
+                      ? contest.marketing_opt_in_prompt
+                      : "Send me an occasional email about comedy events relevant to me."
                   }
                 />
               </div>
@@ -121,6 +123,9 @@ export default function PlayContest({ contest }: { contest: Contest }) {
               venue/promoter
             </li>
           </ol>
+          {contest.terms && (
+            <div dangerouslySetInnerHTML={{ __html: contest.terms }}></div>
+          )}
         </form>
       </dialog>
 
