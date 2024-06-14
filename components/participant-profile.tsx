@@ -1,13 +1,13 @@
-import { useParticipant } from "../hooks/participant";
+import { useParticipant } from "@hooks/participant";
 
-import { useParticipantContentBlocks } from "../hooks/participant-content-blocks";
+import { useParticipantContentBlocks } from "@hooks/participant-content-blocks";
 import { ToastContainer } from "react-toastify";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import React, { useEffect, useState } from "react";
 import AddLink from "./linktree/add-link";
 import UpdateParticipantSlug from "./linktree/update-participant-slug";
 import UpdateParticipantProfilePicture from "./linktree/update-participant-profile-picture";
-import { makeSlugUrl } from "../utils/slug";
+import { makeSlugUrl } from "@utils/slug";
 import QrCode from "./qr-code";
 import Link from "next/link";
 import Profile from "./linktree/profile";
@@ -57,7 +57,7 @@ export default function ParticipantProfile({
     refetch();
   }, [participantId]);
 
-  const onMove = useToastErrorHandler(
+  const onMove = useErrorHandler(
     async (participantContentBlockId: string, direction: "up" | "down") => {
       await reorderParticipantContentBlock({
         participantContentBlockId,
@@ -67,23 +67,23 @@ export default function ParticipantProfile({
     },
   );
 
-  const onDelete = useToastErrorHandler(
+  const onDelete = useErrorHandler(
     async (participantContentBlockId: string) => {
       await deleteParticipantContentBlock(participantContentBlockId).unwrap();
       refetch();
     },
-    "Successfully deleted",
+    { successMessage: "Successfully deleted" },
   );
 
-  const onToggle = useToastErrorHandler(
+  const onToggle = useErrorHandler(
     async (participantContentBlockId: string) => {
       await toggleContentBlock(participantContentBlockId).unwrap();
       refetch();
     },
-    "Successfully updated",
+    { successMessage: "Successfully updated" },
   );
 
-  const onUpdate = useToastErrorHandler(
+  const onUpdate = useErrorHandler(
     async (values: ParticipantContentBlockValues) => {
       await updateContentBlock({
         ...values,
@@ -91,10 +91,10 @@ export default function ParticipantProfile({
       }).unwrap();
       refetch();
     },
-    "Successfully updated",
+    { successMessage: "Successfully updated" },
   );
 
-  const onAdd = useToastErrorHandler(
+  const onAdd = useErrorHandler(
     async (values: ParticipantContentBlockValues) => {
       await addParticipantContentBlock({
         ...values,
@@ -103,7 +103,7 @@ export default function ParticipantProfile({
       refetch();
       setAddLinkBlock(false);
     },
-    "Successfully added",
+    { successMessage: "Successfully added" },
   );
 
   if (!participant || !participantContentBlocks) return <div>Loading...</div>;
