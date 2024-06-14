@@ -2,17 +2,16 @@
 import {
   useCreateMassRefundForProductVariantMutation,
   useGetProductQuery,
-} from "../../../../../../store/apiSlice";
-import { useToastErrorHandler } from "../../../../../../hooks/toast-error-handler";
+} from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
-import Link from "next/link";
 import * as React from "react";
 import { Form, Formik } from "formik";
-import { getVariantDisplayTitle } from "../../../../../../components/variant-info";
-import { SelectInput } from "../../../../../../components/forms/select-input";
-import { PageNameNew } from "../../../../../../components/page-name-new";
-import { EventTabs } from "../../../../../../components/event-tabs";
+import { getVariantDisplayTitle } from "@components/variant-info";
+import { SelectInput } from "@components/forms/select-input";
+import { PageNameNew } from "@components/page-name-new";
+import { EventTabs } from "@components/event-tabs";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
@@ -22,10 +21,13 @@ export default function Page({ params }: any) {
   const [createMassRefundForProductVariant] =
     useCreateMassRefundForProductVariantMutation();
   const router = useRouter();
-  const handler = useToastErrorHandler(async (values) => {
-    const batchJob = await createMassRefundForProductVariant(values).unwrap();
-    router.push(`/admin/events/${product?.id}/refund/${batchJob.id}`);
-  }, "Mass refund initiated");
+  const handler = useErrorHandler(
+    async (values) => {
+      const batchJob = await createMassRefundForProductVariant(values).unwrap();
+      router.push(`/admin/events/${product?.id}/refund/${batchJob.id}`);
+    },
+    { successMessage: "Mass refund initiated" },
+  );
   if (!product) return <div>Loading...</div>;
   return (
     <>
