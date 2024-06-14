@@ -87,6 +87,7 @@ export function EditDiscount({
       toast.warning(`Promo code could not be updated`, toastOptions);
     }
   };
+  if (!initialValues) return <div>Loading...</div>;
   return (
     <DiscountFormFields
       productId={productId}
