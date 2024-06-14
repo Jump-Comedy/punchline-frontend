@@ -19,6 +19,12 @@ export type ColumnsProps = {
 export const FlexColumns: ComponentConfig<ColumnsProps> = {
   label: "Columns",
   fields: {
+    columns: {
+      label: "Columns",
+      getItemSummary: (item, index) => `Column #${(index ? index : 0) + 1}`,
+      type: "array",
+      arrayFields: {},
+    },
     distribution: {
       label: "Column Distribution",
       type: "radio",
@@ -90,12 +96,6 @@ export const FlexColumns: ComponentConfig<ColumnsProps> = {
       render: ({ onChange, field, value }) => {
         return <SelectContainerOptions values={value} onChange={onChange} />;
       },
-    },
-    columns: {
-      label: "Columns",
-      getItemSummary: (item, index) => `Column #${(index ? index : 0) + 1}`,
-      type: "array",
-      arrayFields: {},
     },
   },
   defaultProps: {
