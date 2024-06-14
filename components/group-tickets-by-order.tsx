@@ -1,8 +1,8 @@
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import { useGroupTicketsByOrderMutation } from "../store/apiSlice";
+import { useGroupTicketsByOrderMutation } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { useState } from "react";
 
 export type GroupTicketsByOrderValues = {
@@ -20,16 +20,15 @@ export default function GroupTicketsByOrder({
   const [groupTicketsByOrder] = useGroupTicketsByOrderMutation();
   const [open, setOpen] = useState(false);
 
-  const onSubmit = useToastErrorHandler(
+  const onSubmit = useErrorHandler(
     async (values: GroupTicketsByOrderValues) => {
-      console.log("here..");
       await groupTicketsByOrder(values).unwrap();
       if (onSuccess) {
         onSuccess();
       }
       setOpen(false);
     },
-    "Tickets linked successfully.",
+    { successMessage: "Tickets linked successfully." },
   );
 
   return (
