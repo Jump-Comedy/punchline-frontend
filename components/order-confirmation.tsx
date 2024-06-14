@@ -8,7 +8,7 @@ import { Order } from "@medusajs/medusa";
 import { Product } from "@models/models";
 import Image from "next/image";
 import { ToastContainer } from "react-toastify";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import { FaCircleNotch } from "react-icons/fa";
 import downloadFile from "../utils/download-file";
@@ -31,12 +31,12 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
     useState(true);
   const posthog = usePostHog();
 
-  const downloadTicketsHandler = useToastErrorHandler(
+  const downloadTicketsHandler = useErrorHandler(
     async (orderId: string) => {
       const blobUrl = await publicDownloadPdfByOrderId(orderId).unwrap();
       await downloadFile(blobUrl, `jump-comedy-tickets.pdf`, downloadLinkRef);
     },
-    "Tickets Downloaded",
+    { successMessage: "Tickets Downloaded" },
   );
 
   useEffect(() => {
