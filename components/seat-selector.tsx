@@ -22,7 +22,7 @@ import { SeatingChartContainer } from "@utils/seating-map/seating-chart-containe
 import { getVariantDisplayTitle } from "./variant-info";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { useRouter } from "next/navigation";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
 import SeatsSelectedStatus from "@components/seats-selected-status";
 
@@ -104,7 +104,7 @@ export default function SeatSelector() {
     getVariant,
   ]);
 
-  const saveSeatSelection = useToastErrorHandler(async () => {
+  const saveSeatSelection = useErrorHandler(async () => {
     const params = {
       cartId: cart.id,
       variantId: variant?.id as string,
