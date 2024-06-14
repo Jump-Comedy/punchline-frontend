@@ -1,16 +1,16 @@
 "use client";
-import { useLazyDownloadSubscribersByMailingListIdQuery } from "../../../../../store/apiSlice";
-import { PageName } from "../../../../../components/page-name";
-import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
+import { useLazyDownloadSubscribersByMailingListIdQuery } from "@store/apiSlice";
+import { PageName } from "@components/page-name";
+import { MarketingTabs } from "@components/mailing-list-tabs";
 import * as React from "react";
 import { useRef } from "react";
 import Link from "next/link";
-import { useToastErrorHandler } from "../../../../../hooks/toast-error-handler";
-import downloadFile from "../../../../../utils/download-file";
-import SubscriberCharts from "../../../../../components/subscriber-charts";
-import UnsubscribeStats from "../../../../../components/unsubscribe-stats";
-import { useDefaultMailingList } from "../../../../../hooks/default-mailing-list";
-import BasicStat from "../../../../../components/basic-stat";
+import { useErrorHandler } from "@hooks/error-handler";
+import downloadFile from "@utils/download-file";
+import SubscriberCharts from "@components/subscriber-charts";
+import UnsubscribeStats from "@components/unsubscribe-stats";
+import { useDefaultMailingList } from "@hooks/default-mailing-list";
+import BasicStat from "@components/basic-stat";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
@@ -22,15 +22,18 @@ export default function Page() {
 
   const downloadLinkRef = useRef<any>(null);
 
-  const downloadCsv = useToastErrorHandler(async (mailingListId: string) => {
-    const blobUrl =
-      await downloadSubscribersByMailingListId(mailingListId).unwrap();
-    await downloadFile(
-      blobUrl,
-      `subscribers-${mailingListId}.csv`,
-      downloadLinkRef,
-    );
-  }, "CSV downloaded");
+  const downloadCsv = useErrorHandler(
+    async (mailingListId: string) => {
+      const blobUrl =
+        await downloadSubscribersByMailingListId(mailingListId).unwrap();
+      await downloadFile(
+        blobUrl,
+        `subscribers-${mailingListId}.csv`,
+        downloadLinkRef,
+      );
+    },
+    { successMessage: "CSV downloaded" },
+  );
 
   if (!mailingList) return <div>Loading...</div>;
   return (
