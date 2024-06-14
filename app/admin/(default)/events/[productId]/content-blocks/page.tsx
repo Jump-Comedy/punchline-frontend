@@ -15,7 +15,7 @@ import AddContentBlock from "@components/add-content-block";
 import { formatDate } from "@utils/date";
 import EditContentBlock from "@components/edit-content-block";
 import TableLink from "@components/tables/table-link";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
@@ -28,10 +28,13 @@ export default function Page({ params }: any) {
   const [contentBlockId, setContentBlockId] = useState("");
   const [deleteProductBlock] = useDeleteContentBlockMutation();
   const { data: product } = useGetProductQuery(params.productId);
-  const deleteContentBlockHandler = useToastErrorHandler(async (id: string) => {
-    await deleteProductBlock(id).unwrap();
-    contentBlocksRefetch();
-  }, "Successfully deleted");
+  const deleteContentBlockHandler = useErrorHandler(
+    async (id: string) => {
+      await deleteProductBlock(id).unwrap();
+      contentBlocksRefetch();
+    },
+    { successMessage: "Successfully deleted" },
+  );
   if (!contentBlocks || !product) return <div>Loading...</div>;
   return (
     <div>
