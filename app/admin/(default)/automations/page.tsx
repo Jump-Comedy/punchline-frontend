@@ -1,29 +1,29 @@
 "use client";
-import { PageName } from "../../../../components/page-name";
-import TableActionHeader from "../../../../components/tables/table-action-header";
-import CreateAutomation from "../../../../components/create-automation";
+import { PageName } from "@components/page-name";
+import TableActionHeader from "@components/tables/table-action-header";
+import CreateAutomation from "@components/create-automation";
 import * as React from "react";
 import { useState } from "react";
-import { useAutomations } from "../../../../hooks/automations";
-import TableWrapper from "../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../components/tables/table-column";
-import EmptyListState from "../../../../components/empty-list-state";
+import { useAutomations } from "@hooks/automations";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import EmptyListState from "@components/empty-list-state";
 import Link from "next/link";
-import { useToastErrorHandler } from "../../../../hooks/toast-error-handler";
-import { useSetAutomationStatusMutation } from "../../../../store/apiSlice";
+import { useSetAutomationStatusMutation } from "@store/apiSlice";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
-import { formatDate } from "../../../../utils/date";
+import { formatDate } from "@utils/date";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const [openAddModal, setOpenAddModal] = useState(false);
   const { automations, refresh } = useAutomations();
   const [setAutomationStatus] = useSetAutomationStatusMutation();
-  const updateStatusHandler = useToastErrorHandler(
+  const updateStatusHandler = useErrorHandler(
     async (automationId: string, enabled: boolean) => {
       await setAutomationStatus({ automationId, enabled }).unwrap();
       refresh();
     },
-    "Status changed",
+    { successMessage: "Status changed" },
   );
 
   if (!automations) return <div>Loading...</div>;
