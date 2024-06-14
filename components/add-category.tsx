@@ -1,9 +1,9 @@
 import { ToastContainer } from "react-toastify";
-import { useAddProductCategoryToAccountMutation } from "../store/apiSlice";
-import { FormModes } from "../models/models";
+import { useAddProductCategoryToAccountMutation } from "@store/apiSlice";
+import { FormModes } from "@models/models";
 import * as React from "react";
 import CategoryFormFields from "./category-form-fields";
-import { useToastErrorHandler } from "../hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type AddCategoryProps = {
   onClose: () => void;
@@ -13,10 +13,13 @@ export default function AddCategory(props: AddCategoryProps) {
   const [addProductCategoryToAccount] =
     useAddProductCategoryToAccountMutation();
 
-  const createCategoryHandler = useToastErrorHandler(async (values: any) => {
-    await addProductCategoryToAccount(values).unwrap();
-    props.onComplete();
-  }, "Category added");
+  const createCategoryHandler = useErrorHandler(
+    async (values: any) => {
+      await addProductCategoryToAccount(values).unwrap();
+      props.onComplete();
+    },
+    { successMessage: "Category added" },
+  );
 
   return (
     <div className={`modal modal-open`}>
