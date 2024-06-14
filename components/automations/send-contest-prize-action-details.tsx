@@ -5,7 +5,7 @@ import {
   useGetAutomationQuery,
 } from "@store/apiSlice";
 import { Form, Formik } from "formik";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import { TextInput } from "../forms/text-input";
 import { useRouter } from "next/navigation";
 import {
@@ -28,7 +28,7 @@ export default function SendContestPrizeActionDetails({
 
   const router = useRouter();
 
-  const save = useToastErrorHandler(async (values: any) => {
+  const save = useErrorHandler(async (values: any) => {
     if (!automation) return;
     // @ts-ignore
     editor.exportHtml(async (data: HtmlExport) => {
