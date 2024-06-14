@@ -1,16 +1,16 @@
 "use client";
-import { PageNameNew } from "../../../../components/page-name-new";
-import useSurveys from "../../../../hooks/surveys";
-import TableWrapper from "../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../components/tables/table-column";
+import { PageNameNew } from "@components/page-name-new";
+import useSurveys from "@hooks/surveys";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
 import Link from "next/link";
-import EmptyListState from "../../../../components/empty-list-state";
+import EmptyListState from "@components/empty-list-state";
 import { useRef } from "react";
-import { useToastErrorHandler } from "../../../../hooks/toast-error-handler";
-import { useLazyDownloadSurveyResultsQuery } from "../../../../store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import { useLazyDownloadSurveyResultsQuery } from "@store/apiSlice";
 import { ToastContainer } from "react-toastify";
 import * as React from "react";
-import downloadFile from "../../../../utils/download-file";
+import downloadFile from "@utils/download-file";
 
 export default function Page() {
   const surveys = useSurveys();
@@ -18,10 +18,13 @@ export default function Page() {
 
   const downloadLinkRef = useRef<any>(null);
 
-  const downloadCsv = useToastErrorHandler(async (id: string) => {
-    const blobUrl = await downloadSurveyResults(id).unwrap();
-    await downloadFile(blobUrl, `survey-results.csv`, downloadLinkRef);
-  }, "CSV downloaded");
+  const downloadCsv = useErrorHandler(
+    async (id: string) => {
+      const blobUrl = await downloadSurveyResults(id).unwrap();
+      await downloadFile(blobUrl, `survey-results.csv`, downloadLinkRef);
+    },
+    { successMessage: "CSV downloaded" },
+  );
 
   if (!surveys) return <div>Loading...</div>;
   return (
