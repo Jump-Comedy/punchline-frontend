@@ -1,9 +1,9 @@
 import { useSelector } from "react-redux";
-import { selectAccount } from "../store/account-slice";
+import { selectAccount } from "@store/account-slice";
 import { useEffect, useState } from "react";
-import { ReferralFeeAmounts } from "../models/models";
-import { useGetPayableReferralFeeAmountsMutation } from "../store/apiSlice";
-import { useToastErrorHandler } from "./toast-error-handler";
+import { ReferralFeeAmounts } from "@models/models";
+import { useGetPayableReferralFeeAmountsMutation } from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export function useReferralAmounts() {
   const account = useSelector(selectAccount);
@@ -12,7 +12,7 @@ export function useReferralAmounts() {
   const [getPayableReferralFeeAmounts] =
     useGetPayableReferralFeeAmountsMutation();
 
-  const load = useToastErrorHandler(async (accountId: string) => {
+  const load = useErrorHandler(async (accountId: string) => {
     setReferralAmounts(await getPayableReferralFeeAmounts(accountId).unwrap());
   });
 
