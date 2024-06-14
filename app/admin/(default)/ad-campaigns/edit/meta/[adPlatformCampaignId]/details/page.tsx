@@ -18,7 +18,7 @@ import {
   toUtcString,
 } from "@store/meta-create-ad-set-slice";
 import dayjs from "dayjs";
-import { useToastErrorHandler } from "@hooks/toast-error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
@@ -68,22 +68,20 @@ export default function Page({ params }: any) {
     }
   }, [metaCreateAdSetState, initialValues]);
 
-  const createMetaAdSetHandler = useToastErrorHandler(
-    async (values: Inputs) => {
-      await createMetaAdSet({
-        ...metaCreateAdSetState,
-        ...values,
-        budget_amount: fromDollarsToCents(values.budget_amount),
-        bid_amount: fromDollarsToCents(values.bid_amount),
-        start_time: toUtcString(values.start_time),
-        end_time: toUtcString(values.end_time),
-        ad_platform_campaign_id: Number(params.adPlatformCampaignId),
-        bid_strategy: values.bid_strategy,
-      }).unwrap();
+  const createMetaAdSetHandler = useErrorHandler(async (values: Inputs) => {
+    await createMetaAdSet({
+      ...metaCreateAdSetState,
+      ...values,
+      budget_amount: fromDollarsToCents(values.budget_amount),
+      bid_amount: fromDollarsToCents(values.bid_amount),
+      start_time: toUtcString(values.start_time),
+      end_time: toUtcString(values.end_time),
+      ad_platform_campaign_id: Number(params.adPlatformCampaignId),
+      bid_strategy: values.bid_strategy,
+    }).unwrap();
 
-      window.location.href = `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`;
-    },
-  );
+    window.location.href = `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`;
+  });
   if (
     !metaAdPixels ||
     !initialValues ||
