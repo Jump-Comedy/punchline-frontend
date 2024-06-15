@@ -15,6 +15,7 @@ import {
 import { useErrorHandler } from "@hooks/error-handler";
 import ContestGames from "@components/contest-games";
 import Image from "next/image";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function PlayContest({ contest }: { contest: Contest }) {
   const [showTos, setShowTos] = useState(false);
@@ -28,6 +29,7 @@ export default function PlayContest({ contest }: { contest: Contest }) {
       setContestEntry(contestEntry);
     },
   );
+  useDocumentTitle(contest.name);
 
   return (
     <div>
