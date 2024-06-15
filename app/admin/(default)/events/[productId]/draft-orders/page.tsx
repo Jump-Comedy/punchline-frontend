@@ -114,21 +114,21 @@ export default function Page({ params }: any) {
         <EventTabs activeId={"draft-orders"} product={product} />
       </PageNameNew>
 
-      <div className={"flex justify-end gap-x-2"}>
+      <div className={"flex flex-col md:flex-row justify-end gap-2"}>
         <button
-          className={"btn btn-primary btn-sm md:btn-md"}
+          className={"btn btn-xs md:btn-sm btn-link"}
           onClick={() => setShowAddToGuestListModal(true)}
         >
           Add to Guest List
         </button>
         <button
-          className={"btn btn-primary btn-sm md:btn-md"}
+          className={"btn btn-xs md:btn-sm btn-link"}
           onClick={() => setShowAddEmailInviteModal(true)}
         >
           Send Invite via Email
         </button>
         <button
-          className={"btn btn-primary btn-sm md:btn-md"}
+          className={"btn btn-xs md:btn-sm btn-link"}
           onClick={() => setShowAddModal(true)}
         >
           Create Invite Link

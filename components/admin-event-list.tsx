@@ -149,7 +149,7 @@ export default function AdminEventList({
           tabIndex={0}
           className={`${options.skipStyling ? "" : "btn btn-ghost btn-sm m-1"}`}
         >
-          More
+          Options
         </label>
         <ul
           tabIndex={0}
@@ -322,7 +322,7 @@ export default function AdminEventList({
                   <TableColumn heading={true} hideOnMobile={true}>
                     Tickets
                   </TableColumn>
-                  <TableColumn heading={true}>More</TableColumn>
+                  <TableColumn heading={true}>Options</TableColumn>
                   <TableColumn heading={true}>City</TableColumn>
                 </tr>
               </thead>
