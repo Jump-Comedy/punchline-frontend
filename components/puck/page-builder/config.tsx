@@ -12,6 +12,7 @@ import { Container } from "@components/puck/page-builder/components/container";
 import { AllEvents } from "@components/puck/page-builder/components/all-events-widget";
 import { Search } from "@components/puck/page-builder/components/search";
 import { RedeemTickets } from "@components/puck/page-builder/components/redeem-tickets";
+import { PlayContest } from "@components/puck/page-builder/components/play-contest";
 
 const config: Config = {
   components: {
@@ -27,6 +28,7 @@ const config: Config = {
     AllEvents,
     Search,
     RedeemTickets,
+    PlayContest,
   },
 
   root: {

@@ -4,22 +4,25 @@ import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { CheckboxInput } from "./forms/checkbox-input";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { Contest, ContestEntry } from "@models/models";
 import useLocationInfo from "../hooks/location-info";
 import {
   CreateContestEntryRequest,
   useCreateContestEntryMutation,
+  useGetContestQuery,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import ContestGames from "@components/contest-games";
 import Image from "next/image";
 import { useDocumentTitle } from "usehooks-ts";
 
-export default function PlayContest({ contest }: { contest: Contest }) {
+export default function PlayContest({ contestId }: { contestId: number }) {
   const [showTos, setShowTos] = useState(false);
   const [createContestEntry] = useCreateContestEntryMutation();
+  const { data: contest } = useGetContestQuery(contestId);
+  const [title, setTitle] = useState("");
   const [contestEntry, setContestEntry] = useState<ContestEntry>();
   const locationInfo = useLocationInfo();
   const submitForm = useErrorHandler(
@@ -29,8 +32,13 @@ export default function PlayContest({ contest }: { contest: Contest }) {
       setContestEntry(contestEntry);
     },
   );
-  useDocumentTitle(contest.name);
-
+  useDocumentTitle(title);
+  useEffect(() => {
+    if (contest) {
+      setTitle(contest.name);
+    }
+  }, [contest]);
+  if (!contest) return <div>Loading...</div>;
   return (
     <div>
       <PageName title={contest.name} />

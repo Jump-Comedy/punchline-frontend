@@ -63,10 +63,13 @@ export default function Page() {
                     <QrCode
                       downloadLinkText={"Download"}
                       showLinkOnly={true}
-                      data={makeSlugUrl(`play/${c.id}`)}
+                      data={makeSlugUrl(`store/play?contestId=${c.id}`)}
                       fileNameWithoutExtension={"qr-code"}
                     />
-                    <Link target={"_blank"} href={`/play/${c.id}`}>
+                    <Link
+                      target={"_blank"}
+                      href={`/store/play?contestId=${c.id}`}
+                    >
                       <FaLink />
                     </Link>
                   </div>
