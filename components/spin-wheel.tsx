@@ -40,8 +40,11 @@ function getRandomInteger(minInclusive: number, maxExclusive: number) {
   );
 }
 
-function generateData(sectionCount: number) {
+function generateData(sectionCount: number, winning_label: string) {
   const lo = structuredClone(losingOptions);
+  if (winning_label && lo.length !== 0) {
+    lo[0].option = winning_label;
+  }
   let data = [];
   for (let i = 0; i < sectionCount; i++) {
     data.push({
@@ -59,8 +62,10 @@ export default function SpinWheel({
   sectionCount,
   win,
   onGameComplete,
+  config,
 }: {
   win: boolean;
+  config: Record<string, any>;
   sectionCount: number;
   onGameComplete: (won: boolean) => void;
 }) {
@@ -68,7 +73,10 @@ export default function SpinWheel({
   const [data, setData] = useState<WheelData[]>([]);
 
   useEffect(() => {
-    const data = generateData(sectionCount);
+    const data = generateData(
+      sectionCount,
+      config.fields?.winning_slice_label?.value,
+    );
     setData(data);
   }, [sectionCount]);
 

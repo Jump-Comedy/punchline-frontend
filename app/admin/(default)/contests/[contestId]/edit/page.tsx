@@ -3,6 +3,7 @@ import { PageName } from "@components/page-name";
 import { ContestTabs } from "@components/contest-tabs";
 import Link from "next/link";
 import * as React from "react";
+import { useRef, useState } from "react";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
@@ -18,11 +19,14 @@ import { TextInput } from "@components/forms/text-input";
 import { SelectInput } from "@components/forms/select-input";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { CONTEST_ENTRY_RULES } from "@utils/reference";
+import ConfigureGame from "@components/configure-game";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
   const [updateContest] = useUpdateContestMutation();
   const { data: contest, refetch } = useGetContestQuery(params.contestId);
+  const [configureGameId, setConfigureGameId] = useState<number>();
+  const formRef = useRef<any>();
 
   const handleUpdateContest = useErrorHandler(
     async (values: UpdateContestRequest) => {
@@ -43,6 +47,7 @@ export default function Page({ params }: any) {
       <div className={"flex flex-row gap-x-6"}>
         <div className={"flex flex-col w-1/2"}>
           <Formik
+            innerRef={formRef}
             initialValues={{
               id: contest.id,
               name: contest.name,
@@ -54,6 +59,7 @@ export default function Page({ params }: any) {
               terms: contest.terms,
               marketing_opt_in_prompt: contest.marketing_opt_in_prompt,
               entry_rule: contest.entry_rule,
+              game_config: contest.game_config,
             }}
             onSubmit={handleUpdateContest}
           >
@@ -65,6 +71,18 @@ export default function Page({ params }: any) {
                   name={"thumbnail"}
                 />
 
+                <div className={"flex gap-x-2"}>
+                  <div>{contest.game.name}</div>
+                  <div>
+                    <button
+                      type={"button"}
+                      className={"link"}
+                      onClick={() => setConfigureGameId(contest.game.id)}
+                    >
+                      Configure
+                    </button>
+                  </div>
+                </div>
                 <TextInput label={"Name"} name={"name"} />
                 <SelectInput
                   defaultDisplay={"Select Rule"}
@@ -79,15 +97,6 @@ export default function Page({ params }: any) {
                   textarea={true}
                   label={"Description"}
                   name={"description"}
-                />
-                <SelectInput
-                  defaultDisplay={"Select a Game"}
-                  defaultDisplayValue={""}
-                  label="Game"
-                  name="game_id"
-                  options={games}
-                  optionValueField={"id"}
-                  optionDisplayField={"name"}
                 />
                 <TextInput
                   label={
@@ -133,6 +142,17 @@ export default function Page({ params }: any) {
           </Formik>
         </div>
       </div>
+      {configureGameId && (
+        <ConfigureGame
+          game_id={configureGameId}
+          contest_id={contest.id}
+          onSave={(values) => {
+            formRef.current.setFieldValue("game_config", values);
+            setConfigureGameId(undefined);
+          }}
+          onCancel={() => setConfigureGameId(undefined)}
+        />
+      )}
     </div>
   );
 }

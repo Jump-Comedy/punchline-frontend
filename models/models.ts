@@ -464,6 +464,7 @@ export type Contest = {
   marketing_opt_in_prompt: string;
   terms: string;
   entry_rule: string;
+  game_config: Record<string, any>;
 };
 
 export type ContestEntry = {

@@ -717,7 +717,7 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
-    getContest: builder.query<Contest, string>({
+    getContest: builder.query<Contest, number>({
       query: (id) => ({ url: `/store/contests/${id}` }),
       transformResponse: (response: { data: Contest }) => response.data,
     }),
@@ -732,6 +732,10 @@ export const adsSlice = createApi({
     getGames: builder.query<Game[], void>({
       query: () => ({ url: `/api/games` }),
       transformResponse: (response: { data: Game[] }) => response.data,
+    }),
+    getGame: builder.query<Game, number>({
+      query: (game_id) => ({ url: `/api/games/${game_id}` }),
+      transformResponse: (response: { data: Game }) => response.data,
     }),
     getContests: builder.query<Contest[], string>({
       query: (account_id) => ({ url: `/api/contests`, params: { account_id } }),
@@ -783,6 +787,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetGameQuery,
   useLazyGetReviewsQuery,
   useGetAllVenuesQuery,
   useReorderMenuItemMutation,
@@ -923,6 +928,7 @@ export type UpdateContestRequest = {
   marketing_opt_in_prompt?: string;
   terms?: string;
   entry_rule: string;
+  game_config: Record<string, any>;
 };
 
 export type CreateContestEntryRequest = {

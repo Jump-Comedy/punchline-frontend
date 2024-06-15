@@ -36,6 +36,7 @@ export default function ContestGames({
       <ToastContainer />
       {!showResults && (
         <SpinWheel
+          config={contest.game_config}
           sectionCount={getSectionCount(contest.win_probability)}
           win={!!contestEntry.prize}
           onGameComplete={isWinner}
