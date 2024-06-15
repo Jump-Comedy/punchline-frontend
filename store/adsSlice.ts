@@ -922,6 +922,7 @@ export type UpdateContestRequest = {
   thumbnail?: string;
   marketing_opt_in_prompt?: string;
   terms?: string;
+  entry_rule: string;
 };
 
 export type CreateContestEntryRequest = {
@@ -931,7 +932,6 @@ export type CreateContestEntryRequest = {
   email: "";
   subscribed: boolean;
   termsOfService: boolean;
-  entry_rule: string;
 };
 
 export type GetReviewsRequest = {
