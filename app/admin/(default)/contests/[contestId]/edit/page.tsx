@@ -60,6 +60,7 @@ export default function Page({ params }: any) {
               marketing_opt_in_prompt: contest.marketing_opt_in_prompt,
               entry_rule: contest.entry_rule,
               game_config: contest.game_config,
+              lost_image: contest.lost_image,
             }}
             onSubmit={handleUpdateContest}
           >
@@ -109,16 +110,11 @@ export default function Page({ params }: any) {
                   label={"Terms & Conditions"}
                   name={"terms"}
                 />
-                <div className={"divider text-lg"}>Customer Messages</div>
-                <p>
-                  The below messages are seen by the customer on the screen
-                  after they complete the contest but lose. To configure
-                  messages the customer sees if they won,{" "}
-                  <Link href={`/admin/contests/${contest.id}/prizes`}>
-                    go to Prizes
-                  </Link>
-                  .
-                </p>
+                <SingleImageUploadAndDisplay
+                  instructions={"Image seen when prize not won"}
+                  formProps={props}
+                  name={"lost_image"}
+                />
                 <TextInput
                   textarea={true}
                   label={

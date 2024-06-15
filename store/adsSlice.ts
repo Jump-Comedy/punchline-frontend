@@ -929,6 +929,7 @@ export type UpdateContestRequest = {
   terms?: string;
   entry_rule: string;
   game_config: Record<string, any>;
+  lost_image?: string;
 };
 
 export type CreateContestEntryRequest = {

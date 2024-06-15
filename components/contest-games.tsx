@@ -66,6 +66,14 @@ export default function ContestGames({
               </div>
             </div>
           )}
+          {!contestEntry.prize && contest.lost_image && (
+            <Image
+              src={contest.lost_image}
+              height={400}
+              width={400}
+              alt={"Lost Image"}
+            />
+          )}
           {contestEntry.subscribed && !contestEntry.prize && (
             <div className={"text-lg mt-4"}>{contest.subscribed_lost_text}</div>
           )}
