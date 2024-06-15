@@ -17,6 +17,7 @@ import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import { SelectInput } from "@components/forms/select-input";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import { CONTEST_ENTRY_RULES } from "@utils/reference";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -52,6 +53,7 @@ export default function Page({ params }: any) {
               thumbnail: contest.thumbnail,
               terms: contest.terms,
               marketing_opt_in_prompt: contest.marketing_opt_in_prompt,
+              entry_rule: contest.entry_rule,
             }}
             onSubmit={handleUpdateContest}
           >
@@ -64,6 +66,15 @@ export default function Page({ params }: any) {
                 />
 
                 <TextInput label={"Name"} name={"name"} />
+                <SelectInput
+                  defaultDisplay={"Select Rule"}
+                  defaultDisplayValue={""}
+                  label="Entry Rule"
+                  name="entry_rule"
+                  options={CONTEST_ENTRY_RULES}
+                  optionValueField={"id"}
+                  optionDisplayField={"name"}
+                />
                 <TextInput
                   textarea={true}
                   label={"Description"}

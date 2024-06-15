@@ -65,6 +65,11 @@ export const REPORTING_TIME_INTERVALS = [
   { id: ReportingTimeIntervalValues.QUARTERLY, name: "Quarterly" },
 ];
 
+export const CONTEST_ENTRY_RULES = [
+  { id: "once-per-email", name: "Once per lifetime" },
+  { id: "once-per-24-hours", name: "Once per 24 hours" },
+];
+
 export enum DateRangeOptions {
   CUSTOM = "custom",
   TODAY = "today",

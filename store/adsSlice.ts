@@ -931,6 +931,7 @@ export type CreateContestEntryRequest = {
   email: "";
   subscribed: boolean;
   termsOfService: boolean;
+  entry_rule: string;
 };
 
 export type GetReviewsRequest = {

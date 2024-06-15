@@ -463,6 +463,7 @@ export type Contest = {
   thumbnail: string;
   marketing_opt_in_prompt: string;
   terms: string;
+  entry_rule: string;
 };
 
 export type ContestEntry = {
