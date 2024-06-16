@@ -4,6 +4,7 @@ import { setIsLoading } from "@store/site-slice";
 import _ from "lodash";
 import toast from "react-hot-toast";
 import React from "react";
+import { scrollToTop } from "@utils/scroll-to-top";
 
 type Func<T extends any[], R> = (...args: T) => Promise<R | undefined>;
 
@@ -34,6 +35,7 @@ export function useErrorHandler<T extends any[], R>(
       if (options?.successMessage) {
         if (options?.successDisplay === "alert") {
           dispatch(addSuccess(options.successMessage));
+          scrollToTop();
         } else {
           if (React.isValidElement(options.successMessage)) {
             toast.custom(options.successMessage);
@@ -51,6 +53,7 @@ export function useErrorHandler<T extends any[], R>(
       const errorMessage = extractErrorMessage(error);
       if (options?.errorDisplay === "alert") {
         dispatch(addError(errorMessage));
+        scrollToTop();
       } else {
         toast.error(errorMessage);
       }
