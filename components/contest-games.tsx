@@ -46,7 +46,7 @@ export default function ContestGames({
         <div>
           {contestEntry.prize && (
             <div className={"text-lg mt-4"}>
-              <div className={"flex flex-col gap-4"}>
+              <div className={"flex flex-col gap-4 items-center"}>
                 {contestEntry.prize.thumbnail && (
                   <Image
                     alt={contestEntry.prize.name}
@@ -55,7 +55,7 @@ export default function ContestGames({
                     src={contestEntry.prize.thumbnail}
                   />
                 )}
-                <div className={"badge badge-primary"}>
+                <div className={"badge badge-primary p-4"}>
                   Date Won: {dayjs().format("YYYY-MM-DD HH:mm:ss A")}
                 </div>
                 <Message
