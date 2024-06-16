@@ -25,7 +25,6 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { toast, ToastContainer } from "react-toastify";
 import { toastOptions } from "../../utils/toast-options";
-import Places from "../places";
 import useSeatingCharts from "../../hooks/seating-charts";
 import { PAYMENT_STRATEGIES, REMINDER_OPTIONS } from "../../utils/reference";
 import VariantSeatingManager from "../variant-seating-manager";
@@ -44,7 +43,7 @@ import { FaCopy, FaExpand, FaInfo, FaMinus, FaPlus } from "react-icons/fa";
 import { FaMinimize } from "react-icons/fa6";
 import { ActionMeta } from "react-select";
 import TiptapEditor from "@components/tiptap-editor";
-import SelectVirtualEvent from "@components/select-virtual-event";
+import SelectVenue from "@components/select-venue";
 
 type EventFormFieldsProps = {
   onSubmit: (a: EventValues) => void;
@@ -367,74 +366,18 @@ export function EventFormFields({
                     ))}
                   </div>
                 )}
-                {!props.values.is_virtual && (
-                  <div className={"form-control"}>
-                    <div className={"label"}>
-                      <span className={"label-text"}>
-                        Venue{" "}
-                        {!initialValues.venue?.name && (
-                          <span>(start typing a name)</span>
-                        )}
-                      </span>
-                    </div>
 
-                    <Places
-                      name={"providerPlaceId"}
-                      defaultValue={{
-                        label: initialValues.venue
-                          ? initialValues.venue.name
-                          : "",
-                        value: initialValues.venue
-                          ? initialValues.venue.id
-                          : "",
-                      }}
-                      onChange={(pa: PlaceAddress) => {
-                        props.setFieldValue("providerPlaceId", pa.id);
-                      }}
-                    />
-                    <span className={"label-text mt-1"}>
-                      <button
-                        type={"button"}
-                        className={"link"}
-                        onClick={() => props.setFieldValue("is_virtual", true)}
-                      >
-                        Virtual event?
-                      </button>
-                    </span>
-                  </div>
-                )}
-                {props.values.is_virtual && (
-                  <div className={"form-control"}>
-                    <div className={"label"}>
-                      <span className={"label-text"}>
-                        Virtual Venue{" "}
-                        {!initialValues.venue?.name && (
-                          <span>(start typing a name)</span>
-                        )}
-                      </span>
-                    </div>
-                    <SelectVirtualEvent
-                      venue={{
-                        id: initialValues.venue?.id as string,
-                        label: initialValues.venue?.name as string,
-                      }}
-                      onSelect={(venue) => {
-                        if (venue) {
-                          props.setFieldValue("providerPlaceId", venue.id);
-                        }
-                      }}
-                    />
-                    <span className={"label-text mt-1"}>
-                      <button
-                        type={"button"}
-                        className={"link"}
-                        onClick={() => props.setFieldValue("is_virtual", false)}
-                      >
-                        Physical venue?
-                      </button>
-                    </span>
-                  </div>
-                )}
+                <SelectVenue
+                  place_id={initialValues.venue?.id}
+                  place_name={initialValues.venue?.name}
+                  is_virtual={props.values.is_virtual}
+                  onVirtualChange={(virtual) => {
+                    props.setFieldValue("is_virtual", virtual);
+                  }}
+                  onPlaceIdChange={(place_id) =>
+                    props.setFieldValue("providerPlaceId", place_id)
+                  }
+                />
 
                 <TextInput label="Event Title" name="title" type="text" />
                 <div className={"mb-10"}>
