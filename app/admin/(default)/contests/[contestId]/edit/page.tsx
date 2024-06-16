@@ -1,5 +1,4 @@
 "use client";
-import { PageName } from "@components/page-name";
 import { ContestTabs } from "@components/contest-tabs";
 import Link from "next/link";
 import * as React from "react";
@@ -20,6 +19,7 @@ import { SelectInput } from "@components/forms/select-input";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { CONTEST_ENTRY_RULES } from "@utils/reference";
 import ConfigureGame from "@components/configure-game";
+import { PageNameNew } from "@components/page-name-new";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -43,7 +43,15 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={"Edit Contest"} />
       </BreadcrumbsWrapper>
       <ContestTabs activeId={"edit"} contestId={params.contestId} />
-      <PageName title={"Edit Contest"} />
+      <PageNameNew title={"Edit Contest"}>
+        <Link
+          target={"_blank"}
+          className={"btn btn-accent btn-sm md:btn-md"}
+          href={`/store/play?contestId=${contest.id}`}
+        >
+          Preview
+        </Link>
+      </PageNameNew>
       <div className={"flex flex-row gap-x-6"}>
         <div className={"flex flex-col w-1/2"}>
           <Formik

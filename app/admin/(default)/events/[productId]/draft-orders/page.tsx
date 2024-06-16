@@ -27,6 +27,7 @@ import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { formatDate } from "@utils/date";
 import { SelectInput } from "@components/forms/select-input";
+import { FaCopy } from "react-icons/fa6";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -136,56 +137,71 @@ export default function Page({ params }: any) {
       </div>
 
       {invites.length !== 0 ? (
-        <TableWrapper>
-          <thead className="bg-gray-50">
-            <tr>
-              <TableColumn heading={true}>Shows</TableColumn>
-              <TableColumn heading={true}>URL</TableColumn>
-              <TableColumn heading={true}>Max/Show/Email</TableColumn>
-              <TableColumn heading={true}>Max Tickets</TableColumn>
-              <TableColumn heading={true}>Redemptions</TableColumn>
-              <TableColumn heading={true}>Created At</TableColumn>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {invites.map((d) => (
-              <tr key={d.id}>
-                <TableColumn>
-                  <button
-                    className={"link-primary"}
-                    onClick={() => setDraftOrderInvite(d)}
-                  >
-                    {d.draftOrderInviteVariants.map((v) =>
-                      getVariantShowtimeOnly(v.variant),
-                    )}
-                  </button>
-                </TableColumn>
-
-                <TableColumn>
-                  <div className={"w-64"}>
-                    <Formik
-                      initialValues={{
-                        url: `${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`,
-                      }}
-                      onSubmit={() => {}}
-                    >
-                      <Form>
-                        <TextInput
-                          name={"url"}
-                          onClick={(e: any) => e.target.select()}
+        <div className={"flex gap-4"}>
+          {invites.map((d) => (
+            <div
+              key={d.id}
+              className={
+                "flex bordered border-2 rounded-xl p-4 max-w-sm flex-col"
+              }
+            >
+              <div className={"flex flex-col gap-4 items-start"}>
+                <table className={"table table-sm max-w-sm"}>
+                  <tbody>
+                    <tr>
+                      <td className={"pt-4"}>Showtimes</td>
+                      <td className={"pt-4"}>
+                        {" "}
+                        <button
+                          className={"link-primary"}
+                          onClick={() => setDraftOrderInvite(d)}
+                        >
+                          {d.draftOrderInviteVariants.map((v) =>
+                            getVariantShowtimeOnly(v.variant),
+                          )}
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className={"pt-4"}>URL</td>
+                      <td className={"pt-4"}>
+                        <input
+                          type={"text text-xs"}
+                          value={`${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`}
                         />
-                      </Form>
-                    </Formik>
-                  </div>
-                </TableColumn>
-                <TableColumn>{d.maxTicketsPerShowPerEmail}</TableColumn>
-                <TableColumn>{d.maxTickets}</TableColumn>
-                <TableColumn>{d.totalRedemptions}</TableColumn>
-                <TableColumn>{formatDate(d.created_at)}</TableColumn>
-              </tr>
-            ))}
-          </tbody>
-        </TableWrapper>
+                        <button
+                          onClick={() => {
+                            navigator.clipboard.writeText(
+                              `${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`,
+                            );
+                          }}
+                        >
+                          <FaCopy className={"w-4 h-4"} />
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className={"pt-4"}>Max Tickets per Show per email</td>
+                      <td className={"pt-4"}>{d.maxTicketsPerShowPerEmail}</td>
+                    </tr>
+                    <tr>
+                      <td className={"pt-4"}>Max Tickets</td>
+                      <td className={"pt-4"}>{d.maxTickets}</td>
+                    </tr>
+                    <tr>
+                      <td className={"pt-4"}>Total Redemptions</td>
+                      <td className={"pt-4"}>{d.totalRedemptions}</td>
+                    </tr>
+                    <tr>
+                      <td className={"pt-4"}>Created At</td>
+                      <td className={"pt-4"}>{formatDate(d.created_at)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
       ) : (
         <EmptyListState list={invites} message="No comp invites exist." />
       )}
