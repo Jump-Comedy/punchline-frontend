@@ -33,7 +33,21 @@ export default function Page({ params }: any) {
       await updateContest(values).unwrap();
       refetch();
     },
-    { successMessage: "Contest saved" },
+    {
+      successMessage: (
+        <div>
+          Contest saved -{" "}
+          <Link
+            className={"link"}
+            target={"_blank"}
+            href={`/store/play?contestId=${contest?.id}`}
+          >
+            view contest page in new window.
+          </Link>
+        </div>
+      ),
+      successDisplay: "alert",
+    },
   );
   if (!contest || !games) return <div>Loading...</div>;
   return (
