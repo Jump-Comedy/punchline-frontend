@@ -72,16 +72,19 @@ export default function Page({ params }: any) {
                   name={"thumbnail"}
                 />
 
-                <div className={"flex gap-x-2"}>
-                  <div>{contest.game.name}</div>
-                  <div>
-                    <button
-                      type={"button"}
-                      className={"link"}
-                      onClick={() => setConfigureGameId(contest.game.id)}
-                    >
-                      Configure
-                    </button>
+                <div>
+                  <div className={"label-text mb-1"}>Game</div>
+                  <div className={"flex gap-x-2 items-center"}>
+                    <div className={""}>{contest.game.name}</div>
+                    <div>
+                      <button
+                        type={"button"}
+                        className={"link text-xs"}
+                        onClick={() => setConfigureGameId(contest.game.id)}
+                      >
+                        Configure
+                      </button>
+                    </div>
                   </div>
                 </div>
                 <TextInput label={"Name"} name={"name"} />
@@ -116,7 +119,6 @@ export default function Page({ params }: any) {
                   name={"lost_image"}
                 />
                 <TextInput
-                  textarea={true}
                   label={
                     "Message for people who subscribed and lost the contest."
                   }
