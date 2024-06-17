@@ -5,10 +5,12 @@ export default function CopyToClipboard({
   children,
   text,
   message,
+  onCopy,
 }: {
   children?: React.ReactNode;
   text: string;
   message?: string;
+  onCopy?: () => void;
 }) {
   const [copiedText, copy] = useCopyToClipboard();
   return (
@@ -17,6 +19,9 @@ export default function CopyToClipboard({
         onClick={() => {
           copy(text);
           toast.success(message ? message : "Copied text!");
+          if (onCopy) {
+            onCopy();
+          }
         }}
       >
         {children}
