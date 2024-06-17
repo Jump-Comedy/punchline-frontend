@@ -67,7 +67,9 @@ export default function CopyUrl({ path, children }: CopyUrlProps) {
   if (!brands) return <div></div>;
   return (
     <div>
-      <button onClick={() => setShowModal(true)}>{children}</button>
+      <button type={"button"} onClick={() => setShowModal(true)}>
+        {children}
+      </button>
       {showModal && (
         <dialog className="modal modal-open">
           <div className="modal-box">

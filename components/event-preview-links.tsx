@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { FaCopy, FaExternalLinkAlt, FaQrcode } from "react-icons/fa";
 import { makeSlugUrl } from "../utils/slug";
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
 import QrCode from "./qr-code";
 import slugify from "slugify";
+import CopyUrl from "@components/copy-url";
 
 type EventPreviewLinksProps = {
   id?: string;
@@ -28,17 +27,13 @@ export default function EventPreviewLinks({
             <FaExternalLinkAlt />
             &nbsp;&nbsp;Preview
           </Link>
-          <button
-            type={"button"}
-            className="float-right btn btn-accent btn-xs"
-            onClick={() => {
-              navigator.clipboard.writeText(makeSlugUrl(`e/${handle}`));
-              toast.success("Copied URL!", toastOptions);
-            }}
-          >
-            <FaCopy />
-            {isGiftCard ? "Copy Gift Card URL" : "Copy Event URL"}
-          </button>
+          <CopyUrl path={`/e/${handle}`}>
+            <div className="float-right btn btn-accent btn-xs">
+              <FaCopy />
+              {isGiftCard ? "Copy Gift Card URL" : "Copy Event URL"}
+            </div>
+          </CopyUrl>
+
           <QrCode
             data={makeSlugUrl(`e/${handle}`)}
             buttonClassNames={"btn btn-accent btn-xs"}
