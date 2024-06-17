@@ -44,8 +44,10 @@ import ConfirmPromptButton from "./confirm-prompt-button";
 import { consolidatedShowtimes } from "./variant-info";
 import DraftStatus from "./draft-status";
 import SmallEventThumbnail from "./small-event-thumbnail";
+import CreateEvent from "@components/create-event";
 
 const md5 = require("md5");
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 function getCampaignLink(
   productId: string,
@@ -76,6 +78,8 @@ export default function AdminEventList({
   const [showCampaignsModal, setShowCampaignsModal] = useState(false);
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
+  const [showCreateEventModal, setShowCreateEventModal] = useState(false);
+  const v2_create_event_flag_enabled = useFeatureFlagEnabled("v2_create_event");
 
   useEffect(() => {
     scrollToTop();
@@ -288,13 +292,21 @@ export default function AdminEventList({
             )}
           </div>
           {!showSearchBox && (
-            <div>
+            <div className={"flex gap-x-2"}>
               <Link
                 href={"/admin/events/create"}
                 className={"btn btn-primary btn-sm sm:btn-md"}
               >
                 Create Event
               </Link>
+              {v2_create_event_flag_enabled && (
+                <button
+                  onClick={() => setShowCreateEventModal(true)}
+                  className={"btn btn-primary btn-sm sm:btn-md"}
+                >
+                  Create Event New
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -465,6 +477,13 @@ export default function AdminEventList({
           </TableWrapper>
         </div>
       </dialog>
+
+      {showCreateEventModal && (
+        <CreateEvent
+          onSuccess={() => setShowCreateEventModal(false)}
+          onCancel={() => setShowCreateEventModal(false)}
+        />
+      )}
     </>
   );
 }
