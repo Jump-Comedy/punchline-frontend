@@ -1,13 +1,13 @@
 "use client";
-import { OrderTabs } from "../../../../../../components/order-tabs";
-import { PageName } from "../../../../../../components/page-name";
+import { OrderTabs } from "@components/order-tabs";
+import { PageName } from "@components/page-name";
 import { Form, Formik } from "formik";
-import { TextInput } from "../../../../../../components/forms/text-input";
+import { TextInput } from "@components/forms/text-input";
 import * as React from "react";
 import { useState } from "react";
-import { useLazyFindOrdersQuery } from "../../../../../../store/apiSlice";
+import { useLazyFindOrdersQuery } from "@store/apiSlice";
 import { Order } from "@medusajs/medusa";
-import OrderList from "../../../../../../components/order-list";
+import OrderList from "@components/order-list";
 
 export type FindOrderValues = {
   orderDisplayId: string;
@@ -23,10 +23,16 @@ export default function Page() {
       <PageName title={"Find Order"} />
 
       <p className={"mt-2 text-sm text-gray-700"}>
-        You can use an Order ID or a customer email to look up an order.
+        You can look up an order using an Order ID, customer email, or customer
+        name. If you provide information in multiple fields, the search will
+        match results against all of them.
       </p>
       <Formik
-        initialValues={{ orderDisplayId: "", customerEmail: "" }}
+        initialValues={{
+          orderDisplayId: "",
+          customerEmail: "",
+          customerName: "",
+        }}
         onSubmit={async (values: FindOrderValues) => {
           try {
             const orders = await findOrders(values).unwrap();
@@ -41,6 +47,11 @@ export default function Page() {
               <TextInput
                 label="Customer Email"
                 name="customerEmail"
+                type="text"
+              />
+              <TextInput
+                label="Customer Name"
+                name="customerName"
                 type="text"
               />
 
