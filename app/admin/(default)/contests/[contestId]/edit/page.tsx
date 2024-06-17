@@ -37,13 +37,13 @@ export default function Page({ params }: any) {
       successMessage: (
         <div>
           Contest saved -{" "}
-          <Link
+          <a
             className={"link"}
             target={"_blank"}
             href={`/store/play?contestId=${contest?.id}`}
           >
             view contest page in new window.
-          </Link>
+          </a>
         </div>
       ),
       successDisplay: "alert",
@@ -88,12 +88,6 @@ export default function Page({ params }: any) {
           >
             {(props) => (
               <Form className={"flex flex-col gap-y-6"}>
-                <SingleImageUploadAndDisplay
-                  instructions={"Contest Image"}
-                  formProps={props}
-                  name={"thumbnail"}
-                />
-
                 <div>
                   <div className={"label-text mb-1"}>Game</div>
                   <div className={"flex gap-x-2 items-center"}>
