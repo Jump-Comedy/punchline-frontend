@@ -52,7 +52,7 @@ const SingleUrl = ({
 );
 
 function getBaseUrl() {
-  return `${window.location.protocol}//${window.location.hostname}${window.location.port === "80" || window.location.port === "443" ? "" : `:${window.location.port}`}`;
+  return `${window.location.protocol}//${window.location.hostname}${window.location.port && (window.location.port === "80" || window.location.port === "443") ? "" : `:${window.location.port}`}`;
 }
 function getJumpUrl(path: string) {
   return `${getBaseUrl()}${path}`;
