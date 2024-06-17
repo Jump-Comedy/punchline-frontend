@@ -21,10 +21,14 @@ import { AccountSettingsTab } from "@components/account-settings-tab";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useAppDispatch } from "@store/store";
 import { ReminderNotificationStrategy } from "@models/models";
+import {useUpdateIndividualAccountSettingsMutation} from "@store/adsSlice";
+import {EditableField} from "@components/forms/editable-field";
+import DomainStatus from "@components/domain-status";
 
 export default function Page() {
   const account = useSelector(selectAccount);
   const [updateAccountSettings] = useUpdateAccountSettingsMutation();
+  const [updateIndividualAccountSettings] = useUpdateIndividualAccountSettingsMutation();
   const dispatch = useAppDispatch();
 
   const submit = useErrorHandler(
@@ -38,62 +42,163 @@ export default function Page() {
     { successMessage: "Settings updated" },
   );
 
+    const handleUpdateIndividualSetting = useErrorHandler(
+        async (values) => {
+            if (!account) return;
+            await updateIndividualAccountSettings({
+                value: values.value,
+                name: values.name,
+                account_id: account.id,
+            }).unwrap();
+        },
+        { successMessage: "Updated setting" },
+    );
+
+
+
   if (!account) return <div>Loading...</div>;
   return (
     <>
       <ToastContainer />
       <AccountSettingsTab activeId={"basic"} />
 
-      <Formik
-        initialValues={{
-          name: account.name,
-          paymentStrategy: account.paymentStrategy,
-          replyToEmail: account.replyToEmail,
-          fromEmailName: account.fromEmailName,
-          country: account.country,
-          chargeTaxesByDefault: account.chargeTaxesByDefault,
-          province: account.province,
-          sendSaleNotificationsStrategy: account.sendSaleNotificationsStrategy,
-          paymentCurrency: account.paymentCurrency,
-          orderCompleteMessage: account.orderCompleteMessage,
-          marketingStrategy: account.marketingStrategy.toString(),
-          reminderNotificationStrategy: account.reminderNotificationStrategy
-            ? account.reminderNotificationStrategy.toString()
-            : ReminderNotificationStrategy.DO_NOT_SEND,
-          alternateOrderNotificationEmail:
-            account.alternateOrderNotificationEmail,
-        }}
-        onSubmit={submit}
-      >
-        {(props) => (
-          <Form>
-            <div className="grid grid-cols-4 auto-cols-min border-gray-400 divide-gray-200 divide-y-2">
-              <div className="bg-gray-100 p-4 font-bold">Account Name</div>
+        <div className="overflow-x-auto">
+            <table className="table table-lg">
+                <tbody>
+                <tr>
+                    <th className={"bg-gray-50 w-1/4"}>Account Name</th>
+                    <td>
+                        <div
+                            className={"flex flex-col md:flex-row items-center gap-x-2"}
+                        >
+                            <div>
+                                <EditableField
+                                    initialValues={{name: "name", value: account.name}}
+                                    display={account.name}
+                                    onSave={handleUpdateIndividualSetting}
+                                    emptyDisplay={"Add Name"}
+                                >
+                                    {(props: any) => <TextInput name={"value"}/>}
+                                </EditableField>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <th className={"bg-gray-50 w-1/4"}>Location</th>
+                    <td>
+                        <div
+                            className={"flex flex-col md:flex-row items-center gap-x-2"}
+                        >
+                            <div>Country:</div>
+                            <div>
+                                <EditableField
+                                    initialValues={{name: "country", value: account.country}}
+                                    display={account.country}
+                                    onSave={handleUpdateIndividualSetting}
+                                    emptyDisplay={"Add Country"}
+                                >
+                                    {(props: any) => <CountryField name={"value"}/>}
+                                </EditableField>
+                            </div>
+                        </div>
+                        <div
+                            className={"flex flex-col md:flex-row items-center gap-x-2"}
+                        >
+                            <div>Province:</div>
+                            <div>
+                                <EditableField
+                                    initialValues={{name: "province", value: account.province}}
+                                    display={account.province}
+                                    onSave={handleUpdateIndividualSetting}
+                                    emptyDisplay={"Add Province"}
+                                >
+                                    {(props: any) => <ProvincesField name={"value"}/>}
+                                </EditableField>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <th className={"bg-gray-50 w-1/4"}>Payment</th>
+                    <td>
+                        <div
+                            className={"flex flex-col md:flex-row items-center gap-x-2"}
+                        >
+                            <div>How do you want to get paid?</div>
+                            <div>
+                                <EditableField
+                                    initialValues={{name: "payment_strategy", value: account.paymentStrategy}}
+                                    display={account.paymentStrategy}
+                                    onSave={handleUpdateIndividualSetting}
+                                    emptyDisplay={""}
+                                >
+                                    {(props: any) => <SelectInput
+                                        label="How you want to get paid? (can be overridden at event level)"
+                                        name="value"
+                                        optionDisplayField="name"
+                                        optionValueField="id"
+                                        defaultDisplay="Select an option"
+                                        options={PAYMENT_STRATEGIES}
+                                    />}
+                                </EditableField>
+                            </div>
+                        </div>
+                        <div
+                            className={"flex flex-col md:flex-row items-center gap-x-2"}
+                        >
+                            <div>Payment Currency:</div>
+                            <div>
+                                <EditableField
+                                    initialValues={{name: "payment_currency", value: account.paymentCurrency}}
+                                    display={account.paymentCurrency}
+                                    onSave={handleUpdateIndividualSetting}
+                                    emptyDisplay={"Add Payment Currency"}
+                                >
+                                    {(props: any) =>
+                                        <CurrencyField
+                                            label={"Payment Currency"}
+                                            name={"value"}
+                                        />
+                                    }
+                                </EditableField>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <Formik
+            initialValues={{
+                name: account.name,
+                paymentStrategy: account.paymentStrategy,
+                replyToEmail: account.replyToEmail,
+                fromEmailName: account.fromEmailName,
+                country: account.country,
+                chargeTaxesByDefault: account.chargeTaxesByDefault,
+                province: account.province,
+                sendSaleNotificationsStrategy: account.sendSaleNotificationsStrategy,
+                paymentCurrency: account.paymentCurrency,
+                orderCompleteMessage: account.orderCompleteMessage,
+                marketingStrategy: account.marketingStrategy.toString(),
+                reminderNotificationStrategy: account.reminderNotificationStrategy
+                    ? account.reminderNotificationStrategy.toString()
+                    : ReminderNotificationStrategy.DO_NOT_SEND,
+                alternateOrderNotificationEmail:
+                account.alternateOrderNotificationEmail,
+            }}
+            onSubmit={submit}
+        >
+            {(props) => (
+                <Form>
+                    <div className="grid grid-cols-4 auto-cols-min border-gray-400 divide-gray-200 divide-y-2">
+
+
+                        <div className="bg-gray-100 p-4 font-bold">Payment</div>
               <div className="col-span-3 p-4">
-                <TextInput
-                  label={"Account Name (shows in top right)"}
-                  name={"name"}
-                />
-              </div>
-              <div className="bg-gray-100 p-4 font-bold">Location</div>
-              <div className="col-span-3 p-4">
-                <CountryField />
-                <ProvincesField />
-              </div>
-              <div className="bg-gray-100 p-4 font-bold">Payment</div>
-              <div className="col-span-3 p-4">
-                <SelectInput
-                  label="How you want to get paid? (can be overridden at event level)"
-                  name="paymentStrategy"
-                  optionDisplayField="name"
-                  optionValueField="id"
-                  defaultDisplay="Select an option"
-                  options={PAYMENT_STRATEGIES}
-                />
-                <CurrencyField
-                  label={"Payment Currency"}
-                  name={"paymentCurrency"}
-                />
                 <CheckboxInput
                   defaultChecked={props.values.chargeTaxesByDefault}
                   value={true}

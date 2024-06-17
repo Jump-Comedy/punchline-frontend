@@ -2,6 +2,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { adsBaseQuery } from "./customBaseQuery";
 import {
+  Account,
   AdditionalCheckoutField,
   AdPlatformAccount,
   AdPlatformCampaign,
@@ -593,6 +594,17 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    updateIndividualAccountSettings: builder.mutation<void, {
+      value: string,
+      name: string,
+      account_id: string,
+    }>({
+      query: (payload) => ({
+        url: `/api/accounts/${payload.account_id}/settings`,
+        method: "POST",
+        body: {name: payload.name, value: payload.value},
+      }),
+    }),
     getBrandByDomain: builder.query<{ status: string; data?: Brand }, string>({
       query: (domain) => ({ url: `/store/brands/${domain}` }),
     }),
@@ -810,6 +822,7 @@ export const {
   useDeleteMenuItemMutation,
   useDeleteMenuMutation,
   useGetMenusByBrandQuery,
+  useUpdateIndividualAccountSettingsMutation,
   useRedeemTicketMutation,
   useLazyGetDomainConfigQuery,
   useUpdateBrandSettingMutation,
