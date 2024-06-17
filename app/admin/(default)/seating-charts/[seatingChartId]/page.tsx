@@ -1,7 +1,6 @@
 "use client";
 import SeatingChartForm from "@components/seating-chart-form";
 import { PageName } from "@components/page-name";
-import Link from "next/link";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { Form, Formik } from "formik";
@@ -410,6 +409,17 @@ export default function Page({ params }: any) {
                         props.submitForm();
                       }}
                       src={"https://i.imgur.com/5mmkGDx.png"}
+                      height={50}
+                      width={50}
+                      alt={"Bar"}
+                    />
+
+                    <Image
+                      onClick={() => {
+                        props.values.type = "fire-exit";
+                        props.submitForm();
+                      }}
+                      src={"https://i.imgur.com/owkr9CA.png"}
                       height={50}
                       width={50}
                       alt={"Bar"}
