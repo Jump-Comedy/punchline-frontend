@@ -1784,11 +1784,19 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
+    createProduct: builder.mutation<Product, CreateProductRequest>({
+      query: (payload) => ({
+        url: `/admin/v2/products`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateProductMutation,
   useAddToGuestListMutation,
   useAddGiftCardCodesByOrderIdMutation,
   useCreateDraftOrderInviteWithEmailMutation,
@@ -2019,3 +2027,11 @@ export const {
 function cacheBusterQueryParams(): { cache: number } {
   return { cache: Math.random() };
 }
+
+export type CreateProductRequest = {
+  title: string;
+  place_id: string;
+  showtime: string;
+  is_virtual: boolean;
+  account_id: string;
+};
