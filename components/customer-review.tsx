@@ -3,7 +3,8 @@ import { getVariantShowtimeOnly } from "@components/variant-info";
 import { formatDate } from "@utils/date";
 import * as React from "react";
 import { Customer, Review } from "@models/models";
-import { FaCircleCheck } from "react-icons/fa6";
+import { FaCircleCheck, FaCopy } from "react-icons/fa6";
+import CopyToClipboard from "@components/copy-to-clipboard";
 
 export default function CustomerReview({
   review,
@@ -26,9 +27,21 @@ export default function CustomerReview({
         </div>
         <div className={"text-xs"}>
           {customer ? (
-            <>
-              {customer.first_name} {customer.last_name}
-            </>
+            <div className={"flex gap-x-2"}>
+              <div>
+                {customer.first_name} {customer.last_name}
+              </div>
+              <div>
+                <CopyToClipboard text={customer.email} message={"Copied email"}>
+                  <div className={"flex gap-x-2 items-center"}>
+                    <div>{customer.email}</div>
+                    <div>
+                      <FaCopy />
+                    </div>
+                  </div>
+                </CopyToClipboard>
+              </div>
+            </div>
           ) : (
             <div className={"flex gap-x-2 items-center"}>
               <FaCircleCheck className={"text-lg text-blue-600"} />
