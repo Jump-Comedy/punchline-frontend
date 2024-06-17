@@ -30,11 +30,13 @@ export default function Page() {
       {contests.length !== 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
-            <TableColumn heading={true}>Image</TableColumn>
-            <TableColumn heading={true}>Name</TableColumn>
-            <TableColumn heading={true}>Game</TableColumn>
-            <TableColumn heading={true}>Entries</TableColumn>
-            <TableColumn heading={true}>Download QR Code</TableColumn>
+            <tr>
+              <TableColumn heading={true}>Image</TableColumn>
+              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>Game</TableColumn>
+              <TableColumn heading={true}>Entries</TableColumn>
+              <TableColumn heading={true}>Download QR Code</TableColumn>
+            </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {contests.map((c) => (
