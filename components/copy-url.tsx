@@ -76,7 +76,6 @@ export default function CopyUrl({ path, children }: CopyUrlProps) {
             <div className={"flex flex-col gap-y-6 items-center w-full"}>
               <div className={"flex flex-col gap-1 items-center"}>
                 <h3 className={"font-bold text-lg"}>Copy URL</h3>
-                <p className={"text-sm"}>All URLs lead to the same page.</p>
               </div>
               <SingleUrl
                 label={"jumpcomedy.com URL"}
