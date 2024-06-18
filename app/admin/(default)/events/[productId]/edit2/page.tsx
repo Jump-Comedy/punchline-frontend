@@ -26,31 +26,33 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <div>
-        <EditableField
-          initialValues={{ name: product.title }}
-          onSave={async () => undefined}
-          display={product.title}
-        >
-          {(props: any) => (
-            <TextInput label="Event Title" name="name" type="text" />
-          )}
-        </EditableField>
-      </div>
-      <div>
-        <EditableField
-          initialValues={{ name: product.status }}
-          onSave={async () => undefined}
-          display={product.status}
-        >
-          {(props: any) => (
-            <SelectInput
-              label={"Status"}
-              name={"name"}
-              options={["published", "draft"]}
-            />
-          )}
-        </EditableField>
+      <div className={"max-w-sm flex flex-col gap-y-4"}>
+        <div>
+          <EditableField
+            initialValues={{ name: product.title }}
+            onSave={async () => undefined}
+            display={product.title}
+          >
+            {(props: any) => (
+              <TextInput label="Event Title" name="name" type="text" />
+            )}
+          </EditableField>
+        </div>
+        <div>
+          <EditableField
+            initialValues={{ name: product.status }}
+            onSave={async () => undefined}
+            display={product.status}
+          >
+            {(props: any) => (
+              <SelectInput
+                label={"Status"}
+                name={"name"}
+                options={["published", "draft"]}
+              />
+            )}
+          </EditableField>
+        </div>
         <div>
           {productCategories.length > 1 && (
             <EditableField

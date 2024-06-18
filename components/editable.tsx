@@ -23,7 +23,7 @@ export default function Editable({
   clickToEdit,
 }: EditableProps) {
   return (
-    <div className={"flex flex-col md:flex-row gap-x-2 items-center"}>
+    <div className={"flex flex-col gap-x-2"}>
       {!editing && (
         <div className={"flex gap-x-2"}>
           {!clickToEdit && (
@@ -52,25 +52,25 @@ export default function Editable({
       )}
       {editing && (
         <div
-          className={"flex flex-col md:flex-row gap-2"}
+          className={"flex flex-col gap-2"}
           onBlur={saveOnBlur ? onSave : undefined}
         >
           <div>{children}</div>
           {!saveOnBlur && (
-            <div className={"flex flex-row gap-2 items-center justify-center"}>
-              <button
-                type={"button"}
-                onClick={() => setEditing(false)}
-                className={"btn btn-xs"}
-              >
-                Cancel
-              </button>
+            <div className={"flex gap-2 flex-row-reverse"}>
               <button
                 onClick={isButton && onSave ? onSave : undefined}
                 type={isButton ? "button" : "submit"}
-                className={"btn btn-xs btn-accent"}
+                className={"link text-sm"}
               >
                 Save
+              </button>
+              <button
+                type={"button"}
+                onClick={() => setEditing(false)}
+                className={"link text-sm"}
+              >
+                Cancel
               </button>
             </div>
           )}
