@@ -1970,6 +1970,7 @@ export const {
   useGetProductCategoriesForUserQuery,
   useLazyGetDiscountQuery,
   useGetRegionsQuery,
+  useLazyGetRegionsQuery,
   useLazyGetDiscountsByProductIdQuery,
   useLazyGetDiscountsByAccountIdQuery,
   useAddDiscountByProductIdMutation,
