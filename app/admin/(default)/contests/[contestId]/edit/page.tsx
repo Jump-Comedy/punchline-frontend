@@ -20,6 +20,7 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import { CONTEST_ENTRY_RULES } from "@utils/reference";
 import ConfigureGame from "@components/configure-game";
 import { PageNameNew } from "@components/page-name-new";
+import TiptapEditor from "@components/tiptap-editor";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -124,11 +125,15 @@ export default function Page({ params }: any) {
                   }
                   name={"marketing_opt_in_prompt"}
                 />
-                <TextInput
-                  textarea={true}
-                  label={"Terms & Conditions"}
-                  name={"terms"}
-                />
+                <div className={"mb-10"}>
+                  <div className={"label-text mb-1"}>Terms and Conditions</div>
+                  <TiptapEditor
+                    onUpdate={(html: string) => {
+                      props.setFieldValue("terms", html);
+                    }}
+                    content={props.values.terms as string}
+                  />
+                </div>
                 <SingleImageUploadAndDisplay
                   instructions={"Image seen when prize not won"}
                   formProps={props}
