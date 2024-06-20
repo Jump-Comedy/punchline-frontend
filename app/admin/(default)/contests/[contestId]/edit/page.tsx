@@ -138,6 +138,7 @@ export default function Page({ params }: any) {
                 <div className={"mb-10"}>
                   <div className={"label-text mb-1"}>Terms and Conditions</div>
                   <TiptapEditor
+                    height={300}
                     onUpdate={(html: string) => {
                       props.setFieldValue("terms", html);
                     }}
