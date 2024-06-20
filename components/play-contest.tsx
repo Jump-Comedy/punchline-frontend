@@ -150,7 +150,12 @@ export default function PlayContest({ contestId }: { contestId: number }) {
               </>
             )}
             {contest.terms && (
-              <iframe height={200} width={"100%"} srcDoc={contest.terms} />
+              <iframe
+                className={"border-2"}
+                height={200}
+                width={"100%"}
+                srcDoc={contest.terms}
+              />
             )}
           </form>
         </dialog>
