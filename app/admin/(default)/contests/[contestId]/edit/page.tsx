@@ -80,6 +80,7 @@ export default function Page({ params }: any) {
               subscribed_lost_text: contest.subscribed_lost_text,
               thumbnail: contest.thumbnail,
               terms: contest.terms,
+              rules: contest.rules,
               marketing_opt_in_prompt: contest.marketing_opt_in_prompt,
               entry_rule: contest.entry_rule,
               game_config: contest.game_config,
@@ -125,6 +126,15 @@ export default function Page({ params }: any) {
                   }
                   name={"marketing_opt_in_prompt"}
                 />
+                <div className={"mb-10"}>
+                  <div className={"label-text mb-1"}>Rules</div>
+                  <TiptapEditor
+                    onUpdate={(html: string) => {
+                      props.setFieldValue("rules", html);
+                    }}
+                    content={props.values.rules as string}
+                  />
+                </div>
                 <div className={"mb-10"}>
                   <div className={"label-text mb-1"}>Terms and Conditions</div>
                   <TiptapEditor
