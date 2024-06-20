@@ -141,8 +141,16 @@ export default function PlayContest({ contestId }: { contestId: number }) {
                 venue/promoter
               </li>
             </ol>
+            <div className={"divider"} />
+
+            {contest.rules && (
+              <>
+                <div dangerouslySetInnerHTML={{ __html: contest.rules }}></div>
+                <div className={"divider"} />
+              </>
+            )}
             {contest.terms && (
-              <div dangerouslySetInnerHTML={{ __html: contest.terms }}></div>
+              <iframe height={200} width={"100%"} srcDoc={contest.terms} />
             )}
           </form>
         </dialog>
