@@ -224,7 +224,7 @@ export class SeatingChartContainer extends Container {
             fill: 0x000000,
             align: "center",
           },
-          { make_draggable: true },
+          { make_draggable: true, allow_delete: true },
         ),
       );
     }
@@ -261,7 +261,10 @@ export class SeatingChartContainer extends Container {
       } else if (s.type === "GenericObject") {
         newElement = new GenericObject(s, this.showDeleteOptionOnObjects);
       } else if (s.type === "Label") {
-        newElement = new Label(s.text, s.style);
+        newElement = new Label(s.text, s.style, {
+          allow_delete: this.showDeleteOptionOnObjects,
+          make_draggable: this.showSeatingLabels,
+        });
         newElement.x = s.x;
         newElement.y = s.y;
       }
