@@ -25,6 +25,11 @@ export default function PlayContest({ contestId }: { contestId: number }) {
   const locationInfo = useLocationInfo();
   const submitForm = useErrorHandler(
     async (values: CreateContestEntryRequest) => {
+      if (!values.termsOfService) {
+        throw new Error(
+          "You must accept the terms of game play by checking the checkbox.",
+        );
+      }
       values.location_info = locationInfo;
       const contestEntry = await createContestEntry(values).unwrap();
       setContestEntry(contestEntry);
@@ -76,7 +81,8 @@ export default function PlayContest({ contestId }: { contestId: number }) {
                   <TextInput name={"email"} label={"Email"} />
                   <div>
                     <CheckboxInput
-                      name={"tos_accepted"}
+                      name={"termsOfService"}
+                      value={true}
                       label={
                         <span>
                           I agree to the{" "}
