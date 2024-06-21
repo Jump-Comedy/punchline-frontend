@@ -467,6 +467,7 @@ export type Contest = {
   game_config: Record<string, any>;
   lost_image: string;
   rules: string;
+  prizes: Prize[];
 };
 
 export type ContestEntry = {

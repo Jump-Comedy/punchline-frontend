@@ -159,7 +159,6 @@ export default function PlayContest({ contestId }: { contestId: number }) {
             )}
           </form>
         </dialog>
-
         {contestEntry && (
           <ContestGames contest={contest} contestEntry={contestEntry} />
         )}
