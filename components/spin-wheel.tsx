@@ -62,8 +62,6 @@ function generateData(
   if (!base_color) {
     lo = structuredClone(losingOptions);
   } else {
-    console.log("I ", base_color);
-    console.log("SPIN WH", spinWheelColors);
     lo = spinWheelColors[base_color].map((color) => ({
       option: "",
       style: { backgroundColor: color },
