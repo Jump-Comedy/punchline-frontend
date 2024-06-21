@@ -111,9 +111,14 @@ export default function SpinWheel({
         }}
       />
       <div>
-        <button className={"btn btn-primary"} onClick={() => setMustSpin(true)}>
-          Spin
-        </button>
+        {!mustSpin && (
+          <button
+            className={`btn btn-primary`}
+            onClick={() => setMustSpin(true)}
+          >
+            Spin
+          </button>
+        )}
       </div>
     </div>
   );
