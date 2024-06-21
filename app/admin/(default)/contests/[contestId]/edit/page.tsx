@@ -115,6 +115,11 @@ export default function Page({ params }: any) {
                   optionValueField={"id"}
                   optionDisplayField={"name"}
                 />
+                <SingleImageUploadAndDisplay
+                  instructions={"Header Image"}
+                  formProps={props}
+                  name={"thumbnail"}
+                />
                 <TextInput
                   textarea={true}
                   label={"Description"}
