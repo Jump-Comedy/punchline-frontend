@@ -576,7 +576,7 @@ export default function Page({ params }: any) {
               {(props) => (
                 <Form>
                   <div className={"flex flex-col gap-y-6"}>
-                    <TextInput name={"text"} label={"Text"} />
+                    <TextInput textarea name={"text"} label={"Text"} />
                   </div>
                   <div className={"modal-action"}>
                     <button
