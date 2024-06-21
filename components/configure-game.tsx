@@ -1,8 +1,8 @@
 import { useGetContestQuery, useGetGameQuery } from "@store/adsSlice";
 import { Form, Formik } from "formik";
 import React from "react";
-import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
+import { SelectInput } from "@components/forms/select-input";
 
 type ConfigureGameProps = {
   game_id: number;
@@ -30,23 +30,24 @@ export default function ConfigureGame({
         {game.identifier === "spin-wheel" && (
           <div>
             <Formik
-              onSubmit={(values: { winning_slice_label: string }) => {
+              onSubmit={(values: { base_color: string }) => {
                 handleSave({
                   fields: {
-                    winning_slice_label: { value: values.winning_slice_label },
+                    base_color: { value: values.base_color },
                   },
                 });
               }}
               initialValues={{
-                winning_slice_label:
-                  contest.game_config.fields?.winning_slice_label?.value,
+                base_color: contest.game_config.fields?.base_color?.value,
               }}
             >
               <Form>
                 <div className={"flex flex-col gap-y-6"}>
-                  <TextInput
-                    name={"winning_slice_label"}
-                    label={"Winning Slice Label"}
+                  <SelectInput
+                    defaultDisplayValue={""}
+                    defaultDisplay={"Select a Color Theme"}
+                    name={"base_color"}
+                    options={["green", "blue", "yellow", "red"]}
                   />
                 </div>
                 <div className={"modal-action"}>

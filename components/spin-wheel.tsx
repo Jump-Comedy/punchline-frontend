@@ -3,6 +3,7 @@ import { WheelData } from "react-custom-roulette/dist/components/Wheel/types";
 import dynamic from "next/dynamic";
 import { Prize } from "@models/models";
 import { getSpinResultIndex } from "@utils/spin-wheel-prize-picker";
+import spinWheelColors, { SpinWheelColors } from "@utils/spin-wheel-colors";
 
 const losingOptions = [
   { option: "", style: { backgroundColor: "#abcdee" } },
@@ -52,8 +53,22 @@ function getRandomUniqueIntegers(
   return Array.from(uniqueNumbers);
 }
 
-function generateData(sectionCount: number, prizes: Prize[]) {
-  const lo = structuredClone(losingOptions);
+function generateData(
+  sectionCount: number,
+  prizes: Prize[],
+  base_color?: SpinWheelColors,
+) {
+  let lo;
+  if (!base_color) {
+    lo = structuredClone(losingOptions);
+  } else {
+    console.log("I ", base_color);
+    console.log("SPIN WH", spinWheelColors);
+    lo = spinWheelColors[base_color].map((color) => ({
+      option: "",
+      style: { backgroundColor: color },
+    }));
+  }
   let data = [];
   for (let i = 0; i < sectionCount; i++) {
     data.push({
@@ -92,7 +107,11 @@ export default function SpinWheel({
   const [spinResultIndex, setSpinResultIndex] = useState<number>();
 
   useEffect(() => {
-    const data = generateData(sectionCount, prizes);
+    const data = generateData(
+      sectionCount,
+      prizes,
+      config.fields?.base_color?.value,
+    );
     setData(data);
     setSpinResultIndex(getSpinResultIndex(data, winning_prize_id, prizes));
   }, [sectionCount]);
