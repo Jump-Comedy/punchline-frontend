@@ -16,6 +16,7 @@ import { SeatAllocation, SeatPrice } from "@models/models";
 import { Rubberband } from "./make-rubberband";
 import GenericObject from "./generic-object";
 import { Viewport } from "pixi-viewport";
+import { Label } from "@utils/seating-map/label";
 
 export type OnAdminSeatSelectProps = {
   openSeats: Seat[];
@@ -184,7 +185,7 @@ export class SeatingChartContainer extends Container {
     );
   }
 
-  addObject(params: { type: string }) {
+  addObject(params: { type: string; value?: string }) {
     if (params.type === "washroom") {
       this.addChild(
         new GenericObject({ url: "https://i.imgur.com/AcOdn9U.png" }, true),
@@ -212,6 +213,19 @@ export class SeatingChartContainer extends Container {
     } else if (params.type === "accessible") {
       this.addChild(
         new GenericObject({ url: "https://i.imgur.com/5mmkGDx.png" }, true),
+      );
+    } else if (params.type === "text" && params.value) {
+      this.addChild(
+        new Label(
+          params.value,
+          {
+            fontFamily: "Arial",
+            fontSize: 12,
+            fill: 0x000000,
+            align: "center",
+          },
+          { make_draggable: true },
+        ),
       );
     }
   }
@@ -246,6 +260,10 @@ export class SeatingChartContainer extends Container {
         );
       } else if (s.type === "GenericObject") {
         newElement = new GenericObject(s, this.showDeleteOptionOnObjects);
+      } else if (s.type === "Label") {
+        newElement = new Label(s.text, s.style);
+        newElement.x = s.x;
+        newElement.y = s.y;
       }
       if (newElement) {
         this.addChild(newElement);

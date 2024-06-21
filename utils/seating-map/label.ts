@@ -1,11 +1,19 @@
 import { Text, TextStyle } from "pixi.js";
 import _ from "lodash";
+import { setDraggable } from "@utils/seating-map/make-draggable";
 
 export class Label extends Text {
   type = "Label";
 
-  constructor(text: string, style: Partial<TextStyle>) {
+  constructor(
+    text: string,
+    style: Partial<TextStyle>,
+    options?: { make_draggable: boolean },
+  ) {
     super(text, style);
+    if (options?.make_draggable) {
+      setDraggable(this);
+    }
   }
 
   toJson() {

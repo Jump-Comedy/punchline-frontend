@@ -39,6 +39,7 @@ export default function Page({ params }: any) {
   const [seat, setSeat] = useState<Seat>();
   const [seatingBlock, setSeatingBlock] = useState<SeatingBlock>();
   const [editSeatCallback, setEditSeatCallback] = useState<any>();
+  const [showTextModal, setShowTextModal] = useState(false);
   const [editSeatingBlockCallback, setEditSeatingBlockCallback] =
     useState<any>();
 
@@ -132,6 +133,12 @@ export default function Page({ params }: any) {
               onClick={() => setOpenAddGenericObject(true)}
             >
               Add an Object
+            </button>
+            <button
+              className={"btn btn-accent"}
+              onClick={() => setShowTextModal(true)}
+            >
+              Add Text
             </button>
           </div>
           <div className={"flex gap-x-2"}>
@@ -543,6 +550,44 @@ export default function Page({ params }: any) {
 
                       <button className="btn btn-primary">Save Seat</button>
                     </div>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </dialog>
+      )}
+
+      {showTextModal && (
+        <dialog className={`modal modal-open`}>
+          <div className={`modal-box`}>
+            <h3 className="font-bold text-lg">Add Text</h3>
+            <p>Add some text to the seating chart.</p>
+            <Formik
+              onSubmit={(values: { text: string }) => {
+                seatingChartContainer?.addObject({
+                  type: "text",
+                  value: values.text,
+                });
+                setShowTextModal(false);
+              }}
+              initialValues={{ text: "" }}
+            >
+              {(props) => (
+                <Form>
+                  <div className={"flex flex-col gap-y-6"}>
+                    <TextInput name={"text"} label={"Text"} />
+                  </div>
+                  <div className={"modal-action"}>
+                    <button
+                      className={"btn"}
+                      onClick={() => setShowTextModal(false)}
+                    >
+                      Close
+                    </button>
+                    <button className={"btn btn-primary"} type={"submit"}>
+                      Add Text
+                    </button>
                   </div>
                 </Form>
               )}
