@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useEffect, useRef } from "react";
+import { useErrorHandler } from "@hooks/error-handler";
 
 const QRCode = require("qrcode");
 
@@ -9,12 +10,18 @@ export default function QrCode({
   fileNameWithoutExtension,
   showLinkOnly,
   downloadLinkText,
+  children,
+  message,
+  onDownload,
 }: {
   buttonClassNames?: string;
   data: string;
   fileNameWithoutExtension: string;
   showLinkOnly?: boolean;
   downloadLinkText?: string | React.ReactNode;
+  children?: React.ReactNode;
+  message?: string;
+  onDownload?: () => void;
 }) {
   const qrcodeRef = useRef<any>(null);
   const downloadLinkRef = useRef<any>(null);
@@ -31,18 +38,24 @@ export default function QrCode({
     );
   }, [data, fileNameWithoutExtension]);
 
-  const download = (e: any) => {
-    e.preventDefault();
-    const link = downloadLinkRef.current;
-    link.setAttribute("download", `${fileNameWithoutExtension}.png`);
-    link.setAttribute(
-      "href",
-      qrcodeRef.current
-        .toDataURL("image/png")
-        .replace("image/png", "image/octet-stream"),
-    );
-    link.click();
-  };
+  const download = useErrorHandler(
+    async (e: any) => {
+      e.preventDefault();
+      const link = downloadLinkRef.current;
+      link.setAttribute("download", `${fileNameWithoutExtension}.png`);
+      link.setAttribute(
+        "href",
+        qrcodeRef.current
+          .toDataURL("image/png")
+          .replace("image/png", "image/octet-stream"),
+      );
+      link.click();
+      if (onDownload) {
+        onDownload();
+      }
+    },
+    { successMessage: message },
+  );
 
   return (
     <div className={"grid grid-cols-1 content-center"}>
@@ -55,14 +68,17 @@ export default function QrCode({
         />
       </div>
       <div className={"text-gray-500 m-auto"}>
-        <button
-          className={`${buttonClassNames ? buttonClassNames : "btn btn-sm"}`}
-          onClick={download}
-        >
-          {downloadLinkText
-            ? downloadLinkText
-            : "Download QR Code for Your Page"}
-        </button>{" "}
+        {!children && (
+          <button
+            className={`${buttonClassNames ? buttonClassNames : "btn btn-sm"}`}
+            onClick={download}
+          >
+            {downloadLinkText
+              ? downloadLinkText
+              : "Download QR Code for Your Page"}
+          </button>
+        )}
+        {children && <button onClick={download}>{children}</button>}
         <a ref={downloadLinkRef}></a>
       </div>
     </div>

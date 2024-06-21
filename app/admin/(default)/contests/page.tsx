@@ -3,15 +3,12 @@ import TableColumn from "../../../../components/tables/table-column";
 import TableWrapper from "../../../../components/tables/table-wrapper";
 import EmptyListState from "../../../../components/empty-list-state";
 import TableLink from "../../../../components/tables/table-link";
-import QrCode from "../../../../components/qr-code";
-import { makeSlugUrl } from "../../../../utils/slug";
-import Link from "next/link";
-import { FaLink } from "react-icons/fa";
 import { PageNameNew } from "@components/page-name-new";
 import React, { useState } from "react";
 import CreateContest from "@components/create-contest";
 import useContests from "@hooks/contests";
 import SmallThumbnail from "@components/small-thumbnail";
+import CopyUrl from "@components/copy-url";
 
 export default function Page() {
   const { contests, refetch } = useContests();
@@ -62,18 +59,9 @@ export default function Page() {
                 </TableColumn>
                 <TableColumn>
                   <div className={"flex items-center gap-x-2"}>
-                    <QrCode
-                      downloadLinkText={"Download"}
-                      showLinkOnly={true}
-                      data={makeSlugUrl(`store/play?contestId=${c.id}`)}
-                      fileNameWithoutExtension={"qr-code"}
-                    />
-                    <Link
-                      target={"_blank"}
-                      href={`/store/play?contestId=${c.id}`}
-                    >
-                      <FaLink />
-                    </Link>
+                    <CopyUrl path={`store/play?contestId=${c.id}`}>
+                      <div className={"btn btn-xs"}>URL / QR Code</div>
+                    </CopyUrl>
                   </div>
                 </TableColumn>
               </tr>
