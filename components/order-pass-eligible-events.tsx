@@ -16,9 +16,8 @@ import {
 import { addShippingOption } from "@store/cart-slice";
 import { Form, Formik, FormikHelpers, useFormikContext } from "formik";
 import { CheckboxInput } from "@components/forms/checkbox-input";
-import { toastOptions } from "@utils/toast-options";
-import { toast, ToastContainer } from "react-toastify";
 import { Product, ProductVariant } from "@models/models";
+import toast from "react-hot-toast";
 
 type ReservableShowValues = {
   variant_id: string;
@@ -63,7 +62,6 @@ const Fields = ({
 
   return (
     <>
-      <ToastContainer />
       <div className="card lg:card-side bg-base-100 shadow-xl">
         <figure>
           {" "}
@@ -121,7 +119,7 @@ const Fields = ({
                   className={"btn btn-sm btn-primary"}
                   onClick={() => {
                     if (values.pass_ids.length === 0) {
-                      toast.warning("Selected passes first.");
+                      toast.error("Please select a pass to redeem.");
                       return;
                     }
                     setVariantSeating({
@@ -224,7 +222,7 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
     async (values: ReservableShowValues, props: FormikHelpers<any>) => {
       if (values.seat_selection_required) {
         if (values.selected_seats.length !== values.pass_ids.length) {
-          toast.warning("Incorrect number of seats selected", toastOptions);
+          toast.error("Incorrect number of seats selected");
           return;
         }
         await handleReserveSeats(
