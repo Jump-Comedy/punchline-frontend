@@ -9,6 +9,7 @@ import CreateContest from "@components/create-contest";
 import useContests from "@hooks/contests";
 import SmallThumbnail from "@components/small-thumbnail";
 import CopyUrl from "@components/copy-url";
+import { formatDate } from "@utils/date";
 
 export default function Page() {
   const { contests, refetch } = useContests();
@@ -32,6 +33,7 @@ export default function Page() {
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Game</TableColumn>
               <TableColumn heading={true}>Entries</TableColumn>
+              <TableColumn heading={true}>Created At</TableColumn>
               <TableColumn heading={true}>Download QR Code</TableColumn>
             </tr>
           </thead>
@@ -57,9 +59,10 @@ export default function Page() {
                     Entries
                   </TableLink>
                 </TableColumn>
+                <TableColumn>{formatDate(c.inserted_at)}</TableColumn>
                 <TableColumn>
                   <div className={"flex items-center gap-x-2"}>
-                    <CopyUrl path={`store/play?contestId=${c.id}`}>
+                    <CopyUrl path={`store/play?key=${c.key}`}>
                       <div className={"btn btn-xs"}>URL / QR Code</div>
                     </CopyUrl>
                   </div>

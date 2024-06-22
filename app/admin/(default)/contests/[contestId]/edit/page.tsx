@@ -21,6 +21,7 @@ import { CONTEST_ENTRY_RULES } from "@utils/reference";
 import ConfigureGame from "@components/configure-game";
 import { PageNameNew } from "@components/page-name-new";
 import TiptapEditor from "@components/tiptap-editor";
+import CopyUrl from "@components/copy-url";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -59,13 +60,22 @@ export default function Page({ params }: any) {
       </BreadcrumbsWrapper>
       <ContestTabs activeId={"edit"} contestId={params.contestId} />
       <PageNameNew title={"Edit Contest"}>
-        <Link
-          target={"_blank"}
-          className={"btn btn-accent btn-sm md:btn-md"}
-          href={`/store/play?contestId=${contest.id}`}
-        >
-          Preview
-        </Link>
+        <div className={"flex gap-x-2"}>
+          <Link
+            target={"_blank"}
+            className={"btn btn-accent btn-sm md:btn-md"}
+            href={`/store/play?key=${contest.key}`}
+          >
+            Preview
+          </Link>
+          <div>
+            <CopyUrl path={`store/play?key=${contest.key}`}>
+              <div className={"btn btn-accent btn-sm md:btn-md"}>
+                URL / QR Code
+              </div>
+            </CopyUrl>
+          </div>
+        </div>
       </PageNameNew>
       <div className={"flex flex-row gap-x-6"}>
         <div className={"flex flex-col w-1/2"}>

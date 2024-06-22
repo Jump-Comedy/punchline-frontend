@@ -9,17 +9,17 @@ import useLocationInfo from "../hooks/location-info";
 import {
   CreateContestEntryRequest,
   useCreateContestEntryMutation,
-  useGetContestQuery,
+  useGetContestByKeyQuery,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import ContestGames from "@components/contest-games";
 import Image from "next/image";
 import { useDocumentTitle } from "usehooks-ts";
 
-export default function PlayContest({ contestId }: { contestId: number }) {
+export default function PlayContest({ contestKey }: { contestKey: string }) {
   const [showTos, setShowTos] = useState(false);
   const [createContestEntry] = useCreateContestEntryMutation();
-  const { data: contest } = useGetContestQuery(contestId);
+  const { data: contest } = useGetContestByKeyQuery(contestKey);
   const [title, setTitle] = useState("");
   const [contestEntry, setContestEntry] = useState<ContestEntry>();
   const locationInfo = useLocationInfo();

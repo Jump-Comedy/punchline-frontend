@@ -468,6 +468,8 @@ export type Contest = {
   lost_image: string;
   rules: string;
   prizes: Prize[];
+  key: string;
+  inserted_at: Date;
 };
 
 export type ContestEntry = {
