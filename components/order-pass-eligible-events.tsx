@@ -169,6 +169,9 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
     variant_id: string,
     quantity: number,
   ): Promise<string> => {
+    if (quantity === 0) {
+      throw new Error("Please select a pass to redeem.");
+    }
     const cart_response = await medusa.carts.create({
       region_id: order.region_id,
     });
