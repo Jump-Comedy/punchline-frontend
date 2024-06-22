@@ -14,7 +14,7 @@ import {
   useReserveSeatsMutation,
 } from "@store/apiSlice";
 import { addShippingOption } from "@store/cart-slice";
-import { Form, Formik, useFormikContext } from "formik";
+import { Form, Formik, FormikHelpers, useFormikContext } from "formik";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { toastOptions } from "@utils/toast-options";
 import { toast, ToastContainer } from "react-toastify";
@@ -221,7 +221,7 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
   };
 
   const submitHandler = useErrorHandler(
-    async (values: ReservableShowValues) => {
+    async (values: ReservableShowValues, props: FormikHelpers<any>) => {
       if (values.seat_selection_required) {
         if (values.selected_seats.length !== values.pass_ids.length) {
           toast.warning("Incorrect number of seats selected", toastOptions);
@@ -233,9 +233,11 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
           values.selected_seats,
         );
         refetch();
+        props.resetForm();
       } else {
         await handleReserveTickets(values.variant_id, values.pass_ids);
         refetch();
+        props.resetForm();
       }
     },
     { successMessage: "Tickets reserved!", showLoader: true },
