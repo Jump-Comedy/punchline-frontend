@@ -22,6 +22,7 @@ import ConfigureGame from "@components/configure-game";
 import { PageNameNew } from "@components/page-name-new";
 import TiptapEditor from "@components/tiptap-editor";
 import CopyUrl from "@components/copy-url";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -63,10 +64,13 @@ export default function Page({ params }: any) {
         <div className={"flex gap-x-2"}>
           <Link
             target={"_blank"}
-            className={"btn btn-accent btn-sm md:btn-md"}
+            className={"btn btn-accent btn-sm md:btn-md flex items-center"}
             href={`/store/play?key=${contest.key}`}
           >
-            Preview
+            <div>Preview</div>
+            <div>
+              <FaExternalLinkAlt />
+            </div>
           </Link>
           <div>
             <CopyUrl path={`store/play?key=${contest.key}`}>
