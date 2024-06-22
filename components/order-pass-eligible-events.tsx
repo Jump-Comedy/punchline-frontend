@@ -18,6 +18,7 @@ import { Form, Formik, FormikHelpers, useFormikContext } from "formik";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { Product, ProductVariant } from "@models/models";
 import toast from "react-hot-toast";
+import CustomerBasicInfo from "@components/customer-basic-info";
 
 type ReservableShowValues = {
   variant_id: string;
@@ -242,19 +243,51 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
   );
   if (!passes_info) return <div>Loading...</div>;
   return (
-    <div>
+    <div className={"flex flex-col gap-y-6 max-w-2xl"}>
       <div className={"mb-4"}>
-        <p className={"mb-4"}>
-          The following passes are being managed as part of this order:
-        </p>
-        <ol className={"list-decimal list-inside"}>
-          {passes_info.passes.map((p) => (
-            <li key={p.id}>{p.code}</li>
-          ))}
-        </ol>
+        <div className="p-2 shadow-lg">
+          <table className={"table table-xs md:table-md"}>
+            <tbody>
+              <tr>
+                <td colSpan={2}>
+                  <div className={"text-xl font-semibold"}>Pass Details</div>
+                </td>
+              </tr>
+              <tr>
+                <th>Customer</th>
+                <td>
+                  <CustomerBasicInfo customer={order.customer} />
+                </td>
+              </tr>
+              <tr>
+                <th>Order ID</th>
+                <td>{order.display_id}</td>
+              </tr>
+              <tr>
+                <th>Order Date</th>
+                <td>{formatDate(order.created_at)}</td>
+              </tr>
+              <tr>
+                <th>Passes in Order</th>
+                <td>
+                  {" "}
+                  <ol className={"list-decimal list-inside"}>
+                    {passes_info.passes.map((p) => (
+                      <li key={p.id}>{p.code}</li>
+                    ))}
+                  </ol>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div className={"flex flex-col gap-4 max-w-2xl"}>
+      <div>
+        Select the show you want to get tickets for and for each pass selected,
+        one ticket will be emailed to you for that show.
+      </div>
+      <div className={"flex flex-col gap-4"}>
         {passes_info.events.map((reservation_eligible_event) => (
           <React.Fragment key={reservation_eligible_event.id}>
             {reservation_eligible_event.variants.map((variant) => (
