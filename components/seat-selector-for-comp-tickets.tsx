@@ -94,7 +94,6 @@ export default function SeatSelectorForCompTickets({
   if (!seatingChartContainer) return <></>;
   return (
     <div>
-      <ToastContainer />
       <dialog className={`modal ${showSeatSelector ? "modal-open" : ""}`}>
         <div className="modal-box w-full max-w-fit">
           {variant && (

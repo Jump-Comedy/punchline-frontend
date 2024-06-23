@@ -32,7 +32,6 @@ export default function Page() {
         onSubmit={addGigSheetTemplateHandler}
         submitButtonText={"Add"}
       />
-      <ToastContainer />
     </>
   );
 }

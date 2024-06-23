@@ -47,7 +47,6 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={`Edit ${product.title}`} />
       </BreadcrumbsWrapper>
       <PageName title={"Update Gift Card"} />
-      <ToastContainer />
       <GiftCardFormFields
         submitButtonText={"Update Gift Card"}
         onSubmit={updateHandler}

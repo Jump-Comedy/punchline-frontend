@@ -10,7 +10,6 @@ import { useCreateSeatingChartFromTemplateMutation } from "@store/apiSlice";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import { useErrorHandler } from "@hooks/error-handler";
-import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
@@ -31,7 +30,6 @@ export default function Page() {
   if (!seatingCharts || !account) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <SeatingChartTabs activeId={"seating-chart-templates"} />
       <PageNameNew title={"Common Seating Charts"} />
 

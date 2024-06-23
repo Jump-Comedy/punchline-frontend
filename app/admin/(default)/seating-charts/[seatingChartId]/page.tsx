@@ -101,7 +101,6 @@ export default function Page({ params }: any) {
   if (!seatingChartContainer || !seatingChart) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
           text={"Seating Charts"}

@@ -38,7 +38,6 @@ export default function Page() {
         onSubmit={addTemplateHandler}
         submitButtonText={"Add"}
       />
-      <ToastContainer />
     </>
   );
 }

@@ -2,9 +2,8 @@ import { Discount } from "@medusajs/medusa";
 import { useDeleteDiscountMutation } from "../store/apiSlice";
 import * as React from "react";
 import { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../utils/toast-options";
-import TableActionHeader from "./tables/table-action-header";
 import { AddDiscount } from "./add-discount";
 import { EditDiscount } from "./edit-discount";
 import TableWrapper from "./tables/table-wrapper";
@@ -51,7 +50,6 @@ export default function Discounts({
 
   return (
     <>
-      <ToastContainer />
       <div className={"flex justify-end"}>
         <button
           onClick={() => setShowAddModal(true)}

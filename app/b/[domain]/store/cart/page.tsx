@@ -1,4 +1,5 @@
 "use client";
+import * as React from "react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import {
@@ -10,7 +11,7 @@ import {
   selectCartState,
 } from "@store/cart-slice";
 import { useAppDispatch } from "@store/store";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import Link from "next/link";
 import CartTotals from "@components/cart-totals";
 import { toastOptions } from "@utils/toast-options";
@@ -26,7 +27,6 @@ import { scrollToTop } from "@utils/scroll-to-top";
 import { isApiError } from "@guards/isApiError";
 import { throwIfError, toastWarning } from "@utils/display-errors";
 import { FaCircleNotch } from "react-icons/fa";
-import * as React from "react";
 import { Product } from "@models/models";
 import slugify from "slugify";
 import { useErrorHandler } from "@hooks/error-handler";
@@ -196,7 +196,6 @@ export default function Page() {
   return (
     <div className="bg-gray-50">
       {head}
-      <ToastContainer />
       <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <h2 className="sr-only">Checkout</h2>
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
