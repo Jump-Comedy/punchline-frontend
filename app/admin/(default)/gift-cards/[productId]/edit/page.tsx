@@ -33,7 +33,7 @@ export default function Page({ params }: any) {
       }));
       await updateGiftCard(newValues).unwrap();
     },
-    { successMessage: "Gift card updated" },
+    { successMessage: "Gift card updated", successDisplay: "alert" },
   );
 
   if (!product) return <div>Loading...</div>;
