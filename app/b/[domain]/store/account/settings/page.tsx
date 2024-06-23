@@ -8,7 +8,7 @@ import { VenueNotificationSubscription } from "@models/models";
 import { addError } from "@store/messages-slice";
 import { useAppDispatch } from "@store/store";
 import { scrollToTop } from "@utils/scroll-to-top";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "@utils/toast-options";
 
 export default function Page() {
@@ -85,7 +85,6 @@ export default function Page() {
           ))}
         </div>
       ))}
-      <ToastContainer />
     </div>
   );
 }

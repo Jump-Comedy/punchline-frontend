@@ -2,7 +2,6 @@
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { Message } from "../message";
-import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Form, Formik } from "formik";
 import {
@@ -46,7 +45,6 @@ export default function TradableBitsGamePlayedTriggerDetails({
   if (!account || !automation) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       {!account.tradableBitsBusinessId && (
         <Message
           message={

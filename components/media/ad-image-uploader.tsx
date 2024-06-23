@@ -11,7 +11,6 @@ import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { SelectInput } from "@components/forms/select-input";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
-import { ToastContainer } from "react-toastify";
 import { MetaObjectStorySpecPreview } from "@components/ad-campaigns/meta-object-story-spec-preview";
 
 enum AdCreativeType {
@@ -89,7 +88,6 @@ export default function AdsImageUploader({
   if (!metaPages || !callToActionTypes) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <div role="tablist" className="tabs tabs-boxed">
         <a
           role="tab"

@@ -5,11 +5,10 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import Link from "next/link";
 import EmptyListState from "@components/empty-list-state";
+import * as React from "react";
 import { useRef } from "react";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useLazyDownloadSurveyResultsQuery } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
-import * as React from "react";
 import downloadFile from "@utils/download-file";
 
 export default function Page() {
@@ -29,7 +28,6 @@ export default function Page() {
   if (!surveys) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <PageNameNew title={"Surveys"} />
       {surveys.length !== 0 ? (
         <TableWrapper>

@@ -11,7 +11,7 @@ import { TextInput } from "../../../../../components/forms/text-input";
 import * as React from "react";
 import { useState } from "react";
 import { Form, Formik } from "formik";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../../../../utils/toast-options";
 import { isEmailContent } from "../../../../../guards/isEmailContent";
 import { PageName } from "../../../../../components/page-name";
@@ -166,7 +166,6 @@ export default function Page() {
               </Formik>
             </div>
           </div>
-          <ToastContainer />
         </div>
       ) : (
         <div>No abandoned carts found in the last seven days.</div>

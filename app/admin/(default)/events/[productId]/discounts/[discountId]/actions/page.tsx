@@ -16,7 +16,6 @@ import {
   useDeleteDiscountCodeEmailActionMutation,
   useSaveDiscountCodeEmailActionMutation,
 } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { formatDate } from "@utils/date";
 import { EventTabs } from "@components/event-tabs";
 import Link from "next/link";
@@ -155,8 +154,6 @@ export default function Page({ params }: any) {
           mode={FormModes.CREATE}
         />
       )}
-
-      <ToastContainer />
     </div>
   );
 }

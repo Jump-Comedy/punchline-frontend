@@ -11,7 +11,6 @@ import {
 } from "@utils/reference";
 import * as React from "react";
 import { useUpdateAccountSettingsMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { TextInput } from "@components/forms/text-input";
 import CountryField from "@components/forms/countries-field";
 import ProvincesField from "@components/forms/provinces-field";
@@ -41,7 +40,6 @@ export default function Page() {
   if (!account) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <AccountSettingsTab activeId={"basic"} />
 
       <Formik

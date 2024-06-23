@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { useMedusa } from "../../hooks/medusa";
 import { FormikProps } from "formik";
 import Image from "next/image";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../utils/toast-options";
 
 type SingleImageUploadAndDisplayProps = {
@@ -148,7 +148,6 @@ export default function SingleImageUploadAndDisplay({
               {instructions && <div>{instructions}</div>}
             </label>
           </div>
-          <ToastContainer />
         </div>
       )}
     </div>

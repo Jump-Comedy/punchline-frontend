@@ -7,7 +7,7 @@ import TableWrapper from "../../../../components/tables/table-wrapper";
 import EmptyListState from "../../../../components/empty-list-state";
 import TableColumn from "../../../../components/tables/table-column";
 import TableLink from "../../../../components/tables/table-link";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../../../utils/toast-options";
 import { formatDate } from "../../../../utils/date";
 import useTemplates from "../../../../hooks/templates";
@@ -31,7 +31,6 @@ export default function Page() {
   return (
     <>
       <PageName title={"Manage Gig Sheet Templates"} />
-      <ToastContainer />
       <TableActionHeader
         title={"Gig Sheets Templates"}
         linkText={"Add Gig Sheet Template"}

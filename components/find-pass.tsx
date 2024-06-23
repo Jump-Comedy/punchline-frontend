@@ -3,7 +3,6 @@ import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useEmailPassLinkMutation } from "@store/adsSlice";
-import { ToastContainer } from "react-toastify";
 import React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import { getBaseUrl } from "@utils/slug";
@@ -26,7 +25,6 @@ export default function FindPass() {
       <p className={"mb-4"}>
         Enter your information to have the pass emailed to you.
       </p>
-      <ToastContainer />
       <Formik
         onSubmit={handleSubmit}
         initialValues={{

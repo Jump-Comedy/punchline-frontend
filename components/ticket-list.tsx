@@ -8,7 +8,7 @@ import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
 import { ProductVariant } from "@medusajs/medusa";
 import { Product, Ticket } from "@models/models";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "@utils/toast-options";
 import { Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
@@ -90,8 +90,6 @@ export default function TicketList({
 
   return (
     <>
-      <ToastContainer />
-
       {product.variants.length > 1 && (
         <div className="mb-6">
           <div className="form-control w-full max-w-xs">

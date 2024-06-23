@@ -10,7 +10,7 @@ import { HtmlExport } from "react-email-editor";
 import { ReviewEmailStrategy } from "../../../../../../models/models";
 import { SelectInput } from "../../../../../../components/forms/select-input";
 import { REVIEW_EMAIL_STRATEGIES } from "../../../../../../utils/reference";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../../../../../utils/toast-options";
 import { AccountSettingsTab } from "../../../../../../components/account-settings-tab";
 import { useAccount } from "../../../../../../hooks/account";
@@ -60,7 +60,6 @@ export default function Page() {
 
   return (
     <>
-      <ToastContainer />
       <AccountSettingsTab activeId={"review-email"} />
       <PageName title={"After Show Ask Customer for Rating Email Settings"} />
       <p className={"mb-2"}>

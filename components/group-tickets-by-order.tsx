@@ -1,7 +1,6 @@
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { useGroupTicketsByOrderMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useState } from "react";
 
@@ -33,7 +32,6 @@ export default function GroupTicketsByOrder({
 
   return (
     <>
-      <ToastContainer />
       <button
         className={"btn btn-sm btn-primary"}
         onClick={() => setOpen(true)}

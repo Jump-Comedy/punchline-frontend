@@ -2,7 +2,6 @@
 import { Contest, ContestEntry } from "../models/models";
 import { useState } from "react";
 import SpinWheel from "./spin-wheel";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useCompleteContestEntryMutation } from "@store/adsSlice";
 import dayjs from "dayjs";
@@ -33,7 +32,6 @@ export default function ContestGames({
   });
   return (
     <>
-      <ToastContainer />
       {!showResults && (
         <SpinWheel
           prizes={contest.prizes}

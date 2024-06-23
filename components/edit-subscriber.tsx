@@ -6,7 +6,6 @@ import { TextInput } from "./forms/text-input";
 import CountryField from "./forms/countries-field";
 import ProvincesField from "./forms/provinces-field";
 import { useErrorHandler } from "@hooks/error-handler";
-import { ToastContainer } from "react-toastify";
 import { Subscriber } from "@models/models";
 import ParticipantsField from "./forms/participants-field";
 import { useLazyGetSubscriberQuery } from "@store/adsSlice";
@@ -138,7 +137,6 @@ export default function EditSubscriber({
           </div>
         </dialog>
       )}
-      <ToastContainer />
     </>
   );
 }

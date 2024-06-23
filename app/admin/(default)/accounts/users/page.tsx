@@ -15,7 +15,6 @@ import {
   useDeleteAccountPrivilegeMutation,
   useUpdateAccountPrivilegeMutation,
 } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { formatDate } from "@utils/date";
 import { useErrorHandler } from "@hooks/error-handler";
 
@@ -58,7 +57,6 @@ export default function Page() {
 
   return (
     <div>
-      <ToastContainer />
       <TableActionHeader
         linkText={"Add User to Account"}
         onClick={() => setShowAddModal(true)}

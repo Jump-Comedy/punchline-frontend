@@ -6,7 +6,7 @@ import {
 import TemplateFormFields, {
   TemplateValues,
 } from "../../../../../../components/template-form-fields";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../../../../../utils/toast-options";
 import { FormModes } from "../../../../../../models/models";
 import { PageName } from "../../../../../../components/page-name";
@@ -45,7 +45,6 @@ export default function Page({ params }: any) {
         onSubmit={updateGigSheetTemplateHandler}
         submitButtonText={"Update"}
       />
-      <ToastContainer />
     </>
   );
 }

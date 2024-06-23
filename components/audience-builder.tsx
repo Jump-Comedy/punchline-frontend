@@ -5,7 +5,6 @@ import structuredClone from "@ungap/structured-clone";
 import _ from "lodash";
 import { AudienceSegmentType } from "@models/models";
 import { useGetAudienceSizeMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useAdminUser } from "@hooks/admin-user";
@@ -184,7 +183,6 @@ export default function AudienceBuilder({
           </button>
         </div>
       </div>
-      <ToastContainer />
     </div>
   );
 }

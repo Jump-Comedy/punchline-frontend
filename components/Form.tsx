@@ -12,11 +12,11 @@ import { useSelector } from "react-redux";
 import { StripeElements } from "@stripe/stripe-js";
 import { addError, clearMessages } from "@store/messages-slice";
 import { BeatLoader } from "react-spinners";
-import { toast, ToastContainer } from "react-toastify";
 import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
 import { Cart } from "@medusajs/medusa";
 import { useLazyCheckInventoryQuery } from "@store/apiSlice";
 import _ from "lodash";
+import toast from "react-hot-toast";
 
 type FormProps = {
   clientSecret: string;
@@ -53,7 +53,7 @@ export default function Form({
           try {
             const result = await checkInventory(cart.id).unwrap();
             if (!result) {
-              toast.warning(
+              toast.error(
                 "Not enough inventory for some of the items in your cart.",
               );
               setSubmittingPayment(false);
@@ -61,7 +61,7 @@ export default function Form({
             }
           } catch (e: any) {
             setSubmittingPayment(false);
-            toast.warning(e.message);
+            toast.error(e.message);
             return;
           }
         }
@@ -113,7 +113,6 @@ export default function Form({
   if (!elements) return <></>;
   return (
     <>
-      <ToastContainer />
       <PaymentElement id={"paymentElement"} />
       <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
         {!submittingPayment && (

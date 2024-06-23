@@ -7,7 +7,6 @@ import {
   useGetActionTypesQuery,
   useGetTriggerTypesQuery,
 } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useErrorHandler } from "@hooks/error-handler";
 import { SelectInput } from "./forms/select-input";
@@ -37,7 +36,6 @@ export default function CreateAutomation({ onClose }: CreateAutomationProps) {
   if (!account || !triggerTypes || !actionTypes) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <dialog className={`modal modal-open`}>
         <div className="modal-box">
           <h3 className="font-bold text-lg">Create Automation</h3>

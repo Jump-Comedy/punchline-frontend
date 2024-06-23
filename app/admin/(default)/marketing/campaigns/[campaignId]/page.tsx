@@ -1,6 +1,5 @@
 "use client";
 import { useUpdateCampaignMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import CampaignFormFields, {
   CampaignValues,
 } from "@components/campaign-form-fields";
@@ -60,7 +59,6 @@ export default function Page({ params }: any) {
   return (
     <div>
       <CampaignSteps step={3} />
-      <ToastContainer />
       <Formik
         enableReinitialize={true}
         initialValues={initialValues}

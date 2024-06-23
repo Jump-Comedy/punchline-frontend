@@ -7,7 +7,7 @@ import {
 } from "../../../../../store/apiSlice";
 import { TextInput } from "../../../../../components/forms/text-input";
 import { Form, Formik } from "formik";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../../../../utils/toast-options";
 import { PaymentTabs } from "../../../../../components/payment-tabs";
 import { SelectInput } from "../../../../../components/forms/select-input";
@@ -91,7 +91,6 @@ export default function Page() {
           </Form>
         )}
       </Formik>
-      <ToastContainer />
     </>
   );
 }

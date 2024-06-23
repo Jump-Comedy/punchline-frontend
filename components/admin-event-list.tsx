@@ -14,7 +14,7 @@ import {
   Product,
   ProductVariant,
 } from "../models/models";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../utils/toast-options";
 import TableColumn from "./tables/table-column";
 import TableLink from "./tables/table-link";
@@ -45,9 +45,9 @@ import { consolidatedShowtimes } from "./variant-info";
 import DraftStatus from "./draft-status";
 import SmallEventThumbnail from "./small-event-thumbnail";
 import CreateEvent from "@components/create-event";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 const md5 = require("md5");
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 function getCampaignLink(
   productId: string,
@@ -261,7 +261,6 @@ export default function AdminEventList({
   if (!account) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <PageNameNew title={"Manage Events"}>
         <div className={"flex gap-x-4 items-center"}>
           <div>

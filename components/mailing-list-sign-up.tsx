@@ -3,7 +3,7 @@ import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import Button from "./forms/button";
 import { useAddSubscriberToMailingListMutation } from "../store/apiSlice";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { useState } from "react";
 import { Message } from "./message";
 import { toastOptions } from "../utils/toast-options";
@@ -53,7 +53,6 @@ export default function MailingListSignUp({
         />
       ) : (
         <Form className={"flex flex-col gap-y-4"}>
-          <ToastContainer />
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
             {mailingListName && (
               <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">

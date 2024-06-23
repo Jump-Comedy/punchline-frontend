@@ -13,7 +13,6 @@ import { formatDate } from "@utils/date";
 import { formatAmount } from "@utils/price";
 import Link from "next/link";
 import LinkButton from "@components/forms/link-button";
-import { ToastContainer } from "react-toastify";
 import downloadFile from "@utils/download-file";
 import { useErrorHandler } from "@hooks/error-handler";
 
@@ -51,7 +50,6 @@ export default function Page() {
       {!result.isLoading && orders.length === 0 && <p>No orders yet.</p>}
       {!result.isLoading && orders.length !== 0 && (
         <>
-          <ToastContainer />
           <div className="overflow-x-auto">
             <table className="table w-full">
               <thead>

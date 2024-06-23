@@ -5,7 +5,6 @@ import GiftCardFormFields, {
   GiftCardValues,
 } from "@components/gift-card-form-fields";
 import { useAddGiftCardMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
@@ -46,7 +45,6 @@ export default function Page() {
         <BreadcrumbsLastItem text={`Create Gift Card`} />
       </BreadcrumbsWrapper>
       <PageName title={"Create Gift Card"} />
-      <ToastContainer />
       <GiftCardFormFields
         submitButtonText={"Create Gift Card"}
         onSubmit={createHandler}

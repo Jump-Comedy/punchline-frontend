@@ -11,7 +11,7 @@ import { addError, addSuccess } from "../../../../store/messages-slice";
 import { useAppDispatch } from "@store/store";
 import Head from "next/head";
 import * as React from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "@utils/toast-options";
 import {
   useCreateSpoofUserMutation,
@@ -68,7 +68,6 @@ export default function Page() {
       <Head>
         <title>Manage Users</title>
       </Head>
-      <ToastContainer />
       <td>
         <button
           onClick={(e) => deleteSpoofedUserHandler()}

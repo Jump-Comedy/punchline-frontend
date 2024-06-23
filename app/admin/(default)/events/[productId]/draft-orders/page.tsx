@@ -11,10 +11,7 @@ import {
 import { DraftOrderInvite, Product } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
-import { ToastContainer } from "react-toastify";
 import AddDraftOrderInvite from "@components/add-draft-order-invite";
-import TableWrapper from "@components/tables/table-wrapper";
-import TableColumn from "@components/tables/table-column";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { EventTabs } from "@components/event-tabs";
 import EmptyListState from "@components/empty-list-state";
@@ -102,7 +99,6 @@ export default function Page({ params }: any) {
 
   return (
     <div>
-      <ToastContainer />
       <BreadcrumbsWrapper>
         <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
         <BreadcrumbsLink

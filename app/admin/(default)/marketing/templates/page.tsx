@@ -7,7 +7,7 @@ import TableWrapper from "../../../../../components/tables/table-wrapper";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableColumn from "../../../../../components/tables/table-column";
 import TableLink from "../../../../../components/tables/table-link";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../../../../utils/toast-options";
 import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
 import { formatDate } from "../../../../../utils/date";
@@ -33,7 +33,6 @@ export default function Page() {
     <>
       <MarketingTabs activeId={"templates"} />
       <PageName title={"Manage Templates"} />
-      <ToastContainer />
       <TableActionHeader
         title={"Templates"}
         linkText={"Add Template"}

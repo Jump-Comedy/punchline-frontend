@@ -1,11 +1,10 @@
 "use client";
 import { Form, Formik, FormikValues } from "formik";
-import { FaStar } from "react-icons/fa";
 import { TextInput } from "./forms/text-input";
 import { useCallback, useEffect, useState } from "react";
 import { useStoreUser } from "../hooks/store-user";
 import { toastOptions } from "../utils/toast-options";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import Button from "./forms/button";
 import {
   useGetSingleReviewMutation,
@@ -155,7 +154,6 @@ export default function Rating(context: RatingContext) {
             )}
             {reviewPosted && <div>Thank you for posting a review!</div>}
           </div>
-          <ToastContainer />
         </Form>
       )}
     </Formik>

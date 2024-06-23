@@ -23,7 +23,7 @@ import {
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { toastOptions } from "../../utils/toast-options";
 import useSeatingCharts from "../../hooks/seating-charts";
 import { PAYMENT_STRATEGIES, REMINDER_OPTIONS } from "../../utils/reference";
@@ -322,7 +322,6 @@ export function EventFormFields({
       >
         {(props) => (
           <Form>
-            <ToastContainer />
             <div className={"grid grid-cols-1 md:grid-cols-2 items-start"}>
               <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-4 max-w-lg">
                 <div className={"flex gap-x-4 items-end"}>
@@ -1027,7 +1026,6 @@ export function EventFormFields({
                     </div>
                   </div>
                 )}
-                <ToastContainer />
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
