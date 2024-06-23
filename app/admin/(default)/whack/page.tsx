@@ -10,7 +10,6 @@ import {
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
 } from "@store/adsSlice";
-import toast from "react-hot-toast";
 import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
