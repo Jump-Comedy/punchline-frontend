@@ -1,29 +1,27 @@
 "use client";
-import { useDeleteTemplateMutation } from "../../../../store/apiSlice";
-import { PageName } from "../../../../components/page-name";
+import { useDeleteTemplateMutation } from "@store/apiSlice";
+import { PageName } from "@components/page-name";
 import * as React from "react";
-import TableActionHeader from "../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../components/tables/table-wrapper";
-import EmptyListState from "../../../../components/empty-list-state";
-import TableColumn from "../../../../components/tables/table-column";
-import TableLink from "../../../../components/tables/table-link";
-import { formatDate } from "../../../../utils/date";
-import useTemplates from "../../../../hooks/templates";
-import toast from "react-hot-toast";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import EmptyListState from "@components/empty-list-state";
+import TableColumn from "@components/tables/table-column";
+import TableLink from "@components/tables/table-link";
+import { formatDate } from "@utils/date";
+import useTemplates from "@hooks/templates";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const { templates: gigSheetTemplates, fetch } = useTemplates("gig-sheet");
   const [deleteTemplate] = useDeleteTemplateMutation();
 
-  const deleteGigSheetHandler = async (templateId: string) => {
-    try {
+  const deleteGigSheetHandler = useErrorHandler(
+    async (templateId: string) => {
       await deleteTemplate(templateId).unwrap();
       fetch();
-      toast.success("Gig sheet deleted");
-    } catch (e: any) {
-      toast.error("Could not delete gig sheet");
-    }
-  };
+    },
+    { successMessage: "Gig sheet deleted" },
+  );
 
   if (!gigSheetTemplates) return <div>Loading...</div>;
 
