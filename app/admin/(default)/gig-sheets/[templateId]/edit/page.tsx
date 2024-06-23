@@ -6,12 +6,11 @@ import {
 import TemplateFormFields, {
   TemplateValues,
 } from "../../../../../../components/template-form-fields";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../../../../../utils/toast-options";
 import { FormModes } from "../../../../../../models/models";
 import { PageName } from "../../../../../../components/page-name";
 import * as React from "react";
 import { GigSheetFormFieldsPreamble } from "../../../../../../components/gig-sheet-form-fields-preamble";
+import toast from "react-hot-toast";
 
 export default function Page({ params }: any) {
   const [updateTemplate] = useUpdateTemplateMutation();
@@ -24,9 +23,9 @@ export default function Page({ params }: any) {
         id: params.templateId,
         type: "gig-sheet",
       }).unwrap();
-      toast.success("Successfully update gig sheet", toastOptions);
+      toast.success("Successfully update gig sheet");
     } catch (e: any) {
-      toast.warning("Could not update gig sheet", toastOptions);
+      toast.error("Could not update gig sheet");
     }
   };
 

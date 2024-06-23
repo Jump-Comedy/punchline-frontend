@@ -2,13 +2,12 @@
 import TemplateFormFields, {
   TemplateValues,
 } from "../../../../../components/template-form-fields";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
 import { FormModes } from "../../../../../models/models";
 import { PageName } from "../../../../../components/page-name";
 import * as React from "react";
 import { GigSheetFormFieldsPreamble } from "../../../../../components/gig-sheet-form-fields-preamble";
 import { useCreateTemplateMutation } from "../../../../../store/apiSlice";
+import toast from "react-hot-toast";
 
 export default function Page() {
   const [createTemplate] = useCreateTemplateMutation();
@@ -16,9 +15,9 @@ export default function Page() {
   const addGigSheetTemplateHandler = async (values: TemplateValues) => {
     try {
       await createTemplate({ ...values, type: "gig-sheet" }).unwrap();
-      toast.success("Successfully created gig sheet", toastOptions);
+      toast.success("Successfully created gig sheet");
     } catch (e: any) {
-      toast.warning("Could not create gig sheet", toastOptions);
+      toast.error("Could not create gig sheet");
     }
   };
 

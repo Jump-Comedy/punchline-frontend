@@ -8,8 +8,8 @@ import { VenueNotificationSubscription } from "@models/models";
 import { addError } from "@store/messages-slice";
 import { useAppDispatch } from "@store/store";
 import { scrollToTop } from "@utils/scroll-to-top";
-import { toast } from "react-toastify";
 import { toastOptions } from "@utils/toast-options";
+import toast from "react-hot-toast";
 
 export default function Page() {
   const { data: venueNotifications = [] } =
@@ -40,7 +40,7 @@ export default function Page() {
         notificationTypeId,
         subscribed,
       }).unwrap();
-      toast.success("Preferences updated", toastOptions);
+      toast.success("Preferences updated");
     } catch (e: any) {
       dispatch(addError(e.data.error));
       scrollToTop();

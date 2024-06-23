@@ -3,8 +3,7 @@ import { useSelector } from "react-redux";
 import { selectAccount } from "../store/account-slice";
 import { useEffect, useState } from "react";
 import { Template } from "../models/models";
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
+import toast from "react-hot-toast";
 
 export default function useTemplates(type: string) {
   const [getTemplates] = useLazyGetTemplatesQuery();
@@ -19,7 +18,7 @@ export default function useTemplates(type: string) {
           await getTemplates({ type, accountId: account.id }).unwrap(),
         );
       } catch (e: any) {
-        toast.warning(e.data.error[0], toastOptions);
+        toast.error(e.data.error[0]);
       }
     };
     load();

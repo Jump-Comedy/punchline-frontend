@@ -10,10 +10,9 @@ import { HtmlExport } from "react-email-editor";
 import { ReviewEmailStrategy } from "../../../../../../models/models";
 import { SelectInput } from "../../../../../../components/forms/select-input";
 import { REVIEW_EMAIL_STRATEGIES } from "../../../../../../utils/reference";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../../../../../utils/toast-options";
 import { AccountSettingsTab } from "../../../../../../components/account-settings-tab";
 import { useAccount } from "../../../../../../hooks/account";
+import toast from "react-hot-toast";
 
 export type ReviewEmailValues = {
   reviewEmailSubject: string;
@@ -34,13 +33,13 @@ export default function Page() {
       values.reviewEmailEditorContent = JSON.stringify(design);
       try {
         await saveReviewEmail(values).unwrap();
-        toast.success("Saved email", toastOptions);
+        toast.success("Saved email");
         if (account?.reviewEmailEditorContent) {
           // @ts-ignore
           editor.loadDesign(JSON.parse(r.data?.reviewEmailEditorContent));
         }
       } catch (e: any) {
-        toast.warning(e.data.error[0], toastOptions);
+        toast.error(e.data.error[0]);
       }
     });
   };

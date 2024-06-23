@@ -5,8 +5,7 @@ import React, { useState } from "react";
 import { useMedusa } from "../../hooks/medusa";
 import { FormikProps } from "formik";
 import Image from "next/image";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../utils/toast-options";
+import toast from "react-hot-toast";
 
 type SingleImageUploadAndDisplayProps = {
   formProps: FormikProps<any>;
@@ -135,10 +134,7 @@ export default function SingleImageUploadAndDisplay({
                       }
                       setUploading(false);
                     } catch (e: any) {
-                      toast.warning(
-                        "Problem uploading " + e.message,
-                        toastOptions,
-                      );
+                      toast.error("Problem uploading " + e.message);
                       setUploading(false);
                     }
                   }}

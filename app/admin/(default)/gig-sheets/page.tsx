@@ -7,10 +7,9 @@ import TableWrapper from "../../../../components/tables/table-wrapper";
 import EmptyListState from "../../../../components/empty-list-state";
 import TableColumn from "../../../../components/tables/table-column";
 import TableLink from "../../../../components/tables/table-link";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../../../utils/toast-options";
 import { formatDate } from "../../../../utils/date";
 import useTemplates from "../../../../hooks/templates";
+import toast from "react-hot-toast";
 
 export default function Page() {
   const { templates: gigSheetTemplates, fetch } = useTemplates("gig-sheet");
@@ -20,9 +19,9 @@ export default function Page() {
     try {
       await deleteTemplate(templateId).unwrap();
       fetch();
-      toast.success("Gig sheet deleted", toastOptions);
+      toast.success("Gig sheet deleted");
     } catch (e: any) {
-      toast.warning("Could not delete gig sheet", toastOptions);
+      toast.error("Could not delete gig sheet");
     }
   };
 

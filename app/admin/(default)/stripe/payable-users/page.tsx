@@ -7,13 +7,12 @@ import {
 } from "../../../../../store/apiSlice";
 import { TextInput } from "../../../../../components/forms/text-input";
 import { Form, Formik } from "formik";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
 import { PaymentTabs } from "../../../../../components/payment-tabs";
 import { SelectInput } from "../../../../../components/forms/select-input";
 import accountsToPaymentAccountOptions, {
   PaymentAccountOption,
 } from "../../../../../utils/accounts-to-payment-account-options";
+import toast from "react-hot-toast";
 
 type PayPeopleValues = {
   paymentDestinationId: string;
@@ -38,9 +37,9 @@ export default function Page() {
         amount,
         paymentDestinationId: values.paymentDestinationId,
       }).unwrap();
-      toast.success(`Successfully paid`, toastOptions);
+      toast.success(`Successfully paid`);
     } catch (e: any) {
-      toast.warning(`Problem paying`, toastOptions);
+      toast.error(`Problem paying`);
     }
   };
 

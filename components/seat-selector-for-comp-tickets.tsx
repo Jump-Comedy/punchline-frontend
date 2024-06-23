@@ -8,7 +8,6 @@ import {
   useLazyGetSeatingChartQuery,
 } from "@store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
-import { ToastContainer } from "react-toastify";
 import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { getVariantDisplayTitle } from "./variant-info";
 import { SeatNumberAndId } from "@utils/seating-map/seat";

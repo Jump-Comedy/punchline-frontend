@@ -23,8 +23,6 @@ import {
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../utils/toast-options";
 import useSeatingCharts from "../../hooks/seating-charts";
 import { PAYMENT_STRATEGIES, REMINDER_OPTIONS } from "../../utils/reference";
 import VariantSeatingManager from "../variant-seating-manager";
@@ -44,6 +42,7 @@ import { FaMinimize } from "react-icons/fa6";
 import { ActionMeta } from "react-select";
 import TiptapEditor from "@components/tiptap-editor";
 import SelectVenue from "@components/select-venue";
+import toast from "react-hot-toast";
 
 type EventFormFieldsProps = {
   onSubmit: (a: EventValues) => void;
@@ -225,9 +224,9 @@ export function EventFormFields({
         participantName: values.participantName,
         participantEmail: values.participantEmail,
       }).unwrap();
-      toast.success(`Added comic`, toastOptions);
+      toast.success(`Added comic`);
     } catch (e: any) {
-      toast.warning(`Could not add comic.`, toastOptions);
+      toast.error(`Could not add comic.`);
       return;
     }
     if (newParticipantType === "headliner") {
@@ -1072,7 +1071,7 @@ export function EventFormFields({
                           navigator.clipboard.writeText(
                             showVariantInfo.id as string,
                           );
-                          toast.success("Copied Show ID!", toastOptions);
+                          toast.success("Copied Show ID!");
                         }}
                       >
                         <FaCopy />

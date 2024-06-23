@@ -24,8 +24,6 @@ import {
   useSearchParams,
 } from "next/navigation";
 import { FaCheckCircle, FaExclamation } from "react-icons/fa";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
 import { Message } from "../../../../../components/message";
 import { PaymentTabs } from "../../../../../components/payment-tabs";
 import { PageName } from "../../../../../components/page-name";
@@ -36,6 +34,7 @@ import TableColumn from "../../../../../components/tables/table-column";
 import { selectAccount } from "../../../../../store/account-slice";
 import { useSelector } from "react-redux";
 import { formatDate } from "../../../../../utils/date";
+import toast from "react-hot-toast";
 
 const currencies = [
   { label: "Canadian Dollars", value: "cad" },
@@ -89,29 +88,29 @@ export default function Page() {
   const deletePaymentDestinationHandler = async (id: string) => {
     try {
       await deletePaymentDestination(id).unwrap();
-      toast.success(`Account removed`, toastOptions);
+      toast.success(`Account removed`);
       setRender((r) => r + 1);
     } catch (e) {
-      toast.warning(`Could not remove account`, toastOptions);
+      toast.error(`Could not remove account`);
     }
   };
   const markAsTippingPaymentDestinationHandler = async (id: string) => {
     try {
       await markAsTippingPaymentDestination(id).unwrap();
-      toast.success(`Account successfully updated`, toastOptions);
+      toast.success(`Account successfully updated`);
       setRender((r) => r + 1);
     } catch (e) {
-      toast.warning(`Could not update account`, toastOptions);
+      toast.error(`Could not update account`);
     }
   };
 
   const enablePaymentDestinationHandler = async (id: string) => {
     try {
       await enablePaymentDestination(id).unwrap();
-      toast.success(`Account successfully updated`, toastOptions);
+      toast.success(`Account successfully updated`);
       setRender((r) => r + 1);
     } catch (e) {
-      toast.warning(`Could not update account`, toastOptions);
+      toast.error(`Could not update account`);
     }
   };
   const addStripeAccount = async (

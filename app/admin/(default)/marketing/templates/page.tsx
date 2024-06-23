@@ -7,11 +7,10 @@ import TableWrapper from "../../../../../components/tables/table-wrapper";
 import EmptyListState from "../../../../../components/empty-list-state";
 import TableColumn from "../../../../../components/tables/table-column";
 import TableLink from "../../../../../components/tables/table-link";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
 import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
 import { formatDate } from "../../../../../utils/date";
 import useTemplates from "../../../../../hooks/templates";
+import toast from "react-hot-toast";
 
 export default function Page() {
   const { templates, fetch } = useTemplates("campaign-template");
@@ -21,9 +20,9 @@ export default function Page() {
     try {
       await deleteGigSheet(templateId).unwrap();
       fetch();
-      toast.success("Template deleted", toastOptions);
+      toast.success("Template deleted");
     } catch (e: any) {
-      toast.warning("Could not delete template", toastOptions);
+      toast.error("Could not delete template");
     }
   };
 

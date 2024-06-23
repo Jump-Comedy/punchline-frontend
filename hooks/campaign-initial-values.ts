@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { toast } from "react-toastify";
-import { toastOptions } from "@utils/toast-options";
 import { CampaignValues } from "@components/campaign-form-fields";
 import { useLazyGetCampaignQuery } from "@store/apiSlice";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { useLazyGetCampaignFromAmplifyQuery } from "@store/adsSlice";
+import toast from "react-hot-toast";
 
 export default function useCampaignInitialValues(campaignId: string) {
   const [initialValues, setInitialValues] = useState<CampaignValues>();
@@ -60,7 +59,7 @@ export default function useCampaignInitialValues(campaignId: string) {
           included_variants: amplify_campaign.included_variants,
         });
       } catch (e: any) {
-        toast.warning("Could not load campaign ", toastOptions);
+        toast.error("Could not load campaign ");
       }
     };
     load();

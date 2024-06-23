@@ -11,7 +11,6 @@ import {
   SeatingBlock,
 } from "@utils/seating-map/seating-block";
 import { TextInput } from "@components/forms/text-input";
-import { ToastContainer } from "react-toastify";
 import {
   useLazyGetSeatingChartQuery,
   useUpdateSeatingChartMutation,

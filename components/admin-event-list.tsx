@@ -14,8 +14,6 @@ import {
   Product,
   ProductVariant,
 } from "../models/models";
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
 import TableColumn from "./tables/table-column";
 import TableLink from "./tables/table-link";
 import TableWrapper from "./tables/table-wrapper";
@@ -46,6 +44,7 @@ import DraftStatus from "./draft-status";
 import SmallEventThumbnail from "./small-event-thumbnail";
 import CreateEvent from "@components/create-event";
 import { useFeatureFlagEnabled } from "posthog-js/react";
+import toast from "react-hot-toast";
 
 const md5 = require("md5");
 
@@ -117,7 +116,7 @@ export default function AdminEventList({
     e.preventDefault();
     try {
       await cloneEvent(productId).unwrap();
-      toast.success("Event cloned", toastOptions);
+      toast.success("Event cloned");
       setRender((r) => r + 1);
     } catch (e: any) {
       dispatch(addError(e.data.error));
@@ -165,7 +164,7 @@ export default function AdminEventList({
               onClick={(e: any) => {
                 e.preventDefault();
                 navigator.clipboard.writeText(makeSlugUrl(`e/${p.handle}`));
-                toast.success("Copied URL!", toastOptions);
+                toast.success("Copied URL!");
               }}
             >
               Copy Event URL

@@ -10,7 +10,6 @@ import { useMedusa } from "@hooks/medusa";
 import { useAppDispatch } from "@store/store";
 import useProduct from "@hooks/product";
 import { useErrorHandler } from "@hooks/error-handler";
-import { ToastContainer } from "react-toastify";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";

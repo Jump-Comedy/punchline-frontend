@@ -6,20 +6,16 @@ import {
   useSpoofUserMutation,
 } from "@store/apiSlice";
 import { User } from "@medusajs/medusa";
-import { useRouter } from "next/navigation";
-import { addError, addSuccess } from "../../../../store/messages-slice";
 import { useAppDispatch } from "@store/store";
 import Head from "next/head";
 import * as React from "react";
-import { toast } from "react-toastify";
-import { toastOptions } from "@utils/toast-options";
 import {
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
 } from "@store/adsSlice";
+import toast from "react-hot-toast";
 
 export default function Page() {
-  const router = useRouter();
   const { data: users = [], isLoading } = useGetAdminUsersQuery();
 
   const [spoofUser] = useSpoofUserMutation();
@@ -30,24 +26,15 @@ export default function Page() {
 
   const [resetConnectedAccount] = useResetConnectedAccountMutation();
 
-  const resetConnectedAccountHandler = async (id: string) => {
-    try {
-      await resetConnectedAccount({ userId: id }).unwrap();
-      dispatch(addSuccess("Account reset"));
-    } catch (e: any) {
-      dispatch(addError(e.data.error));
-    }
-  };
-
   const spoofUserHandler = async (userId: string) => {
     try {
       await spoofUser(userId).unwrap();
       await spoofAmplifyUser(userId).unwrap();
       localStorage.removeItem("accountId");
-      toast.success(`User spoofed`, toastOptions);
+      toast.success(`User spoofed`);
     } catch (e) {
       console.log(e);
-      toast.warning(`Could not spoof user`, toastOptions);
+      toast.error(`Could not spoof user`);
     }
   };
 
@@ -56,10 +43,10 @@ export default function Page() {
       await deleteSpoofedUser("none").unwrap();
       await deleteAmplifyUser().unwrap();
       localStorage.removeItem("accountId");
-      toast.success(`Spoofed user removed`, toastOptions);
+      toast.success(`Spoofed user removed`);
     } catch (e) {
       console.log(e);
-      toast.warning(`Could not removed spoofed user`, toastOptions);
+      toast.error(`Could not removed spoofed user`);
     }
   };
 
