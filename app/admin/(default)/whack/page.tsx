@@ -2,18 +2,16 @@
 import {
   useDeleteSpoofedUserMutation,
   useGetAdminUsersQuery,
-  useResetConnectedAccountMutation,
   useSpoofUserMutation,
 } from "@store/apiSlice";
 import { User } from "@medusajs/medusa";
-import { useAppDispatch } from "@store/store";
-import Head from "next/head";
 import * as React from "react";
 import {
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
 } from "@store/adsSlice";
 import toast from "react-hot-toast";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const { data: users = [], isLoading } = useGetAdminUsersQuery();
@@ -22,47 +20,35 @@ export default function Page() {
   const [deleteSpoofedUser] = useDeleteSpoofedUserMutation();
   const [spoofAmplifyUser] = useCreateSpoofUserMutation();
   const [deleteAmplifyUser] = useDeleteSpoofUserMutation();
-  const dispatch = useAppDispatch();
 
-  const [resetConnectedAccount] = useResetConnectedAccountMutation();
-
-  const spoofUserHandler = async (userId: string) => {
-    try {
+  const spoofUserHandler = useErrorHandler(
+    async (userId: string) => {
       await spoofUser(userId).unwrap();
       await spoofAmplifyUser(userId).unwrap();
       localStorage.removeItem("accountId");
-      toast.success(`User spoofed`);
-    } catch (e) {
-      console.log(e);
-      toast.error(`Could not spoof user`);
-    }
-  };
+    },
+    { successMessage: "User spoofed" },
+  );
 
-  const deleteSpoofedUserHandler = async () => {
-    try {
+  const deleteSpoofedUserHandler = useErrorHandler(
+    async () => {
       await deleteSpoofedUser("none").unwrap();
       await deleteAmplifyUser().unwrap();
       localStorage.removeItem("accountId");
-      toast.success(`Spoofed user removed`);
-    } catch (e) {
-      console.log(e);
-      toast.error(`Could not removed spoofed user`);
-    }
-  };
+    },
+    { successMessage: "Spoofed user removed." },
+  );
 
   return (
     <>
-      <Head>
-        <title>Manage Users</title>
-      </Head>
-      <td>
+      <div>
         <button
           onClick={(e) => deleteSpoofedUserHandler()}
           className="btn btn-secondary"
         >
           Delete Spoofed User
         </button>
-      </td>
+      </div>
 
       {!isLoading && (
         <table className="table w-full">
