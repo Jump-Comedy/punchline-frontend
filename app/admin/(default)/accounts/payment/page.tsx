@@ -1,40 +1,36 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { useAppDispatch } from "../../../../../store/store";
+import { useAppDispatch } from "@store/store";
 import {
   useDeletePaymentDestinationMutation,
   useEnablePaymentDestinationMutation,
   useGetAccountLinksNewMutation,
   useLazyGetPaymentAccountsQuery,
   useMarkAsTippingPaymentDestinationMutation,
-} from "../../../../../store/apiSlice";
-import { addError } from "../../../../../store/messages-slice";
-import {
-  CreateAccountValues,
-  PaymentDestination,
-  User,
-} from "../../../../../models/models";
+} from "@store/apiSlice";
+import { addError } from "@store/messages-slice";
+import { CreateAccountValues, PaymentDestination, User } from "@models/models";
 import Head from "next/head";
 import { Form, Formik } from "formik";
-import { SelectInput } from "../../../../../components/forms/select-input";
+import { SelectInput } from "@components/forms/select-input";
 import {
   ReadonlyURLSearchParams,
   useRouter,
   useSearchParams,
 } from "next/navigation";
 import { FaCheckCircle, FaExclamation } from "react-icons/fa";
-import { Message } from "../../../../../components/message";
-import { PaymentTabs } from "../../../../../components/payment-tabs";
-import { PageName } from "../../../../../components/page-name";
-import ComicProfileNotSetupMessage from "../../../../../components/comic-profile-not-setup-message";
-import TableActionHeader from "../../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../components/tables/table-column";
-import { selectAccount } from "../../../../../store/account-slice";
+import { Message } from "@components/message";
+import { PaymentTabs } from "@components/payment-tabs";
+import { PageName } from "@components/page-name";
+import ComicProfileNotSetupMessage from "@components/comic-profile-not-setup-message";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
-import { formatDate } from "../../../../../utils/date";
-import toast from "react-hot-toast";
+import { formatDate } from "@utils/date";
+import { useErrorHandler } from "@hooks/error-handler";
 
 const currencies = [
   { label: "Canadian Dollars", value: "cad" },
@@ -85,34 +81,28 @@ export default function Page() {
     load();
   }, [dispatch, render, account, getPaymentAccounts]);
 
-  const deletePaymentDestinationHandler = async (id: string) => {
-    try {
+  const deletePaymentDestinationHandler = useErrorHandler(
+    async (id: string) => {
       await deletePaymentDestination(id).unwrap();
-      toast.success(`Account removed`);
       setRender((r) => r + 1);
-    } catch (e) {
-      toast.error(`Could not remove account`);
-    }
-  };
-  const markAsTippingPaymentDestinationHandler = async (id: string) => {
-    try {
+    },
+    { successMessage: "Account removed" },
+  );
+  const markAsTippingPaymentDestinationHandler = useErrorHandler(
+    async (id: string) => {
       await markAsTippingPaymentDestination(id).unwrap();
-      toast.success(`Account successfully updated`);
       setRender((r) => r + 1);
-    } catch (e) {
-      toast.error(`Could not update account`);
-    }
-  };
+    },
+    { successMessage: "Account successfully updated" },
+  );
 
-  const enablePaymentDestinationHandler = async (id: string) => {
-    try {
+  const enablePaymentDestinationHandler = useErrorHandler(
+    async (id: string) => {
       await enablePaymentDestination(id).unwrap();
-      toast.success(`Account successfully updated`);
       setRender((r) => r + 1);
-    } catch (e) {
-      toast.error(`Could not update account`);
-    }
-  };
+    },
+    { successMessage: "Account successfully updated" },
+  );
   const addStripeAccount = async (
     values: CreateAccountValues,
     accountId: string,
