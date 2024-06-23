@@ -260,7 +260,7 @@ export const apiSlice = createApi({
     }),
     getOrderByCartId: builder.query<Order, string>({
       query: (cartId) =>
-        `/store/orders/cart/${cartId}?expand=items.variant.product,items.variant.product.account`,
+        `/store/orders/cart/${cartId}?expand=items.variant.product,items.variant.product.account,customer`,
       transformResponse: (response: { order: Order }) => response.order,
     }),
     getOrderDetail: builder.query<Order, string>({
