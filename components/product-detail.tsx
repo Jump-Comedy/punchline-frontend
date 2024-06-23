@@ -4,14 +4,12 @@ import { Cart } from "@medusajs/medusa";
 import { Product, ProductVariant } from "@models/models";
 import { Venue } from "./venue";
 import { Participants } from "./participants";
-import { toast, ToastContainer } from "react-toastify";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   addLineItemToCart,
   assignRegion,
   replaceCart,
 } from "@store/cart-slice";
-import { toastOptions } from "@utils/toast-options";
 import { createAddToCartPayload, sendGaEvent } from "@utils/google-analytics";
 import { useAppDispatch } from "@store/store";
 import { useRouter } from "next/navigation";
@@ -40,6 +38,7 @@ import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
 import { useLazyGetRegionsQuery } from "@store/apiSlice";
 import { useMedusa } from "@hooks/medusa";
+import toast from "react-hot-toast";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -153,10 +152,10 @@ export default function ProductDetail({ product }: { product: Product }) {
         return;
       }
       if (action === "checkout") {
-        toast.success("Tickets added to cart!", toastOptions);
+        toast.success("Tickets added to cart!");
         router.push("/store/cart");
       } else {
-        toast.success("Tickets added to cart!", toastOptions);
+        toast.success("Tickets added to cart!");
       }
     }
     setLoadingAddToCart(false);
@@ -412,7 +411,6 @@ export default function ProductDetail({ product }: { product: Product }) {
           </div>
         </dialog>
       )}
-      <ToastContainer />
       <PageViewTracker analyticsElements={product.account.analytics_elements} />
     </>
   );
