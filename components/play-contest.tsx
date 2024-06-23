@@ -9,22 +9,27 @@ import useLocationInfo from "../hooks/location-info";
 import {
   CreateContestEntryRequest,
   useCreateContestEntryMutation,
-  useGetContestQuery,
+  useGetContestByKeyQuery,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import ContestGames from "@components/contest-games";
 import Image from "next/image";
 import { useDocumentTitle } from "usehooks-ts";
 
-export default function PlayContest({ contestId }: { contestId: number }) {
+export default function PlayContest({ contestKey }: { contestKey: string }) {
   const [showTos, setShowTos] = useState(false);
   const [createContestEntry] = useCreateContestEntryMutation();
-  const { data: contest } = useGetContestQuery(contestId);
+  const { data: contest } = useGetContestByKeyQuery(contestKey);
   const [title, setTitle] = useState("");
   const [contestEntry, setContestEntry] = useState<ContestEntry>();
   const locationInfo = useLocationInfo();
   const submitForm = useErrorHandler(
     async (values: CreateContestEntryRequest) => {
+      if (!values.termsOfService) {
+        throw new Error(
+          "You must accept the terms of game play by checking the checkbox.",
+        );
+      }
       values.location_info = locationInfo;
       const contestEntry = await createContestEntry(values).unwrap();
       setContestEntry(contestEntry);
@@ -76,7 +81,8 @@ export default function PlayContest({ contestId }: { contestId: number }) {
                   <TextInput name={"email"} label={"Email"} />
                   <div>
                     <CheckboxInput
-                      name={"tos_accepted"}
+                      name={"termsOfService"}
+                      value={true}
                       label={
                         <span>
                           I agree to the{" "}
@@ -141,12 +147,24 @@ export default function PlayContest({ contestId }: { contestId: number }) {
                 venue/promoter
               </li>
             </ol>
+            <div className={"divider"} />
+
+            {contest.rules && (
+              <>
+                <div dangerouslySetInnerHTML={{ __html: contest.rules }}></div>
+                <div className={"divider"} />
+              </>
+            )}
             {contest.terms && (
-              <div dangerouslySetInnerHTML={{ __html: contest.terms }}></div>
+              <iframe
+                className={"border-2"}
+                height={200}
+                width={"100%"}
+                srcDoc={contest.terms}
+              />
             )}
           </form>
         </dialog>
-
         {contestEntry && (
           <ContestGames contest={contest} contestEntry={contestEntry} />
         )}

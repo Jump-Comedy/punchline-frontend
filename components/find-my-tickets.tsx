@@ -3,6 +3,7 @@ import { useSendTicketsFromLastOrderByEmailMutation } from "@store/apiSlice";
 import { Form, Formik } from "formik";
 import { useErrorHandler } from "@hooks/error-handler";
 import { TextInput } from "@components/forms/text-input";
+import Link from "next/link";
 
 export default function FindMyTickets() {
   const [sendTicketsFromLastOrderByEmail] =
@@ -24,7 +25,12 @@ export default function FindMyTickets() {
     <>
       <p className={"mb-4"}>
         Enter your email address and we&apos;ll send you the latest set of
-        tickets you&apos;ve ordered using that email
+        tickets you&apos;ve ordered using that email. If you want a link to
+        manage your pass emailed to you,{" "}
+        <Link href={"/store/find-pass"} className={"link"}>
+          click here
+        </Link>
+        .
       </p>
       <Formik initialValues={{ email: "" }} onSubmit={submit}>
         <Form>

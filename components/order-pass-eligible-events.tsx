@@ -14,11 +14,11 @@ import {
   useReserveSeatsMutation,
 } from "@store/apiSlice";
 import { addShippingOption } from "@store/cart-slice";
-import { Form, Formik, useFormikContext } from "formik";
+import { Form, Formik, FormikHelpers, useFormikContext } from "formik";
 import { CheckboxInput } from "@components/forms/checkbox-input";
-import { toastOptions } from "@utils/toast-options";
-import { toast, ToastContainer } from "react-toastify";
 import { Product, ProductVariant } from "@models/models";
+import toast from "react-hot-toast";
+import CustomerBasicInfo from "@components/customer-basic-info";
 
 type ReservableShowValues = {
   variant_id: string;
@@ -63,7 +63,6 @@ const Fields = ({
 
   return (
     <>
-      <ToastContainer />
       <div className="card lg:card-side bg-base-100 shadow-xl">
         <figure>
           {" "}
@@ -121,7 +120,7 @@ const Fields = ({
                   className={"btn btn-sm btn-primary"}
                   onClick={() => {
                     if (values.pass_ids.length === 0) {
-                      toast.warning("Selected passes first.");
+                      toast.error("Please select a pass to redeem.");
                       return;
                     }
                     setVariantSeating({
@@ -169,6 +168,9 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
     variant_id: string,
     quantity: number,
   ): Promise<string> => {
+    if (quantity === 0) {
+      throw new Error("Please select a pass to redeem.");
+    }
     const cart_response = await medusa.carts.create({
       region_id: order.region_id,
     });
@@ -218,10 +220,10 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
   };
 
   const submitHandler = useErrorHandler(
-    async (values: ReservableShowValues) => {
+    async (values: ReservableShowValues, props: FormikHelpers<any>) => {
       if (values.seat_selection_required) {
         if (values.selected_seats.length !== values.pass_ids.length) {
-          toast.warning("Incorrect number of seats selected", toastOptions);
+          toast.error("Incorrect number of seats selected");
           return;
         }
         await handleReserveSeats(
@@ -230,28 +232,62 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
           values.selected_seats,
         );
         refetch();
+        props.resetForm();
       } else {
         await handleReserveTickets(values.variant_id, values.pass_ids);
         refetch();
+        props.resetForm();
       }
     },
     { successMessage: "Tickets reserved!", showLoader: true },
   );
   if (!passes_info) return <div>Loading...</div>;
   return (
-    <div>
+    <div className={"flex flex-col gap-y-6 max-w-2xl"}>
       <div className={"mb-4"}>
-        <p className={"mb-4"}>
-          The following passes are being managed as part of this order:
-        </p>
-        <ol className={"list-decimal list-inside"}>
-          {passes_info.passes.map((p) => (
-            <li key={p.id}>{p.code}</li>
-          ))}
-        </ol>
+        <div className="p-2 shadow-lg">
+          <table className={"table table-xs md:table-md"}>
+            <tbody>
+              <tr>
+                <td colSpan={2}>
+                  <div className={"text-xl font-semibold"}>Pass Details</div>
+                </td>
+              </tr>
+              <tr>
+                <th>Customer</th>
+                <td>
+                  <CustomerBasicInfo customer={order.customer} />
+                </td>
+              </tr>
+              <tr>
+                <th>Order ID</th>
+                <td>{order.display_id}</td>
+              </tr>
+              <tr>
+                <th>Order Date</th>
+                <td>{formatDate(order.created_at)}</td>
+              </tr>
+              <tr>
+                <th>Passes in Order</th>
+                <td>
+                  {" "}
+                  <ol className={"list-decimal list-inside"}>
+                    {passes_info.passes.map((p) => (
+                      <li key={p.id}>{p.code}</li>
+                    ))}
+                  </ol>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div className={"flex flex-col gap-4 max-w-2xl"}>
+      <div>
+        Select the show you want to get tickets for and for each pass selected,
+        one ticket will be emailed to you for that show.
+      </div>
+      <div className={"flex flex-col gap-4"}>
         {passes_info.events.map((reservation_eligible_event) => (
           <React.Fragment key={reservation_eligible_event.id}>
             {reservation_eligible_event.variants.map((variant) => (

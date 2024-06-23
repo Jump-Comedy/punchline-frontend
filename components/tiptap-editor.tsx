@@ -102,9 +102,11 @@ const extensions = [
 export default function TiptapEditor({
   content,
   onUpdate,
+  height,
 }: {
   content: string;
   onUpdate: any;
+  height?: number;
 }) {
   const editor = useEditor({
     extensions,
@@ -117,7 +119,10 @@ export default function TiptapEditor({
     editor.commands.setContent(content);
   }, [content]);
   return (
-    <div className={"border-2 rounded p-2 min-h-40"}>
+    <div
+      className={"border-2 rounded p-2 min-h-40 block overflow-scroll"}
+      style={{ height }}
+    >
       <MenuBar editor={editor} />
       <EditorContent editor={editor} />
     </div>

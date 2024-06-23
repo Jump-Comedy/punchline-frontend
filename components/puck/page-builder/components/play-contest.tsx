@@ -24,7 +24,7 @@ export const PlayContest: ComponentConfig<PlayContestProps> = {
       );
     return (
       <div>
-        <PlayContestComponent contestId={contest.id} />
+        <PlayContestComponent contestKey={contest.key} />
       </div>
     );
   },

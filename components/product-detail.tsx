@@ -6,7 +6,11 @@ import { Venue } from "./venue";
 import { Participants } from "./participants";
 import { toast, ToastContainer } from "react-toastify";
 import React, { useCallback, useEffect, useState } from "react";
-import { addLineItemToCart, replaceCart } from "@store/cart-slice";
+import {
+  addLineItemToCart,
+  assignRegion,
+  replaceCart,
+} from "@store/cart-slice";
 import { toastOptions } from "@utils/toast-options";
 import { createAddToCartPayload, sendGaEvent } from "@utils/google-analytics";
 import { useAppDispatch } from "@store/store";
@@ -34,6 +38,8 @@ import Image from "next/image";
 import { isMobile } from "react-device-detect";
 import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
+import { useLazyGetRegionsQuery } from "@store/apiSlice";
+import { useMedusa } from "@hooks/medusa";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -47,11 +53,13 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [loadingAddToCart, setLoadingAddToCart] = useState(false);
   const dispatch = useAppDispatch();
+  const { medusa } = useMedusa();
   const [addToCartMessageRead, setAddToCartMessageRead] = useState(false);
   const [showAddToCartMessage, setShowAddToCartMessage] = useState(false);
   const [action, setAction] = useState("");
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [payWhatYouCanPrice, setPayWhatYouCanPrice] = useState<number>();
+  const [getRegions] = useLazyGetRegionsQuery();
   const [descriptionCanExpand, setDescriptionCanExpand] = useState(
     product.description
       ? product.description.split(" ").length >
@@ -72,7 +80,30 @@ export default function ProductDetail({ product }: { product: Product }) {
     const productCurrencies = product.variants.flatMap((v) =>
       v.prices.map((p) => p.currency_code),
     );
-    setHasPricesForCartRegion(productCurrencies.includes(cartCurrency));
+    const has_cart_currency = productCurrencies.includes(cartCurrency);
+    if (!has_cart_currency) {
+      getRegions().then(async (r) => {
+        const regions = r.data;
+        if (regions) {
+          let found_price = false;
+          for (const r of regions) {
+            if (productCurrencies.includes(r.currency_code)) {
+              dispatch(assignRegion(r));
+              await medusa.carts.update(cart.id as string, {
+                region_id: r.id,
+              });
+              found_price = true;
+              break;
+            }
+          }
+          setHasPricesForCartRegion(found_price);
+        } else {
+          setHasPricesForCartRegion(false);
+        }
+      });
+    } else {
+      setHasPricesForCartRegion(true);
+    }
   }, [cart, product]);
 
   useEffect(() => {

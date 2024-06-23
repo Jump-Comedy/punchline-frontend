@@ -730,7 +730,11 @@ export const adsSlice = createApi({
       }),
     }),
     getContest: builder.query<Contest, number>({
-      query: (id) => ({ url: `/store/contests/${id}` }),
+      query: (id) => ({ url: `/api/contests/${id}` }),
+      transformResponse: (response: { data: Contest }) => response.data,
+    }),
+    getContestByKey: builder.query<Contest, string>({
+      query: (key) => ({ url: `/store/contests/key/${key}` }),
       transformResponse: (response: { data: Contest }) => response.data,
     }),
     createContest: builder.mutation<Contest, CreateContestRequest>({
@@ -799,6 +803,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetContestByKeyQuery,
   useGetGameQuery,
   useLazyGetReviewsQuery,
   useGetAllVenuesQuery,
@@ -943,6 +948,7 @@ export type UpdateContestRequest = {
   entry_rule: string;
   game_config: Record<string, any>;
   lost_image?: string;
+  rules?: string;
 };
 
 export type CreateContestEntryRequest = {

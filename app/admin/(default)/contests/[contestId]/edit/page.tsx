@@ -20,6 +20,9 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import { CONTEST_ENTRY_RULES } from "@utils/reference";
 import ConfigureGame from "@components/configure-game";
 import { PageNameNew } from "@components/page-name-new";
+import TiptapEditor from "@components/tiptap-editor";
+import CopyUrl from "@components/copy-url";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -58,13 +61,25 @@ export default function Page({ params }: any) {
       </BreadcrumbsWrapper>
       <ContestTabs activeId={"edit"} contestId={params.contestId} />
       <PageNameNew title={"Edit Contest"}>
-        <Link
-          target={"_blank"}
-          className={"btn btn-accent btn-sm md:btn-md"}
-          href={`/store/play?contestId=${contest.id}`}
-        >
-          Preview
-        </Link>
+        <div className={"flex gap-x-2"}>
+          <Link
+            target={"_blank"}
+            className={"btn btn-accent btn-sm md:btn-md flex items-center"}
+            href={`/store/play?key=${contest.key}`}
+          >
+            <div>Preview</div>
+            <div>
+              <FaExternalLinkAlt />
+            </div>
+          </Link>
+          <div>
+            <CopyUrl path={`store/play?key=${contest.key}`}>
+              <div className={"btn btn-accent btn-sm md:btn-md"}>
+                URL / QR Code
+              </div>
+            </CopyUrl>
+          </div>
+        </div>
       </PageNameNew>
       <div className={"flex flex-row gap-x-6"}>
         <div className={"flex flex-col w-1/2"}>
@@ -79,6 +94,7 @@ export default function Page({ params }: any) {
               subscribed_lost_text: contest.subscribed_lost_text,
               thumbnail: contest.thumbnail,
               terms: contest.terms,
+              rules: contest.rules,
               marketing_opt_in_prompt: contest.marketing_opt_in_prompt,
               entry_rule: contest.entry_rule,
               game_config: contest.game_config,
@@ -113,6 +129,11 @@ export default function Page({ params }: any) {
                   optionValueField={"id"}
                   optionDisplayField={"name"}
                 />
+                <SingleImageUploadAndDisplay
+                  instructions={"Header Image"}
+                  formProps={props}
+                  name={"thumbnail"}
+                />
                 <TextInput
                   textarea={true}
                   label={"Description"}
@@ -124,11 +145,25 @@ export default function Page({ params }: any) {
                   }
                   name={"marketing_opt_in_prompt"}
                 />
-                <TextInput
-                  textarea={true}
-                  label={"Terms & Conditions"}
-                  name={"terms"}
-                />
+                <div className={"mb-10"}>
+                  <div className={"label-text mb-1"}>Rules</div>
+                  <TiptapEditor
+                    onUpdate={(html: string) => {
+                      props.setFieldValue("rules", html);
+                    }}
+                    content={props.values.rules as string}
+                  />
+                </div>
+                <div className={"mb-10"}>
+                  <div className={"label-text mb-1"}>Terms and Conditions</div>
+                  <TiptapEditor
+                    height={300}
+                    onUpdate={(html: string) => {
+                      props.setFieldValue("terms", html);
+                    }}
+                    content={props.values.terms as string}
+                  />
+                </div>
                 <SingleImageUploadAndDisplay
                   instructions={"Image seen when prize not won"}
                   formProps={props}

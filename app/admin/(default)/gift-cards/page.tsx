@@ -5,18 +5,20 @@ import {
   defaultPaginationInput,
   PaginationInput,
   usePagination,
-} from "../../../../hooks/pagination";
-import { Product } from "../../../../models/models";
-import { useLazyGetGiftCardProductsToManageQuery } from "../../../../store/apiSlice";
+} from "@hooks/pagination";
+import { Product } from "@models/models";
+import { useLazyGetGiftCardProductsToManageQuery } from "@store/apiSlice";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../store/account-slice";
-import TableActionHeader from "../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../components/tables/table-wrapper";
+import { selectAccount } from "@store/account-slice";
+import TableWrapper from "@components/tables/table-wrapper";
 import Image from "next/image";
-import TableLink from "../../../../components/tables/table-link";
+import TableLink from "@components/tables/table-link";
 import ReactPaginate from "react-paginate";
-import EmptyListState from "../../../../components/empty-list-state";
-import TableColumn from "../../../../components/tables/table-column";
+import EmptyListState from "@components/empty-list-state";
+import TableColumn from "@components/tables/table-column";
+import { PageNameNew } from "@components/page-name-new";
+import Link from "next/link";
+import { formatDate } from "@utils/date";
 
 export default function Page() {
   const account = useSelector(selectAccount);
@@ -50,13 +52,14 @@ export default function Page() {
   if (!products) return <div>Loading...</div>;
   return (
     <div>
-      <TableActionHeader
-        title={"Manage Gift Cards"}
-        description={"A list of all gift cards."}
-        linkHref={"/admin/gift-cards/create"}
-        linkText={"Create Gift Card"}
-      />
-
+      <PageNameNew title={"Manage Gift Cards & Passes"}>
+        <Link
+          href={"/admin/gift-cards/create"}
+          className={"btn btn-sm md:btn-md btn-primary"}
+        >
+          Create Gift Card or Pass
+        </Link>
+      </PageNameNew>
       {products.length !== 0 ? (
         <>
           <TableWrapper>
@@ -65,6 +68,7 @@ export default function Page() {
                 <th></th>
                 <TableColumn heading={true}>Name</TableColumn>
                 <TableColumn heading={true}>Sales</TableColumn>
+                <TableColumn heading={true}>Created At</TableColumn>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -100,6 +104,7 @@ export default function Page() {
                       </TableLink>
                     </div>
                   </TableColumn>
+                  <TableColumn>{formatDate(p.created_at)}</TableColumn>
                 </tr>
               ))}
             </tbody>

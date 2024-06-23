@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { WheelData } from "react-custom-roulette/dist/components/Wheel/types";
-import Button from "./forms/button";
 import dynamic from "next/dynamic";
+import { Prize } from "@models/models";
+import { getSpinResultIndex } from "@utils/spin-wheel-prize-picker";
+import spinWheelColors, { SpinWheelColors } from "@utils/spin-wheel-colors";
 
-const WINNER_OPTION = "WINNER!";
 const losingOptions = [
-  { option: WINNER_OPTION, style: { backgroundColor: "red" } },
+  { option: "", style: { backgroundColor: "#abcdee" } },
   { option: "", style: { backgroundColor: "#abcdef" } },
   { option: "", style: { backgroundColor: "#ace5ee" } },
   { option: "", style: { backgroundColor: "#b0e0e6" } },
@@ -34,16 +35,37 @@ const losingOptions = [
   { option: "", style: { backgroundColor: "#6699cc" } },
 ];
 
-function getRandomInteger(minInclusive: number, maxExclusive: number) {
-  return (
-    Math.floor(Math.random() * (maxExclusive - minInclusive)) + minInclusive
-  );
+function getRandomUniqueIntegers(
+  total_count: number,
+  pick_count: number,
+): number[] {
+  if (pick_count > total_count) {
+    throw new Error("pick_count cannot be greater than total_count");
+  }
+
+  const uniqueNumbers = new Set<number>();
+
+  while (uniqueNumbers.size < pick_count) {
+    const randomNum = Math.floor(Math.random() * (total_count + 1));
+    uniqueNumbers.add(randomNum);
+  }
+
+  return Array.from(uniqueNumbers);
 }
 
-function generateData(sectionCount: number, winning_label: string) {
-  const lo = structuredClone(losingOptions);
-  if (winning_label && lo.length !== 0) {
-    lo[0].option = winning_label;
+function generateData(
+  sectionCount: number,
+  prizes: Prize[],
+  base_color?: SpinWheelColors,
+) {
+  let lo;
+  if (!base_color) {
+    lo = structuredClone(losingOptions);
+  } else {
+    lo = spinWheelColors[base_color].map((color) => ({
+      option: "",
+      style: { backgroundColor: color },
+    }));
   }
   let data = [];
   for (let i = 0; i < sectionCount; i++) {
@@ -51,6 +73,13 @@ function generateData(sectionCount: number, winning_label: string) {
       ...lo.shift(),
     });
   }
+  const winning_indexes = getRandomUniqueIntegers(sectionCount, prizes.length);
+  let prize_label_index = 0;
+  for (let i = 0; i < winning_indexes.length; i++) {
+    data[i].option = prizes[prize_label_index].name;
+    prize_label_index++;
+  }
+
   return data;
 }
 
@@ -60,42 +89,53 @@ const Wheel = dynamic(() =>
 
 export default function SpinWheel({
   sectionCount,
-  win,
+  winning_prize_id,
   onGameComplete,
   config,
+  prizes,
 }: {
-  win: boolean;
+  winning_prize_id?: number;
   config: Record<string, any>;
   sectionCount: number;
-  onGameComplete: (won: boolean) => void;
+  onGameComplete: () => void;
+  prizes: Prize[];
 }) {
   const [mustSpin, setMustSpin] = useState(false);
   const [data, setData] = useState<WheelData[]>([]);
+  const [spinResultIndex, setSpinResultIndex] = useState<number>();
 
   useEffect(() => {
     const data = generateData(
       sectionCount,
-      config.fields?.winning_slice_label?.value,
+      prizes,
+      config.fields?.base_color?.value,
     );
     setData(data);
+    setSpinResultIndex(getSpinResultIndex(data, winning_prize_id, prizes));
   }, [sectionCount]);
 
-  if (!data || data.length === 0) return <div>Loading...</div>;
+  if (!data || data.length === 0 || !spinResultIndex)
+    return <div>Loading...</div>;
   return (
     <div className={"flex flex-col gap-8 items-center"}>
       <Wheel
         mustStartSpinning={mustSpin}
-        prizeNumber={win ? 0 : getRandomInteger(1, data.length)}
+        prizeNumber={spinResultIndex}
         data={data}
         onStopSpinning={() => {
-          onGameComplete(win);
+          onGameComplete();
           setMustSpin(false);
         }}
       />
       <div>
-        <Button onClick={() => setMustSpin(true)}>
-          <div className={"w-40"}>Spin</div>
-        </Button>
+        {!mustSpin && (
+          <button
+            className={`btn btn-primary`}
+            onClick={() => setMustSpin(true)}
+          >
+            Spin
+          </button>
+        )}
       </div>
     </div>
   );

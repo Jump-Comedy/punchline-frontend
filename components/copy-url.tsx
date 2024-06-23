@@ -3,6 +3,8 @@ import { FaCopy } from "react-icons/fa6";
 import CopyToClipboard from "@components/copy-to-clipboard";
 import React, { useState } from "react";
 import Link from "next/link";
+import QrCode from "@components/qr-code";
+import { FaQrcode } from "react-icons/fa";
 
 type CopyUrlProps = {
   path: string;
@@ -34,19 +36,41 @@ const SingleUrl = ({
     <div>
       <Input value={url} />
     </div>
-    <div>
-      <CopyToClipboard onCopy={onCopy} text={url} message={"Copied URL"}>
-        <div
-          className={
-            "text-sm flex gap-x-2 items-center bg-primary rounded text-white px-3"
-          }
-        >
-          <div>Copy URL</div>
-          <div>
-            <FaCopy />
+    <div className={"flex flex-row gap-x-2"}>
+      <div>
+        <CopyToClipboard onCopy={onCopy} text={url} message={"Copied URL"}>
+          <div
+            className={
+              "text-sm flex gap-x-2 items-center bg-primary rounded text-white px-3"
+            }
+          >
+            <div>Copy URL</div>
+            <div>
+              <FaCopy />
+            </div>
           </div>
-        </div>
-      </CopyToClipboard>
+        </CopyToClipboard>
+      </div>
+      <div>
+        <QrCode
+          onDownload={onCopy}
+          message={"Downloaded QR Code"}
+          showLinkOnly={true}
+          data={url}
+          fileNameWithoutExtension={"qr-code"}
+        >
+          <button
+            className={
+              "text-sm flex gap-x-2 items-center bg-primary rounded text-white px-3"
+            }
+          >
+            <div>Download QR Code</div>
+            <div>
+              <FaQrcode />
+            </div>
+          </button>
+        </QrCode>
+      </div>
     </div>
   </div>
 );
@@ -76,7 +100,6 @@ export default function CopyUrl({ path, children }: CopyUrlProps) {
             <div className={"flex flex-col gap-y-6 items-center w-full"}>
               <div className={"flex flex-col gap-1 items-center"}>
                 <h3 className={"font-bold text-lg"}>Copy URL</h3>
-                <p className={"text-sm"}>All URLs lead to the same page.</p>
               </div>
               <SingleUrl
                 label={"jumpcomedy.com URL"}

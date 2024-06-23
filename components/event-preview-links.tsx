@@ -30,22 +30,11 @@ export default function EventPreviewLinks({
           <CopyUrl path={`/e/${handle}`}>
             <div className="float-right btn btn-accent btn-xs">
               <FaCopy />
-              {isGiftCard ? "Copy Gift Card URL" : "Copy Event URL"}
+              {isGiftCard
+                ? "Copy Gift Card URL / Download QR Code"
+                : "Copy URL / QR Code"}
             </div>
           </CopyUrl>
-
-          <QrCode
-            data={makeSlugUrl(`e/${handle}`)}
-            buttonClassNames={"btn btn-accent btn-xs"}
-            fileNameWithoutExtension={`${slugify(handle)}-qr-code`}
-            showLinkOnly={true}
-            downloadLinkText={
-              <div className={"flex gap-x-1 items-center"}>
-                <FaQrcode />
-                <div>Download QR Code</div>
-              </div>
-            }
-          />
         </div>
       )}
     </>

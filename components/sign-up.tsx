@@ -1,3 +1,4 @@
+"use client";
 import ActionCard, { BrandColor } from "./action-card";
 
 export default function SignUp() {
