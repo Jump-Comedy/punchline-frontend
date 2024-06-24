@@ -73,7 +73,7 @@ export default function Page({ params }: any) {
             </div>
           </Link>
           <div>
-            <CopyUrl path={`store/play?key=${contest.key}`}>
+            <CopyUrl path={`/store/play?key=${contest.key}`}>
               <div className={"btn btn-accent btn-sm md:btn-md"}>
                 URL / QR Code
               </div>
