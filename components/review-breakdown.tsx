@@ -127,18 +127,25 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       product_id: productId,
       featured_review_only: featuredReviewsOnly,
       account_id: account?.id,
+    }).then((r: any) => {
+      setVisibleReviews([]);
+      setPaginatedReviews(paginatedReviews);
+    });
+  }, [withNotesOnly, featuredReviewsOnly, rating, render, account]);
+
+  useEffect(() => {
+    if (!account) return;
+    getReviewsByUser({
+      rating,
+      with_notes_only: withNotesOnly,
+      product_id: productId,
+      featured_review_only: featuredReviewsOnly,
+      account_id: account?.id,
       after: paginatedCursor?.after,
     }).then((r: any) => {
-      setPaginatedReviews(r.data);
+      setPaginatedReviews(paginatedReviews);
     });
-  }, [
-    withNotesOnly,
-    featuredReviewsOnly,
-    rating,
-    render,
-    account,
-    paginatedCursor,
-  ]);
+  }, [paginatedCursor]);
 
   useEffect(() => {
     if (paginatedReviews) {
