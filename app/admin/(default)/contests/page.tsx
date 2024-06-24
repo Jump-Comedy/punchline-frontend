@@ -62,7 +62,7 @@ export default function Page() {
                 <TableColumn>{formatDate(c.inserted_at)}</TableColumn>
                 <TableColumn>
                   <div className={"flex items-center gap-x-2"}>
-                    <CopyUrl path={`store/play?key=${c.key}`}>
+                    <CopyUrl path={`/store/play?key=${c.key}`}>
                       <div className={"btn btn-xs"}>URL / QR Code</div>
                     </CopyUrl>
                   </div>
