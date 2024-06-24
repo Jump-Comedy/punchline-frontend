@@ -8,7 +8,6 @@ import { VenueNotificationSubscription } from "@models/models";
 import { addError } from "@store/messages-slice";
 import { useAppDispatch } from "@store/store";
 import { scrollToTop } from "@utils/scroll-to-top";
-import { toastOptions } from "@utils/toast-options";
 import toast from "react-hot-toast";
 
 export default function Page() {
