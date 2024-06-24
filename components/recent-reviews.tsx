@@ -1,9 +1,9 @@
-import useReviews from "@hooks/reviews";
+import useLatestReviews from "@hooks/latest-reviews";
 import CustomerReview from "@components/customer-review";
 import Link from "next/link";
 
 export default function RecentReviews() {
-  const { reviews } = useReviews({ count: 3, with_notes: true });
+  const { reviews } = useLatestReviews({ count: 3, with_notes: true });
   if (!reviews) return <div></div>;
   return (
     <div>

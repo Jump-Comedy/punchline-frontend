@@ -9,7 +9,6 @@ import {
   useLazyGetTemplateQuery,
   useUpdateCampaignEmailContentMutation,
 } from "@store/apiSlice";
-import { toast, ToastContainer } from "react-toastify";
 import { FilterStrategy, SendStrategy } from "@models/models";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
@@ -140,7 +139,6 @@ export default function Page() {
           />
         </div>
       </dialog>
-      <ToastContainer />
     </div>
   );
 }

@@ -33,6 +33,7 @@ import {
   Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
+import { PaginatedCursorList } from "@hooks/cursor-pagination";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -794,18 +795,32 @@ export const adsSlice = createApi({
       query: () => ({ url: `/api/venues` }),
       transformResponse: (response: { data: Venue[] }) => response.data,
     }),
-    getReviews: builder.query<Review[], GetReviewsRequest>({
-      query: (params) => ({ url: `/api/reviews`, params }),
+    getLatestReviews: builder.query<Review[], GetReviewsRequest>({
+      query: (params) => ({ url: `/api/reviews/latest`, params }),
       transformResponse: (response: { data: Review[] }) => response.data,
+    }),
+    filterReviews: builder.query<
+      PaginatedCursorList<Review>,
+      {
+        rating?: number;
+        with_notes_only?: string;
+        product_id?: string;
+        featured_review_only?: string;
+        account_id: string;
+        after?: string;
+      }
+    >({
+      query: (params) => ({ url: `/api/reviews`, params }),
     }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyFilterReviewsQuery,
   useGetContestByKeyQuery,
   useGetGameQuery,
-  useLazyGetReviewsQuery,
+  useLazyGetLatestReviewsQuery,
   useGetAllVenuesQuery,
   useReorderMenuItemMutation,
   useGetVirtualVenuesQuery,

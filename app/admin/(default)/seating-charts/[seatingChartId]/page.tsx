@@ -11,7 +11,6 @@ import {
   SeatingBlock,
 } from "@utils/seating-map/seating-block";
 import { TextInput } from "@components/forms/text-input";
-import { ToastContainer } from "react-toastify";
 import {
   useLazyGetSeatingChartQuery,
   useUpdateSeatingChartMutation,
@@ -101,7 +100,6 @@ export default function Page({ params }: any) {
   if (!seatingChartContainer || !seatingChart) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
           text={"Seating Charts"}

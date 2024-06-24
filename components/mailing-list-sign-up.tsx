@@ -3,12 +3,11 @@ import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import Button from "./forms/button";
 import { useAddSubscriberToMailingListMutation } from "../store/apiSlice";
-import { toast, ToastContainer } from "react-toastify";
 import { useState } from "react";
 import { Message } from "./message";
-import { toastOptions } from "../utils/toast-options";
 import useLocationInfo from "../hooks/location-info";
 import { LocationResult } from "../models/models";
+import toast from "react-hot-toast";
 
 export type MailingListSubscriberValues = {
   name: string;
@@ -38,10 +37,7 @@ export default function MailingListSignUp({
           await subscribe(values).unwrap();
           setSubscribed(true);
         } catch (e: any) {
-          toast.warning(
-            "Had problem subscribing - please try again",
-            toastOptions,
-          );
+          toast.error("Had problem subscribing - please try again");
         }
       }}
     >
@@ -53,7 +49,6 @@ export default function MailingListSignUp({
         />
       ) : (
         <Form className={"flex flex-col gap-y-4"}>
-          <ToastContainer />
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
             {mailingListName && (
               <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">

@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Participant } from "@models/models";
 import { TextInput } from "../forms/text-input";
 import { useUpdateParticipantSlugMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 
 type UpdateProfileUrlProps = {
@@ -69,7 +68,6 @@ export default function UpdateParticipantSlug({
           </Form>
         )}
       </Formik>
-      <ToastContainer />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import { useParticipant } from "@hooks/participant";
 
 import { useParticipantContentBlocks } from "@hooks/participant-content-blocks";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import React, { useEffect, useState } from "react";
 import AddLink from "./linktree/add-link";
@@ -206,8 +205,6 @@ export default function ParticipantProfile({
           </div>
         </div>
       </div>
-
-      <ToastContainer />
     </>
   );
 }

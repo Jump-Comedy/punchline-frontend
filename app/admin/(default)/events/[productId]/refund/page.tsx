@@ -5,7 +5,6 @@ import {
 } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useRouter } from "next/navigation";
-import { ToastContainer } from "react-toastify";
 import * as React from "react";
 import { Form, Formik } from "formik";
 import { getVariantDisplayTitle } from "@components/variant-info";
@@ -42,7 +41,6 @@ export default function Page({ params }: any) {
       <PageNameNew title={`Mass Refund for ${product.title}`}>
         <EventTabs activeId={"mass-refund"} product={product} />
       </PageNameNew>
-      <ToastContainer />
       <p className={"mb-4"}>
         You are about to refund all orders for this event. This cannot be
         undone. If you are sure, click the button below.

@@ -13,7 +13,6 @@ import {
 import { MetaAdCreativePreview } from "@components/ad-campaigns/meta-ad-creative-preview";
 import AdsImageUploader from "@components/media/ad-image-uploader";
 import { PageNameNew } from "@components/page-name-new";
-import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 import MetaAdSetTabs from "@components/ad-campaigns/meta-ad-set-tabs";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
@@ -86,7 +85,6 @@ export default function Page({ params }: any) {
         />
         <BreadcrumbsLastItem text={`Create Ad in ${meta_ad_set.name}`} />
       </BreadcrumbsWrapper>
-      <ToastContainer />
       <MetaAdSetTabs
         activeId={"create-ad"}
         metaAdSetId={params.metaAdSetId}

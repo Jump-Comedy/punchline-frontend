@@ -11,10 +11,9 @@ import { TextInput } from "../../../../../components/forms/text-input";
 import * as React from "react";
 import { useState } from "react";
 import { Form, Formik } from "formik";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
 import { isEmailContent } from "../../../../../guards/isEmailContent";
 import { PageName } from "../../../../../components/page-name";
+import toast from "react-hot-toast";
 
 type EmailValues = {
   cartId: string;
@@ -51,7 +50,7 @@ export default function Page() {
         setShowEmailModal(true);
       }
     } catch (e: any) {
-      toast.warning("Could not initialize send email", toastOptions);
+      toast.error("Could not initialize send email");
     }
   };
 
@@ -117,11 +116,11 @@ export default function Page() {
                 onSubmit={async (values: EmailValues) => {
                   try {
                     await sendAbandonedCartEmail(values);
-                    toast.success("Email sent", toastOptions);
+                    toast.success("Email sent");
                     setShowEmailModal(false);
                     refetchCarts();
                   } catch (e) {
-                    toast.warning("Problem sending email.", toastOptions);
+                    toast.error("Problem sending email.");
                   }
                 }}
               >
@@ -166,7 +165,6 @@ export default function Page() {
               </Formik>
             </div>
           </div>
-          <ToastContainer />
         </div>
       ) : (
         <div>No abandoned carts found in the last seven days.</div>

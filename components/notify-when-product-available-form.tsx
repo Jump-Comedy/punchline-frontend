@@ -1,4 +1,3 @@
-import { ToastContainer } from "react-toastify";
 import { Message } from "./message";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
@@ -48,7 +47,6 @@ export default function NotifyWhenProductAvailableForm({
         </div>
       ) : (
         <Form className={"flex flex-col gap-y-4"}>
-          <ToastContainer />
           <div
             className={"flex flex-col gap-y-2 max-w-xs bg-gray-100 rounded p-4"}
           >

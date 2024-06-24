@@ -2,81 +2,52 @@
 import {
   useDeleteSpoofedUserMutation,
   useGetAdminUsersQuery,
-  useResetConnectedAccountMutation,
   useSpoofUserMutation,
 } from "@store/apiSlice";
 import { User } from "@medusajs/medusa";
-import { useRouter } from "next/navigation";
-import { addError, addSuccess } from "../../../../store/messages-slice";
-import { useAppDispatch } from "@store/store";
-import Head from "next/head";
 import * as React from "react";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "@utils/toast-options";
 import {
   useCreateSpoofUserMutation,
   useDeleteSpoofUserMutation,
 } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
-  const router = useRouter();
   const { data: users = [], isLoading } = useGetAdminUsersQuery();
 
   const [spoofUser] = useSpoofUserMutation();
   const [deleteSpoofedUser] = useDeleteSpoofedUserMutation();
   const [spoofAmplifyUser] = useCreateSpoofUserMutation();
   const [deleteAmplifyUser] = useDeleteSpoofUserMutation();
-  const dispatch = useAppDispatch();
 
-  const [resetConnectedAccount] = useResetConnectedAccountMutation();
-
-  const resetConnectedAccountHandler = async (id: string) => {
-    try {
-      await resetConnectedAccount({ userId: id }).unwrap();
-      dispatch(addSuccess("Account reset"));
-    } catch (e: any) {
-      dispatch(addError(e.data.error));
-    }
-  };
-
-  const spoofUserHandler = async (userId: string) => {
-    try {
+  const spoofUserHandler = useErrorHandler(
+    async (userId: string) => {
       await spoofUser(userId).unwrap();
       await spoofAmplifyUser(userId).unwrap();
       localStorage.removeItem("accountId");
-      toast.success(`User spoofed`, toastOptions);
-    } catch (e) {
-      console.log(e);
-      toast.warning(`Could not spoof user`, toastOptions);
-    }
-  };
+    },
+    { successMessage: "User spoofed" },
+  );
 
-  const deleteSpoofedUserHandler = async () => {
-    try {
+  const deleteSpoofedUserHandler = useErrorHandler(
+    async () => {
       await deleteSpoofedUser("none").unwrap();
       await deleteAmplifyUser().unwrap();
       localStorage.removeItem("accountId");
-      toast.success(`Spoofed user removed`, toastOptions);
-    } catch (e) {
-      console.log(e);
-      toast.warning(`Could not removed spoofed user`, toastOptions);
-    }
-  };
+    },
+    { successMessage: "Spoofed user removed." },
+  );
 
   return (
     <>
-      <Head>
-        <title>Manage Users</title>
-      </Head>
-      <ToastContainer />
-      <td>
+      <div>
         <button
           onClick={(e) => deleteSpoofedUserHandler()}
           className="btn btn-secondary"
         >
           Delete Spoofed User
         </button>
-      </td>
+      </div>
 
       {!isLoading && (
         <table className="table w-full">

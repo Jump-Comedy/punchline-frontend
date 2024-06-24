@@ -1,7 +1,5 @@
 "use client";
 import { Form, Formik } from "formik";
-import { toast } from "react-toastify";
-import { toastOptions } from "../../../../../../../utils/toast-options";
 import { FileInput } from "../../../../../../../components/forms/file-input";
 import * as React from "react";
 import { useState } from "react";
@@ -12,6 +10,7 @@ import {
 import { PageName } from "../../../../../../../components/page-name";
 import { MarketingTabs } from "../../../../../../../components/mailing-list-tabs";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function Page({ params }: any) {
   const [importSubscribersIntoList] = useImportSubscribersIntoListMutation();
@@ -49,7 +48,7 @@ export default function Page({ params }: any) {
             router.push(`/admin/marketing/lists/import/${batchJob.id}`);
           } catch (e: any) {
             setSubmitting(false);
-            toast.warning(e.data.error[0], toastOptions);
+            toast.error(e.data.error[0]);
           }
         }}
       >

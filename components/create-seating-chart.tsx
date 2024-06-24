@@ -3,7 +3,6 @@ import { selectAccount } from "../store/account-slice";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { useCreateSeatingChartMutation } from "../store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useErrorHandler } from "@hooks/error-handler";
 
@@ -33,8 +32,6 @@ export default function CreateSeatingChart({
   if (!account) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
-      {/* Open the modal using ID.showModal() method */}
       <dialog className={`modal modal-open`}>
         <div className="modal-box">
           <h3 className="font-bold text-lg">Create Seating Chart</h3>

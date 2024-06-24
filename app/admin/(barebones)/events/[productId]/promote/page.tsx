@@ -10,14 +10,13 @@ import { selectAccount } from "@store/account-slice";
 import useTemplates from "@hooks/templates";
 import React, { useEffect, useState } from "react";
 import { FilterStrategy, SendStrategy } from "@models/models";
-import { toast } from "react-toastify";
-import { toastOptions } from "@utils/toast-options";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
 import { getVenueAddress } from "@utils/venue";
 import { makeSlugUrl } from "@utils/slug";
 import { getCondensedShowtimes } from "@components/variant-info";
 import HtmlBuilder2 from "@components/html-builder2";
+import toast from "react-hot-toast";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
@@ -58,7 +57,7 @@ export default function Page({ params }: any) {
       }
       router.push(`/admin/events/${product?.id}/promote/${campaign.id}`);
     } catch (e: any) {
-      toast.warning(e.data.error[0], toastOptions);
+      toast.error(e.data.error[0]);
     }
   };
 

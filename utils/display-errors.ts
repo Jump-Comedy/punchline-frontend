@@ -1,9 +1,8 @@
-import { ApiError } from "../models/models";
-import { toast } from "react-toastify";
-import { toastOptions } from "./toast-options";
+import { ApiError } from "@models/models";
+import toast from "react-hot-toast";
 
 export function toastWarning(apiError: ApiError) {
-  toast.warning(apiError.error[0], toastOptions);
+  toast.error(apiError.error[0]);
 }
 
 const isMedusaJsErrorResponse = (e: any): boolean => {

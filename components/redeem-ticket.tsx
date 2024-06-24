@@ -8,7 +8,6 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { TextInput } from "@components/forms/text-input";
 import Image from "next/image";
 import { getVariantShowtimeOnly } from "@components/variant-info";
-import { ToastContainer } from "react-toastify";
 import { FaCheckCircle } from "react-icons/fa";
 import { useRedeemTicketMutation } from "@store/adsSlice";
 
@@ -54,7 +53,6 @@ export default function RedeemTicket({
   if (!variant) return <div>Loading...</div>;
   return (
     <div>
-      <ToastContainer />
       <div className="card lg:card-side shadow-xl">
         <figure>
           <Image

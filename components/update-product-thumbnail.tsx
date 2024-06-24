@@ -1,9 +1,8 @@
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
 import SingleImageUploadAndDisplay from "./linktree/single-image-upload-and-display";
 import * as React from "react";
 import { FormikProps } from "formik";
 import { useUpdateProductThumbnailMutation } from "../store/apiSlice";
+import toast from "react-hot-toast";
 
 export default function UpdateProductThumbnail({
   formProps,
@@ -24,7 +23,7 @@ export default function UpdateProductThumbnail({
       }
       layout={"vertical"}
       onValidationFailed={(e: any) => {
-        toast.warning(e.message, { ...toastOptions, autoClose: 2000 });
+        toast.error(e.message);
       }}
       onSuccessfulUpload={async (thumbnail: string) => {
         if (formProps.initialValues.id) {
@@ -34,7 +33,7 @@ export default function UpdateProductThumbnail({
               productId: formProps.initialValues.id,
             }).unwrap();
           } catch (e: any) {
-            toast.warning(e.message, toastOptions);
+            toast.error(e.message);
           }
         }
       }}

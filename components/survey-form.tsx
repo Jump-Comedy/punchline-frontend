@@ -7,7 +7,6 @@ import { useSubmitSurveyMutation } from "@store/apiSlice";
 import { useState } from "react";
 import { Message } from "./message";
 import useLocationInfo from "../hooks/location-info";
-import { ToastContainer } from "react-toastify";
 
 export default function SurveyForm({ survey }: { survey: Survey }) {
   const [submitSurvey] = useSubmitSurveyMutation();
@@ -53,7 +52,6 @@ export default function SurveyForm({ survey }: { survey: Survey }) {
           )}
         </Formik>
       )}
-      <ToastContainer />
     </div>
   );
 }

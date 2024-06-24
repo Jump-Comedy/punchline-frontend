@@ -16,7 +16,6 @@ import {
   useReserveSeatsMutation,
 } from "@store/apiSlice";
 import SeatingChartForm from "./seating-chart-form";
-import { ToastContainer } from "react-toastify";
 import { useAppDispatch } from "@store/store";
 import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { getVariantDisplayTitle } from "./variant-info";
@@ -133,7 +132,6 @@ export default function SeatSelector() {
   if (!seatingChartContainer) return <></>;
   return (
     <div>
-      <ToastContainer />
       <dialog className={`modal ${showSeatSelector ? "modal-open" : ""}`}>
         <div className="modal-box w-full max-w-fit">
           {variant && (

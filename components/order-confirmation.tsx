@@ -7,7 +7,6 @@ import {
 import { Order } from "@medusajs/medusa";
 import { Product } from "@models/models";
 import Image from "next/image";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import { FaCircleNotch } from "react-icons/fa";
@@ -86,7 +85,6 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
   return (
     <>
       <a ref={downloadLinkRef}></a>
-      <ToastContainer />
       <div className={"grid grid-cols-1 sm:grid-cols-2 gap-8"}>
         <div className="max-w-xl">
           <h1 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">

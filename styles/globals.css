@@ -38,7 +38,6 @@ a {
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
-@import "react-toastify/dist/ReactToastify.css";
 ul[role="navigation"] {
   margin: 20px 0;
   margin: auto;
@@ -109,15 +108,6 @@ ul[role="navigation"] li.selected a {
 .rbc-calendar {
   min-height: 1000px !important;
   overflow: visible;
-}
-
-.Toastify__toast-container {
-  width: 500px;
-  max-width: 100%;
-}
-
-.Toastify__toast {
-  font-size: 1.3rem;
 }
 
 .text-opacity-gradient {

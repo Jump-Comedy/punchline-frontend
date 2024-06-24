@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { useCreateFeedbackMutation } from "@store/apiSlice";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 
 type FeedbackFormValues = {
@@ -21,7 +20,6 @@ export default function FeedbackForm() {
   );
   return (
     <>
-      <ToastContainer />
       <button
         className="btn btn-xs btn-outline btn-secondary"
         onClick={() => setShowModal(true)}

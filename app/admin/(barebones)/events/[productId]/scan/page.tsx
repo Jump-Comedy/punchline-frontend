@@ -9,23 +9,43 @@ import {
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Product, Ticket, TicketStatus } from "@models/models";
-import { toast, ToastContainer } from "react-toastify";
 import { ProductVariant } from "@medusajs/medusa";
 import Link from "next/link";
 import { isProduct } from "@guards/isProduct";
-import { toastOptions } from "@utils/toast-options";
 import {
   getVariantShowtimeOnly,
   getVariantsShowtimeOnly,
   isUtcShowtimeInFuture,
 } from "@components/variant-info";
-import { FaCheck, FaExclamation, FaQrcode } from "react-icons/fa";
+import { FaQrcode } from "react-icons/fa";
 import { PageName } from "@components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from "uuid";
 import getCustomerName from "@utils/get-customer-name";
 import _ from "lodash";
 import { useCheckInOrderMutation } from "@store/adsSlice";
+import toast from "react-hot-toast";
+
+const searchFilter = (t: Ticket, searchTerm: string) => {
+  if (!searchTerm) return true;
+  return (
+    t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
+    t.order.customer?.first_name
+      ?.toString()
+      .toLowerCase()
+      .includes(searchTerm) ||
+    t.order.customer?.last_name
+      ?.toString()
+      .toLowerCase()
+      .includes(searchTerm) ||
+    t.seatAllocation?.seatNumber
+      ?.toString()
+      .toLowerCase()
+      .includes(searchTerm) ||
+    t.order.email.toLowerCase().includes(searchTerm) ||
+    t.id.slice(-4).toLowerCase().includes(searchTerm)
+  );
+};
 
 export default function Page({ params }: any) {
   let qrScanner: QrScanner;
@@ -102,7 +122,7 @@ export default function Page({ params }: any) {
         );
       }
     } catch (e: any) {
-      toast.warning("Problem undoing check-in", toastOptions);
+      toast.error("Problem undoing check-in");
     }
   };
 
@@ -132,54 +152,27 @@ export default function Page({ params }: any) {
         options?.from_scanner &&
         ticketAndStatus.status === TicketStatus.CHECKED.toString()
       ) {
-        toast(
-          <div
-            className={
-              "flex flex-col place-content-center h-screen w-screen items-center bg-green-600 text-center"
-            }
-          >
-            <div className={"flex flex-col gap-y-4 items-center"}>
-              <div>
-                <FaCheck className={"text-9xl text-white"} />
-              </div>
-              <div className={"text-2xl text-white"}>
-                {options.check_in_order
-                  ? "Full Order Checked In"
-                  : "Single Ticket Checked In"}
-              </div>
-            </div>
-          </div>,
-          {
-            position: "top-center",
-            autoClose: 200,
-            hideProgressBar: true,
-            progress: undefined,
-          },
+        toast.success(
+          options?.check_in_order
+            ? "Full Order Checked In"
+            : "Single Ticket Checked In",
         );
       } else if (
         (options?.from_scanner &&
           ticketAndStatus.status === "already-checked") ||
         ticketAndStatus.status === "refunded"
       ) {
-        toast(
-          <div
-            className={
-              "flex flex-col place-content-center h-screen w-screen items-center bg-yellow-600 text-center"
-            }
-          >
-            <FaExclamation className={"text-9xl text-white"} />
-          </div>,
-          {
-            position: "top-center",
-            autoClose: 2000,
-            hideProgressBar: true,
-            progress: undefined,
-          },
-        );
+        if (ticketAndStatus.status === "refunded") {
+          toast.error("This ticket has been refunded. ");
+        } else if (ticketAndStatus.status === "already-checked") {
+          toast.error("This ticket has already been checked-in. ");
+        } else {
+          toast.error("Problem checking in ticket.");
+        }
       }
       await updateTickets();
     } catch (e: any) {
-      toast.error("Ticket not checked in!!! " + e.toString(), toastOptions);
+      toast.error("Ticket not checked in!!! " + e.toString());
     }
   };
 
@@ -241,27 +234,6 @@ export default function Page({ params }: any) {
     setSearchTerm(searchTermLower);
   };
 
-  const searchFilter = (t: Ticket) => {
-    if (!searchTerm) return true;
-    return (
-      t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
-      t.order.customer?.first_name
-        ?.toString()
-        .toLowerCase()
-        .includes(searchTerm) ||
-      t.order.customer?.last_name
-        ?.toString()
-        .toLowerCase()
-        .includes(searchTerm) ||
-      t.seatAllocation?.seatNumber
-        ?.toString()
-        .toLowerCase()
-        .includes(searchTerm) ||
-      t.order.email.toLowerCase().includes(searchTerm) ||
-      t.id.slice(-4).toLowerCase().includes(searchTerm)
-    );
-  };
-
   if (!product) return <div>Loading...</div>;
   return (
     <>
@@ -269,7 +241,6 @@ export default function Page({ params }: any) {
         <div className={"pl-6"}><button onClick={clearSearchTerm} className="btn btn-accent btn-info">Clear Search</button></div>
 */}
 
-      <ToastContainer />
       {(variant || scanAllVariants) && (
         <div className={"scan-container"}>
           <div className={"grid grid-cols-1 p-4 bg-accent"}>
@@ -355,66 +326,68 @@ export default function Page({ params }: any) {
 
           {tickets && tickets.length !== 0 && (
             <div className="grid grid-cols-1 gap-6 p-4">
-              {tickets.filter(searchFilter).map((t) => (
-                <div
-                  key={t.id}
-                  className={"grid grid-cols-2 gap-1 justify-between p-2"}
-                >
-                  <div>
-                    <span className={"font-bold"}>
-                      {getCustomerName(t.order.customer)}
-                    </span>{" "}
-                    <br />
-                    <span className={"text-sm text-gray-400"}>
-                      {t.order.email}
-                    </span>
-                  </div>
-                  <div className={"text-right"}>
-                    {t.status !== TicketStatus.CHECKED.toString() ? (
-                      <div className={"flex flex-col gap-y-2 items-end"}>
-                        <button
-                          className="w-28 btn btn-xs btn-primary"
-                          onClick={(e) => checkInByTicketId(t.id)}
-                        >
-                          Check In
-                        </button>
-                        <button
-                          className="w-28 btn btn-xs"
-                          onClick={(e) =>
-                            checkInByTicketId(t.id, { check_in_order: true })
-                          }
-                        >
-                          Check In Order
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={(e) => undoCheckInByTicketId(t.id)}
-                        className="w-28 btn btn-xs bg-green-600 text-white"
-                      >
-                        Checked In
-                      </button>
-                    )}
-                  </div>
+              {tickets
+                .filter((t) => searchFilter(t, searchTerm))
+                .map((t) => (
                   <div
-                    className={
-                      "col-span-2 text-sm text-gray-400 flex justify-between gap-4"
-                    }
+                    key={t.id}
+                    className={"grid grid-cols-2 gap-1 justify-between p-2"}
                   >
-                    <div className={"flex justify-between gap-4 text-sm"}>
-                      <div>
-                        Order: {t.order.display_id}{" "}
-                        {t.order.draft_order_id && <span>(Free)</span>}
-                      </div>
-                      <div>Ticket: {t.id.slice(-4)}</div>
-                      {t.seatAllocation && (
-                        <div>Seat: {t.seatAllocation.seatNumber}</div>
+                    <div>
+                      <span className={"font-bold"}>
+                        {getCustomerName(t.order.customer)}
+                      </span>{" "}
+                      <br />
+                      <span className={"text-sm text-gray-400"}>
+                        {t.order.email}
+                      </span>
+                    </div>
+                    <div className={"text-right"}>
+                      {t.status !== TicketStatus.CHECKED.toString() ? (
+                        <div className={"flex flex-col gap-y-2 items-end"}>
+                          <button
+                            className="w-28 btn btn-xs btn-primary"
+                            onClick={(e) => checkInByTicketId(t.id)}
+                          >
+                            Check In
+                          </button>
+                          <button
+                            className="w-28 btn btn-xs"
+                            onClick={(e) =>
+                              checkInByTicketId(t.id, { check_in_order: true })
+                            }
+                          >
+                            Check In Order
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={(e) => undoCheckInByTicketId(t.id)}
+                          className="w-28 btn btn-xs bg-green-600 text-white"
+                        >
+                          Checked In
+                        </button>
                       )}
-                      {t.groupInfo && <div>{t.groupInfo}</div>}
+                    </div>
+                    <div
+                      className={
+                        "col-span-2 text-sm text-gray-400 flex justify-between gap-4"
+                      }
+                    >
+                      <div className={"flex justify-between gap-4 text-sm"}>
+                        <div>
+                          Order: {t.order.display_id}{" "}
+                          {t.order.draft_order_id && <span>(Free)</span>}
+                        </div>
+                        <div>Ticket: {t.id.slice(-4)}</div>
+                        {t.seatAllocation && (
+                          <div>Seat: {t.seatAllocation.seatNumber}</div>
+                        )}
+                        {t.groupInfo && <div>{t.groupInfo}</div>}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           )}
         </div>

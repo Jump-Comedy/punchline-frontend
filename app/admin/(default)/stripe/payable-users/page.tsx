@@ -4,16 +4,15 @@ import { useEffect, useState } from "react";
 import {
   useCreateTransferMutation,
   useGetAllAccountsQuery,
-} from "../../../../../store/apiSlice";
-import { TextInput } from "../../../../../components/forms/text-input";
+} from "@store/apiSlice";
+import { TextInput } from "@components/forms/text-input";
 import { Form, Formik } from "formik";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
-import { PaymentTabs } from "../../../../../components/payment-tabs";
-import { SelectInput } from "../../../../../components/forms/select-input";
+import { PaymentTabs } from "@components/payment-tabs";
+import { SelectInput } from "@components/forms/select-input";
 import accountsToPaymentAccountOptions, {
   PaymentAccountOption,
-} from "../../../../../utils/accounts-to-payment-account-options";
+} from "@utils/accounts-to-payment-account-options";
+import { useErrorHandler } from "@hooks/error-handler";
 
 type PayPeopleValues = {
   paymentDestinationId: string;
@@ -31,18 +30,16 @@ export default function Page() {
     setPaymentAccountOptions(accountsToPaymentAccountOptions(accounts));
   }, [accounts]);
 
-  const pay = async (values: PayPeopleValues) => {
-    const amount = values.amount * 100;
-    try {
+  const pay = useErrorHandler(
+    async (values: PayPeopleValues) => {
+      const amount = values.amount * 100;
       await createTransfer({
         amount,
         paymentDestinationId: values.paymentDestinationId,
       }).unwrap();
-      toast.success(`Successfully paid`, toastOptions);
-    } catch (e: any) {
-      toast.warning(`Problem paying`, toastOptions);
-    }
-  };
+    },
+    { successMessage: "Successfully paid" },
+  );
 
   if (!accounts) return <>Loading...</>;
   return (
@@ -91,7 +88,6 @@ export default function Page() {
           </Form>
         )}
       </Formik>
-      <ToastContainer />
     </>
   );
 }

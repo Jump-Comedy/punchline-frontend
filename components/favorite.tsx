@@ -7,7 +7,6 @@ import {
 } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { Favorite } from "@models/models";
-import { ToastContainer } from "react-toastify";
 
 type FavoriteProps = {
   resourceId: string;
@@ -47,7 +46,6 @@ export default function Favorite({
           <FaStar className={"hover:cursor-pointer text-xl text-gray-300"} />
         )}
       </button>
-      <ToastContainer />
     </>
   );
 }

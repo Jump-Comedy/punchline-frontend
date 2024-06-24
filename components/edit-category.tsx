@@ -1,4 +1,3 @@
-import { ToastContainer } from "react-toastify";
 import {
   useGetProductCategoryQuery,
   useUpdateProductCategoryMutation,
@@ -31,7 +30,6 @@ export default function EditCategory(props: EditCategoryProps) {
   if (!category) return <div>Loading...</div>;
   return (
     <div className={`modal modal-open`}>
-      <ToastContainer />
       <div className="modal-box">
         <h3
           className="text-base font-semibold leading-6 text-gray-900"

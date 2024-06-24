@@ -5,12 +5,11 @@ import {
 import ContentBlockFormFields, {
   ContentBlockValues,
 } from "./content-block-form-fields";
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
 import { ContentBlock, FormModes } from "../models/models";
 import { HasThumbnail, uploadImage } from "../utils/validate-image";
 import { useMedusa } from "../hooks/medusa";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 type EditContentBlockProps = {
   onClose: () => void;
@@ -30,7 +29,7 @@ export default function EditContentBlock(props: EditContentBlockProps) {
         setContentBlock(await getContentBlock(props.id).unwrap());
       } catch (e: any) {
         props.onClose();
-        toast.warning(e.data.error[0], toastOptions);
+        toast.error(e.data.error[0]);
       }
     };
     load();
@@ -40,10 +39,10 @@ export default function EditContentBlock(props: EditContentBlockProps) {
     try {
       await uploadImage(medusa, values as HasThumbnail);
       await updateContentBlock(values);
-      toast.success("Content block updated", toastOptions);
+      toast.success("Content block updated");
       props.onComplete();
     } catch (e: any) {
-      toast.warning(e.data.error[0], toastOptions);
+      toast.error(e.data.error[0]);
     }
   };
 

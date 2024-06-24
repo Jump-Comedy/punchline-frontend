@@ -1,8 +1,7 @@
 "use client";
-import { Contest, ContestEntry } from "../models/models";
+import { Contest, ContestEntry } from "@models/models";
 import { useState } from "react";
 import SpinWheel from "./spin-wheel";
-import { ToastContainer } from "react-toastify";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useCompleteContestEntryMutation } from "@store/adsSlice";
 import dayjs from "dayjs";
@@ -10,14 +9,6 @@ import { Message } from "@components/message";
 
 import Image from "next/image";
 
-function getSectionCount(probability: number) {
-  if (probability <= 0 || probability > 1) {
-    throw new Error(
-      "Probability must be between 0 and 1 (exclusive of 0 and inclusive of 1).",
-    );
-  }
-  return Math.max(2, Math.round(1 / probability));
-}
 export default function ContestGames({
   contestEntry,
   contest,
@@ -33,12 +24,10 @@ export default function ContestGames({
   });
   return (
     <>
-      <ToastContainer />
       {!showResults && (
         <SpinWheel
           prizes={contest.prizes}
           config={contest.game_config}
-          sectionCount={getSectionCount(contest.win_probability)}
           winning_prize_id={contestEntry.prize?.id}
           onGameComplete={isWinner}
         />

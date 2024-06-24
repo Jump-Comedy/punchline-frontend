@@ -5,7 +5,6 @@ import {
   useGetAutomationQuery,
 } from "@store/apiSlice";
 import { useRouter } from "next/navigation";
-import { ToastContainer } from "react-toastify";
 import { Form, Formik } from "formik";
 import * as React from "react";
 import { useErrorHandler } from "@hooks/error-handler";
@@ -38,8 +37,6 @@ export default function ContestGamePlayedTriggerDetails({
   if (!account || !automation || !contests) return <div>Loading...</div>;
   return (
     <div>
-      <ToastContainer />
-
       <div className={"flex flex-col max-w-md"}>
         <Formik
           initialValues={{

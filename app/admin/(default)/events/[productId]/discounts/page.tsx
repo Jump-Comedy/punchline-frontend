@@ -1,7 +1,6 @@
 "use client";
 import * as React from "react";
 import Link from "next/link";
-import { ToastContainer } from "react-toastify";
 import { EventTabs } from "@components/event-tabs";
 import { PageNameNew } from "@components/page-name-new";
 import useProduct from "@hooks/product";
@@ -18,7 +17,6 @@ export default function Page({ params }: any) {
   if (!product) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <BreadcrumbsWrapper>
         <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
         <BreadcrumbsLink

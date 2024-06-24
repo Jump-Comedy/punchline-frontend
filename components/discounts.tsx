@@ -2,15 +2,13 @@ import { Discount } from "@medusajs/medusa";
 import { useDeleteDiscountMutation } from "../store/apiSlice";
 import * as React from "react";
 import { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
-import TableActionHeader from "./tables/table-action-header";
 import { AddDiscount } from "./add-discount";
 import { EditDiscount } from "./edit-discount";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
 import { formatDate } from "../utils/date";
 import TableLink from "./tables/table-link";
+import toast from "react-hot-toast";
 
 export default function Discounts({
   discounts,
@@ -29,10 +27,10 @@ export default function Discounts({
   const deleteDiscountHandler = async (discountId: string) => {
     try {
       await deleteDiscount(discountId).unwrap();
-      toast.success(`Promo code deleted`, toastOptions);
+      toast.success(`Promo code deleted`);
       onChange();
     } catch (e: any) {
-      toast.warning(`Problem deleting promo code`, toastOptions);
+      toast.error(`Problem deleting promo code`);
     }
   };
 
@@ -51,7 +49,6 @@ export default function Discounts({
 
   return (
     <>
-      <ToastContainer />
       <div className={"flex justify-end"}>
         <button
           onClick={() => setShowAddModal(true)}

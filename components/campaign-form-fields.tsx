@@ -4,7 +4,6 @@ import { FormikProps } from "formik";
 import { TextInput } from "./forms/text-input";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { ToastContainer } from "react-toastify";
 import {
   CampaignSchedule,
   CampaignStatus,
@@ -92,7 +91,6 @@ export default function CampaignFormFields({
     return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <div className={"flex gap-4"}>
         <div className={"mt-4 max-w-3xl w-full"}>
           <div className={"flex flex-col gap-y-4"}>

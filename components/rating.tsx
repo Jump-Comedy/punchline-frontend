@@ -1,11 +1,8 @@
 "use client";
 import { Form, Formik, FormikValues } from "formik";
-import { FaStar } from "react-icons/fa";
 import { TextInput } from "./forms/text-input";
 import { useCallback, useEffect, useState } from "react";
 import { useStoreUser } from "../hooks/store-user";
-import { toastOptions } from "../utils/toast-options";
-import { toast, ToastContainer } from "react-toastify";
 import Button from "./forms/button";
 import {
   useGetSingleReviewMutation,
@@ -17,6 +14,7 @@ import { Review } from "../models/models";
 import { isReview } from "../guards/isReview";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
 import RatingStars from "./rating-stars";
+import toast from "react-hot-toast";
 
 type RatingContext = {
   participantId?: string;
@@ -63,7 +61,7 @@ export default function Rating(context: RatingContext) {
         }).unwrap();
         setReview(r);
       } catch (e: any) {
-        toast.warning("Star rating could not be recorded", toastOptions);
+        toast.error("Star rating could not be recorded");
       }
     },
     [postReview, context, encryptedCustomerId, review],
@@ -113,7 +111,7 @@ export default function Rating(context: RatingContext) {
           }).unwrap();
           setReviewPosted(true);
         } catch (e: any) {
-          toast.warning("Review could not be posted", toastOptions);
+          toast.error("Review could not be posted");
         }
       }}
     >
@@ -155,7 +153,6 @@ export default function Rating(context: RatingContext) {
             )}
             {reviewPosted && <div>Thank you for posting a review!</div>}
           </div>
-          <ToastContainer />
         </Form>
       )}
     </Formik>

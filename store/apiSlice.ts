@@ -260,7 +260,7 @@ export const apiSlice = createApi({
     }),
     getOrderByCartId: builder.query<Order, string>({
       query: (cartId) =>
-        `/store/orders/cart/${cartId}?expand=items.variant.product,items.variant.product.account`,
+        `/store/orders/cart/${cartId}?expand=items.variant.product,items.variant.product.account,customer`,
       transformResponse: (response: { order: Order }) => response.order,
     }),
     getOrderDetail: builder.query<Order, string>({
@@ -788,17 +788,6 @@ export const apiSlice = createApi({
     }),
     getReviews: builder.query<PaginatedList<Review>, string>({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
-    }),
-    getReviewsByUser: builder.query<
-      PaginatedList<Review>,
-      {
-        rating?: number;
-        with_notes_only?: string;
-        product_id?: string;
-        featured_review_only?: string;
-      }
-    >({
-      query: (params) => ({ url: `/admin/reviews`, params }),
     }),
     getReviewBreakdownByUser: builder.query<
       ReviewAnalyzerResults,
@@ -1915,7 +1904,6 @@ export const {
   useCreateFeedbackMutation,
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,
-  useLazyGetReviewsByUserQuery,
   useLazyGetListSubscribersQuery,
   useImportSubscribersIntoListMutation,
   useAddSubscriberToMailingListMutation,

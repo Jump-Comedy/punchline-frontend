@@ -1,6 +1,5 @@
+import toast from "react-hot-toast";
 import { useUpdateCampaignStatusMutation } from "../store/apiSlice";
-import { toast } from "react-toastify";
-import { toastOptions } from "../utils/toast-options";
 
 export default function usePublishCampaign() {
   const [updateCampaignStatus] = useUpdateCampaignStatusMutation();
@@ -12,7 +11,7 @@ export default function usePublishCampaign() {
         status: "running",
       }).unwrap();
     } catch (e: any) {
-      toast.warning("Could not publish", toastOptions);
+      toast.error("Could not publish");
     }
   };
 

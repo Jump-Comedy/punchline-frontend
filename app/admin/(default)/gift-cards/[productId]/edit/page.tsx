@@ -10,7 +10,6 @@ import { useMedusa } from "@hooks/medusa";
 import { useAppDispatch } from "@store/store";
 import useProduct from "@hooks/product";
 import { useErrorHandler } from "@hooks/error-handler";
-import { ToastContainer } from "react-toastify";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
@@ -33,7 +32,7 @@ export default function Page({ params }: any) {
       }));
       await updateGiftCard(newValues).unwrap();
     },
-    { successMessage: "Gift card updated" },
+    { successMessage: "Gift card updated", successDisplay: "alert" },
   );
 
   if (!product) return <div>Loading...</div>;
@@ -47,7 +46,6 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={`Edit ${product.title}`} />
       </BreadcrumbsWrapper>
       <PageName title={"Update Gift Card"} />
-      <ToastContainer />
       <GiftCardFormFields
         submitButtonText={"Update Gift Card"}
         onSubmit={updateHandler}

@@ -8,8 +8,6 @@ import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
 import { ProductVariant } from "@medusajs/medusa";
 import { Product, Ticket } from "@models/models";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "@utils/toast-options";
 import { Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import { getVariantDisplayTitle } from "@components/variant-info";
@@ -20,6 +18,7 @@ import { group } from "group-items";
 import TicketListUngrouped from "@components/ticket-list-ungrouped";
 import TicketListGrouped from "@components/ticket-list-grouped";
 import { makeSlugUrl } from "@utils/slug";
+import toast from "react-hot-toast";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -82,7 +81,7 @@ export default function TicketList({
           : await getTicketsForVariant(variant.id).unwrap();
         setTickets(tickets);
       } catch (e: any) {
-        toast.warning(e.message, toastOptions);
+        toast.error(e.message);
       }
     },
     [getProductVariant, getTicketsForVariant],
@@ -90,8 +89,6 @@ export default function TicketList({
 
   return (
     <>
-      <ToastContainer />
-
       {product.variants.length > 1 && (
         <div className="mb-6">
           <div className="form-control w-full max-w-xs">
@@ -182,7 +179,7 @@ export default function TicketList({
                         `store/product/${encodeURIComponent(encryptedProductId)}/tickets`,
                       ),
                     );
-                    toast.success("Copied URL!", toastOptions);
+                    toast.success("Copied URL!");
                   }}
                 >
                   Copy Public Link

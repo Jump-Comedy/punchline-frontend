@@ -1,4 +1,3 @@
-import { ToastContainer } from "react-toastify";
 import { useAddProductCategoryToAccountMutation } from "@store/apiSlice";
 import { FormModes } from "@models/models";
 import * as React from "react";
@@ -23,7 +22,6 @@ export default function AddCategory(props: AddCategoryProps) {
 
   return (
     <div className={`modal modal-open`}>
-      <ToastContainer />
       <div className="modal-box">
         <h3
           className="text-base font-semibold leading-6 text-gray-900"

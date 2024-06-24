@@ -1,31 +1,28 @@
 "use client";
-import { useDeleteTemplateMutation } from "../../../../../store/apiSlice";
-import { PageName } from "../../../../../components/page-name";
+import { useDeleteTemplateMutation } from "@store/apiSlice";
+import { PageName } from "@components/page-name";
 import * as React from "react";
-import TableActionHeader from "../../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import EmptyListState from "../../../../../components/empty-list-state";
-import TableColumn from "../../../../../components/tables/table-column";
-import TableLink from "../../../../../components/tables/table-link";
-import { toast, ToastContainer } from "react-toastify";
-import { toastOptions } from "../../../../../utils/toast-options";
-import { MarketingTabs } from "../../../../../components/mailing-list-tabs";
-import { formatDate } from "../../../../../utils/date";
-import useTemplates from "../../../../../hooks/templates";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import EmptyListState from "@components/empty-list-state";
+import TableColumn from "@components/tables/table-column";
+import TableLink from "@components/tables/table-link";
+import { MarketingTabs } from "@components/mailing-list-tabs";
+import { formatDate } from "@utils/date";
+import useTemplates from "@hooks/templates";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const { templates, fetch } = useTemplates("campaign-template");
   const [deleteGigSheet] = useDeleteTemplateMutation();
 
-  const deleteTemplateHandler = async (templateId: string) => {
-    try {
+  const deleteTemplateHandler = useErrorHandler(
+    async (templateId: string) => {
       await deleteGigSheet(templateId).unwrap();
       fetch();
-      toast.success("Template deleted", toastOptions);
-    } catch (e: any) {
-      toast.warning("Could not delete template", toastOptions);
-    }
-  };
+    },
+    { successMessage: "Template deleted" },
+  );
 
   if (!templates) return <div>Loading...</div>;
 
@@ -33,7 +30,6 @@ export default function Page() {
     <>
       <MarketingTabs activeId={"templates"} />
       <PageName title={"Manage Templates"} />
-      <ToastContainer />
       <TableActionHeader
         title={"Templates"}
         linkText={"Add Template"}

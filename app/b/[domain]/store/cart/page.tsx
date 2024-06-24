@@ -1,4 +1,5 @@
 "use client";
+import * as React from "react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import {
@@ -10,10 +11,8 @@ import {
   selectCartState,
 } from "@store/cart-slice";
 import { useAppDispatch } from "@store/store";
-import { toast, ToastContainer } from "react-toastify";
 import Link from "next/link";
 import CartTotals from "@components/cart-totals";
-import { toastOptions } from "@utils/toast-options";
 import { createViewCartPayload, sendGaEvent } from "@utils/google-analytics";
 import { Cart } from "@medusajs/medusa";
 import Head from "next/head";
@@ -26,10 +25,10 @@ import { scrollToTop } from "@utils/scroll-to-top";
 import { isApiError } from "@guards/isApiError";
 import { throwIfError, toastWarning } from "@utils/display-errors";
 import { FaCircleNotch } from "react-icons/fa";
-import * as React from "react";
 import { Product } from "@models/models";
 import slugify from "slugify";
 import { useErrorHandler } from "@hooks/error-handler";
+import toast from "react-hot-toast";
 
 export type CartCustomerValues = {
   firstName: string;
@@ -106,9 +105,9 @@ export default function Page() {
         addGiftCardCode({ giftCardCode: giftCardCode.trim(), cartId: cart.id }),
       );
       if (!result.payload) {
-        toast.warning("Could not apply gift card", toastOptions);
+        toast.error("Could not apply gift card");
       } else {
-        toast.success("Gift card applied", toastOptions);
+        toast.success("Gift card applied");
       }
     }
     setApplyGiftCardLoadingIndicator(false);
@@ -139,9 +138,9 @@ export default function Page() {
         removePromoCode({ discountCode: code, cartId: cart.id }),
       );
       if (!result.payload) {
-        toast.warning("Could not remove promo code", toastOptions);
+        toast.error("Could not remove promo code");
       } else {
-        toast.success("Promo code removed", toastOptions);
+        toast.success("Promo code removed");
       }
     }
   };
@@ -150,9 +149,9 @@ export default function Page() {
     if (code.trim() !== "") {
       const result = await dispatch(removeGiftCardCode(cart.id));
       if (!result.payload) {
-        toast.warning("Could not remove gift card", toastOptions);
+        toast.error("Could not remove gift card");
       } else {
-        toast.success("Gift card removed", toastOptions);
+        toast.success("Gift card removed");
       }
     }
   };
@@ -169,10 +168,10 @@ export default function Page() {
       toastWarning(result.payload);
       return;
     }
-    toast.success("Quantity updated", toastOptions);
+    toast.success("Quantity updated");
   };
   const deleteLineItem = async () => {
-    toast.success("Item removed from cart", { ...toastOptions });
+    toast.success("Item removed from cart");
   };
 
   const head = (
@@ -196,7 +195,6 @@ export default function Page() {
   return (
     <div className="bg-gray-50">
       {head}
-      <ToastContainer />
       <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <h2 className="sr-only">Checkout</h2>
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
