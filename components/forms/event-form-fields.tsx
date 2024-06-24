@@ -138,7 +138,7 @@ export function EventFormFields({
   initialValues,
   submitButtonText,
 }: EventFormFieldsProps) {
-  const account = useAccount();
+  const { account} = useAccount();
   const adminUser = useAdminUser();
   const { productCategories } = useProductCategories();
   const [getParticipants] = useLazyGetAllParticipantsQuery();

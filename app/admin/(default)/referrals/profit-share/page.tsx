@@ -55,7 +55,7 @@ const printAmounts = (
   );
 };
 export default function Page() {
-  const account = useAccount();
+  const { account } = useAccount();
   const [getPayments] = useLazyGetProfitSharingVariantPaymentAmountsQuery();
   const [payments, setPayments] = useState<VariantPaymentAmounts[]>();
 

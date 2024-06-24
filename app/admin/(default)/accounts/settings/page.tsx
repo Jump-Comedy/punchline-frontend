@@ -1,12 +1,11 @@
 "use client";
-import { useSelector } from "react-redux";
-import { selectAccount, setAccount } from "@store/account-slice";
 import { SelectInput } from "@components/forms/select-input";
 import {
-  MARKETING_STRATEGIES,
-  PAYMENT_STRATEGIES,
-  REMINDER_OPTIONS,
-  SEND_SALE_NOTIFICATIONS_STRATEGIES,
+    getNameFromId,
+    MARKETING_STRATEGIES,
+    PAYMENT_STRATEGIES,
+    REMINDER_OPTIONS,
+    SEND_SALE_NOTIFICATIONS_STRATEGIES,
 } from "@utils/reference";
 import * as React from "react";
 import { ToastContainer } from "react-toastify";
@@ -19,9 +18,10 @@ import { AccountSettingsTab } from "@components/account-settings-tab";
 import { useAppDispatch } from "@store/store";
 import {useUpdateIndividualAccountSettingsMutation} from "@store/adsSlice";
 import {EditableField} from "@components/forms/editable-field";
+import {useAccount} from "@hooks/account";
 
 export default function Page() {
-  const account = useSelector(selectAccount);
+  const { account, refetch } = useAccount();
   const [updateIndividualAccountSettings] = useUpdateIndividualAccountSettingsMutation();
   const dispatch = useAppDispatch();
 
@@ -33,6 +33,7 @@ export default function Page() {
                 name: values.name,
                 account_id: account.id,
             }).unwrap();
+            refetch();
         },
         { successMessage: "Updated setting" },
     );
@@ -102,12 +103,11 @@ export default function Page() {
                             <div>
                                 <EditableField
                                     initialValues={{name: "payment_strategy", value: account.paymentStrategy}}
-                                    display={account.paymentStrategy}
+                                    display={getNameFromId(account.paymentStrategy, PAYMENT_STRATEGIES)}
                                     onSave={handleUpdateIndividualSetting}
                                     emptyDisplay={""}
                                 >
                                     {(props: any) => <SelectInput
-                                        label="How you want to get paid? (can be overridden at event level)"
                                         name="value"
                                         optionDisplayField="name"
                                         optionValueField="id"
@@ -122,22 +122,21 @@ export default function Page() {
                             <div>
                                 <EditableField
                                     initialValues={{name: "payment_currency", value: account.paymentCurrency}}
-                                    display={account.paymentCurrency}
+                                    display={account.paymentCurrency.toUpperCase()}
                                     onSave={handleUpdateIndividualSetting}
                                     emptyDisplay={"Add Payment Currency"}
                                 >
                                     {(props: any) =>
                                         <CurrencyField
-                                            label={"Payment Currency"}
                                             name={"value"}
                                         />
                                     }
                                 </EditableField>
                             </div>
-                            <div className={"flex gap-x-2 items-center"}>
+                            <div className={"flex gap-2 items-center"}>
                                 <div>
                                     <label className="label cursor-pointer">
-                                        <span className="label-text">Charge Taxes by Default</span>
+                                        <span className="label-text w-full text-sm">Charge Taxes by Default</span>
                                         <input type="checkbox" defaultChecked className="checkbox"/>
                                     </label>
                                 </div>
@@ -156,7 +155,7 @@ export default function Page() {
                                         name: "send_sale_notifications_strategy",
                                         value: account.sendSaleNotificationsStrategy
                                     }}
-                                    display={account.sendSaleNotificationsStrategy}
+                                    display={getNameFromId(account.sendSaleNotificationsStrategy, SEND_SALE_NOTIFICATIONS_STRATEGIES)}
                                     onSave={handleUpdateIndividualSetting}
                                     emptyDisplay={"Add Sale Notifications Strategy"}
                                 >
@@ -203,7 +202,7 @@ export default function Page() {
                                         name: "marketing_strategy",
                                         value: account.marketingStrategy
                                     }}
-                                    display={account.marketingStrategy}
+                                    display={getNameFromId(account.marketingStrategy, MARKETING_STRATEGIES)}
                                     onSave={handleUpdateIndividualSetting}
                                     emptyDisplay={""}
                                 >
@@ -228,7 +227,7 @@ export default function Page() {
                                         name: "reminder_notification_strategy",
                                         value: account.reminderNotificationStrategy
                                     }}
-                                    display={account.reminderNotificationStrategy}
+                                    display={getNameFromId(account.reminderNotificationStrategy, REMINDER_OPTIONS)}
                                     onSave={handleUpdateIndividualSetting}
                                     emptyDisplay={""}
                                 >

@@ -25,7 +25,7 @@ export type ReviewEmailValues = {
 export default function Page() {
   const [editor, setEditor] = useState();
   const [saveReviewEmail] = useSaveReviewEmailMutation();
-  const account = useAccount();
+  const {account} = useAccount();
   const save = async (values: ReviewEmailValues) => {
     // @ts-ignore
     editor.exportHtml(async (data: HtmlExport) => {
