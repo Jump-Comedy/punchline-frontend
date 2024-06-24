@@ -21,6 +21,7 @@ import {
 import { CheckIcon } from "@heroicons/react/solid";
 import CustomerReview from "@components/customer-review";
 import { useAccount } from "@hooks/account";
+import { PaginatedCursor, PaginatedCursorList } from "@hooks/cursor-pagination";
 
 type ReviewLineProps = {
   ratingBreakdown: RatingBreakdown;
@@ -101,6 +102,8 @@ const RatingBreakdownDisplay = ({
 
 export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [visibleReviews, setVisibleReviews] = useState<Review[]>([]);
+  const [paginatedReviews, setPaginatedReviews] =
+    useState<PaginatedCursorList<Review>>();
   const [getReviewsByUser] = useLazyFilterReviewsQuery();
   const [withNotesOnly, setWithNotesOnly] = useState("0");
   const [featuredReviewsOnly, setFeaturedReviewsOnly] = useState("0");
@@ -114,6 +117,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
   const [selectedProducts, setSelectedProducts] = useState<Product[]>();
   const [render, setRender] = useState(0);
+  const [paginatedCursor, setPaginatedCursor] = useState<PaginatedCursor>();
 
   useEffect(() => {
     if (!account) return;
@@ -123,8 +127,24 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       product_id: productId,
       featured_review_only: featuredReviewsOnly,
       account_id: account?.id,
-    }).then((r: any) => setVisibleReviews(r.data as Review[]));
-  }, [withNotesOnly, featuredReviewsOnly, rating, render, account]);
+      after: paginatedCursor?.after,
+    }).then((r: any) => {
+      setPaginatedReviews(r.data);
+    });
+  }, [
+    withNotesOnly,
+    featuredReviewsOnly,
+    rating,
+    render,
+    account,
+    paginatedCursor,
+  ]);
+
+  useEffect(() => {
+    if (paginatedReviews) {
+      setVisibleReviews((reviews) => reviews.concat(paginatedReviews.data));
+    }
+  }, [paginatedReviews]);
 
   const featureReview = useErrorHandler(
     async () => {
@@ -140,7 +160,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
     { successMessage: "Reviews updated", showLoader: true },
   );
 
-  if (!reviews || !products) {
+  if (!reviews || !products || !paginatedReviews) {
     return <div>Loading...</div>;
   }
   return (
@@ -289,6 +309,16 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           ))
         ) : (
           <div>No reviews to show</div>
+        )}
+        {paginatedReviews.metadata.after && (
+          <button
+            onClick={() =>
+              setPaginatedCursor({ after: paginatedReviews.metadata.after })
+            }
+            className={"btn btn-accent"}
+          >
+            Load More
+          </button>
         )}
       </div>
 
