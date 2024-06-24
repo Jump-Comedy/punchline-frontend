@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { Prize } from "@models/models";
 import { getSpinResultIndex } from "@utils/spin-wheel-prize-picker";
 import spinWheelColors, { SpinWheelColors } from "@utils/spin-wheel-colors";
-
+const WHEEL_SLICES = 6;
 const losingOptions = [
   { option: "", style: { backgroundColor: "#abcdee" } },
   { option: "", style: { backgroundColor: "#abcdef" } },
@@ -16,23 +16,6 @@ const losingOptions = [
   { option: "", style: { backgroundColor: "#b0c4de" } },
   { option: "", style: { backgroundColor: "#87cefa" } },
   { option: "", style: { backgroundColor: "#93ccea" } },
-  { option: "", style: { backgroundColor: "#9bc4e2" } },
-  { option: "", style: { backgroundColor: "#aec6cf" } },
-  { option: "", style: { backgroundColor: "#89cff0" } },
-  { option: "", style: { backgroundColor: "#8ab9f1" } },
-  { option: "", style: { backgroundColor: "#77b5fe" } },
-  { option: "", style: { backgroundColor: "#87ceeb" } },
-  { option: "", style: { backgroundColor: "#99badd" } },
-  { option: "", style: { backgroundColor: "#73c2fb" } },
-  { option: "", style: { backgroundColor: "#80daeb" } },
-  { option: "", style: { backgroundColor: "#7cb9e8" } },
-  { option: "", style: { backgroundColor: "#8cbed6" } },
-  { option: "", style: { backgroundColor: "#92a1cf" } },
-  { option: "", style: { backgroundColor: "#6ca0dc" } },
-  { option: "", style: { backgroundColor: "#71a6d2" } },
-  { option: "", style: { backgroundColor: "#779ecb" } },
-  { option: "", style: { backgroundColor: "#5b92e5" } },
-  { option: "", style: { backgroundColor: "#6699cc" } },
 ];
 
 function getRandomUniqueIntegers(
@@ -53,11 +36,7 @@ function getRandomUniqueIntegers(
   return Array.from(uniqueNumbers);
 }
 
-function generateData(
-  sectionCount: number,
-  prizes: Prize[],
-  base_color?: SpinWheelColors,
-) {
+function generateData(prizes: Prize[], base_color?: SpinWheelColors) {
   let lo;
   if (!base_color) {
     lo = structuredClone(losingOptions);
@@ -68,12 +47,12 @@ function generateData(
     }));
   }
   let data = [];
-  for (let i = 0; i < sectionCount; i++) {
+  for (let i = 0; i < WHEEL_SLICES; i++) {
     data.push({
       ...lo.shift(),
     });
   }
-  const winning_indexes = getRandomUniqueIntegers(sectionCount, prizes.length);
+  const winning_indexes = getRandomUniqueIntegers(WHEEL_SLICES, prizes.length);
   let prize_label_index = 0;
   for (let i = 0; i < winning_indexes.length; i++) {
     data[i].option = prizes[prize_label_index].name;
@@ -88,7 +67,6 @@ const Wheel = dynamic(() =>
 );
 
 export default function SpinWheel({
-  sectionCount,
   winning_prize_id,
   onGameComplete,
   config,
@@ -96,7 +74,6 @@ export default function SpinWheel({
 }: {
   winning_prize_id?: number;
   config: Record<string, any>;
-  sectionCount: number;
   onGameComplete: () => void;
   prizes: Prize[];
 }) {
@@ -105,14 +82,10 @@ export default function SpinWheel({
   const [spinResultIndex, setSpinResultIndex] = useState<number>();
 
   useEffect(() => {
-    const data = generateData(
-      sectionCount,
-      prizes,
-      config.fields?.base_color?.value,
-    );
+    const data = generateData(prizes, config.fields?.base_color?.value);
     setData(data);
     setSpinResultIndex(getSpinResultIndex(data, winning_prize_id, prizes));
-  }, [sectionCount]);
+  }, []);
 
   if (!data || data.length === 0 || !spinResultIndex)
     return <div>Loading...</div>;
