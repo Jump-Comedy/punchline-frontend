@@ -1,12 +1,15 @@
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useEffect, useState } from "react";
-import { GetReviewsRequest, useLazyGetReviewsQuery } from "@store/adsSlice";
+import {
+  GetReviewsRequest,
+  useLazyGetLatestReviewsQuery,
+} from "@store/adsSlice";
 import { Review } from "@models/models";
 
-export default function useReviews(props: GetReviewsRequest) {
+export default function useLatestReviews(props: GetReviewsRequest) {
   const account = useSelector(selectAccount);
-  const [getReviews] = useLazyGetReviewsQuery();
+  const [getReviews] = useLazyGetLatestReviewsQuery();
   const [reviews, setReviews] = useState<Review[]>();
   const [render, setRender] = useState(0);
 

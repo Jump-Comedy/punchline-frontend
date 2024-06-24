@@ -782,8 +782,8 @@ export const adsSlice = createApi({
       query: () => ({ url: `/api/venues` }),
       transformResponse: (response: { data: Venue[] }) => response.data,
     }),
-    getReviews: builder.query<Review[], GetReviewsRequest>({
-      query: (params) => ({ url: `/api/reviews`, params }),
+    getLatestReviews: builder.query<Review[], GetReviewsRequest>({
+      query: (params) => ({ url: `/api/reviews/latest`, params }),
       transformResponse: (response: { data: Review[] }) => response.data,
     }),
     filterReviews: builder.query<
@@ -807,7 +807,7 @@ export const {
   useLazyFilterReviewsQuery,
   useGetContestByKeyQuery,
   useGetGameQuery,
-  useLazyGetReviewsQuery,
+  useLazyGetLatestReviewsQuery,
   useGetAllVenuesQuery,
   useReorderMenuItemMutation,
   useGetVirtualVenuesQuery,
