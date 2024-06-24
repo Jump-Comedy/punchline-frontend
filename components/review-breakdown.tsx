@@ -129,7 +129,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       account_id: account?.id,
     }).then((r: any) => {
       setVisibleReviews([]);
-      setPaginatedReviews(paginatedReviews);
+      setPaginatedReviews(r.data);
     });
   }, [withNotesOnly, featuredReviewsOnly, rating, render, account]);
 
@@ -143,7 +143,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       account_id: account?.id,
       after: paginatedCursor?.after,
     }).then((r: any) => {
-      setPaginatedReviews(paginatedReviews);
+      setPaginatedReviews(r.data);
     });
   }, [paginatedCursor]);
 
@@ -317,7 +317,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
         ) : (
           <div>No reviews to show</div>
         )}
-        {paginatedReviews.metadata.after && (
+        {paginatedReviews?.metadata.after && (
           <button
             onClick={() =>
               setPaginatedCursor({ after: paginatedReviews.metadata.after })
