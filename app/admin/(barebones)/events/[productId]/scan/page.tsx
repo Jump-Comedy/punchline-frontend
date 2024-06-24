@@ -26,6 +26,27 @@ import _ from "lodash";
 import { useCheckInOrderMutation } from "@store/adsSlice";
 import toast from "react-hot-toast";
 
+const searchFilter = (t: Ticket, searchTerm: string) => {
+  if (!searchTerm) return true;
+  return (
+    t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
+    t.order.customer?.first_name
+      ?.toString()
+      .toLowerCase()
+      .includes(searchTerm) ||
+    t.order.customer?.last_name
+      ?.toString()
+      .toLowerCase()
+      .includes(searchTerm) ||
+    t.seatAllocation?.seatNumber
+      ?.toString()
+      .toLowerCase()
+      .includes(searchTerm) ||
+    t.order.email.toLowerCase().includes(searchTerm) ||
+    t.id.slice(-4).toLowerCase().includes(searchTerm)
+  );
+};
+
 export default function Page({ params }: any) {
   let qrScanner: QrScanner;
   const [getTickets] = useLazyGetTicketsQuery();
@@ -213,27 +234,6 @@ export default function Page({ params }: any) {
     setSearchTerm(searchTermLower);
   };
 
-  const searchFilter = (t: Ticket) => {
-    if (!searchTerm) return true;
-    return (
-      t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
-      t.order.customer?.first_name
-        ?.toString()
-        .toLowerCase()
-        .includes(searchTerm) ||
-      t.order.customer?.last_name
-        ?.toString()
-        .toLowerCase()
-        .includes(searchTerm) ||
-      t.seatAllocation?.seatNumber
-        ?.toString()
-        .toLowerCase()
-        .includes(searchTerm) ||
-      t.order.email.toLowerCase().includes(searchTerm) ||
-      t.id.slice(-4).toLowerCase().includes(searchTerm)
-    );
-  };
-
   if (!product) return <div>Loading...</div>;
   return (
     <>
@@ -326,66 +326,68 @@ export default function Page({ params }: any) {
 
           {tickets && tickets.length !== 0 && (
             <div className="grid grid-cols-1 gap-6 p-4">
-              {tickets.filter(searchFilter).map((t) => (
-                <div
-                  key={t.id}
-                  className={"grid grid-cols-2 gap-1 justify-between p-2"}
-                >
-                  <div>
-                    <span className={"font-bold"}>
-                      {getCustomerName(t.order.customer)}
-                    </span>{" "}
-                    <br />
-                    <span className={"text-sm text-gray-400"}>
-                      {t.order.email}
-                    </span>
-                  </div>
-                  <div className={"text-right"}>
-                    {t.status !== TicketStatus.CHECKED.toString() ? (
-                      <div className={"flex flex-col gap-y-2 items-end"}>
-                        <button
-                          className="w-28 btn btn-xs btn-primary"
-                          onClick={(e) => checkInByTicketId(t.id)}
-                        >
-                          Check In
-                        </button>
-                        <button
-                          className="w-28 btn btn-xs"
-                          onClick={(e) =>
-                            checkInByTicketId(t.id, { check_in_order: true })
-                          }
-                        >
-                          Check In Order
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={(e) => undoCheckInByTicketId(t.id)}
-                        className="w-28 btn btn-xs bg-green-600 text-white"
-                      >
-                        Checked In
-                      </button>
-                    )}
-                  </div>
+              {tickets
+                .filter((t) => searchFilter(t, searchTerm))
+                .map((t) => (
                   <div
-                    className={
-                      "col-span-2 text-sm text-gray-400 flex justify-between gap-4"
-                    }
+                    key={t.id}
+                    className={"grid grid-cols-2 gap-1 justify-between p-2"}
                   >
-                    <div className={"flex justify-between gap-4 text-sm"}>
-                      <div>
-                        Order: {t.order.display_id}{" "}
-                        {t.order.draft_order_id && <span>(Free)</span>}
-                      </div>
-                      <div>Ticket: {t.id.slice(-4)}</div>
-                      {t.seatAllocation && (
-                        <div>Seat: {t.seatAllocation.seatNumber}</div>
+                    <div>
+                      <span className={"font-bold"}>
+                        {getCustomerName(t.order.customer)}
+                      </span>{" "}
+                      <br />
+                      <span className={"text-sm text-gray-400"}>
+                        {t.order.email}
+                      </span>
+                    </div>
+                    <div className={"text-right"}>
+                      {t.status !== TicketStatus.CHECKED.toString() ? (
+                        <div className={"flex flex-col gap-y-2 items-end"}>
+                          <button
+                            className="w-28 btn btn-xs btn-primary"
+                            onClick={(e) => checkInByTicketId(t.id)}
+                          >
+                            Check In
+                          </button>
+                          <button
+                            className="w-28 btn btn-xs"
+                            onClick={(e) =>
+                              checkInByTicketId(t.id, { check_in_order: true })
+                            }
+                          >
+                            Check In Order
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={(e) => undoCheckInByTicketId(t.id)}
+                          className="w-28 btn btn-xs bg-green-600 text-white"
+                        >
+                          Checked In
+                        </button>
                       )}
-                      {t.groupInfo && <div>{t.groupInfo}</div>}
+                    </div>
+                    <div
+                      className={
+                        "col-span-2 text-sm text-gray-400 flex justify-between gap-4"
+                      }
+                    >
+                      <div className={"flex justify-between gap-4 text-sm"}>
+                        <div>
+                          Order: {t.order.display_id}{" "}
+                          {t.order.draft_order_id && <span>(Free)</span>}
+                        </div>
+                        <div>Ticket: {t.id.slice(-4)}</div>
+                        {t.seatAllocation && (
+                          <div>Seat: {t.seatAllocation.seatNumber}</div>
+                        )}
+                        {t.groupInfo && <div>{t.groupInfo}</div>}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           )}
         </div>
