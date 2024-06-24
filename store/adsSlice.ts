@@ -786,11 +786,25 @@ export const adsSlice = createApi({
       query: (params) => ({ url: `/api/reviews`, params }),
       transformResponse: (response: { data: Review[] }) => response.data,
     }),
+    filterReviews: builder.query<
+      Review[],
+      {
+        rating?: number;
+        with_notes_only?: string;
+        product_id?: string;
+        featured_review_only?: string;
+        account_id: string;
+      }
+    >({
+      query: (params) => ({ url: `/api/reviews`, params }),
+      transformResponse: (response: { data: Review[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyFilterReviewsQuery,
   useGetContestByKeyQuery,
   useGetGameQuery,
   useLazyGetReviewsQuery,

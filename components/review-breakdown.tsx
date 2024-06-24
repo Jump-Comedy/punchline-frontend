@@ -1,8 +1,5 @@
 "use client";
-import {
-  useGetReviewBreakdownByUserQuery,
-  useLazyGetReviewsByUserQuery,
-} from "@store/apiSlice";
+import { useGetReviewBreakdownByUserQuery } from "@store/apiSlice";
 import {
   EventListFilterTypes,
   Product,
@@ -17,9 +14,13 @@ import _ from "lodash";
 import useProductsToManage from "@hooks/products-to-manage";
 import Select, { MultiValue } from "react-select";
 import { useErrorHandler } from "@hooks/error-handler";
-import { usePostFeaturedReviewMutation } from "@store/adsSlice";
+import {
+  useLazyFilterReviewsQuery,
+  usePostFeaturedReviewMutation,
+} from "@store/adsSlice";
 import { CheckIcon } from "@heroicons/react/solid";
 import CustomerReview from "@components/customer-review";
+import { useAccount } from "@hooks/account";
 
 type ReviewLineProps = {
   ratingBreakdown: RatingBreakdown;
@@ -100,13 +101,14 @@ const RatingBreakdownDisplay = ({
 
 export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [visibleReviews, setVisibleReviews] = useState<Review[]>([]);
-  const [getReviewsByUser] = useLazyGetReviewsByUserQuery();
+  const [getReviewsByUser] = useLazyFilterReviewsQuery();
   const [withNotesOnly, setWithNotesOnly] = useState("0");
   const [featuredReviewsOnly, setFeaturedReviewsOnly] = useState("0");
   const [rating, setRating] = useState<number>();
   const { data: reviews } = useGetReviewBreakdownByUserQuery({
     product_id: productId,
   });
+  const account = useAccount();
   const [review, setReview] = useState<Review>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
@@ -114,21 +116,29 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [render, setRender] = useState(0);
 
   useEffect(() => {
+    if (!account) return;
     getReviewsByUser({
       rating,
       with_notes_only: withNotesOnly,
       product_id: productId,
-      featured_review_only: featuredReviewsOnly
-    }).then((r: any) => setVisibleReviews(r.data?.items as Review[]));
-  }, [withNotesOnly, featuredReviewsOnly, rating, render]);
+      featured_review_only: featuredReviewsOnly,
+      account_id: account?.id,
+    }).then((r: any) => setVisibleReviews(r.data as Review[]));
+  }, [withNotesOnly, featuredReviewsOnly, rating, render, account]);
 
-  const featureReview = useErrorHandler(async () => {
-    if (!review || !selectedProducts) return
-    await postFeaturedReview({ review_id: review.id, product_ids: selectedProducts.map(p => p.id) }).unwrap();
-    setSelectedProducts(undefined);
-    setReview(undefined);
-    setRender(r => r + 1)
-  }, {successMessage: "Reviews updated", showLoader: true},);
+  const featureReview = useErrorHandler(
+    async () => {
+      if (!review || !selectedProducts) return;
+      await postFeaturedReview({
+        review_id: review.id,
+        product_ids: selectedProducts.map((p) => p.id),
+      }).unwrap();
+      setSelectedProducts(undefined);
+      setReview(undefined);
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Reviews updated", showLoader: true },
+  );
 
   if (!reviews || !products) {
     return <div>Loading...</div>;
@@ -197,16 +207,20 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       <div className={"flex flex-col gap-y-4 w-full"}>
         <div className={"text-xl text-500 font-semibold"}>Review Details</div>
 
-        <div className={"grid grid-cols-1 md:grid-cols-2 gap-2 auto-cols-min justify-self-start"}>
+        <div
+          className={
+            "grid grid-cols-1 md:grid-cols-2 gap-2 auto-cols-min justify-self-start"
+          }
+        >
           <div className={"form-control"}>
             <div className={"flex gap-x-2 items-center"}>
               <input
-                  onClick={async (e: any) => {
-                    setWithNotesOnly(e.target.checked ? "1" : "0");
-                  }}
-                  type={"checkbox"}
-                  value={"1"}
-                  className={"checkbox"}
+                onClick={async (e: any) => {
+                  setWithNotesOnly(e.target.checked ? "1" : "0");
+                }}
+                type={"checkbox"}
+                value={"1"}
+                className={"checkbox"}
               />
               <span className={"label-text text-sm"}>
                 Only show reviews with notes
@@ -217,12 +231,12 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           <div className={"form-control"}>
             <div className={"flex gap-x-2 items-center"}>
               <input
-                  onClick={async (e: any) => {
-                    setFeaturedReviewsOnly(e.target.checked ? "1" : "0");
-                  }}
-                  type={"checkbox"}
-                  value={"1"}
-                  className={"checkbox"}
+                onClick={async (e: any) => {
+                  setFeaturedReviewsOnly(e.target.checked ? "1" : "0");
+                }}
+                type={"checkbox"}
+                value={"1"}
+                className={"checkbox"}
               />
               <span className={"label-text text-sm"}>
                 Only show featured reviews

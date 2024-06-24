@@ -789,17 +789,6 @@ export const apiSlice = createApi({
     getReviews: builder.query<PaginatedList<Review>, string>({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
     }),
-    getReviewsByUser: builder.query<
-      PaginatedList<Review>,
-      {
-        rating?: number;
-        with_notes_only?: string;
-        product_id?: string;
-        featured_review_only?: string;
-      }
-    >({
-      query: (params) => ({ url: `/admin/reviews`, params }),
-    }),
     getReviewBreakdownByUser: builder.query<
       ReviewAnalyzerResults,
       { product_id?: string }
@@ -1915,7 +1904,6 @@ export const {
   useCreateFeedbackMutation,
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,
-  useLazyGetReviewsByUserQuery,
   useLazyGetListSubscribersQuery,
   useImportSubscribersIntoListMutation,
   useAddSubscriberToMailingListMutation,
