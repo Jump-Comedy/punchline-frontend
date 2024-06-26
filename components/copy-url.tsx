@@ -9,6 +9,7 @@ import { FaQrcode } from "react-icons/fa";
 type CopyUrlProps = {
   path: string;
   children: React.ReactNode;
+  onCopy?: () => void;
 };
 
 const Input = ({ value }: { value: string }) => (
@@ -84,7 +85,7 @@ function getJumpUrl(path: string) {
 function getDomainUrl(domain: string, path: string) {
   return `${window.location.protocol}//${domain}${path}`;
 }
-export default function CopyUrl({ path, children }: CopyUrlProps) {
+export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
   const { brands } = useBrands();
   const [showModal, setShowModal] = useState(false);
 
@@ -105,7 +106,10 @@ export default function CopyUrl({ path, children }: CopyUrlProps) {
                 label={"jumpcomedy.com URL"}
                 key={"jump"}
                 url={getJumpUrl(path)}
-                onCopy={() => setShowModal(false)}
+                onCopy={() => {
+                  setShowModal(false);
+                  if (onCopy) onCopy();
+                }}
               />
               {brands.filter((b) => !!b.domain).length !== 0 ? (
                 <>
@@ -116,7 +120,10 @@ export default function CopyUrl({ path, children }: CopyUrlProps) {
                         label={`${b.domain} URL`}
                         key={b.id}
                         url={getDomainUrl(b.domain, path)}
-                        onCopy={() => setShowModal(false)}
+                        onCopy={() => {
+                          setShowModal(false);
+                          if (onCopy) onCopy();
+                        }}
                       />
                     ))}
                 </>
@@ -133,7 +140,10 @@ export default function CopyUrl({ path, children }: CopyUrlProps) {
               <button
                 type={"button"}
                 className={"btn"}
-                onClick={() => setShowModal(false)}
+                onCopy={() => {
+                  setShowModal(false);
+                  if (onCopy) onCopy();
+                }}
               >
                 Close
               </button>

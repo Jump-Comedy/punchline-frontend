@@ -17,8 +17,10 @@ import {
 } from "@store/adsSlice";
 import { useAccount } from "@hooks/account";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
-import { ReferralLink } from "@models/models";
+import { EventListFilterTypes, Product, ReferralLink } from "@models/models";
 import CopyUrl from "@components/copy-url";
+import useProductsToManage from "@hooks/products-to-manage";
+import Select from "react-select";
 
 const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
   return (
@@ -40,10 +42,14 @@ export default function Page() {
   const { referralLinks, refetch } = useReferralLinks();
   const account = useAccount();
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showCopyEventLinkModal, setShowCopyEventLinkModal] =
+    useState<ReferralLink>();
   const [createReferralLink] = useCreateReferralLinkMutation();
   const [deleteReferralLink] = useDeleteReferralLinkMutation();
   const [updateReferralLink] = useUpdateReferralLinkMutation();
   const [referralLink, setReferralLink] = useState<ReferralLink>();
+  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
+  const [product, setProduct] = useState<Product>();
 
   const handleCreateReferralLink = useErrorHandler(
     async (values: CreateReferralLinkRequest) => {
@@ -93,7 +99,8 @@ export default function Page() {
             <TableColumn heading={true}>URL</TableColumn>
             <TableColumn heading={true}>Created At</TableColumn>
             <TableColumn heading={true}># Orders</TableColumn>
-            <TableColumn heading={true}>Copy URL</TableColumn>
+            <TableColumn heading={true}>Copy Site URL</TableColumn>
+            <TableColumn heading={true}>Copy Event URL</TableColumn>
             <TableColumn heading={true}>Delete</TableColumn>
           </tr>
         </thead>
@@ -110,8 +117,16 @@ export default function Page() {
               <TableColumn>6</TableColumn>
               <TableColumn>
                 <CopyUrl path={`/?ref=${r.code}`}>
-                  <div className={"btn btn-sm"}>Copy URL</div>
+                  <div className={"btn btn-sm"}>Copy Site URL</div>
                 </CopyUrl>
+              </TableColumn>
+              <TableColumn>
+                <button
+                  onClick={() => setShowCopyEventLinkModal(r)}
+                  className={"btn btn-sm"}
+                >
+                  Copy Event URL
+                </button>
               </TableColumn>
               <TableColumn>
                 <ConfirmPromptButton
@@ -159,6 +174,44 @@ export default function Page() {
         </dialog>
       )}
 
+      {showCopyEventLinkModal && (
+        <dialog className="modal modal-open">
+          <div className="modal-box w-full h-full overflow-visible">
+            <h3 className="font-bold text-lg mb-4">Copy Link to Event</h3>
+            <div className={"flex flex-col"}>
+              <p className={"mb-4"}>Select an Event</p>
+              <Select
+                options={products}
+                getOptionLabel={(p) => p.title}
+                onChange={(p: any) => {
+                  setProduct(p);
+                }}
+              />
+              <div className="modal-action">
+                <button
+                  className="btn"
+                  onClick={() => setShowCopyEventLinkModal(undefined)}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <div className={"flex justify-center"}>
+              {product && (
+                <CopyUrl
+                  onCopy={() => {
+                    setShowCopyEventLinkModal(undefined);
+                    setProduct(undefined);
+                  }}
+                  path={`/e/${product.handle}/?ref=${showCopyEventLinkModal.code}`}
+                >
+                  <div className={"btn"}>Copy URL</div>
+                </CopyUrl>
+              )}
+            </div>
+          </div>
+        </dialog>
+      )}
       {referralLink && (
         <dialog className="modal modal-open">
           <div className="modal-box">
