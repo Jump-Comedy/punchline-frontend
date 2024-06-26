@@ -44,6 +44,8 @@ export default function Page() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showCopyEventLinkModal, setShowCopyEventLinkModal] =
     useState<ReferralLink>();
+  const [orderDetailsReferralLinkModal, setOrderDetailsReferralLinkModal] =
+    useState<ReferralLink>();
   const [createReferralLink] = useCreateReferralLinkMutation();
   const [deleteReferralLink] = useDeleteReferralLinkMutation();
   const [updateReferralLink] = useUpdateReferralLinkMutation();
@@ -114,7 +116,18 @@ export default function Page() {
               </TableColumn>
               <TableColumn>{r.code}</TableColumn>
               <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
-              <TableColumn>6</TableColumn>
+              <TableColumn>
+                {r.orders.length == 0 ? (
+                  0
+                ) : (
+                  <button
+                    className={"link"}
+                    onClick={() => setOrderDetailsReferralLinkModal(r)}
+                  >
+                    {r.orders.length}
+                  </button>
+                )}
+              </TableColumn>
               <TableColumn>
                 <CopyUrl path={`/?ref=${r.code}`}>
                   <div className={"btn btn-sm"}>Copy Site URL</div>
@@ -243,6 +256,27 @@ export default function Page() {
                 </Form>
               )}
             </Formik>
+          </div>
+        </dialog>
+      )}
+      {orderDetailsReferralLinkModal && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <h3 className="font-bold text-lg">Order Details</h3>
+            <p className="py-4">
+              Order details for {orderDetailsReferralLinkModal.name}
+            </p>
+            <div>show stuff here</div>
+
+            <div className="modal-action">
+              {/* if there is a button in form, it will close the modal */}
+              <button
+                className="btn"
+                onClick={() => setOrderDetailsReferralLinkModal(undefined)}
+              >
+                Close
+              </button>
+            </div>
           </div>
         </dialog>
       )}

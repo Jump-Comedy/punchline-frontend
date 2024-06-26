@@ -1004,4 +1004,5 @@ export type ReferralLink = {
   code: string;
   name: string;
   inserted_at: Date;
+  orders: Order[];
 };
