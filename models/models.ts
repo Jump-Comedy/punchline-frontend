@@ -998,3 +998,10 @@ export type Prize = {
   win_probability: number;
   thumbnail: string;
 };
+
+export type ReferralLink = {
+  id: number;
+  code: string;
+  name: string;
+  inserted_at: Date;
+};

@@ -26,6 +26,7 @@ import {
   Product,
   ProductCategory,
   ReferenceData,
+  ReferralLink,
   Review,
   SeatPrice,
   Subscriber,
@@ -800,11 +801,48 @@ export const adsSlice = createApi({
     >({
       query: (params) => ({ url: `/api/reviews`, params }),
     }),
+    getReferralLinks: builder.query<ReferralLink[], string>({
+      query: (account_id) => ({
+        url: `/api/referral-links`,
+        params: { account_id },
+      }),
+      transformResponse: (response: { data: ReferralLink[] }) => response.data,
+    }),
+    createReferralLink: builder.mutation<
+      { status: string },
+      CreateReferralLinkRequest
+    >({
+      query: (payload) => ({
+        url: `/api/referral-links`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    deleteReferralLink: builder.mutation<{ status: string }, number>({
+      query: (id) => ({
+        url: `/api/referral-links/${id}`,
+        method: "DELETE",
+      }),
+    }),
+    updateReferralLink: builder.mutation<
+      { status: string },
+      UpdateReferralLinkRequest
+    >({
+      query: (payload) => ({
+        url: `/api/referral-links/${payload.id}`,
+        method: "PUT",
+        body: { ...payload, id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateReferralLinkMutation,
+  useDeleteReferralLinkMutation,
+  useCreateReferralLinkMutation,
+  useLazyGetReferralLinksQuery,
   useLazyFilterReviewsQuery,
   useGetContestByKeyQuery,
   useGetGameQuery,
@@ -966,4 +1004,14 @@ export type GetReviewsRequest = {
   account_id?: string;
   count?: number;
   with_notes?: boolean;
+};
+
+export type CreateReferralLinkRequest = {
+  account_id: string;
+  code: string;
+  name: string;
+};
+
+export type UpdateReferralLinkRequest = CreateReferralLinkRequest & {
+  id: number;
 };

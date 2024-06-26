@@ -1,0 +1,198 @@
+"use client";
+import TableWrapper from "@components/tables/table-wrapper";
+import { useReferralLinks } from "@hooks/referral-links";
+import TableColumn from "@components/tables/table-column";
+import React, { useState } from "react";
+import { formatDate } from "@utils/date";
+import { PageNameNew } from "@components/page-name-new";
+import { Form, Formik, FormikProps } from "formik";
+import { useErrorHandler } from "@hooks/error-handler";
+import { TextInput } from "@components/forms/text-input";
+import {
+  CreateReferralLinkRequest,
+  UpdateReferralLinkRequest,
+  useCreateReferralLinkMutation,
+  useDeleteReferralLinkMutation,
+  useUpdateReferralLinkMutation,
+} from "@store/adsSlice";
+import { useAccount } from "@hooks/account";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
+import { ReferralLink } from "@models/models";
+import CopyUrl from "@components/copy-url";
+
+const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
+  return (
+    <>
+      <TextInput
+        placeholder={"For your reference; nobody sees this"}
+        name={"name"}
+        label={"Name"}
+      />
+      <TextInput
+        placeholder={"This becomes part of the referral link URL"}
+        name={"code"}
+        label={"Code (letters and numbers only"}
+      />
+    </>
+  );
+};
+export default function Page() {
+  const { referralLinks, refetch } = useReferralLinks();
+  const account = useAccount();
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [createReferralLink] = useCreateReferralLinkMutation();
+  const [deleteReferralLink] = useDeleteReferralLinkMutation();
+  const [updateReferralLink] = useUpdateReferralLinkMutation();
+  const [referralLink, setReferralLink] = useState<ReferralLink>();
+
+  const handleCreateReferralLink = useErrorHandler(
+    async (values: CreateReferralLinkRequest) => {
+      await createReferralLink(values).unwrap();
+      refetch();
+      setShowAddModal(false);
+    },
+    { successMessage: "Link created" },
+  );
+
+  const handleUpdateReferralLink = useErrorHandler(
+    async (values: UpdateReferralLinkRequest) => {
+      await updateReferralLink(values).unwrap();
+      refetch();
+      setReferralLink(undefined);
+    },
+    { successMessage: "Link updated" },
+  );
+
+  const handleDeleteReferralLink = useErrorHandler(
+    async (id: number) => {
+      await deleteReferralLink(id).unwrap();
+      refetch();
+    },
+    { successMessage: "Link deleted" },
+  );
+  if (!account || !referralLinks) return <div>Loading...</div>;
+  return (
+    <div>
+      <PageNameNew title={"Referral Links"}>
+        <button
+          onClick={() => setShowAddModal(true)}
+          className={"btn btn-sm md:btn-md btn-primary"}
+        >
+          Create Link
+        </button>
+      </PageNameNew>
+      <p>
+        Referral links can be shared with people to see how well your event is
+        being promoted. When anyone completes an order using a referral link,
+        you can see it under the report for that link.
+      </p>
+      <TableWrapper>
+        <thead className="bg-gray-50">
+          <tr>
+            <TableColumn heading={true}>Name</TableColumn>
+            <TableColumn heading={true}>URL</TableColumn>
+            <TableColumn heading={true}>Created At</TableColumn>
+            <TableColumn heading={true}># Orders</TableColumn>
+            <TableColumn heading={true}>Copy URL</TableColumn>
+            <TableColumn heading={true}>Delete</TableColumn>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-200 bg-white">
+          {referralLinks.map((r) => (
+            <tr key={r.id}>
+              <TableColumn>
+                <button className={"link"} onClick={() => setReferralLink(r)}>
+                  {r.name}
+                </button>
+              </TableColumn>
+              <TableColumn>{r.code}</TableColumn>
+              <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
+              <TableColumn>6</TableColumn>
+              <TableColumn>
+                <CopyUrl path={`/?ref=${r.code}`}>
+                  <div className={"btn btn-sm"}>Copy URL</div>
+                </CopyUrl>
+              </TableColumn>
+              <TableColumn>
+                <ConfirmPromptButton
+                  onConfirm={() => handleDeleteReferralLink(r.id)}
+                  buttonLabel={"Delete"}
+                  classNames={"btn btn-sm btn-warning"}
+                />
+              </TableColumn>
+            </tr>
+          ))}
+        </tbody>
+      </TableWrapper>
+
+      {showAddModal && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <h3 className="font-bold text-lg">Create Link</h3>
+            <p className="py-4">Fill out the following fields:</p>
+
+            <Formik
+              onSubmit={handleCreateReferralLink}
+              initialValues={{
+                name: "",
+                code: "",
+                account_id: account.id,
+              }}
+            >
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
+                  <ReferralLinkFields props={props} />
+                  <div className="modal-action">
+                    {/* if there is a button in form, it will close the modal */}
+                    <button
+                      className="btn"
+                      onClick={() => setShowAddModal(false)}
+                    >
+                      Close
+                    </button>
+                    <button className={"btn btn-primary"}>Create</button>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </dialog>
+      )}
+
+      {referralLink && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <h3 className="font-bold text-lg">Update Link</h3>
+            <p className="py-4">Fill out the following fields:</p>
+
+            <Formik
+              onSubmit={handleUpdateReferralLink}
+              initialValues={{
+                id: referralLink.id,
+                name: referralLink.name,
+                code: referralLink.code,
+                account_id: account.id,
+              }}
+            >
+              {(props) => (
+                <Form className={"flex flex-col gap-y-4"}>
+                  <ReferralLinkFields props={props} />
+                  <div className="modal-action">
+                    {/* if there is a button in form, it will close the modal */}
+                    <button
+                      className="btn"
+                      onClick={() => setReferralLink(undefined)}
+                    >
+                      Close
+                    </button>
+                    <button className={"btn btn-primary"}>Save</button>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </dialog>
+      )}
+    </div>
+  );
+}
