@@ -21,6 +21,7 @@ import UtmCampaignDetector from "../utm-campaign-detector";
 import Fallback from "../fallback";
 import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
 import getMenuItemResolvedLabel from "@utils/get-menu-item-resolved-label";
+import ReferrerDetector from "@components/referrer-detector";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,6 +49,7 @@ export default function StoreLayout({ children }: any) {
     <div className="bg-white">
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
+        <ReferrerDetector />
       </Suspense>
       {/* Mobile menu */}
       <Transition.Root show={mobileMenuOpen} as={Fragment}>
