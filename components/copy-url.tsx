@@ -107,8 +107,8 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
                 key={"jump"}
                 url={getJumpUrl(path)}
                 onCopy={() => {
-                  setShowModal(false);
                   if (onCopy) onCopy();
+                  setShowModal(false);
                 }}
               />
               {brands.filter((b) => !!b.domain).length !== 0 ? (
@@ -121,8 +121,8 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
                         key={b.id}
                         url={getDomainUrl(b.domain, path)}
                         onCopy={() => {
-                          setShowModal(false);
                           if (onCopy) onCopy();
+                          setShowModal(false);
                         }}
                       />
                     ))}
@@ -140,9 +140,8 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
               <button
                 type={"button"}
                 className={"btn"}
-                onCopy={() => {
+                onClick={() => {
                   setShowModal(false);
-                  if (onCopy) onCopy();
                 }}
               >
                 Close
