@@ -101,11 +101,10 @@ export default function Page() {
           <thead className="bg-gray-50">
             <tr>
               <TableColumn heading={true}>Name</TableColumn>
-              <TableColumn heading={true}>URL</TableColumn>
-              <TableColumn heading={true}>Created At</TableColumn>
+              <TableColumn heading={true}>Referral Code</TableColumn>
               <TableColumn heading={true}># Orders</TableColumn>
-              <TableColumn heading={true}>Copy Site URL</TableColumn>
-              <TableColumn heading={true}>Copy Event URL</TableColumn>
+              <TableColumn heading={true}>Copy URLs</TableColumn>
+              <TableColumn heading={true}>Created At</TableColumn>
               <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
@@ -118,37 +117,41 @@ export default function Page() {
                   </button>
                 </TableColumn>
                 <TableColumn>{r.code}</TableColumn>
-                <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
                 <TableColumn>
                   {r.orders.length == 0 ? (
-                    0
+                    "0 Orders"
                   ) : (
                     <button
                       className={"link"}
                       onClick={() => setOrderDetailsReferralLinkModal(r)}
                     >
-                      {r.orders.length}
+                      {r.orders.length}{" "}
+                      {r.orders.length === 1 ? "Order" : "Orders"}
                     </button>
                   )}
                 </TableColumn>
                 <TableColumn>
-                  <CopyUrl path={`/?ref=${r.code}`}>
-                    <div className={"btn btn-sm"}>Copy Site URL</div>
-                  </CopyUrl>
+                  <div className={"flex gap-x-2"}>
+                    <div>
+                      <CopyUrl path={`/?ref=${r.code}`}>
+                        <div className={"btn btn-xs"}>Copy Link to Site</div>
+                      </CopyUrl>
+                    </div>
+                    <button
+                      onClick={() => setShowCopyEventLinkModal(r)}
+                      className={"btn btn-xs"}
+                    >
+                      Copy Link to Event
+                    </button>
+                  </div>
                 </TableColumn>
-                <TableColumn>
-                  <button
-                    onClick={() => setShowCopyEventLinkModal(r)}
-                    className={"btn btn-sm"}
-                  >
-                    Copy Event URL
-                  </button>
-                </TableColumn>
+                <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
+
                 <TableColumn>
                   <ConfirmPromptButton
                     onConfirm={() => handleDeleteReferralLink(r.id)}
                     buttonLabel={"Delete"}
-                    classNames={"btn btn-sm btn-warning"}
+                    classNames={"btn btn-xs btn-warning"}
                   />
                 </TableColumn>
               </tr>
