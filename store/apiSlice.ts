@@ -1780,11 +1780,18 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
+    getReferralLinkOrders: builder.query<CurrencyResults, number>({
+      query: (referral_link_id) => ({
+        url: `/admin/referral-links/${referral_link_id}/orders`,
+      }),
+      transformResponse: (response: { data: CurrencyResults }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetReferralLinkOrdersQuery,
   useCreateProductMutation,
   useAddToGuestListMutation,
   useAddGiftCardCodesByOrderIdMutation,
@@ -2023,4 +2030,20 @@ export type CreateProductRequest = {
   showtime: string;
   is_virtual: boolean;
   account_id: string;
+};
+
+type ReferralLinkOrderSummary = {
+  id: string;
+  display_id: number;
+  total: number;
+};
+
+type CurrencyResult = {
+  orders: ReferralLinkOrderSummary[];
+  currency: string;
+  total: number;
+};
+
+export type CurrencyResults = {
+  currencies: CurrencyResult[];
 };

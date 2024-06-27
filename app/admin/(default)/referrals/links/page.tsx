@@ -2,7 +2,7 @@
 import TableWrapper from "@components/tables/table-wrapper";
 import { useReferralLinks } from "@hooks/referral-links";
 import TableColumn from "@components/tables/table-column";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { formatDate } from "@utils/date";
 import { PageNameNew } from "@components/page-name-new";
 import { Form, Formik, FormikProps } from "formik";
@@ -21,6 +21,11 @@ import { EventListFilterTypes, Product, ReferralLink } from "@models/models";
 import CopyUrl from "@components/copy-url";
 import useProductsToManage from "@hooks/products-to-manage";
 import Select from "react-select";
+import {
+  CurrencyResults,
+  useLazyGetReferralLinkOrdersQuery,
+} from "@store/apiSlice";
+import { formatAmount } from "@utils/price";
 
 const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
   return (
@@ -49,9 +54,18 @@ export default function Page() {
   const [createReferralLink] = useCreateReferralLinkMutation();
   const [deleteReferralLink] = useDeleteReferralLinkMutation();
   const [updateReferralLink] = useUpdateReferralLinkMutation();
+  const [getReferralLinkOrders] = useLazyGetReferralLinkOrdersQuery();
+  const [currencyResults, setCurrencyResults] = useState<CurrencyResults>();
   const [referralLink, setReferralLink] = useState<ReferralLink>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
   const [product, setProduct] = useState<Product>();
+
+  useEffect(() => {
+    if (!orderDetailsReferralLinkModal) return;
+    getReferralLinkOrders(orderDetailsReferralLinkModal.id).then((r) =>
+      setCurrencyResults(r.data),
+    );
+  }, [orderDetailsReferralLinkModal]);
 
   const handleCreateReferralLink = useErrorHandler(
     async (values: CreateReferralLinkRequest) => {
@@ -259,14 +273,42 @@ export default function Page() {
           </div>
         </dialog>
       )}
-      {orderDetailsReferralLinkModal && (
+      {currencyResults && orderDetailsReferralLinkModal && (
         <dialog className="modal modal-open">
           <div className="modal-box">
             <h3 className="font-bold text-lg">Order Details</h3>
             <p className="py-4">
               Order details for {orderDetailsReferralLinkModal.name}
             </p>
-            <div>show stuff here</div>
+            <table className={"table table-xs"}>
+              {currencyResults.currencies.map((c) => (
+                <React.Fragment key={c.currency}>
+                  <thead>
+                    <tr>
+                      <td colSpan={2}>{c.currency.toUpperCase()} Orders</td>
+                    </tr>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.orders.map((o) => (
+                      <tr key={o.id}>
+                        <td>{o.display_id}</td>
+                        <td>{formatAmount(c.currency, o.total)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th>Total</th>
+                      <th>{formatAmount(c.currency, c.total)}</th>
+                    </tr>
+                  </tfoot>
+                </React.Fragment>
+              ))}
+            </table>
 
             <div className="modal-action">
               {/* if there is a button in form, it will close the modal */}
