@@ -35,7 +35,7 @@ const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
       <TextInput
         placeholder={"This becomes part of the referral link URL"}
         name={"code"}
-        label={"Code (letters and numbers only"}
+        label={"Code (letters and numbers only, no spaces)"}
       />
     </>
   );
