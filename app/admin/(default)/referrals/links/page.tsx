@@ -102,9 +102,7 @@ export default function Page() {
             <tr>
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Referral Code</TableColumn>
-              <TableColumn heading={true}># Orders</TableColumn>
               <TableColumn heading={true}>Copy URLs</TableColumn>
-              <TableColumn heading={true}>Created At</TableColumn>
               <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
@@ -112,41 +110,51 @@ export default function Page() {
             {referralLinks.map((r) => (
               <tr key={r.id}>
                 <TableColumn>
-                  <button className={"link"} onClick={() => setReferralLink(r)}>
-                    {r.name}
-                  </button>
-                </TableColumn>
-                <TableColumn>{r.code}</TableColumn>
-                <TableColumn>
-                  {r.orders.length == 0 ? (
-                    "0 Orders"
-                  ) : (
+                  <div className={"flex flex-col items-start"}>
                     <button
                       className={"link"}
-                      onClick={() => setOrderDetailsReferralLinkModal(r)}
+                      onClick={() => setReferralLink(r)}
                     >
-                      {r.orders.length}{" "}
-                      {r.orders.length === 1 ? "Order" : "Orders"}
+                      {r.name}
                     </button>
-                  )}
+                    <div className={"text-xs text-gray-500"}>
+                      {formatDate(r.inserted_at)}
+                    </div>
+                  </div>
+                </TableColumn>
+                <TableColumn>
+                  <div className={"flex flex-col"}>
+                    <div>{r.code}</div>
+                    <div className={"text-xs"}>
+                      {r.orders.length == 0 ? (
+                        "0 Orders"
+                      ) : (
+                        <button
+                          className={"link"}
+                          onClick={() => setOrderDetailsReferralLinkModal(r)}
+                        >
+                          {r.orders.length}{" "}
+                          {r.orders.length === 1 ? "Order" : "Orders"}
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </TableColumn>
                 <TableColumn>
                   <div className={"flex gap-x-2"}>
                     <div>
                       <CopyUrl path={`/?ref=${r.code}`}>
-                        <div className={"btn btn-xs"}>Copy Link to Site</div>
+                        <div className={"btn btn-xs"}>Site Link</div>
                       </CopyUrl>
                     </div>
                     <button
                       onClick={() => setShowCopyEventLinkModal(r)}
                       className={"btn btn-xs"}
                     >
-                      Copy Link to Event
+                      Event Link
                     </button>
                   </div>
                 </TableColumn>
-                <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
-
                 <TableColumn>
                   {r.orders.length === 0 ? (
                     <ConfirmPromptButton
