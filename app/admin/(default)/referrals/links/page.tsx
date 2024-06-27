@@ -22,6 +22,7 @@ import CopyUrl from "@components/copy-url";
 import useProductsToManage from "@hooks/products-to-manage";
 import Select from "react-select";
 import ReferralLinkOrderSummary from "@components/referral-link-order-summary";
+import EmptyListState from "@components/empty-list-state";
 
 const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
   return (
@@ -95,64 +96,71 @@ export default function Page() {
         being promoted. When anyone completes an order using a referral link,
         you can see it under the report for that link.
       </p>
-      <TableWrapper>
-        <thead className="bg-gray-50">
-          <tr>
-            <TableColumn heading={true}>Name</TableColumn>
-            <TableColumn heading={true}>URL</TableColumn>
-            <TableColumn heading={true}>Created At</TableColumn>
-            <TableColumn heading={true}># Orders</TableColumn>
-            <TableColumn heading={true}>Copy Site URL</TableColumn>
-            <TableColumn heading={true}>Copy Event URL</TableColumn>
-            <TableColumn heading={true}>Delete</TableColumn>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-gray-200 bg-white">
-          {referralLinks.map((r) => (
-            <tr key={r.id}>
-              <TableColumn>
-                <button className={"link"} onClick={() => setReferralLink(r)}>
-                  {r.name}
-                </button>
-              </TableColumn>
-              <TableColumn>{r.code}</TableColumn>
-              <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
-              <TableColumn>
-                {r.orders.length == 0 ? (
-                  0
-                ) : (
-                  <button
-                    className={"link"}
-                    onClick={() => setOrderDetailsReferralLinkModal(r)}
-                  >
-                    {r.orders.length}
-                  </button>
-                )}
-              </TableColumn>
-              <TableColumn>
-                <CopyUrl path={`/?ref=${r.code}`}>
-                  <div className={"btn btn-sm"}>Copy Site URL</div>
-                </CopyUrl>
-              </TableColumn>
-              <TableColumn>
-                <button
-                  onClick={() => setShowCopyEventLinkModal(r)}
-                  className={"btn btn-sm"}
-                >
-                  Copy Event URL
-                </button>
-              </TableColumn>
-              <TableColumn>
-                <ConfirmPromptButton
-                  onConfirm={() => handleDeleteReferralLink(r.id)}
-                  buttonLabel={"Delete"}
-                  classNames={"btn btn-sm btn-warning"}
-                />
-              </TableColumn>
+      {referralLinks.length !== 0 ? (
+        <TableWrapper>
+          <thead className="bg-gray-50">
+            <tr>
+              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>URL</TableColumn>
+              <TableColumn heading={true}>Created At</TableColumn>
+              <TableColumn heading={true}># Orders</TableColumn>
+              <TableColumn heading={true}>Copy Site URL</TableColumn>
+              <TableColumn heading={true}>Copy Event URL</TableColumn>
+              <TableColumn heading={true}>Delete</TableColumn>
             </tr>
-          ))}
-        </tbody>
-      </TableWrapper>
+          </thead>
+          <tbody className="divide-y divide-gray-200 bg-white">
+            {referralLinks.map((r) => (
+              <tr key={r.id}>
+                <TableColumn>
+                  <button className={"link"} onClick={() => setReferralLink(r)}>
+                    {r.name}
+                  </button>
+                </TableColumn>
+                <TableColumn>{r.code}</TableColumn>
+                <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
+                <TableColumn>
+                  {r.orders.length == 0 ? (
+                    0
+                  ) : (
+                    <button
+                      className={"link"}
+                      onClick={() => setOrderDetailsReferralLinkModal(r)}
+                    >
+                      {r.orders.length}
+                    </button>
+                  )}
+                </TableColumn>
+                <TableColumn>
+                  <CopyUrl path={`/?ref=${r.code}`}>
+                    <div className={"btn btn-sm"}>Copy Site URL</div>
+                  </CopyUrl>
+                </TableColumn>
+                <TableColumn>
+                  <button
+                    onClick={() => setShowCopyEventLinkModal(r)}
+                    className={"btn btn-sm"}
+                  >
+                    Copy Event URL
+                  </button>
+                </TableColumn>
+                <TableColumn>
+                  <ConfirmPromptButton
+                    onConfirm={() => handleDeleteReferralLink(r.id)}
+                    buttonLabel={"Delete"}
+                    classNames={"btn btn-sm btn-warning"}
+                  />
+                </TableColumn>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrapper>
+      ) : (
+        <EmptyListState
+          list={referralLinks}
+          message={"No referral links exists."}
+        />
+      )}
 
       {showAddModal && (
         <dialog className="modal modal-open">
