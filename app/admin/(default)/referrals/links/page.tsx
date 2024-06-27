@@ -148,11 +148,17 @@ export default function Page() {
                 <TableColumn>{formatDate(r.inserted_at)}</TableColumn>
 
                 <TableColumn>
-                  <ConfirmPromptButton
-                    onConfirm={() => handleDeleteReferralLink(r.id)}
-                    buttonLabel={"Delete"}
-                    classNames={"btn btn-xs btn-warning"}
-                  />
+                  {r.orders.length === 0 ? (
+                    <ConfirmPromptButton
+                      onConfirm={() => handleDeleteReferralLink(r.id)}
+                      buttonLabel={"Delete"}
+                      classNames={"btn btn-xs btn-warning"}
+                    />
+                  ) : (
+                    <button className={"btn btn-xs btn-disabled"}>
+                      Delete
+                    </button>
+                  )}
                 </TableColumn>
               </tr>
             ))}
