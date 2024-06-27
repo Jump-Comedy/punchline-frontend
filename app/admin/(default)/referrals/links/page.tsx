@@ -23,6 +23,7 @@ import useProductsToManage from "@hooks/products-to-manage";
 import Select from "react-select";
 import ReferralLinkOrderSummary from "@components/referral-link-order-summary";
 import EmptyListState from "@components/empty-list-state";
+import { ReferralTabs } from "@components/referral-tabs";
 
 const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
   return (
@@ -91,6 +92,7 @@ export default function Page() {
           Create Link
         </button>
       </PageNameNew>
+      <ReferralTabs activeId={"referral-links"} />
       <p>
         Referral links can be shared with people to see how well your event is
         being promoted. When anyone completes an order using a referral link,
