@@ -86,6 +86,13 @@ export function VenueFormFields({
             />
 
             <TextInput
+              label="Description"
+              name="description"
+              textarea
+              type="text"
+            />
+
+            <TextInput
               label="Address"
               name="address"
               type="text"

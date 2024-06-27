@@ -22,6 +22,7 @@ export interface VenueArrangement {
 export interface Venue {
   id: string;
   name: string;
+  description: string;
   address: string;
   city: City;
   province: string;
@@ -42,6 +43,7 @@ export interface Venue {
   lon: number;
   eventDisplayMode: EventDisplayMode;
   providerPlaceId?: string;
+  is_virtual: boolean;
 }
 
 export interface Currency {
