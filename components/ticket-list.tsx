@@ -1,8 +1,6 @@
 import {
   useLazyEncryptStringQuery,
   useLazyGetProductVariantQuery,
-  useLazyGetPublicTicketsForVariantQuery,
-  useLazyGetTicketsForVariantQuery,
 } from "@store/apiSlice";
 import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
@@ -19,6 +17,10 @@ import TicketListUngrouped from "@components/ticket-list-ungrouped";
 import TicketListGrouped from "@components/ticket-list-grouped";
 import { makeSlugUrl } from "@utils/slug";
 import toast from "react-hot-toast";
+import {
+  useLazyGetPublicTicketsForVariantQuery,
+  useLazyGetTicketsForVariantQuery,
+} from "@store/adsSlice";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
