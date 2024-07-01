@@ -646,17 +646,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getTicketsForVariant: builder.query<any, string>({
-      query: (variantId) => `/admin/variants/${variantId}/tickets`,
-    }),
-    getPublicTicketsForVariant: builder.query<
-      any,
-      { variantId: string; encryptedProductId: string }
-    >({
-      query: (payload) =>
-        `/store/variants/${payload.variantId}/tickets?encryptedProductId=${payload.encryptedProductId}`,
-      transformResponse: (response: { data: any[] }) => response.data,
-    }),
     getCities: builder.query<City[], void>({
       query: () => `/store/cities`,
     }),
@@ -1806,7 +1795,6 @@ export const {
   useGetReviewBreakdownByUserQuery,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
-  useLazyGetPublicTicketsForVariantQuery,
   useGetAudienceSizeMutation,
   useGroupTicketsByOrderMutation,
   useLazyGetProfitSharingVariantPaymentAmountsQuery,
@@ -1953,7 +1941,6 @@ export const {
   useUpdateCityMutation,
   useAddCityMutation,
   useGetCitiesQuery,
-  useLazyGetTicketsForVariantQuery,
   useJoinTicketGroupMutation,
   useLazyGetTicketGroupQuery,
   useInviteParticipantMutation,

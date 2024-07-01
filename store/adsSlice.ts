@@ -834,11 +834,25 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
+    getTicketsForVariant: builder.query<any, string>({
+      query: (variantId) => `/api/variants/${variantId}/tickets`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getPublicTicketsForVariant: builder.query<
+      any,
+      { variantId: string; encryptedProductId: string }
+    >({
+      query: (payload) =>
+        `/store/variants/${payload.variantId}/tickets?encrypted_product_id=${payload.encryptedProductId}`,
+      transformResponse: (response: { data: any[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetPublicTicketsForVariantQuery,
+  useLazyGetTicketsForVariantQuery,
   useUpdateReferralLinkMutation,
   useDeleteReferralLinkMutation,
   useCreateReferralLinkMutation,
