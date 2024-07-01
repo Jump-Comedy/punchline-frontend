@@ -259,7 +259,10 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                     <th className={"text-left p-1 text-xs"}>
-                      Previous Venue Visits
+                      Orders at Venue (incl. this one){" "}
+                    </th>
+                    <th className={"text-left p-1 text-xs"}>
+                      Total Orders (incl. this one){" "}
                     </th>
                   </tr>
                 </thead>
@@ -270,7 +273,10 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                     <th className={"text-left p-1 text-xs"}>
-                      Previous Venue Visits
+                      Orders at Venue (incl. this one){" "}
+                    </th>
+                    <th className={"text-left p-1 text-xs"}>
+                      Total Orders (incl. this one){" "}
                     </th>
                   </tr>
                 </thead>
@@ -285,7 +291,7 @@ export default function TicketList({
                           <tr>
                             <td
                               className={"bg-yellow-400 p-1 text-xs"}
-                              colSpan={4}
+                              colSpan={5}
                             >
                               Multi-Order Group:{" "}
                               {getSummaryInfo(t[1]).numTickets} tickets in{" "}

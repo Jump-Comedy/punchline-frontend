@@ -31,7 +31,12 @@ export default function TicketListGrouped({ items }: any) {
             <td
               className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
             >
-              {t.items[0].venue_visits === 1 ? "" : t.items[0].venue_visits - 1}
+              {t.items[0].venue_visits}
+            </td>
+            <td
+              className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
+            >
+              {t.items[0].account_orders}
             </td>
           </tr>
         ))}
