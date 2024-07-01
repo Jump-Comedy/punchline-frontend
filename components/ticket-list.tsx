@@ -273,10 +273,10 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                     <th className={"text-left p-1 text-xs"}>
-                      Orders at Venue (incl. this one){" "}
+                      Orders for Shows at this Venue
                     </th>
                     <th className={"text-left p-1 text-xs"}>
-                      Total Orders (incl. this one){" "}
+                      Total Orders for Your Shows
                     </th>
                   </tr>
                 </thead>
