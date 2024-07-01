@@ -9,6 +9,7 @@ import TableColumn from "./tables/table-column";
 import { formatDate } from "../utils/date";
 import toast from "react-hot-toast";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import Link from "next/link";
 
 export default function Discounts({
   discounts,
@@ -126,8 +127,22 @@ export default function Discounts({
                   {d.rule.allocation === "item" ? " per item" : " per order"}
                 </TableColumn>
                 <TableColumn>
-                  {d.usage_count} of{" "}
-                  {d.usage_limit ? d.usage_limit : "Unlimited"}
+                  {productId ? (
+                    <div>
+                      <Link
+                        className={"link"}
+                        href={`/admin/events/${productId}/discounts/${d.id}/orders`}
+                      >
+                        {d.usage_count} of{" "}
+                        {d.usage_limit ? d.usage_limit : "Unlimited"}
+                      </Link>
+                    </div>
+                  ) : (
+                    <div>
+                      {d.usage_count} of{" "}
+                      {d.usage_limit ? d.usage_limit : "Unlimited"}
+                    </div>
+                  )}
                 </TableColumn>
                 <TableColumn>
                   <ConfirmPromptButton

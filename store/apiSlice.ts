@@ -1786,11 +1786,18 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: CurrencyResults }) => response.data,
     }),
+    getOrdersByDiscountId: builder.query<Order[], string>({
+      query: (discount_id) => ({
+        url: `/admin/discounts/${discount_id}/orders`,
+      }),
+      transformResponse: (response: { data: Order[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetOrdersByDiscountIdQuery,
   useLazyGetReferralLinkOrdersQuery,
   useCreateProductMutation,
   useAddToGuestListMutation,
@@ -1964,6 +1971,7 @@ export const {
   useGetProductCategoryQuery,
   useGetProductCategoriesForUserQuery,
   useLazyGetDiscountQuery,
+  useGetDiscountQuery,
   useGetRegionsQuery,
   useLazyGetRegionsQuery,
   useLazyGetDiscountsByProductIdQuery,
