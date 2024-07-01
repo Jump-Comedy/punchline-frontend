@@ -128,6 +128,7 @@ export type ProductVariant = MedusaProductVariant & {
   reminderMessage: string;
   pay_what_you_like_label: string;
   is_pay_what_you_like: boolean;
+  virtual_event_timezone: string;
 };
 
 export type Participant = {

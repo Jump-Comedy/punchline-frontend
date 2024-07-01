@@ -13,9 +13,17 @@ export const consolidatedShowtimes = (
   if (product.inactiveVariants || product.activeVariants) {
     showtimes = (
       showPast ? product.inactiveVariants : product.activeVariants
-    ).map((v) => toShowtime(v.startsAt));
+    ).map(
+      (v) =>
+        toShowtime(v.startsAt) +
+        (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
+    );
   } else {
-    showtimes = product.variants.map((v) => toShowtime(v.startsAt));
+    showtimes = product.variants.map(
+      (v) =>
+        toShowtime(v.startsAt) +
+        (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
+    );
   }
   if (!showPast && showtimes.length > 2) {
     return showtimes.slice(0, 2).concat("More...");
