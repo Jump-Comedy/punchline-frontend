@@ -259,10 +259,10 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                     <th className={"text-left p-1 text-xs"}>
-                      Orders at Venue (incl. this one){" "}
+                      All-Time Venue Orders / Tickets
                     </th>
                     <th className={"text-left p-1 text-xs"}>
-                      Total Orders (incl. this one){" "}
+                      All-Time Account Orders / Tickets
                     </th>
                   </tr>
                 </thead>
@@ -273,10 +273,10 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
                     <th className={"text-left p-1 text-xs"}>
-                      Orders for Shows at this Venue
+                      All-Time Venue Orders / Tickets
                     </th>
                     <th className={"text-left p-1 text-xs"}>
-                      Total Orders for Your Shows
+                      All-Time Account Orders / Tickets
                     </th>
                   </tr>
                 </thead>
