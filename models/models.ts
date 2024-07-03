@@ -893,18 +893,15 @@ export type AudienceSegment = {
 };
 
 export type ReviewAnalyzerResults = {
-  averageRating: number;
-  totalNumberOfRatings: number;
-  ratingBreakdown: RatingBreakdown;
+  average_rating: number;
+  total_ratings: number;
+  five_star: number;
+  four_star: number;
+  three_star: number;
+  two_star: number;
+  one_star: number;
 };
 
-export type RatingBreakdown = {
-  fiveStar: number;
-  fourStar: number;
-  threeStar: number;
-  twoStar: number;
-  oneStar: number;
-};
 export type AnalyticsElementType = {
   id: number;
   name: string;

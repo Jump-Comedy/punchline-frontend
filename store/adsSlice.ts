@@ -28,6 +28,7 @@ import {
   ReferenceData,
   ReferralLink,
   Review,
+  ReviewAnalyzerResults,
   SeatPrice,
   Subscriber,
   Venue,
@@ -846,11 +847,20 @@ export const adsSlice = createApi({
         `/store/variants/${payload.variantId}/tickets?encrypted_product_id=${payload.encryptedProductId}`,
       transformResponse: (response: { data: any[] }) => response.data,
     }),
+    getReviewsSummary: builder.query<
+      ReviewAnalyzerResults,
+      { product_id?: string; account_id: string }
+    >({
+      query: (params) => ({ url: `/api/reviews/summary`, params }),
+      transformResponse: (response: { data: ReviewAnalyzerResults }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetReviewsSummaryQuery,
   useLazyGetPublicTicketsForVariantQuery,
   useLazyGetTicketsForVariantQuery,
   useUpdateReferralLinkMutation,

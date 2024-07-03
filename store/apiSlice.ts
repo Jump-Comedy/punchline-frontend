@@ -778,12 +778,6 @@ export const apiSlice = createApi({
     getReviews: builder.query<PaginatedList<Review>, string>({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
     }),
-    getReviewBreakdownByUser: builder.query<
-      ReviewAnalyzerResults,
-      { product_id?: string }
-    >({
-      query: (params) => ({ url: `/admin/reviews/breakdown`, params }),
-    }),
     getCustomerReviews: builder.query<PaginatedList<Review>, void>({
       query: () => `/store/authenticated/reviews`,
     }),
@@ -1792,7 +1786,6 @@ export const {
   useAddToGuestListMutation,
   useAddGiftCardCodesByOrderIdMutation,
   useCreateDraftOrderInviteWithEmailMutation,
-  useGetReviewBreakdownByUserQuery,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
   useGetAudienceSizeMutation,

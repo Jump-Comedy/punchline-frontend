@@ -1,10 +1,9 @@
 "use client";
-import { useGetReviewBreakdownByUserQuery } from "@store/apiSlice";
 import {
   EventListFilterTypes,
   Product,
-  RatingBreakdown,
   Review,
+  ReviewAnalyzerResults,
 } from "@models/models";
 import RatingStars from "./rating-stars";
 import * as React from "react";
@@ -22,17 +21,16 @@ import { CheckIcon } from "@heroicons/react/solid";
 import CustomerReview from "@components/customer-review";
 import { useAccount } from "@hooks/account";
 import { PaginatedCursor, PaginatedCursorList } from "@hooks/cursor-pagination";
+import { useReviewsSummary } from "@hooks/reviews-summary";
 
 type ReviewLineProps = {
-  ratingBreakdown: RatingBreakdown;
+  ratingBreakdown: ReviewAnalyzerResults;
   type: number;
-  numberOfRatings: number;
   onSelect: (type: number) => void;
 };
 const RatingBreakdownDisplay = ({
   ratingBreakdown,
   type,
-  numberOfRatings,
   onSelect,
 }: ReviewLineProps) => {
   let message = "";
@@ -40,27 +38,27 @@ const RatingBreakdownDisplay = ({
   if (type === 5) {
     message = "5 Star";
     ratingPercentage = _.round(
-      (ratingBreakdown.fiveStar / numberOfRatings) * 100,
+      (ratingBreakdown.five_star / ratingBreakdown.total_ratings) * 100,
     );
   } else if (type === 4) {
     message = "4 Star";
     ratingPercentage = _.round(
-      (ratingBreakdown.fourStar / numberOfRatings) * 100,
+      (ratingBreakdown.four_star / ratingBreakdown.total_ratings) * 100,
     );
   } else if (type === 3) {
     message = "3 Star";
     ratingPercentage = _.round(
-      (ratingBreakdown.threeStar / numberOfRatings) * 100,
+      (ratingBreakdown.three_star / ratingBreakdown.total_ratings) * 100,
     );
   } else if (type === 2) {
     message = "2 Star";
     ratingPercentage = _.round(
-      (ratingBreakdown.twoStar / numberOfRatings) * 100,
+      (ratingBreakdown.two_star / ratingBreakdown.total_ratings) * 100,
     );
   } else if (type === 1) {
     message = "1 Star";
     ratingPercentage = _.round(
-      (ratingBreakdown.oneStar / numberOfRatings) * 100,
+      (ratingBreakdown.one_star / ratingBreakdown.total_ratings) * 100,
     );
   } else {
     message = "Unknown Rating";
@@ -108,7 +106,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const [withNotesOnly, setWithNotesOnly] = useState("0");
   const [featuredReviewsOnly, setFeaturedReviewsOnly] = useState("0");
   const [rating, setRating] = useState<number>();
-  const { data: reviews } = useGetReviewBreakdownByUserQuery({
+  const { reviewsSummary: reviews } = useReviewsSummary({
     product_id: productId,
   });
   const account = useAccount();
@@ -179,52 +177,47 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           </div>
           <div className={"flex items-center gap-x-2 mb-2"}>
             <div>
-              <RatingStars rating={reviews.averageRating} />
+              <RatingStars rating={reviews.average_rating} />
             </div>
             <div className={"text-md"}>
-              {_.round(reviews.averageRating, 1)} out of 5
+              {_.round(reviews.average_rating, 1)} out of 5
             </div>
           </div>
           <div className={"text-sm text-gray-500 mb-2"}>
-            {reviews.totalNumberOfRatings} ratings
+            {reviews.total_ratings} ratings
           </div>
         </div>
         <RatingBreakdownDisplay
           type={5}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
+          ratingBreakdown={reviews}
           onSelect={async (type: number) => {
             setRating(type);
           }}
         />
         <RatingBreakdownDisplay
           type={4}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
+          ratingBreakdown={reviews}
           onSelect={async (type: number) => {
             setRating(type);
           }}
         />
         <RatingBreakdownDisplay
           type={3}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
+          ratingBreakdown={reviews}
           onSelect={async (type: number) => {
             setRating(type);
           }}
         />
         <RatingBreakdownDisplay
           type={2}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
+          ratingBreakdown={reviews}
           onSelect={async (type: number) => {
             setRating(type);
           }}
         />
         <RatingBreakdownDisplay
           type={1}
-          ratingBreakdown={reviews.ratingBreakdown}
-          numberOfRatings={reviews.totalNumberOfRatings}
+          ratingBreakdown={reviews}
           onSelect={async (type: number) => {
             setRating(type);
           }}
