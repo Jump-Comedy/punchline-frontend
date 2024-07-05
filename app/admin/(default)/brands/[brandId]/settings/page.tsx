@@ -94,6 +94,35 @@ export default function Page({ params }: any) {
               </td>
             </tr>
             <tr>
+              <td>
+                <div className={"flex flex-col"}>
+                  <div className={"font-bold"}>URL Suffix</div>
+                  <div className={"text-xs text-gray-500"}>
+                    URL for your brand if you do not use custom domains
+                  </div>
+                  <div className={"text-xs text-gray-500"}>
+                    jumpcomedy.com/x/{brand.slug}
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div
+                  className={"flex flex-col md:flex-row items-center gap-x-2"}
+                >
+                  <div>
+                    <EditableField
+                      initialValues={{ value: brand.slug, name: "slug" }}
+                      display={brand.slug}
+                      onSave={handleUpdateBrandSetting}
+                      emptyDisplay={"Add Slug"}
+                    >
+                      {(props: any) => <TextInput name={"value"} />}
+                    </EditableField>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
               <th>Brand Logo</th>
               <td>
                 <div className={"flex items-center gap-x-2"}>
