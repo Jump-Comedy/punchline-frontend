@@ -46,6 +46,30 @@ export default function Page({ params }: any) {
         <table className="table table-lg">
           <tbody>
             <tr>
+              <th>Name</th>
+              <td>
+                <div
+                  className={"flex flex-col md:flex-row items-center gap-x-2"}
+                >
+                  <div>
+                    <EditableField
+                      initialValues={{ value: brand.name, name: "name" }}
+                      display={brand.name}
+                      onSave={handleUpdateBrandSetting}
+                      emptyDisplay={"Add Brand Name"}
+                    >
+                      {(props: any) => <TextInput name={"value"} />}
+                    </EditableField>
+                  </div>
+                  {brand.domain && (
+                    <div>
+                      <DomainStatus domain={brand.domain} />
+                    </div>
+                  )}
+                </div>
+              </td>
+            </tr>
+            <tr>
               <th>Domain</th>
               <td>
                 <div
