@@ -14,7 +14,12 @@ import { useSelector } from "react-redux";
 import Link from "next/link";
 import SmallThumbnail from "@components/small-thumbnail";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import { Brand } from "@models/models";
+import { FaLink } from "react-icons/fa";
 
+function getUrl(b: Brand) {
+  return b.domain ? b.domain : `https://jumpcomedy.com/x/${b.slug}`;
+}
 export default function Page() {
   const { brands, refetch: refetchBrands } = useBrands();
   const account = useSelector(selectAccount);
@@ -52,11 +57,8 @@ export default function Page() {
             <tr>
               <th></th>
               <TableColumn heading={true}>Name</TableColumn>
-              <TableColumn heading={true}>Slug</TableColumn>
-              <TableColumn heading={true}>Domain</TableColumn>
               <TableColumn heading={true}>Pages</TableColumn>
               <TableColumn heading={true}>Menus</TableColumn>
-              <TableColumn heading={true}>Settings</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -65,9 +67,24 @@ export default function Page() {
                 <TableColumn>
                   <SmallThumbnail title={b.name} url={b.thumbnail as string} />
                 </TableColumn>
-                <TableColumn>{b.name}</TableColumn>
-                <TableColumn>{b.slug}</TableColumn>
-                <TableColumn>{b.domain}</TableColumn>
+                <TableColumn>
+                  <div className={"flex flex-col"}>
+                    <Link
+                      className={"link"}
+                      href={`/admin/brands/${b.id}/settings`}
+                    >
+                      {b.name}
+                    </Link>
+                    <div className={"text-xs flex gap-x-2 items-center"}>
+                      <div>{getUrl(b)}</div>
+                      <div>
+                        <Link href={getUrl(b)} target={"_blank"}>
+                          <FaLink />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </TableColumn>
                 <TableColumn>
                   <Link className={"link"} href={`/admin/brands/${b.id}/pages`}>
                     Manage Pages
@@ -76,14 +93,6 @@ export default function Page() {
                 <TableColumn>
                   <Link className={"link"} href={`/admin/brands/${b.id}/menus`}>
                     Manage Menus
-                  </Link>
-                </TableColumn>
-                <TableColumn>
-                  <Link
-                    className={"link"}
-                    href={`/admin/brands/${b.id}/settings`}
-                  >
-                    Settings
                   </Link>
                 </TableColumn>
               </tr>
