@@ -41,7 +41,6 @@ const MenuItemList: React.FC<MenuItemListProps> = ({
               <TableColumn heading={true}>Order</TableColumn>
               <TableColumn heading={true}>Page</TableColumn>
               <TableColumn heading={true}>Label</TableColumn>
-              <TableColumn heading={true}>Edit</TableColumn>
               <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
@@ -68,13 +67,12 @@ const MenuItemList: React.FC<MenuItemListProps> = ({
                     )}
                   </div>
                 </TableColumn>
-                <TableColumn>{m.page ? m.page.name : m.url}</TableColumn>
-                <TableColumn>{m.label}</TableColumn>
                 <TableColumn>
                   <button onClick={() => onEdit(m)} className={"link"}>
-                    Edit
+                    {m.page ? m.page.name : m.url}
                   </button>
                 </TableColumn>
+                <TableColumn>{m.label ? m.label : m.page?.name}</TableColumn>
                 <TableColumn>
                   <ConfirmPromptButton
                     buttonLabel={"Delete"}
