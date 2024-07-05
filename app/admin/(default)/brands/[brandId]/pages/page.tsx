@@ -67,7 +67,7 @@ export default function Page({ params }: any) {
                     <div>/{p.slug}</div>
                     <Link
                       target={"_blank"}
-                      className={"link"}
+                      className={"link text-xs"}
                       href={`/b/${brand.slug}/${p.slug}`}
                     >
                       <FaLink />
