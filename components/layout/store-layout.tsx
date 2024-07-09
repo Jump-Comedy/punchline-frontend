@@ -98,7 +98,7 @@ export default function StoreLayout({ children }: any) {
                   >
                     <Link
                       onClick={() => setMobileMenuOpen(false)}
-                      href={getMenuItemResolvedUrl(menu_item)}
+                      href={getMenuItemResolvedUrl(brand, menu_item)}
                       className="-m-2 p-2 block font-medium text-gray-900"
                     >
                       {getMenuItemResolvedLabel(menu_item)}
@@ -143,7 +143,7 @@ export default function StoreLayout({ children }: any) {
                       (menu_item: MenuItem) => (
                         <Link
                           key={getMenuItemResolvedLabel(menu_item)}
-                          href={getMenuItemResolvedUrl(menu_item)}
+                          href={getMenuItemResolvedUrl(brand, menu_item)}
                           className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
                         >
                           {getMenuItemResolvedLabel(menu_item)}
