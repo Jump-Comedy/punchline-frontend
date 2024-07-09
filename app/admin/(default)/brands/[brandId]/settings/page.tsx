@@ -101,7 +101,7 @@ export default function Page({ params }: any) {
                     URL for your brand if you do not use custom domains
                   </div>
                   <div className={"text-xs text-gray-500"}>
-                    jumpcomedy.com/x/{brand.slug}
+                    jumpcomedy.com/b/{brand.slug}
                   </div>
                 </div>
               </td>

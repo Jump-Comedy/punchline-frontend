@@ -18,7 +18,7 @@ import { Brand } from "@models/models";
 import { FaLink } from "react-icons/fa";
 
 function getUrl(b: Brand) {
-  return b.domain ? b.domain : `https://jumpcomedy.com/x/${b.slug}`;
+  return b.domain ? b.domain : `https://jumpcomedy.com/b/${b.slug}`;
 }
 export default function Page() {
   const { brands, refetch: refetchBrands } = useBrands();
