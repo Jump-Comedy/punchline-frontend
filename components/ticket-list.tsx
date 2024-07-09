@@ -21,6 +21,7 @@ import {
   useLazyGetPublicTicketsForVariantQuery,
   useLazyGetTicketsForVariantQuery,
 } from "@store/adsSlice";
+import EmptyListState from "@components/empty-list-state";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -110,7 +111,7 @@ export default function TicketList({
           </div>
         </div>
       )}
-      {tickets && tickets.length !== 0 && (
+      {tickets && tickets.length !== 0 ? (
         <div className={"flex flex-col gap-y-4"}>
           <div
             className={
@@ -313,6 +314,11 @@ export default function TicketList({
             </TableWrapper>
           )}
         </div>
+      ) : (
+        <EmptyListState
+          list={tickets}
+          message={"No tickets sold for this show"}
+        />
       )}
     </>
   );
