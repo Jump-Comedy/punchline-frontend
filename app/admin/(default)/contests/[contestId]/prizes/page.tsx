@@ -22,6 +22,7 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import SmallThumbnail from "@components/small-thumbnail";
 import { SelectInput } from "@components/forms/select-input";
 import { PRIZE_PERIODS } from "@utils/reference";
+import { formatDate } from "@utils/date";
 const humanizeDuration = require("humanize-duration");
 
 const PrizeFields = ({ props }: { props: FormikProps<any> }) => (
@@ -125,9 +126,14 @@ export default function Page({ params }: any) {
                   />
                 </TableColumn>
                 <TableColumn>
-                  <button className={"link"} onClick={() => setPrize(p)}>
-                    {p.name}
-                  </button>
+                  <div className={"flex flex-col items-start"}>
+                    <button className={"link"} onClick={() => setPrize(p)}>
+                      {p.name}
+                    </button>
+                    <div className={"text-xs text-gray-500"}>
+                      {formatDate(p.inserted_at)}
+                    </div>
+                  </div>
                 </TableColumn>
                 <TableColumn>{p.win_probability}%</TableColumn>
                 <TableColumn>{p.max_winners}</TableColumn>

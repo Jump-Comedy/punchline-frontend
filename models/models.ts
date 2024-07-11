@@ -999,6 +999,7 @@ export type Prize = {
   thumbnail: string;
   period_duration_in_seconds: number;
   max_winners_per_period: number;
+  inserted_at: Date;
 };
 
 export type ReferralLink = {
