@@ -99,6 +99,11 @@ export const TRUE_OR_FALSE = [
   { id: "true", name: "Yes" },
 ];
 
+export const PRIZE_PERIODS = [
+  { id: "86400", name: "Per 24 Hours" },
+  { id: "172800", name: "Per 48 Hours" },
+];
+
 export enum AnalyticsElementType {
   META_PIXEL = "meta-pixel",
   GOOGLE_TAG = "google-tag",

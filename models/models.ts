@@ -997,6 +997,8 @@ export type Prize = {
   max_winners: number;
   win_probability: number;
   thumbnail: string;
+  period_duration_in_seconds: number;
+  max_winners_per_period: number;
 };
 
 export type ReferralLink = {

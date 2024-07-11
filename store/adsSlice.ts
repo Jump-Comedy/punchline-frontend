@@ -975,22 +975,22 @@ interface CreateMenuRequest {
   menu_name: string;
 }
 
-type CreatePrizeRequest = {
+type PrizeBase = {
   name: string;
   winner_message: string;
   max_winners: number;
   win_probability: number;
-  contest_id: string;
   thumbnail?: string;
+  max_winners_per_period?: number;
+  period_duration_in_seconds?: number;
 };
 
-export type UpdatePrizeRequest = {
-  name: string;
-  winner_message: string;
-  max_winners: number;
-  win_probability: number;
+export type CreatePrizeRequest = PrizeBase & {
+  contest_id: string;
+};
+
+export type UpdatePrizeRequest = PrizeBase & {
   id: number;
-  thumbnail?: string;
 };
 
 export type CreateContestRequest = {
