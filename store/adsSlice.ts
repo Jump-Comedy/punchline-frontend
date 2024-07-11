@@ -855,11 +855,18 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: ReviewAnalyzerResults }) =>
         response.data,
     }),
+    deleteAutomation: builder.mutation<{ status: string }, string>({
+      query: (id) => ({
+        url: `/api/automations/${id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteAutomationMutation,
   useLazyGetReviewsSummaryQuery,
   useLazyGetPublicTicketsForVariantQuery,
   useLazyGetTicketsForVariantQuery,

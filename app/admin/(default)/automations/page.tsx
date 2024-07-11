@@ -13,11 +13,23 @@ import { useSetAutomationStatusMutation } from "@store/apiSlice";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 import { formatDate } from "@utils/date";
 import { useErrorHandler } from "@hooks/error-handler";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
+import { useDeleteAutomationMutation } from "@store/adsSlice";
 
 export default function Page() {
   const [openAddModal, setOpenAddModal] = useState(false);
   const { automations, refresh } = useAutomations();
   const [setAutomationStatus] = useSetAutomationStatusMutation();
+  const [deleteAutomation] = useDeleteAutomationMutation();
+
+  const handleDeleteAutomation = useErrorHandler(
+    async (automationId: string) => {
+      await deleteAutomation(automationId).unwrap();
+      refresh();
+    },
+    { successMessage: "Automation deleted" },
+  );
+
   const updateStatusHandler = useErrorHandler(
     async (automationId: string, enabled: boolean) => {
       await setAutomationStatus({ automationId, enabled }).unwrap();
@@ -50,7 +62,7 @@ export default function Page() {
               <TableColumn heading={true}>Trigger</TableColumn>
               <TableColumn heading={true}>Action</TableColumn>
               <TableColumn heading={true}>Enabled</TableColumn>
-              <TableColumn heading={true}>Created</TableColumn>
+              <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -61,7 +73,10 @@ export default function Page() {
                     className={"link"}
                     href={`/admin/automations/${a.id}/trigger-details`}
                   >
-                    {a.name}
+                    <div>{a.name}</div>
+                    <div className={"text-xs text-gray-500"}>
+                      {formatDate(a.created_at)}
+                    </div>
                   </Link>
                 </TableColumn>
                 <TableColumn>{a.trigger?.type?.name}</TableColumn>
@@ -81,7 +96,13 @@ export default function Page() {
                     </button>
                   </div>
                 </TableColumn>
-                <TableColumn>{formatDate(a.created_at)}</TableColumn>
+                <TableColumn>
+                  <ConfirmPromptButton
+                    buttonLabel={"Delete"}
+                    onConfirm={() => handleDeleteAutomation(a.id)}
+                    classNames={"btn btn-warning btn-xs"}
+                  />
+                </TableColumn>
               </tr>
             ))}
           </tbody>
