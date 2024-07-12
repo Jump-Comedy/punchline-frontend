@@ -77,7 +77,7 @@ const Fields = ({
           <h2 className="card-title">{event.title}</h2>
           <p>{toShowtimeShort(variant.startsAt)}</p>
           <p>
-            {passes.map((p) => (
+            {passes.map((p, index) => (
               <div key={p.id}>
                 {redeemed(p, variant) ? (
                   <CheckboxInput
@@ -86,7 +86,7 @@ const Fields = ({
                     checked={true}
                     label={
                       <div className={"flex flex-col"}>
-                        <div>{p.code}</div>
+                        <div>Pass {index + 1}</div>
                         <div className={"text-xs text-gray-500"}>
                           Used in{" "}
                           {redeemedInfo(p, variant).map((info) => (
@@ -104,7 +104,7 @@ const Fields = ({
                     defaultChecked={redeemed(p, variant)}
                     name={"pass_ids"}
                     value={p.code}
-                    label={p.code}
+                    label={`Pass ${index + 1}`}
                   />
                 )}
               </div>
@@ -275,8 +275,13 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
                 <td>
                   {" "}
                   <ol className={"list-decimal list-inside"}>
-                    {passes_info.passes.map((p) => (
-                      <li key={p.id}>{p.code}</li>
+                    {passes_info.passes.map((p, index) => (
+                      <li key={p.id} className={"flex flex-col mb-2"}>
+                        <div>Pass {index + 1}</div>
+                        <div className={"text text-gray-500 text-xs"}>
+                          {p.code}
+                        </div>
+                      </li>
                     ))}
                   </ol>
                 </td>
