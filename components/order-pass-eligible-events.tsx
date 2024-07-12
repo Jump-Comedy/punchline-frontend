@@ -85,14 +85,17 @@ const Fields = ({
                     disabled={true}
                     checked={true}
                     label={
-                      <div className={"text-sm"}>
-                        {p.code} redeemed in{" "}
-                        {redeemedInfo(p, variant).map((info) => (
-                          <div key={info.display_id}>
-                            Order ID {info.display_id} on{" "}
-                            {formatDate(info.created_at)}
-                          </div>
-                        ))}
+                      <div className={"flex flex-col"}>
+                        <div>{p.code}</div>
+                        <div className={"text-xs text-gray-500"}>
+                          Used in{" "}
+                          {redeemedInfo(p, variant).map((info) => (
+                            <span key={info.display_id}>
+                              Order ID {info.display_id} on{" "}
+                              {formatDate(info.created_at)}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     }
                   />
@@ -243,7 +246,7 @@ export default function OrderPassEligibleEvents({ order }: { order: Order }) {
   );
   if (!passes_info) return <div>Loading...</div>;
   return (
-    <div className={"flex flex-col gap-y-6 max-w-2xl"}>
+    <div className={"flex flex-col gap-y-6 max-w-3xl"}>
       <div className={"mb-4"}>
         <div className="p-2 shadow-lg">
           <table className={"table table-xs md:table-md"}>
