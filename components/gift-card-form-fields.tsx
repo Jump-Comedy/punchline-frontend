@@ -28,6 +28,7 @@ export type GiftCardValues = {
   handle?: string;
   passStartsAt?: Date;
   passEndsAt?: Date;
+  inventory_quantity?: number;
   price?: number;
   reservation_option_on_checkout: boolean;
 };
@@ -84,6 +85,14 @@ export default function GiftCardFormFields({
                   }
                   checked={props.values.isPass}
                 />
+              )}
+              {props.values.isPass && (
+                <div className={"w-64"}>
+                  <TextInput
+                    label={"Quantity (Leave blank for unlimited)"}
+                    name={`inventory_quantity`}
+                  />
+                </div>
               )}
 
               {!props.values.isPass && (
