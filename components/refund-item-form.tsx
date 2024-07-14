@@ -114,17 +114,18 @@ export default function RefundItemForm({
           reason: "other",
         },
       ];
-
-      await medusa.admin.orders.createClaim(order.id, {
-        // @ts-ignore
-        claim_items: claimItems,
-        type: "refund",
-        no_notification: false,
-        refund_amount: values.refundAmount,
-        metadata: {
-          serviceFeeRefunded: values.serviceFeeRefundAmount,
-        },
-      });
+      if (!returnItem) {
+        await medusa.admin.orders.createClaim(order.id, {
+          // @ts-ignore
+          claim_items: claimItems,
+          type: "refund",
+          no_notification: false,
+          refund_amount: values.refundAmount,
+          metadata: {
+            serviceFeeRefunded: values.serviceFeeRefundAmount,
+          },
+        });
+      }
 
       if (returnItem) {
         await medusa.admin.returns.receive(returnItem.return_id, {
