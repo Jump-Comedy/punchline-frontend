@@ -1775,11 +1775,22 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Order[] }) => response.data,
     }),
+    sendPostShowTestEmail: builder.mutation<
+      { data: string },
+      { variant_id: string; email: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/variants/${payload.variant_id}/send-post-show-test-email`,
+        method: "POST",
+        body: { email: payload.email },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useSendPostShowTestEmailMutation,
   useGetOrdersByDiscountIdQuery,
   useLazyGetReferralLinkOrdersQuery,
   useCreateProductMutation,
