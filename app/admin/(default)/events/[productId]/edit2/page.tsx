@@ -20,7 +20,11 @@ import { useErrorHandler } from "@hooks/error-handler";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import "react-datepicker/dist/react-datepicker.css";
-import { formatDateStored, fromDateStoredToDate } from "@utils/date";
+import {
+  formatDate,
+  formatDateStored,
+  fromDateStoredToDate,
+} from "@utils/date";
 import ShowtimeSelector from "@components/showtime-selector";
 
 export default function Page({ params }: any) {
@@ -293,6 +297,36 @@ export default function Page({ params }: any) {
                               selected={fromDateStoredToDate(v.startsAt)}
                             />
                           </div>
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Stop Selling At</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "stop_selling_at",
+                          value: v.stopSellingAt,
+                          variant_id: v.id,
+                        }}
+                        display={
+                          v.stopSellingAt
+                            ? `Tickets go off sale at ${formatDate(v.stopSellingAt)}`
+                            : ""
+                        }
+                        onSave={handleVariantAttributeSave}
+                        emptyDisplay={"Sale ends right before showtime. "}
+                      >
+                        {(props: any) => (
+                          <ShowtimeSelector
+                            onChange={(date: Date) => {
+                              props.setFieldValue("value", date);
+                            }}
+                            selected={
+                              v.stopSellingAt ? new Date(v.stopSellingAt) : null
+                            }
+                          />
                         )}
                       </EditableField>
                     </td>
