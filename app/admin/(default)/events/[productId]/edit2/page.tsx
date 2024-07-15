@@ -150,10 +150,9 @@ export default function Page({ params }: any) {
         <div>
           <EditableField
             initialValues={{
-              name: product.venue.id,
-              is_virtual: product.is_virtual,
+              name: "place",
             }}
-            onSave={async () => undefined}
+            onSave={handleAttributeSave}
             display={product.venue.name}
           >
             {(props: any) => (
@@ -161,11 +160,9 @@ export default function Page({ params }: any) {
                 place_id={product.venue?.id}
                 place_name={product.venue?.name}
                 is_virtual={props.values.is_virtual}
-                onVirtualChange={(virtual) => {
-                  props.setFieldValue("is_virtual", virtual);
-                }}
+                onVirtualChange={(virtual) => {}}
                 onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("place_id", place_id)
+                  props.setFieldValue("value", place_id)
                 }
               />
             )}
