@@ -1,6 +1,9 @@
 "use client";
 import * as React from "react";
-import { useGetProductQuery } from "@store/apiSlice";
+import {
+  useGetProductQuery,
+  useUpdateProductAttributeMutation,
+} from "@store/apiSlice";
 import { EventTabs } from "@components/event-tabs";
 import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
@@ -8,15 +11,28 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
-import { SelectInput } from "@components/forms/select-input";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import useProductCategories from "@hooks/product-categories";
 import SelectVenue from "@components/select-venue";
 import TiptapEditor from "@components/tiptap-editor";
+import { useErrorHandler } from "@hooks/error-handler";
+import EditableToggleField from "@components/forms/editable-toggle-field";
 
 export default function Page({ params }: any) {
-  const { data: product } = useGetProductQuery(params.productId);
+  const { data: product, refetch } = useGetProductQuery(params.productId);
   const { productCategories } = useProductCategories();
+  const [updateProductAttribute] = useUpdateProductAttributeMutation();
+
+  const handleAttributeSave = useErrorHandler(
+    async (values: { name: string; value: string }) => {
+      await updateProductAttribute({
+        product_id: params.productId,
+        ...values,
+      }).unwrap();
+      refetch();
+    },
+    { successMessage: "Saved successfully" },
+  );
   if (!product || !productCategories) return <>Loading...</>;
   return (
     <>
@@ -30,19 +46,19 @@ export default function Page({ params }: any) {
       <div className={"max-w-sm flex flex-col gap-y-4"}>
         <div>
           <EditableField
-            initialValues={{ name: product.title }}
-            onSave={async () => undefined}
+            initialValues={{ name: "title", value: product.title }}
+            onSave={handleAttributeSave}
             display={product.title}
           >
             {(props: any) => (
-              <TextInput label="Event Title" name="name" type="text" />
+              <TextInput label="Event Title" name="value" type="text" />
             )}
           </EditableField>
         </div>
         <div>
           <EditableField
-            initialValues={{ name: product.title }}
-            onSave={async () => undefined}
+            initialValues={{ name: "description", value: product.description }}
+            onSave={handleAttributeSave}
             display={
               <div
                 dangerouslySetInnerHTML={{
@@ -54,7 +70,7 @@ export default function Page({ params }: any) {
             {(props: any) => (
               <TiptapEditor
                 onUpdate={(html: string) => {
-                  props.setFieldValue("name", html);
+                  props.setFieldValue("value", html);
                 }}
                 content={product.description as string}
               />
@@ -63,8 +79,8 @@ export default function Page({ params }: any) {
         </div>
         <div>
           <EditableField
-            initialValues={{ name: product.handle }}
-            onSave={async () => undefined}
+            initialValues={{ name: "handle", value: product.handle }}
+            onSave={handleAttributeSave}
             display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
           >
             {(props: any) => (
@@ -73,7 +89,7 @@ export default function Page({ params }: any) {
                   https://jumpcomedy.com/e/
                 </div>
                 <div className={"w-full  join-item"}>
-                  <TextInput additionalClassNames={"text-sm"} name={"name"} />
+                  <TextInput additionalClassNames={"text-sm"} name={"value"} />
                 </div>
               </div>
             )}
@@ -81,19 +97,16 @@ export default function Page({ params }: any) {
         </div>
 
         <div>
-          <EditableField
-            initialValues={{ name: product.status }}
-            onSave={async () => undefined}
-            display={product.status}
-          >
-            {(props: any) => (
-              <SelectInput
-                label={"Status"}
-                name={"name"}
-                options={["published", "draft"]}
-              />
-            )}
-          </EditableField>
+          <EditableToggleField
+            defaultChecked={product.status === "published"}
+            offValue={"draft"}
+            onValue={"published"}
+            onText={"Event is published"}
+            offText={"Event is in draft"}
+            onSave={async (value: string) => {
+              await handleAttributeSave({ name: "status", value });
+            }}
+          />
         </div>
         <div>
           {productCategories.length > 1 && (

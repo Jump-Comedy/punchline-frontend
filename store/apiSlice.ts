@@ -1785,11 +1785,22 @@ export const apiSlice = createApi({
         body: { email: payload.email },
       }),
     }),
+    updateProductAttribute: builder.mutation<
+      { data: string },
+      { product_id: string; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/products/${payload.product_id}/attributes`,
+        method: "POST",
+        body: { name: payload.name, value: payload.value },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateProductAttributeMutation,
   useSendPostShowTestEmailMutation,
   useGetOrdersByDiscountIdQuery,
   useLazyGetReferralLinkOrdersQuery,
