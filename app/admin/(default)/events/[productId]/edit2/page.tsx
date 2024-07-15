@@ -169,25 +169,16 @@ export default function Page({ params }: any) {
           </EditableField>
         </div>
         <div>
-          <EditableField
-            initialValues={{ name: product.isTaxable }}
-            onSave={async () => undefined}
-            display={
-              <div>
-                {product.isTaxable
-                  ? "Event is taxable"
-                  : "Event is not taxable"}
-              </div>
-            }
-          >
-            {(props: any) => (
-              <CheckboxInput
-                defaultChecked={product.isTaxable}
-                label={"Is Taxable?"}
-                name={`name`}
-              />
-            )}
-          </EditableField>
+          <EditableToggleField
+            defaultChecked={product.isTaxable}
+            offValue={false}
+            onValue={true}
+            onText={"Tax is charged"}
+            offText={"Tax is not charged"}
+            onSave={async (value: string) => {
+              await handleAttributeSave({ name: "is_taxable", value });
+            }}
+          />
         </div>
         <div>
           <EditableField
