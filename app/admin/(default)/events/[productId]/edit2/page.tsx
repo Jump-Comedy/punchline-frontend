@@ -350,6 +350,35 @@ export default function Page({ params }: any) {
                       </EditableField>
                     </td>
                   </tr>
+                  <tr>
+                    <th>Inventory</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "inventory_quantity",
+                          value: v.inventory_quantity + v.ticketsSoldCount,
+                          variant_id: v.id,
+                        }}
+                        onSave={handleVariantAttributeSave}
+                        valueType={"integer"}
+                        display={
+                          <div>
+                            Sold {v.ticketsSoldCount} of{" "}
+                            {v.inventory_quantity + v.ticketsSoldCount}
+                          </div>
+                        }
+                      >
+                        {(props: any) => (
+                          <div className={"w-32"}>
+                            <TextInput
+                              name={"value"}
+                              label={"Total Inventory"}
+                            />
+                          </div>
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
                 </React.Fragment>
               ))}
             </tbody>
