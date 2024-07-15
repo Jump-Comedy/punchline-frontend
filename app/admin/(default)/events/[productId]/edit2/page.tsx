@@ -3,6 +3,7 @@ import * as React from "react";
 import {
   useGetProductQuery,
   useUpdateProductAttributeMutation,
+  useUpdateVariantAttributeMutation,
 } from "@store/apiSlice";
 import { EventTabs } from "@components/event-tabs";
 import { PageNameNew } from "@components/page-name-new";
@@ -17,16 +18,31 @@ import SelectVenue from "@components/select-venue";
 import TiptapEditor from "@components/tiptap-editor";
 import { useErrorHandler } from "@hooks/error-handler";
 import EditableToggleField from "@components/forms/editable-toggle-field";
+import { getVariantShowtimeOnly } from "@components/variant-info";
+import "react-datepicker/dist/react-datepicker.css";
+import { formatDateStored, fromDateStoredToDate } from "@utils/date";
+import ShowtimeSelector from "@components/showtime-selector";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
+  const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
       await updateProductAttribute({
         product_id: params.productId,
+        ...values,
+      }).unwrap();
+      refetch();
+    },
+    { successMessage: "Saved successfully" },
+  );
+
+  const handleVariantAttributeSave = useErrorHandler(
+    async (values: { variant_id: string; name: string; value: string }) => {
+      await updateVariantAttribute({
         ...values,
       }).unwrap();
       refetch();
@@ -43,6 +59,9 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
+      <h2 className={"text-xl font-bold bg-gray-200 p-2 rounded mb-2"}>
+        Basic Event Info
+      </h2>
       <div className={"overflow-x-auto"}>
         <table className={"table"}>
           <tbody>
@@ -132,7 +151,7 @@ export default function Page({ params }: any) {
             </tr>
             {productCategories.length > 1 && (
               <tr>
-                <th></th>
+                <th>Categories</th>
                 <td>
                   <EditableField
                     initialValues={{
@@ -242,6 +261,66 @@ export default function Page({ params }: any) {
             </tr>
           </tbody>
         </table>
+        <h2 className={"text-xl font-bold bg-gray-200 p-2 rounded mb-2"}>
+          Show Info
+        </h2>
+        <div>
+          <table className={"table"}>
+            <tbody>
+              {product.variants.map((v) => (
+                <React.Fragment key={v.id}>
+                  <tr>
+                    <th>Showtime</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "showtime",
+                          value: v.startsAt,
+                          variant_id: v.id,
+                        }}
+                        onSave={handleVariantAttributeSave}
+                        display={getVariantShowtimeOnly(v)}
+                      >
+                        {(props: any) => (
+                          <div>
+                            <ShowtimeSelector
+                              onChange={(date: Date) => {
+                                props.setFieldValue(
+                                  "value",
+                                  formatDateStored(date.toString()),
+                                );
+                              }}
+                              selected={fromDateStoredToDate(v.startsAt)}
+                            />
+                          </div>
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Subtitle</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "title",
+                          value: v.title,
+                          variant_id: v.id,
+                        }}
+                        onSave={handleVariantAttributeSave}
+                        display={v.title}
+                        emptyDisplay={"No subtitle exists"}
+                      >
+                        {(props: any) => (
+                          <TextInput name={"value"} label={"Subtitle"} />
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+                </React.Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   );

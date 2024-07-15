@@ -1795,11 +1795,22 @@ export const apiSlice = createApi({
         body: { name: payload.name, value: payload.value },
       }),
     }),
+    updateVariantAttribute: builder.mutation<
+      { data: string },
+      { variant_id: string; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/variants/${payload.variant_id}/attributes`,
+        method: "POST",
+        body: { name: payload.name, value: payload.value },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateVariantAttributeMutation,
   useUpdateProductAttributeMutation,
   useSendPostShowTestEmailMutation,
   useGetOrdersByDiscountIdQuery,
