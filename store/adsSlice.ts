@@ -756,6 +756,12 @@ export const adsSlice = createApi({
         transformResponse: (response: { data: Contest }) => response.data,
       }),
     }),
+    deleteContest: builder.mutation<{ data: string }, number>({
+      query: (contest_id) => ({
+        url: `/api/contests/${contest_id}`,
+        method: "DELETE",
+      }),
+    }),
     createContestEntry: builder.mutation<
       ContestEntry,
       CreateContestEntryRequest
@@ -866,6 +872,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteContestMutation,
   useDeleteAutomationMutation,
   useLazyGetReviewsSummaryQuery,
   useLazyGetPublicTicketsForVariantQuery,
