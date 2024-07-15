@@ -12,6 +12,7 @@ import { SelectInput } from "@components/forms/select-input";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import useProductCategories from "@hooks/product-categories";
 import SelectVenue from "@components/select-venue";
+import TiptapEditor from "@components/tiptap-editor";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
@@ -40,6 +41,47 @@ export default function Page({ params }: any) {
         </div>
         <div>
           <EditableField
+            initialValues={{ name: product.title }}
+            onSave={async () => undefined}
+            display={
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: product.description as string,
+                }}
+              ></div>
+            }
+          >
+            {(props: any) => (
+              <TiptapEditor
+                onUpdate={(html: string) => {
+                  props.setFieldValue("name", html);
+                }}
+                content={product.description as string}
+              />
+            )}
+          </EditableField>
+        </div>
+        <div>
+          <EditableField
+            initialValues={{ name: product.handle }}
+            onSave={async () => undefined}
+            display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
+          >
+            {(props: any) => (
+              <div className={"flex join items-center"}>
+                <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
+                  https://jumpcomedy.com/e/
+                </div>
+                <div className={"w-full  join-item"}>
+                  <TextInput additionalClassNames={"text-sm"} name={"name"} />
+                </div>
+              </div>
+            )}
+          </EditableField>
+        </div>
+
+        <div>
+          <EditableField
             initialValues={{ name: product.status }}
             onSave={async () => undefined}
             display={product.status}
@@ -61,7 +103,9 @@ export default function Page({ params }: any) {
               display={
                 <div>
                   {product.categories.map((pc) => (
-                    <div key={pc.id}>{pc.name}</div>
+                    <div key={pc.id} className={"badge badge-sm"}>
+                      {pc.name}
+                    </div>
                   ))}
                 </div>
               }
