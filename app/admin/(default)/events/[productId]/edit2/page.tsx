@@ -111,12 +111,18 @@ export default function Page({ params }: any) {
         <div>
           {productCategories.length > 1 && (
             <EditableField
-              initialValues={{ name: product.categories.map((pc) => pc.id) }}
-              onSave={async () => undefined}
+              initialValues={{
+                name: "product_categories",
+                value: product.categories.map((pc) => pc.id),
+              }}
+              onSave={handleAttributeSave}
               display={
-                <div>
+                <div className={"flex gap-x-2"}>
                   {product.categories.map((pc) => (
-                    <div key={pc.id} className={"badge badge-sm"}>
+                    <div
+                      key={pc.id}
+                      className={"p-1 text-xs text-black bg-gray-300 rounded"}
+                    >
                       {pc.name}
                     </div>
                   ))}
@@ -132,7 +138,7 @@ export default function Page({ params }: any) {
                         .map((pc) => pc.id)
                         .includes(pc.id)}
                       label={pc.name}
-                      name={`name`}
+                      name={"value"}
                       value={pc.id}
                     />
                   ))}
