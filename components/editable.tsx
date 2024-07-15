@@ -80,7 +80,7 @@ export default function Editable({
       {editing &&
         (isMobile ? (
           <div className={"modal modal-open"}>
-            <div className={"modal-box w-full h-full"}>{editContent}</div>
+            <div className={"modal-box w-full h-fit"}>{editContent}</div>
           </div>
         ) : (
           <div>{editContent}</div>
