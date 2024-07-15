@@ -11,6 +11,7 @@ type EditableProps = {
   onSave?: () => void;
   saveOnBlur?: boolean;
 };
+import { isMobile } from "react-device-detect";
 export default function Editable({
   saveOnBlur,
   isButton,
@@ -22,6 +23,32 @@ export default function Editable({
   onSave,
   clickToEdit,
 }: EditableProps) {
+  const editContent = (
+    <div
+      className={"flex flex-col gap-2"}
+      onBlur={saveOnBlur ? onSave : undefined}
+    >
+      <div>{children}</div>
+      {!saveOnBlur && (
+        <div className={"flex gap-2 flex-row-reverse"}>
+          <button
+            onClick={isButton && onSave ? onSave : undefined}
+            type={isButton ? "button" : "submit"}
+            className={"link text-sm"}
+          >
+            Save
+          </button>
+          <button
+            type={"button"}
+            onClick={() => setEditing(false)}
+            className={"link text-sm"}
+          >
+            Cancel
+          </button>
+        </div>
+      )}
+    </div>
+  );
   return (
     <div className={"flex flex-col gap-x-2"}>
       {!editing && (
@@ -50,32 +77,14 @@ export default function Editable({
           )}
         </div>
       )}
-      {editing && (
-        <div
-          className={"flex flex-col gap-2"}
-          onBlur={saveOnBlur ? onSave : undefined}
-        >
-          <div>{children}</div>
-          {!saveOnBlur && (
-            <div className={"flex gap-2 flex-row-reverse"}>
-              <button
-                onClick={isButton && onSave ? onSave : undefined}
-                type={isButton ? "button" : "submit"}
-                className={"link text-sm"}
-              >
-                Save
-              </button>
-              <button
-                type={"button"}
-                onClick={() => setEditing(false)}
-                className={"link text-sm"}
-              >
-                Cancel
-              </button>
-            </div>
-          )}
-        </div>
-      )}
+      {editing &&
+        (isMobile ? (
+          <div className={"modal modal-open"}>
+            <div className={"modal-box w-full h-full"}>{editContent}</div>
+          </div>
+        ) : (
+          <div>{editContent}</div>
+        ))}
     </div>
   );
 }
