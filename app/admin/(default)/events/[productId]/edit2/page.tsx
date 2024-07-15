@@ -43,165 +43,205 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <div className={"max-w-sm flex flex-col gap-y-4"}>
-        <div>
-          <EditableField
-            initialValues={{ name: "title", value: product.title }}
-            onSave={handleAttributeSave}
-            display={product.title}
-          >
-            {(props: any) => (
-              <TextInput label="Event Title" name="value" type="text" />
-            )}
-          </EditableField>
-        </div>
-        <div>
-          <EditableField
-            initialValues={{ name: "description", value: product.description }}
-            onSave={handleAttributeSave}
-            display={
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: product.description as string,
-                }}
-              ></div>
-            }
-          >
-            {(props: any) => (
-              <TiptapEditor
-                onUpdate={(html: string) => {
-                  props.setFieldValue("value", html);
-                }}
-                content={product.description as string}
-              />
-            )}
-          </EditableField>
-        </div>
-        <div>
-          <EditableField
-            initialValues={{ name: "handle", value: product.handle }}
-            onSave={handleAttributeSave}
-            display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
-          >
-            {(props: any) => (
-              <div className={"flex join items-center"}>
-                <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
-                  https://jumpcomedy.com/e/
-                </div>
-                <div className={"w-full  join-item"}>
-                  <TextInput additionalClassNames={"text-sm"} name={"value"} />
-                </div>
-              </div>
-            )}
-          </EditableField>
-        </div>
-
-        <div>
-          <EditableToggleField
-            defaultChecked={product.status === "published"}
-            offValue={"draft"}
-            onValue={"published"}
-            onText={"Event is published"}
-            offText={"Event is in draft"}
-            onSave={async (value: string) => {
-              await handleAttributeSave({ name: "status", value });
-            }}
-          />
-        </div>
-        <div>
-          {productCategories.length > 1 && (
-            <EditableField
-              initialValues={{
-                name: "product_categories",
-                value: product.categories.map((pc) => pc.id),
-              }}
-              onSave={handleAttributeSave}
-              display={
-                <div className={"flex gap-x-2"}>
-                  {product.categories.map((pc) => (
+      <div className={"overflow-x-auto"}>
+        <table className={"table"}>
+          <tbody>
+            <tr>
+              <th>Title</th>
+              <td>
+                {" "}
+                <EditableField
+                  initialValues={{ name: "title", value: product.title }}
+                  onSave={handleAttributeSave}
+                  display={product.title}
+                >
+                  {(props: any) => (
+                    <TextInput label="Event Title" name="value" type="text" />
+                  )}
+                </EditableField>
+              </td>
+            </tr>
+            <tr>
+              <th>Description</th>
+              <td>
+                <EditableField
+                  initialValues={{
+                    name: "description",
+                    value: product.description,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={
                     <div
-                      key={pc.id}
-                      className={"p-1 text-xs text-black bg-gray-300 rounded"}
-                    >
-                      {pc.name}
-                    </div>
-                  ))}
-                </div>
-              }
-            >
-              {(props: any) => (
-                <div>
-                  {productCategories.map((pc, idx) => (
-                    <CheckboxInput
-                      key={pc.id}
-                      defaultChecked={product.categories
-                        .map((pc) => pc.id)
-                        .includes(pc.id)}
-                      label={pc.name}
-                      name={"value"}
-                      value={pc.id}
+                      dangerouslySetInnerHTML={{
+                        __html: product.description as string,
+                      }}
+                    ></div>
+                  }
+                >
+                  {(props: any) => (
+                    <TiptapEditor
+                      onUpdate={(html: string) => {
+                        props.setFieldValue("value", html);
+                      }}
+                      content={product.description as string}
                     />
-                  ))}
-                </div>
-              )}
-            </EditableField>
-          )}
-        </div>
-        <div>
-          <EditableField
-            initialValues={{
-              name: "place",
-            }}
-            onSave={handleAttributeSave}
-            display={product.venue.name}
-          >
-            {(props: any) => (
-              <SelectVenue
-                place_id={product.venue?.id}
-                place_name={product.venue?.name}
-                is_virtual={props.values.is_virtual}
-                onVirtualChange={(virtual) => {}}
-                onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("value", place_id)
-                }
-              />
+                  )}
+                </EditableField>
+              </td>
+            </tr>
+            <tr>
+              <th>Event URL</th>
+              <td>
+                <EditableField
+                  initialValues={{ name: "handle", value: product.handle }}
+                  onSave={handleAttributeSave}
+                  display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
+                >
+                  {(props: any) => (
+                    <div className={"flex join items-center"}>
+                      <div
+                        className={"join-item bg-gray-200 p-3 text-sm rounded"}
+                      >
+                        https://jumpcomedy.com/e/
+                      </div>
+                      <div className={"w-full  join-item"}>
+                        <TextInput
+                          additionalClassNames={"text-sm"}
+                          name={"value"}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </EditableField>
+              </td>
+            </tr>
+            <tr>
+              <th>Status</th>
+              <td>
+                <EditableToggleField
+                  defaultChecked={product.status === "published"}
+                  offValue={"draft"}
+                  onValue={"published"}
+                  onText={"Event is published"}
+                  offText={"Event is in draft"}
+                  onSave={async (value: string) => {
+                    await handleAttributeSave({ name: "status", value });
+                  }}
+                />
+              </td>
+            </tr>
+            {productCategories.length > 1 && (
+              <tr>
+                <th></th>
+                <td>
+                  <EditableField
+                    initialValues={{
+                      name: "product_categories",
+                      value: product.categories.map((pc) => pc.id),
+                    }}
+                    onSave={handleAttributeSave}
+                    display={
+                      <div className={"flex gap-x-2"}>
+                        {product.categories.map((pc) => (
+                          <div
+                            key={pc.id}
+                            className={
+                              "p-1 text-xs text-black bg-gray-300 rounded"
+                            }
+                          >
+                            {pc.name}
+                          </div>
+                        ))}
+                      </div>
+                    }
+                  >
+                    {(props: any) => (
+                      <div>
+                        {productCategories.map((pc, idx) => (
+                          <CheckboxInput
+                            key={pc.id}
+                            defaultChecked={product.categories
+                              .map((pc) => pc.id)
+                              .includes(pc.id)}
+                            label={pc.name}
+                            name={"value"}
+                            value={pc.id}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </EditableField>
+                </td>
+              </tr>
             )}
-          </EditableField>
-        </div>
-        <div>
-          <EditableToggleField
-            defaultChecked={product.isTaxable}
-            offValue={false}
-            onValue={true}
-            onText={"Tax is charged"}
-            offText={"Tax is not charged"}
-            onSave={async (value: string) => {
-              await handleAttributeSave({ name: "is_taxable", value });
-            }}
-          />
-        </div>
-        <div>
-          <EditableField
-            initialValues={{
-              name: "add_to_cart_message",
-              value: product.add_to_cart_message,
-            }}
-            onSave={handleAttributeSave}
-            display={product.add_to_cart_message}
-            emptyDisplay={"Add 'Add to Cart' Message"}
-          >
-            {(props: any) => (
-              <TextInput
-                textarea={true}
-                name="value"
-                label={"Add to Cart Message"}
-                placeholder={
-                  "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
-                }
-              />
-            )}
-          </EditableField>
-        </div>
+            <tr>
+              <th>Venue</th>
+              <td>
+                <EditableField
+                  initialValues={{
+                    name: "place",
+                  }}
+                  onSave={handleAttributeSave}
+                  display={product.venue.name}
+                >
+                  {(props: any) => (
+                    <SelectVenue
+                      place_id={product.venue?.id}
+                      place_name={product.venue?.name}
+                      is_virtual={props.values.is_virtual}
+                      onVirtualChange={(virtual) => {}}
+                      onPlaceIdChange={(place_id) =>
+                        props.setFieldValue("value", place_id)
+                      }
+                    />
+                  )}
+                </EditableField>
+              </td>
+            </tr>
+            <tr>
+              <th>Tax</th>
+              <td>
+                {" "}
+                <EditableToggleField
+                  defaultChecked={product.isTaxable}
+                  offValue={false}
+                  onValue={true}
+                  onText={"Tax is charged"}
+                  offText={"Tax is not charged"}
+                  onSave={async (value: string) => {
+                    await handleAttributeSave({ name: "is_taxable", value });
+                  }}
+                />
+              </td>
+            </tr>
+            <tr>
+              <th>Add to Cart Message</th>
+              <td>
+                {" "}
+                <EditableField
+                  initialValues={{
+                    name: "add_to_cart_message",
+                    value: product.add_to_cart_message,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={product.add_to_cart_message}
+                  emptyDisplay={"Add 'Add to Cart' Message"}
+                >
+                  {(props: any) => (
+                    <TextInput
+                      textarea={true}
+                      name="value"
+                      label={"Add to Cart Message"}
+                      placeholder={
+                        "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
+                      }
+                    />
+                  )}
+                </EditableField>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </>
   );
