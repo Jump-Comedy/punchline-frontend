@@ -182,15 +182,18 @@ export default function Page({ params }: any) {
         </div>
         <div>
           <EditableField
-            initialValues={{ name: product.add_to_cart_message }}
-            onSave={async () => undefined}
+            initialValues={{
+              name: "add_to_cart_message",
+              value: product.add_to_cart_message,
+            }}
+            onSave={handleAttributeSave}
             display={product.add_to_cart_message}
             emptyDisplay={"Add 'Add to Cart' Message"}
           >
             {(props: any) => (
               <TextInput
                 textarea={true}
-                name="name"
+                name="value"
                 label={"Add to Cart Message"}
                 placeholder={
                   "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
