@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { useState } from "react";
 import {
   useGetProductQuery,
   useUpdateProductAttributeMutation,
@@ -28,14 +29,18 @@ import {
 import ShowtimeSelector from "@components/showtime-selector";
 import useSeatingCharts from "@hooks/seating-charts";
 import { SelectInput } from "@components/forms/select-input";
-import { useState } from "react";
 import VariantSeatingManager from "@components/variant-seating-manager";
+import { FaInfo } from "react-icons/fa";
+import { ProductVariant } from "@models/models";
+import ShowVariantInfo from "@components/show-variant-info";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
+  const [showVariantInfo, setShowVariantInfo] = useState<ProductVariant>();
+
   const seatingCharts = useSeatingCharts();
   const [
     variantIdForSeatingChartManagement,
@@ -283,6 +288,19 @@ export default function Page({ params }: any) {
               {product.variants.map((v) => (
                 <React.Fragment key={v.id}>
                   <tr>
+                    <td colSpan={2} className={"border-2"}>
+                      <div className={"flex justify-between"}>
+                        {getVariantShowtimeOnly(v)}
+                        <button
+                          type={"button"}
+                          onClick={() => setShowVariantInfo(v)}
+                        >
+                          <FaInfo className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
                     <th>Showtime</th>
                     <td>
                       <EditableField
@@ -477,6 +495,12 @@ export default function Page({ params }: any) {
             <VariantSeatingManager
               onClose={() => setVariantIdForSeatingChartManagement("")}
               variantId={variantIdForSeatingChartManagement}
+            />
+          )}
+          {showVariantInfo && (
+            <ShowVariantInfo
+              variant={showVariantInfo}
+              onClose={() => setShowVariantInfo(undefined)}
             />
           )}
         </div>
