@@ -35,6 +35,7 @@ import { FaInfo, FaTrash } from "react-icons/fa";
 import { ProductVariant } from "@models/models";
 import ShowVariantInfo from "@components/show-variant-info";
 import AddVariant from "@components/add-variant";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -306,16 +307,20 @@ export default function Page({ params }: any) {
         </div>
         <div>
           <table className={"table"}>
-            <tbody>
-              {product.variants.map((v) => (
-                <React.Fragment key={v.id}>
+            {product.variants.map((v) => (
+              <React.Fragment key={v.id}>
+                <tbody className={"border-2 border-solid border-jump"}>
                   <tr>
-                    <td colSpan={2} className={"border-2"}>
+                    <td colSpan={2} className={"text-white bg-jump"}>
                       <div className={"flex justify-between"}>
-                        <a href={"#"} id={`show-${v.id}`}>
+                        <a
+                          href={"#"}
+                          id={`show-${v.id}`}
+                          className={"font-bold"}
+                        >
                           {getVariantShowtimeOnly(v)}
                         </a>
-                        <div>
+                        <div className={"flex gap-x-4"}>
                           <button
                             type={"button"}
                             onClick={() => setShowVariantInfo(v)}
@@ -323,12 +328,16 @@ export default function Page({ params }: any) {
                             <FaInfo className="h-5 w-5" aria-hidden="true" />
                           </button>
                           {product.variants.length > 1 && (
-                            <button
-                              type={"button"}
-                              onClick={() => handleDeleteVariant(v.id)}
-                            >
-                              <FaTrash className="h-5 w-5" aria-hidden="true" />
-                            </button>
+                            <ConfirmPromptButton
+                              classNames={""}
+                              buttonLabel={
+                                <FaTrash
+                                  className="h-5 w-5"
+                                  aria-hidden="true"
+                                />
+                              }
+                              onConfirm={() => handleDeleteVariant(v.id)}
+                            ></ConfirmPromptButton>
                           )}
                         </div>
                       </div>
@@ -525,9 +534,12 @@ export default function Page({ params }: any) {
                     <th>Headliner</th>
                     <td></td>
                   </tr>
-                </React.Fragment>
-              ))}
-            </tbody>
+                </tbody>
+                <tbody>
+                  <td colSpan={2} className={"h-4"}></td>
+                </tbody>
+              </React.Fragment>
+            ))}
           </table>
           {variantIdForSeatingChartManagement && (
             <VariantSeatingManager
