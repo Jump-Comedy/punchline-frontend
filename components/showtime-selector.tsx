@@ -5,7 +5,7 @@ import "react-datepicker/dist/react-datepicker.css";
 
 type ShowtimeSelectorProps = {
   onChange: (date: Date) => void;
-  selected: Date | null;
+  selected?: Date | null;
 };
 export default function ShowtimeSelector({
   selected,

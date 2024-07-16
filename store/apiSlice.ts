@@ -1805,11 +1805,16 @@ export const apiSlice = createApi({
         body: { name: payload.name, value: payload.value },
       }),
     }),
-    addVariant: builder.mutation<{ data: string }, string>({
-      query: (product_id) => ({
-        url: `/admin/products/${product_id}/variants`,
+    addVariant: builder.mutation<
+      ProductVariant,
+      { product_id: string; starts_at: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/products/${payload.product_id}/variants`,
         method: "POST",
+        body: { starts_at: payload.starts_at },
       }),
+      transformResponse: (response: { data: ProductVariant }) => response.data,
     }),
     deleteVariant: builder.mutation<{ data: string }, string>({
       query: (variant_id) => ({

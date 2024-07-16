@@ -2,7 +2,6 @@
 import * as React from "react";
 import { useState } from "react";
 import {
-  useAddVariantMutation,
   useDeleteVariantMutation,
   useGetProductQuery,
   useUpdateProductAttributeMutation,
@@ -35,29 +34,22 @@ import VariantSeatingManager from "@components/variant-seating-manager";
 import { FaInfo, FaTrash } from "react-icons/fa";
 import { ProductVariant } from "@models/models";
 import ShowVariantInfo from "@components/show-variant-info";
+import AddVariant from "@components/add-variant";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
-  const [addVariant] = useAddVariantMutation();
   const [deleteVariant] = useDeleteVariantMutation();
   const [showVariantInfo, setShowVariantInfo] = useState<ProductVariant>();
+  const [showAddVariantForm, setShowAddVariantForm] = useState(false);
 
   const seatingCharts = useSeatingCharts();
   const [
     variantIdForSeatingChartManagement,
     setVariantIdForSeatingChartManagement,
   ] = useState<string>();
-
-  const handleAddVariant = useErrorHandler(
-    async () => {
-      await addVariant(params.productId).unwrap();
-      refetch();
-    },
-    { successMessage: "Show created successfully" },
-  );
 
   const handleDeleteVariant = useErrorHandler(
     async (variant_id: string) => {
@@ -307,7 +299,7 @@ export default function Page({ params }: any) {
           <h2 className={"text-xl font-bold"}>Show Info</h2>
           <button
             className={"btn btn-sm btn-accent"}
-            onClick={() => handleAddVariant()}
+            onClick={() => setShowAddVariantForm(true)}
           >
             Create Show
           </button>
@@ -320,7 +312,9 @@ export default function Page({ params }: any) {
                   <tr>
                     <td colSpan={2} className={"border-2"}>
                       <div className={"flex justify-between"}>
-                        {getVariantShowtimeOnly(v)}
+                        <a href={"#"} id={`show-${v.id}`}>
+                          {getVariantShowtimeOnly(v)}
+                        </a>
                         <div>
                           <button
                             type={"button"}
@@ -328,12 +322,14 @@ export default function Page({ params }: any) {
                           >
                             <FaInfo className="h-5 w-5" aria-hidden="true" />
                           </button>
-                          <button
-                            type={"button"}
-                            onClick={() => handleDeleteVariant(v.id)}
-                          >
-                            <FaTrash className="h-5 w-5" aria-hidden="true" />
-                          </button>
+                          {product.variants.length > 1 && (
+                            <button
+                              type={"button"}
+                              onClick={() => handleDeleteVariant(v.id)}
+                            >
+                              <FaTrash className="h-5 w-5" aria-hidden="true" />
+                            </button>
+                          )}
                         </div>
                       </div>
                     </td>
@@ -525,6 +521,10 @@ export default function Page({ params }: any) {
                       </td>
                     </tr>
                   )}
+                  <tr>
+                    <th>Headliner</th>
+                    <td></td>
+                  </tr>
                 </React.Fragment>
               ))}
             </tbody>
@@ -539,6 +539,17 @@ export default function Page({ params }: any) {
             <ShowVariantInfo
               variant={showVariantInfo}
               onClose={() => setShowVariantInfo(undefined)}
+            />
+          )}
+          {showAddVariantForm && (
+            <AddVariant
+              onSuccess={(variant) => {
+                refetch();
+                setShowAddVariantForm(false);
+                window.location.href = `#show-${variant.id}`;
+              }}
+              onClose={() => setShowAddVariantForm(false)}
+              productId={product.id}
             />
           )}
         </div>
