@@ -26,12 +26,21 @@ import {
   fromDateStoredToDate,
 } from "@utils/date";
 import ShowtimeSelector from "@components/showtime-selector";
+import useSeatingCharts from "@hooks/seating-charts";
+import { SelectInput } from "@components/forms/select-input";
+import { useState } from "react";
+import VariantSeatingManager from "@components/variant-seating-manager";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
+  const seatingCharts = useSeatingCharts();
+  const [
+    variantIdForSeatingChartManagement,
+    setVariantIdForSeatingChartManagement,
+  ] = useState<string>();
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
@@ -379,10 +388,97 @@ export default function Page({ params }: any) {
                       </EditableField>
                     </td>
                   </tr>
+                  <tr>
+                    <th>Low Stock Alert</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "low_inventory_warning_threshold",
+                          value: v.lowInventoryWarningThreshold,
+                          variant_id: v.id,
+                        }}
+                        onSave={handleVariantAttributeSave}
+                        valueType={"integer"}
+                        display={
+                          <div>
+                            Appears when {v.lowInventoryWarningThreshold}{" "}
+                            tickets left.
+                          </div>
+                        }
+                      >
+                        {(props: any) => (
+                          <div className={"w-44"}>
+                            <TextInput
+                              name={"value"}
+                              label={"Low Inventory Warning At"}
+                            />
+                          </div>
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+
+                  {seatingCharts && seatingCharts.length !== 0 && (
+                    <tr>
+                      <th>Seating Chart</th>
+                      <td>
+                        <EditableField
+                          initialValues={{
+                            name: "seating_chart_id",
+                            value: v.seatingChart
+                              ? v.seatingChart.id
+                              : undefined,
+                            variant_id: v.id,
+                          }}
+                          onSave={handleVariantAttributeSave}
+                          display={
+                            <div className={"flex gap-x-2"}>
+                              <div>
+                                {v.seatingChart ? (
+                                  <button
+                                    type={"button"}
+                                    className={"link"}
+                                    onClick={() =>
+                                      setVariantIdForSeatingChartManagement(
+                                        v.id,
+                                      )
+                                    }
+                                  >
+                                    {v.seatingChart.name}
+                                  </button>
+                                ) : (
+                                  "No Seating Chart"
+                                )}
+                              </div>
+                            </div>
+                          }
+                        >
+                          {(props: any) => (
+                            <div className={"w-44"}>
+                              <SelectInput
+                                defaultDisplay={"Select Seating Chart"}
+                                name={`value`}
+                                label={"Seating Chart"}
+                                options={seatingCharts}
+                                optionValueField={"id"}
+                                optionDisplayField={"name"}
+                              />
+                            </div>
+                          )}
+                        </EditableField>
+                      </td>
+                    </tr>
+                  )}
                 </React.Fragment>
               ))}
             </tbody>
           </table>
+          {variantIdForSeatingChartManagement && (
+            <VariantSeatingManager
+              onClose={() => setVariantIdForSeatingChartManagement("")}
+              variantId={variantIdForSeatingChartManagement}
+            />
+          )}
         </div>
       </div>
     </>
