@@ -2,6 +2,8 @@
 import * as React from "react";
 import { useState } from "react";
 import {
+  useAddVariantMutation,
+  useDeleteVariantMutation,
   useGetProductQuery,
   useUpdateProductAttributeMutation,
   useUpdateVariantAttributeMutation,
@@ -30,7 +32,7 @@ import ShowtimeSelector from "@components/showtime-selector";
 import useSeatingCharts from "@hooks/seating-charts";
 import { SelectInput } from "@components/forms/select-input";
 import VariantSeatingManager from "@components/variant-seating-manager";
-import { FaInfo } from "react-icons/fa";
+import { FaInfo, FaTrash } from "react-icons/fa";
 import { ProductVariant } from "@models/models";
 import ShowVariantInfo from "@components/show-variant-info";
 
@@ -39,6 +41,8 @@ export default function Page({ params }: any) {
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
+  const [addVariant] = useAddVariantMutation();
+  const [deleteVariant] = useDeleteVariantMutation();
   const [showVariantInfo, setShowVariantInfo] = useState<ProductVariant>();
 
   const seatingCharts = useSeatingCharts();
@@ -46,6 +50,22 @@ export default function Page({ params }: any) {
     variantIdForSeatingChartManagement,
     setVariantIdForSeatingChartManagement,
   ] = useState<string>();
+
+  const handleAddVariant = useErrorHandler(
+    async () => {
+      await addVariant(params.productId).unwrap();
+      refetch();
+    },
+    { successMessage: "Show created successfully" },
+  );
+
+  const handleDeleteVariant = useErrorHandler(
+    async (variant_id: string) => {
+      await deleteVariant(variant_id).unwrap();
+      refetch();
+    },
+    { successMessage: "Show deleted successfully" },
+  );
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
@@ -279,9 +299,19 @@ export default function Page({ params }: any) {
             </tr>
           </tbody>
         </table>
-        <h2 className={"text-xl font-bold bg-gray-200 p-2 rounded mb-2"}>
-          Show Info
-        </h2>
+        <div
+          className={
+            "flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
+          }
+        >
+          <h2 className={"text-xl font-bold"}>Show Info</h2>
+          <button
+            className={"btn btn-sm btn-accent"}
+            onClick={() => handleAddVariant()}
+          >
+            Create Show
+          </button>
+        </div>
         <div>
           <table className={"table"}>
             <tbody>
@@ -291,12 +321,20 @@ export default function Page({ params }: any) {
                     <td colSpan={2} className={"border-2"}>
                       <div className={"flex justify-between"}>
                         {getVariantShowtimeOnly(v)}
-                        <button
-                          type={"button"}
-                          onClick={() => setShowVariantInfo(v)}
-                        >
-                          <FaInfo className="h-5 w-5" aria-hidden="true" />
-                        </button>
+                        <div>
+                          <button
+                            type={"button"}
+                            onClick={() => setShowVariantInfo(v)}
+                          >
+                            <FaInfo className="h-5 w-5" aria-hidden="true" />
+                          </button>
+                          <button
+                            type={"button"}
+                            onClick={() => handleDeleteVariant(v.id)}
+                          >
+                            <FaTrash className="h-5 w-5" aria-hidden="true" />
+                          </button>
+                        </div>
                       </div>
                     </td>
                   </tr>

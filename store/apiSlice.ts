@@ -1805,11 +1805,25 @@ export const apiSlice = createApi({
         body: { name: payload.name, value: payload.value },
       }),
     }),
+    addVariant: builder.mutation<{ data: string }, string>({
+      query: (product_id) => ({
+        url: `/admin/products/${product_id}/variants`,
+        method: "POST",
+      }),
+    }),
+    deleteVariant: builder.mutation<{ data: string }, string>({
+      query: (variant_id) => ({
+        url: `/admin/variants/${variant_id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteVariantMutation,
+  useAddVariantMutation,
   useUpdateVariantAttributeMutation,
   useUpdateProductAttributeMutation,
   useSendPostShowTestEmailMutation,
