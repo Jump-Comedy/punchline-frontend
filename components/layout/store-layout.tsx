@@ -10,7 +10,6 @@ import { setCustomer } from "@store/user-slice";
 import { useStoreUser } from "@hooks/store-user";
 import Link from "next/link";
 import Image from "next/image";
-import RegionSelector from "../region-selector";
 import { useSelector } from "react-redux";
 import { selectBrand } from "@store/site-slice";
 import SeatSelector from "../seat-selector";
@@ -115,7 +114,6 @@ export default function StoreLayout({ children }: any) {
         <nav aria-label="Top">
           {/* Top navigation */}
           <PosActivatedMessage />
-          <RegionSelector />
           <SeatSelector />
           <CartCompleteError />
           {/* Secondary navigation */}

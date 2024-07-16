@@ -271,11 +271,13 @@ function getRegionBasedOnLocation(
   regionList: Region[],
   locationResult: LocationResult,
 ): Region | undefined {
-  return regionList.find((r) =>
+  const region = regionList.find((r) =>
     r.countries.some(
       (c) => c.iso_2.toUpperCase() === locationResult.countryCode,
     ),
   );
+  if (region) return region;
+  else if (regionList.length) return regionList[0];
 }
 
 const createRegionalCart = async (thunkAPI: any): Promise<Cart | undefined> => {
