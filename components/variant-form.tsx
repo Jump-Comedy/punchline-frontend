@@ -1,4 +1,8 @@
-import { ProductVariant, ReminderNotificationStrategy } from "@models/models";
+import {
+  ProductVariant,
+  ReminderNotificationStrategy,
+  ServiceFeeStrategy,
+} from "@models/models";
 import * as React from "react";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { FaInfo, FaTrash } from "react-icons/fa";
@@ -217,6 +221,27 @@ export default function VariantForm({
                 </div>
               ))}
             </div>
+          </td>
+        </tr>
+        <tr>
+          <th>Absorb Service Fees</th>
+          <td>
+            <EditableToggleField
+              defaultChecked={
+                variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
+              }
+              offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
+              onValue={ServiceFeeStrategy.ABSORB}
+              onText={"You absorb service fees and make less money"}
+              offText={"Service fees are passed to customer"}
+              onSave={async (value: string) => {
+                await handleVariantAttributeSave({
+                  variant_id: variant.id,
+                  name: "service_fee_strategy",
+                  value,
+                });
+              }}
+            />
           </td>
         </tr>
         <tr>
