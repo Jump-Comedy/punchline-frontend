@@ -67,7 +67,7 @@ export default function AddParticipantToVariant({
           name: values.participantName,
           id: participant.id,
         } as Participant);
-        console.log("new part ", newParticipants);
+        onChange(newParticipants);
         return newParticipants;
       });
       setShowNewParticipantModal(false);
@@ -88,9 +88,12 @@ export default function AddParticipantToVariant({
           // await checkIfParticipantBioIsEligibleToBeAddedToDescription(
           //   actionMeta,
           // );
+          setUpdatedParticipants((participants) => {
+            return val;
+          });
           onChange(val);
         }}
-        defaultValues={updatedParticipants}
+        value={updatedParticipants}
       />
 
       <div className={`modal ${showNewParticipantModal ? "modal-open" : ""}`}>
