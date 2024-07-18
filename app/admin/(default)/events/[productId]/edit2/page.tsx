@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useGetProductQuery,
   useUpdateProductAttributeMutation,
@@ -23,7 +23,7 @@ import AddVariant from "@components/add-variant";
 import VariantForm from "@components/variant-form";
 import GridItem from "@components/grid-item";
 import ShowMoreLess from "@components/show-more-less";
-import { show } from "cli-cursor";
+import { isUtcShowtimeInFuture } from "@components/variant-info";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -31,6 +31,9 @@ export default function Page({ params }: any) {
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const [showToggleShowsInPastOption, setShowToggleShowsInPastOption] =
+    useState<boolean>();
+  const [showOlderShows, setShowOlderShows] = useState(false);
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
@@ -43,7 +46,25 @@ export default function Page({ params }: any) {
     { successMessage: "Saved successfully" },
   );
 
-  if (!product || !productCategories) return <>Loading...</>;
+  useEffect(() => {
+    if (!product || showToggleShowsInPastOption !== undefined) return;
+    console.log(
+      "pro ",
+      product.variants.map((v) => v.startsAtUtc),
+    );
+    const result =
+      product.variants.filter(
+        (v) => v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
+      ).length !== 0 && product.variants.length > 1;
+    setShowToggleShowsInPastOption(result);
+  }, [product]);
+
+  if (
+    !product ||
+    !productCategories ||
+    showToggleShowsInPastOption === undefined
+  )
+    return <>Loading...</>;
   return (
     <>
       <BreadcrumbsWrapper>
@@ -246,23 +267,39 @@ export default function Page({ params }: any) {
           }
         >
           <h2 className={"text-xl font-bold"}>Show Info</h2>
-          <button
-            className={"btn btn-sm btn-accent"}
-            onClick={() => setShowAddVariantForm(true)}
-          >
-            Create Show
-          </button>
+          <div className={"flex gap-x-2"}>
+            {showToggleShowsInPastOption && (
+              <div className={"flex gap-x-2 items-center"}>
+                <div className={"text-xs"}>Show Older Shows</div>
+
+                <input
+                  onChange={(e) => setShowOlderShows(e.target.checked)}
+                  type={"checkbox"}
+                  className={"toggle toggle-success"}
+                />
+              </div>
+            )}
+            <button
+              className={"btn btn-sm btn-accent"}
+              onClick={() => setShowAddVariantForm(true)}
+            >
+              Create Show
+            </button>
+          </div>
         </div>
         <div>
           <div className={"flex flex-col gap-4"}>
             {product.variants.map((v) => (
-              <VariantForm
-                showDeleteOption={product.variants.length > 1}
-                key={v.id}
-                isTaxable={product.isTaxable}
-                variant={v}
-                onSave={() => refetch()}
-              />
+              <React.Fragment key={v.id}>
+                {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
+                  <VariantForm
+                    showDeleteOption={product.variants.length > 1}
+                    isTaxable={product.isTaxable}
+                    variant={v}
+                    onSave={() => refetch()}
+                  />
+                )}
+              </React.Fragment>
             ))}
           </div>
           {showAddVariantForm && (

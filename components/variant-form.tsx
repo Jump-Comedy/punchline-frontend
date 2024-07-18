@@ -2,6 +2,7 @@ import {
   ProductVariant,
   ReminderNotificationStrategy,
   ServiceFeeStrategy,
+  TaxStrategy,
 } from "@models/models";
 import * as React from "react";
 import { useState } from "react";
@@ -310,16 +311,16 @@ export default function VariantForm({
                   <GridItem label={"Absorb Taxes"}>
                     <EditableToggleField
                       defaultChecked={
-                        variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
+                        variant.taxStrategy === TaxStrategy.ABSORB
                       }
-                      offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
-                      onValue={ServiceFeeStrategy.ABSORB}
+                      offValue={TaxStrategy.PASS_TO_CUSTOMER}
+                      onValue={TaxStrategy.ABSORB}
                       onText={"You absorb taxes and make less money"}
                       offText={"Customer pays taxes on the ticket price"}
                       onSave={async (value: string) => {
                         await handleVariantAttributeSave({
                           variant_id: variant.id,
-                          name: "service_fee_strategy",
+                          name: "tax_strategy",
                           value,
                         });
                       }}
