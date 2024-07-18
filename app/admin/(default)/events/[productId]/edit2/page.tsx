@@ -36,6 +36,7 @@ import { ProductVariant } from "@models/models";
 import ShowVariantInfo from "@components/show-variant-info";
 import AddVariant from "@components/add-variant";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import AddParticipantToVariant from "@components/add-participant-to-variant";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -532,7 +533,109 @@ export default function Page({ params }: any) {
                   )}
                   <tr>
                     <th>Headliner</th>
-                    <td></td>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "headliners",
+                          value: v.variantParticipants
+                            .filter((vp) => vp.role === "headliner")
+                            .map((vp) => vp.participant),
+                          variant_id: v.id,
+                        }}
+                        onSave={handleVariantAttributeSave}
+                        display={
+                          <>
+                            {v.variantParticipants.filter(
+                              (vp) => vp.role === "headliner",
+                            ).length !== 0 ? (
+                              <div className={"flex gap-x-2"}>
+                                {v.variantParticipants
+                                  .filter((vp) => vp.role === "headliner")
+                                  .map((vp) => (
+                                    <div
+                                      key={vp.participant.id}
+                                      className={
+                                        "p-1 text-xs text-black bg-gray-300 rounded"
+                                      }
+                                    >
+                                      {vp.participant.name}
+                                    </div>
+                                  ))}
+                              </div>
+                            ) : (
+                              <div>None</div>
+                            )}
+                          </>
+                        }
+                      >
+                        {(props: any) => (
+                          <AddParticipantToVariant
+                            onChange={(participants) => {
+                              props.setFieldValue(
+                                "value",
+                                JSON.stringify(participants.map((p) => p.id)),
+                              );
+                            }}
+                            productId={product.id}
+                            variant={v}
+                            type={"headliner"}
+                          />
+                        )}
+                      </EditableField>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Comics</th>
+                    <td>
+                      <EditableField
+                        initialValues={{
+                          name: "comics",
+                          value: v.variantParticipants
+                            .filter((vp) => vp.role === "comic")
+                            .map((vp) => vp.participant),
+                          variant_id: v.id,
+                        }}
+                        onSave={handleVariantAttributeSave}
+                        display={
+                          <>
+                            {v.variantParticipants.filter(
+                              (vp) => vp.role === "comic",
+                            ).length !== 0 ? (
+                              <div className={"flex gap-x-2"}>
+                                {v.variantParticipants
+                                  .filter((vp) => vp.role === "comic")
+                                  .map((vp) => (
+                                    <div
+                                      key={vp.participant.id}
+                                      className={
+                                        "p-1 text-xs text-black bg-gray-300 rounded"
+                                      }
+                                    >
+                                      {vp.participant.name}
+                                    </div>
+                                  ))}
+                              </div>
+                            ) : (
+                              <div>None</div>
+                            )}
+                          </>
+                        }
+                      >
+                        {(props: any) => (
+                          <AddParticipantToVariant
+                            onChange={(participants) => {
+                              props.setFieldValue(
+                                "value",
+                                JSON.stringify(participants.map((p) => p.id)),
+                              );
+                            }}
+                            productId={product.id}
+                            variant={v}
+                            type={"comic"}
+                          />
+                        )}
+                      </EditableField>
+                    </td>
                   </tr>
                 </tbody>
                 <tbody>
