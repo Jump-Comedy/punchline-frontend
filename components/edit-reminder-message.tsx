@@ -23,7 +23,7 @@ export default function EditReminderMessage({
           <p className="py-4">
             The reminder email already contains show and venue information. You
             can optionally add some text that will appear at the beginning of
-            the message. Makes sure to save the event after making any changes.
+            the message.
           </p>
           <textarea
             defaultValue={defaultValue}

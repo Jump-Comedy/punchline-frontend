@@ -23,6 +23,7 @@ import useSeatingCharts from "@hooks/seating-charts";
 import { useState } from "react";
 import VariantSeatingManager from "@components/variant-seating-manager";
 import ShowVariantInfo from "@components/show-variant-info";
+import EditReminderMessage from "@components/edit-reminder-message";
 
 export default function VariantForm({
   variant,
@@ -39,6 +40,8 @@ export default function VariantForm({
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
   const [deleteVariant] = useDeleteVariantMutation();
   const [showSeatingChartManagementForm, setShowSeatingChartManagementForm] =
+    useState(false);
+  const [showEditReminderMessageForm, setShowEditReminderMessageForm] =
     useState(false);
 
   const handleDeleteVariant = useErrorHandler(
@@ -401,7 +404,11 @@ export default function VariantForm({
               </div>
               {variant.reminderNotificationStrategy ===
                 ReminderNotificationStrategy.SEND_DEFAULT && (
-                <div className={"text-xs"}>Customize</div>
+                <div className={"text-xs"}>
+                  <button onClick={() => setShowEditReminderMessageForm(true)}>
+                    Customize
+                  </button>
+                </div>
               )}
             </div>
           </td>
@@ -420,6 +427,21 @@ export default function VariantForm({
         <ShowVariantInfo
           variant={showVariantInfo}
           onClose={() => setShowVariantInfo(undefined)}
+        />
+      )}
+      {showEditReminderMessageForm && (
+        <EditReminderMessage
+          show={true}
+          defaultValue={variant.reminderMessage}
+          onSave={async (message: string) => {
+            await handleVariantAttributeSave({
+              variant_id: variant.id,
+              name: "reminder_message",
+              value: message,
+            });
+            setShowEditReminderMessageForm(false);
+          }}
+          onCancel={() => setShowEditReminderMessageForm(false)}
         />
       )}
     </React.Fragment>
