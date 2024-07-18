@@ -648,7 +648,7 @@ export default function Page({ params }: any) {
                         offValue={ReminderNotificationStrategy.DO_NOT_SEND}
                         onValue={ReminderNotificationStrategy.SEND_DEFAULT}
                         onText={"Reminder email will be sent."}
-                        offText={"No reminder email will be sent."}
+                        offText={"Reminder email will not be sent."}
                         onSave={async (value: string) => {
                           await handleVariantAttributeSave({
                             variant_id: v.id,
