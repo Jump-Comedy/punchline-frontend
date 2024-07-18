@@ -226,6 +226,55 @@ export default function VariantForm({
           </td>
         </tr>
         <tr>
+          <th>Pay What You Like (Price is Minimum)</th>
+          <td>
+            <div className={"flex gap-x-2 items-center"}>
+              <div>
+                <EditableToggleField
+                  defaultChecked={variant.is_pay_what_you_like}
+                  offValue={false}
+                  onValue={true}
+                  onSave={async (value: string) => {
+                    await handleVariantAttributeSave({
+                      variant_id: variant.id,
+                      name: "is_pay_what_you_like",
+                      value,
+                    });
+                  }}
+                />
+              </div>
+              {variant.is_pay_what_you_like && (
+                <div>
+                  <EditableField
+                    initialValues={{
+                      name: "pay_what_you_like_label",
+                      value: variant.pay_what_you_like_label,
+                      variant_id: variant.id,
+                    }}
+                    onSave={handleVariantAttributeSave}
+                    display={
+                      <div className={"text-xs"}>
+                        {variant.pay_what_you_like_label
+                          ? variant.pay_what_you_like_label
+                          : "Add Call to Action"}
+                      </div>
+                    }
+                    emptyDisplay={"No subtitle exists"}
+                  >
+                    {(props: any) => (
+                      <TextInput
+                        placeholder={"e.g., Pay What You Like or Donate"}
+                        name={`value`}
+                        label={"Call to Action"}
+                      />
+                    )}
+                  </EditableField>
+                </div>
+              )}
+            </div>
+          </td>
+        </tr>
+        <tr>
           <th>Absorb Service Fees</th>
           <td>
             <EditableToggleField
