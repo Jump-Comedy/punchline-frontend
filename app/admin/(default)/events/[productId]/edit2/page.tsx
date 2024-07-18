@@ -32,7 +32,7 @@ import useSeatingCharts from "@hooks/seating-charts";
 import { SelectInput } from "@components/forms/select-input";
 import VariantSeatingManager from "@components/variant-seating-manager";
 import { FaInfo, FaTrash } from "react-icons/fa";
-import { ProductVariant } from "@models/models";
+import { ProductVariant, ReminderNotificationStrategy } from "@models/models";
 import ShowVariantInfo from "@components/show-variant-info";
 import AddVariant from "@components/add-variant";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
@@ -635,6 +635,28 @@ export default function Page({ params }: any) {
                           />
                         )}
                       </EditableField>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Send Reminder Email</th>
+                    <td>
+                      <EditableToggleField
+                        defaultChecked={
+                          v.reminderNotificationStrategy ===
+                          ReminderNotificationStrategy.SEND_DEFAULT
+                        }
+                        offValue={ReminderNotificationStrategy.DO_NOT_SEND}
+                        onValue={ReminderNotificationStrategy.SEND_DEFAULT}
+                        onText={"Reminder email will be sent."}
+                        offText={"No reminder email will be sent."}
+                        onSave={async (value: string) => {
+                          await handleVariantAttributeSave({
+                            variant_id: v.id,
+                            name: "reminder_notification_strategy",
+                            value,
+                          });
+                        }}
+                      />
                     </td>
                   </tr>
                 </tbody>
