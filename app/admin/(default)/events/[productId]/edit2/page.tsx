@@ -37,6 +37,7 @@ import ShowVariantInfo from "@components/show-variant-info";
 import AddVariant from "@components/add-variant";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import AddParticipantToVariant from "@components/add-participant-to-variant";
+import EditReminderMessage from "@components/edit-reminder-message";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -640,23 +641,31 @@ export default function Page({ params }: any) {
                   <tr>
                     <th>Send Reminder Email</th>
                     <td>
-                      <EditableToggleField
-                        defaultChecked={
-                          v.reminderNotificationStrategy ===
-                          ReminderNotificationStrategy.SEND_DEFAULT
-                        }
-                        offValue={ReminderNotificationStrategy.DO_NOT_SEND}
-                        onValue={ReminderNotificationStrategy.SEND_DEFAULT}
-                        onText={"Reminder email will be sent."}
-                        offText={"Reminder email will not be sent."}
-                        onSave={async (value: string) => {
-                          await handleVariantAttributeSave({
-                            variant_id: v.id,
-                            name: "reminder_notification_strategy",
-                            value,
-                          });
-                        }}
-                      />
+                      <div className={"flex gap-x-2 items-center"}>
+                        <div>
+                          <EditableToggleField
+                            defaultChecked={
+                              v.reminderNotificationStrategy ===
+                              ReminderNotificationStrategy.SEND_DEFAULT
+                            }
+                            offValue={ReminderNotificationStrategy.DO_NOT_SEND}
+                            onValue={ReminderNotificationStrategy.SEND_DEFAULT}
+                            onText={"Reminder email will be sent."}
+                            offText={"Reminder email will not be sent."}
+                            onSave={async (value: string) => {
+                              await handleVariantAttributeSave({
+                                variant_id: v.id,
+                                name: "reminder_notification_strategy",
+                                value,
+                              });
+                            }}
+                          />
+                        </div>
+                        {v.reminderNotificationStrategy ===
+                          ReminderNotificationStrategy.SEND_DEFAULT && (
+                          <div className={"text-xs"}>Customize</div>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 </tbody>
