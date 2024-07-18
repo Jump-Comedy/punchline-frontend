@@ -31,6 +31,7 @@ import EditReminderMessage from "@components/edit-reminder-message";
 import { formatMoneyAmount } from "@utils/price";
 import CurrencyField from "@components/forms/currency-field";
 import ManageVariantPrices from "@components/manage-variant-prices";
+import GridItem from "@components/grid-item";
 
 export default function VariantForm({
   variant,
@@ -74,217 +75,210 @@ export default function VariantForm({
 
   return (
     <React.Fragment key={variant.id}>
-      <tbody className={"border-2 border-solid border-jump"}>
-        <tr>
-          <td colSpan={2} className={"text-white bg-jump"}>
-            <div className={"flex justify-between"}>
-              <a href={"#"} id={`show-${variant.id}`} className={"font-bold"}>
-                {getVariantShowtimeOnly(variant)}
-              </a>
-              <div className={"flex gap-x-4"}>
-                <button
-                  type={"button"}
-                  onClick={() => setShowVariantInfo(variant)}
-                >
-                  <FaInfo className="h-5 w-5" aria-hidden="true" />
-                </button>
-                {showDeleteOption && (
-                  <ConfirmPromptButton
-                    classNames={""}
-                    buttonLabel={
-                      <FaTrash className="h-5 w-5" aria-hidden="true" />
-                    }
-                    onConfirm={() => handleDeleteVariant(variant.id)}
-                  ></ConfirmPromptButton>
-                )}
-              </div>
+      <div className={"border-2 border-solid border-jump col-span-2"}>
+        <div className={"flex justify-between"}>
+          <a href={"#"} id={`show-${variant.id}`} className={"font-bold"}>
+            {getVariantShowtimeOnly(variant)}
+          </a>
+          <div className={"flex gap-x-4"}>
+            <button type={"button"} onClick={() => setShowVariantInfo(variant)}>
+              <FaInfo className="h-5 w-5" aria-hidden="true" />
+            </button>
+            {showDeleteOption && (
+              <ConfirmPromptButton
+                classNames={""}
+                buttonLabel={<FaTrash className="h-5 w-5" aria-hidden="true" />}
+                onConfirm={() => handleDeleteVariant(variant.id)}
+              ></ConfirmPromptButton>
+            )}
+          </div>
+        </div>
+      </div>
+      <GridItem label={"Showtime"}>
+        <EditableField
+          initialValues={{
+            name: "showtime",
+            value: variant.startsAt,
+            variant_id: variant.id,
+          }}
+          onSave={handleVariantAttributeSave}
+          display={getVariantShowtimeOnly(variant)}
+        >
+          {(props: any) => (
+            <div>
+              <ShowtimeSelector
+                onChange={(date: Date) => {
+                  props.setFieldValue(
+                    "value",
+                    formatDateStored(date.toString()),
+                  );
+                }}
+                selected={fromDateStoredToDate(variant.startsAt)}
+              />
             </div>
-          </td>
-        </tr>
-        <tr>
-          <th>Showtime</th>
-          <td>
-            <EditableField
-              initialValues={{
-                name: "showtime",
-                value: variant.startsAt,
-                variant_id: variant.id,
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Stop Selling At"}>
+        <EditableField
+          initialValues={{
+            name: "stop_selling_at",
+            value: variant.stopSellingAt,
+            variant_id: variant.id,
+          }}
+          display={
+            variant.stopSellingAt
+              ? `Tickets go off sale at ${formatDate(variant.stopSellingAt)}`
+              : ""
+          }
+          onSave={handleVariantAttributeSave}
+          emptyDisplay={"Sale ends right before showtime. "}
+        >
+          {(props: any) => (
+            <ShowtimeSelector
+              onChange={(date: Date) => {
+                props.setFieldValue("value", date);
               }}
-              onSave={handleVariantAttributeSave}
-              display={getVariantShowtimeOnly(variant)}
-            >
-              {(props: any) => (
-                <div>
-                  <ShowtimeSelector
-                    onChange={(date: Date) => {
-                      props.setFieldValue(
-                        "value",
-                        formatDateStored(date.toString()),
-                      );
-                    }}
-                    selected={fromDateStoredToDate(variant.startsAt)}
-                  />
-                </div>
-              )}
-            </EditableField>
-          </td>
-        </tr>
-        <tr>
-          <th>Stop Selling At</th>
-          <td>
-            <EditableField
-              initialValues={{
-                name: "stop_selling_at",
-                value: variant.stopSellingAt,
-                variant_id: variant.id,
-              }}
-              display={
-                variant.stopSellingAt
-                  ? `Tickets go off sale at ${formatDate(variant.stopSellingAt)}`
-                  : ""
+              selected={
+                variant.stopSellingAt ? new Date(variant.stopSellingAt) : null
               }
-              onSave={handleVariantAttributeSave}
-              emptyDisplay={"Sale ends right before showtime. "}
-            >
-              {(props: any) => (
-                <ShowtimeSelector
-                  onChange={(date: Date) => {
-                    props.setFieldValue("value", date);
-                  }}
-                  selected={
-                    variant.stopSellingAt
-                      ? new Date(variant.stopSellingAt)
-                      : null
-                  }
-                />
-              )}
-            </EditableField>
-          </td>
-        </tr>
-        <tr>
-          <th>Subtitle</th>
-          <td>
-            <EditableField
-              initialValues={{
-                name: "title",
-                value: variant.title,
-                variant_id: variant.id,
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Subtitle"}>
+        <EditableField
+          initialValues={{
+            name: "title",
+            value: variant.title,
+            variant_id: variant.id,
+          }}
+          onSave={handleVariantAttributeSave}
+          display={variant.title}
+          emptyDisplay={"No subtitle exists"}
+        >
+          {(props: any) => <TextInput name={"value"} label={"Subtitle"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Price"}>
+        <div className={"flex gap-x-4"}>
+          {variant.prices.map((p) => (
+            <div className={p.id}>
+              <EditableField
+                initialValues={{
+                  value: "",
+                  currencyCode: variant.prices[0].currency_code,
+                  amount: variant.prices[0].amount,
+                  variant_id: variant.id,
+                  name: "regular_price",
+                }}
+                onSave={async (values) => {
+                  await handleVariantAttributeSave({
+                    variant_id: variant.id,
+                    name: "regular_price",
+                    value: JSON.stringify({
+                      id: values.price_id,
+                      amount: values.amount,
+                      currency_code: values.currencyCode,
+                    }),
+                  });
+                }}
+                display={
+                  <div className="p-1 text-xs text-black bg-gray-300 rounded">
+                    {formatMoneyAmount(p)}
+                  </div>
+                }
+              >
+                {(props: any) => (
+                  <div className={"flex flex-col gap-2"}>
+                    <div>
+                      <CurrencyField />
+                    </div>
+                    <div className={"w-44"}>
+                      <TextInput name={"amount"} label={"Price"} />
+                    </div>
+                  </div>
+                )}
+              </EditableField>
+            </div>
+          ))}
+        </div>
+      </GridItem>
+      <GridItem label={"Pay What You Like (Price is Minimum)"}>
+        <div className={"flex gap-x-2 items-center"}>
+          <div>
+            <EditableToggleField
+              defaultChecked={variant.is_pay_what_you_like}
+              offValue={false}
+              onValue={true}
+              onSave={async (value: string) => {
+                await handleVariantAttributeSave({
+                  variant_id: variant.id,
+                  name: "is_pay_what_you_like",
+                  value,
+                });
               }}
-              onSave={handleVariantAttributeSave}
-              display={variant.title}
-              emptyDisplay={"No subtitle exists"}
-            >
-              {(props: any) => <TextInput name={"value"} label={"Subtitle"} />}
-            </EditableField>
-          </td>
-        </tr>
-        <tr>
-          <th>Price</th>
-          <td>
-            <div className={"flex gap-x-4"}>
-              {variant.prices.map((p) => (
-                <div className={p.id}>
-                  <EditableField
-                    initialValues={{
-                      value: "",
-                      currencyCode: variant.prices[0].currency_code,
-                      amount: variant.prices[0].amount,
-                      variant_id: variant.id,
-                      name: "regular_price",
-                    }}
-                    onSave={async (values) => {
-                      await handleVariantAttributeSave({
-                        variant_id: variant.id,
-                        name: "regular_price",
-                        value: JSON.stringify({
-                          id: values.price_id,
-                          amount: values.amount,
-                          currency_code: values.currencyCode,
-                        }),
-                      });
-                    }}
-                    display={
-                      <div className="p-1 text-xs text-black bg-gray-300 rounded">
-                        {formatMoneyAmount(p)}
-                      </div>
-                    }
-                  >
-                    {(props: any) => (
-                      <div className={"flex flex-col gap-2"}>
-                        <div>
-                          <CurrencyField />
-                        </div>
-                        <div className={"w-44"}>
-                          <TextInput name={"amount"} label={"Price"} />
-                        </div>
-                      </div>
-                    )}
-                  </EditableField>
-                </div>
-              ))}
+            />
+          </div>
+          {variant.is_pay_what_you_like && (
+            <div>
+              <EditableField
+                initialValues={{
+                  name: "pay_what_you_like_label",
+                  value: variant.pay_what_you_like_label,
+                  variant_id: variant.id,
+                }}
+                onSave={handleVariantAttributeSave}
+                display={
+                  <div className={"text-xs"}>
+                    {variant.pay_what_you_like_label
+                      ? variant.pay_what_you_like_label
+                      : "Add Call to Action"}
+                  </div>
+                }
+                emptyDisplay={"No subtitle exists"}
+              >
+                {(props: any) => (
+                  <TextInput
+                    placeholder={"e.g., Pay What You Like or Donate"}
+                    name={`value`}
+                    label={"Call to Action"}
+                  />
+                )}
+              </EditableField>
             </div>
-          </td>
-        </tr>
-        <tr>
-          <th>Pay What You Like (Price is Minimum)</th>
-          <td>
-            <div className={"flex gap-x-2 items-center"}>
-              <div>
-                <EditableToggleField
-                  defaultChecked={variant.is_pay_what_you_like}
-                  offValue={false}
-                  onValue={true}
-                  onSave={async (value: string) => {
-                    await handleVariantAttributeSave({
-                      variant_id: variant.id,
-                      name: "is_pay_what_you_like",
-                      value,
-                    });
-                  }}
-                />
-              </div>
-              {variant.is_pay_what_you_like && (
-                <div>
-                  <EditableField
-                    initialValues={{
-                      name: "pay_what_you_like_label",
-                      value: variant.pay_what_you_like_label,
-                      variant_id: variant.id,
-                    }}
-                    onSave={handleVariantAttributeSave}
-                    display={
-                      <div className={"text-xs"}>
-                        {variant.pay_what_you_like_label
-                          ? variant.pay_what_you_like_label
-                          : "Add Call to Action"}
-                      </div>
-                    }
-                    emptyDisplay={"No subtitle exists"}
-                  >
-                    {(props: any) => (
-                      <TextInput
-                        placeholder={"e.g., Pay What You Like or Donate"}
-                        name={`value`}
-                        label={"Call to Action"}
-                      />
-                    )}
-                  </EditableField>
-                </div>
-              )}
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th>Absorb Service Fees</th>
-          <td>
+          )}
+        </div>
+      </GridItem>
+      <GridItem label={"Absorb Service Fees"}>
+        <EditableToggleField
+          defaultChecked={
+            variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
+          }
+          offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
+          onValue={ServiceFeeStrategy.ABSORB}
+          onText={"You absorb service fees and make less money"}
+          offText={"Service fees are passed to customer"}
+          onSave={async (value: string) => {
+            await handleVariantAttributeSave({
+              variant_id: variant.id,
+              name: "service_fee_strategy",
+              value,
+            });
+          }}
+        />
+      </GridItem>
+      <>
+        {isTaxable && (
+          <GridItem label={"Absorb Taxes"}>
             <EditableToggleField
               defaultChecked={
                 variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
               }
               offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
               onValue={ServiceFeeStrategy.ABSORB}
-              onText={"You absorb service fees and make less money"}
-              offText={"Service fees are passed to customer"}
+              onText={"You absorb taxes and make less money"}
+              offText={"Customer pays taxes on the ticket price"}
               onSave={async (value: string) => {
                 await handleVariantAttributeSave({
                   variant_id: variant.id,
@@ -293,282 +287,227 @@ export default function VariantForm({
                 });
               }}
             />
-          </td>
-        </tr>
-        {isTaxable && (
-          <tr>
-            <th>Absorb Taxes</th>
-            <td>
-              <EditableToggleField
-                defaultChecked={
-                  variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
-                }
-                offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
-                onValue={ServiceFeeStrategy.ABSORB}
-                onText={"You absorb taxes and make less money"}
-                offText={"Customer pays taxes on the ticket price"}
-                onSave={async (value: string) => {
-                  await handleVariantAttributeSave({
-                    variant_id: variant.id,
-                    name: "service_fee_strategy",
-                    value,
-                  });
-                }}
-              />
-            </td>
-          </tr>
+          </GridItem>
         )}
-        <tr>
-          <th>Inventory</th>
-          <td>
+      </>
+      <GridItem label={"Inventory"}>
+        <EditableField
+          initialValues={{
+            name: "inventory_quantity",
+            value: variant.inventory_quantity + variant.ticketsSoldCount,
+            variant_id: variant.id,
+          }}
+          onSave={handleVariantAttributeSave}
+          valueType={"integer"}
+          display={
+            <div>
+              Sold {variant.ticketsSoldCount} of{" "}
+              {variant.inventory_quantity + variant.ticketsSoldCount}
+            </div>
+          }
+        >
+          {(props: any) => (
+            <div className={"w-32"}>
+              <TextInput name={"value"} label={"Total Inventory"} />
+            </div>
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Low Stock Alert"}>
+        <EditableField
+          initialValues={{
+            name: "low_inventory_warning_threshold",
+            value: variant.lowInventoryWarningThreshold,
+            variant_id: variant.id,
+          }}
+          onSave={handleVariantAttributeSave}
+          valueType={"integer"}
+          display={
+            <div>
+              Appears when {variant.lowInventoryWarningThreshold} tickets left.
+            </div>
+          }
+        >
+          {(props: any) => (
+            <div className={"w-44"}>
+              <TextInput name={"value"} label={"Low Inventory Warning At"} />
+            </div>
+          )}
+        </EditableField>
+      </GridItem>
+
+      <>
+        {seatingCharts && seatingCharts.length !== 0 && (
+          <GridItem label={"Seating Chart"}>
             <EditableField
               initialValues={{
-                name: "inventory_quantity",
-                value: variant.inventory_quantity + variant.ticketsSoldCount,
+                name: "seating_chart_id",
+                value: variant.seatingChart
+                  ? variant.seatingChart.id
+                  : undefined,
                 variant_id: variant.id,
               }}
               onSave={handleVariantAttributeSave}
-              valueType={"integer"}
               display={
-                <div>
-                  Sold {variant.ticketsSoldCount} of{" "}
-                  {variant.inventory_quantity + variant.ticketsSoldCount}
-                </div>
-              }
-            >
-              {(props: any) => (
-                <div className={"w-32"}>
-                  <TextInput name={"value"} label={"Total Inventory"} />
-                </div>
-              )}
-            </EditableField>
-          </td>
-        </tr>
-        <tr>
-          <th>Low Stock Alert</th>
-          <td>
-            <EditableField
-              initialValues={{
-                name: "low_inventory_warning_threshold",
-                value: variant.lowInventoryWarningThreshold,
-                variant_id: variant.id,
-              }}
-              onSave={handleVariantAttributeSave}
-              valueType={"integer"}
-              display={
-                <div>
-                  Appears when {variant.lowInventoryWarningThreshold} tickets
-                  left.
+                <div className={"flex gap-x-2"}>
+                  <div>
+                    {variant.seatingChart ? (
+                      <button
+                        type={"button"}
+                        className={"link"}
+                        onClick={() => setShowSeatingChartManagementForm(true)}
+                      >
+                        {variant.seatingChart.name}
+                      </button>
+                    ) : (
+                      "No Seating Chart"
+                    )}
+                  </div>
                 </div>
               }
             >
               {(props: any) => (
                 <div className={"w-44"}>
-                  <TextInput
-                    name={"value"}
-                    label={"Low Inventory Warning At"}
+                  <SelectInput
+                    defaultDisplay={"Select Seating Chart"}
+                    name={`value`}
+                    label={"Seating Chart"}
+                    options={seatingCharts}
+                    optionValueField={"id"}
+                    optionDisplayField={"name"}
                   />
                 </div>
               )}
             </EditableField>
-          </td>
-        </tr>
-
-        {seatingCharts && seatingCharts.length !== 0 && (
-          <tr>
-            <th>Seating Chart</th>
-            <td>
-              <EditableField
-                initialValues={{
-                  name: "seating_chart_id",
-                  value: variant.seatingChart
-                    ? variant.seatingChart.id
-                    : undefined,
-                  variant_id: variant.id,
-                }}
-                onSave={handleVariantAttributeSave}
-                display={
-                  <div className={"flex gap-x-2"}>
-                    <div>
-                      {variant.seatingChart ? (
-                        <button
-                          type={"button"}
-                          className={"link"}
-                          onClick={() =>
-                            setShowSeatingChartManagementForm(true)
-                          }
-                        >
-                          {variant.seatingChart.name}
-                        </button>
-                      ) : (
-                        "No Seating Chart"
-                      )}
-                    </div>
-                  </div>
-                }
-              >
-                {(props: any) => (
-                  <div className={"w-44"}>
-                    <SelectInput
-                      defaultDisplay={"Select Seating Chart"}
-                      name={`value`}
-                      label={"Seating Chart"}
-                      options={seatingCharts}
-                      optionValueField={"id"}
-                      optionDisplayField={"name"}
-                    />
-                  </div>
-                )}
-              </EditableField>
-            </td>
-          </tr>
+          </GridItem>
         )}
-        <tr>
-          <th>Headliner</th>
-          <td>
-            <EditableField
-              initialValues={{
-                name: "headliners",
-                value: variant.variantParticipants
-                  .filter((vp) => vp.role === "headliner")
-                  .map((vp) => vp.participant),
-                variant_id: variant.id,
-              }}
-              onSave={handleVariantAttributeSave}
-              display={
-                <>
-                  {variant.variantParticipants.filter(
-                    (vp) => vp.role === "headliner",
-                  ).length !== 0 ? (
-                    <div className={"flex gap-x-2"}>
-                      {variant.variantParticipants
-                        .filter((vp) => vp.role === "headliner")
-                        .map((vp) => (
-                          <div
-                            key={vp.participant.id}
-                            className={
-                              "p-1 text-xs text-black bg-gray-300 rounded"
-                            }
-                          >
-                            {vp.participant.name}
-                          </div>
-                        ))}
-                    </div>
-                  ) : (
-                    <div>None</div>
-                  )}
-                </>
-              }
-            >
-              {(props: any) => (
-                <AddParticipantToVariant
-                  onChange={(participants) => {
-                    props.setFieldValue(
-                      "value",
-                      JSON.stringify(participants.map((p) => p.id)),
-                    );
-                  }}
-                  productId={variant.product_id}
-                  variant={variant}
-                  type={"headliner"}
-                />
+      </>
+      <GridItem label={"Headliner"}>
+        <EditableField
+          initialValues={{
+            name: "headliners",
+            value: variant.variantParticipants
+              .filter((vp) => vp.role === "headliner")
+              .map((vp) => vp.participant),
+            variant_id: variant.id,
+          }}
+          onSave={handleVariantAttributeSave}
+          display={
+            <>
+              {variant.variantParticipants.filter(
+                (vp) => vp.role === "headliner",
+              ).length !== 0 ? (
+                <div className={"flex gap-x-2"}>
+                  {variant.variantParticipants
+                    .filter((vp) => vp.role === "headliner")
+                    .map((vp) => (
+                      <div
+                        key={vp.participant.id}
+                        className={"p-1 text-xs text-black bg-gray-300 rounded"}
+                      >
+                        {vp.participant.name}
+                      </div>
+                    ))}
+                </div>
+              ) : (
+                <div>None</div>
               )}
-            </EditableField>
-          </td>
-        </tr>
-        <tr>
-          <th>Comics</th>
-          <td>
-            <EditableField
-              initialValues={{
-                name: "comics",
-                value: variant.variantParticipants
-                  .filter((vp) => vp.role === "comic")
-                  .map((vp) => vp.participant),
-                variant_id: variant.id,
+            </>
+          }
+        >
+          {(props: any) => (
+            <AddParticipantToVariant
+              onChange={(participants) => {
+                props.setFieldValue(
+                  "value",
+                  JSON.stringify(participants.map((p) => p.id)),
+                );
               }}
-              onSave={handleVariantAttributeSave}
-              display={
-                <>
-                  {variant.variantParticipants.filter(
-                    (vp) => vp.role === "comic",
-                  ).length !== 0 ? (
-                    <div className={"flex gap-x-2"}>
-                      {variant.variantParticipants
-                        .filter((vp) => vp.role === "comic")
-                        .map((vp) => (
-                          <div
-                            key={vp.participant.id}
-                            className={
-                              "p-1 text-xs text-black bg-gray-300 rounded"
-                            }
-                          >
-                            {vp.participant.name}
-                          </div>
-                        ))}
-                    </div>
-                  ) : (
-                    <div>None</div>
-                  )}
-                </>
-              }
-            >
-              {(props: any) => (
-                <AddParticipantToVariant
-                  onChange={(participants) => {
-                    props.setFieldValue(
-                      "value",
-                      JSON.stringify(participants.map((p) => p.id)),
-                    );
-                  }}
-                  productId={variant.product_id}
-                  variant={variant}
-                  type={"comic"}
-                />
+              productId={variant.product_id}
+              variant={variant}
+              type={"headliner"}
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Comics"}>
+        <EditableField
+          initialValues={{
+            name: "comics",
+            value: variant.variantParticipants
+              .filter((vp) => vp.role === "comic")
+              .map((vp) => vp.participant),
+            variant_id: variant.id,
+          }}
+          onSave={handleVariantAttributeSave}
+          display={
+            <>
+              {variant.variantParticipants.filter((vp) => vp.role === "comic")
+                .length !== 0 ? (
+                <div className={"flex gap-x-2"}>
+                  {variant.variantParticipants
+                    .filter((vp) => vp.role === "comic")
+                    .map((vp) => (
+                      <div
+                        key={vp.participant.id}
+                        className={"p-1 text-xs text-black bg-gray-300 rounded"}
+                      >
+                        {vp.participant.name}
+                      </div>
+                    ))}
+                </div>
+              ) : (
+                <div>None</div>
               )}
-            </EditableField>
-          </td>
-        </tr>
-        <tr>
-          <th>Send Reminder Email</th>
-          <td>
-            <div className={"flex gap-x-2 items-center"}>
-              <div>
-                <EditableToggleField
-                  defaultChecked={
-                    variant.reminderNotificationStrategy ===
-                    ReminderNotificationStrategy.SEND_DEFAULT
-                  }
-                  offValue={ReminderNotificationStrategy.DO_NOT_SEND}
-                  onValue={ReminderNotificationStrategy.SEND_DEFAULT}
-                  onSave={async (value: string) => {
-                    await handleVariantAttributeSave({
-                      variant_id: variant.id,
-                      name: "reminder_notification_strategy",
-                      value,
-                    });
-                  }}
-                />
+            </>
+          }
+        >
+          {(props: any) => (
+            <AddParticipantToVariant
+              onChange={(participants) => {
+                props.setFieldValue(
+                  "value",
+                  JSON.stringify(participants.map((p) => p.id)),
+                );
+              }}
+              productId={variant.product_id}
+              variant={variant}
+              type={"comic"}
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Send Reminder Email"}>
+        <div className={"flex gap-x-2 items-center"}>
+          <div>
+            <EditableToggleField
+              defaultChecked={
+                variant.reminderNotificationStrategy ===
+                ReminderNotificationStrategy.SEND_DEFAULT
+              }
+              offValue={ReminderNotificationStrategy.DO_NOT_SEND}
+              onValue={ReminderNotificationStrategy.SEND_DEFAULT}
+              onSave={async (value: string) => {
+                await handleVariantAttributeSave({
+                  variant_id: variant.id,
+                  name: "reminder_notification_strategy",
+                  value,
+                });
+              }}
+            />
+          </div>
+          <div>
+            {variant.reminderNotificationStrategy ===
+              ReminderNotificationStrategy.SEND_DEFAULT && (
+              <div className={"text-xs"}>
+                <button onClick={() => setShowEditReminderMessageForm(true)}>
+                  Customize
+                </button>
               </div>
-              <div>
-                {variant.reminderNotificationStrategy ===
-                  ReminderNotificationStrategy.SEND_DEFAULT && (
-                  <div className={"text-xs"}>
-                    <button
-                      onClick={() => setShowEditReminderMessageForm(true)}
-                    >
-                      Customize
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-      <tbody>
-        <td colSpan={2} className={"h-4"}></td>
-      </tbody>
+            )}
+          </div>
+        </div>
+      </GridItem>
       {showSeatingChartManagementForm && (
         <VariantSeatingManager
           onClose={() => setShowSeatingChartManagementForm(false)}
