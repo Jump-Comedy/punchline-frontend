@@ -228,7 +228,7 @@ export default function Page({ params }: any) {
           </button>
         </div>
         <div>
-          <div className={"flex flex-col"}>
+          <div className={"flex flex-col gap-4"}>
             {product.variants.map((v) => (
               <VariantForm
                 showDeleteOption={product.variants.length > 1}

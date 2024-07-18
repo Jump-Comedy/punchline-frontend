@@ -1,0 +1,30 @@
+import { FaArrowAltCircleDown, FaArrowAltCircleUp } from "react-icons/fa";
+import * as React from "react";
+
+export default function ShowMoreLess({
+  onClick,
+  is_more,
+}: {
+  is_more: boolean;
+  onClick: (is_more: boolean) => void;
+}) {
+  return (
+    <>
+      <div className={"flex w-full text-center justify-center"}>
+        <button
+          className={"text-gray-500 p-2 text-sm flex items-center gap-x-2"}
+          onClick={() => onClick(!is_more)}
+        >
+          <div>{is_more ? "Show Less" : "Show More"}</div>
+          <div>
+            {is_more ? (
+              <FaArrowAltCircleUp className={"text-gray-500"} />
+            ) : (
+              <FaArrowAltCircleDown className={"text-gray-500"} />
+            )}
+          </div>
+        </button>
+      </div>
+    </>
+  );
+}
