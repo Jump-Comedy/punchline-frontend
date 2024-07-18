@@ -24,6 +24,9 @@ import { useState } from "react";
 import VariantSeatingManager from "@components/variant-seating-manager";
 import ShowVariantInfo from "@components/show-variant-info";
 import EditReminderMessage from "@components/edit-reminder-message";
+import { formatMoneyAmount } from "@utils/price";
+import CurrencyField from "@components/forms/currency-field";
+import ManageVariantPrices from "@components/manage-variant-prices";
 
 export default function VariantForm({
   variant,
@@ -43,6 +46,7 @@ export default function VariantForm({
     useState(false);
   const [showEditReminderMessageForm, setShowEditReminderMessageForm] =
     useState(false);
+  const [showManagePrices, setShowManagePrices] = useState(false);
 
   const handleDeleteVariant = useErrorHandler(
     async (variant_id: string) => {
@@ -166,6 +170,53 @@ export default function VariantForm({
             >
               {(props: any) => <TextInput name={"value"} label={"Subtitle"} />}
             </EditableField>
+          </td>
+        </tr>
+        <tr>
+          <th>Price</th>
+          <td>
+            <div className={"flex gap-x-4"}>
+              {variant.prices.map((p) => (
+                <div className={p.id}>
+                  <EditableField
+                    initialValues={{
+                      value: "",
+                      currencyCode: variant.prices[0].currency_code,
+                      amount: variant.prices[0].amount,
+                      variant_id: variant.id,
+                      name: "regular_price",
+                    }}
+                    onSave={async (values) => {
+                      await handleVariantAttributeSave({
+                        variant_id: variant.id,
+                        name: "regular_price",
+                        value: JSON.stringify({
+                          id: values.price_id,
+                          amount: values.amount,
+                          currency_code: values.currencyCode,
+                        }),
+                      });
+                    }}
+                    display={
+                      <div className="p-1 text-xs text-black bg-gray-300 rounded">
+                        {formatMoneyAmount(p)}
+                      </div>
+                    }
+                  >
+                    {(props: any) => (
+                      <div className={"flex flex-col gap-2"}>
+                        <div>
+                          <CurrencyField />
+                        </div>
+                        <div className={"w-44"}>
+                          <TextInput name={"amount"} label={"Price"} />
+                        </div>
+                      </div>
+                    )}
+                  </EditableField>
+                </div>
+              ))}
+            </div>
           </td>
         </tr>
         <tr>
@@ -446,6 +497,7 @@ export default function VariantForm({
           onCancel={() => setShowEditReminderMessageForm(false)}
         />
       )}
+      {showManagePrices && <ManageVariantPrices variant={variant} />}
     </React.Fragment>
   );
 }
