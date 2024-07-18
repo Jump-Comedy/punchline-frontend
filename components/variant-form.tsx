@@ -391,8 +391,6 @@ export default function VariantForm({
                   }
                   offValue={ReminderNotificationStrategy.DO_NOT_SEND}
                   onValue={ReminderNotificationStrategy.SEND_DEFAULT}
-                  onText={"Reminder email will be sent."}
-                  offText={"Reminder email will not be sent."}
                   onSave={async (value: string) => {
                     await handleVariantAttributeSave({
                       variant_id: variant.id,
@@ -402,14 +400,18 @@ export default function VariantForm({
                   }}
                 />
               </div>
-              {variant.reminderNotificationStrategy ===
-                ReminderNotificationStrategy.SEND_DEFAULT && (
-                <div className={"text-xs"}>
-                  <button onClick={() => setShowEditReminderMessageForm(true)}>
-                    Customize
-                  </button>
-                </div>
-              )}
+              <div>
+                {variant.reminderNotificationStrategy ===
+                  ReminderNotificationStrategy.SEND_DEFAULT && (
+                  <div className={"text-xs"}>
+                    <button
+                      onClick={() => setShowEditReminderMessageForm(true)}
+                    >
+                      Customize
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </td>
         </tr>
