@@ -270,6 +270,7 @@ export default function Page({ params }: any) {
               <VariantForm
                 showDeleteOption={product.variants.length > 1}
                 key={v.id}
+                isTaxable={product.isTaxable}
                 variant={v}
                 onSave={() => refetch()}
               />

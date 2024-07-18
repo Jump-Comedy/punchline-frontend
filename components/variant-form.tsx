@@ -36,9 +36,11 @@ export default function VariantForm({
   variant,
   onSave,
   showDeleteOption,
+  isTaxable,
 }: {
   showDeleteOption: boolean;
   variant: ProductVariant;
+  isTaxable: boolean;
   onSave: () => void;
 }) {
   const seatingCharts = useSeatingCharts();
@@ -244,6 +246,29 @@ export default function VariantForm({
             />
           </td>
         </tr>
+        {isTaxable && (
+          <tr>
+            <th>Absorb Taxes</th>
+            <td>
+              <EditableToggleField
+                defaultChecked={
+                  variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
+                }
+                offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
+                onValue={ServiceFeeStrategy.ABSORB}
+                onText={"You absorb taxes and make less money"}
+                offText={"Customer pays taxes on the ticket price"}
+                onSave={async (value: string) => {
+                  await handleVariantAttributeSave({
+                    variant_id: variant.id,
+                    name: "service_fee_strategy",
+                    value,
+                  });
+                }}
+              />
+            </td>
+          </tr>
+        )}
         <tr>
           <th>Inventory</th>
           <td>
