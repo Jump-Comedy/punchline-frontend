@@ -125,7 +125,7 @@ export default function VariantForm({
           <GridItem label={"Price"}>
             <div className={"flex gap-x-4"}>
               {variant.prices.map((p) => (
-                <div className={p.id}>
+                <div key={p.id}>
                   <EditableField
                     initialValues={{
                       value: "",
