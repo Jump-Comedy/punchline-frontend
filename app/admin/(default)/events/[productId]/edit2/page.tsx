@@ -22,12 +22,15 @@ import "react-datepicker/dist/react-datepicker.css";
 import AddVariant from "@components/add-variant";
 import VariantForm from "@components/variant-form";
 import GridItem from "@components/grid-item";
+import ShowMoreLess from "@components/show-more-less";
+import { show } from "cli-cursor";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
+  const [showMore, setShowMore] = useState(false);
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
@@ -90,24 +93,6 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
-        <GridItem label={"Event URL"}>
-          <EditableField
-            initialValues={{ name: "handle", value: product.handle }}
-            onSave={handleAttributeSave}
-            display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
-          >
-            {(props: any) => (
-              <div className={"flex join items-center"}>
-                <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
-                  https://jumpcomedy.com/e/
-                </div>
-                <div className={"w-full  join-item"}>
-                  <TextInput additionalClassNames={"text-sm"} name={"value"} />
-                </div>
-              </div>
-            )}
-          </EditableField>
-        </GridItem>
         <GridItem label={"Status"}>
           <EditableToggleField
             defaultChecked={product.status === "published"}
@@ -120,45 +105,6 @@ export default function Page({ params }: any) {
             }}
           />
         </GridItem>
-        {productCategories.length > 1 && (
-          <GridItem label={"Categories"}>
-            <EditableField
-              initialValues={{
-                name: "product_categories",
-                value: product.categories.map((pc) => pc.id),
-              }}
-              onSave={handleAttributeSave}
-              display={
-                <div className={"flex gap-x-2"}>
-                  {product.categories.map((pc) => (
-                    <div
-                      key={pc.id}
-                      className={"p-1 text-xs text-black bg-gray-300 rounded"}
-                    >
-                      {pc.name}
-                    </div>
-                  ))}
-                </div>
-              }
-            >
-              {(props: any) => (
-                <div>
-                  {productCategories.map((pc, idx) => (
-                    <CheckboxInput
-                      key={pc.id}
-                      defaultChecked={product.categories
-                        .map((pc) => pc.id)
-                        .includes(pc.id)}
-                      label={pc.name}
-                      name={"value"}
-                      value={pc.id}
-                    />
-                  ))}
-                </div>
-              )}
-            </EditableField>
-          </GridItem>
-        )}
         <GridItem label={"Venue"}>
           <EditableField
             initialValues={{
@@ -180,40 +126,120 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
-        <GridItem label={"Tax"}>
-          <EditableToggleField
-            defaultChecked={product.isTaxable}
-            offValue={false}
-            onValue={true}
-            onText={"Tax is charged"}
-            offText={"Tax is not charged"}
-            onSave={async (value: string) => {
-              await handleAttributeSave({ name: "is_taxable", value });
-            }}
+        {!showMore && (
+          <ShowMoreLess
+            is_more={showMore}
+            onClick={() => setShowMore(!showMore)}
           />
-        </GridItem>
-        <GridItem label={"Add to Cart Message"}>
-          <EditableField
-            initialValues={{
-              name: "add_to_cart_message",
-              value: product.add_to_cart_message,
-            }}
-            onSave={handleAttributeSave}
-            display={product.add_to_cart_message}
-            emptyDisplay={"Add 'Add to Cart' Message"}
-          >
-            {(props: any) => (
-              <TextInput
-                textarea={true}
-                name="value"
-                label={"Add to Cart Message"}
-                placeholder={
-                  "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
-                }
-              />
+        )}
+        {showMore && (
+          <>
+            <GridItem label={"Event URL"}>
+              <EditableField
+                initialValues={{ name: "handle", value: product.handle }}
+                onSave={handleAttributeSave}
+                display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
+              >
+                {(props: any) => (
+                  <div className={"flex join items-center"}>
+                    <div
+                      className={"join-item bg-gray-200 p-3 text-sm rounded"}
+                    >
+                      https://jumpcomedy.com/e/
+                    </div>
+                    <div className={"w-full  join-item"}>
+                      <TextInput
+                        additionalClassNames={"text-sm"}
+                        name={"value"}
+                      />
+                    </div>
+                  </div>
+                )}
+              </EditableField>
+            </GridItem>
+            {productCategories.length > 1 && (
+              <GridItem label={"Categories"}>
+                <EditableField
+                  initialValues={{
+                    name: "product_categories",
+                    value: product.categories.map((pc) => pc.id),
+                  }}
+                  onSave={handleAttributeSave}
+                  display={
+                    <div className={"flex gap-x-2"}>
+                      {product.categories.map((pc) => (
+                        <div
+                          key={pc.id}
+                          className={
+                            "p-1 text-xs text-black bg-gray-300 rounded"
+                          }
+                        >
+                          {pc.name}
+                        </div>
+                      ))}
+                    </div>
+                  }
+                >
+                  {(props: any) => (
+                    <div>
+                      {productCategories.map((pc, idx) => (
+                        <CheckboxInput
+                          key={pc.id}
+                          defaultChecked={product.categories
+                            .map((pc) => pc.id)
+                            .includes(pc.id)}
+                          label={pc.name}
+                          name={"value"}
+                          value={pc.id}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </EditableField>
+              </GridItem>
             )}
-          </EditableField>
-        </GridItem>
+            <GridItem label={"Tax"}>
+              <EditableToggleField
+                defaultChecked={product.isTaxable}
+                offValue={false}
+                onValue={true}
+                onText={"Tax is charged"}
+                offText={"Tax is not charged"}
+                onSave={async (value: string) => {
+                  await handleAttributeSave({ name: "is_taxable", value });
+                }}
+              />
+            </GridItem>
+            <GridItem label={"Add to Cart Message"}>
+              <EditableField
+                initialValues={{
+                  name: "add_to_cart_message",
+                  value: product.add_to_cart_message,
+                }}
+                onSave={handleAttributeSave}
+                display={product.add_to_cart_message}
+                emptyDisplay={"Add 'Add to Cart' Message"}
+              >
+                {(props: any) => (
+                  <TextInput
+                    textarea={true}
+                    name="value"
+                    label={"Add to Cart Message"}
+                    placeholder={
+                      "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
+                    }
+                  />
+                )}
+              </EditableField>
+            </GridItem>
+          </>
+        )}
+        {showMore && (
+          <ShowMoreLess
+            is_more={showMore}
+            onClick={() => setShowMore(!showMore)}
+          />
+        )}
         <div
           className={
             "flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
