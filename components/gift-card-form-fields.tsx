@@ -31,6 +31,7 @@ export type GiftCardValues = {
   inventory_quantity?: number;
   price?: number;
   reservation_option_on_checkout: boolean;
+  pass_usage_limit?: number;
 };
 
 type GiftCardFormFields = {
@@ -91,6 +92,10 @@ export default function GiftCardFormFields({
                   <TextInput
                     label={"Quantity (Leave blank for unlimited)"}
                     name={`inventory_quantity`}
+                  />
+                  <TextInput
+                    label={"Pass Usage Limit (Leave blank for all shows)"}
+                    name={`pass_usage_limit`}
                   />
                 </div>
               )}

@@ -51,5 +51,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     reservation_option_on_checkout: boolean;
     add_to_cart_message: string;
     is_virtual: boolean;
+    pass_usage_limit: number;
   }
 }

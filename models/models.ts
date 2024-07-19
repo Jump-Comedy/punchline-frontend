@@ -105,6 +105,7 @@ export type Product = MedusaProduct & {
   lowInventoryMessage: string;
   favorites: FavoriteProduct[];
   featured_reviews: FeaturedProductReview[];
+  pass_usage_limit: number;
 };
 export type VariantParticipant = {
   id: string;
