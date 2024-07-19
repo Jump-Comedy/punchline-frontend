@@ -300,7 +300,12 @@ export default function Page({ params }: any) {
                 }}
               />
             </GridItem>
-            <GridItem label={"Created By"}>
+            <GridItem
+              label={"Created By"}
+              tooltip={
+                "The person that created the event. By default, order notifications are sent to this email."
+              }
+            >
               <EditableField
                 initialValues={{
                   name: "created_by",
@@ -320,7 +325,12 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
-            <GridItem label={"Add to Cart Message"}>
+            <GridItem
+              label={"Add to Cart Message"}
+              tooltip={
+                "The customer is shown this message when they add this event to their cart. They have to acknowledge they saw this message before it can be added to cart."
+              }
+            >
               <EditableField
                 initialValues={{
                   name: "add_to_cart_message",
@@ -342,7 +352,12 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
-            <GridItem label={"Event On-Sale Date"}>
+            <GridItem
+              label={"Event On-Sale Date"}
+              tooltip={
+                "If specified, the event remains published but cannot be purchased. Instead, a form is shown to the user where they can enter their email to get notified when the event does go on sale."
+              }
+            >
               <EditableField
                 initialValues={{
                   name: "available_at",
@@ -383,7 +398,12 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
-            <GridItem label={"External Order Link"}>
+            <GridItem
+              label={"External Order Link"}
+              tooltip={
+                "Sometimes you want a show to be on Jump but are selling it elsewhere. Specifying a link will give the customer the option to go to that page from the Jump event page."
+              }
+            >
               <EditableField
                 initialValues={{
                   name: "external_order_url",
@@ -398,7 +418,12 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
-            <GridItem label={"Widget Low Inventory Message"}>
+            <GridItem
+              label={"Widget Low Inventory Message"}
+              tooltip={
+                "This is shown in some widgets when inventory is low. It not specified, the default message of 'Low Inventory' is shown."
+              }
+            >
               <EditableField
                 initialValues={{
                   name: "low_inventory_message",
