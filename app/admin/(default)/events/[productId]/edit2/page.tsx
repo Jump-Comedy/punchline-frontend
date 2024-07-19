@@ -202,15 +202,17 @@ export default function Page({ params }: any) {
             display={product.venue.name}
           >
             {(props: any) => (
-              <SelectVenue
-                place_id={product.venue?.id}
-                place_name={product.venue?.name}
-                is_virtual={props.values.is_virtual}
-                onVirtualChange={(virtual) => {}}
-                onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("value", place_id)
-                }
-              />
+              <div className={"w-64"}>
+                <SelectVenue
+                  place_id={product.venue?.id}
+                  place_name={product.venue?.name}
+                  is_virtual={props.values.is_virtual}
+                  onVirtualChange={(virtual) => {}}
+                  onPlaceIdChange={(place_id) =>
+                    props.setFieldValue("value", place_id)
+                  }
+                />
+              </div>
             )}
           </EditableField>
         </GridItem>
