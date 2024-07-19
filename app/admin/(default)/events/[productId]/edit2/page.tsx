@@ -345,6 +345,27 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
+            <GridItem label={"External Order Link"}>
+              <EditableField
+                initialValues={{
+                  name: "external_order_url",
+                  value: product.externalOrderUrl,
+                }}
+                onSave={handleAttributeSave}
+                display={
+                  <div>
+                    {product.externalOrderUrl
+                      ? product.externalOrderUrl
+                      : "None, this event is sold on Jump."}
+                  </div>
+                }
+                emptyDisplay={"Add 'Add to Cart' Message"}
+              >
+                {(props: any) => (
+                  <TextInput name="value" label={"External Order Link"} />
+                )}
+              </EditableField>
+            </GridItem>
           </>
         )}
         {showMore && (
