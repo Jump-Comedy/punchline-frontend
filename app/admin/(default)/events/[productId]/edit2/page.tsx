@@ -27,6 +27,8 @@ import { isUtcShowtimeInFuture } from "@components/variant-info";
 import Image from "next/image";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import toast from "react-hot-toast";
+import DatePicker from "react-datepicker";
+import { formatAvailableDate } from "@utils/event-display-helpers";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -299,6 +301,47 @@ export default function Page({ params }: any) {
                       "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
                     }
                   />
+                )}
+              </EditableField>
+            </GridItem>
+            <GridItem label={"Event On-Sale Date"}>
+              <EditableField
+                initialValues={{
+                  name: "available_at",
+                  value: product.availableAt,
+                }}
+                onSave={handleAttributeSave}
+                display={
+                  <div className={"text-sm"}>
+                    {product.availableAt
+                      ? `Sale starts on ${formatAvailableDate(product)}`
+                      : "On sale when published"}
+                  </div>
+                }
+                emptyDisplay={"Add 'Add to Cart' Message"}
+              >
+                {(props: any) => (
+                  <div className={"flex flex-col"}>
+                    <div className={"label"}>
+                      <span className={"label-text"}>
+                        Date when event will go on sale. Until then a "Notify
+                        Me" option is presented.
+                      </span>
+                    </div>
+                    <DatePicker
+                      selected={
+                        props.values.value ? new Date(props.values.value) : null
+                      }
+                      showTimeSelect
+                      autoComplete="off"
+                      dateFormat={"MMM d, yyyy h:mm a"}
+                      className={"input input-bordered"}
+                      name={`availableAt`}
+                      onChange={(date: any) => {
+                        props.setFieldValue(`value`, date);
+                      }}
+                    />
+                  </div>
                 )}
               </EditableField>
             </GridItem>
