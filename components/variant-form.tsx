@@ -197,7 +197,12 @@ export default function VariantForm({
           )}
           {showMore && (
             <div>
-              <GridItem label={"Stop Selling At"}>
+              <GridItem
+                label={"Stop Selling At"}
+                tooltip={
+                  "Leave blank if you want to stop sales right before showtime. If you want to stop selling before the event date, specify a date."
+                }
+              >
                 <EditableField
                   initialValues={{
                     name: "stop_selling_at",
@@ -226,7 +231,12 @@ export default function VariantForm({
                   )}
                 </EditableField>
               </GridItem>
-              <GridItem label={"Subtitle"}>
+              <GridItem
+                label={"Subtitle"}
+                tooltip={
+                  "Shown right on the ticket and next to show information. Fill this out if you want the user to read something for sure."
+                }
+              >
                 <EditableField
                   initialValues={{
                     name: "title",
@@ -242,7 +252,12 @@ export default function VariantForm({
                   )}
                 </EditableField>
               </GridItem>
-              <GridItem label={"Pay What You Like (Price is Minimum)"}>
+              <GridItem
+                label={"Pay What You Like (Price is Minimum)"}
+                tooltip={
+                  "When enabled, customers can choose what price to pay with the Price field being the minimum price they can pay."
+                }
+              >
                 <div className={"flex gap-x-2 items-center"}>
                   <div>
                     <EditableToggleField
@@ -288,7 +303,12 @@ export default function VariantForm({
                   )}
                 </div>
               </GridItem>
-              <GridItem label={"Absorb Service Fees"}>
+              <GridItem
+                label={"Absorb Service Fees"}
+                tooltip={
+                  "When on, the service fee is NOT passed to the customer but absorbed by yourself."
+                }
+              >
                 <EditableToggleField
                   defaultChecked={
                     variant.serviceFeeStrategy === ServiceFeeStrategy.ABSORB
@@ -308,7 +328,12 @@ export default function VariantForm({
               </GridItem>
               <>
                 {isTaxable && (
-                  <GridItem label={"Absorb Taxes"}>
+                  <GridItem
+                    label={"Absorb Taxes"}
+                    tooltip={
+                      "When enabled, the tax on the ticket is not paid by customer but deducted from the price of the ticket and covered by you."
+                    }
+                  >
                     <EditableToggleField
                       defaultChecked={
                         variant.taxStrategy === TaxStrategy.ABSORB
@@ -328,7 +353,12 @@ export default function VariantForm({
                   </GridItem>
                 )}
               </>
-              <GridItem label={"Low Stock Alert"}>
+              <GridItem
+                label={"Low Stock Alert"}
+                tooltip={
+                  "When there are this many tickets left to be sold, a low stock alert appears on the page"
+                }
+              >
                 <EditableField
                   initialValues={{
                     name: "low_inventory_warning_threshold",
@@ -357,7 +387,12 @@ export default function VariantForm({
 
               <>
                 {seatingCharts && seatingCharts.length !== 0 && (
-                  <GridItem label={"Seating Chart"}>
+                  <GridItem
+                    label={"Seating Chart"}
+                    tooltip={
+                      "The seating chart for this show - you can configure more seating charts under 'Seating Charts' in the left-hand  menu."
+                    }
+                  >
                     <EditableField
                       initialValues={{
                         name: "seating_chart_id",
@@ -503,7 +538,12 @@ export default function VariantForm({
                   )}
                 </EditableField>
               </GridItem>
-              <GridItem label={"Send Reminder Email"}>
+              <GridItem
+                label={"Send Reminder Email"}
+                tooltip={
+                  "Whether the customers receive an event reminder email a day before the show"
+                }
+              >
                 <div className={"flex gap-x-2 items-center"}>
                   <div>
                     <EditableToggleField
