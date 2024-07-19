@@ -31,6 +31,8 @@ import DatePicker from "react-datepicker";
 import { formatAvailableDate } from "@utils/event-display-helpers";
 import { SelectInput } from "@components/forms/select-input";
 import { useAccount } from "@hooks/account";
+import CopyUrl from "@components/copy-url";
+import { FaCopy } from "react-icons/fa";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -83,9 +85,19 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <h2 className={"text-xl font-bold bg-gray-200 p-2 rounded mb-2"}>
-        Basic Event Info
-      </h2>
+      <div className={"flex justify-between  bg-gray-200 p-2 rounded mb-2"}>
+        <h2 className={"text-xl font-bold"}>Basic Event Info</h2>
+        <div className={"flex gap-x-2 items-center"}>
+          <div>
+            <CopyUrl path={`/e/${product.handle}`}>
+              <div className="btn btn-accent btn-xs">
+                <FaCopy />
+                Copy URL / QR Code
+              </div>
+            </CopyUrl>
+          </div>
+        </div>
+      </div>
       <div className={"overflow-x-auto"}>
         <GridItem label={"Poster"}>
           <EditableField
