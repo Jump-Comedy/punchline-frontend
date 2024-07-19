@@ -352,17 +352,26 @@ export default function Page({ params }: any) {
                   value: product.externalOrderUrl,
                 }}
                 onSave={handleAttributeSave}
-                display={
-                  <div>
-                    {product.externalOrderUrl
-                      ? product.externalOrderUrl
-                      : "None, this event is sold on Jump."}
-                  </div>
-                }
-                emptyDisplay={"Add 'Add to Cart' Message"}
+                display={product.externalOrderUrl}
+                emptyDisplay={"None, this event is sold on Jump."}
               >
                 {(props: any) => (
                   <TextInput name="value" label={"External Order Link"} />
+                )}
+              </EditableField>
+            </GridItem>
+            <GridItem label={"Widget Low Inventory Message"}>
+              <EditableField
+                initialValues={{
+                  name: "low_inventory_message",
+                  value: product.lowInventoryMessage,
+                }}
+                onSave={handleAttributeSave}
+                display={product.lowInventoryMessage}
+                emptyDisplay={"None"}
+              >
+                {(props: any) => (
+                  <TextInput name="value" label={"Low Inventory Message"} />
                 )}
               </EditableField>
             </GridItem>
