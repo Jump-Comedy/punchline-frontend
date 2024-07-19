@@ -35,7 +35,7 @@ export default function Editable({
             onClick={isButton && onSave ? onSave : undefined}
             type={isButton ? "button" : "submit"}
             className={
-              "link text-xs  bg-jump text-white rounded p-1 no-underline"
+              "link text-sm bg-jump text-white rounded p-1 no-underline"
             }
           >
             Save
@@ -43,7 +43,7 @@ export default function Editable({
           <button
             type={"button"}
             onClick={() => setEditing(false)}
-            className={"link text-xs bg-gray-100 rounded p-1 no-underline"}
+            className={"link text-sm bg-gray-100 rounded p-1 no-underline"}
           >
             Cancel
           </button>
