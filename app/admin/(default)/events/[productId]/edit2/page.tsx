@@ -328,7 +328,7 @@ export default function Page({ params }: any) {
             <GridItem
               label={"Add to Cart Message"}
               tooltip={
-                "The customer is shown this message when they add this event to their cart. They have to acknowledge they saw this message before it can be added to cart."
+                "The customer is shown this message when they add this event to their cart. They have to acknowledge they saw this message before it can be added to cart. Use it for things you REALLY want the customer to read before buying."
               }
             >
               <EditableField
@@ -338,7 +338,7 @@ export default function Page({ params }: any) {
                 }}
                 onSave={handleAttributeSave}
                 display={product.add_to_cart_message}
-                emptyDisplay={"Add 'Add to Cart' Message"}
+                emptyDisplay={"None"}
               >
                 {(props: any) => (
                   <TextInput
@@ -377,8 +377,8 @@ export default function Page({ params }: any) {
                   <div className={"flex flex-col"}>
                     <div className={"label"}>
                       <span className={"label-text"}>
-                        Date when event will go on sale. Until then a "Notify
-                        Me" option is presented.
+                        Date when event will go on sale. Until then a
+                        &quot;Notify Me&quot; option is presented.
                       </span>
                     </div>
                     <DatePicker
