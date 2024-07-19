@@ -29,6 +29,8 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import toast from "react-hot-toast";
 import DatePicker from "react-datepicker";
 import { formatAvailableDate } from "@utils/event-display-helpers";
+import { SelectInput } from "@components/forms/select-input";
+import { useAccount } from "@hooks/account";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -39,6 +41,7 @@ export default function Page({ params }: any) {
   const [showToggleShowsInPastOption, setShowToggleShowsInPastOption] =
     useState<boolean>();
   const [showOlderShows, setShowOlderShows] = useState(false);
+  const account = useAccount();
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
@@ -66,6 +69,7 @@ export default function Page({ params }: any) {
 
   if (
     !product ||
+    !account ||
     !productCategories ||
     showToggleShowsInPastOption === undefined
   )
@@ -281,6 +285,26 @@ export default function Page({ params }: any) {
                   await handleAttributeSave({ name: "is_taxable", value });
                 }}
               />
+            </GridItem>
+            <GridItem label={"Created By"}>
+              <EditableField
+                initialValues={{
+                  name: "created_by",
+                  value: product.createdBy.id,
+                }}
+                onSave={handleAttributeSave}
+                display={product.createdBy.email}
+              >
+                {(props: any) => (
+                  <SelectInput
+                    label={"Created By"}
+                    name={"value"}
+                    optionValueField={"id"}
+                    optionDisplayField={"email"}
+                    options={account.users}
+                  />
+                )}
+              </EditableField>
             </GridItem>
             <GridItem label={"Add to Cart Message"}>
               <EditableField
