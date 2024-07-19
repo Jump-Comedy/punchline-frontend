@@ -26,6 +26,7 @@ import { RadioInput } from "@components/forms/radio-input";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { CheckboxInput } from "@components/forms/checkbox-input";
 
 export default function Page({ params }: any) {
   const [openAddSection, setOpenAddSection] = useState(false);
@@ -454,6 +455,9 @@ export default function Page({ params }: any) {
                 seatNumber: seat.seatNumber,
                 seatLabel: seat.seatLabel,
                 rowLabel: seat.rowLabel,
+                is_accessible_seating: seat.is_accessible_seating
+                  ? seat.is_accessible_seating
+                  : false,
               }}
               onSubmit={(values) => {
                 editSeatCallback.fn({ action: "save", values });
@@ -510,6 +514,13 @@ export default function Page({ params }: any) {
                         </button>
                       </div>
                     </div>
+
+                    <CheckboxInput
+                      name={"is_accessible_seating"}
+                      label={"Is Accessible?"}
+                      value={true}
+                      defaultChecked={props.values.is_accessible_seating}
+                    />
 
                     <TextInput
                       name={"seatNumber"}

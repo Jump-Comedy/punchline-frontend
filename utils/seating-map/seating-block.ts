@@ -64,6 +64,7 @@ function addSeatEditOption(s: Seat, parent: any, onSeatEditHandler: any) {
           s.rowLabel = payload.values.rowLabel;
           s.seatLabel = payload.values.seatLabel;
           s.seatNumber = payload.values.seatNumber;
+          s.is_accessible_seating = payload.values.is_accessible_seating;
         }
       });
     }
@@ -224,7 +225,9 @@ export class SeatingBlock extends Container {
     let seatWidth = 0;
     for (const c of seatingBlockSavedState.children) {
       if (c.type === "Seat") {
-        const seat = await Seat.createNonInteractiveSeat();
+        const seat = await Seat.createNonInteractiveSeat({
+          is_accessible_seating: c.is_accessible_seating,
+        });
         Object.assign(seat, c);
         sb.addChild(seat);
         const price = seat_prices.find((sp) => sp.seat_identifier === seat.id);

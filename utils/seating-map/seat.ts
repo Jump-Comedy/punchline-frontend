@@ -7,6 +7,7 @@ export const openImageUrl = "https://i.imgur.com/kCHY0kV.png";
 export const selectedImageUrl = "https://i.imgur.com/5BmurRv.png";
 export const blockedImageUrl = "https://i.imgur.com/maoMyjo.png";
 export const reservedImageUrl = "https://i.imgur.com/EMNadzc.png";
+export const accessibleSeatingUrl = "https://i.imgur.com/193tHOn.png";
 export enum SeatStatus {
   OPEN = "open",
   BLOCKED = "blocked",
@@ -27,6 +28,7 @@ export class Seat extends Sprite {
   price: number = 0;
   currency_code: string = "";
   rowLabel: string = "";
+  is_accessible_seating: boolean = false;
   seatLabel: string = "";
   originalRowLabel: string = "";
   originalSeatLabel: string = "";
@@ -52,13 +54,17 @@ export class Seat extends Sprite {
     }
   }
 
-  static async createNonInteractiveSeat(): Promise<Seat> {
+  static async createNonInteractiveSeat(options?: {
+    is_accessible_seating?: boolean;
+  }): Promise<Seat> {
     const seat = new Seat();
     seat.status = SeatStatus.OPEN;
     seat.interactive = true;
     seat.id = uuidv4();
     seat.scale = { x: 0.1, y: 0.1 };
-    seat.texture = await Texture.fromURL(openImageUrl);
+    seat.texture = await Texture.fromURL(
+      options?.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
+    );
     return seat;
   }
 
@@ -86,7 +92,9 @@ export class Seat extends Sprite {
     if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
       this.texture = await Texture.fromURL(selectedImageUrl);
     } else if (this.status === SeatStatus.OPEN) {
-      this.texture = await Texture.fromURL(openImageUrl);
+      this.texture = await Texture.fromURL(
+        this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
+      );
     } else {
       this.texture = await Texture.fromURL(occupiedImageUrl);
     }
@@ -104,6 +112,7 @@ export class Seat extends Sprite {
       yIndex: this.yIndex,
       visible: this.visible,
       type: "Seat",
+      is_accessible_seating: this.is_accessible_seating,
       x: this.x,
       y: this.y,
       scale: {
@@ -120,7 +129,9 @@ export class Seat extends Sprite {
     ) {
       this.texture = await Texture.fromURL(reservedImageUrl);
     } else if (this.status === SeatStatus.OPEN) {
-      this.texture = await Texture.fromURL(openImageUrl);
+      this.texture = await Texture.fromURL(
+        this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
+      );
     } else if (this.status === SeatStatus.BLOCKED) {
       this.texture = await Texture.fromURL(blockedImageUrl);
     } else if (this.status === SeatStatus.TAKEN) {
