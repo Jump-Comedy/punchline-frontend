@@ -192,7 +192,7 @@ export default function VariantForm({
           {!showMore && (
             <ShowMoreLess
               is_more={showMore}
-              onClick={(new_value) => setShowMore(new_value)}
+              onClick={() => setShowMore(true)}
             />
           )}
           <div>
@@ -583,7 +583,7 @@ export default function VariantForm({
           {showMore && (
             <ShowMoreLess
               is_more={showMore}
-              onClick={(new_value) => setShowMore(new_value)}
+              onClick={() => setShowMore(false)}
             />
           )}
         </div>
