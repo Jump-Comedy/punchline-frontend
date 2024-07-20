@@ -156,6 +156,41 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
+        <GridItem label={"Status"}>
+          <EditableToggleField
+            defaultChecked={product.status === "published"}
+            offValue={"draft"}
+            onValue={"published"}
+            onText={"Event is published"}
+            offText={"Event is in draft"}
+            onSave={async (value: string) => {
+              await handleAttributeSave({ name: "status", value });
+            }}
+          />
+        </GridItem>
+        <GridItem label={"Venue"}>
+          <EditableField
+            initialValues={{
+              name: "place",
+            }}
+            onSave={handleAttributeSave}
+            display={product.venue.name}
+          >
+            {(props: any) => (
+              <div className={"w-64"}>
+                <SelectVenue
+                  place_id={product.venue?.id}
+                  place_name={product.venue?.name}
+                  is_virtual={props.values.is_virtual}
+                  onVirtualChange={(virtual) => {}}
+                  onPlaceIdChange={(place_id) =>
+                    props.setFieldValue("value", place_id)
+                  }
+                />
+              </div>
+            )}
+          </EditableField>
+        </GridItem>
         {!showMore && (
           <ShowMoreLess
             is_more={showMore}
@@ -185,6 +220,199 @@ export default function Page({ params }: any) {
                         />
                       </div>
                     </div>
+                  )}
+                </EditableField>
+              </GridItem>
+              {productCategories.length > 1 && (
+                <GridItem label={"Categories"}>
+                  <EditableField
+                    initialValues={{
+                      name: "product_categories",
+                      value: product.categories.map((pc) => pc.id),
+                    }}
+                    onSave={handleAttributeSave}
+                    display={
+                      <div className={"flex gap-x-2"}>
+                        {product.categories.map((pc) => (
+                          <div
+                            key={pc.id}
+                            className={
+                              "p-1 text-xs text-black bg-gray-300 rounded"
+                            }
+                          >
+                            {pc.name}
+                          </div>
+                        ))}
+                      </div>
+                    }
+                  >
+                    {(props: any) => (
+                      <div>
+                        {productCategories.map((pc, idx) => (
+                          <CheckboxInput
+                            key={pc.id}
+                            defaultChecked={product.categories
+                              .map((pc) => pc.id)
+                              .includes(pc.id)}
+                            label={pc.name}
+                            name={"value"}
+                            value={pc.id}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </EditableField>
+                </GridItem>
+              )}
+              <GridItem label={"Tax"}>
+                <EditableToggleField
+                  defaultChecked={product.isTaxable}
+                  offValue={false}
+                  onValue={true}
+                  onText={"Tax is charged"}
+                  offText={"Tax is not charged"}
+                  onSave={async (value: string) => {
+                    await handleAttributeSave({ name: "is_taxable", value });
+                  }}
+                />
+              </GridItem>
+              <GridItem
+                label={"Created By"}
+                tooltip={
+                  "The person that created the event. By default, order notifications are sent to this email."
+                }
+              >
+                <EditableField
+                  initialValues={{
+                    name: "created_by",
+                    value: product.createdBy.id,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={product.createdBy.email}
+                >
+                  {(props: any) => (
+                    <SelectInput
+                      label={"Created By"}
+                      name={"value"}
+                      optionValueField={"id"}
+                      optionDisplayField={"email"}
+                      options={account.users}
+                    />
+                  )}
+                </EditableField>
+              </GridItem>
+              <GridItem
+                label={"Add to Cart Message"}
+                tooltip={
+                  "The customer is shown this message when they add this event to their cart. They have to acknowledge they saw this message before it can be added to cart. Use it for things you REALLY want the customer to read before buying."
+                }
+              >
+                <EditableField
+                  initialValues={{
+                    name: "add_to_cart_message",
+                    value: product.add_to_cart_message,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={product.add_to_cart_message}
+                  emptyDisplay={"None"}
+                >
+                  {(props: any) => (
+                    <TextInput
+                      textarea={true}
+                      name="value"
+                      label={"Add to Cart Message"}
+                      placeholder={
+                        "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
+                      }
+                    />
+                  )}
+                </EditableField>
+              </GridItem>
+              <GridItem
+                label={"Event On-Sale Date"}
+                tooltip={
+                  "If specified, the event remains published but cannot be purchased. Instead, a form is shown to the user where they can enter their email to get notified when the event does go on sale."
+                }
+              >
+                <EditableField
+                  initialValues={{
+                    name: "available_at",
+                    value: product.availableAt,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={
+                    <div className={"text-sm"}>
+                      {product.availableAt
+                        ? `Sale starts on ${formatAvailableDate(product)}`
+                        : "On sale when published"}
+                    </div>
+                  }
+                  emptyDisplay={"Add 'Add to Cart' Message"}
+                >
+                  {(props: any) => (
+                    <div className={"flex flex-col"}>
+                      <div className={"label"}>
+                        <span className={"label-text"}>
+                          Date when event will go on sale. Until then a
+                          &quot;Notify Me&quot; option is presented.
+                        </span>
+                      </div>
+                      <DatePicker
+                        selected={
+                          props.values.value
+                            ? new Date(props.values.value)
+                            : null
+                        }
+                        showTimeSelect
+                        autoComplete="off"
+                        dateFormat={"MMM d, yyyy h:mm a"}
+                        className={"input input-bordered"}
+                        name={`availableAt`}
+                        onChange={(date: any) => {
+                          props.setFieldValue(`value`, date);
+                        }}
+                      />
+                    </div>
+                  )}
+                </EditableField>
+              </GridItem>
+              <GridItem
+                label={"External Order Link"}
+                tooltip={
+                  "Sometimes you want a show to be on Jump but are selling it elsewhere. Specifying a link will give the customer the option to go to that page from the Jump event page."
+                }
+              >
+                <EditableField
+                  initialValues={{
+                    name: "external_order_url",
+                    value: product.externalOrderUrl,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={product.externalOrderUrl}
+                  emptyDisplay={"None, this event is sold on Jump."}
+                >
+                  {(props: any) => (
+                    <TextInput name="value" label={"External Order Link"} />
+                  )}
+                </EditableField>
+              </GridItem>
+              <GridItem
+                label={"Widget Low Inventory Message"}
+                tooltip={
+                  "This is shown in some widgets when inventory is low. It not specified, the default message of 'Low Inventory' is shown."
+                }
+              >
+                <EditableField
+                  initialValues={{
+                    name: "low_inventory_message",
+                    value: product.lowInventoryMessage,
+                  }}
+                  onSave={handleAttributeSave}
+                  display={product.lowInventoryMessage}
+                  emptyDisplay={"None"}
+                >
+                  {(props: any) => (
+                    <TextInput name="value" label={"Low Inventory Message"} />
                   )}
                 </EditableField>
               </GridItem>
@@ -223,6 +451,20 @@ export default function Page({ params }: any) {
           </div>
         </div>
         <div>
+          <div className={"flex flex-col gap-4"}>
+            {product.variants.map((v) => (
+              <React.Fragment key={v.id}>
+                {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
+                  <VariantForm
+                    showDeleteOption={product.variants.length > 1}
+                    isTaxable={product.isTaxable}
+                    variant={v}
+                    onSave={() => refetch()}
+                  />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
           {showAddVariantForm && (
             <AddVariant
               onSuccess={(variant) => {
