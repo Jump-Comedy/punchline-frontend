@@ -195,7 +195,10 @@ export default function Page({ params }: any) {
           <ShowMoreLess
             key={"product-show-more-false"}
             is_more={false}
-            onClick={() => setShowMore(true)}
+            onClick={() => {
+              alert("setting it to true");
+              setShowMore(true);
+            }}
           />
         )}
         <div>
@@ -424,7 +427,10 @@ export default function Page({ params }: any) {
           <ShowMoreLess
             key={"product-show-more-true"}
             is_more={true}
-            onClick={() => setShowMore(false)}
+            onClick={() => {
+              alert("setting it to false");
+              setShowMore(false);
+            }}
           />
         )}
         <div
