@@ -223,6 +223,20 @@ export default function Page({ params }: any) {
           </div>
         </div>
         <div>
+          <div className={"flex flex-col gap-4"}>
+            {product.variants.map((v) => (
+              <React.Fragment key={v.id}>
+                {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
+                  <VariantForm
+                    showDeleteOption={product.variants.length > 1}
+                    isTaxable={product.isTaxable}
+                    variant={v}
+                    onSave={() => refetch()}
+                  />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
           {showAddVariantForm && (
             <AddVariant
               onSuccess={(variant) => {
