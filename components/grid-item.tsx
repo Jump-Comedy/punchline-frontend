@@ -9,7 +9,7 @@ export default function GridItem({
   tooltip?: string | React.ReactNode;
 }) {
   return (
-    <div className={"flex border-b items-start p-3 border-gray-100"}>
+    <div className={"flex border-b items-start p-3 gap-4 border-gray-100"}>
       <div className={"w-1/4 text-sm flex items-center gap-x-1"}>
         <div className={"font-bold"}>{label}</div>
         {tooltip && (
