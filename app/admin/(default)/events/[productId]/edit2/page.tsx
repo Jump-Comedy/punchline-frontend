@@ -156,31 +156,6 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
-        <GridItem label={"Description"}>
-          <EditableField
-            initialValues={{
-              name: "description",
-              value: product.description,
-            }}
-            onSave={handleAttributeSave}
-            display={
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: product.description as string,
-                }}
-              ></div>
-            }
-          >
-            {(props: any) => (
-              <TiptapEditor
-                onUpdate={(html: string) => {
-                  props.setFieldValue("value", html);
-                }}
-                content={product.description as string}
-              />
-            )}
-          </EditableField>
-        </GridItem>
         <GridItem label={"Status"}>
           <EditableToggleField
             defaultChecked={product.status === "published"}
