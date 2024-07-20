@@ -98,15 +98,6 @@ export default function Page({ params }: any) {
           </div>
         </div>
       </div>
-      <div>
-        <input
-          type={"checkbox"}
-          className={"toggle"}
-          defaultChecked={showMore}
-          onChange={(e) => setShowMore(e.target.checked)}
-        />{" "}
-        Show More
-      </div>
       <div className={"overflow-x-auto"}>
         <GridItem label={"Poster"}>
           <EditableField
@@ -200,6 +191,15 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
+        {!showMore && (
+          <ShowMoreLess
+            is_more={false}
+            onChange={() => {
+              alert("setting it to true");
+              setShowMore(true);
+            }}
+          />
+        )}
         <div>
           {showMore && (
             <React.Fragment key={`show-more-content-${product.id}`}>
@@ -422,6 +422,15 @@ export default function Page({ params }: any) {
             </React.Fragment>
           )}
         </div>
+        {showMore && (
+          <ShowMoreLess
+            is_more={true}
+            onChange={() => {
+              alert("setting it to false");
+              setShowMore(false);
+            }}
+          />
+        )}
         <div
           className={
             "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
