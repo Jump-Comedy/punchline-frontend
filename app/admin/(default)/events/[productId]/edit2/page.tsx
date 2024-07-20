@@ -193,6 +193,7 @@ export default function Page({ params }: any) {
         </GridItem>
         {!showMore && (
           <ShowMoreLess
+            key={"product-show-more-false"}
             is_more={showMore}
             onClick={(new_value) => setShowMore(new_value)}
           />
@@ -421,6 +422,7 @@ export default function Page({ params }: any) {
         </div>
         {showMore && (
           <ShowMoreLess
+            key={"product-show-more-true"}
             is_more={showMore}
             onClick={(new_value) => setShowMore(new_value)}
           />
