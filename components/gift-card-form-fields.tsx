@@ -33,6 +33,8 @@ export type GiftCardValues = {
   reservation_option_on_checkout: boolean;
   pass_usage_limit?: number;
   rank?: number;
+  manage_inventory?: boolean;
+  ticketsSoldCount: number;
 };
 
 type GiftCardFormFields = {
@@ -90,10 +92,18 @@ export default function GiftCardFormFields({
               )}
               {props.values.isPass && (
                 <div className={"w-64"}>
-                  <TextInput
-                    label={"Quantity Remaining (Leave blank for unlimited)"}
-                    name={`inventory_quantity`}
+                  <CheckboxInput
+                    name={"manage_inventory"}
+                    value={true}
+                    label={"Manage Inventory (leave unchecked for unlimited)"}
+                    defaultChecked={props.values.manage_inventory}
                   />
+                  {props.values.manage_inventory && (
+                    <TextInput
+                      label={`Total Inventory (Sold ${props.values.ticketsSoldCount})`}
+                      name={`inventory_quantity`}
+                    />
+                  )}
                   <TextInput
                     label={"Pass Usage Limit (Leave blank for all shows)"}
                     name={`pass_usage_limit`}
