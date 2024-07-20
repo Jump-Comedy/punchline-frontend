@@ -12,6 +12,7 @@ export default function ShowMoreLess({
     <>
       <div className={"flex w-full text-center justify-center"}>
         <button
+          type={"button"}
           className={"text-gray-500 p-2 text-sm flex items-center gap-x-2"}
           onClick={() => onClick(!is_more)}
         >

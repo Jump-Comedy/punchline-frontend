@@ -196,7 +196,7 @@ export default function VariantForm({
             />
           )}
           {showMore && (
-            <div>
+            <div key={`show-more-content-${variant.id}`}>
               <GridItem
                 label={"Stop Selling At"}
                 tooltip={

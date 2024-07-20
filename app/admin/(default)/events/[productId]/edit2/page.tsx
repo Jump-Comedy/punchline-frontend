@@ -223,7 +223,7 @@ export default function Page({ params }: any) {
           />
         )}
         {showMore && (
-          <>
+          <React.Fragment key={`show-more-content-${product.id}`}>
             <GridItem label={"Event URL"}>
               <EditableField
                 initialValues={{ name: "handle", value: product.handle }}
@@ -438,7 +438,7 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
-          </>
+          </React.Fragment>
         )}
         {showMore && (
           <ShowMoreLess
