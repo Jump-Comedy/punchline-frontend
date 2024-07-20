@@ -193,7 +193,6 @@ export default function Page({ params }: any) {
         </GridItem>
         {!showMore && (
           <ShowMoreLess
-            key={"product-show-more-false"}
             is_more={false}
             onChange={() => {
               alert("setting it to true");
@@ -425,7 +424,6 @@ export default function Page({ params }: any) {
         </div>
         {showMore && (
           <ShowMoreLess
-            key={"product-show-more-true"}
             is_more={true}
             onChange={() => {
               alert("setting it to false");
