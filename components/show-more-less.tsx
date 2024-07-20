@@ -1,13 +1,12 @@
 import { FaArrowAltCircleDown, FaArrowAltCircleUp } from "react-icons/fa";
 import * as React from "react";
-import { useEffect, useState } from "react";
 
 export default function ShowMoreLess({
-  onClick,
+  onChange,
   is_more,
 }: {
   is_more: boolean;
-  onClick: () => void;
+  onChange: () => void;
 }) {
   return (
     <>
@@ -17,7 +16,7 @@ export default function ShowMoreLess({
           className={"text-gray-500 p-2 text-sm flex items-center gap-x-2"}
           onClick={() => {
             alert("in show more less componnet");
-            onClick();
+            onChange();
           }}
         >
           <div>{is_more ? "Show Less" : "Show More"}</div>
