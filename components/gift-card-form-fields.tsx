@@ -95,7 +95,7 @@ export default function GiftCardFormFields({
                   <CheckboxInput
                     name={"manage_inventory"}
                     value={true}
-                    label={"Manage Inventory (leave unchecked for unlimited)"}
+                    label={"Limit sales (un-check for no limits)"}
                     defaultChecked={props.values.manage_inventory}
                   />
                   {props.values.manage_inventory && (
