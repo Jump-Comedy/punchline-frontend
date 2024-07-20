@@ -91,7 +91,7 @@ export default function GiftCardFormFields({
               {props.values.isPass && (
                 <div className={"w-64"}>
                   <TextInput
-                    label={"Quantity (Leave blank for unlimited)"}
+                    label={"Quantity Remaining (Leave blank for unlimited)"}
                     name={`inventory_quantity`}
                   />
                   <TextInput
