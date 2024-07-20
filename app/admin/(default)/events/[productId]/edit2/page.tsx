@@ -195,7 +195,7 @@ export default function Page({ params }: any) {
           <ShowMoreLess
             key={"product-show-more-false"}
             is_more={showMore}
-            onClick={(new_value) => setShowMore(new_value)}
+            onClick={(new_value) => setShowMore(true)}
           />
         )}
         <div>
@@ -424,7 +424,7 @@ export default function Page({ params }: any) {
           <ShowMoreLess
             key={"product-show-more-true"}
             is_more={showMore}
-            onClick={(new_value) => setShowMore(new_value)}
+            onClick={(new_value) => setShowMore(false)}
           />
         )}
         <div
