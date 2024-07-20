@@ -51,6 +51,7 @@ export default function Page({ params }: any) {
         onSubmit={updateHandler}
         initialValues={{
           pass_usage_limit: product.pass_usage_limit,
+          rank: product.rank,
           inventory_quantity: product.variants[0].inventory_quantity,
           reservation_option_on_checkout:
             product.reservation_option_on_checkout,

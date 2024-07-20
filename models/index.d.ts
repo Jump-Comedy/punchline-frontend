@@ -52,5 +52,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     add_to_cart_message: string;
     is_virtual: boolean;
     pass_usage_limit: number;
+    rank: number;
   }
 }
