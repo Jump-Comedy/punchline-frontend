@@ -65,7 +65,7 @@ export default function Page({ params }: any) {
     const result =
       product.variants.filter(
         (v) => v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
-      ).length !== 0 && product.variants.length > 1;
+      ).length !== 0 && product.variants.length > 0;
     setShowToggleShowsInPastOption(result);
   }, [product]);
 
@@ -448,15 +448,14 @@ export default function Page({ params }: any) {
         )}
         <div
           className={
-            "flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
+            "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
           }
         >
           <h2 className={"text-xl font-bold"}>Show Info</h2>
           <div className={"flex gap-x-2"}>
             {showToggleShowsInPastOption && (
               <div className={"flex gap-x-2 items-center"}>
-                <div className={"text-xs"}>Show Older Shows</div>
-
+                <div className={"text-xs"}>See Older Shows</div>
                 <input
                   onChange={(e) => setShowOlderShows(e.target.checked)}
                   type={"checkbox"}
