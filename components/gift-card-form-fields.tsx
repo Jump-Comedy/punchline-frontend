@@ -34,7 +34,7 @@ export type GiftCardValues = {
   pass_usage_limit?: number;
   rank?: number;
   manage_inventory?: boolean;
-  ticketsSoldCount: number;
+  ticketsSoldCount?: number;
 };
 
 type GiftCardFormFields = {
