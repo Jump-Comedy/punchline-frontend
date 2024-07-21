@@ -435,10 +435,9 @@ export default function Page({ params }: any) {
           </>
         )}
         <input
-          type={"button"}
-          value={"Toggle"}
+          type={"checkbox"}
           className={"toggle"}
-          onClick={() => setShowMore(!showMore)}
+          onChange={() => setShowMore(!showMore)}
         />
         <div
           className={
