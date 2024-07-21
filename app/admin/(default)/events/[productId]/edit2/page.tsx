@@ -216,12 +216,6 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
-        {!showMore && (
-          <ShowMoreLess
-            is_more={showMore}
-            onClick={() => setShowMore(!showMore)}
-          />
-        )}
         {showMore && (
           <>
             <GridItem label={"Event URL"}>
@@ -440,12 +434,10 @@ export default function Page({ params }: any) {
             </GridItem>
           </>
         )}
-        {showMore && (
-          <ShowMoreLess
-            is_more={showMore}
-            onClick={() => setShowMore(!showMore)}
-          />
-        )}
+        <ShowMoreLess
+          is_more={showMore}
+          onClick={() => setShowMore(!showMore)}
+        />
         <div
           className={
             "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
