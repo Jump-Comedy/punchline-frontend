@@ -86,6 +86,7 @@ export default function Page({ params }: any) {
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
       <input
+        className={"toggle"}
         type={"checkbox"}
         defaultChecked={showMore}
         onChange={(e) => setShowMore(e.target.checked)}
