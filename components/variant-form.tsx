@@ -85,6 +85,7 @@ export default function VariantForm({
           </a>
           <div className={"flex gap-x-4"}>
             <input
+              className={"toggle"}
               type={"checkbox"}
               defaultChecked={showMore}
               onChange={(e) => setShowMore(e.target.checked)}
