@@ -17,8 +17,9 @@ export default function ShowMoreLess({
       >
         <a
           href={"#"}
-          onClick={() => {
+          onClick={(e) => {
             onChange();
+            e.preventDefault();
             return false;
           }}
         >
