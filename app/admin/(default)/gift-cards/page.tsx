@@ -19,6 +19,7 @@ import TableColumn from "@components/tables/table-column";
 import { PageNameNew } from "@components/page-name-new";
 import Link from "next/link";
 import { formatDate } from "@utils/date";
+import DraftStatus from "@components/draft-status";
 
 export default function Page() {
   const account = useSelector(selectAccount);
@@ -92,6 +93,7 @@ export default function Page() {
                   </TableColumn>
                   <TableColumn>
                     <div className={"flex flex-col"}>
+                      <DraftStatus status={p.status} />
                       <TableLink href={`/admin/gift-cards/${p.id}/edit`}>
                         <span className={"text-lg lg:text-xl"}>{p.title}</span>
                       </TableLink>
