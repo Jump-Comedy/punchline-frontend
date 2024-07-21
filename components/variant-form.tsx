@@ -572,10 +572,9 @@ export default function VariantForm({
               </GridItem>
             </div>
           )}
-          <input
-            value={"Toggle"}
-            type={"button"}
-            onClick={() => setShowMore(!showMore)}
+          <ShowMoreLess
+            is_more={showMore}
+            onChange={() => setShowMore(!showMore)}
           />
         </div>
       </div>
