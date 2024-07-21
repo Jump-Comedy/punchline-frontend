@@ -85,6 +85,8 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
+      <button onClick={() => setShowMore(!showMore)}>Show More Toggle</button>
+
       <div className={"flex justify-between  bg-gray-200 p-2 rounded mb-2"}>
         <h2 className={"text-xl font-bold"}>Basic Event Info</h2>
         <div className={"flex gap-x-2 items-center"}>
@@ -434,7 +436,6 @@ export default function Page({ params }: any) {
             </GridItem>
           </>
         )}
-        <button onClick={() => setShowMore(!showMore)}>Show More Toggle</button>
         <div
           className={
             "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
