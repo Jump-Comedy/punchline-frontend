@@ -573,7 +573,7 @@ export default function VariantForm({
             </div>
           )}
           <button onClick={() => setShowMore(!showMore)}>
-            <ShowMoreLess is_more={showMore} />
+            Show More Toggle
           </button>
         </div>
       </div>
