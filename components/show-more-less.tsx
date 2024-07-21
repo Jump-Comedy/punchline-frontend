@@ -15,12 +15,7 @@ export default function ShowMoreLess({
         <button
           type={"button"}
           className={"text-gray-500 p-2 text-sm flex items-center gap-x-2"}
-          onClick={(e) => {
-            onClick();
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-          }}
+          onClick={onClick}
         >
           <div>{is_more ? "Show Less" : "Show More"}</div>
           <div>

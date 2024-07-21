@@ -189,6 +189,12 @@ export default function VariantForm({
               )}
             </EditableField>
           </GridItem>
+          {!showMore && (
+            <ShowMoreLess
+              is_more={showMore}
+              onClick={() => setShowMore(true)}
+            />
+          )}
           {showMore && (
             <div>
               <GridItem
@@ -572,10 +578,12 @@ export default function VariantForm({
               </GridItem>
             </div>
           )}
-          <ShowMoreLess
-            is_more={showMore}
-            onClick={() => setShowMore(!showMore)}
-          />
+          {showMore && (
+            <ShowMoreLess
+              is_more={showMore}
+              onClick={() => setShowMore(false)}
+            />
+          )}
         </div>
       </div>
 
