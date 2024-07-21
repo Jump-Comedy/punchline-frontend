@@ -18,9 +18,6 @@ export default function ShowMoreLess({
         <div
           onClick={(e) => {
             onChange();
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
           }}
         >
           <div className={"grow"}>{is_more ? "Show Less" : "Show More"}</div>

@@ -77,7 +77,7 @@ export default function Page({ params }: any) {
   )
     return <>Loading...</>;
   return (
-    <div>
+    <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
         <BreadcrumbsLastItem text={`Editing ${product.title}`} />
@@ -98,126 +98,126 @@ export default function Page({ params }: any) {
           </div>
         </div>
       </div>
-      <GridItem label={"Poster"}>
-        <EditableField
-          initialValues={{
-            name: "thumbnail",
-            value: product.thumbnail,
-            thumbnail: product.thumbnail,
-          }}
-          onSave={handleAttributeSave}
-          display={
-            <div className="avatar">
-              <div className="w-16 rounded">
-                <Image
-                  height={200}
-                  width={200}
-                  src={product.thumbnail as string}
-                  alt={product.title}
+      <div className={"overflow-x-auto"}>
+        <GridItem label={"Poster"}>
+          <EditableField
+            initialValues={{
+              name: "thumbnail",
+              value: product.thumbnail,
+              thumbnail: product.thumbnail,
+            }}
+            onSave={handleAttributeSave}
+            display={
+              <div className="avatar">
+                <div className="w-16 rounded">
+                  <Image
+                    height={200}
+                    width={200}
+                    src={product.thumbnail as string}
+                    alt={product.title}
+                  />
+                </div>
+              </div>
+            }
+          >
+            {(props: any) => (
+              <div>
+                <SingleImageUploadAndDisplay
+                  formProps={props}
+                  validateSquare={true}
+                  instructions={
+                    <div className={"text-xs text-gray-500"}>
+                      <span className={"font-bold"}>Must be square</span> and at
+                      least 400 pixels in width and height
+                    </div>
+                  }
+                  layout={"vertical"}
+                  onValidationFailed={(e: any) => {
+                    toast.error(e.message);
+                  }}
+                  onSuccessfulUpload={async (thumbnail: string) => {
+                    if (thumbnail) {
+                      props.setFieldValue("value", thumbnail);
+                    }
+                  }}
                 />
               </div>
-            </div>
-          }
-        >
-          {(props: any) => (
-            <div>
-              <SingleImageUploadAndDisplay
-                formProps={props}
-                validateSquare={true}
-                instructions={
-                  <div className={"text-xs text-gray-500"}>
-                    <span className={"font-bold"}>Must be square</span> and at
-                    least 400 pixels in width and height
-                  </div>
-                }
-                layout={"vertical"}
-                onValidationFailed={(e: any) => {
-                  toast.error(e.message);
+            )}
+          </EditableField>
+        </GridItem>
+        <GridItem label={"Title"}>
+          <EditableField
+            initialValues={{ name: "title", value: product.title }}
+            onSave={handleAttributeSave}
+            display={product.title}
+          >
+            {(props: any) => (
+              <TextInput label="Event Title" name="value" type="text" />
+            )}
+          </EditableField>
+        </GridItem>
+        <GridItem label={"Description"}>
+          <EditableField
+            initialValues={{
+              name: "description",
+              value: product.description,
+            }}
+            onSave={handleAttributeSave}
+            display={
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: product.description as string,
                 }}
-                onSuccessfulUpload={async (thumbnail: string) => {
-                  if (thumbnail) {
-                    props.setFieldValue("value", thumbnail);
+              ></div>
+            }
+          >
+            {(props: any) => (
+              <TiptapEditor
+                onUpdate={(html: string) => {
+                  props.setFieldValue("value", html);
+                }}
+                content={product.description as string}
+              />
+            )}
+          </EditableField>
+        </GridItem>
+        <GridItem label={"Status"}>
+          <EditableToggleField
+            defaultChecked={product.status === "published"}
+            offValue={"draft"}
+            onValue={"published"}
+            onText={"Event is published"}
+            offText={"Event is in draft"}
+            onSave={async (value: string) => {
+              await handleAttributeSave({ name: "status", value });
+            }}
+          />
+        </GridItem>
+        <GridItem label={"Venue"}>
+          <EditableField
+            initialValues={{
+              name: "place",
+            }}
+            onSave={handleAttributeSave}
+            display={product.venue.name}
+          >
+            {(props: any) => (
+              <div className={"w-64"}>
+                <SelectVenue
+                  place_id={product.venue?.id}
+                  place_name={product.venue?.name}
+                  is_virtual={props.values.is_virtual}
+                  onVirtualChange={(virtual) => {}}
+                  onPlaceIdChange={(place_id) =>
+                    props.setFieldValue("value", place_id)
                   }
-                }}
-              />
-            </div>
-          )}
-        </EditableField>
-      </GridItem>
-      <GridItem label={"Title"}>
-        <EditableField
-          initialValues={{ name: "title", value: product.title }}
-          onSave={handleAttributeSave}
-          display={product.title}
-        >
-          {(props: any) => (
-            <TextInput label="Event Title" name="value" type="text" />
-          )}
-        </EditableField>
-      </GridItem>
-      <GridItem label={"Description"}>
-        <EditableField
-          initialValues={{
-            name: "description",
-            value: product.description,
-          }}
-          onSave={handleAttributeSave}
-          display={
-            <div
-              dangerouslySetInnerHTML={{
-                __html: product.description as string,
-              }}
-            ></div>
-          }
-        >
-          {(props: any) => (
-            <TiptapEditor
-              onUpdate={(html: string) => {
-                props.setFieldValue("value", html);
-              }}
-              content={product.description as string}
-            />
-          )}
-        </EditableField>
-      </GridItem>
-      <GridItem label={"Status"}>
-        <EditableToggleField
-          defaultChecked={product.status === "published"}
-          offValue={"draft"}
-          onValue={"published"}
-          onText={"Event is published"}
-          offText={"Event is in draft"}
-          onSave={async (value: string) => {
-            await handleAttributeSave({ name: "status", value });
-          }}
-        />
-      </GridItem>
-      <GridItem label={"Venue"}>
-        <EditableField
-          initialValues={{
-            name: "place",
-          }}
-          onSave={handleAttributeSave}
-          display={product.venue.name}
-        >
-          {(props: any) => (
-            <div className={"w-64"}>
-              <SelectVenue
-                place_id={product.venue?.id}
-                place_name={product.venue?.name}
-                is_virtual={props.values.is_virtual}
-                onVirtualChange={(virtual) => {}}
-                onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("value", place_id)
-                }
-              />
-            </div>
-          )}
-        </EditableField>
-      </GridItem>
-      <div>
+                />
+              </div>
+            )}
+          </EditableField>
+        </GridItem>
         {showMore && (
-          <div>
+          <>
             <GridItem label={"Event URL"}>
               <EditableField
                 initialValues={{ name: "handle", value: product.handle }}
@@ -432,65 +432,65 @@ export default function Page({ params }: any) {
                 )}
               </EditableField>
             </GridItem>
-          </div>
+          </>
         )}
-      </div>
-      <ShowMoreLess
-        is_more={showMore}
-        onChange={() => setShowMore(!showMore)}
-      />
-      <div
-        className={
-          "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
-        }
-      >
-        <h2 className={"text-xl font-bold"}>Show Info</h2>
-        <div className={"flex gap-x-2"}>
-          {showToggleShowsInPastOption && (
-            <div className={"flex gap-x-2 items-center"}>
-              <div className={"text-xs"}>See Older Shows</div>
-              <input
-                onChange={(e) => setShowOlderShows(e.target.checked)}
-                type={"checkbox"}
-                className={"toggle toggle-success"}
-              />
-            </div>
-          )}
-          <button
-            className={"btn btn-sm btn-accent"}
-            onClick={() => setShowAddVariantForm(true)}
-          >
-            Create Show
-          </button>
-        </div>
-      </div>
-      <div>
-        <div className={"flex flex-col gap-4"}>
-          {product.variants.map((v) => (
-            <React.Fragment key={v.id}>
-              {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
-                <VariantForm
-                  showDeleteOption={product.variants.length > 1}
-                  isTaxable={product.isTaxable}
-                  variant={v}
-                  onSave={() => refetch()}
+        <ShowMoreLess
+          is_more={showMore}
+          onChange={() => setShowMore(!showMore)}
+        />
+        <div
+          className={
+            "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
+          }
+        >
+          <h2 className={"text-xl font-bold"}>Show Info</h2>
+          <div className={"flex gap-x-2"}>
+            {showToggleShowsInPastOption && (
+              <div className={"flex gap-x-2 items-center"}>
+                <div className={"text-xs"}>See Older Shows</div>
+                <input
+                  onChange={(e) => setShowOlderShows(e.target.checked)}
+                  type={"checkbox"}
+                  className={"toggle toggle-success"}
                 />
-              )}
-            </React.Fragment>
-          ))}
+              </div>
+            )}
+            <button
+              className={"btn btn-sm btn-accent"}
+              onClick={() => setShowAddVariantForm(true)}
+            >
+              Create Show
+            </button>
+          </div>
         </div>
-        {showAddVariantForm && (
-          <AddVariant
-            onSuccess={(variant) => {
-              refetch();
-              setShowAddVariantForm(false);
-              window.location.href = `#show-${variant.id}`;
-            }}
-            onClose={() => setShowAddVariantForm(false)}
-            productId={product.id}
-          />
-        )}
+        <div>
+          <div className={"flex flex-col gap-4"}>
+            {product.variants.map((v) => (
+              <React.Fragment key={v.id}>
+                {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
+                  <VariantForm
+                    showDeleteOption={product.variants.length > 1}
+                    isTaxable={product.isTaxable}
+                    variant={v}
+                    onSave={() => refetch()}
+                  />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+          {showAddVariantForm && (
+            <AddVariant
+              onSuccess={(variant) => {
+                refetch();
+                setShowAddVariantForm(false);
+                window.location.href = `#show-${variant.id}`;
+              }}
+              onClose={() => setShowAddVariantForm(false)}
+              productId={product.id}
+            />
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
