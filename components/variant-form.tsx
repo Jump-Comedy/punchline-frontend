@@ -84,11 +84,6 @@ export default function VariantForm({
             {getVariantShowtimeOnly(variant)}
           </a>
           <div className={"flex gap-x-4"}>
-            <input
-              type={"checkbox"}
-              defaultChecked={showMore}
-              onChange={(e) => setShowMore(e.target.checked)}
-            />
             <button type={"button"} onClick={() => setShowVariantInfo(variant)}>
               <FaInfo className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -194,6 +189,12 @@ export default function VariantForm({
               )}
             </EditableField>
           </GridItem>
+          {!showMore && (
+            <ShowMoreLess
+              is_more={showMore}
+              onClick={() => setShowMore(true)}
+            />
+          )}
           {showMore && (
             <div>
               <GridItem
@@ -576,6 +577,12 @@ export default function VariantForm({
                 </div>
               </GridItem>
             </div>
+          )}
+          {showMore && (
+            <ShowMoreLess
+              is_more={showMore}
+              onClick={() => setShowMore(false)}
+            />
           )}
         </div>
       </div>

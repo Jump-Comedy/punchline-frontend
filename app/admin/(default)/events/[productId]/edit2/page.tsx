@@ -85,11 +85,6 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <input
-        type={"checkbox"}
-        defaultChecked={showMore}
-        onChange={(e) => setShowMore(e.target.checked)}
-      />
       <div className={"flex justify-between  bg-gray-200 p-2 rounded mb-2"}>
         <h2 className={"text-xl font-bold"}>Basic Event Info</h2>
         <div className={"flex gap-x-2 items-center"}>
@@ -221,6 +216,12 @@ export default function Page({ params }: any) {
             )}
           </EditableField>
         </GridItem>
+        {!showMore && (
+          <ShowMoreLess
+            is_more={showMore}
+            onClick={() => setShowMore(!showMore)}
+          />
+        )}
         {showMore && (
           <>
             <GridItem label={"Event URL"}>
@@ -438,6 +439,12 @@ export default function Page({ params }: any) {
               </EditableField>
             </GridItem>
           </>
+        )}
+        {showMore && (
+          <ShowMoreLess
+            is_more={showMore}
+            onClick={() => setShowMore(!showMore)}
+          />
         )}
         <div
           className={
