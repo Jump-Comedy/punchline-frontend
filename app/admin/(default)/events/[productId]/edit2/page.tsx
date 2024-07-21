@@ -434,11 +434,9 @@ export default function Page({ params }: any) {
             </GridItem>
           </>
         )}
-        <input
-          type={"button"}
-          value={"Toggle"}
-          className={"toggle"}
-          onClick={() => setShowMore(!showMore)}
+        <ShowMoreLess
+          is_more={showMore}
+          onChange={() => setShowMore(!showMore)}
         />
         <div
           className={
