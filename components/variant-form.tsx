@@ -573,9 +573,9 @@ export default function VariantForm({
             </div>
           )}
           <input
-            type={"checkbox"}
-            className={"toggle"}
-            onChange={() => setShowMore(!showMore)}
+            value={"Toggle"}
+            type={"button"}
+            onClick={() => setShowMore(!showMore)}
           />
         </div>
       </div>
