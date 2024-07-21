@@ -12,15 +12,12 @@ export default function ShowMoreLess({
     <div className={"flex bg-green-300 w-full"}>
       <div
         className={
-          "text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2"
+          "cursor-pointer text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2"
         }
       >
-        <a
-          href={"#"}
+        <div
           onClick={(e) => {
             onChange();
-            e.preventDefault();
-            return false;
           }}
         >
           <div className={"grow"}>{is_more ? "Show Less" : "Show More"}</div>
@@ -31,7 +28,7 @@ export default function ShowMoreLess({
               <FaArrowAltCircleDown className={"text-gray-500"} />
             )}
           </div>
-        </a>
+        </div>
       </div>
     </div>
   );
