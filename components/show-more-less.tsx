@@ -15,7 +15,7 @@ export default function ShowMoreLess({
           "cursor-pointer text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2"
         }
       >
-        <div
+        <button
           onClick={(e) => {
             onChange();
             e.preventDefault();
@@ -31,7 +31,7 @@ export default function ShowMoreLess({
               <FaArrowAltCircleDown className={"text-gray-500"} />
             )}
           </div>
-        </div>
+        </button>
       </div>
     </div>
   );
