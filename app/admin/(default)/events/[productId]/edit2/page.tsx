@@ -434,9 +434,7 @@ export default function Page({ params }: any) {
             </GridItem>
           </>
         )}
-        <button onClick={() => setShowMore(!showMore)}>
-          <ShowMoreLess is_more={showMore} />
-        </button>
+        <button onClick={() => setShowMore(!showMore)}>Show More Toggle</button>
         <div
           className={
             "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
