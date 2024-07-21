@@ -9,30 +9,27 @@ export default function ShowMoreLess({
   onChange: () => void;
 }) {
   return (
-    <div className={"flex bg-green-300 w-full"}>
-      <div
+    <div className={"flex w-full"}>
+      <button
         className={
-          "cursor-pointer text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2"
+          "text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2"
         }
+        onClick={(e) => {
+          onChange();
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }}
       >
-        <button
-          onClick={(e) => {
-            onChange();
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-          }}
-        >
-          <div className={"grow"}>{is_more ? "Show Less" : "Show More"}</div>
-          <div className={"grow"}>
-            {is_more ? (
-              <FaArrowAltCircleUp className={"text-gray-500"} />
-            ) : (
-              <FaArrowAltCircleDown className={"text-gray-500"} />
-            )}
-          </div>
-        </button>
-      </div>
+        <div>{is_more ? "Show Less" : "Show More"}</div>
+        <div>
+          {is_more ? (
+            <FaArrowAltCircleUp className={"text-gray-500"} />
+          ) : (
+            <FaArrowAltCircleDown className={"text-gray-500"} />
+          )}
+        </div>
+      </button>
     </div>
   );
 }
