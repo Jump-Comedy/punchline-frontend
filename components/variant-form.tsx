@@ -84,6 +84,11 @@ export default function VariantForm({
             {getVariantShowtimeOnly(variant)}
           </a>
           <div className={"flex gap-x-4"}>
+            <input
+              type={"checkbox"}
+              className={"toggle"}
+              onChange={() => setShowMore(!showMore)}
+            />
             <button type={"button"} onClick={() => setShowVariantInfo(variant)}>
               <FaInfo className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -572,11 +577,6 @@ export default function VariantForm({
               </GridItem>
             </div>
           )}
-          <input
-            type={"checkbox"}
-            className={"toggle"}
-            onChange={() => setShowMore(!showMore)}
-          />
         </div>
       </div>
 
