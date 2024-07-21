@@ -85,11 +85,7 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <input
-        type={"checkbox"}
-        className={"toggle"}
-        onChange={() => setShowMore(!showMore)}
-      />
+      <button onClick={() => setShowMore(!showMore)}>Show More Toggle</button>
 
       <div className={"flex justify-between  bg-gray-200 p-2 rounded mb-2"}>
         <h2 className={"text-xl font-bold"}>Basic Event Info</h2>
