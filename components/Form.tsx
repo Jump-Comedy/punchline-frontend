@@ -113,6 +113,13 @@ export default function Form({
   if (!elements) return <></>;
   return (
     <>
+      <p className={"text-xs"}>
+        Payments are securely processed by{" "}
+        <a target={"_blank"} className={"link"} href={"https://stripe.com/"}>
+          Stripe
+        </a>
+        , the worldwide leader in payments processing.
+      </p>
       <PaymentElement id={"paymentElement"} />
       <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
         {!submittingPayment && (

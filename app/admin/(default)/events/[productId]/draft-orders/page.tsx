@@ -12,7 +12,10 @@ import { DraftOrderInvite, Product } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import AddDraftOrderInvite from "@components/add-draft-order-invite";
-import { getVariantShowtimeOnly } from "@components/variant-info";
+import {
+  getVariantShowtimeOnly,
+  isUtcShowtimeInFuture,
+} from "@components/variant-info";
 import { EventTabs } from "@components/event-tabs";
 import EmptyListState from "@components/empty-list-state";
 import EditDraftOrderInvite from "@components/edit-draft-order-invite";
@@ -25,6 +28,9 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { formatDate } from "@utils/date";
 import { SelectInput } from "@components/forms/select-input";
 import { FaCopy } from "react-icons/fa6";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import CopyUrl from "@components/copy-url";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -133,71 +139,49 @@ export default function Page({ params }: any) {
       </div>
 
       {invites.length !== 0 ? (
-        <div className={"flex gap-4"}>
-          {invites.map((d) => (
-            <div
-              key={d.id}
-              className={
-                "flex bordered border-2 rounded-xl p-4 max-w-sm flex-col"
-              }
-            >
-              <div className={"flex flex-col gap-4 items-start"}>
-                <table className={"table table-sm max-w-sm"}>
-                  <tbody>
-                    <tr>
-                      <td className={"pt-4"}>Showtimes</td>
-                      <td className={"pt-4"}>
-                        {" "}
-                        <button
-                          className={"link-primary"}
-                          onClick={() => setDraftOrderInvite(d)}
-                        >
-                          {d.draftOrderInviteVariants.map((v) =>
-                            getVariantShowtimeOnly(v.variant),
-                          )}
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>URL</td>
-                      <td className={"pt-4"}>
-                        <input
-                          type={"text text-xs"}
-                          value={`${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`}
-                        />
-                        <button
-                          onClick={() => {
-                            navigator.clipboard.writeText(
-                              `${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`,
-                            );
-                          }}
-                        >
-                          <FaCopy className={"w-4 h-4"} />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Max Tickets per Show per email</td>
-                      <td className={"pt-4"}>{d.maxTicketsPerShowPerEmail}</td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Max Tickets</td>
-                      <td className={"pt-4"}>{d.maxTickets}</td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Total Redemptions</td>
-                      <td className={"pt-4"}>{d.totalRedemptions}</td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Created At</td>
-                      <td className={"pt-4"}>{formatDate(d.created_at)}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-        </div>
+        <TableWrapper>
+          <thead className="bg-gray-50">
+            <tr>
+              <TableColumn heading={true}>Shows</TableColumn>
+              <TableColumn heading={true}>Status</TableColumn>
+              <TableColumn heading={true}>Edit</TableColumn>
+            </tr>
+          </thead>
+          <tbody>
+            {invites.map((d) => (
+              <tr key={d.id}>
+                <TableColumn classnames={"max-w-56"}>
+                  <button
+                    className={"link text-left"}
+                    onClick={() => setDraftOrderInvite(d)}
+                  >
+                    <div>
+                      {d.draftOrderInviteVariants
+                        .map((v) => getVariantShowtimeOnly(v.variant))
+                        .join(", ")}
+                    </div>
+                  </button>
+                  <div className={"text-xs text-gray-500 max-w-"}>
+                    {formatDate(d.created_at)}
+                  </div>
+                </TableColumn>
+                <TableColumn>
+                  {d.totalRedemptions} of {d.maxTickets} redeemed
+                  <div className={"text-xs text-gray-500"}>
+                    Max per email: {d.maxTicketsPerShowPerEmail}
+                  </div>
+                </TableColumn>
+                <TableColumn>
+                  <CopyUrl
+                    path={`/store/claim-tickets/${encodeURIComponent(d.code)}`}
+                  >
+                    <div className={"btn-accent btn-xs btn"}>Copy URL</div>
+                  </CopyUrl>
+                </TableColumn>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrapper>
       ) : (
         <EmptyListState list={invites} message="No comp invites exist." />
       )}
@@ -247,7 +231,9 @@ export default function Page({ params }: any) {
                     />
                     <SelectInput
                       label={"Showtime"}
-                      options={product.variants}
+                      options={product.variants.filter((v) =>
+                        isUtcShowtimeInFuture(v.startsAtUtc),
+                      )}
                       optionValueField={"id"}
                       optionDisplayField={(v: any) => getVariantShowtimeOnly(v)}
                       name={`variant_id`}
@@ -301,14 +287,16 @@ export default function Page({ params }: any) {
                         Which showtimes should this apply to?
                       </div>
                       <div>
-                        {product.variants.map((v) => (
-                          <CheckboxInput
-                            value={v.id}
-                            label={getVariantShowtimeOnly(v)}
-                            key={v.id}
-                            name={`variantIds`}
-                          />
-                        ))}
+                        {product.variants
+                          .filter((v) => isUtcShowtimeInFuture(v.startsAtUtc))
+                          .map((v) => (
+                            <CheckboxInput
+                              value={v.id}
+                              label={getVariantShowtimeOnly(v)}
+                              key={v.id}
+                              name={`variantIds`}
+                            />
+                          ))}
                       </div>
                     </div>
                     <TextInput

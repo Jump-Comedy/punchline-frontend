@@ -27,7 +27,9 @@ import {
   Product,
   ProductCategory,
   ReferenceData,
+  ReferralLink,
   Review,
+  ReviewAnalyzerResults,
   SeatPrice,
   Subscriber,
   Venue,
@@ -766,6 +768,12 @@ export const adsSlice = createApi({
         transformResponse: (response: { data: Contest }) => response.data,
       }),
     }),
+    deleteContest: builder.mutation<{ data: string }, number>({
+      query: (contest_id) => ({
+        url: `/api/contests/${contest_id}`,
+        method: "DELETE",
+      }),
+    }),
     createContestEntry: builder.mutation<
       ContestEntry,
       CreateContestEntryRequest
@@ -812,11 +820,84 @@ export const adsSlice = createApi({
     >({
       query: (params) => ({ url: `/api/reviews`, params }),
     }),
+    getReferralLinks: builder.query<ReferralLink[], string>({
+      query: (account_id) => ({
+        url: `/api/referral-links`,
+        params: { account_id },
+      }),
+      transformResponse: (response: { data: ReferralLink[] }) => response.data,
+    }),
+    createReferralLink: builder.mutation<
+      { status: string },
+      CreateReferralLinkRequest
+    >({
+      query: (payload) => ({
+        url: `/api/referral-links`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    deleteReferralLink: builder.mutation<{ status: string }, number>({
+      query: (id) => ({
+        url: `/api/referral-links/${id}`,
+        method: "DELETE",
+      }),
+    }),
+    updateReferralLink: builder.mutation<
+      { status: string },
+      UpdateReferralLinkRequest
+    >({
+      query: (payload) => ({
+        url: `/api/referral-links/${payload.id}`,
+        method: "PUT",
+        body: { ...payload, id: undefined },
+      }),
+    }),
+    getTicketsForVariant: builder.query<any, string>({
+      query: (variantId) => `/api/variants/${variantId}/tickets`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    getPublicTicketsForVariant: builder.query<
+      any,
+      { variantId: string; encryptedProductId: string }
+    >({
+      query: (payload) =>
+        `/store/variants/${payload.variantId}/tickets?encrypted_product_id=${payload.encryptedProductId}`,
+      transformResponse: (response: { data: any[] }) => response.data,
+    }),
+    getReviewsSummary: builder.query<
+      ReviewAnalyzerResults,
+      { product_id?: string; account_id: string }
+    >({
+      query: (params) => ({ url: `/api/reviews/summary`, params }),
+      transformResponse: (response: { data: ReviewAnalyzerResults }) =>
+        response.data,
+    }),
+    deleteAutomation: builder.mutation<{ status: string }, string>({
+      query: (id) => ({
+        url: `/api/automations/${id}`,
+        method: "DELETE",
+      }),
+    }),
+    getPasses: builder.query<Product[], { account_id?: string }>({
+      query: (params) => ({ url: `/store/passes`, params }),
+      transformResponse: (response: { data: Product[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetPassesQuery,
+  useDeleteContestMutation,
+  useDeleteAutomationMutation,
+  useLazyGetReviewsSummaryQuery,
+  useLazyGetPublicTicketsForVariantQuery,
+  useLazyGetTicketsForVariantQuery,
+  useUpdateReferralLinkMutation,
+  useDeleteReferralLinkMutation,
+  useCreateReferralLinkMutation,
+  useLazyGetReferralLinksQuery,
   useLazyFilterReviewsQuery,
   useGetContestByKeyQuery,
   useGetGameQuery,
@@ -926,22 +1007,22 @@ interface CreateMenuRequest {
   menu_name: string;
 }
 
-type CreatePrizeRequest = {
+type PrizeBase = {
   name: string;
   winner_message: string;
   max_winners: number;
   win_probability: number;
-  contest_id: string;
   thumbnail?: string;
+  max_winners_per_period?: number;
+  period_duration_in_seconds?: number;
 };
 
-export type UpdatePrizeRequest = {
-  name: string;
-  winner_message: string;
-  max_winners: number;
-  win_probability: number;
+export type CreatePrizeRequest = PrizeBase & {
+  contest_id: string;
+};
+
+export type UpdatePrizeRequest = PrizeBase & {
   id: number;
-  thumbnail?: string;
 };
 
 export type CreateContestRequest = {
@@ -979,4 +1060,14 @@ export type GetReviewsRequest = {
   account_id?: string;
   count?: number;
   with_notes?: boolean;
+};
+
+export type CreateReferralLinkRequest = {
+  account_id: string;
+  code: string;
+  name: string;
+};
+
+export type UpdateReferralLinkRequest = CreateReferralLinkRequest & {
+  id: number;
 };

@@ -86,8 +86,7 @@ export default function SpinWheel({
     setData(data);
     setSpinResultIndex(getSpinResultIndex(data, winning_prize_id, prizes));
   }, []);
-
-  if (!data || data.length === 0 || !spinResultIndex)
+  if (!data || data.length === 0 || spinResultIndex === undefined)
     return <div>Loading...</div>;
   return (
     <div className={"flex flex-col gap-8 items-center"}>

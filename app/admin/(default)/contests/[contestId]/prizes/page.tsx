@@ -20,6 +20,10 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import SmallThumbnail from "@components/small-thumbnail";
+import { SelectInput } from "@components/forms/select-input";
+import { PRIZE_PERIODS } from "@utils/reference";
+import { formatDate } from "@utils/date";
+const humanizeDuration = require("humanize-duration");
 
 const PrizeFields = ({ props }: { props: FormikProps<any> }) => (
   <>
@@ -32,6 +36,21 @@ const PrizeFields = ({ props }: { props: FormikProps<any> }) => (
     <TextInput name={"winner_message"} label={"Winner Message"} />
     <TextInput name={"win_probability"} label={"Win Probability"} />
     <TextInput name={"max_winners"} label={"Max Winners"} />
+    <div className={"flex gap-x-2 items-center"}>
+      <SelectInput
+        defaultDisplay={"No Period Limits"}
+        defaultDisplayValue="0"
+        options={PRIZE_PERIODS}
+        optionDisplayField={"name"}
+        optionValueField={"id"}
+        name={"period_duration_in_seconds"}
+        label={"Prize Period"}
+      />
+      <TextInput
+        name={"max_winners_per_period"}
+        label={"Max Winners Per Period"}
+      />
+    </div>
   </>
 );
 export default function Page({ params }: any) {
@@ -91,7 +110,8 @@ export default function Page({ params }: any) {
               <TableColumn heading={true}>Image</TableColumn>
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Win Probability</TableColumn>
-              <TableColumn heading={true}>Max Winners</TableColumn>
+              <TableColumn heading={true}>Max Lifetime Winners</TableColumn>
+              <TableColumn heading={true}>Max Winners Per Period</TableColumn>
               <TableColumn heading={true}>Winner Message</TableColumn>
             </tr>
           </thead>
@@ -106,12 +126,27 @@ export default function Page({ params }: any) {
                   />
                 </TableColumn>
                 <TableColumn>
-                  <button className={"link"} onClick={() => setPrize(p)}>
-                    {p.name}
-                  </button>
+                  <div className={"flex flex-col items-start"}>
+                    <button className={"link"} onClick={() => setPrize(p)}>
+                      {p.name}
+                    </button>
+                    <div className={"text-xs text-gray-500"}>
+                      {formatDate(p.inserted_at)}
+                    </div>
+                  </div>
                 </TableColumn>
-                <TableColumn>{p.win_probability}</TableColumn>
+                <TableColumn>{p.win_probability}%</TableColumn>
                 <TableColumn>{p.max_winners}</TableColumn>
+                <TableColumn>
+                  {p.max_winners_per_period && p.period_duration_in_seconds ? (
+                    <div>
+                      {p.max_winners_per_period}/
+                      {humanizeDuration(p.period_duration_in_seconds * 1000)}
+                    </div>
+                  ) : (
+                    "None"
+                  )}
+                </TableColumn>
                 <TableColumn>{p.winner_message}</TableColumn>
               </tr>
             ))}

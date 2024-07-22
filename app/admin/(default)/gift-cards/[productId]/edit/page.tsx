@@ -50,6 +50,13 @@ export default function Page({ params }: any) {
         submitButtonText={"Update Gift Card"}
         onSubmit={updateHandler}
         initialValues={{
+          pass_usage_limit: product.pass_usage_limit,
+          rank: product.rank,
+          inventory_quantity:
+            product.variants[0].inventory_quantity +
+            product.variants[0].ticketsSoldCount,
+          ticketsSoldCount: product.variants[0].ticketsSoldCount,
+          manage_inventory: product.variants[0].manage_inventory,
           reservation_option_on_checkout:
             product.reservation_option_on_checkout,
           isPass: product.isPass,

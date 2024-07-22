@@ -22,6 +22,7 @@ export interface VenueArrangement {
 export interface Venue {
   id: string;
   name: string;
+  description: string;
   address: string;
   city: City;
   province: string;
@@ -42,6 +43,7 @@ export interface Venue {
   lon: number;
   eventDisplayMode: EventDisplayMode;
   providerPlaceId?: string;
+  is_virtual: boolean;
 }
 
 export interface Currency {
@@ -103,6 +105,9 @@ export type Product = MedusaProduct & {
   lowInventoryMessage: string;
   favorites: FavoriteProduct[];
   featured_reviews: FeaturedProductReview[];
+  pass_usage_limit: number;
+  rank: number;
+  brand: Brand;
 };
 export type VariantParticipant = {
   id: string;
@@ -126,6 +131,7 @@ export type ProductVariant = MedusaProductVariant & {
   reminderMessage: string;
   pay_what_you_like_label: string;
   is_pay_what_you_like: boolean;
+  virtual_event_timezone: string;
 };
 
 export type Participant = {
@@ -890,18 +896,15 @@ export type AudienceSegment = {
 };
 
 export type ReviewAnalyzerResults = {
-  averageRating: number;
-  totalNumberOfRatings: number;
-  ratingBreakdown: RatingBreakdown;
+  average_rating: number;
+  total_ratings: number;
+  five_star: number;
+  four_star: number;
+  three_star: number;
+  two_star: number;
+  one_star: number;
 };
 
-export type RatingBreakdown = {
-  fiveStar: number;
-  fourStar: number;
-  threeStar: number;
-  twoStar: number;
-  oneStar: number;
-};
 export type AnalyticsElementType = {
   id: number;
   name: string;
@@ -950,6 +953,7 @@ export type Brand = {
   pages: Page[];
   domain: string;
   default_menu: Menu;
+  more_from_creator_label: string;
 };
 
 export type Menu = {
@@ -997,4 +1001,15 @@ export type Prize = {
   max_winners: number;
   win_probability: number;
   thumbnail: string;
+  period_duration_in_seconds: number;
+  max_winners_per_period: number;
+  inserted_at: Date;
+};
+
+export type ReferralLink = {
+  id: number;
+  code: string;
+  name: string;
+  inserted_at: Date;
+  orders: Order[];
 };

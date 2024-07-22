@@ -1,8 +1,6 @@
 import {
   useLazyEncryptStringQuery,
   useLazyGetProductVariantQuery,
-  useLazyGetPublicTicketsForVariantQuery,
-  useLazyGetTicketsForVariantQuery,
 } from "@store/apiSlice";
 import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
@@ -19,6 +17,11 @@ import TicketListUngrouped from "@components/ticket-list-ungrouped";
 import TicketListGrouped from "@components/ticket-list-grouped";
 import { makeSlugUrl } from "@utils/slug";
 import toast from "react-hot-toast";
+import {
+  useLazyGetPublicTicketsForVariantQuery,
+  useLazyGetTicketsForVariantQuery,
+} from "@store/adsSlice";
+import EmptyListState from "@components/empty-list-state";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -108,7 +111,7 @@ export default function TicketList({
           </div>
         </div>
       )}
-      {tickets && tickets.length !== 0 && (
+      {tickets && tickets.length !== 0 ? (
         <div className={"flex flex-col gap-y-4"}>
           <div
             className={
@@ -256,6 +259,12 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}>Ticket</th>
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
+                    <th className={"text-left p-1 text-xs"}>
+                      All-Time Venue Orders / Tickets
+                    </th>
+                    <th className={"text-left p-1 text-xs"}>
+                      All-Time Account Orders / Tickets
+                    </th>
                   </tr>
                 </thead>
               ) : (
@@ -264,6 +273,12 @@ export default function TicketList({
                     <th className={"text-left p-1 text-xs"}># Tickets</th>
                     <th className={"text-left p-1 text-xs"}>Order</th>
                     <th className={"text-left p-1 text-xs"}>Customer</th>
+                    <th className={"text-left p-1 text-xs"}>
+                      All-Time Venue Orders / Tickets
+                    </th>
+                    <th className={"text-left p-1 text-xs"}>
+                      All-Time Account Orders / Tickets
+                    </th>
                   </tr>
                 </thead>
               )}
@@ -277,7 +292,7 @@ export default function TicketList({
                           <tr>
                             <td
                               className={"bg-yellow-400 p-1 text-xs"}
-                              colSpan={3}
+                              colSpan={5}
                             >
                               Multi-Order Group:{" "}
                               {getSummaryInfo(t[1]).numTickets} tickets in{" "}
@@ -299,6 +314,11 @@ export default function TicketList({
             </TableWrapper>
           )}
         </div>
+      ) : (
+        <EmptyListState
+          list={tickets}
+          message={"No tickets sold for this show"}
+        />
       )}
     </>
   );

@@ -73,14 +73,30 @@ export default function SendContestPrizeActionDetails({
         onSubmit={save}
       >
         <Form className={"flex flex-col gap-y-4 max-w-md"}>
-          <TextInput
-            name={"marketingOptInDiscountPercentage"}
-            label={"Marketing Opt In Promo Code Percentage"}
-          />
-          <TextInput
-            name={"marketingOptInPromoCodeDescription"}
-            label={"Marketing Opt In Promo Code Description"}
-          />
+          <div className={"p-5 rounded-xl bg-gray-100 border-2"}>
+            <TextInput
+              name={"marketingOptInDiscountPercentage"}
+              label={"Marketing Opt In Promo Code Percentage"}
+            />
+            <TextInput
+              name={"marketingOptInPromoCodeDescription"}
+              label={"Marketing Opt In Promo Code Description"}
+            />
+          </div>
+          <div className={"p-5 rounded-xl bg-gray-100 border-2"}>
+            <TextInput
+              name={"winner_count"}
+              label={"Number of Promo Codes to be sent to winner"}
+            />
+            <TextInput
+              name={"winner_discount_percentage"}
+              label={"Winner Promo Code Percentage"}
+            />
+            <TextInput
+              name={"winner_discount_description"}
+              label={"Winner Promo Code Description"}
+            />
+          </div>
           <TextInput name={"emailSubject"} label={"Email Subject"} />
           <TextInput
             name={"emailFromName"}

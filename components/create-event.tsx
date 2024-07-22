@@ -14,6 +14,7 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
 import { SHOWTIME_FORMAT_STORED } from "@utils/date";
+import CurrencyField from "@components/forms/currency-field";
 
 type CreateEventProps = {
   onSuccess: (product: Product) => void;
@@ -25,7 +26,10 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
   const account = useSelector(selectAccount);
   const handle = useErrorHandler(
     async (values: CreateProductRequest) => {
-      const product = await createProduct(values).unwrap();
+      const product = await createProduct({
+        ...values,
+        amount: Number(values.amount),
+      }).unwrap();
       onSuccess(product);
     },
     {
@@ -43,13 +47,18 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
             place_id: "",
             is_virtual: false,
             account_id: account.id,
+            currency_code: "cad",
+            amount: 10,
           }}
           onSubmit={handle}
         >
           {(props) => (
             <Form className={"flex flex-col gap-y-4"}>
               <h3 className="font-bold text-lg">Create Event</h3>
-              <p className="py-4">Enter some basic info to create the event.</p>
+              <p className="py-4">
+                Enter some basic info to create the event. All of this can be
+                changed later.
+              </p>
               <TextInput name={"title"} label={"Event Title"} />
               <div>
                 <div className={"label-text"}>Show Time</div>
@@ -68,6 +77,16 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
                     );
                   }}
                 />
+              </div>
+              <div>
+                <div className={"flex gap-2"}>
+                  <div>
+                    <CurrencyField name={"currency_code"} />
+                  </div>
+                  <div className={"w-44"}>
+                    <TextInput name={"amount"} label={"Price"} />
+                  </div>
+                </div>
               </div>
               <SelectVenue
                 is_virtual={false}

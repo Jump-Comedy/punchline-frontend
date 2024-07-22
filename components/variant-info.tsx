@@ -71,7 +71,11 @@ export const getVariantDisplayTitle = (
   variant: ProductVariant,
   withFormatting: boolean = true,
 ) => {
-  const showtime = toShowtime(variant.startsAt, "ddd MMM D, YYYY h:mm A");
+  const showtime =
+    toShowtime(variant.startsAt, "ddd MMM D, YYYY h:mm A") +
+    (variant.virtual_event_timezone
+      ? ` ${variant.virtual_event_timezone}`
+      : "");
   const title = variant.title;
   if (!title || title.trim() === "" || title === showtime) {
     return withFormatting === true ? (

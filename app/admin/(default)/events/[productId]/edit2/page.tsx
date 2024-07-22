@@ -6,19 +6,15 @@ import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import { EditableField } from "@components/forms/editable-field";
-import { TextInput } from "@components/forms/text-input";
-import { SelectInput } from "@components/forms/select-input";
-import { CheckboxInput } from "@components/forms/checkbox-input";
-import useProductCategories from "@hooks/product-categories";
-import SelectVenue from "@components/select-venue";
+import "react-datepicker/dist/react-datepicker.css";
+import EventEdit from "@components/event-edit";
 
 export default function Page({ params }: any) {
-  const { data: product } = useGetProductQuery(params.productId);
-  const { productCategories } = useProductCategories();
-  if (!product || !productCategories) return <>Loading...</>;
+  const { data: product, refetch } = useGetProductQuery(params.productId);
+
+  if (!product) return <div>Loading...</div>;
   return (
-    <>
+    <div>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
         <BreadcrumbsLastItem text={`Editing ${product.title}`} />
@@ -26,89 +22,7 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <div className={"max-w-sm flex flex-col gap-y-4"}>
-        <div>
-          <EditableField
-            initialValues={{ name: product.title }}
-            onSave={async () => undefined}
-            display={product.title}
-          >
-            {(props: any) => (
-              <TextInput label="Event Title" name="name" type="text" />
-            )}
-          </EditableField>
-        </div>
-        <div>
-          <EditableField
-            initialValues={{ name: product.status }}
-            onSave={async () => undefined}
-            display={product.status}
-          >
-            {(props: any) => (
-              <SelectInput
-                label={"Status"}
-                name={"name"}
-                options={["published", "draft"]}
-              />
-            )}
-          </EditableField>
-        </div>
-        <div>
-          {productCategories.length > 1 && (
-            <EditableField
-              initialValues={{ name: product.categories.map((pc) => pc.id) }}
-              onSave={async () => undefined}
-              display={
-                <div>
-                  {product.categories.map((pc) => (
-                    <div key={pc.id}>{pc.name}</div>
-                  ))}
-                </div>
-              }
-            >
-              {(props: any) => (
-                <div>
-                  {productCategories.map((pc, idx) => (
-                    <CheckboxInput
-                      key={pc.id}
-                      defaultChecked={product.categories
-                        .map((pc) => pc.id)
-                        .includes(pc.id)}
-                      label={pc.name}
-                      name={`name`}
-                      value={pc.id}
-                    />
-                  ))}
-                </div>
-              )}
-            </EditableField>
-          )}
-        </div>
-        <div>
-          <EditableField
-            initialValues={{
-              name: product.venue.id,
-              is_virtual: product.is_virtual,
-            }}
-            onSave={async () => undefined}
-            display={product.venue.name}
-          >
-            {(props: any) => (
-              <SelectVenue
-                place_id={product.venue?.id}
-                place_name={product.venue?.name}
-                is_virtual={props.values.is_virtual}
-                onVirtualChange={(virtual) => {
-                  props.setFieldValue("is_virtual", virtual);
-                }}
-                onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("place_id", place_id)
-                }
-              />
-            )}
-          </EditableField>
-        </div>
-      </div>
-    </>
+      <EventEdit product={product} onSave={() => refetch()} />
+    </div>
   );
 }

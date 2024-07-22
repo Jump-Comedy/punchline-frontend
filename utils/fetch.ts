@@ -15,5 +15,11 @@ async function internalGet(url: string, base: string) {
       ? { next: { revalidate: 0 } }
       : { next: { tags: ["globalCache"], revalidate: 3600 * 3 } };
   const res = await fetch(`${base}${url}`, nextConfig);
-  return await res.json();
+  try {
+    return await res.json();
+  } catch (e: any) {
+    console.log("Error parsing JSON ", e);
+    console.log(res.status, res.statusText);
+    console.log("Returned text is ", await res.text());
+  }
 }

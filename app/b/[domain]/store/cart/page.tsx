@@ -213,35 +213,31 @@ export default function Page() {
                 cart={cart}
               />
               <ul role="list" className="divide-y divide-gray-200">
-                {!showPromoCodeForm && (
-                  <li className={"flex py-6 px-4 sm:px-6"}>
-                    <a
-                      href={"#"}
-                      onClick={(e: any) => {
-                        e.preventDefault();
-                        setShowPromoCodeForm(true);
-                      }}
-                    >
-                      Have a promo code?
-                    </a>
-                  </li>
-                )}
-                {showPromoCodeForm && (
-                  <li className={"flex py-6 px-4 sm:px-6"}>
+                <li className={"flex py-6 px-4 sm:px-6 items-end"}>
+                  <div className={"flex flex-col gap-y-1"}>
+                    <p className={"text-sm"}>
+                      Enter Promo Code and click Apply
+                    </p>
                     <input
                       type={"text"}
-                      className={"input input-bordered"}
+                      placeholder={"Enter code"}
+                      className={"w-full input input-bordered"}
                       onChange={(e) => setPromoCode(e.target.value)}
-                    />{" "}
-                    <button className={"ml-2"} onClick={applyPromoCode}>
-                      {applyPromoCodeLoadingIndicator ? (
-                        <FaCircleNotch className={"fa-spin h-5 w-5"} />
-                      ) : (
-                        "Apply Promo Code"
-                      )}
+                    />
+                  </div>
+                  {applyPromoCodeLoadingIndicator ? (
+                    <div className={"flex items-center h-12 ml-4"}>
+                      <FaCircleNotch className={"fa-spin h-6 w-6"} />
+                    </div>
+                  ) : (
+                    <button
+                      className={"ml-2 btn btn-md"}
+                      onClick={applyPromoCode}
+                    >
+                      Apply
                     </button>
-                  </li>
-                )}
+                  )}
+                </li>
                 {!showGiftCardForm && (
                   <li className={"flex py-6 px-4 sm:px-6"}>
                     <a

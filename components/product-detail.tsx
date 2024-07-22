@@ -31,7 +31,7 @@ import NotifyWhenProductAvailableForm from "./notify-when-product-available-form
 import { useCart } from "@hooks/cart";
 import { usePostHog } from "posthog-js/react";
 import { FaSpinner } from "react-icons/fa";
-import MoreFromCategoryLink from "@components/more-from-category-link";
+import MoreFromCreatorLink from "@components/more-from-category-link";
 import Image from "next/image";
 import { isMobile } from "react-device-detect";
 import PageViewTracker from "@components/vendors/page-view-tracker";
@@ -381,7 +381,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               <ProductThumbnail product={product} />
               {!product.is_giftcard && (
                 <div>
-                  <MoreFromCategoryLink categories={product.categories} />
+                  <MoreFromCreatorLink product={product} />
                   <Venue venue={product.venueArrangement.venue} />
                 </div>
               )}

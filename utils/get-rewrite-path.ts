@@ -4,6 +4,7 @@ export default function getRewritePath(
   path: string,
 ): string {
   let rewritePath;
+  console.log("info ", root_domain, hostname, path);
   if (hostname === root_domain) {
     if (path.startsWith("/b")) {
       let parts = path.split("/");
@@ -16,6 +17,8 @@ export default function getRewritePath(
       }
     } else if (path.startsWith("/.well-known/")) {
       rewritePath = `/domains/${hostname}${path}`;
+    } else if (path === "/index") {
+      rewritePath = `/b/${root_domain}`;
     } else {
       rewritePath = `/b/${root_domain}${path}`;
     }

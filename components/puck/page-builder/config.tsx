@@ -13,10 +13,12 @@ import { AllEvents } from "@components/puck/page-builder/components/all-events-w
 import { Search } from "@components/puck/page-builder/components/search";
 import { RedeemTickets } from "@components/puck/page-builder/components/redeem-tickets";
 import { PlayContest } from "@components/puck/page-builder/components/play-contest";
+import { Passes } from "@components/puck/page-builder/components/passes";
 
 const config: Config = {
   components: {
     UpcomingEvents,
+    Passes,
     SubscribeToMailingList,
     ComicProfile,
     Container,

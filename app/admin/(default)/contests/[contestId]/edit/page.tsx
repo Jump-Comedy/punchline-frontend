@@ -23,6 +23,8 @@ import { PageNameNew } from "@components/page-name-new";
 import TiptapEditor from "@components/tiptap-editor";
 import CopyUrl from "@components/copy-url";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import DeleteContestButton from "@components/delete-contest-button";
+import { useRouter } from "next/navigation";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -30,6 +32,7 @@ export default function Page({ params }: any) {
   const { data: contest, refetch } = useGetContestQuery(params.contestId);
   const [configureGameId, setConfigureGameId] = useState<number>();
   const formRef = useRef<any>();
+  const router = useRouter();
 
   const handleUpdateContest = useErrorHandler(
     async (values: UpdateContestRequest) => {
@@ -78,6 +81,15 @@ export default function Page({ params }: any) {
                 URL / QR Code
               </div>
             </CopyUrl>
+          </div>
+          <div>
+            <DeleteContestButton
+              classNames={"btn btn-sm md:btn-md btn-warning"}
+              contestId={contest.id}
+              onDelete={() => {
+                router.push("/admin/contests");
+              }}
+            />
           </div>
         </div>
       </PageNameNew>

@@ -7,8 +7,9 @@ import { EditDiscount } from "./edit-discount";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
 import { formatDate } from "../utils/date";
-import TableLink from "./tables/table-link";
 import toast from "react-hot-toast";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
+import Link from "next/link";
 
 export default function Discounts({
   discounts,
@@ -85,12 +86,7 @@ export default function Discounts({
               <TableColumn heading={true}>Code</TableColumn>
               <TableColumn heading={true}>All Events</TableColumn>
               <TableColumn heading={true}>Value</TableColumn>
-              <TableColumn heading={true}>Type</TableColumn>
-              <TableColumn heading={true}>Allocation</TableColumn>
-              <TableColumn heading={true}>Usage Limit</TableColumn>
-              <TableColumn heading={true}>Usage Count</TableColumn>
-              <TableColumn heading={true}>Date Created</TableColumn>
-              <TableColumn heading={true}>Edit</TableColumn>
+              <TableColumn heading={true}>Usage</TableColumn>
               <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
@@ -98,7 +94,22 @@ export default function Discounts({
             {discounts.map((d) => (
               <tr key={d.id}>
                 <TableColumn>
-                  <span className={"badge"}>{d.code}</span>
+                  <div className={"flex flex-col"}>
+                    <div>
+                      <button
+                        className={"link"}
+                        onClick={(e: any) => {
+                          e.preventDefault();
+                          editDiscountHandler(d.id);
+                        }}
+                      >
+                        {d.code}
+                      </button>
+                    </div>
+                    <div className={"text-xs text-gray-500"}>
+                      {formatDate(d.created_at as unknown as string)}
+                    </div>
+                  </div>
                 </TableColumn>
                 <TableColumn>
                   {d.rule.conditions.some(
@@ -112,35 +123,35 @@ export default function Discounts({
 
                 <TableColumn>
                   {d.rule.type === "fixed" ? d.rule.value / 100 : d.rule.value}
-                </TableColumn>
-                <TableColumn>{d.rule.type}</TableColumn>
-                <TableColumn>{d.rule.allocation}</TableColumn>
-                <TableColumn>{d.usage_limit}</TableColumn>
-                <TableColumn>{d.usage_count}</TableColumn>
-                <TableColumn>
-                  {formatDate(d.created_at as unknown as string)}
+                  {d.rule.type === "percentage" ? "%" : ""}
+                  {d.rule.allocation === "item" ? " per item" : " per order"}
                 </TableColumn>
                 <TableColumn>
-                  <TableLink
-                    href={"#"}
-                    onClick={(e: any) => {
-                      e.preventDefault();
-                      editDiscountHandler(d.id);
-                    }}
-                  >
-                    Edit
-                  </TableLink>
+                  {productId ? (
+                    <div>
+                      <Link
+                        className={"link"}
+                        href={`/admin/events/${productId}/discounts/${d.id}/orders`}
+                      >
+                        {d.usage_count} of{" "}
+                        {d.usage_limit ? d.usage_limit : "Unlimited"}
+                      </Link>
+                    </div>
+                  ) : (
+                    <div>
+                      {d.usage_count} of{" "}
+                      {d.usage_limit ? d.usage_limit : "Unlimited"}
+                    </div>
+                  )}
                 </TableColumn>
                 <TableColumn>
-                  <TableLink
-                    href={"#"}
-                    onClick={(e: any) => {
-                      e.preventDefault();
+                  <ConfirmPromptButton
+                    onConfirm={() => {
                       deleteDiscountHandler(d.id);
                     }}
-                  >
-                    Delete
-                  </TableLink>
+                    buttonLabel={"Delete"}
+                    classNames={"btn btn-xs btn-warning"}
+                  />
                 </TableColumn>
               </tr>
             ))}

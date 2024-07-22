@@ -14,17 +14,23 @@ export function Venue({ venue }: VenueProps) {
       <div className="grid grid-cols-2 gap-8">
         <div className={"flex flex-col p-2 gap-y-2"}>
           <h2 className="card-title">{venue.name}</h2>
-          <div>
-            <VenueAddress venue={venue} />
-          </div>
+          {venue.is_virtual ? (
+            <div>{venue.description}</div>
+          ) : (
+            <div>
+              <VenueAddress venue={venue} />
+            </div>
+          )}
           <div className={"card-actions"}>
-            <Link
-              target={"_blank"}
-              href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city.name} ${venue.province} ${venue.postalCode}`}
-              className="btn btn-outline btn-xs"
-            >
-              Google Maps
-            </Link>
+            {!venue.is_virtual && (
+              <Link
+                target={"_blank"}
+                href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city.name} ${venue.province} ${venue.postalCode}`}
+                className="btn btn-outline btn-xs"
+              >
+                Google Maps
+              </Link>
+            )}
             <Link
               className={"btn btn-outline btn-xs"}
               href={`/x/${venue.slug}`}

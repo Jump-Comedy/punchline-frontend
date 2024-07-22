@@ -13,6 +13,7 @@ import { REVIEW_EMAIL_STRATEGIES } from "../../../../../../utils/reference";
 import { AccountSettingsTab } from "../../../../../../components/account-settings-tab";
 import { useAccount } from "../../../../../../hooks/account";
 import toast from "react-hot-toast";
+import SendPostShowPreviewEmail from "@components/send-post-show-preview-email";
 
 export type ReviewEmailValues = {
   reviewEmailSubject: string;
@@ -68,6 +69,9 @@ export default function Page() {
         <strong>RATINGS_WIDGET</strong> (that is where the rating widget will
         appear along with links to any comic socials).
       </p>
+      <SendPostShowPreviewEmail>
+        <div className={"btn btn-sm btn-secondary"}>Send Test Email</div>
+      </SendPostShowPreviewEmail>
       <Formik
         initialValues={{
           accountId: account.id,

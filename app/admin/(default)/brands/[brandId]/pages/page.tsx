@@ -13,6 +13,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { FaLink } from "react-icons/fa";
 
 export default function Page({ params }: any) {
   const { brand, refetch: refreshBrands } = useBrand(params.brandId);
@@ -48,31 +49,30 @@ export default function Page({ params }: any) {
             <tr>
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>URL</TableColumn>
-              <TableColumn heading={true}>Edit</TableColumn>
-              <TableColumn heading={true}>View</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {brand.pages.map((p) => (
               <tr key={p.id}>
-                <TableColumn>{p.name}</TableColumn>
-                <TableColumn>{p.slug}</TableColumn>
                 <TableColumn>
                   <Link
                     className={"link"}
                     href={`/admin/brands/${brand.id}/pages/${p.id}/editor`}
                   >
-                    Edit Page
+                    {p.name}
                   </Link>
                 </TableColumn>
                 <TableColumn>
-                  <Link
-                    target={"_blank"}
-                    className={"link"}
-                    href={`/b/${brand.slug}/${p.slug}`}
-                  >
-                    View Page
-                  </Link>
+                  <div className={"flex gap-x-2 items-center"}>
+                    <div>/{p.slug}</div>
+                    <Link
+                      target={"_blank"}
+                      className={"link text-xs"}
+                      href={`/b/${brand.slug}/${p.slug}`}
+                    >
+                      <FaLink />
+                    </Link>
+                  </div>
                 </TableColumn>
               </tr>
             ))}

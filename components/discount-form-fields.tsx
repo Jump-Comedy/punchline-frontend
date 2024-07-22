@@ -111,7 +111,7 @@ export function DiscountFormFields({
                   <div className={"form-control w-full"}>
                     <div className={"label-text mb-2"}>
                       Do you want to apply to specific shows? (leave blank for
-                      all of them)
+                      all)
                     </div>
                     <VariantSelector
                       defaultValue={product.variants
@@ -135,56 +135,58 @@ export function DiscountFormFields({
                 </div>
               )}
               <div className="form-control w-full">
-                <TextInput
-                  label="What is the value of the discount?"
-                  name="rule.value"
-                  type="text"
-                  onChange={(v: any) => {
-                    props.setFieldValue(
-                      "rule.value",
-                      v.target.value ? parseFloat(v.target.value) : "",
-                    );
-                  }}
-                  className="input input-bordered w-full"
-                />
+                <div className={"grid grid-cols-2 gap-x-2"}>
+                  <TextInput
+                    label="How much to discount?"
+                    name="rule.value"
+                    type="text"
+                    onChange={(v: any) => {
+                      props.setFieldValue(
+                        "rule.value",
+                        v.target.value ? parseFloat(v.target.value) : "",
+                      );
+                    }}
+                    className="input input-bordered w-full"
+                  />
+                  {FormModes.CREATE === mode && (
+                    <div className="form-control w-full">
+                      <SelectInput
+                        label="Percentage or fixed amount?"
+                        className="select w-full select-bordered"
+                        name="rule.type"
+                        options={["fixed", "percentage"]}
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
               <div className="form-control w-full">
-                <TextInput
-                  label="How many times can this code be used?"
-                  type="text"
-                  name={"usage_limit"}
-                  className="input input-bordered w-full"
-                />
-              </div>
-              <div className="form-control w-full">
-                <SelectInput
-                  label="How should usage be counted?"
-                  className="select w-full select-bordered"
-                  name="usage_count_strategy"
-                  optionValueField={"id"}
-                  optionDisplayField={"name"}
-                  options={[
-                    {
-                      id: "order",
-                      name: "1 order = 1 use",
-                    },
-                    {
-                      id: "item",
-                      name: "1 ticket sold = 1 use",
-                    },
-                  ]}
-                />
-              </div>
-              {FormModes.CREATE === mode && (
-                <div className="form-control w-full">
+                <div className={"grid grid-cols-2 gap-x-2"}>
+                  <TextInput
+                    label="Usage Limit (blank for no limit)"
+                    type="text"
+                    name={"usage_limit"}
+                    className="input input-bordered w-full"
+                  />
                   <SelectInput
-                    label="Select Type"
+                    label="How should usage be counted?"
                     className="select w-full select-bordered"
-                    name="rule.type"
-                    options={["fixed", "percentage"]}
+                    name="usage_count_strategy"
+                    optionValueField={"id"}
+                    optionDisplayField={"name"}
+                    options={[
+                      {
+                        id: "order",
+                        name: "1 order = 1 use",
+                      },
+                      {
+                        id: "item",
+                        name: "1 ticket sold = 1 use",
+                      },
+                    ]}
                   />
                 </div>
-              )}
+              </div>
               <div className="form-control w-full">
                 <SelectInput
                   label="How should the discount be applied?"
@@ -201,29 +203,31 @@ export function DiscountFormFields({
                   ]}
                 />
               </div>
-              <DatePickerField
-                selected={props.values.starts_at}
-                name={"starts_at"}
-                formProps={props}
-                label={"Start Date (optional)"}
-              />
-              <DatePickerField
-                selected={props.values.ends_at}
-                name={"ends_at"}
-                formProps={props}
-                label={"End Date (optional)"}
-              />
-              <div className="form-control w-full pt-9">
-                <input
-                  type={"submit"}
-                  className={"btn btn-primary"}
-                  value={submitButtonText}
+              <div className={"flex flex-row gap-x-2"}>
+                <DatePickerField
+                  selected={props.values.starts_at}
+                  name={"starts_at"}
+                  formProps={props}
+                  label={"Start Date (optional)"}
                 />
+                <DatePickerField
+                  selected={props.values.ends_at}
+                  name={"ends_at"}
+                  formProps={props}
+                  label={"End Date (optional)"}
+                />
+              </div>
+              <div className="modal-action">
                 <input
                   type={"button"}
                   className={"btn btn-ghost"}
                   onClick={onClose}
                   value={"Cancel"}
+                />
+                <input
+                  type={"submit"}
+                  className={"btn btn-primary"}
+                  value={submitButtonText}
                 />
               </div>
             </div>

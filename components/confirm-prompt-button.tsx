@@ -21,7 +21,7 @@ export default function ConfirmPromptButton({
   return (
     <>
       <button
-        className={`${classNames ? classNames : "btn btn-primary"}`}
+        className={`${classNames !== undefined ? classNames : "btn btn-primary"}`}
         onClick={(e: any) => {
           e.preventDefault();
           setOpen(true);
@@ -33,8 +33,12 @@ export default function ConfirmPromptButton({
 
       <dialog className={`overflow-visible modal ${open ? "modal-open" : ""}`}>
         <div className="modal-box">
-          <h3 className="font-bold text-lg">{title ? title : "Confirm"}</h3>
-          <p className="py-4">{description ? description : "Are you sure?"}</p>
+          <h3 className="font-bold text-black text-lg">
+            {title ? title : "Confirm"}
+          </h3>
+          <p className="py-4 text-black">
+            {description ? description : "Are you sure?"}
+          </p>
           <div className="modal-action">
             <div className="flex flex-row gap-2 w-full">
               <button

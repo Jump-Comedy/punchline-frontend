@@ -20,7 +20,14 @@ module.exports = {
   ],
   daisyui: {
     styled: true,
-    themes: true,
+    themes: [
+      {
+        light: {
+          ...require("daisyui/src/theming/themes")["light"],
+          accent: "#00d4d0",
+        },
+      },
+    ],
     base: true,
     utils: true,
     logs: true,

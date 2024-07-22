@@ -33,6 +33,8 @@ additionalStoreProductsRelations.push(
 additionalStoreProductsRelations.push("productContentBlocks");
 additionalStoreProductsRelations.push("productContentBlocks.contentBlock");
 
+additionalStoreProductsRelations.push("brand");
+
 export async function getProductsBySlug(
   slug: string,
   { show_past_only }: { show_past_only?: boolean } = { show_past_only: false },

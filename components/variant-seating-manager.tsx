@@ -18,6 +18,7 @@ import { TextInput } from "./forms/text-input";
 import { Form, Formik } from "formik";
 import Image from "next/image";
 import {
+  accessibleSeatingUrl,
   blockedImageUrl,
   occupiedImageUrl,
   openImageUrl,
@@ -187,6 +188,17 @@ export default function VariantSeatingManager({
                         width={15}
                       />
                       <div className={"text text-xs"}>Open</div>
+                    </div>
+                    <div className={"flex items-center gap-x-1"}>
+                      <Image
+                        src={accessibleSeatingUrl}
+                        alt={"Accessible Seating"}
+                        height={15}
+                        width={15}
+                      />
+                      <div className={"text text-xs"}>
+                        Open Accessible Seating
+                      </div>
                     </div>
                     <div className={"flex items-center gap-x-1"}>
                       <Image

@@ -37,6 +37,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     pay_what_you_like_label: string;
     is_pay_what_you_like: boolean;
     passes_and_orders: { orders: Order[]; pass: GiftCard }[];
+    virtual_event_timezone: string;
   }
 }
 
@@ -50,5 +51,7 @@ export declare module "@medusajs/medusa/dist/models/product" {
     reservation_option_on_checkout: boolean;
     add_to_cart_message: string;
     is_virtual: boolean;
+    pass_usage_limit: number;
+    rank: number;
   }
 }

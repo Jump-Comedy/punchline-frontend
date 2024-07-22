@@ -28,6 +28,16 @@ export default function TicketListGrouped({ items }: any) {
             >
               <CustomerBasicInfo customer={t.items[0].order.customer} />
             </td>
+            <td
+              className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
+            >
+              {t.items[0].venue_orders} / {t.items[0].venue_tickets}
+            </td>
+            <td
+              className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
+            >
+              {t.items[0].account_orders} / {t.items[0].account_tickets}
+            </td>
           </tr>
         ))}
     </>

@@ -10,6 +10,7 @@ import useContests from "@hooks/contests";
 import SmallThumbnail from "@components/small-thumbnail";
 import CopyUrl from "@components/copy-url";
 import { formatDate } from "@utils/date";
+import DeleteContestButton from "@components/delete-contest-button";
 
 export default function Page() {
   const { contests, refetch } = useContests();
@@ -35,6 +36,7 @@ export default function Page() {
               <TableColumn heading={true}>Entries</TableColumn>
               <TableColumn heading={true}>Created At</TableColumn>
               <TableColumn heading={true}>Download QR Code</TableColumn>
+              <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -66,6 +68,13 @@ export default function Page() {
                       <div className={"btn btn-xs"}>URL / QR Code</div>
                     </CopyUrl>
                   </div>
+                </TableColumn>
+                <TableColumn>
+                  <DeleteContestButton
+                    contestId={c.id}
+                    onDelete={() => refetch()}
+                    classNames={"btn btn-xs btn-warning"}
+                  />
                 </TableColumn>
               </tr>
             ))}

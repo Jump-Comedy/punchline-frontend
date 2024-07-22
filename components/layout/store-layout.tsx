@@ -10,7 +10,6 @@ import { setCustomer } from "@store/user-slice";
 import { useStoreUser } from "@hooks/store-user";
 import Link from "next/link";
 import Image from "next/image";
-import RegionSelector from "../region-selector";
 import { useSelector } from "react-redux";
 import { selectBrand } from "@store/site-slice";
 import SeatSelector from "../seat-selector";
@@ -21,6 +20,7 @@ import UtmCampaignDetector from "../utm-campaign-detector";
 import Fallback from "../fallback";
 import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
 import getMenuItemResolvedLabel from "@utils/get-menu-item-resolved-label";
+import ReferrerDetector from "@components/referrer-detector";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,6 +48,7 @@ export default function StoreLayout({ children }: any) {
     <div className="bg-white">
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
+        <ReferrerDetector />
       </Suspense>
       {/* Mobile menu */}
       <Transition.Root show={mobileMenuOpen} as={Fragment}>
@@ -96,7 +97,7 @@ export default function StoreLayout({ children }: any) {
                   >
                     <Link
                       onClick={() => setMobileMenuOpen(false)}
-                      href={getMenuItemResolvedUrl(menu_item)}
+                      href={getMenuItemResolvedUrl(brand, menu_item)}
                       className="-m-2 p-2 block font-medium text-gray-900"
                     >
                       {getMenuItemResolvedLabel(menu_item)}
@@ -113,7 +114,6 @@ export default function StoreLayout({ children }: any) {
         <nav aria-label="Top">
           {/* Top navigation */}
           <PosActivatedMessage />
-          <RegionSelector />
           <SeatSelector />
           <CartCompleteError />
           {/* Secondary navigation */}
@@ -141,7 +141,7 @@ export default function StoreLayout({ children }: any) {
                       (menu_item: MenuItem) => (
                         <Link
                           key={getMenuItemResolvedLabel(menu_item)}
-                          href={getMenuItemResolvedUrl(menu_item)}
+                          href={getMenuItemResolvedUrl(brand, menu_item)}
                           className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
                         >
                           {getMenuItemResolvedLabel(menu_item)}

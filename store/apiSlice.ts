@@ -646,17 +646,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getTicketsForVariant: builder.query<any, string>({
-      query: (variantId) => `/admin/variants/${variantId}/tickets`,
-    }),
-    getPublicTicketsForVariant: builder.query<
-      any,
-      { variantId: string; encryptedProductId: string }
-    >({
-      query: (payload) =>
-        `/store/variants/${payload.variantId}/tickets?encryptedProductId=${payload.encryptedProductId}`,
-      transformResponse: (response: { data: any[] }) => response.data,
-    }),
     getCities: builder.query<City[], void>({
       query: () => `/store/cities`,
     }),
@@ -788,12 +777,6 @@ export const apiSlice = createApi({
     }),
     getReviews: builder.query<PaginatedList<Review>, string>({
       query: (productId) => ({ url: `/admin/products/${productId}/reviews` }),
-    }),
-    getReviewBreakdownByUser: builder.query<
-      ReviewAnalyzerResults,
-      { product_id?: string }
-    >({
-      query: (params) => ({ url: `/admin/reviews/breakdown`, params }),
     }),
     getCustomerReviews: builder.query<PaginatedList<Review>, void>({
       query: () => `/store/authenticated/reviews`,
@@ -1779,20 +1762,85 @@ export const apiSlice = createApi({
         method: "POST",
         body: payload,
       }),
+      transformResponse: (response: { data: Product }) => response.data,
+    }),
+    getReferralLinkOrders: builder.query<CurrencyResults, number>({
+      query: (referral_link_id) => ({
+        url: `/admin/referral-links/${referral_link_id}/orders`,
+      }),
+      transformResponse: (response: { data: CurrencyResults }) => response.data,
+    }),
+    getOrdersByDiscountId: builder.query<Order[], string>({
+      query: (discount_id) => ({
+        url: `/admin/discounts/${discount_id}/orders`,
+      }),
+      transformResponse: (response: { data: Order[] }) => response.data,
+    }),
+    sendPostShowTestEmail: builder.mutation<
+      { data: string },
+      { variant_id: string; email: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/variants/${payload.variant_id}/send-post-show-test-email`,
+        method: "POST",
+        body: { email: payload.email },
+      }),
+    }),
+    updateProductAttribute: builder.mutation<
+      { data: string },
+      { product_id: string; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/products/${payload.product_id}/attributes`,
+        method: "POST",
+        body: { name: payload.name, value: payload.value },
+      }),
+    }),
+    updateVariantAttribute: builder.mutation<
+      { data: string },
+      { variant_id: string; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/variants/${payload.variant_id}/attributes`,
+        method: "POST",
+        body: { name: payload.name, value: payload.value },
+      }),
+    }),
+    addVariant: builder.mutation<
+      ProductVariant,
+      { product_id: string; starts_at: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/products/${payload.product_id}/variants`,
+        method: "POST",
+        body: { starts_at: payload.starts_at },
+      }),
+      transformResponse: (response: { data: ProductVariant }) => response.data,
+    }),
+    deleteVariant: builder.mutation<{ data: string }, string>({
+      query: (variant_id) => ({
+        url: `/admin/variants/${variant_id}`,
+        method: "DELETE",
+      }),
     }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteVariantMutation,
+  useAddVariantMutation,
+  useUpdateVariantAttributeMutation,
+  useUpdateProductAttributeMutation,
+  useSendPostShowTestEmailMutation,
+  useGetOrdersByDiscountIdQuery,
+  useLazyGetReferralLinkOrdersQuery,
   useCreateProductMutation,
   useAddToGuestListMutation,
   useAddGiftCardCodesByOrderIdMutation,
   useCreateDraftOrderInviteWithEmailMutation,
-  useGetReviewBreakdownByUserQuery,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
-  useLazyGetPublicTicketsForVariantQuery,
   useGetAudienceSizeMutation,
   useGroupTicketsByOrderMutation,
   useLazyGetProfitSharingVariantPaymentAmountsQuery,
@@ -1939,7 +1987,6 @@ export const {
   useUpdateCityMutation,
   useAddCityMutation,
   useGetCitiesQuery,
-  useLazyGetTicketsForVariantQuery,
   useJoinTicketGroupMutation,
   useLazyGetTicketGroupQuery,
   useInviteParticipantMutation,
@@ -1957,6 +2004,7 @@ export const {
   useGetProductCategoryQuery,
   useGetProductCategoriesForUserQuery,
   useLazyGetDiscountQuery,
+  useGetDiscountQuery,
   useGetRegionsQuery,
   useLazyGetRegionsQuery,
   useLazyGetDiscountsByProductIdQuery,
@@ -2023,4 +2071,22 @@ export type CreateProductRequest = {
   showtime: string;
   is_virtual: boolean;
   account_id: string;
+  currency_code: string;
+  amount: number;
+};
+
+type ReferralLinkOrderSummary = {
+  id: string;
+  display_id: number;
+  total: number;
+};
+
+type CurrencyResult = {
+  orders: ReferralLinkOrderSummary[];
+  currency: string;
+  total: number;
+};
+
+export type CurrencyResults = {
+  currencies: CurrencyResult[];
 };

@@ -10,6 +10,11 @@ describe("get rewrite path", () => {
         `/b/${root_domain}/`,
       );
     });
+    it("index for root domain points to /", () => {
+      expect(getRewritePath(root_domain, root_domain, "/index")).to.be.equals(
+        `/b/${root_domain}`,
+      );
+    });
     it("core sub-page on root domain", () => {
       expect(getRewritePath(root_domain, root_domain, "/e/abc")).to.be.equals(
         `/b/${root_domain}/e/abc`,

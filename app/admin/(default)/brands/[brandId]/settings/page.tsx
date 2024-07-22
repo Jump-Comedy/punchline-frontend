@@ -11,10 +11,11 @@ import Image from "next/image";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { SelectInput } from "@components/forms/select-input";
 import useMenus from "@hooks/menus";
-import Link from "next/link";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import GridItem from "@components/grid-item";
+
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
   const { menus } = useMenus(params.brandId);
@@ -41,119 +42,108 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={`Manage Settings for ${brand.name}`} />
       </BreadcrumbsWrapper>
       <PageNameNew title={"Brand Settings"} />
-
-      <div className="overflow-x-auto">
-        <table className="table table-lg">
-          <tbody>
-            <tr>
-              <th>Domain</th>
-              <td>
-                <div
-                  className={"flex flex-col md:flex-row items-center gap-x-2"}
-                >
-                  <div>
-                    <EditableField
-                      initialValues={{ value: brand.domain, name: "domain" }}
-                      display={brand.domain}
-                      onSave={handleUpdateBrandSetting}
-                      emptyDisplay={"Add Domain"}
-                    >
-                      {(props: any) => <TextInput name={"value"} />}
-                    </EditableField>
-                  </div>
-                  {brand.domain && (
-                    <div>
-                      <DomainStatus domain={brand.domain} />
-                    </div>
-                  )}
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th>Brand Logo</th>
-              <td>
-                <div className={"flex items-center gap-x-2"}>
-                  <div>
-                    <EditableField
-                      initialValues={{
-                        value: brand.thumbnail,
-                        name: "thumbnail",
-                      }}
-                      display={
-                        <>
-                          {brand.thumbnail ? (
-                            <Image
-                              alt={brand.name}
-                              width={200}
-                              height={200}
-                              src={brand.thumbnail}
-                            />
-                          ) : (
-                            "Add Logo"
-                          )}
-                        </>
-                      }
-                      onSave={handleUpdateBrandSetting}
-                    >
-                      {(props: any) => (
-                        <SingleImageUploadAndDisplay
-                          formProps={props}
-                          name={"value"}
-                        />
-                      )}
-                    </EditableField>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th>Default Menu</th>
-              <td>
-                <div className={"flex items-center gap-x-2"}>
-                  <div>
-                    <>
-                      {menus.length !== 0 ? (
-                        <EditableField
-                          saveMessage={"Successfully updated default menu"}
-                          valueType={"integer"}
-                          initialValues={{
-                            value: brand.default_menu?.id,
-                            name: "default_menu_id",
-                          }}
-                          display={brand.default_menu?.name}
-                          onSave={handleUpdateBrandSetting}
-                          emptyDisplay={"Set Default Menu"}
-                        >
-                          {(props: any) => (
-                            <SelectInput
-                              defaultDisplay={"Select Menu"}
-                              defaultDisplayValue={""}
-                              name={"value"}
-                              options={menus}
-                              optionValueField={"id"}
-                              optionDisplayField={"name"}
-                            />
-                          )}
-                        </EditableField>
-                      ) : (
-                        <div>
-                          You have not created any menus to set as default,{" "}
-                          <Link
-                            href={`/admin/brands/${brand.id}/menus`}
-                            className={"link"}
-                          >
-                            create one.
-                          </Link>
-                        </div>
-                      )}
-                    </>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <GridItem label={"Name"}>
+        <EditableField
+          initialValues={{ value: brand.name, name: "name" }}
+          display={brand.name}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"Add Brand Name"}
+        >
+          {(props: any) => <TextInput name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Domain"}>
+        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
+          <div>
+            <EditableField
+              initialValues={{ value: brand.domain, name: "domain" }}
+              display={brand.domain}
+              onSave={handleUpdateBrandSetting}
+              emptyDisplay={"Add Domain"}
+            >
+              {(props: any) => <TextInput name={"value"} />}
+            </EditableField>
+          </div>
+          {brand.domain && (
+            <div>
+              <DomainStatus domain={brand.domain} />
+            </div>
+          )}
+        </div>
+      </GridItem>
+      <GridItem
+        label={"URL Suffix"}
+        description={
+          <div className={"flex flex-col"}>
+            <div className={"text-xs text-gray-500"}>
+              URL for your brand if you do not use custom domains
+            </div>
+            <div className={"text-xs text-gray-500"}>
+              jumpcomedy.com/b/{brand.slug}
+            </div>
+          </div>
+        }
+      >
+        <EditableField
+          initialValues={{ value: brand.slug, name: "slug" }}
+          display={brand.slug}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"Add Slug"}
+        >
+          {(props: any) => <TextInput name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Brand Logo"}>
+        <EditableField
+          initialValues={{
+            value: brand.thumbnail,
+            name: "thumbnail",
+          }}
+          display={
+            <>
+              {brand.thumbnail ? (
+                <Image
+                  alt={brand.name}
+                  width={200}
+                  height={200}
+                  src={brand.thumbnail}
+                />
+              ) : (
+                "Add Logo"
+              )}
+            </>
+          }
+          onSave={handleUpdateBrandSetting}
+        >
+          {(props: any) => (
+            <SingleImageUploadAndDisplay formProps={props} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Brand Logo"}>
+        <EditableField
+          saveMessage={"Successfully updated default menu"}
+          valueType={"integer"}
+          initialValues={{
+            value: brand.default_menu?.id,
+            name: "default_menu_id",
+          }}
+          display={brand.default_menu?.name}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"Set Default Menu"}
+        >
+          {(props: any) => (
+            <SelectInput
+              defaultDisplay={"Select Menu"}
+              defaultDisplayValue={""}
+              name={"value"}
+              options={menus}
+              optionValueField={"id"}
+              optionDisplayField={"name"}
+            />
+          )}
+        </EditableField>
+      </GridItem>
     </div>
   );
 }

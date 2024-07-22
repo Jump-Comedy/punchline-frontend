@@ -21,13 +21,16 @@ import { isUtcShowtimeInFuture } from "@components/variant-info";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { useFeatureFlagEnabled } from "posthog-js/react";
+import EventEdit from "@components/event-edit";
 
 export default function Page({ params }: any) {
   const [updateEvent] = useUpdateEventMutation();
   const dispatch = useAppDispatch();
   const { medusa } = useMedusa();
+  const v2_create_event_flag_enabled = useFeatureFlagEnabled("v2_create_event");
 
-  const { data: product } = useGetProductQuery(params.productId);
+  const { data: product, refetch } = useGetProductQuery(params.productId);
   const [initialValues, setInitialValues] = useState<EventValues>();
 
   const update = async (values: EventValues) => {
@@ -157,11 +160,15 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Edit Event"}>
         <EventTabs activeId={"edit"} product={product} />
       </PageNameNew>
-      <EventFormFields
-        onSubmit={update}
-        submitButtonText={"Update Event"}
-        initialValues={initialValues}
-      />
+      {v2_create_event_flag_enabled ? (
+        <EventEdit product={product} onSave={() => refetch()} />
+      ) : (
+        <EventFormFields
+          onSubmit={update}
+          submitButtonText={"Update Event"}
+          initialValues={initialValues}
+        />
+      )}
     </>
   );
 }

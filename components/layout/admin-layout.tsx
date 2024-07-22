@@ -154,7 +154,7 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
-    name: "Gift Cards",
+    name: "Gift Cards & Passes",
     href: "/admin/gift-cards",
     icon: FaGift,
     current: false,
