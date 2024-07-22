@@ -155,7 +155,11 @@ export default function EventEdit({
           display={
             <div
               dangerouslySetInnerHTML={{
-                __html: product.description as string,
+                __html: product.description
+                  ? product.description.length >= 500
+                    ? `${product.description.substring(0, 500)}...`
+                    : product.description
+                  : "",
               }}
             ></div>
           }
