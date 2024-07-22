@@ -15,15 +15,17 @@ import { formatAvailableDate } from "@utils/event-display-helpers";
 import DatePicker from "react-datepicker";
 import ShowMoreLess from "@components/show-more-less";
 import * as React from "react";
+import { useEffect, useState } from "react";
 import { isUtcShowtimeInFuture } from "@components/variant-info";
 import VariantForm from "@components/variant-form";
 import AddVariant from "@components/add-variant";
 import useProductCategories from "@hooks/product-categories";
 import { useUpdateProductAttributeMutation } from "@store/apiSlice";
-import { useEffect, useState } from "react";
 import { useAccount } from "@hooks/account";
 import { useErrorHandler } from "@hooks/error-handler";
 import { Product } from "@models/models";
+import { FaSortDown, FaSortUp } from "react-icons/fa6";
+import _ from "lodash";
 
 export default function EventEdit({
   product,
@@ -36,6 +38,9 @@ export default function EventEdit({
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const [variantSortDirection, setVariantSortDirection] = useState<
+    "asc" | "desc"
+  >("asc");
   const [showToggleShowsInPastOption, setShowToggleShowsInPastOption] =
     useState<boolean>();
   const [showOlderShows, setShowOlderShows] = useState(false);
@@ -441,6 +446,16 @@ export default function EventEdit({
               />
             </div>
           )}
+          {product.variants.length > 1 && (
+            <button
+              onClick={() =>
+                setVariantSortDirection((d) => (d === "asc" ? "desc" : "asc"))
+              }
+            >
+              {variantSortDirection === "asc" ? <FaSortUp /> : <FaSortDown />}
+            </button>
+          )}
+
           <button
             className={"btn btn-sm btn-accent"}
             onClick={() => setShowAddVariantForm(true)}
@@ -451,7 +466,11 @@ export default function EventEdit({
       </div>
       <div>
         <div className={"flex flex-col gap-4"}>
-          {product.variants.map((v) => (
+          {_.orderBy(
+            product.variants,
+            ["startsAt"],
+            [variantSortDirection],
+          ).map((v) => (
             <React.Fragment key={v.id}>
               {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
                 <VariantForm
