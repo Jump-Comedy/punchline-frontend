@@ -291,19 +291,20 @@ export default function AdminEventList({
           </div>
           {!showSearchBox && (
             <div className={"flex gap-x-2"}>
-              <Link
-                href={"/admin/events/create"}
-                className={"btn btn-primary btn-sm sm:btn-md"}
-              >
-                Create Event
-              </Link>
-              {v2_create_event_flag_enabled && (
+              {v2_create_event_flag_enabled ? (
                 <button
                   onClick={() => setShowCreateEventModal(true)}
                   className={"btn btn-primary btn-sm sm:btn-md"}
                 >
-                  Create Event New
+                  Create Event
                 </button>
+              ) : (
+                <Link
+                  href={"/admin/events/create"}
+                  className={"btn btn-primary btn-sm sm:btn-md"}
+                >
+                  Create Event
+                </Link>
               )}
             </div>
           )}
