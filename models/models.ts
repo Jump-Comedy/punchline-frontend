@@ -107,6 +107,7 @@ export type Product = MedusaProduct & {
   featured_reviews: FeaturedProductReview[];
   pass_usage_limit: number;
   rank: number;
+  brand: Brand;
 };
 export type VariantParticipant = {
   id: string;
@@ -952,6 +953,7 @@ export type Brand = {
   pages: Page[];
   domain: string;
   default_menu: Menu;
+  more_from_creator_label: string;
 };
 
 export type Menu = {

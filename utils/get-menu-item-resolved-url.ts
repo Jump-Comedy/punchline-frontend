@@ -16,6 +16,6 @@ export default function getMenuItemResolvedUrl(
   }
 }
 
-function isRootDomain() {
+export function isRootDomain() {
   return location.host === (process.env.NEXT_PUBLIC_ROOT_DOMAIN as string);
 }
