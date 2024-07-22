@@ -479,7 +479,10 @@ export default function AdminEventList({
 
       {showCreateEventModal && (
         <CreateEvent
-          onSuccess={() => setShowCreateEventModal(false)}
+          onSuccess={(product) => {
+            setShowCreateEventModal(false);
+            router.push(`/admin/events/${product.id}/edit`);
+          }}
           onCancel={() => setShowCreateEventModal(false)}
         />
       )}

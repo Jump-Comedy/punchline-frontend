@@ -1762,6 +1762,7 @@ export const apiSlice = createApi({
         method: "POST",
         body: payload,
       }),
+      transformResponse: (response: { data: Product }) => response.data,
     }),
     getReferralLinkOrders: builder.query<CurrencyResults, number>({
       query: (referral_link_id) => ({
@@ -2070,6 +2071,8 @@ export type CreateProductRequest = {
   showtime: string;
   is_virtual: boolean;
   account_id: string;
+  currency_code: string;
+  amount: number;
 };
 
 type ReferralLinkOrderSummary = {
