@@ -28,6 +28,9 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { formatDate } from "@utils/date";
 import { SelectInput } from "@components/forms/select-input";
 import { FaCopy } from "react-icons/fa6";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import CopyUrl from "@components/copy-url";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -136,71 +139,45 @@ export default function Page({ params }: any) {
       </div>
 
       {invites.length !== 0 ? (
-        <div className={"flex flex-wrap gap-4"}>
-          {invites.map((d) => (
-            <div
-              key={d.id}
-              className={
-                "flex bordered border-2 rounded-xl p-4 max-w-sm flex-col"
-              }
-            >
-              <div className={"flex flex-col gap-4 items-start"}>
-                <table className={"table table-sm max-w-sm"}>
-                  <tbody>
-                    <tr>
-                      <td className={"pt-4"}>Showtimes</td>
-                      <td className={"pt-4"}>
-                        {" "}
-                        <button
-                          className={"link-primary"}
-                          onClick={() => setDraftOrderInvite(d)}
-                        >
-                          {d.draftOrderInviteVariants.map((v) =>
-                            getVariantShowtimeOnly(v.variant),
-                          )}
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>URL</td>
-                      <td className={"pt-4"}>
-                        <input
-                          type={"text text-xs"}
-                          value={`${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`}
-                        />
-                        <button
-                          onClick={() => {
-                            navigator.clipboard.writeText(
-                              `${window.location.protocol}//${window.location.hostname}/store/claim-tickets/${encodeURIComponent(d.code)}`,
-                            );
-                          }}
-                        >
-                          <FaCopy className={"w-4 h-4"} />
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Max Tickets per Show per email</td>
-                      <td className={"pt-4"}>{d.maxTicketsPerShowPerEmail}</td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Max Tickets</td>
-                      <td className={"pt-4"}>{d.maxTickets}</td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Total Redemptions</td>
-                      <td className={"pt-4"}>{d.totalRedemptions}</td>
-                    </tr>
-                    <tr>
-                      <td className={"pt-4"}>Created At</td>
-                      <td className={"pt-4"}>{formatDate(d.created_at)}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-        </div>
+        <TableWrapper>
+          <thead className="bg-gray-50">
+            <tr>
+              <TableColumn heading={true}>Shows</TableColumn>
+              <TableColumn heading={true}>Status</TableColumn>
+              <TableColumn heading={true}>Edit</TableColumn>
+            </tr>
+          </thead>
+          <tbody>
+            {invites.map((d) => (
+              <tr key={d.id}>
+                <TableColumn>
+                  <button
+                    className={"link-primary"}
+                    onClick={() => setDraftOrderInvite(d)}
+                  >
+                    {d.draftOrderInviteVariants.map((v) =>
+                      getVariantShowtimeOnly(v.variant),
+                    )}
+                  </button>
+                  <div className={"text-xs text-gray-500"}>
+                    {formatDate(d.created_at)}
+                  </div>
+                </TableColumn>
+                <TableColumn>
+                  {d.totalRedemptions} of {d.maxTickets} redeemed (max per
+                  email: {d.maxTicketsPerShowPerEmail})
+                </TableColumn>
+                <TableColumn>
+                  <CopyUrl
+                    path={`/store/claim-tickets/${encodeURIComponent(d.code)}`}
+                  >
+                    <div className={"btn-accent btn-xs btn"}>Copy URL</div>
+                  </CopyUrl>
+                </TableColumn>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrapper>
       ) : (
         <EmptyListState list={invites} message="No comp invites exist." />
       )}
