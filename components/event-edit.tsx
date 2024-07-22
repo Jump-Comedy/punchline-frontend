@@ -26,7 +26,18 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { Product } from "@models/models";
 import { FaSortDown, FaSortUp } from "react-icons/fa6";
 import _ from "lodash";
-
+import { PAYMENT_STRATEGIES } from "@utils/reference";
+function getPaymentStrategyDisplay(code: string) {
+  if (code === "instant-payments") {
+    return "Every order is immediately paid out to your Stripe account";
+  } else if (code === "skip-destination-account") {
+    return "A one-time payment is made 2-3 days after showtime";
+  } else if (code === "hold") {
+    return "Manual arrangements will be made to pay you out";
+  } else {
+    return "Unknown payment strategy";
+  }
+}
 export default function EventEdit({
   product,
   onSave,
@@ -212,6 +223,37 @@ export default function EventEdit({
       <div>
         {showMore && (
           <div>
+            <GridItem
+              label={"Payout"}
+              tooltip={
+                "You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. There is a very small fee (0.25%) if you choose one-time payment at the end. This setting cannot be changed once the first order has been received."
+              }
+            >
+              <EditableField
+                initialValues={{
+                  name: "payment_strategy",
+                  value: product.paymentStrategy,
+                }}
+                onSave={handleAttributeSave}
+                display={
+                  <div>
+                    {getPaymentStrategyDisplay(product.paymentStrategy)}
+                  </div>
+                }
+              >
+                {(props: any) => (
+                  <SelectInput
+                    label="How do you want to get paid?"
+                    disabled={product.orderCount !== 0}
+                    name="value"
+                    optionDisplayField="name"
+                    optionValueField="id"
+                    defaultDisplay="Select an option"
+                    options={PAYMENT_STRATEGIES}
+                  />
+                )}
+              </EditableField>
+            </GridItem>
             <GridItem label={"Event URL"}>
               <EditableField
                 initialValues={{ name: "handle", value: product.handle }}
