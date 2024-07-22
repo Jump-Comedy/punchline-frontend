@@ -78,12 +78,16 @@ export default function VariantForm({
 
   return (
     <div key={variant.id}>
-      <div className={"border-2 border-solid border-jump"}>
-        <div className={"flex justify-between bg-jump text-white p-1"}>
-          <a href={"#"} id={`show-${variant.id}`} className={"font-bold"}>
+      <div className={"border-2 border-solid border-accent"}>
+        <div className={"flex justify-between bg-accent text-white p-1"}>
+          <a
+            href={"#"}
+            id={`show-${variant.id}`}
+            className={"font-bold text-black"}
+          >
             {getVariantShowtimeOnly(variant)}
           </a>
-          <div className={"flex gap-x-4"}>
+          <div className={"flex gap-x-4 text-black"}>
             <button type={"button"} onClick={() => setShowVariantInfo(variant)}>
               <FaInfo className="h-5 w-5" aria-hidden="true" />
             </button>
