@@ -130,7 +130,7 @@ export default function VariantForm({
                     initialValues={{
                       value: "",
                       currencyCode: variant.prices[0].currency_code,
-                      amount: variant.prices[0].amount,
+                      amount: Number(variant.prices[0].amount) / 100,
                       variant_id: variant.id,
                       name: "regular_price",
                     }}
@@ -140,7 +140,7 @@ export default function VariantForm({
                         name: "regular_price",
                         value: JSON.stringify({
                           id: values.price_id,
-                          amount: values.amount,
+                          amount: Number(values.amount) * 100,
                           currency_code: values.currencyCode,
                         }),
                       });
