@@ -155,17 +155,19 @@ export default function Page({ params }: any) {
                     className={"link-primary"}
                     onClick={() => setDraftOrderInvite(d)}
                   >
-                    {d.draftOrderInviteVariants.map((v) =>
-                      getVariantShowtimeOnly(v.variant),
-                    )}
+                    {d.draftOrderInviteVariants
+                      .map((v) => getVariantShowtimeOnly(v.variant))
+                      .join(", ")}
                   </button>
                   <div className={"text-xs text-gray-500"}>
                     {formatDate(d.created_at)}
                   </div>
                 </TableColumn>
                 <TableColumn>
-                  {d.totalRedemptions} of {d.maxTickets} redeemed (max per
-                  email: {d.maxTicketsPerShowPerEmail})
+                  {d.totalRedemptions} of {d.maxTickets} redeemed
+                  <div className={"text-xs text-gray-500"}>
+                    Max per email: {d.maxTicketsPerShowPerEmail}
+                  </div>
                 </TableColumn>
                 <TableColumn>
                   <CopyUrl
