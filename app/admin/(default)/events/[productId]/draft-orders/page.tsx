@@ -136,7 +136,7 @@ export default function Page({ params }: any) {
       </div>
 
       {invites.length !== 0 ? (
-        <div className={"flex gap-4"}>
+        <div className={"flex flex-wrap gap-4"}>
           {invites.map((d) => (
             <div
               key={d.id}
