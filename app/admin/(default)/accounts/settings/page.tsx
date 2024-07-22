@@ -1,11 +1,11 @@
 "use client";
 import { SelectInput } from "@components/forms/select-input";
 import {
-    getNameFromId,
-    MARKETING_STRATEGIES,
-    PAYMENT_STRATEGIES,
-    REMINDER_OPTIONS,
-    SEND_SALE_NOTIFICATIONS_STRATEGIES,
+  getNameFromId,
+  MARKETING_STRATEGIES,
+  PAYMENT_STRATEGIES,
+  REMINDER_OPTIONS,
+  SEND_SALE_NOTIFICATIONS_STRATEGIES,
 } from "@utils/reference";
 import * as React from "react";
 import { TextInput } from "@components/forms/text-input";
@@ -14,290 +14,305 @@ import ProvincesField from "@components/forms/provinces-field";
 import CurrencyField from "@components/forms/currency-field";
 import { useErrorHandler } from "@hooks/error-handler";
 import { AccountSettingsTab } from "@components/account-settings-tab";
-import {useUpdateIndividualAccountSettingsMutation} from "@store/adsSlice";
-import {EditableField} from "@components/forms/editable-field";
-import {useAccount} from "@hooks/account";
+import { useUpdateIndividualAccountSettingsMutation } from "@store/adsSlice";
+import { EditableField } from "@components/forms/editable-field";
+import { useAccount } from "@hooks/account";
+import GridItem from "@components/grid-item";
+import EditableToggleField from "@components/forms/editable-toggle-field";
 
 export default function Page() {
   const { account, refetch } = useAccount();
-  const [updateIndividualAccountSettings] = useUpdateIndividualAccountSettingsMutation();
+  const [updateIndividualAccountSettings] =
+    useUpdateIndividualAccountSettingsMutation();
 
-    const handleUpdateIndividualSetting = useErrorHandler(
-        async (values) => {
-            if (!account) return;
-            await updateIndividualAccountSettings({
-                value: values.value,
-                name: values.name,
-                account_id: account.id,
-            }).unwrap();
-            refetch();
-        },
-        { successMessage: "Updated setting" },
-    );
+  const handleUpdateIndividualSetting = useErrorHandler(
+    async (values) => {
+      if (!account) return;
+      await updateIndividualAccountSettings({
+        value: values.value,
+        name: values.name,
+        account_id: account.id,
+      }).unwrap();
+      refetch();
+    },
+    { successMessage: "Updated setting" },
+  );
 
   if (!account) return <div>Loading...</div>;
   return (
     <>
       <AccountSettingsTab activeId={"basic"} />
-
-        <div className="overflow-x-auto">
-            <table className="table table-lg">
-                <tbody>
-                <tr>
-                    <th className={"bg-gray-50 w-1/4"}>Account Name</th>
-                    <td>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>
-                                <EditableField
-                                    initialValues={{name: "name", value: account.name}}
-                                    display={account.name}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={"Add Name"}
-                                >
-                                    {(props: any) => <TextInput name={"value"}/>}
-                                </EditableField>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <th className={"bg-gray-50 w-1/4"}>Location</th>
-                    <td>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Country:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{name: "country", value: account.country}}
-                                    display={account.country}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={"Add Country"}
-                                >
-                                    {(props: any) => <CountryField name={"value"}/>}
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Province:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{name: "province", value: account.province}}
-                                    display={account.province}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={"Add Province"}
-                                >
-                                    {(props: any) => <ProvincesField name={"value"}/>}
-                                </EditableField>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <th className={"bg-gray-50 w-1/4"}>Payment</th>
-                    <td>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>How do you want to get paid?</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{name: "payment_strategy", value: account.paymentStrategy}}
-                                    display={getNameFromId(account.paymentStrategy, PAYMENT_STRATEGIES)}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) => <SelectInput
-                                        name="value"
-                                        optionDisplayField="name"
-                                        optionValueField="id"
-                                        defaultDisplay="Select an option"
-                                        options={PAYMENT_STRATEGIES}
-                                    />}
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Payment Currency:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{name: "payment_currency", value: account.paymentCurrency}}
-                                    display={account.paymentCurrency.toUpperCase()}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={"Add Payment Currency"}
-                                >
-                                    {(props: any) =>
-                                        <CurrencyField
-                                            name={"value"}
-                                        />
-                                    }
-                                </EditableField>
-                            </div>
-                            <div className={"flex gap-2 items-center"}>
-                                <div>
-                                    <label className="label cursor-pointer">
-                                        <span className="label-text w-full text-sm">Charge Taxes by Default</span>
-                                        <input type="checkbox" defaultChecked className="checkbox"/>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <th className={"bg-gray-50 w-1/4"}>Order Notifications</th>
-                    <td>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Send order sale notification to user who created the event?</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "send_sale_notifications_strategy",
-                                        value: account.sendSaleNotificationsStrategy
-                                    }}
-                                    display={getNameFromId(account.sendSaleNotificationsStrategy, SEND_SALE_NOTIFICATIONS_STRATEGIES)}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={"Add Sale Notifications Strategy"}
-                                >
-                                    {(props: any) =>
-                                        <SelectInput
-                                            label=""
-                                            name="value"
-                                            optionDisplayField="name"
-                                            optionValueField="id"
-                                            defaultDisplay="Select an option"
-                                            options={SEND_SALE_NOTIFICATIONS_STRATEGIES}/>
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Alternate order notification email:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "alternate_order_notification_email",
-                                        value: account.alternateOrderNotificationEmail
-                                    }}
-                                    display={account.alternateOrderNotificationEmail}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) =>
-                                        <TextInput name={"value"}/>
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <th className={"bg-gray-50 w-1/4"}>Customer</th>
-                    <td>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>When does the customer get added to the mailing list?</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "marketing_strategy",
-                                        value: account.marketingStrategy
-                                    }}
-                                    display={getNameFromId(account.marketingStrategy, MARKETING_STRATEGIES)}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) =>
-                                        <SelectInput
-                                            label=""
-                                            name="value"
-                                            optionDisplayField="name"
-                                            optionValueField="id"
-                                            defaultDisplay="Select an option"
-                                            options={MARKETING_STRATEGIES}
-                                        />
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Send 48 hour reminder email:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "reminder_notification_strategy",
-                                        value: account.reminderNotificationStrategy
-                                    }}
-                                    display={getNameFromId(account.reminderNotificationStrategy, REMINDER_OPTIONS)}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) =>
-                                        <SelectInput
-                                            name="value"
-                                            label=""
-                                            options={REMINDER_OPTIONS}
-                                            optionValueField="id"
-                                            optionDisplayField="name"
-                                        />
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Default email that the customer can reply to:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "reply_to_email",
-                                        value: account.replyToEmail
-                                    }}
-                                    display={account.replyToEmail}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) =>
-                                        <TextInput name={"value"}/>
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Default sender name that shows up in Customer Inbox for Campaign Emails:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "from_email_name",
-                                        value: account.fromEmailName
-                                    }}
-                                    display={account.fromEmailName}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) =>
-                                        <TextInput name={"value"}/>
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-                            <div>Message customer sees after they place an order:</div>
-                            <div>
-                                <EditableField
-                                    initialValues={{
-                                        name: "order_complete_message",
-                                        value: account.orderCompleteMessage
-                                    }}
-                                    display={account.orderCompleteMessage}
-                                    onSave={handleUpdateIndividualSetting}
-                                    emptyDisplay={""}
-                                >
-                                    {(props: any) =>
-                                        <TextInput name={"value"} textarea/>
-                                    }
-                                </EditableField>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+      <GridItem
+        label={"Account Name"}
+        tooltip={
+          "Your account name. This shows up in the top-right corner of the app."
+        }
+      >
+        <EditableField
+          initialValues={{ name: "name", value: account.name }}
+          display={account.name}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={"Add Name"}
+        >
+          {(props: any) => <TextInput name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Country"}>
+        <EditableField
+          initialValues={{
+            name: "country",
+            value: account.country,
+          }}
+          display={account.country}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={"Add Country"}
+        >
+          {(props: any) => <CountryField name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Province/State"}
+        tooltip={
+          "This is used in tax calculation for items like gift cards and passes."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "province",
+            value: account.province,
+          }}
+          display={account.province}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={"Add Province"}
+        >
+          {(props: any) => <ProvincesField name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Payment Type"}
+        tooltip={
+          "This is the default setting on how you want to get paid. This can be overridden for each event."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "payment_strategy",
+            value: account.paymentStrategy,
+          }}
+          display={getNameFromId(account.paymentStrategy, PAYMENT_STRATEGIES)}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={""}
+        >
+          {(props: any) => (
+            <SelectInput
+              name="value"
+              optionDisplayField="name"
+              optionValueField="id"
+              defaultDisplay="Select an option"
+              options={PAYMENT_STRATEGIES}
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Payment Currency"}
+        tooltip={
+          "The currency you want to get paid in. Exchange rates apply if you sell in a different currency than what is specified here."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "payment_currency",
+            value: account.paymentCurrency,
+          }}
+          display={account.paymentCurrency.toUpperCase()}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={"Add Payment Currency"}
+        >
+          {(props: any) => <CurrencyField name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem label={"Charge Taxes by Default"}>
+        <EditableToggleField
+          defaultChecked={account.chargeTaxesByDefault}
+          onValue={true}
+          onText={
+            "Taxes are charged by default. You can change this at event level."
+          }
+          offText={
+            "Taxes are not charged by default. You can change this at event level."
+          }
+          offValue={false}
+          onSave={(value) =>
+            handleUpdateIndividualSetting({
+              name: "charge_taxes_by_default",
+              value,
+              account_id: account.id,
+            })
+          }
+        />
+      </GridItem>
+      <GridItem
+        label={"Send Sale Notifications"}
+        tooltip={
+          "Default value of sending sale notification for events. This can be overridden for each event."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "send_sale_notifications_strategy",
+            value: account.sendSaleNotificationsStrategy,
+          }}
+          display={getNameFromId(
+            account.sendSaleNotificationsStrategy,
+            SEND_SALE_NOTIFICATIONS_STRATEGIES,
+          )}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={"Add Sale Notifications Strategy"}
+        >
+          {(props: any) => (
+            <SelectInput
+              label=""
+              name="value"
+              optionDisplayField="name"
+              optionValueField="id"
+              defaultDisplay="Select an option"
+              options={SEND_SALE_NOTIFICATIONS_STRATEGIES}
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Alternate Notification Email"}
+        tooltip={
+          "By default, notifications are sent to the person who created the event. If you want to change that and specify a different email instead, do it here."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "alternate_order_notification_email",
+            value: account.alternateOrderNotificationEmail,
+          }}
+          display={account.alternateOrderNotificationEmail}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={""}
+        >
+          {(props: any) => <TextInput name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Add Customer to Mailing List"}
+        tooltip={
+          "Specify whether a customer must check a box before being added to mailing list."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "marketing_strategy",
+            value: account.marketingStrategy,
+          }}
+          display={getNameFromId(
+            account.marketingStrategy,
+            MARKETING_STRATEGIES,
+          )}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={""}
+        >
+          {(props: any) => (
+            <SelectInput
+              label=""
+              name="value"
+              optionDisplayField="name"
+              optionValueField="id"
+              defaultDisplay="Select an option"
+              options={MARKETING_STRATEGIES}
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Reminder Email"}
+        tooltip={
+          "Default value for sending an event reminder email to people who bought tickets. This can be changed at the event level."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "reminder_notification_strategy",
+            value: account.reminderNotificationStrategy,
+          }}
+          display={getNameFromId(
+            account.reminderNotificationStrategy,
+            REMINDER_OPTIONS,
+          )}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={""}
+        >
+          {(props: any) => (
+            <SelectInput
+              name="value"
+              label=""
+              options={REMINDER_OPTIONS}
+              optionValueField="id"
+              optionDisplayField="name"
+            />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Reply To Email"}
+        tooltip={
+          "This is the default email customers reply to when you send marketing emails out."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "reply_to_email",
+            value: account.replyToEmail,
+          }}
+          display={account.replyToEmail}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={""}
+        >
+          {(props: any) => <TextInput name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"From Email name"}
+        tooltip={
+          "What the customer sees in their inbox when receiving an email from you."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "from_email_name",
+            value: account.fromEmailName,
+          }}
+          display={account.fromEmailName}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={""}
+        >
+          {(props: any) => <TextInput name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label="Order Complete Message"
+        tooltip={
+          "Any messaging you want the customer to see after they place an order. This shows up on the order complete page after they have made the purchase."
+        }
+      >
+        <EditableField
+          initialValues={{
+            name: "order_complete_message",
+            value: account.orderCompleteMessage,
+          }}
+          display={account.orderCompleteMessage}
+          onSave={handleUpdateIndividualSetting}
+          emptyDisplay={"No custom message"}
+        >
+          {(props: any) => <TextInput name={"value"} textarea />}
+        </EditableField>
+      </GridItem>
     </>
   );
 }
