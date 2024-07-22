@@ -1,6 +1,6 @@
 import { Form, Formik } from "formik";
 import { CheckboxInput } from "./forms/checkbox-input";
-import { getVariantShowtimeOnly } from "./variant-info";
+import { getVariantShowtimeOnly, isUtcShowtimeInFuture } from "./variant-info";
 import { TextInput } from "./forms/text-input";
 import * as React from "react";
 import { useState } from "react";
@@ -52,14 +52,16 @@ export default function AddDraftOrderInvite({
                   Which showtimes should this apply to?
                 </div>
                 <div>
-                  {product.variants.map((v) => (
-                    <CheckboxInput
-                      value={v.id}
-                      label={getVariantShowtimeOnly(v)}
-                      key={v.id}
-                      name={`variantIds`}
-                    />
-                  ))}
+                  {product.variants
+                    .filter((v) => isUtcShowtimeInFuture(v.startsAtUtc))
+                    .map((v) => (
+                      <CheckboxInput
+                        value={v.id}
+                        label={getVariantShowtimeOnly(v)}
+                        key={v.id}
+                        name={`variantIds`}
+                      />
+                    ))}
                 </div>
               </div>
               <TextInput

@@ -12,7 +12,10 @@ import { DraftOrderInvite, Product } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import AddDraftOrderInvite from "@components/add-draft-order-invite";
-import { getVariantShowtimeOnly } from "@components/variant-info";
+import {
+  getVariantShowtimeOnly,
+  isUtcShowtimeInFuture,
+} from "@components/variant-info";
 import { EventTabs } from "@components/event-tabs";
 import EmptyListState from "@components/empty-list-state";
 import EditDraftOrderInvite from "@components/edit-draft-order-invite";
@@ -247,7 +250,9 @@ export default function Page({ params }: any) {
                     />
                     <SelectInput
                       label={"Showtime"}
-                      options={product.variants}
+                      options={product.variants.filter((v) =>
+                        isUtcShowtimeInFuture(v.startsAtUtc),
+                      )}
                       optionValueField={"id"}
                       optionDisplayField={(v: any) => getVariantShowtimeOnly(v)}
                       name={`variant_id`}
@@ -301,14 +306,16 @@ export default function Page({ params }: any) {
                         Which showtimes should this apply to?
                       </div>
                       <div>
-                        {product.variants.map((v) => (
-                          <CheckboxInput
-                            value={v.id}
-                            label={getVariantShowtimeOnly(v)}
-                            key={v.id}
-                            name={`variantIds`}
-                          />
-                        ))}
+                        {product.variants
+                          .filter((v) => isUtcShowtimeInFuture(v.startsAtUtc))
+                          .map((v) => (
+                            <CheckboxInput
+                              value={v.id}
+                              label={getVariantShowtimeOnly(v)}
+                              key={v.id}
+                              name={`variantIds`}
+                            />
+                          ))}
                       </div>
                     </div>
                     <TextInput
