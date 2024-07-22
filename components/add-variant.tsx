@@ -5,6 +5,7 @@ import ShowtimeSelector from "@components/showtime-selector";
 import { formatDateStored } from "@utils/date";
 import * as React from "react";
 import { ProductVariant } from "@models/models";
+import { TextInput } from "./forms/text-input";
 
 type AddVariantProps = {
   onSuccess: (variant: ProductVariant) => void;
@@ -55,6 +56,7 @@ export default function AddVariant({
                   }}
                 />
               </div>
+              <TextInput name={"amount"} />
               <div className={"modal-action"}>
                 <button
                   className="btn"
