@@ -54,10 +54,6 @@ export default function EventEdit({
 
   useEffect(() => {
     if (!product || showToggleShowsInPastOption !== undefined) return;
-    console.log(
-      "pro ",
-      product.variants.map((v) => v.startsAtUtc),
-    );
     const result =
       product.variants.filter(
         (v) => v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
