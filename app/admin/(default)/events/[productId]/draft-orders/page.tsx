@@ -150,16 +150,18 @@ export default function Page({ params }: any) {
           <tbody>
             {invites.map((d) => (
               <tr key={d.id}>
-                <TableColumn>
+                <TableColumn classnames={"max-w-56"}>
                   <button
-                    className={"link-primary"}
+                    className={"link text-left"}
                     onClick={() => setDraftOrderInvite(d)}
                   >
-                    {d.draftOrderInviteVariants
-                      .map((v) => getVariantShowtimeOnly(v.variant))
-                      .join(", ")}
+                    <div>
+                      {d.draftOrderInviteVariants
+                        .map((v) => getVariantShowtimeOnly(v.variant))
+                        .join(", ")}
+                    </div>
                   </button>
-                  <div className={"text-xs text-gray-500"}>
+                  <div className={"text-xs text-gray-500 max-w-"}>
                     {formatDate(d.created_at)}
                   </div>
                 </TableColumn>
