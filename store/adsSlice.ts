@@ -867,11 +867,16 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
+    getPasses: builder.query<Product[], { account_id?: string }>({
+      query: (params) => ({ url: `/store/passes`, params }),
+      transformResponse: (response: { data: Product[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetPassesQuery,
   useDeleteContestMutation,
   useDeleteAutomationMutation,
   useLazyGetReviewsSummaryQuery,
