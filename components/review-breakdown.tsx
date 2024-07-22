@@ -109,7 +109,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
   const { reviewsSummary: reviews } = useReviewsSummary({
     product_id: productId,
   });
-  const account = useAccount();
+  const {account} = useAccount();
   const [review, setReview] = useState<Review>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const [postFeaturedReview] = usePostFeaturedReviewMutation();

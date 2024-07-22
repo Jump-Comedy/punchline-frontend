@@ -55,7 +55,7 @@ export default function EventEdit({
   const [showToggleShowsInPastOption, setShowToggleShowsInPastOption] =
     useState<boolean>();
   const [showOlderShows, setShowOlderShows] = useState(false);
-  const account = useAccount();
+  const {account} = useAccount();
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {

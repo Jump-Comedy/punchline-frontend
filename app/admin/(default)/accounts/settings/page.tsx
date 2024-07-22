@@ -8,14 +8,12 @@ import {
     SEND_SALE_NOTIFICATIONS_STRATEGIES,
 } from "@utils/reference";
 import * as React from "react";
-import { ToastContainer } from "react-toastify";
 import { TextInput } from "@components/forms/text-input";
 import CountryField from "@components/forms/countries-field";
 import ProvincesField from "@components/forms/provinces-field";
 import CurrencyField from "@components/forms/currency-field";
 import { useErrorHandler } from "@hooks/error-handler";
 import { AccountSettingsTab } from "@components/account-settings-tab";
-import { useAppDispatch } from "@store/store";
 import {useUpdateIndividualAccountSettingsMutation} from "@store/adsSlice";
 import {EditableField} from "@components/forms/editable-field";
 import {useAccount} from "@hooks/account";
@@ -23,7 +21,6 @@ import {useAccount} from "@hooks/account";
 export default function Page() {
   const { account, refetch } = useAccount();
   const [updateIndividualAccountSettings] = useUpdateIndividualAccountSettingsMutation();
-  const dispatch = useAppDispatch();
 
     const handleUpdateIndividualSetting = useErrorHandler(
         async (values) => {
@@ -41,7 +38,6 @@ export default function Page() {
   if (!account) return <div>Loading...</div>;
   return (
     <>
-      <ToastContainer />
       <AccountSettingsTab activeId={"basic"} />
 
         <div className="overflow-x-auto">

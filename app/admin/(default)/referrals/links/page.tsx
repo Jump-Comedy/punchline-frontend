@@ -43,7 +43,7 @@ const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
 };
 export default function Page() {
   const { referralLinks, refetch } = useReferralLinks();
-  const account = useAccount();
+  const {account} = useAccount();
   const [showAddModal, setShowAddModal] = useState(false);
   const [showCopyEventLinkModal, setShowCopyEventLinkModal] =
     useState<ReferralLink>();
