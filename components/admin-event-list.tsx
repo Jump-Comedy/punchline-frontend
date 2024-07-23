@@ -43,7 +43,6 @@ import { consolidatedShowtimes } from "./variant-info";
 import DraftStatus from "./draft-status";
 import SmallEventThumbnail from "./small-event-thumbnail";
 import CreateEvent from "@components/create-event";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import toast from "react-hot-toast";
 
 const md5 = require("md5");
@@ -78,7 +77,6 @@ export default function AdminEventList({
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
-  const v2_create_event_flag_enabled = useFeatureFlagEnabled("v2_create_event");
 
   useEffect(() => {
     scrollToTop();
@@ -291,21 +289,12 @@ export default function AdminEventList({
           </div>
           {!showSearchBox && (
             <div className={"flex gap-x-2"}>
-              {v2_create_event_flag_enabled ? (
-                <button
-                  onClick={() => setShowCreateEventModal(true)}
-                  className={"btn btn-primary btn-sm sm:btn-md"}
-                >
-                  Create Event
-                </button>
-              ) : (
-                <Link
-                  href={"/admin/events/create"}
-                  className={"btn btn-primary btn-sm sm:btn-md"}
-                >
-                  Create Event
-                </Link>
-              )}
+              <button
+                onClick={() => setShowCreateEventModal(true)}
+                className={"btn btn-primary btn-sm sm:btn-md"}
+              >
+                Create Event
+              </button>
             </div>
           )}
         </div>
