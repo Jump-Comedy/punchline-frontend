@@ -19,6 +19,11 @@ import { EditableField } from "@components/forms/editable-field";
 import { useAccount } from "@hooks/account";
 import GridItem from "@components/grid-item";
 import EditableToggleField from "@components/forms/editable-toggle-field";
+import {
+  MarketingStrategy,
+  ReminderNotificationStrategy,
+  SendSaleNotificationsStrategy,
+} from "@models/models";
 
 export default function Page() {
   const { account, refetch } = useAccount();
@@ -158,29 +163,28 @@ export default function Page() {
           "Default value of sending sale notification for events. This can be overridden for each event."
         }
       >
-        <EditableField
-          initialValues={{
-            name: "send_sale_notifications_strategy",
-            value: account.sendSaleNotificationsStrategy,
-          }}
-          display={getNameFromId(
-            account.sendSaleNotificationsStrategy,
-            SEND_SALE_NOTIFICATIONS_STRATEGIES,
-          )}
-          onSave={handleUpdateIndividualSetting}
-          emptyDisplay={"Add Sale Notifications Strategy"}
-        >
-          {(props: any) => (
-            <SelectInput
-              label=""
-              name="value"
-              optionDisplayField="name"
-              optionValueField="id"
-              defaultDisplay="Select an option"
-              options={SEND_SALE_NOTIFICATIONS_STRATEGIES}
-            />
-          )}
-        </EditableField>
+        <EditableToggleField
+          defaultChecked={
+            account.sendSaleNotificationsStrategy === null ||
+            account.sendSaleNotificationsStrategy ===
+              SendSaleNotificationsStrategy.SEND
+          }
+          onValue={SendSaleNotificationsStrategy.SEND}
+          onText={
+            "Sale notifications are being sent by default. This can be changed at event level."
+          }
+          offText={
+            "Sale notifications are not being sent by default. This can be changed at event level."
+          }
+          offValue={SendSaleNotificationsStrategy.DO_NOT_SEND}
+          onSave={(value) =>
+            handleUpdateIndividualSetting({
+              name: "send_sale_notifications_strategy",
+              value,
+              account_id: account.id,
+            })
+          }
+        />
       </GridItem>
       <GridItem
         label={"Alternate Notification Email"}
@@ -206,29 +210,27 @@ export default function Page() {
           "Specify whether a customer must check a box before being added to mailing list."
         }
       >
-        <EditableField
-          initialValues={{
-            name: "marketing_strategy",
-            value: account.marketingStrategy,
-          }}
-          display={getNameFromId(
-            account.marketingStrategy,
-            MARKETING_STRATEGIES,
-          )}
-          onSave={handleUpdateIndividualSetting}
-          emptyDisplay={""}
-        >
-          {(props: any) => (
-            <SelectInput
-              label=""
-              name="value"
-              optionDisplayField="name"
-              optionValueField="id"
-              defaultDisplay="Select an option"
-              options={MARKETING_STRATEGIES}
-            />
-          )}
-        </EditableField>
+        <EditableToggleField
+          defaultChecked={
+            account.marketingStrategy === null ||
+            account.marketingStrategy === MarketingStrategy.OPT_IN
+          }
+          onValue={MarketingStrategy.ADD_AUTOMATICALLY}
+          onText={
+            "Customers are being added to mailing list automatically without requiring a checkbox to be checked."
+          }
+          offText={
+            "Customers have to click a checkbox during checkout to be added to mailing list."
+          }
+          offValue={MarketingStrategy.OPT_IN}
+          onSave={(value) =>
+            handleUpdateIndividualSetting({
+              name: "marketing_strategy",
+              value,
+              account_id: account.id,
+            })
+          }
+        />
       </GridItem>
       <GridItem
         label={"Reminder Email"}
@@ -236,28 +238,27 @@ export default function Page() {
           "Default value for sending an event reminder email to people who bought tickets. This can be changed at the event level."
         }
       >
-        <EditableField
-          initialValues={{
-            name: "reminder_notification_strategy",
-            value: account.reminderNotificationStrategy,
-          }}
-          display={getNameFromId(
-            account.reminderNotificationStrategy,
-            REMINDER_OPTIONS,
-          )}
-          onSave={handleUpdateIndividualSetting}
-          emptyDisplay={""}
-        >
-          {(props: any) => (
-            <SelectInput
-              name="value"
-              label=""
-              options={REMINDER_OPTIONS}
-              optionValueField="id"
-              optionDisplayField="name"
-            />
-          )}
-        </EditableField>
+        <EditableToggleField
+          defaultChecked={
+            account.reminderNotificationStrategy ===
+            ReminderNotificationStrategy.SEND_DEFAULT
+          }
+          onValue={ReminderNotificationStrategy.SEND_DEFAULT}
+          onText={
+            "Reminder emails are being sent by default. This can be changed at event level."
+          }
+          offText={
+            "Reminder emails are not being sent by default. This can be changed at event level."
+          }
+          offValue={ReminderNotificationStrategy.DO_NOT_SEND}
+          onSave={(value) =>
+            handleUpdateIndividualSetting({
+              name: "reminder_notification_strategy",
+              value,
+              account_id: account.id,
+            })
+          }
+        />
       </GridItem>
       <GridItem
         label={"Reply To Email"}
