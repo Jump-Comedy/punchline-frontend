@@ -47,7 +47,7 @@ export default function Page() {
   return (
     <>
       <AccountSettingsTab activeId={"basic"} />
-      <div className={"flex flex-col gap-4"}>
+      <div className={"flex flex-col"}>
         <GridItem
           label={"Account Name"}
           tooltip={
@@ -77,7 +77,7 @@ export default function Page() {
           </EditableField>
         </GridItem>
         <GridItem
-          label={"Province/State"}
+          label={"Province"}
           tooltip={
             "This is used in tax calculation for items like gift cards and passes."
           }
