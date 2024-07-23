@@ -131,7 +131,7 @@ export default function Page() {
               name: "payment_currency",
               value: account.paymentCurrency,
             }}
-            display={account.paymentCurrency.toUpperCase()}
+            display={account.paymentCurrency?.toUpperCase()}
             onSave={handleUpdateIndividualSetting}
             emptyDisplay={"Add Payment Currency"}
           >
