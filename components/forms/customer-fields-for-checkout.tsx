@@ -39,6 +39,8 @@ import {
   uniqueAdditionalCheckoutFields,
 } from "@utils/additional-field-validator";
 import { Message } from "@components/message";
+import PaypalForm from "@components/paypal";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
@@ -71,6 +73,7 @@ export default function CustomerFieldsForCheckout({
   const [posStatus, setPosStatus] = useState<PosStatus>();
   const [intervalId, setIntervalId] = useState<any>();
   const posthog = usePostHog();
+  const paypalEnabled = useFeatureFlagEnabled("paypal_enabled");
 
   const [storeUrl, setStoreUrl] = useState("");
   useEffect(() => {
@@ -257,6 +260,7 @@ export default function CustomerFieldsForCheckout({
               props={props}
               pathname={pathname}
             />
+            {paypalEnabled && <PaypalForm />}
             {!showPaymentSection && !loadingPaymentSection && (
               <div className="mt-4">
                 {cart.items.filter(

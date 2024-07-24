@@ -49,15 +49,16 @@ export default function PaypalForm() {
     });
   };
 
-  if (!cart) return <div>Loading...</div>;
+  if (!cart || !cart.region) return <div>Loading...</div>;
   return (
     <div style={{ marginTop: "10px", marginLeft: "10px" }}>
       {cartId !== undefined && (
         <PayPalScriptProvider
           options={{
-            clientId: process.env.PAYPAL_CLIENT_ID as string,
-            currency: "EUR",
+            clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID as string,
+            currency: cart.region.currency_code.toUpperCase(),
             intent: "authorize",
+            debug: true,
           }}
         >
           {errorMessage && (
