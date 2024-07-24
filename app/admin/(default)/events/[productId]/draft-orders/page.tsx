@@ -8,7 +8,7 @@ import {
   useGetDraftOrderInvitesQuery,
   useLazyGetProductQuery,
 } from "@store/apiSlice";
-import { DraftOrderInvite, Product } from "@models/models";
+import { DraftOrderInvite, Product, ProductVariant } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import AddDraftOrderInvite from "@components/add-draft-order-invite";
@@ -59,6 +59,13 @@ export default function Page({ params }: any) {
     params.productId,
   );
   const [product, setProduct] = useState<Product>();
+  const [futureVariants, setFutureVariants] = useState<ProductVariant[]>();
+  useEffect(() => {
+    if (!product) return;
+    setFutureVariants(
+      product.variants.filter((v) => isUtcShowtimeInFuture(v.startsAtUtc)),
+    );
+  }, [product]);
 
   useEffect(() => {
     const load = async () => {
@@ -206,7 +213,7 @@ export default function Page({ params }: any) {
             <Formik
               initialValues={{
                 name: "",
-                variant_id: product.variants[0].id,
+                variant_id: futureVariants?.length ? futureVariants[0].id : "",
                 number_of_tickets: 2,
               }}
               onSubmit={addToGuestListHandler}
@@ -234,6 +241,8 @@ export default function Page({ params }: any) {
                       options={product.variants.filter((v) =>
                         isUtcShowtimeInFuture(v.startsAtUtc),
                       )}
+                      defaultDisplay={"Select Showtime"}
+                      defaultDisplayValue=""
                       optionValueField={"id"}
                       optionDisplayField={(v: any) => getVariantShowtimeOnly(v)}
                       name={`variant_id`}
