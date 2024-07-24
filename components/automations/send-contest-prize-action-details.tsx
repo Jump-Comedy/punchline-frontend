@@ -15,6 +15,7 @@ import {
 import { HtmlExport } from "react-email-editor";
 import HtmlBuilder from "@components/html-builder";
 import { useCallback, useState } from "react";
+import { SelectInput } from "@components/forms/select-input";
 
 export default function SendContestPrizeActionDetails({
   automationId,
@@ -73,10 +74,19 @@ export default function SendContestPrizeActionDetails({
         onSubmit={save}
       >
         <Form className={"flex flex-col gap-y-4 max-w-md"}>
-          <div className={"p-5 rounded-xl bg-gray-100 border-2"}>
+          <div
+            className={
+              "p-5 rounded-xl bg-gray-100 border-2 flex flex-col gap-y-4"
+            }
+          >
             <TextInput
-              name={"marketingOptInDiscountPercentage"}
-              label={"Marketing Opt In Promo Code Percentage"}
+              name={"marketing_opt_in_promo_code_value"}
+              label={"Marketing Opt In Promo Code Value"}
+            />
+            <SelectInput
+              label={"Type of Discount"}
+              options={["percentage", "amount"]}
+              name={"marketing_opt_in_promo_code_type"}
             />
             <TextInput
               name={"marketingOptInPromoCodeDescription"}
