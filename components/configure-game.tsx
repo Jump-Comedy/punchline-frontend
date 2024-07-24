@@ -3,6 +3,7 @@ import { Form, Formik } from "formik";
 import React from "react";
 import { useErrorHandler } from "@hooks/error-handler";
 import { SelectInput } from "@components/forms/select-input";
+import { TextInput } from "@components/forms/text-input";
 
 type ConfigureGameProps = {
   game_id: number;
@@ -30,15 +31,20 @@ export default function ConfigureGame({
         {game.identifier === "spin-wheel" && (
           <div>
             <Formik
-              onSubmit={(values: { base_color: string }) => {
+              onSubmit={(values: {
+                base_color: string;
+                losing_labels: string;
+              }) => {
                 handleSave({
                   fields: {
                     base_color: { value: values.base_color },
+                    losing_labels: { value: values.losing_labels },
                   },
                 });
               }}
               initialValues={{
                 base_color: contest.game_config.fields?.base_color?.value,
+                losing_labels: contest.game_config.fields?.losing_labels?.value,
               }}
             >
               <Form>
@@ -48,6 +54,11 @@ export default function ConfigureGame({
                     defaultDisplay={"Select a Color Theme"}
                     name={"base_color"}
                     options={["green", "blue", "yellow", "red"]}
+                  />
+                  <TextInput
+                    label={"Losing Labels (one per line, up to 4)"}
+                    name={"losing_labels"}
+                    textarea={true}
                   />
                 </div>
                 <div className={"modal-action"}>

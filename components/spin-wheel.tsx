@@ -5,17 +5,13 @@ import { Prize } from "@models/models";
 import { getSpinResultIndex } from "@utils/spin-wheel-prize-picker";
 import spinWheelColors, { SpinWheelColors } from "@utils/spin-wheel-colors";
 const WHEEL_SLICES = 6;
-const losingOptions = [
+const allOptions = () => [
   { option: "", style: { backgroundColor: "#abcdee" } },
   { option: "", style: { backgroundColor: "#abcdef" } },
   { option: "", style: { backgroundColor: "#ace5ee" } },
   { option: "", style: { backgroundColor: "#b0e0e6" } },
   { option: "", style: { backgroundColor: "#a1caf1" } },
   { option: "", style: { backgroundColor: "#a4dded" } },
-  { option: "", style: { backgroundColor: "#add8e6" } },
-  { option: "", style: { backgroundColor: "#b0c4de" } },
-  { option: "", style: { backgroundColor: "#87cefa" } },
-  { option: "", style: { backgroundColor: "#93ccea" } },
 ];
 
 function getRandomUniqueIntegers(
@@ -36,10 +32,10 @@ function getRandomUniqueIntegers(
   return Array.from(uniqueNumbers);
 }
 
-function generateData(prizes: Prize[], base_color?: SpinWheelColors) {
+function generateData(prizes: Prize[], base_color: SpinWheelColors | null) {
   let lo;
   if (!base_color) {
-    lo = structuredClone(losingOptions);
+    lo = allOptions();
   } else {
     lo = spinWheelColors[base_color].map((color) => ({
       option: "",
@@ -85,9 +81,31 @@ export default function SpinWheel({
   const [spinResultIndex, setSpinResultIndex] = useState<number>();
 
   useEffect(() => {
-    const data = generateData(prizes, config.fields?.base_color?.value);
-    setData(data);
-    setSpinResultIndex(getSpinResultIndex(data, winning_prize_id, prizes));
+    const gen_data = generateData(
+      prizes,
+      config.fields?.base_color?.value ? config.fields.base_color.value : null,
+    );
+
+    setSpinResultIndex(
+      getSpinResultIndex(structuredClone(gen_data), winning_prize_id, prizes),
+    );
+    const losing_labels = config.fields?.losing_labels?.value
+      ? config.fields.losing_labels.value
+      : null;
+    if (losing_labels !== null) {
+      const losing_labels_options = losing_labels.split(/\n/);
+      let losing_labels_index = 0;
+      for (let i = 0; i < gen_data.length; i++) {
+        if (
+          gen_data[i].option === "" &&
+          losing_labels_options.length - 1 >= losing_labels_index
+        ) {
+          gen_data[i].option = losing_labels_options[losing_labels_index];
+          losing_labels_index++;
+        }
+      }
+    }
+    setData(gen_data);
   }, []);
   if (!data || data.length === 0 || spinResultIndex === undefined)
     return <div>Loading...</div>;
