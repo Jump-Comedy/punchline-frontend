@@ -84,6 +84,8 @@ export default function SendContestPrizeActionDetails({
               label={"Marketing Opt In Promo Code Value"}
             />
             <SelectInput
+              defaultDisplay={"Select Type"}
+              defaultDisplayValue=""
               label={"Type of Discount"}
               options={["percentage", "amount"]}
               name={"marketing_opt_in_promo_code_type"}
