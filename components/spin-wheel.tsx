@@ -52,10 +52,13 @@ function generateData(prizes: Prize[], base_color?: SpinWheelColors) {
       ...lo.shift(),
     });
   }
-  const winning_indexes = getRandomUniqueIntegers(WHEEL_SLICES, prizes.length);
+  const winning_indexes = getRandomUniqueIntegers(
+    WHEEL_SLICES - 1,
+    prizes.length,
+  );
   let prize_label_index = 0;
   for (let i = 0; i < winning_indexes.length; i++) {
-    data[i].option = prizes[prize_label_index].name;
+    data[winning_indexes[i]].option = prizes[prize_label_index].name;
     prize_label_index++;
   }
 
