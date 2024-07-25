@@ -3,47 +3,27 @@ import { formatAmount, formatMoneyAmount } from "@utils/price";
 import React, { useEffect, useState } from "react";
 import { useCart } from "@hooks/cart";
 import { useLazyGetPriceBasedVariantPriceRangeQuery } from "@store/adsSlice";
+import getDisplayPrice from "@utils/get-display-price";
 
-function displayPrice(v: ProductVariant) {
-  const calculatedPrice = (v as any).calculated_price;
-  const regularPrice = (v as any).original_price;
-  const currency = v.prices[0].currency_code;
-  if (calculatedPrice === regularPrice) {
-    return <div className={"text-2xl"}>{formatMoneyAmount(v.prices[0])}</div>;
-  } else if (
-    (calculatedPrice !== null && regularPrice == null) ||
-    calculatedPrice < regularPrice
-  ) {
-    // find which price list calculatedPrice belongs to and get its name
-    const priceWithPriceList = v.prices.find(
-      (p) => p.price_list && p.currency_code === currency,
-    );
-    const priceWithoutPriceList = v.prices.find(
-      (p) => !p.price_list && p.currency_code === currency,
-    );
-    if (priceWithPriceList && priceWithoutPriceList) {
-      return (
-        <div>
-          <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>
-            {priceWithPriceList.price_list?.name}
-          </div>
-          <div className={"text-2xl"}>
-            {formatMoneyAmount(priceWithPriceList)}
-            <div className={"line-through text-sm"}>
-              {formatMoneyAmount(priceWithoutPriceList)}
-            </div>
-          </div>
+function displayPrice(v: ProductVariant, currency_code: string) {
+  const price = getDisplayPrice(v, currency_code);
+  if (!price.higher_price) {
+    return <div className={"text-2xl"}>{formatMoneyAmount(price.price)}</div>;
+  } else if (price.higher_price && price.price.price_list) {
+    return (
+      <div>
+        <div className={"w-fit text-sm  bg-jump text-white rounded p-1"}>
+          {price.price.price_list.name}
         </div>
-      );
-    } else if (priceWithoutPriceList) {
-      return (
         <div className={"text-2xl"}>
-          {formatMoneyAmount(priceWithoutPriceList)}
+          {formatMoneyAmount(price.price)}
+          <div className={"line-through text-sm"}>
+            {formatMoneyAmount(price.higher_price)}
+          </div>
         </div>
-      );
-    }
+      </div>
+    );
   }
-  return <div className={"text-2xl"}>{formatMoneyAmount(v.prices[0])}</div>;
 }
 
 function displayPriceRange(
@@ -53,7 +33,7 @@ function displayPriceRange(
 ) {
   let display;
   if (!range.from_amount && !range.to_amount) {
-    return displayPrice(variant);
+    return displayPrice(variant, currency_code);
   } else if (
     range.from_amount &&
     range.to_amount &&
@@ -95,7 +75,8 @@ export default function VariantPriceDisplay({
     <>
       {!variant.is_pay_what_you_like && (
         <div>
-          {!variant.seatingChart && displayPrice(variant)}
+          {!variant.seatingChart &&
+            displayPrice(variant, cart.region.currency_code)}
           {variant.seatingChart &&
             priceRange !== undefined &&
             displayPriceRange(variant, priceRange, cart.region.currency_code)}
