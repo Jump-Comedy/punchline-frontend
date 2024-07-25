@@ -12,8 +12,6 @@ import { ProductVariant } from "@models/models";
 import _ from "lodash";
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
-import { useGetProductQuery, useLazyGetProductQuery } from "@store/apiSlice";
-import { isUtcShowtimeInFuture } from "@components/variant-info";
 
 export default function VariantPricing({
   variant,
@@ -26,7 +24,6 @@ export default function VariantPricing({
   const [priceLists, setPriceLists] = useState<PriceList[]>();
   const [priceList, setPriceList] = useState<Partial<PriceList>>();
   const [moneyAmount, setMoneyAmount] = useState<Partial<MoneyAmount>>();
-  const [getProduct] = useLazyGetProductQuery();
   const multiplyBy100 = (amount: number) => amount * 100;
   useEffect(() => {
     const priceLists = _.uniqBy(
@@ -112,20 +109,7 @@ export default function VariantPricing({
     { successMessage: "Price info updated" },
   );
   const onPriceListSubmit = useErrorHandler(
-    async (
-      values: PriceList & { apply_to_all_future_shows: boolean | undefined },
-    ) => {
-      const apply_to_all_future_shows = values.apply_to_all_future_shows;
-      values.apply_to_all_future_shows = undefined;
-      let variants;
-      if (apply_to_all_future_shows) {
-        const product = await getProduct(variant.product_id).unwrap();
-        variants = product.variants.filter((v) =>
-          isUtcShowtimeInFuture(v.startsAtUtc),
-        );
-      } else {
-        variants = [variant];
-      }
+    async (values: PriceList) => {
       if (!values.id) {
         await medusa.admin.priceLists.create({
           ...values,
@@ -134,17 +118,19 @@ export default function VariantPricing({
           type: "sale",
           // @ts-ignore
           status: "active",
-          prices: variants.map((v) => ({
-            currency_code: values.prices[0].currency_code,
-            amount: multiplyBy100(Number(values.prices[0].amount)),
-            variant_id: v.id,
-            min_quantity: values.prices[0].min_quantity
-              ? Number(values.prices[0].min_quantity)
-              : undefined,
-            max_quantity: values.prices[0].max_quantity
-              ? Number(values.prices[0].max_quantity)
-              : undefined,
-          })),
+          prices: [
+            {
+              currency_code: values.prices[0].currency_code,
+              amount: multiplyBy100(Number(values.prices[0].amount)),
+              variant_id: variant.id,
+              min_quantity: values.prices[0].min_quantity
+                ? Number(values.prices[0].min_quantity)
+                : undefined,
+              max_quantity: values.prices[0].max_quantity
+                ? Number(values.prices[0].max_quantity)
+                : undefined,
+            },
+          ],
         });
       } else {
         await medusa.admin.priceLists.update(values.id, {
@@ -268,11 +254,7 @@ export default function VariantPricing({
               onSubmit={onPriceListSubmit}
               submitButtonText={priceList.id ? "Save" : "Create"}
               onClose={() => setPriceList(undefined)}
-              initialValues={
-                priceList as PriceList & {
-                  apply_to_all_future_shows: boolean | undefined;
-                }
-              }
+              initialValues={priceList as PriceList}
             />
           </div>
         </div>
