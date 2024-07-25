@@ -10,6 +10,7 @@ import PriceFields from "@components/price-fields";
 import { formatMoneyAmount } from "@utils/price";
 import { ProductVariant } from "@models/models";
 import _ from "lodash";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function VariantPricing({
   variant,
@@ -44,90 +45,101 @@ export default function VariantPricing({
     refresh();
   }
 
-  async function onMoneyAmountSubmit(values: MoneyAmount) {
-    if (!values.id) {
-      await medusa.admin.priceLists.addPrices(values.price_list_id as string, {
-        prices: [
+  const onMoneyAmountSubmit = useErrorHandler(
+    async (values: MoneyAmount) => {
+      if (!values.id) {
+        await medusa.admin.priceLists.addPrices(
+          values.price_list_id as string,
           {
-            currency_code: values.currency_code,
-            amount: multiplyBy100(Number(values.amount)),
-            variant_id: variant.id,
-            min_quantity: values.min_quantity
-              ? Number(values.min_quantity)
-              : undefined,
-            max_quantity: values.max_quantity
-              ? Number(values.max_quantity)
-              : undefined,
-          },
-        ],
-      });
-    } else if (values.price_list_id) {
-      const priceList = await medusa.admin.priceLists.retrieve(
-        values.price_list_id,
-      );
-      const price = priceList.price_list.prices.find((p) => values.id === p.id);
-      if (price) {
-        await medusa.admin.priceLists.update(values.price_list_id, {
-          prices: priceList.price_list.prices.map((p) => ({
-            id: p.id,
-            amount:
-              p.id === values.id
-                ? multiplyBy100(Number(values.amount))
-                : p.amount,
-            variant_id: variant.id,
-            currency_code:
-              p.id === values.id ? values.currency_code : p.currency_code,
-            min_quantity:
-              p.id === values.id
-                ? values.min_quantity
+            prices: [
+              {
+                currency_code: values.currency_code,
+                amount: multiplyBy100(Number(values.amount)),
+                variant_id: variant.id,
+                min_quantity: values.min_quantity
                   ? Number(values.min_quantity)
-                  : undefined
-                : (p.min_quantity as number),
-            max_quantity:
-              p.id === values.id
-                ? values.max_quantity
+                  : undefined,
+                max_quantity: values.max_quantity
                   ? Number(values.max_quantity)
-                  : undefined
-                : (p.max_quantity as number),
-          })),
+                  : undefined,
+              },
+            ],
+          },
+        );
+      } else if (values.price_list_id) {
+        const priceList = await medusa.admin.priceLists.retrieve(
+          values.price_list_id,
+        );
+        const price = priceList.price_list.prices.find(
+          (p) => values.id === p.id,
+        );
+        if (price) {
+          await medusa.admin.priceLists.update(values.price_list_id, {
+            prices: priceList.price_list.prices.map((p) => ({
+              id: p.id,
+              amount:
+                p.id === values.id
+                  ? multiplyBy100(Number(values.amount))
+                  : p.amount,
+              variant_id: variant.id,
+              currency_code:
+                p.id === values.id ? values.currency_code : p.currency_code,
+              min_quantity:
+                p.id === values.id
+                  ? values.min_quantity
+                    ? Number(values.min_quantity)
+                    : undefined
+                  : (p.min_quantity as number),
+              max_quantity:
+                p.id === values.id
+                  ? values.max_quantity
+                    ? Number(values.max_quantity)
+                    : undefined
+                  : (p.max_quantity as number),
+            })),
+          });
+        }
+      }
+      refresh();
+    },
+    { successMessage: "Price info updated" },
+  );
+  const onPriceListSubmit = useErrorHandler(
+    async (values: PriceList) => {
+      if (!values.id) {
+        await medusa.admin.priceLists.create({
+          ...values,
+          description: values.name as string,
+          // @ts-ignore
+          type: "sale",
+          // @ts-ignore
+          status: "active",
+          prices: [
+            {
+              currency_code: values.prices[0].currency_code,
+              amount: multiplyBy100(Number(values.prices[0].amount)),
+              variant_id: variant.id,
+              min_quantity: values.prices[0].min_quantity
+                ? Number(values.prices[0].min_quantity)
+                : undefined,
+              max_quantity: values.prices[0].max_quantity
+                ? Number(values.prices[0].max_quantity)
+                : undefined,
+            },
+          ],
+        });
+      } else {
+        await medusa.admin.priceLists.update(values.id, {
+          name: values.name,
+          ends_at: values.ends_at,
+          starts_at: values.starts_at,
+          description: values.name as string,
         });
       }
-    }
-    refresh();
-  }
-  async function onPriceListSubmit(values: PriceList) {
-    if (!values.id) {
-      await medusa.admin.priceLists.create({
-        ...values,
-        description: values.name as string,
-        // @ts-ignore
-        type: "sale",
-        // @ts-ignore
-        status: "active",
-        prices: [
-          {
-            currency_code: values.prices[0].currency_code,
-            amount: multiplyBy100(Number(values.prices[0].amount)),
-            variant_id: variant.id,
-            min_quantity: values.prices[0].min_quantity
-              ? Number(values.prices[0].min_quantity)
-              : undefined,
-            max_quantity: values.prices[0].max_quantity
-              ? Number(values.prices[0].max_quantity)
-              : undefined,
-          },
-        ],
-      });
-    } else {
-      await medusa.admin.priceLists.update(values.id, {
-        name: values.name,
-        ends_at: values.ends_at,
-        starts_at: values.starts_at,
-        description: values.name as string,
-      });
-    }
-    refresh();
-  }
+      refresh();
+    },
+    { successMessage: "Price updated" },
+  );
 
   async function deletePriceList(priceListId: string) {
     await medusa.admin.priceLists.delete(priceListId);
@@ -167,7 +179,11 @@ export default function VariantPricing({
                 </button>
               </div>
             </div>
-            <div className={"text-xs flex flex-col gap-y-1 text-gray-500"}>
+            <div
+              className={
+                "text-xs flex flex-col md:flex-row gap-x-1 gap-y-1 text-gray-500"
+              }
+            >
               {priceList.starts_at && (
                 <div>
                   From: <span>{formatDate(priceList.starts_at as Date)}</span>
