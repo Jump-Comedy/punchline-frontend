@@ -42,36 +42,62 @@ export default function PriceListFields({
       {(formProps) => (
         <Form>
           <div className={"flex flex-col gap-y-4"}>
-            <TextInput name={"name"} label={"Name"} />
-            <DatePickerField
-              label={"Start At"}
-              selected={formProps.values.starts_at}
-              name={"starts_at"}
-              formProps={formProps}
+            <TextInput
+              name={"name"}
+              label={"Name (the customer sees this)"}
+              placeholder={"E.g., Early Bird"}
             />
-            <DatePickerField
-              label={"Ends At"}
-              selected={formProps.values.ends_at}
-              name={"ends_at"}
-              formProps={formProps}
-            />
-            {!initialValues.id && (
-              <div className={"flex flex-col gap-y-2"}>
-                <TextInput name={"prices[0].amount"} label={"Amount"} />
-                <div className={"flex gap-x-2"}>
-                  <TextInput
-                    name={"prices[0].min_quantity"}
-                    label={"Min Qty"}
-                  />
-                  <TextInput
-                    name={"prices[0].max_quantity"}
-                    label={"Max Qty"}
-                  />
-                </div>
 
-                <CurrencyField name={"prices[0].currency_code"} />
-              </div>
+            {!initialValues.id && (
+              <>
+                <div className={"flex flex-col gap-y-2"}>
+                  <div className={"flex gap-x-2"}>
+                    <CurrencyField name={"prices[0].currency_code"} />
+
+                    <TextInput name={"prices[0].amount"} label={"Amount"} />
+                  </div>
+                </div>
+                <div>
+                  <div className={"flex flex-col"}>
+                    <p className={"text-xs gap-y-2"}>
+                      The quantity needing to be added to cart for price to
+                      apply. You can specify neither, a minimum or a maximum.
+                    </p>
+                    <div className={"flex gap-x-2"}>
+                      <TextInput
+                        name={"prices[0].min_quantity"}
+                        label={"Min Qty"}
+                      />
+                      <TextInput
+                        name={"prices[0].max_quantity"}
+                        label={"Max Qty"}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </>
             )}
+            <div className={"flex flex-col"}>
+              <p className={"text-xs"}>
+                The dates when this price is active. You can specify neither
+                (price is always active) or start date (price active from that
+                date on) or just the end date (price available until that date).
+              </p>
+              <div className={"flex gap-x-2"}>
+                <DatePickerField
+                  label={"Start At"}
+                  selected={formProps.values.starts_at}
+                  name={"starts_at"}
+                  formProps={formProps}
+                />
+                <DatePickerField
+                  label={"Ends At"}
+                  selected={formProps.values.ends_at}
+                  name={"ends_at"}
+                  formProps={formProps}
+                />
+              </div>
+            </div>
           </div>
           <div className="modal-action">
             <button

@@ -28,14 +28,23 @@ export default function PriceFields({
       onSubmit={onSubmit}
     >
       {(formProps) => (
-        <Form>
+        <Form className={"flex flex-col gap-y-4"}>
           <div className={"flex flex-col gap-y-4"}>
-            <TextInput name={"amount"} label={"Amount"} />
-            <CurrencyField name={"currency_code"} />
+            <div className={"flex gap-x-2"}>
+              <CurrencyField name={"currency_code"} />
+
+              <TextInput name={"amount"} label={"Amount"} />
+            </div>
           </div>
-          <div className={"flex flex-col gap-y-4"}>
-            <TextInput name={"min_quantity"} label={"Min Qty"} />
-            <TextInput name={"max_quantity"} label={"Max Qty"} />
+          <div className={"flex flex-col"}>
+            <p className={"text-xs gap-y-2"}>
+              The quantity needing to be added to cart for price to apply. You
+              can specify neither, a minimum or a maximum.
+            </p>
+            <div className={"flex gap-x-2"}>
+              <TextInput name={"min_quantity"} label={"Min Qty"} />
+              <TextInput name={"max_quantity"} label={"Max Qty"} />
+            </div>
           </div>
           <div className="modal-action">
             <button
