@@ -4,7 +4,6 @@ import { useState } from "react";
 import { FormModes } from "../models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import { HtmlExport } from "react-email-editor";
 import HtmlBuilder from "./html-builder";
 import { useSelector } from "react-redux";
 import { selectAccount } from "../store/account-slice";
@@ -38,12 +37,12 @@ export default function TemplateFormFields({
     setEditor(editor);
     if (initialValues.editorContent) {
       // @ts-ignore
-      editor.loadDesign(JSON.parse(initialValues.editorContent));
+      editor.editor.loadDesign(JSON.parse(initialValues.editorContent));
     }
   };
   const submit = async (values: TemplateValues) => {
     // @ts-ignore
-    editor.exportHtml(async (data: HtmlExport) => {
+    editor.editor.exportHtml(async (data: any) => {
       const { design, html } = data;
       values.text = html;
       values.editorContent = JSON.stringify(design);

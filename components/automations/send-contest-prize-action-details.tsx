@@ -12,7 +12,6 @@ import {
   extractAutomationValues,
   getAutomationPayload,
 } from "./send-promo-code-action-details";
-import { HtmlExport } from "react-email-editor";
 import HtmlBuilder from "@components/html-builder";
 import { useCallback, useState } from "react";
 import { SelectInput } from "@components/forms/select-input";
@@ -32,7 +31,7 @@ export default function SendContestPrizeActionDetails({
   const save = useErrorHandler(async (values: any) => {
     if (!automation) return;
     // @ts-ignore
-    editor.exportHtml(async (data: HtmlExport) => {
+    editor.editor.exportHtml(async (data: any) => {
       const { design, html } = data;
       values.emailBody = html;
       values.emailEditorContent = JSON.stringify(design);
@@ -56,7 +55,7 @@ export default function SendContestPrizeActionDetails({
         );
         if (json) {
           if (json.fieldValue) {
-            editor.loadDesign(JSON.parse(json.fieldValue));
+            editor.editor.loadDesign(JSON.parse(json.fieldValue));
           }
         }
       }

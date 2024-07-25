@@ -8,7 +8,6 @@ import HtmlBuilder from "../html-builder";
 import { useCallback, useState } from "react";
 import { Form, Formik, FormikValues } from "formik";
 import { useErrorHandler } from "@hooks/error-handler";
-import { HtmlExport } from "react-email-editor";
 import {
   ActionNew,
   ActionValues,
@@ -101,7 +100,7 @@ export default function SendPromoCodeActionDetails({
   const save = useErrorHandler(async (values: FormikValues) => {
     if (!account || !automation) return;
     // @ts-ignore
-    editor.exportHtml(async (data: HtmlExport) => {
+    editor.editor.exportHtml(async (data: any) => {
       const { design, html } = data;
       values.emailBody = html;
       values.emailEditorContent = JSON.stringify(design);
@@ -125,7 +124,7 @@ export default function SendPromoCodeActionDetails({
         );
         if (json) {
           if (json.fieldValue) {
-            editor.loadDesign(JSON.parse(json.fieldValue));
+            editor.editor.loadDesign(JSON.parse(json.fieldValue));
           }
         }
       }
