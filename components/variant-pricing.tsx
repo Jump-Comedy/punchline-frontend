@@ -11,6 +11,7 @@ import { formatMoneyAmount } from "@utils/price";
 import { ProductVariant } from "@models/models";
 import _ from "lodash";
 import { useErrorHandler } from "@hooks/error-handler";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function VariantPricing({
   variant,
@@ -38,12 +39,15 @@ export default function VariantPricing({
     setPriceList(undefined);
   }
 
-  async function deletePrice(priceListId: string, priceId: string) {
-    await medusa.admin.priceLists.deletePrices(priceListId, {
-      price_ids: [priceId],
-    });
-    refresh();
-  }
+  const deletePrice = useErrorHandler(
+    async (priceListId: string, priceId: string) => {
+      await medusa.admin.priceLists.deletePrices(priceListId, {
+        price_ids: [priceId],
+      });
+      refresh();
+    },
+    { successMessage: "Successfully deleted price" },
+  );
 
   const onMoneyAmountSubmit = useErrorHandler(
     async (values: MoneyAmount) => {
@@ -141,10 +145,13 @@ export default function VariantPricing({
     { successMessage: "Price updated" },
   );
 
-  async function deletePriceList(priceListId: string) {
-    await medusa.admin.priceLists.delete(priceListId);
-    refresh();
-  }
+  const deletePriceList = useErrorHandler(
+    async (priceListId: string) => {
+      await medusa.admin.priceLists.delete(priceListId);
+      refresh();
+    },
+    { successMessage: "Successfully deleted price" },
+  );
 
   if (!priceLists || !variant) return <></>;
   return (
@@ -171,12 +178,11 @@ export default function VariantPricing({
                 >
                   Edit
                 </button>
-                <button
-                  className={"text-xs text-gray-500"}
-                  onClick={() => deletePriceList(priceList.id)}
-                >
-                  Delete
-                </button>
+                <ConfirmPromptButton
+                  buttonLabel={"Delete"}
+                  classNames={"text-xs text-gray-500"}
+                  onConfirm={() => deletePriceList(priceList.id)}
+                />
               </div>
             </div>
             <div
@@ -216,12 +222,11 @@ export default function VariantPricing({
                       >
                         Edit
                       </button>
-                      <button
-                        className={"text-gray-500 text-xs"}
-                        onClick={() => deletePrice(priceList.id, price.id)}
-                      >
-                        Delete
-                      </button>
+                      <ConfirmPromptButton
+                        classNames={"text-gray-500 text-xs"}
+                        buttonLabel={"Delete"}
+                        onConfirm={() => deletePrice(priceList.id, price.id)}
+                      />
                     </div>
                   </div>
                 ))
@@ -244,7 +249,7 @@ export default function VariantPricing({
 
       {priceList && (
         <div className={"modal modal-open"}>
-          <div className={"modal-box h-fit overflow-visible"}>
+          <div className={"modal-box"}>
             <PriceListFields
               onSubmit={onPriceListSubmit}
               submitButtonText={priceList.id ? "Save" : "Create"}
@@ -257,7 +262,7 @@ export default function VariantPricing({
 
       {moneyAmount && (
         <div className={"modal modal-open"}>
-          <div className={"modal-box h-fit overflow-visible"}>
+          <div className={"modal-box"}>
             <PriceFields
               onSubmit={onMoneyAmountSubmit}
               submitButtonText={moneyAmount.id ? "Save" : "Create"}
