@@ -41,7 +41,6 @@ export default function getDisplayPrice(
     }
     return true;
   });
-  console.log("filtered prices ", filtered_prices);
   const sorted_prices = _.sortBy(filtered_prices, (p) => p.amount);
   return {
     price: sorted_prices[0],
