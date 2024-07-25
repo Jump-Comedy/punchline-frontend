@@ -149,10 +149,7 @@ export default function VariantPricing({
       </button>
       {priceLists.length !== 0 &&
         priceLists.map((priceList) => (
-          <div
-            key={priceList.id}
-            className={"mb-4 flex flex-col border rounded  p-2"}
-          >
+          <div key={priceList.id} className={"mb-4 flex flex-col"}>
             <div className={"flex gap-x-2"}>
               <div className={"font-bold"}>{priceList.name}</div>
               <div className={"flex justify-end gap-x-2"}>
