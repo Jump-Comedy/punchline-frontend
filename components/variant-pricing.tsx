@@ -67,8 +67,6 @@ export default function VariantPricing({
       );
       const price = priceList.price_list.prices.find((p) => values.id === p.id);
       if (price) {
-        price.amount = Number(values.amount);
-        price.currency_code = values.currency_code;
         await medusa.admin.priceLists.update(values.price_list_id, {
           prices: priceList.price_list.prices.map((p) => ({
             id: p.id,
