@@ -1,12 +1,11 @@
 import {
-  Product,
   ProductVariant,
   ReminderNotificationStrategy,
   ServiceFeeStrategy,
   TaxStrategy,
 } from "@models/models";
 import * as React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { FaInfo, FaTrash } from "react-icons/fa";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
@@ -35,6 +34,7 @@ import CurrencyField from "@components/forms/currency-field";
 import GridItem from "@components/grid-item";
 import ShowMoreLess from "@components/show-more-less";
 import VariantPricing from "@components/variant-pricing";
+import { MoneyAmount } from "@medusajs/medusa";
 
 export default function VariantForm({
   variant,
@@ -57,6 +57,7 @@ export default function VariantForm({
   const [showEditReminderMessageForm, setShowEditReminderMessageForm] =
     useState(false);
   const [showMore, setShowMore] = useState(false);
+  const [nonPriceListPrices, setNonPriceListPrices] = useState<MoneyAmount[]>();
 
   const handleDeleteVariant = useErrorHandler(
     async (variant_id: string) => {
@@ -76,6 +77,12 @@ export default function VariantForm({
     { successMessage: "Saved successfully" },
   );
 
+  useEffect(() => {
+    if (!variant) return;
+    setNonPriceListPrices(variant.prices.filter((p) => !p.price_list));
+  }, [variant]);
+
+  if (!nonPriceListPrices) return <div>Loading...</div>;
   return (
     <div key={variant.id}>
       <div className={"border-2 border-solid border-accent"}>
@@ -129,48 +136,47 @@ export default function VariantForm({
           <GridItem label={"Price"}>
             <div className={"flex flex-col gap-y-4"}>
               <div className={"flex gap-x-4"}>
-                {variant.prices
-                  .filter((p) => !p.price_list_id)
-                  .map((p) => (
-                    <div key={p.id}>
-                      <EditableField
-                        initialValues={{
-                          value: "",
-                          currencyCode: variant.prices[0].currency_code,
-                          amount: Number(variant.prices[0].amount) / 100,
+                {nonPriceListPrices.map((p) => (
+                  <div key={p.id}>
+                    <EditableField
+                      initialValues={{
+                        value: "",
+                        currencyCode: p.currency_code,
+                        amount: Number(p.amount) / 100,
+                        variant_id: variant.id,
+                        name: "regular_price",
+                        price_id: p.id,
+                      }}
+                      onSave={async (values) => {
+                        await handleVariantAttributeSave({
                           variant_id: variant.id,
                           name: "regular_price",
-                        }}
-                        onSave={async (values) => {
-                          await handleVariantAttributeSave({
-                            variant_id: variant.id,
-                            name: "regular_price",
-                            value: JSON.stringify({
-                              id: values.price_id,
-                              amount: Number(values.amount) * 100,
-                              currency_code: values.currencyCode,
-                            }),
-                          });
-                        }}
-                        display={
-                          <div className="p-1 text-xs text-black bg-gray-300 rounded">
-                            {formatMoneyAmount(p)}
+                          value: JSON.stringify({
+                            id: values.price_id,
+                            amount: Number(values.amount) * 100,
+                            currency_code: values.currencyCode,
+                          }),
+                        });
+                      }}
+                      display={
+                        <div className="p-1 text-xs text-black bg-gray-300 rounded">
+                          {formatMoneyAmount(p)}
+                        </div>
+                      }
+                    >
+                      {(props: any) => (
+                        <div className={"flex flex-col gap-2"}>
+                          <div>
+                            <CurrencyField />
                           </div>
-                        }
-                      >
-                        {(props: any) => (
-                          <div className={"flex flex-col gap-2"}>
-                            <div>
-                              <CurrencyField />
-                            </div>
-                            <div className={"w-44"}>
-                              <TextInput name={"amount"} label={"Price"} />
-                            </div>
+                          <div className={"w-44"}>
+                            <TextInput name={"amount"} label={"Price"} />
                           </div>
-                        )}
-                      </EditableField>
-                    </div>
-                  ))}
+                        </div>
+                      )}
+                    </EditableField>
+                  </div>
+                ))}
               </div>
               <div>
                 <VariantPricing onUpdate={() => onSave()} variant={variant} />
