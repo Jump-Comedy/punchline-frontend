@@ -4,11 +4,14 @@ import DatePickerField from "./date-picker-field";
 import { TextInput } from "./forms/text-input";
 import * as React from "react";
 import CurrencyField from "./forms/currency-field";
+import { CheckboxInput } from "@components/forms/checkbox-input";
 
 type PriceListFieldsProps = {
   onClose: () => void;
-  onSubmit: (values: PriceList) => void;
-  initialValues: PriceList;
+  onSubmit: (
+    values: PriceList & { apply_to_all_future_shows: boolean | undefined },
+  ) => void;
+  initialValues: PriceList & { apply_to_all_future_shows: boolean | undefined };
   submitButtonText: string;
 };
 const divideBy100 = (amount: number) => amount / 100;
@@ -23,6 +26,7 @@ export default function PriceListFields({
       initialValues={
         {
           ...initialValues,
+          apply_to_all_future_shows: false,
           prices: initialValues.prices
             ? initialValues.prices.map((p) => ({
                 ...p,
@@ -35,13 +39,18 @@ export default function PriceListFields({
           ends_at: initialValues.ends_at
             ? new Date(initialValues.ends_at)
             : undefined,
-        } as PriceList
+        } as PriceList & { apply_to_all_future_shows: boolean | undefined }
       }
       onSubmit={onSubmit}
     >
       {(formProps) => (
         <Form>
           <div className={"flex flex-col gap-y-4"}>
+            <CheckboxInput
+              value={true}
+              name={"apply_to_all_future_shows"}
+              label={"Apply to all currently created future shows"}
+            />
             <TextInput
               name={"name"}
               label={"Name (the customer sees this)"}
