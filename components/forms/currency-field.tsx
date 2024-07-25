@@ -1,6 +1,8 @@
 import { useGetCurrenciesQuery } from "../../store/apiSlice";
 import { SelectInput } from "./select-input";
 import * as React from "react";
+import { useEffect, useState } from "react";
+import { Currency } from "@models/models";
 
 export default function CurrencyField({
   name = "currencyCode",
@@ -10,8 +12,15 @@ export default function CurrencyField({
   label?: string;
 }) {
   const { data: currencies = [] } = useGetCurrenciesQuery();
+  const [activeCurrencies, setActiveCurrencies] = useState<Currency[]>();
+  useEffect(() => {
+    if (!currencies) return;
+    setActiveCurrencies(
+      currencies.filter((c) => c.code === "usd" || c.code === "cad"),
+    );
+  }, [currencies]);
 
-  if (!currencies) return <></>;
+  if (!activeCurrencies) return <></>;
   return (
     <SelectInput
       label={label}
@@ -19,7 +28,7 @@ export default function CurrencyField({
       optionDisplayField="name"
       optionValueField="code"
       defaultDisplay="Choose Currency"
-      options={currencies}
+      options={activeCurrencies}
     />
   );
 }
