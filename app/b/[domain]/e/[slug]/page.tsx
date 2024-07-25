@@ -9,6 +9,7 @@ import {
   getTransformedProductBySlug,
 } from "@utils/product-page-utils";
 import JsonLd from "@components/json-ld";
+import ProductDetailWrapper from "@components/product-detail-wrapper";
 
 export default async function Page({ params }: any) {
   const product = await getTransformedProductBySlug(params.slug);
@@ -21,7 +22,7 @@ export default async function Page({ params }: any) {
     <>
       <JsonLd jsonLd={jsonLd} />
       <Suspense fallback={<Fallback />}>
-        <ProductDetail product={product} />
+        <ProductDetailWrapper productId={product.id} />
       </Suspense>
     </>
   );
