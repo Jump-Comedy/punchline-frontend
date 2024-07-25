@@ -203,4 +203,33 @@ describe("errorHandler", () => {
       "e.data.error[0].message",
     );
   });
+  it("e.response.data.message is shown", async () => {
+    const func = () => {
+      throw Object.assign(new Error(), {
+        response: { data: { message: "e.response.data.message" } },
+      });
+    };
+    await useErrorHandler(func, {
+      showLoader: true,
+    })();
+    expect(toastWarningFake.firstCall.firstArg).to.be.equals(
+      "e.response.data.message",
+    );
+  });
+  it("e.response.data.message is preferred as it's deeper", async () => {
+    const func = () => {
+      throw Object.assign(new Error(), {
+        message: "higher level message",
+        response: {
+          data: { message: "e.response.data.message" },
+        },
+      });
+    };
+    await useErrorHandler(func, {
+      showLoader: true,
+    })();
+    expect(toastWarningFake.firstCall.firstArg).to.be.equals(
+      "e.response.data.message",
+    );
+  });
 });

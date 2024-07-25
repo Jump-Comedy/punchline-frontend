@@ -79,6 +79,8 @@ export function useNonModalErrorHandler<T extends any[], R>(
 function extractErrorMessage(e: any) {
   if (e.data?.message) {
     return e.data.message;
+  } else if (e.response?.data?.message) {
+    return e.response.data.message;
   } else if (e.data?.error) {
     if (!_.isArray(e.data.error)) {
       return e.data.error;
