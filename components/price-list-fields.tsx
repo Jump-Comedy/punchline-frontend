@@ -60,8 +60,8 @@ export default function PriceListFields({
                 <div>
                   <div className={"flex flex-col"}>
                     <p className={"text-xs gap-y-2"}>
-                      The quantity needing to be added to cart for price to
-                      apply. You can specify neither, a minimum or a maximum.
+                      Specify the cart quantity for the price to apply: leave
+                      blank, set a minimum, maximum, or range.
                     </p>
                     <div className={"flex gap-x-2"}>
                       <TextInput
@@ -79,11 +79,10 @@ export default function PriceListFields({
             )}
             <div className={"flex flex-col"}>
               <p className={"text-xs"}>
-                The dates when this price is active. You can specify neither
-                (price is always active) or start date (price active from that
-                date on) or just the end date (price available until that date).
+                You can leave the dates blank for the price to be always active,
+                set a start date, an end date, or a date range.
               </p>
-              <div className={"flex gap-x-2"}>
+              <div className={"flex flex-col md:flex-row gap-2"}>
                 <DatePickerField
                   label={"Start At"}
                   selected={formProps.values.starts_at}
