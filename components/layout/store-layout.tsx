@@ -56,7 +56,7 @@ export default function StoreLayout({ children }: any) {
 
   if (!brand || !site_background_color || !menu_link_color) return <></>;
   return (
-    <div className={`bg-[${site_background_color}]`}>
+    <div style={{ backgroundColor: site_background_color }}>
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
         <ReferrerDetector />
@@ -90,12 +90,14 @@ export default function StoreLayout({ children }: any) {
             leaveTo="-translate-x-full"
           >
             <div
-              className={`relative max-w-xs w-full shadow-xl pb-12 flex flex-col overflow-y-auto bg-[${site_background_color}]`}
+              style={{ backgroundColor: site_background_color }}
+              className={`relative max-w-xs w-full shadow-xl pb-12 flex flex-col overflow-y-auto`}
             >
               <div className="px-4 pt-5 pb-2 flex">
                 <button
                   type="button"
-                  className={`-m-2 p-2 rounded-md inline-flex items-center justify-center  text-[${menu_link_color}]`}
+                  style={{ color: menu_link_color }}
+                  className={`-m-2 p-2 rounded-md inline-flex items-center justify-center`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <span className="sr-only">Close menu</span>
@@ -103,7 +105,8 @@ export default function StoreLayout({ children }: any) {
                 </button>
               </div>
               <div
-                className={`border-t border-gray-200 py-6 px-4 space-y-6 text-[${menu_link_color}]`}
+                style={{ color: menu_link_color }}
+                className={`border-t border-gray-200 py-6 px-4 space-y-6`}
               >
                 {brand.default_menu?.menu_items.map((menu_item: MenuItem) => (
                   <div
@@ -134,7 +137,8 @@ export default function StoreLayout({ children }: any) {
           {/* Secondary navigation */}
           <div>
             <div
-              className={`border-b border-gray-200  text-[${menu_link_color}]`}
+              style={{ color: menu_link_color }}
+              className={`border-b border-gray-200`}
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="h-16 md:h-24 flex items-center justify-between">
@@ -171,12 +175,14 @@ export default function StoreLayout({ children }: any) {
                   <div className="flex-shrink flex items-center lg:hidden">
                     <button
                       type="button"
-                      className={`-ml-2 p-2 rounded-md text-gray-400  text-[${menu_link_color}]`}
+                      style={{ color: menu_link_color }}
+                      className={`-ml-2 p-2 rounded-md text-gray-400`}
                       onClick={() => setMobileMenuOpen(true)}
                     >
                       <span className="sr-only">Open menu</span>
                       <MenuIcon
-                        className={`h-6 w-6  text-[${menu_link_color}]`}
+                        style={{ color: menu_link_color }}
+                        className={`h-6 w-6`}
                         aria-hidden="true"
                       />
                     </button>
@@ -238,7 +244,8 @@ export default function StoreLayout({ children }: any) {
           </div>
 
           <div
-            className={`py-10 md:flex md:items-center md:justify-between text-[${menu_link_color}]`}
+            style={{ color: menu_link_color }}
+            className={`py-10 md:flex md:items-center md:justify-between`}
           >
             <div className="flex gap-4">
               <p className="text-sm">

@@ -19,7 +19,10 @@ export function Venue({ venue }: VenueProps) {
   );
 
   return (
-    <div className={`grid-cols-1  bg-[${card_background_color}] p-4`}>
+    <div
+      className={`grid-cols-1 p-4`}
+      style={{ backgroundColor: card_background_color }}
+    >
       <div className="grid grid-cols-2 gap-8">
         <div className={"flex flex-col p-2 gap-y-2"}>
           <h2 className="card-title">{venue.name}</h2>

@@ -36,7 +36,8 @@ export default function EventThumbnailList({
           <React.Fragment key={product.id}>
             {product.variants.length !== 0 && (
               <div
-                className={`bg-[${product_list_background_color}] group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden`}
+                style={{ backgroundColor: product_list_background_color }}
+                className={`group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden`}
               >
                 {" "}
                 <CityName venue={product.venueArrangement.venue} />

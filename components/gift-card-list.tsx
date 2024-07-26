@@ -27,7 +27,8 @@ export function GiftCardList({ products }: { products: Product[] }) {
           <React.Fragment key={product.id}>
             {
               <div
-                className={`bg-[${product_list_background_color}] group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden`}
+                style={{ backgroundColor: product_list_background_color }}
+                className={`group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden`}
               >
                 <div className="bg-gray-200">
                   <Image
