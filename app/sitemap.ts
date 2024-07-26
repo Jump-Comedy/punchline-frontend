@@ -15,7 +15,7 @@ export default async function sitemap() {
   }));
 
   const productCategories = (await getProductCategories()).map((v) => ({
-    url: `${URL}/${v.handle}`,
+    url: `${URL}/x/${v.handle}`,
     lastModified: v.updated_at,
   }));
 
