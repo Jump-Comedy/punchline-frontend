@@ -17,17 +17,19 @@ export default function ProductDetailWrapper({
   const cart = useSelector(selectCartState);
   const [product, setProduct] = useState<Product>();
 
-  const loadProduct = useErrorHandler(
-    async (productId: string, cartId: string, regionId: string) => {
-      let product = await getProductDetail({
-        productId: productId,
-        regionId: regionId,
-        cart_id: cartId,
-      }).unwrap();
-      setProduct(productTransformer(product));
-    },
-    { errorDisplay: "alert" },
-  );
+  const loadProduct = async (
+    productId: string,
+    cartId: string,
+    regionId: string,
+  ) => {
+    let product = await getProductDetail({
+      productId: productId,
+      regionId: regionId,
+      cart_id: cartId,
+    }).unwrap();
+    setProduct(productTransformer(product));
+  };
+
   useEffect(() => {
     if (!productId || !cart?.region_id || !cart?.id) return;
     loadProduct(productId, cart.id, cart.region_id);
