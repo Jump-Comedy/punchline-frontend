@@ -14,18 +14,21 @@ export default function Page() {
       <PageNameNew title={"Welcome to Jump!"} />
       <div className={"flex flex-col gap-y-2"}>
         <div className={"font-bold"}>Quick Links:</div>
-        <div className={"flex flex-col md:flex-row gap-2 max-w-xs"}>
+        <div className={"flex flex-col md:flex-row gap-2"}>
           <Link className={"btn btn-sm"} href={"/admin/events/upcoming"}>
             Manage Events
           </Link>
           <Link className={"btn btn-sm"} href={"/admin/events/create"}>
             Create Event
           </Link>
-          <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
-            Manage Email Campaigns
+          <Link className={"btn btn-sm"} href={"/admin/referrals/links"}>
+            Manage Referral Links
           </Link>
           <Link className={"btn btn-sm"} href={"/admin/analytics/orders/find"}>
-            Find Orders
+            Find Order
+          </Link>
+          <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
+            Manage Email Campaigns
           </Link>
         </div>
       </div>
