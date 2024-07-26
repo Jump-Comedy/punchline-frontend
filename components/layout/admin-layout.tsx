@@ -473,7 +473,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
             </div>
           </div>
           <div className="md:pl-64 flex flex-col">
-            <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white shadow">
+            <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 shadow">
               <button
                 type="button"
                 className="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
@@ -501,7 +501,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                       leaveFrom="transform opacity-100 scale-100"
                       leaveTo="transform opacity-0 scale-95"
                     >
-                      <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+                      <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5 focus:outline-none">
                         <Menu.Item key="accountSettings">
                           {({ active }) => (
                             <Link
