@@ -23,7 +23,7 @@ export default function EventThumbnailList({
         products.map((product, index) => (
           <React.Fragment key={product.id}>
             {product.variants.length !== 0 && (
-              <div className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden">
+              <div className="group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden">
                 {" "}
                 <CityName venue={product.venueArrangement.venue} />
                 <div className="bg-gray-200">

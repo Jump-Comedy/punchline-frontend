@@ -188,7 +188,7 @@ export default function ProductDetail({ product }: { product: Product }) {
     return <></>;
   return (
     <>
-      <div className="bg-white">
+      <div>
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
           <div className="lg:self-auto w-full lg:w-2/3">
             <div

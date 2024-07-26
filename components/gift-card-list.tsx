@@ -16,7 +16,7 @@ export function GiftCardList({ products }: { products: Product[] }) {
         products.map((product, index) => (
           <React.Fragment key={product.id}>
             {
-              <div className="group relative bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden">
+              <div className="group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden">
                 <div className="bg-gray-200">
                   <Image
                     priority={index < 12}
