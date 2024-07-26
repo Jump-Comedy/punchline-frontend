@@ -48,7 +48,7 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
             is_virtual: false,
             account_id: account.id,
             currency_code: "cad",
-            amount: 10,
+            amount: 1000,
           }}
           onSubmit={handle}
         >
