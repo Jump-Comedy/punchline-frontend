@@ -27,7 +27,7 @@ export default function ProductDetailWrapper({
       regionId: regionId,
       cart_id: cartId,
     }).unwrap();
-    setProduct(productTransformer({ ...product } as Product));
+    setProduct(productTransformer(product));
   };
 
   useEffect(() => {
