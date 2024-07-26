@@ -39,6 +39,11 @@ import CustomerReview from "@components/customer-review";
 import { useLazyGetRegionsQuery } from "@store/apiSlice";
 import { useMedusa } from "@hooks/medusa";
 import toast from "react-hot-toast";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -184,11 +189,17 @@ export default function ProductDetail({ product }: { product: Product }) {
     setShowAddToBag(firstVariantCanBeAddedToCart(product));
   }, [product, setVariantId]);
 
+  const product_detail_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.product_detail_background_color,
+    ),
+  );
+  if (!product_detail_background_color) return <div>Loading...</div>;
   if (product === undefined || hasPricesForCartRegion === undefined)
     return <></>;
   return (
     <>
-      <div>
+      <div className={`bg-[${product_detail_background_color}] p-2 rounded`}>
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
           <div className="lg:self-auto w-full lg:w-2/3">
             <div

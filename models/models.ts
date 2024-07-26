@@ -954,6 +954,7 @@ export type Brand = {
   domain: string;
   default_menu: Menu;
   more_from_creator_label: string;
+  theme_settings: Record<string, any>;
 };
 
 export type Menu = {

@@ -6,9 +6,19 @@ import Link from "next/link";
 import { createSelectItemPayload, sendGaEvent } from "@utils/google-analytics";
 import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 export function GiftCardList({ products }: { products: Product[] }) {
-  if (!products) return <div>Loading...</div>;
+  const product_list_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.product_list_background_color,
+    ),
+  );
+  if (!products || !product_list_background_color) return <div>Loading...</div>;
   return (
     <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
       {products &&
@@ -16,7 +26,9 @@ export function GiftCardList({ products }: { products: Product[] }) {
         products.map((product, index) => (
           <React.Fragment key={product.id}>
             {
-              <div className="group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden">
+              <div
+                className={`bg-[${product_list_background_color}] group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden`}
+              >
                 <div className="bg-gray-200">
                   <Image
                     priority={index < 12}

@@ -1,3 +1,4 @@
+"use client";
 import { Product } from "@models/models";
 import React from "react";
 import { CityName } from "@components/city-name";
@@ -11,19 +12,32 @@ import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
 import StockIndicator from "@components/stock-indicator";
 import { isProductInStock } from "@utils/cart";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 export default function EventThumbnailList({
   products,
 }: {
   products: Product[];
 }) {
+  const product_list_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.product_list_background_color,
+    ),
+  );
+  if (!product_list_background_color) return <div>Loading...</div>;
   return (
     <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
       {products.length !== 0 &&
         products.map((product, index) => (
           <React.Fragment key={product.id}>
             {product.variants.length !== 0 && (
-              <div className="group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden">
+              <div
+                className={`bg-[${product_list_background_color}] group relative border border-gray-200 rounded-lg flex flex-col overflow-hidden`}
+              >
                 {" "}
                 <CityName venue={product.venueArrangement.venue} />
                 <div className="bg-gray-200">

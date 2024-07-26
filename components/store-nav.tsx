@@ -13,7 +13,7 @@ import ReviewsButton from "./reviews-button";
 export default function StoreNav() {
   const { loggedIn } = useStoreUser();
   return (
-    <div className="flex group relative dropdown">
+    <div className="flex relative dropdown">
       <CartButton />
       {!loggedIn && <LoginButton />}
       {/* Profile dropdown */}

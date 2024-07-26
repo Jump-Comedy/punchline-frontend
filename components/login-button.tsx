@@ -6,7 +6,7 @@ export default function LoginButton() {
   return (
     <Link
       href={`/login`}
-      className="block px-4 py-2 text-sm md:text-base text-gray-700 a-customer-sign-in-link"
+      className="block px-4 py-2 text-sm md:text-base a-customer-sign-in-link hover:text-black"
     >
       Login
     </Link>

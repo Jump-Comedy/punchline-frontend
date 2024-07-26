@@ -11,7 +11,11 @@ import { useStoreUser } from "@hooks/store-user";
 import Link from "next/link";
 import Image from "next/image";
 import { useSelector } from "react-redux";
-import { selectBrand } from "@store/site-slice";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrand,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
 import CartCompleteError from "../cart-complete-error";
@@ -43,9 +47,16 @@ export default function StoreLayout({ children }: any) {
   }, [getCustomerUser, dispatch, loggedIn, posthog]);
 
   const brand = useSelector(selectBrand);
-  if (!brand) return <></>;
+  const site_background_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_color),
+  );
+  const menu_link_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.menu_link_color),
+  );
+
+  if (!brand || !site_background_color || !menu_link_color) return <></>;
   return (
-    <div>
+    <div className={`bg-[${site_background_color}]`}>
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
         <ReferrerDetector />
@@ -78,18 +89,22 @@ export default function StoreLayout({ children }: any) {
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <div className="relative max-w-xs w-full shadow-xl pb-12 flex flex-col overflow-y-auto">
+            <div
+              className={`relative max-w-xs w-full shadow-xl pb-12 flex flex-col overflow-y-auto bg-[${site_background_color}]`}
+            >
               <div className="px-4 pt-5 pb-2 flex">
                 <button
                   type="button"
-                  className="-m-2 p-2 rounded-md inline-flex items-center justify-center text-gray-400"
+                  className={`-m-2 p-2 rounded-md inline-flex items-center justify-center  text-[${menu_link_color}]`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <span className="sr-only">Close menu</span>
-                  <XIcon className="h-6 w-6" aria-hidden="true" />
+                  <XIcon className={`h-6 w-6`} aria-hidden="true" />
                 </button>
               </div>
-              <div className="border-t border-gray-200 py-6 px-4 space-y-6">
+              <div
+                className={`border-t border-gray-200 py-6 px-4 space-y-6 text-[${menu_link_color}]`}
+              >
                 {brand.default_menu?.menu_items.map((menu_item: MenuItem) => (
                   <div
                     key={getMenuItemResolvedLabel(menu_item)}
@@ -98,7 +113,7 @@ export default function StoreLayout({ children }: any) {
                     <Link
                       onClick={() => setMobileMenuOpen(false)}
                       href={getMenuItemResolvedUrl(brand, menu_item)}
-                      className="-m-2 p-2 block font-medium text-gray-900"
+                      className="-m-2 p-2 block font-medium hover:text-black"
                     >
                       {getMenuItemResolvedLabel(menu_item)}
                     </Link>
@@ -118,7 +133,9 @@ export default function StoreLayout({ children }: any) {
           <CartCompleteError />
           {/* Secondary navigation */}
           <div>
-            <div className="border-b border-gray-200">
+            <div
+              className={`border-b border-gray-200  text-[${menu_link_color}]`}
+            >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="h-16 md:h-24 flex items-center justify-between">
                   {/* Logo (lg+) */}
@@ -142,7 +159,7 @@ export default function StoreLayout({ children }: any) {
                         <Link
                           key={getMenuItemResolvedLabel(menu_item)}
                           href={getMenuItemResolvedUrl(brand, menu_item)}
-                          className="flex items-center text-base font-medium text-gray-700 hover:text-gray-800 mr-1 ml-5"
+                          className={`flex items-center text-base font-medium hover:text-gray-800 mr-1 ml-5`}
                         >
                           {getMenuItemResolvedLabel(menu_item)}
                         </Link>
@@ -154,11 +171,14 @@ export default function StoreLayout({ children }: any) {
                   <div className="flex-shrink flex items-center lg:hidden">
                     <button
                       type="button"
-                      className="-ml-2 p-2 rounded-md text-gray-400"
+                      className={`-ml-2 p-2 rounded-md text-gray-400  text-[${menu_link_color}]`}
                       onClick={() => setMobileMenuOpen(true)}
                     >
                       <span className="sr-only">Open menu</span>
-                      <MenuIcon className="h-6 w-6" aria-hidden="true" />
+                      <MenuIcon
+                        className={`h-6 w-6  text-[${menu_link_color}]`}
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
 
@@ -217,22 +237,18 @@ export default function StoreLayout({ children }: any) {
             </div>
           </div>
 
-          <div className="py-10 md:flex md:items-center md:justify-between">
+          <div
+            className={`py-10 md:flex md:items-center md:justify-between text-[${menu_link_color}]`}
+          >
             <div className="flex gap-4">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm">
                 &copy; {new Date().getFullYear()} All Rights Reserved - A
                 Property of My Comedy Tickets Inc.
               </p>
-              <a
-                className={"text-sm text-gray-500"}
-                href={"/terms-of-use.html"}
-              >
+              <a className={"text-sm"} href={"/terms-of-use.html"}>
                 Terms of Use
               </a>
-              <a
-                className={"text-sm text-gray-500"}
-                href={"/privacy-policy.html"}
-              >
+              <a className={"text-sm"} href={"/privacy-policy.html"}>
                 Privacy Policy
               </a>
             </div>
