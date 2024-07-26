@@ -55,7 +55,6 @@ export function productTransformer(product: Product): Product {
   });
   for (const a of activeVariants) {
     if (a.variantParticipants) {
-      console.log("a.variantParticipants ", a.variantParticipants);
       a.variantParticipants.sort((a, b) => {
         if (a.role === "headliner") return -1;
         else if (b.role === "headliner") return 1;
