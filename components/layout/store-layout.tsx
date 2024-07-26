@@ -45,7 +45,7 @@ export default function StoreLayout({ children }: any) {
   const brand = useSelector(selectBrand);
   if (!brand) return <></>;
   return (
-    <div className="bg-white">
+    <div>
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
         <ReferrerDetector />
@@ -117,7 +117,7 @@ export default function StoreLayout({ children }: any) {
           <SeatSelector />
           <CartCompleteError />
           {/* Secondary navigation */}
-          <div className="bg-white">
+          <div>
             <div className="border-b border-gray-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="h-16 md:h-24 flex items-center justify-between">
@@ -154,7 +154,7 @@ export default function StoreLayout({ children }: any) {
                   <div className="flex-shrink flex items-center lg:hidden">
                     <button
                       type="button"
-                      className="-ml-2 bg-white p-2 rounded-md text-gray-400"
+                      className="-ml-2 p-2 rounded-md text-gray-400"
                       onClick={() => setMobileMenuOpen(true)}
                     >
                       <span className="sr-only">Open menu</span>
@@ -195,7 +195,7 @@ export default function StoreLayout({ children }: any) {
         {children}
       </main>
 
-      <footer aria-labelledby="footer-heading" className="bg-white">
+      <footer aria-labelledby="footer-heading">
         <h2 id="footer-heading" className="sr-only">
           Footer
         </h2>
