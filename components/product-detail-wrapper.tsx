@@ -7,6 +7,7 @@ import { Product } from "@models/models";
 import { useErrorHandler } from "@hooks/error-handler";
 import ProductDetail from "@components/product-detail";
 import { productTransformer } from "../transformers/getProduct";
+import structuredClone from "@ungap/structured-clone";
 
 export default function ProductDetailWrapper({
   productId,
@@ -27,7 +28,7 @@ export default function ProductDetailWrapper({
       regionId: regionId,
       cart_id: cartId,
     }).unwrap();
-    setProduct(productTransformer({ ...product } as Product));
+    setProduct(productTransformer(structuredClone(product)));
   };
 
   useEffect(() => {
