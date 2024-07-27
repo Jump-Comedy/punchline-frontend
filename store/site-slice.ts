@@ -60,6 +60,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   product_list_background_color = "product_list_background_color",
   product_detail_background_color = "product_detail_background_color",
   card_background_color = "card_background_color",
+  site_text_color = "site_text_color",
 }
 const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_color]: "#ffffff",
@@ -67,4 +68,5 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.product_detail_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.menu_link_color]: "#374151",
   [BRAND_THEME_SETTING_KEYS.card_background_color]: "#FF7F7F",
+  [BRAND_THEME_SETTING_KEYS.site_text_color]: "#000000",
 };

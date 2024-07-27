@@ -170,6 +170,12 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Site Text Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.site_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Card Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.card_background_color}
         onSave={handleUpdateBrandThemeSetting}

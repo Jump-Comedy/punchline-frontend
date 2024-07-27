@@ -53,10 +53,15 @@ export default function StoreLayout({ children }: any) {
   const menu_link_color = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.menu_link_color),
   );
-
-  if (!brand || !site_background_color || !menu_link_color) return <></>;
+  const site_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_text_color),
+  );
+  if (!brand || !site_background_color || !menu_link_color || !site_text_color)
+    return <></>;
   return (
-    <div style={{ backgroundColor: site_background_color }}>
+    <div
+      style={{ backgroundColor: site_background_color, color: site_text_color }}
+    >
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
         <ReferrerDetector />
