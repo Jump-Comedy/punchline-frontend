@@ -25,15 +25,25 @@ const siteSlice = createSlice({
   },
 });
 
+export function getBrandThemeSettingValue(
+  theme_settings: Record<string, any> | undefined,
+  setting_name: string,
+) {
+  if (theme_settings && theme_settings[setting_name]) {
+    return theme_settings[setting_name];
+  } else {
+    // @ts-ignore
+    let key: keyof typeof BRAND_THEME_SETTING_KEYS = setting_name;
+    return brand_theme_setting_defaults[key];
+  }
+}
+
 export const selectBrandThemeSetting =
   (setting_name: string) => (state: AppState) => {
-    if (state.site.brand?.theme_settings[setting_name]) {
-      return state.site.brand.theme_settings[setting_name];
-    } else {
-      // @ts-ignore
-      let key: keyof typeof BRAND_THEME_SETTING_KEYS = setting_name;
-      return brand_theme_setting_defaults[key];
-    }
+    return getBrandThemeSettingValue(
+      state.site.brand?.theme_settings,
+      setting_name,
+    );
   };
 
 export const selectBrand = (state: AppState): Brand | undefined =>

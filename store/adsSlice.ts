@@ -597,15 +597,18 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
-    updateIndividualAccountSettings: builder.mutation<void, {
-      value: string,
-      name: string,
-      account_id: string,
-    }>({
+    updateIndividualAccountSettings: builder.mutation<
+      void,
+      {
+        value: string;
+        name: string;
+        account_id: string;
+      }
+    >({
       query: (payload) => ({
         url: `/api/accounts/${payload.account_id}/settings`,
         method: "POST",
-        body: {name: payload.name, value: payload.value},
+        body: { name: payload.name, value: payload.value },
       }),
     }),
     getBrandByDomain: builder.query<{ status: string; data?: Brand }, string>({
@@ -641,6 +644,18 @@ export const adsSlice = createApi({
     >({
       query: (payload) => ({
         url: `/api/brands/${payload.brand_id}/settings`,
+        method: "POST",
+        body: { ...payload, brand_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
+    updateBrandThemeSetting: builder.mutation<
+      { status: string },
+      { brand_id: number; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/api/brands/${payload.brand_id}/settings/theme`,
         method: "POST",
         body: { ...payload, brand_id: undefined },
       }),
@@ -888,6 +903,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateBrandThemeSettingMutation,
   useGetPassesQuery,
   useDeleteContestMutation,
   useDeleteAutomationMutation,

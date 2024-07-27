@@ -2,7 +2,10 @@
 import React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useBrand from "@hooks/brand";
-import { useUpdateBrandSettingMutation } from "@store/adsSlice";
+import {
+  useUpdateBrandSettingMutation,
+  useUpdateBrandThemeSettingMutation,
+} from "@store/adsSlice";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
@@ -15,10 +18,26 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import GridItem from "@components/grid-item";
+import { BRAND_THEME_SETTING_KEYS } from "@store/site-slice";
+import BrandThemeColorSettingField from "@components/brand-color-theme-setting-field";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
   const { menus } = useMenus(params.brandId);
+
+  const [updateBrandThemeSetting] = useUpdateBrandThemeSettingMutation();
+  const handleUpdateBrandThemeSetting = useErrorHandler(
+    async (values) => {
+      if (!brand) return;
+      await updateBrandThemeSetting({
+        value: values.value,
+        name: values.name,
+        brand_id: brand.id,
+      }).unwrap();
+      refetch();
+    },
+    { successMessage: "Updated setting" },
+  );
 
   const [updateBrandSetting] = useUpdateBrandSettingMutation();
   const handleUpdateBrandSetting = useErrorHandler(
@@ -144,6 +163,36 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
+      <BrandThemeColorSettingField
+        name={"Site Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.site_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Card Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.card_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Event Page Detail Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.product_detail_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Event Listing Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.product_list_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Menu Link Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.menu_link_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }
