@@ -15,6 +15,7 @@ type RefundValues = {
   itemId: string;
   refundAmount: number;
   serviceFeeRefundAmount: number;
+  itemTotal: number;
 };
 
 const unitTax = (item: LineItem, order: Order) => {
@@ -165,6 +166,7 @@ export default function RefundItemForm({
           refundQuantity: returnItem ? returnItem.requested_quantity : 0,
           refundAmount: 0,
           serviceFeeRefundAmount: 0,
+          itemTotal: item.total ? item.total : 0,
         }}
         onSubmit={refund}
       >
@@ -201,11 +203,13 @@ export default function RefundItemForm({
                       <div>
                         {formatAmount(
                           order?.currency_code,
-                          getServiceFeePerItem(
-                            item.id,
-                            order?.metadata
-                              .serviceFeeInfo as ItemServiceFeeInfo[],
-                          ),
+                          item.total
+                            ? getServiceFeePerItem(
+                                item.id,
+                                order?.metadata
+                                  .serviceFeeInfo as ItemServiceFeeInfo[],
+                              )
+                            : 0,
                         )}
                       </div>
                       <div className={"flex flex-col"}>
@@ -274,7 +278,8 @@ export default function RefundItemForm({
 
                 <div></div>
                 <div>
-                  {props.values.refundAmount !== 0 && (
+                  {(props.values.refundAmount !== 0 ||
+                    props.values.itemTotal === 0) && (
                     <button
                       type="submit"
                       className={`btn btn-primary ${issuingRefundIndicator ? "btn-disabled" : ""}`}
@@ -284,11 +289,12 @@ export default function RefundItemForm({
                         : `Refund ${formatAmount(order?.currency_code, props.values.refundAmount)}`}
                     </button>
                   )}
-                  {props.values.refundAmount === 0 && (
-                    <button disabled className={"btn disabled"}>
-                      Refund
-                    </button>
-                  )}
+                  {props.values.refundAmount === 0 &&
+                    props.values.itemTotal !== 0 && (
+                      <button disabled className={"btn disabled"}>
+                        Refund
+                      </button>
+                    )}
                 </div>
               </div>
             </>
