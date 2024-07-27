@@ -898,12 +898,17 @@ export const adsSlice = createApi({
       query: (params) => ({ url: `/store/passes`, params }),
       transformResponse: (response: { data: Product[] }) => response.data,
     }),
+    getGiftCards: builder.query<Product[], { account_id?: string }>({
+      query: (params) => ({ url: `/store/gift-cards`, params }),
+      transformResponse: (response: { data: Product[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
   useUpdateBrandThemeSettingMutation,
+  useGetGiftCardsQuery,
   useGetPassesQuery,
   useDeleteContestMutation,
   useDeleteAutomationMutation,

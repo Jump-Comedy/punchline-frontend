@@ -14,11 +14,13 @@ import { Search } from "@components/puck/page-builder/components/search";
 import { RedeemTickets } from "@components/puck/page-builder/components/redeem-tickets";
 import { PlayContest } from "@components/puck/page-builder/components/play-contest";
 import { Passes } from "@components/puck/page-builder/components/passes";
+import { GiftCards } from "@components/puck/page-builder/components/gift-cards";
 
 const config: Config = {
   components: {
     UpcomingEvents,
     Passes,
+    GiftCards,
     SubscribeToMailingList,
     ComicProfile,
     Container,
