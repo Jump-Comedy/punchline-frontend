@@ -28,7 +28,7 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
     async (values: CreateProductRequest) => {
       const product = await createProduct({
         ...values,
-        amount: Number(values.amount),
+        amount: Number(values.amount * 100),
       }).unwrap();
       onSuccess(product);
     },
@@ -48,7 +48,7 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
             is_virtual: false,
             account_id: account.id,
             currency_code: "cad",
-            amount: 1000,
+            amount: 10,
           }}
           onSubmit={handle}
         >
