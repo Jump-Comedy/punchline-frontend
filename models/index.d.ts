@@ -9,7 +9,11 @@ import {
   TaxStrategy,
   VariantParticipant,
 } from "./models";
-import { AdditionalCheckoutField, FeaturedProductReview } from "@models/models";
+import {
+  AdditionalCheckoutField,
+  Brand,
+  FeaturedProductReview,
+} from "@models/models";
 import { GiftCard, Order } from "@medusajs/medusa";
 
 export declare module "@medusajs/medusa/dist/models/user" {
@@ -44,6 +48,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
 export declare module "@medusajs/medusa/dist/models/product" {
   declare interface Product {
     account: Account;
+    brand: Brand;
     displayStrategy: string;
     additionalCheckoutFields: AdditionalCheckoutField[];
     featured_reviews: FeaturedProductReview[];

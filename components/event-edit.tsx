@@ -27,6 +27,7 @@ import { Product } from "@models/models";
 import { FaSortDown, FaSortUp } from "react-icons/fa6";
 import _ from "lodash";
 import { PAYMENT_STRATEGIES } from "@utils/reference";
+import useBrands from "@hooks/brands";
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
     return "Every order is immediately paid out to your Stripe account";
@@ -45,6 +46,7 @@ export default function EventEdit({
   product: Product;
   onSave: () => void;
 }) {
+  const { brands } = useBrands();
   const { productCategories } = useProductCategories();
   const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
@@ -55,7 +57,7 @@ export default function EventEdit({
   const [showToggleShowsInPastOption, setShowToggleShowsInPastOption] =
     useState<boolean>();
   const [showOlderShows, setShowOlderShows] = useState(false);
-  const {account} = useAccount();
+  const { account } = useAccount();
 
   const handleAttributeSave = useErrorHandler(
     async (values: { name: string; value: string }) => {
@@ -80,6 +82,7 @@ export default function EventEdit({
   if (
     !product ||
     !account ||
+    !brands ||
     !productCategories ||
     showToggleShowsInPastOption === undefined
   )
@@ -223,6 +226,33 @@ export default function EventEdit({
       <div>
         {showMore && (
           <div>
+            {brands.length > 1 && (
+              <GridItem
+                label={"Brand"}
+                tooltip={"The brand this event is assigned to. "}
+              >
+                <EditableField
+                  initialValues={{
+                    name: "brand",
+                    value: product.brand?.id,
+                  }}
+                  emptyDisplay={"No Brand Assigned"}
+                  onSave={handleAttributeSave}
+                  display={product.brand?.name}
+                >
+                  {(props: any) => (
+                    <SelectInput
+                      label="Brand"
+                      name="value"
+                      optionDisplayField="name"
+                      optionValueField="id"
+                      defaultDisplay="Select a Brand"
+                      options={brands}
+                    />
+                  )}
+                </EditableField>
+              </GridItem>
+            )}
             <GridItem
               label={"Payout"}
               tooltip={
