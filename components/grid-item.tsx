@@ -4,14 +4,18 @@ export default function GridItem({
   children,
   tooltip,
   description,
+  bottom_border = true,
 }: {
   label: string;
   children: React.ReactNode;
   tooltip?: string | React.ReactNode;
   description?: React.ReactNode;
+  bottom_border?: boolean;
 }) {
   return (
-    <div className={"flex border-b items-start p-3 gap-4 border-gray-100"}>
+    <div
+      className={`flex items-start p-3 gap-4 ${bottom_border ? "border-gray-100 border-b" : ""}`}
+    >
       <div className={"w-1/4 text-sm flex items-center gap-x-1"}>
         <div className={"flex flex-col"}>
           <div className={"font-bold"}>{label}</div>

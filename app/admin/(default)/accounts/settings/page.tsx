@@ -24,6 +24,7 @@ import {
   ReminderNotificationStrategy,
   SendSaleNotificationsStrategy,
 } from "@models/models";
+import GridHeader from "@components/grid-header";
 
 export default function Page() {
   const { account, refetch } = useAccount();
@@ -48,6 +49,7 @@ export default function Page() {
     <>
       <AccountSettingsTab activeId={"basic"} />
       <div className={"flex flex-col"}>
+        <GridHeader title={"Basic Account Settings"} />
         <GridItem
           label={"Account Name"}
           tooltip={
@@ -63,6 +65,26 @@ export default function Page() {
             {(props: any) => <TextInput name={"value"} />}
           </EditableField>
         </GridItem>
+        <GridItem
+          label={"Account Email"}
+          tooltip={
+            "Email for account-level communication such as payment notifications"
+          }
+        >
+          <EditableField
+            initialValues={{
+              name: "reply_to_email",
+              value: account.replyToEmail,
+            }}
+            display={account.replyToEmail}
+            onSave={handleUpdateIndividualSetting}
+            emptyDisplay={""}
+          >
+            {(props: any) => <TextInput name={"value"} />}
+          </EditableField>
+        </GridItem>
+        <GridHeader title={"Payment Settings"} />
+
         <GridItem label={"Country"}>
           <EditableField
             initialValues={{
@@ -158,6 +180,8 @@ export default function Page() {
             }
           />
         </GridItem>
+        <GridHeader title={"Notification Settings"} />
+
         <GridItem
           label={"Send Sale Notifications"}
           tooltip={
@@ -206,34 +230,6 @@ export default function Page() {
           </EditableField>
         </GridItem>
         <GridItem
-          label={"Add Customer to Mailing List"}
-          tooltip={
-            "Specify whether a customer must check a box before being added to mailing list."
-          }
-        >
-          <EditableToggleField
-            defaultChecked={
-              account.marketingStrategy === null ||
-              account.marketingStrategy === MarketingStrategy.OPT_IN
-            }
-            onValue={MarketingStrategy.ADD_AUTOMATICALLY}
-            onText={
-              "Customers are being added to mailing list automatically without requiring a checkbox to be checked."
-            }
-            offText={
-              "Customers have to click a checkbox during checkout to be added to mailing list."
-            }
-            offValue={MarketingStrategy.OPT_IN}
-            onSave={(value) =>
-              handleUpdateIndividualSetting({
-                name: "marketing_strategy",
-                value,
-                account_id: account.id,
-              })
-            }
-          />
-        </GridItem>
-        <GridItem
           label={"Reminder Email"}
           tooltip={
             "Default value for sending an event reminder email to people who bought tickets. This can be changed at the event level."
@@ -261,24 +257,39 @@ export default function Page() {
             }
           />
         </GridItem>
+        <GridHeader title={"Marketing Settings"} />
+
         <GridItem
-          label={"Account Email"}
+          label={"Add Customer to Mailing List"}
           tooltip={
-            "Email for account-level communication such as payment notifications"
+            "Specify whether a customer must check a box before being added to mailing list."
           }
         >
-          <EditableField
-            initialValues={{
-              name: "reply_to_email",
-              value: account.replyToEmail,
-            }}
-            display={account.replyToEmail}
-            onSave={handleUpdateIndividualSetting}
-            emptyDisplay={""}
-          >
-            {(props: any) => <TextInput name={"value"} />}
-          </EditableField>
+          <EditableToggleField
+            defaultChecked={
+              account.marketingStrategy === null ||
+              account.marketingStrategy === MarketingStrategy.OPT_IN
+            }
+            onValue={MarketingStrategy.ADD_AUTOMATICALLY}
+            onText={
+              "Customers are being added to mailing list automatically without requiring a checkbox to be checked."
+            }
+            offText={
+              "Customers have to click a checkbox during checkout to be added to mailing list."
+            }
+            offValue={MarketingStrategy.OPT_IN}
+            onSave={(value) =>
+              handleUpdateIndividualSetting({
+                name: "marketing_strategy",
+                value,
+                account_id: account.id,
+              })
+            }
+          />
         </GridItem>
+
+        <GridHeader title={"Order Settings"} />
+
         <GridItem
           label="Order Complete Message"
           tooltip={

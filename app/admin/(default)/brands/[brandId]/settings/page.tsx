@@ -20,6 +20,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import GridItem from "@components/grid-item";
 import { BRAND_THEME_SETTING_KEYS } from "@store/site-slice";
 import BrandThemeColorSettingField from "@components/brand-color-theme-setting-field";
+import GridHeader from "@components/grid-header";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -61,6 +62,7 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={`Manage Settings for ${brand.name}`} />
       </BreadcrumbsWrapper>
       <PageNameNew title={"Brand Settings"} />
+      <GridHeader title={"Basic Brand Settings"} />
       <GridItem label={"Name"}>
         <EditableField
           initialValues={{ value: brand.name, name: "name" }}
@@ -107,7 +109,7 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
-      <GridItem label={"Brand Logo"}>
+      <GridItem label={"Brand Logo"} bottom_border={false}>
         <EditableField
           initialValues={{
             value: brand.thumbnail,
@@ -138,6 +140,47 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
+      <GridHeader title={"Email Settings"} />
+      <GridItem
+        label={"Email Sender Name"}
+        tooltip={
+          "This appears in the customer's inbox when receiving emails from you."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.sender_name,
+            name: "sender_name",
+          }}
+          display={brand.sender_name}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"Jump Comedy"}
+        >
+          {(props: any) => <TextInput label={"Sender Name"} name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        bottom_border={false}
+        label={"Reply To Email"}
+        tooltip={
+          "This is the email that customer queries go to (e.g., when replying to a marketing emails, review emails). This can be overridden for email campaigns when creating email campaigns."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.reply_to_email,
+            name: "reply_to_email",
+          }}
+          display={brand.reply_to_email}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"info@mycomedytickets.com"}
+        >
+          {(props: any) => (
+            <TextInput label={"Reply To Email"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridHeader title={"Web Settings"} />
       <GridItem label={"Active Menu"}>
         <EditableField
           saveMessage={"Successfully updated default menu"}
@@ -163,6 +206,7 @@ export default function Page({ params }: any) {
         </EditableField>
       </GridItem>
       <GridItem
+        bottom_border={false}
         label={"More From"}
         tooltip={
           "This label appears on the event page and links to the brand's main page."
@@ -182,44 +226,8 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
-      <GridItem
-        label={"Email Sender Name"}
-        tooltip={
-          "This appears in the customer's inbox when receiving emails from you."
-        }
-      >
-        <EditableField
-          initialValues={{
-            value: brand.sender_name,
-            name: "sender_name",
-          }}
-          display={brand.sender_name}
-          onSave={handleUpdateBrandSetting}
-          emptyDisplay={"Jump Comedy"}
-        >
-          {(props: any) => <TextInput label={"Sender Name"} name={"value"} />}
-        </EditableField>
-      </GridItem>
-      <GridItem
-        label={"Reply To Email"}
-        tooltip={
-          "This is the email that customer queries go to (e.g., when replying to a marketing emails, review emails). This can be overridden for email campaigns when creating email campaigns."
-        }
-      >
-        <EditableField
-          initialValues={{
-            value: brand.reply_to_email,
-            name: "reply_to_email",
-          }}
-          display={brand.reply_to_email}
-          onSave={handleUpdateBrandSetting}
-          emptyDisplay={"info@mycomedytickets.com"}
-        >
-          {(props: any) => (
-            <TextInput label={"Reply To Email"} name={"value"} />
-          )}
-        </EditableField>
-      </GridItem>
+      <GridHeader title={"Website Color Settings"} />
+
       <BrandThemeColorSettingField
         name={"Site Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.site_background_color}
