@@ -1815,11 +1815,18 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
     }),
+    deleteStoreProductCache: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/admin/products/${id}/cache`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteStoreProductCacheMutation,
   useDeleteVariantMutation,
   useAddVariantMutation,
   useUpdateVariantAttributeMutation,

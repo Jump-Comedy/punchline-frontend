@@ -22,6 +22,7 @@ import AddParticipantToVariant from "@components/add-participant-to-variant";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import { useErrorHandler } from "@hooks/error-handler";
 import {
+  useDeleteStoreProductCacheMutation,
   useDeleteVariantMutation,
   useUpdateVariantAttributeMutation,
 } from "@store/apiSlice";
@@ -50,6 +51,7 @@ export default function VariantForm({
   const seatingCharts = useSeatingCharts();
   const [showVariantInfo, setShowVariantInfo] = useState<ProductVariant>();
 
+  const [deleteStoreProductCache] = useDeleteStoreProductCacheMutation();
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
   const [deleteVariant] = useDeleteVariantMutation();
   const [showSeatingChartManagementForm, setShowSeatingChartManagementForm] =
@@ -179,7 +181,13 @@ export default function VariantForm({
                 ))}
               </div>
               <div>
-                <VariantPricing onUpdate={() => onSave()} variant={variant} />
+                <VariantPricing
+                  onUpdate={() => {
+                    deleteStoreProductCache(variant.product_id);
+                    onSave();
+                  }}
+                  variant={variant}
+                />
               </div>
             </div>
           </GridItem>
