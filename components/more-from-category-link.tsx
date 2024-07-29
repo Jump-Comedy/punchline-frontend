@@ -6,22 +6,17 @@ import { isRootDomain } from "@utils/get-menu-item-resolved-url";
 function getPageInfo(
   product: Product,
 ): { path: string; label: string } | undefined {
-  if (product.brand?.more_from_creator_label) {
-    if (isRootDomain()) {
-      return {
-        label: product.brand.more_from_creator_label,
-        path: `/b/${product.brand.slug}`,
-      };
-    } else {
-      return {
-        label: product.brand.more_from_creator_label,
-        path: `/index`,
-      };
-    }
-  } else if (product.categories?.length) {
+  if (isRootDomain()) {
     return {
-      label: "See more events from this creator",
-      path: `/x/${product.categories[0].handle}`,
+      label: product.brand.more_from_creator_label,
+      path: `/b/${product.brand.slug}`,
+    };
+  } else {
+    return {
+      label: product.brand?.more_from_creator_label
+        ? product.brand.more_from_creator_label
+        : "See more from this creator",
+      path: `/index`,
     };
   }
 }
