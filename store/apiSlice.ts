@@ -1078,14 +1078,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Account }) => response.data,
     }),
-    updateBrandSettings: builder.mutation<Account, any>({
-      query: (payload) => ({
-        url: `/admin/accounts/${payload.id}/settings/brand`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: Account }) => response.data,
-    }),
     unsubscribe: builder.mutation<
       any,
       { mailingListId: string; subscriberId: string; campaignId: string }
@@ -1867,7 +1859,6 @@ export const {
   useAddParticipantContentBlockMutation,
   useUpdateTipMutation,
   useLazyGetEventsForCalendarQuery,
-  useUpdateBrandSettingsMutation,
   useCreateSeatingChartFromTemplateMutation,
   useLazyGetSeatingChartTemplatesQuery,
   useSendCustomerTicketsMutation,
