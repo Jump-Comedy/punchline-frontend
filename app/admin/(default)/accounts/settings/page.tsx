@@ -262,9 +262,9 @@ export default function Page() {
           />
         </GridItem>
         <GridItem
-          label={"Reply To Email"}
+          label={"Account Email"}
           tooltip={
-            "This is the default email customers reply to when you send marketing emails out."
+            "Email for account-level communication such as payment notifications"
           }
         >
           <EditableField
@@ -273,24 +273,6 @@ export default function Page() {
               value: account.replyToEmail,
             }}
             display={account.replyToEmail}
-            onSave={handleUpdateIndividualSetting}
-            emptyDisplay={""}
-          >
-            {(props: any) => <TextInput name={"value"} />}
-          </EditableField>
-        </GridItem>
-        <GridItem
-          label={"From Email name"}
-          tooltip={
-            "What the customer sees in their inbox when receiving an email from you."
-          }
-        >
-          <EditableField
-            initialValues={{
-              name: "from_email_name",
-              value: account.fromEmailName,
-            }}
-            display={account.fromEmailName}
             onSave={handleUpdateIndividualSetting}
             emptyDisplay={""}
           >
