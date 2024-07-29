@@ -536,7 +536,7 @@ export default function EventEdit({
             className={"btn btn-sm btn-accent"}
             onClick={() => setShowAddVariantForm(true)}
           >
-            Create Show
+            Add Showtime
           </button>
         </div>
       </div>
