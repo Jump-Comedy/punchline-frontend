@@ -163,6 +163,26 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
+      <GridItem
+        label={"More From"}
+        tooltip={
+          "This label appears on the event page and links to the brand's main page."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.more_from_creator_label,
+            name: "more_from_creator_label",
+          }}
+          display={brand.more_from_creator_label}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"See more from this creator"}
+        >
+          {(props: any) => (
+            <TextInput label={"More From Label"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
       <BrandThemeColorSettingField
         name={"Site Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.site_background_color}
