@@ -91,25 +91,20 @@ export default function Page({ params }: any) {
         </div>
       </GridItem>
       <GridItem
+        tooltip={"URL for your brand if you do not use custom domains"}
         label={"URL Suffix"}
-        description={
-          <div className={"flex flex-col"}>
-            <div className={"text-xs text-gray-500"}>
-              URL for your brand if you do not use custom domains
-            </div>
-            <div className={"text-xs text-gray-500"}>
-              jumpcomedy.com/b/{brand.slug}
-            </div>
-          </div>
-        }
       >
         <EditableField
           initialValues={{ value: brand.slug, name: "slug" }}
-          display={brand.slug}
+          display={<div>jumpcomedy.com/b/{brand.slug}</div>}
           onSave={handleUpdateBrandSetting}
           emptyDisplay={"Add Slug"}
         >
-          {(props: any) => <TextInput name={"value"} />}
+          {(props: any) => (
+            <div>
+              <TextInput name={"value"} />
+            </div>
+          )}
         </EditableField>
       </GridItem>
       <GridItem label={"Brand Logo"}>
