@@ -178,6 +178,44 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
+      <GridItem
+        label={"Email Sender Name"}
+        tooltip={
+          "This appears in the customer's inbox when receiving emails from you."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.sender_name,
+            name: "sender_name",
+          }}
+          display={brand.sender_name}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"Jump Comedy"}
+        >
+          {(props: any) => <TextInput label={"Sender Name"} name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Reply To Email"}
+        tooltip={
+          "This is the email that customer queries go to (e.g., when replying to a marketing emails, review emails). This can be overridden for email campaigns when creating email campaigns."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.reply_to_email,
+            name: "reply_to_email",
+          }}
+          display={brand.reply_to_email}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"info@mycomedytickets.com"}
+        >
+          {(props: any) => (
+            <TextInput label={"Reply To Email"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
       <BrandThemeColorSettingField
         name={"Site Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.site_background_color}

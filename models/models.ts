@@ -955,6 +955,8 @@ export type Brand = {
   default_menu: Menu;
   more_from_creator_label: string;
   theme_settings: Record<string, any>;
+  sender_name: string;
+  reply_to_email: string;
 };
 
 export type Menu = {
