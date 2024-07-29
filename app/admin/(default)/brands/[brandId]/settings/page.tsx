@@ -139,13 +139,13 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
-      <GridItem label={"Brand Logo"}>
+      <GridItem label={"Active Menu"}>
         <EditableField
           saveMessage={"Successfully updated default menu"}
           valueType={"integer"}
           initialValues={{
             value: brand.default_menu?.id,
-            name: "default_menu_id",
+            name: "default_menu",
           }}
           display={brand.default_menu?.name}
           onSave={handleUpdateBrandSetting}
