@@ -85,7 +85,11 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
   return (
     <>
       <a ref={downloadLinkRef}></a>
-      <div className={"grid grid-cols-1 sm:grid-cols-2 gap-8"}>
+      <div
+        className={
+          "grid grid-cols-1 sm:grid-cols-2 gap-8 bg-gray-50 text-black p-4 rounded"
+        }
+      >
         <div className="max-w-xl">
           <h1 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">
             Thank you!
