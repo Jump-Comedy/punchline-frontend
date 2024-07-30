@@ -16,6 +16,7 @@ import {
 } from "@utils/price";
 import MetaAdSetStatus from "@components/ad-campaigns/meta-ad-set-status";
 import { useErrorHandler } from "@hooks/error-handler";
+import MetaCustomAudienceWrapper from "@components/ad-campaigns/meta-custom-audience-wrapper";
 
 function hasCities(metaAdSet: any) {
   return metaAdSet.targeting.geo_locations?.cities?.length > 0;
@@ -44,11 +45,13 @@ function hasEndTime(metaAdSet: any) {
 export default function MetaAdSet({
   metaAdSetId,
   adPlatformAccountId,
+  adPlatformCampaignId,
   showTargeting,
   showDetails,
 }: {
   metaAdSetId: string;
   adPlatformAccountId: string;
+  adPlatformCampaignId: number;
   showTargeting: boolean;
   showDetails: boolean;
 }) {
@@ -387,6 +390,43 @@ export default function MetaAdSet({
               <tr>
                 <th>Platforms</th>
                 <td>{meta_ad_set.targeting.publisher_platforms.join(", ")}</td>
+              </tr>
+              <tr>
+                <td>Custom Audiences</td>
+                <td>
+                  <EditableField
+                    initialValues={{
+                      custom_audience_ids:
+                        meta_ad_set.targeting?.custom_audiences?.map(
+                          (c: any) => c.id,
+                        ),
+                    }}
+                    display={meta_ad_set.targeting.custom_audiences
+                      ?.map((c: any) => `${c.name}`)
+                      .join(", ")}
+                    onSave={async (values: any) => {
+                      const targeting = {
+                        ...meta_ad_set.targeting,
+                        custom_audiences: [{ id: values.custom_audience_ids }],
+                      };
+                      await updateMetaAdSet({
+                        field: "targeting",
+                        value: targeting,
+                        meta_ad_set_id: meta_ad_set.id,
+                        ad_platform_account_id: adPlatformAccountId,
+                      }).unwrap();
+                      refetchMetaAdSet();
+                    }}
+                  >
+                    {(props: any) => (
+                      <MetaCustomAudienceWrapper
+                        adPlatformCampaignId={
+                          adPlatformCampaignId as unknown as string
+                        }
+                      />
+                    )}
+                  </EditableField>
+                </td>
               </tr>
             </>
           )}

@@ -14,14 +14,13 @@ import {
 import { useSelector } from "react-redux";
 import { useAppDispatch } from "@store/store";
 import SelectMetaInterests from "@components/forms/select-meta-interests";
-import AudienceBuilder from "@components/audience-builder";
 import SelectMetaCountries from "@components/forms/select-meta-countries";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaCampaign from "@hooks/meta-campaign";
-import MetaSelectCustomAudience from "@components/ad-campaigns/meta-select-custom-audience";
 import { TextInput } from "@components/forms/text-input";
+import MetaCustomAudienceWrapper from "@components/ad-campaigns/meta-custom-audience-wrapper";
 
 type Inputs = {
   platform_ids: string[];
@@ -39,8 +38,6 @@ export default function Page({ params }: any) {
   const { meta_campaign } = useMetaCampaign(params.adPlatformCampaignId);
   const dispatch = useAppDispatch();
   const metaCreateAdSetState = useSelector(selectMetaCreateAdSetState);
-  const [refetchCustomAudiences, setRefetchCustomAudiences] = useState(0);
-  const [showAudienceBuilder, setShowAudienceBuilder] = useState(false);
 
   useEffect(() => {
     if (!metaCreateAdSetState) return;
@@ -119,16 +116,8 @@ export default function Page({ params }: any) {
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
 
-            <MetaSelectCustomAudience
-              meta_ad_account_id={
-                adPlatformCampaign.ad_platform_account
-                  .external_ad_account_identifier
-              }
-              render={refetchCustomAudiences}
-              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
-              onShowAudienceBuilder={() => {
-                setShowAudienceBuilder(true);
-              }}
+            <MetaCustomAudienceWrapper
+              adPlatformCampaignId={adPlatformCampaign.id}
             />
 
             <div className={"flex justify-center gap-x-3"}>
@@ -150,22 +139,6 @@ export default function Page({ params }: any) {
           </Form>
         )}
       </Formik>
-
-      {showAudienceBuilder && (
-        <dialog className={`modal ${showAudienceBuilder ? "modal-open" : ""}`}>
-          <div className="modal-box h-full">
-            <h3 className="font-bold text-lg mb-2">Create Audience</h3>
-            <AudienceBuilder
-              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
-              onCancel={() => setShowAudienceBuilder(false)}
-              onCreate={() => {
-                setRefetchCustomAudiences((r) => r + 1);
-                setShowAudienceBuilder(false);
-              }}
-            />
-          </div>
-        </dialog>
-      )}
     </div>
   );
 }

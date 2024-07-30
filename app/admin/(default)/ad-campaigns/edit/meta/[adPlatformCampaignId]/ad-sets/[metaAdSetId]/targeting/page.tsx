@@ -41,6 +41,7 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Ad Set Details"} />
       <div className={"flex gap-x-2 items-center"}>
         <MetaAdSet
+          adPlatformCampaignId={Number(adPlatformCampaign.id)}
           showTargeting={true}
           showDetails={false}
           metaAdSetId={params.metaAdSetId}
