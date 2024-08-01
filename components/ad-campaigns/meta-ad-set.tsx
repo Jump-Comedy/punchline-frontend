@@ -357,7 +357,7 @@ export default function MetaAdSet({
               onSave={async (values: any) => {
                 const targeting = {
                   ...meta_ad_set.targeting,
-                  custom_audiences: [{ id: values.custom_audience_ids }],
+                  custom_audiences: values.custom_audience_ids,
                 };
                 await updateMetaAdSet({
                   field: "targeting",
@@ -370,6 +370,10 @@ export default function MetaAdSet({
             >
               {(props: any) => (
                 <MetaCustomAudienceWrapper
+                  onChange={(value) =>
+                    props.setFieldValue("custom_audience_ids", value)
+                  }
+                  customAudiences={meta_ad_set.targeting.custom_audiences}
                   adPlatformCampaignId={
                     adPlatformCampaignId as unknown as string
                   }

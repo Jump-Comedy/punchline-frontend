@@ -27,7 +27,7 @@ type Inputs = {
   countries: MetaCountry[];
   cities: MetaCity[];
   interests: MetaInterest[];
-  custom_audience_ids: string;
+  custom_audience_ids: { id: string; name: string }[];
 };
 export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
@@ -43,9 +43,7 @@ export default function Page({ params }: any) {
     if (!metaCreateAdSetState) return;
     setInitialValues({
       platform_ids: metaCreateAdSetState.platform_ids,
-      custom_audience_ids: metaCreateAdSetState.custom_audience_ids.length
-        ? metaCreateAdSetState.custom_audience_ids[0]
-        : "",
+      custom_audience_ids: metaCreateAdSetState.custom_audience_ids,
       cities: metaCreateAdSetState.cities,
       interests: metaCreateAdSetState.interests,
       countries: metaCreateAdSetState.countries,
@@ -84,7 +82,6 @@ export default function Page({ params }: any) {
             <div>
               <SelectAdPlatformsInput props={props} />
             </div>
-
             <SelectMetaCountries
               value={props.values.countries}
               label={"Select Countries"}
@@ -101,13 +98,11 @@ export default function Page({ params }: any) {
               }}
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
-
             <TextInput
               name={"radius"}
               label={"City Search Radius in Miles"}
               defaultValue={10}
             />
-
             <SelectMetaInterests
               value={props.values.interests}
               onChange={(val: MetaInterest[]) => {
@@ -115,11 +110,13 @@ export default function Page({ params }: any) {
               }}
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
-
             <MetaCustomAudienceWrapper
+              customAudiences={props.values.custom_audience_ids}
               adPlatformCampaignId={adPlatformCampaign.id}
+              onChange={(value) => {
+                props.setFieldValue("custom_audience_ids", value);
+              }}
             />
-
             <div className={"flex justify-center gap-x-3"}>
               <button
                 className={"btn btn-primary"}

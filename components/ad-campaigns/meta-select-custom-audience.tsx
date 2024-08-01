@@ -3,18 +3,22 @@ import {
   useGetSignedCustomAudienceTosQuery,
 } from "@store/adsSlice";
 import React, { useEffect } from "react";
-import { SelectInput } from "@components/forms/select-input";
+import Select from "react-select";
 
 export default function MetaSelectCustomAudience({
   adPlatformAccountId,
   onShowAudienceBuilder,
   render,
   meta_ad_account_id,
+  customAudiences,
+  onChange,
 }: {
   adPlatformAccountId: string;
   meta_ad_account_id: string;
   onShowAudienceBuilder: () => void;
   render: number;
+  customAudiences?: { id: string; name: string }[];
+  onChange: (value: { id: string; name: string }[]) => void;
 }) {
   const { data: metaCustomAudiences, refetch: refetchCustomAudiences } =
     useGetMetaCustomAudiencesQuery(adPlatformAccountId);
@@ -32,16 +36,17 @@ export default function MetaSelectCustomAudience({
         {metaCustomAudiences.length == 0 ? (
           <div>No lookalike audiences exist.</div>
         ) : (
-          <SelectInput
-            disabled={hasSignedTos === "0"}
-            defaultDisplay={"Select an Existing Lookalike Audience"}
-            defaultDisplayValue={""}
-            label={"Select Lookalike Audience"}
+          <Select
+            defaultValue={customAudiences}
             options={metaCustomAudiences}
-            name={"custom_audience_ids"}
-            optionValueField={"id"}
-            optionDisplayField={"name"}
-          />
+            isMulti={true}
+            getOptionLabel={(o) => o.name}
+            getOptionValue={(o) => o.id}
+            isDisabled={hasSignedTos === "0"}
+            onChange={(value) => {
+              onChange(value as any);
+            }}
+          ></Select>
         )}
         <div className={"pb-2 flex items-center"}>
           <button

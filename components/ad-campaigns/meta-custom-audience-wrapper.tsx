@@ -5,8 +5,12 @@ import { useGetAdPlatformCampaignQuery } from "@store/adsSlice";
 
 export default function MetaCustomAudienceWrapper({
   adPlatformCampaignId,
+  customAudiences,
+  onChange,
 }: {
   adPlatformCampaignId: string;
+  customAudiences?: { id: string; name: string }[];
+  onChange: (value: { id: string; name: string }[]) => void;
 }) {
   const { data: adPlatformCampaign } =
     useGetAdPlatformCampaignQuery(adPlatformCampaignId);
@@ -16,9 +20,11 @@ export default function MetaCustomAudienceWrapper({
   return (
     <div>
       <MetaSelectCustomAudience
+        customAudiences={customAudiences}
         meta_ad_account_id={
           adPlatformCampaign.ad_platform_account.external_ad_account_identifier
         }
+        onChange={onChange}
         render={refetchCustomAudiences}
         adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
         onShowAudienceBuilder={() => {

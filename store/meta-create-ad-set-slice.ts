@@ -17,7 +17,7 @@ export interface MetaCreateAdSetState {
   interests: MetaInterest[];
   countries: MetaCountry[];
   radius: number;
-  custom_audience_ids: string[];
+  custom_audience_ids: { id: string; name: string }[];
   budget_type: string;
   bid_amount: number;
   budget_amount: number;
@@ -50,7 +50,7 @@ const metaCreateAdSetSlice = createSlice({
   reducers: {
     setMetaCreateAdSetTargeting(state, action) {
       const values = action.payload;
-      state.custom_audience_ids = [values.custom_audience_ids];
+      state.custom_audience_ids = values.custom_audience_ids;
       state.platform_ids = values.platform_ids;
       state.cities = values.cities;
       state.interests = values.interests;
