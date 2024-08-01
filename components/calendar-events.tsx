@@ -110,29 +110,41 @@ export default function CalendarEvents({
   return (
     <>
       {events && events.length !== 0 && (
-        <div className={"overflow-visible"} style={{ minHeight: 1000 }}>
-          <Calendar
-            localizer={localizer}
-            events={events}
-            startAccessor={(d: any) =>
-              fromUtcToTimezoneDate(d.start, d.timezone)
-            }
-            endAccessor={(d: any) => fromUtcToTimezoneDate(d.end, d.timezone)}
-            components={{
-              event: EventDisplay,
-              month: { event: EventDisplayMonth },
-              agenda: { event: EventDisplayAgenda },
-            }}
-            style={{ height: 500 }}
-            timeslots={2}
-            defaultView={isMobile ? "agenda" : "month"}
-            min={new Date(1972, 0, 1, 16, 0, 0)}
-            max={new Date(1972, 0, 1, 23, 59, 59)}
-            onSelectEvent={(e: CalendarEvent) =>
-              router.push(constructOnSelectUrl(e))
-            }
-          />
-        </div>
+        <>
+          {isMobile ? (
+            <div>
+              {events.map((event, idx) => (
+                <EventDisplayAgenda event={event} key={idx} />
+              ))}
+            </div>
+          ) : (
+            <div className={"overflow-visible"} style={{ minHeight: 1000 }}>
+              <Calendar
+                localizer={localizer}
+                events={events}
+                startAccessor={(d: any) =>
+                  fromUtcToTimezoneDate(d.start, d.timezone)
+                }
+                endAccessor={(d: any) =>
+                  fromUtcToTimezoneDate(d.end, d.timezone)
+                }
+                components={{
+                  event: EventDisplay,
+                  month: { event: EventDisplayMonth },
+                  agenda: { event: EventDisplayAgenda },
+                }}
+                style={{ height: 500 }}
+                timeslots={2}
+                defaultView={"month"}
+                min={new Date(1972, 0, 1, 16, 0, 0)}
+                max={new Date(1972, 0, 1, 23, 59, 59)}
+                onSelectEvent={(e: CalendarEvent) =>
+                  router.push(constructOnSelectUrl(e))
+                }
+              />
+            </div>
+          )}
+        </>
       )}
       {events && events.length === 0 && (
         <EmptyListState list={events} message={"No events exist."} />
