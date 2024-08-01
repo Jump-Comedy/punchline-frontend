@@ -14,6 +14,7 @@ import startOfWeek from "date-fns/startOfWeek";
 import getDay from "date-fns/getDay";
 import enUS from "date-fns/locale/en-US";
 import Link from "next/link";
+import _ from "lodash";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -114,7 +115,7 @@ export default function CalendarEvents({
         <>
           {isMobile ? (
             <div className={"flex flex-col"}>
-              {events.map((event, idx) => (
+              {_.sortBy(events, (e) => e.startsAt).map((event, idx) => (
                 <Link
                   href={`/e/${event.handle}`}
                   key={idx}
