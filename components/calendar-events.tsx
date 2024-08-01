@@ -13,6 +13,7 @@ import parse from "date-fns/parse";
 import startOfWeek from "date-fns/startOfWeek";
 import getDay from "date-fns/getDay";
 import enUS from "date-fns/locale/en-US";
+import Link from "next/link";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -114,9 +115,13 @@ export default function CalendarEvents({
           {isMobile ? (
             <div className={"flex flex-col"}>
               {events.map((event, idx) => (
-                <div key={idx} className={"py-2 border-b border-gray-300 "}>
+                <Link
+                  href={`/e/${event.handle}`}
+                  key={idx}
+                  className={"py-2 border-b border-gray-300 "}
+                >
                   <EventDisplayAgenda event={event} />
-                </div>
+                </Link>
               ))}
             </div>
           ) : (
