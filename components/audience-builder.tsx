@@ -1,7 +1,5 @@
-import SearchBox from "./search-box";
-import { MultiSearchResult } from "meilisearch";
+import { MeiliSearch } from "meilisearch";
 import React, { useEffect, useState } from "react";
-import structuredClone from "@ungap/structured-clone";
 import _ from "lodash";
 import { AudienceSegmentType } from "@models/models";
 import { useGetAudienceSizeMutation } from "@store/apiSlice";
@@ -10,6 +8,7 @@ import { selectAccount } from "@store/account-slice";
 import { useAdminUser } from "@hooks/admin-user";
 import { useCreateCustomAudienceMutation } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import AsyncSelect from "react-select/async";
 
 export type AudienceSelectorSelectedItem = {
   id: string;
@@ -42,6 +41,17 @@ type AudienceBuilderProps = {
   onCancel: () => void;
   adPlatformAccountId: string;
 };
+const client = new MeiliSearch({
+  host: process.env.NEXT_PUBLIC_MEILISEARCH_HOST as string,
+  apiKey: process.env.NEXT_PUBLIC_MEILISEARCH_API_KEY as string,
+});
+
+const indexes = [
+  "products-audience-builder",
+  "venues-audience-builder",
+  "participants-audience-builder",
+];
+
 export default function AudienceBuilder({
   onCreate,
   onCancel,
@@ -103,62 +113,26 @@ export default function AudienceBuilder({
         used to create look-alike audiences which you can target through ads.
       </div>
 
-      <SearchBox
+      <AsyncSelect
+        getOptionLabel={(item) => item.description}
+        isMulti={true}
         placeholder={"Search for events, comics, venues"}
-        key={selected.length}
-        indexes={[
-          "products-audience-builder",
-          "venues-audience-builder",
-          "participants-audience-builder",
-        ]}
-        searchResultItemsRenderer={(items: MultiSearchResult<any>[]) => {
-          const newItems = items.map((i) => ({
-            indexUid: i.indexUid,
-            hits: i.hits,
-          }));
-          return (
-            <div>
-              {newItems.map((newItem, index) => {
-                {
-                  return newItem.hits.map((hit, hitIndex) => (
-                    <li
-                      key={`${index}-${hitIndex}`}
-                      tabIndex={index + hitIndex + 1}
-                      className="w-full"
-                    >
-                      <button
-                        onClick={() => {
-                          setSelected((s) => {
-                            const newSelected = structuredClone(s);
-                            newSelected.push({
-                              id: hit.id,
-                              indexUid: newItem.indexUid,
-                              type: getAudienceSegmentType(newItem.indexUid),
-                              description: hit.description,
-                            });
-                            return _.uniqBy(newSelected, (n) => n.id);
-                          });
-                        }}
-                      >
-                        <div className={"flex flex-col"}>
-                          <div>
-                            {hit.description}{" "}
-                            {showAdditionalContext(hit, newItem.indexUid)}
-                          </div>
-                          <div>
-                            <span className={"font-semibold"}>
-                              {showIndexDescription(newItem.indexUid)}
-                            </span>
-                          </div>
-                        </div>
-                      </button>
-                    </li>
-                  ));
-                }
-              })}
-            </div>
-          );
+        loadOptions={(v, cb) => {
+          if (v && v.length >= 3) {
+            client
+              .multiSearch({
+                queries: indexes.map((index) => ({
+                  q: v,
+                  indexUid: index,
+                })),
+              })
+              .then((result) => {
+                const items = result.results.flatMap((item) => item.hits);
+                cb(_.uniqBy(items, (n) => n.id));
+              });
+          }
         }}
+        getOptionValue={(item: any) => item.description}
       />
       <div className={"mt-6 gap-2"}>
         {audienceSize !== 0 && <div>Audience size is {audienceSize}</div>}

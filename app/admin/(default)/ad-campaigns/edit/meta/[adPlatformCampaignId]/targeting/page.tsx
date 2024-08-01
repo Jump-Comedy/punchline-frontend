@@ -123,17 +123,12 @@ export default function Page({ params }: any) {
               }}
             />
             <div className={"label-text"}>Excluded Custom Audiences</div>
-            <MetaSelectCustomAudience
+            <MetaCustomAudienceWrapper
               customAudiences={props.values.excluded_custom_audience_ids}
-              meta_ad_account_id={
-                adPlatformCampaign.ad_platform_account
-                  .external_ad_account_identifier
-              }
+              adPlatformCampaignId={adPlatformCampaign.id}
               onChange={(value) => {
                 props.setFieldValue("excluded_custom_audience_ids", value);
               }}
-              render={0}
-              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
             <div className={"flex justify-center gap-x-3"}>
               <button
