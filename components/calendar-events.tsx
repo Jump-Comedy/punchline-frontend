@@ -112,7 +112,7 @@ export default function CalendarEvents({
       {events && events.length !== 0 && (
         <>
           {isMobile ? (
-            <div>
+            <div className={"flex flex-col border-b border-gray-300 gap-y-2"}>
               {events.map((event, idx) => (
                 <EventDisplayAgenda event={event} key={idx} />
               ))}
