@@ -18,6 +18,7 @@ export interface MetaCreateAdSetState {
   countries: MetaCountry[];
   radius: number;
   custom_audience_ids: { id: string; name: string }[];
+  excluded_custom_audience_ids: { id: string; name: string }[];
   budget_type: string;
   bid_amount: number;
   budget_amount: number;
@@ -36,6 +37,7 @@ const initialState: MetaCreateAdSetState = {
   budget_amount: 500,
   budget_type: "lifetime_budget",
   custom_audience_ids: [],
+  excluded_custom_audience_ids: [],
   end_time: toUtcString(dayjs().add(2, "w").toDate()),
   start_time: toUtcString(dayjs().toDate()),
   pixel_id: "",
@@ -51,6 +53,7 @@ const metaCreateAdSetSlice = createSlice({
     setMetaCreateAdSetTargeting(state, action) {
       const values = action.payload;
       state.custom_audience_ids = values.custom_audience_ids;
+      state.excluded_custom_audience_ids = values.excluded_custom_audience_ids;
       state.platform_ids = values.platform_ids;
       state.cities = values.cities;
       state.interests = values.interests;

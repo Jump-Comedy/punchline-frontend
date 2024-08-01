@@ -21,6 +21,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaCampaign from "@hooks/meta-campaign";
 import { TextInput } from "@components/forms/text-input";
 import MetaCustomAudienceWrapper from "@components/ad-campaigns/meta-custom-audience-wrapper";
+import MetaSelectCustomAudience from "@components/ad-campaigns/meta-select-custom-audience";
 
 type Inputs = {
   platform_ids: string[];
@@ -28,6 +29,7 @@ type Inputs = {
   cities: MetaCity[];
   interests: MetaInterest[];
   custom_audience_ids: { id: string; name: string }[];
+  excluded_custom_audience_ids: { id: string; name: string }[];
 };
 export default function Page({ params }: any) {
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
@@ -44,6 +46,8 @@ export default function Page({ params }: any) {
     setInitialValues({
       platform_ids: metaCreateAdSetState.platform_ids,
       custom_audience_ids: metaCreateAdSetState.custom_audience_ids,
+      excluded_custom_audience_ids:
+        metaCreateAdSetState.excluded_custom_audience_ids,
       cities: metaCreateAdSetState.cities,
       interests: metaCreateAdSetState.interests,
       countries: metaCreateAdSetState.countries,
@@ -110,12 +114,26 @@ export default function Page({ params }: any) {
               }}
               adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
+            <div className={"label-text"}>Included Custom Audiences</div>
             <MetaCustomAudienceWrapper
               customAudiences={props.values.custom_audience_ids}
               adPlatformCampaignId={adPlatformCampaign.id}
               onChange={(value) => {
                 props.setFieldValue("custom_audience_ids", value);
               }}
+            />
+            <div className={"label-text"}>Excluded Custom Audiences</div>
+            <MetaSelectCustomAudience
+              customAudiences={props.values.excluded_custom_audience_ids}
+              meta_ad_account_id={
+                adPlatformCampaign.ad_platform_account
+                  .external_ad_account_identifier
+              }
+              onChange={(value) => {
+                props.setFieldValue("excluded_custom_audience_ids", value);
+              }}
+              render={0}
+              adPlatformAccountId={adPlatformCampaign.ad_platform_account.id}
             />
             <div className={"flex justify-center gap-x-3"}>
               <button

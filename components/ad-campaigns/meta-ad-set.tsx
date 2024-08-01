@@ -381,6 +381,47 @@ export default function MetaAdSet({
               )}
             </EditableField>
           </GridItem>
+          <GridItem label={"Excluded Custom Audiences"}>
+            <EditableField
+              initialValues={{
+                excluded_custom_audience_ids:
+                  meta_ad_set.targeting?.excluded_custom_audiences?.map(
+                    (c: any) => c.id,
+                  ),
+              }}
+              display={meta_ad_set.targeting.excluded_custom_audiences
+                ?.map((c: any) => `${c.name}`)
+                .join(", ")}
+              onSave={async (values: any) => {
+                const targeting = {
+                  ...meta_ad_set.targeting,
+                  excluded_custom_audiences:
+                    values.excluded_custom_audience_ids,
+                };
+                await updateMetaAdSet({
+                  field: "targeting",
+                  value: targeting,
+                  meta_ad_set_id: meta_ad_set.id,
+                  ad_platform_account_id: adPlatformAccountId,
+                }).unwrap();
+                refetchMetaAdSet();
+              }}
+            >
+              {(props: any) => (
+                <MetaCustomAudienceWrapper
+                  onChange={(value) =>
+                    props.setFieldValue("excluded_custom_audience_ids", value)
+                  }
+                  customAudiences={
+                    meta_ad_set.targeting.excluded_custom_audiences
+                  }
+                  adPlatformCampaignId={
+                    adPlatformCampaignId as unknown as string
+                  }
+                />
+              )}
+            </EditableField>
+          </GridItem>
         </>
       )}
     </div>

@@ -15,7 +15,7 @@ export default function MetaSelectCustomAudience({
 }: {
   adPlatformAccountId: string;
   meta_ad_account_id: string;
-  onShowAudienceBuilder: () => void;
+  onShowAudienceBuilder?: () => void;
   render: number;
   customAudiences?: { id: string; name: string }[];
   onChange: (value: { id: string; name: string }[]) => void;
@@ -48,16 +48,18 @@ export default function MetaSelectCustomAudience({
             }}
           ></Select>
         )}
-        <div className={"pb-2 flex items-center"}>
-          <button
-            disabled={hasSignedTos === "0"}
-            type={"button"}
-            className={"btn btn-primary btn-sm"}
-            onClick={() => onShowAudienceBuilder()}
-          >
-            Create New Lookalike Audience
-          </button>
-        </div>
+        {onShowAudienceBuilder && (
+          <div className={"pb-2 flex items-center"}>
+            <button
+              disabled={hasSignedTos === "0"}
+              type={"button"}
+              className={"btn btn-primary btn-sm"}
+              onClick={() => onShowAudienceBuilder()}
+            >
+              Create New Lookalike Audience
+            </button>
+          </div>
+        )}
       </div>
       {hasSignedTos === "0" && (
         <div className={"text-sm"}>
