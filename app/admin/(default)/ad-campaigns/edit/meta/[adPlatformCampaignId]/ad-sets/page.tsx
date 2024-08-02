@@ -16,6 +16,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import MetaAdSetStatus from "@components/ad-campaigns/meta-ad-set-status";
+import { formatDate2 } from "@utils/date";
 
 export default function Page({ params }: any) {
   const { data: adSets, refetch: refetchAdSets } =
@@ -42,7 +43,7 @@ export default function Page({ params }: any) {
         <div className={"flex gap-x-2 items-end"}>
           <Link
             href={`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/targeting`}
-            className={"btn btn-primary"}
+            className={"btn btn-primary btn-sm md:btn-md"}
           >
             Create Ad Set
           </Link>
@@ -53,8 +54,8 @@ export default function Page({ params }: any) {
         <TableWrapper>
           <thead className="bg-gray-50">
             <tr>
-              <TableColumn heading={true}>ID</TableColumn>
               <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>ID</TableColumn>
               <TableColumn heading={true}>Status</TableColumn>
             </tr>
           </thead>
@@ -65,10 +66,13 @@ export default function Page({ params }: any) {
                   <TableLink
                     href={`/admin/ad-campaigns/edit/meta/${adPlatformCampaign.id}/ad-sets/${adSet.id}/ad-set-details`}
                   >
-                    {adSet.id}
+                    {adSet.name}
                   </TableLink>
+                  <div className={"text-xs text-gray-500"}>
+                    {formatDate2(adSet.created_time)}
+                  </div>
                 </TableColumn>
-                <TableColumn>{adSet.name}</TableColumn>
+                <TableColumn>{adSet.id}</TableColumn>
                 <TableColumn>
                   <MetaAdSetStatus
                     status={adSet.status}
