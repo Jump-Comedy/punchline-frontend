@@ -7,9 +7,6 @@ export const SHOWTIME_FORMAT_DISPLAY = "MMM D, YYYY h:mm A";
 export const MONTH_DAY_TIME_FORMAT = "MMM D, h:mm A";
 export const SHOWTIME_FORMAT_STORED = "YYYY-MM-DDTHH:mm";
 
-export const isDisplayShowtime = (date: string) => {
-  return dayjs(date, SHOWTIME_FORMAT_DISPLAY).isValid();
-};
 export const toShowtime = (
   showtime: string,
   format = SHOWTIME_FORMAT_DISPLAY,
@@ -29,14 +26,6 @@ export const toShowtimeShort = (showtime: string): string => {
     return date.format("ddd MMM D, h:mm A");
   }
   return showtime;
-};
-
-export const toShowtimeEventPageForReactDatePicker = (
-  showtime: string,
-): string => {
-  if (!showtime) return "";
-  const date = dayjs(showtime);
-  return date.format(SHOWTIME_FORMAT_DISPLAY);
 };
 
 export const formatDate = (
