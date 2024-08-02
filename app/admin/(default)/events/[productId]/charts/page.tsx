@@ -16,6 +16,7 @@ import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import ChartsDisclaimer from "@components/charts-disclaimer";
 
 export default function Page({ params }: any) {
   const { data: product } = useGetProductQuery(params.productId);
@@ -41,6 +42,7 @@ export default function Page({ params }: any) {
       <PageNameNew title={`Sales & Order Charts: ${product.title}`}>
         <EventTabs activeId={"charts"} product={product} />
       </PageNameNew>
+      <ChartsDisclaimer />
 
       <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
         <div className={"w-full flex flex-col"}>

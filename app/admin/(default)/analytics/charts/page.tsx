@@ -11,6 +11,7 @@ import { useSelector } from "react-redux";
 import { selectAccount } from "../../../../../store/account-slice";
 import BarChart from "../../../../../components/charts/bar-chart";
 import { OrderTabs } from "../../../../../components/order-tabs";
+import ChartsDisclaimer from "@components/charts-disclaimer";
 
 export default function Page() {
   const account = useSelector(selectAccount);
@@ -26,6 +27,8 @@ export default function Page() {
     <>
       <PageNameNew title={"Charts"} />
       <OrderTabs activeId={"charts"} />
+      <ChartsDisclaimer />
+
       <div className={"flex gap-6 flex-wrap-reverse place-content-center"}>
         <div className={"w-full flex flex-col"}>
           <BarChart title={"Sales Revenue"} data={revenueData} />
