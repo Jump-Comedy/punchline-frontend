@@ -31,25 +31,39 @@ export default function Page({ params }: any) {
       </BreadcrumbsWrapper>
       <PageName title={`Order ${order.display_id} Details`} />
 
-      <div className={"flex flex-col gap-y-2 w-fit"}>
-        {isRefundable && (
-          <Link
-            className={"btn btn-accent"}
-            href={`/admin/analytics/orders/${order.id}/refund`}
+      <div className={"flex flex-col gap-4"}>
+        <div>
+          <div
+            className={"flex flex-col gap-4 md:flex-row items-center gap-x-4"}
           >
-            Start Refund
-          </Link>
-        )}
-        <ResendTickets className={"btn btn-accent"} orderId={order.id} />
-        <DownloadTickets className={"btn btn-accent"} orderId={order.id} />
-        <Link
-          className={"btn btn-accent"}
-          href={`/admin/analytics/orders/${order.id}/swap`}
-        >
-          Swap Tickets
-        </Link>
+            <div className={"font-bold"}>Order Options</div>
+            <div>
+              {" "}
+              <div className={"flex flex-col md:flex-row gap-2 w-fit"}>
+                {isRefundable && (
+                  <Link
+                    className={"btn btn-sm"}
+                    href={`/admin/analytics/orders/${order.id}/refund`}
+                  >
+                    Start Refund
+                  </Link>
+                )}
+                <ResendTickets className={"btn btn-sm"} orderId={order.id} />
+                <DownloadTickets className={"btn btn-sm"} orderId={order.id} />
+                <Link
+                  className={"btn btn-sm"}
+                  href={`/admin/analytics/orders/${order.id}/swap`}
+                >
+                  Swap Tickets
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <ViewOrder order={order} />
+        </div>
       </div>
-      <ViewOrder order={order} />
     </>
   );
 }

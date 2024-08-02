@@ -1,38 +1,68 @@
 import { Order } from "@medusajs/medusa";
 import OrderItems from "./order-items";
-import OrderTotals from "./order-totals";
+import GridItem from "@components/grid-item";
+import { formatRegionAmount } from "@utils/price";
 
 type ViewOrderProps = {
   order: Order;
 };
 export function ViewOrder({ order }: ViewOrderProps) {
   return (
-    <main className="bg-white px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:px-8 lg:py-32">
-      <div className="max-w-3xl mx-auto">
-        <div className="overflow-x-auto">
-          <table className="table table-zebra w-full">
-            <tr>
-              <th>Order Number</th>
-              <th>{order.display_id}</th>
-            </tr>
-            <tr>
-              <th>Customer</th>
-              <td>{order.email}</td>
-            </tr>
-          </table>
-        </div>
-        <section
-          aria-labelledby="order-heading"
-          className="mt-10 border-t border-gray-200"
-        >
-          <h3 className="sr-only">Items</h3>
-          <OrderItems order={order} />
-          <div className="sm:ml-40 sm:pl-6">
-            <h3 className="sr-only">Summary</h3>
-            <OrderTotals order={order} />
+    <main>
+      <GridItem label={"Order Number"}>{order.display_id}</GridItem>
+      <GridItem label={"Customer Email"}>{order.email}</GridItem>
+      <GridItem label={"Items"}>
+        <OrderItems order={order} />
+      </GridItem>
+      <GridItem label={"Subtotal"}>
+        {formatRegionAmount(order.region, order.subtotal)}
+      </GridItem>
+      {order.shipping_total !== 0 && (
+        <GridItem label={"Service Fee"}>
+          {formatRegionAmount(order.region, order.shipping_total)}
+        </GridItem>
+      )}
+      {order.discounts?.length && (
+        <GridItem label="Discounts">
+          <div className="flex" key={"discounts"}>
+            <div>-{formatRegionAmount(order.region, order.discount_total)}</div>
+            <div>
+              {order.discounts.map((d) => (
+                <div key={d.id} className={"badge"}>
+                  {d.code}
+                </div>
+              ))}
+            </div>
           </div>
-        </section>
-      </div>
+        </GridItem>
+      )}
+      <GridItem label={"Tax Total"}>
+        {formatRegionAmount(order.region, order.tax_total)}
+      </GridItem>
+      {order.gift_cards?.length && (
+        <GridItem label="Gift Cards">
+          <div className="flex">
+            <div>
+              -{formatRegionAmount(order.region, order.gift_card_total)}
+            </div>
+            <div>
+              {order.gift_cards.map((d) => (
+                <div key={d.id} className={"badge"}>
+                  {d.code}
+                </div>
+              ))}
+            </div>
+          </div>
+        </GridItem>
+      )}
+      <GridItem label={"Total"}>
+        {formatRegionAmount(order.region, order.total)}
+      </GridItem>
+      {order.refunded_total !== 0 && (
+        <GridItem label={"Refunds"}>
+          -{formatRegionAmount(order.region, order.refunded_total)}
+        </GridItem>
+      )}
     </main>
   );
 }
