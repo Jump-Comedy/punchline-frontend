@@ -9,6 +9,7 @@ import * as React from "react";
 import TableLink from "./tables/table-link";
 import ResendTickets from "./resend-tickets";
 import DownloadTickets from "./download-tickets";
+import Link from "next/link";
 
 type OrderListProps = {
   orders: Partial<Order>[] | undefined;
@@ -72,10 +73,22 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                       className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64"
                     >
                       <li>
+                        <Link
+                          href={`/admin/analytics/orders/${item.id}/refund`}
+                        >
+                          Start Refund
+                        </Link>
+                      </li>
+                      <li>
                         <DownloadTickets orderId={item.id} className={"none"} />
                       </li>
                       <li>
                         <ResendTickets orderId={item.id} className={"none"} />
+                      </li>
+                      <li>
+                        <Link href={`/admin/analytics/orders/${item.id}/swap`}>
+                          Swap Tickets
+                        </Link>
                       </li>
                     </ul>
                   </div>

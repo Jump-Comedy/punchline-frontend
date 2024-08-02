@@ -22,7 +22,7 @@ export default function DownloadTickets({
     { successMessage: "Tickets Downloaded" },
   );
   return (
-    <>
+    <div className={"flex"}>
       <button
         className={`${className ? className : "link"}`}
         onClick={() => downloadTickets(orderId)}
@@ -30,6 +30,6 @@ export default function DownloadTickets({
         Download Tickets
       </button>
       <a ref={downloadLinkRef}></a>
-    </>
+    </div>
   );
 }
