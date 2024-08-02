@@ -46,6 +46,23 @@ export const formatDate = (
   return dayjs(fullDateString).format(format);
 };
 
+export const formatDate2 = (
+  fullDateString: string | Date,
+  options?: { format?: string; hide_year_if_current?: boolean },
+): string => {
+  let format = options?.format ? options.format : SHOWTIME_FORMAT_DISPLAY;
+  const hide_year_if_current = options?.hide_year_if_current
+    ? options.hide_year_if_current
+    : false;
+  if (hide_year_if_current) {
+    const date = dayjs(fullDateString);
+    if (date.get("year") === dayjs().get("year")) {
+      format = "MMM D, h:mm A";
+    }
+  }
+  return dayjs(fullDateString).format(format);
+};
+
 export const formatDateStored = (fullDateString: string): string => {
   return dayjs(fullDateString).format(SHOWTIME_FORMAT_STORED);
 };

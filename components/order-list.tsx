@@ -1,7 +1,7 @@
 "use client";
 import { formatAmount } from "../utils/price";
 import { Order } from "@medusajs/medusa";
-import { formatDate } from "../utils/date";
+import { formatDate2 } from "../utils/date";
 import CustomerBasicInfo from "./customer-basic-info";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
@@ -28,11 +28,9 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
           <thead className="bg-gray-50">
             <tr>
               <TableColumn heading={true}>Order</TableColumn>
-              <TableColumn heading={true}>Date Added</TableColumn>
               {!hideTotals && <TableColumn heading={true}>Total</TableColumn>}
-              <TableColumn heading={true}>Download Tickets</TableColumn>
-              <TableColumn heading={true}>Send Customer Tickets</TableColumn>
               <TableColumn heading={true}>Customer</TableColumn>
+              <TableColumn heading={true}>Options</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -41,26 +39,46 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                 <TableColumn>
                   <TableLink href={`/admin/analytics/orders/${item.id}`}>
                     {item.display_id}
+                    <div className={"text-xs text-gray-500 whitespace-nowrap"}>
+                      {formatDate2(item.created_at, {
+                        format: "MMM D, 'YY h:mm A",
+                        hide_year_if_current: true,
+                      })}
+                    </div>
                   </TableLink>
                 </TableColumn>
-                <TableColumn>{formatDate(item.created_at)}</TableColumn>
                 {!hideTotals && (
                   <TableColumn>
                     {formatAmount(item.currency_code, item.total)}
                   </TableColumn>
                 )}
                 <TableColumn>
-                  <DownloadTickets orderId={item.id} />
-                </TableColumn>
-                <TableColumn>
-                  <ResendTickets orderId={item.id} />
-                </TableColumn>
-                <TableColumn>
                   <TableLink
-                    href={`/admin/analytics/customers/orders/${item.customer.id}`}
+                    href={`/admin/analytics/customers/orders/${item.customer?.id}`}
                   >
-                    <CustomerBasicInfo customer={item.customer} />
+                    <CustomerBasicInfo
+                      modernDisplay={true}
+                      customer={item.customer}
+                    />
                   </TableLink>
+                </TableColumn>
+                <TableColumn>
+                  <div className={`dropdown dropdown-end`}>
+                    <label tabIndex={0} className={"btn btn-ghost btn-sm m-1"}>
+                      Options
+                    </label>
+                    <ul
+                      tabIndex={0}
+                      className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64"
+                    >
+                      <li>
+                        <DownloadTickets orderId={item.id} className={"none"} />
+                      </li>
+                      <li>
+                        <ResendTickets orderId={item.id} className={"none"} />
+                      </li>
+                    </ul>
+                  </div>
                 </TableColumn>
               </tr>
             ))}
