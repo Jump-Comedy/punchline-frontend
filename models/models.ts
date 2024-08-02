@@ -882,6 +882,7 @@ export type ReferenceData = {
 export type AdPlatformCampaign = {
   id: string;
   name: string;
+  inserted_at: Date;
   ad_platform_account: AdPlatformAccount;
 };
 
