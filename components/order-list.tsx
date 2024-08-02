@@ -29,8 +29,8 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
           <thead className="bg-gray-50">
             <tr>
               <TableColumn heading={true}>Order</TableColumn>
-              {!hideTotals && <TableColumn heading={true}>Total</TableColumn>}
               <TableColumn heading={true}>Customer</TableColumn>
+              {!hideTotals && <TableColumn heading={true}>Total</TableColumn>}
               <TableColumn heading={true}>Options</TableColumn>
             </tr>
           </thead>
@@ -48,21 +48,21 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                     </div>
                   </TableLink>
                 </TableColumn>
-                {!hideTotals && (
-                  <TableColumn>
-                    {formatAmount(item.currency_code, item.total)}
-                  </TableColumn>
-                )}
                 <TableColumn>
-                  <TableLink
+                  <Link
                     href={`/admin/analytics/customers/orders/${item.customer?.id}`}
                   >
                     <CustomerBasicInfo
                       modernDisplay={true}
                       customer={item.customer}
                     />
-                  </TableLink>
+                  </Link>
                 </TableColumn>
+                {!hideTotals && (
+                  <TableColumn>
+                    {formatAmount(item.currency_code, item.total)}
+                  </TableColumn>
+                )}
                 <TableColumn>
                   <div className={`dropdown dropdown-end`}>
                     <label tabIndex={0} className={"btn btn-ghost btn-sm m-1"}>
