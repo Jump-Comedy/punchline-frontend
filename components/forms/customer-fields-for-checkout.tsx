@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { BeatLoader } from "react-spinners";
 import { Elements } from "@stripe/react-stripe-js";
 import { Stripe } from "@stripe/stripe-js";
-import StripePaymentForm from "../Form";
+import StripePaymentForm from "../payment-methods/stripe-form";
 import { formatRegionAmount } from "@utils/price";
 import {
   getStripePaymentProviderId,
@@ -39,7 +39,7 @@ import {
   uniqueAdditionalCheckoutFields,
 } from "@utils/additional-field-validator";
 import { Message } from "@components/message";
-import PaypalForm from "@components/paypal";
+import PaypalForm from "@components/payment-methods/paypal-form";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
 const stripePromise = loadStripeByRegion();

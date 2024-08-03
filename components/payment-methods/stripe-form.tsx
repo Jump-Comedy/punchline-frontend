@@ -23,7 +23,7 @@ type FormProps = {
   customerValues: CartCustomerValues;
   onSuccessCallback?: (cartId: string) => void;
 };
-export default function Form({
+export default function StripeForm({
   total,
   customerValues,
   onSuccessCallback,
