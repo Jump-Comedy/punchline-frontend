@@ -173,86 +173,35 @@ export default function CustomerFieldsForCheckout({
 
   const initializePaymentSessions = async () => {
     setLoadingPaymentSection(true);
-    if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
-      medusa.carts
-        .setPaymentSession(cart.id as string, {
+    try {
+      if (!cart.payment_sessions?.length) {
+        await medusa.carts.createPaymentSessions(cart.id);
+      }
+      const cart_with_payment_session_response =
+        await medusa.carts.setPaymentSession(cart.id, {
           provider_id:
             paymentMethod === "paypal"
               ? "paypal"
               : getStripePaymentProviderId(),
-        })
-        .then(async ({ cart }) => {
-          if (paymentMethod === "stripe") {
-            setClientSecret(cart.payment_session?.data.client_secret as string);
-          }
-          await dispatch(replaceCart(cart));
-          if (posLocation) {
-            await sendToPos(cart.id);
-          }
-          setLoadingPaymentSection(false);
-        })
-        .catch((e) => {
-          if (paymentSessionErrorHandler) {
-            paymentSessionErrorHandler(
-              "Could not set payment session after one was found. " + e,
-            );
-          }
-          setLoadingPaymentSection(false);
         });
-      return;
-    }
-    medusa.carts
-      .createPaymentSessions(cart.id as string)
-      .then(({ cart }) => {
-        //check if stripe is selected
-        const isStripeAvailable = cart.payment_sessions?.some(
-          (session) => session.provider_id === getStripePaymentProviderId(),
+      if (paymentMethod === "stripe") {
+        setClientSecret(
+          cart_with_payment_session_response.cart.payment_session?.data
+            .client_secret as string,
         );
-        if (!isStripeAvailable) {
-          if (paymentSessionErrorHandler) {
-            paymentSessionErrorHandler("Payment provider not available.");
-          }
-          setLoadingPaymentSection(false);
-          return;
-        }
-        //select stripe payment session
-        medusa.carts
-          .setPaymentSession(cart.id, {
-            provider_id:
-              paymentMethod === "paypal"
-                ? "paypal"
-                : getStripePaymentProviderId(),
-          })
-          .then(async ({ cart }) => {
-            if (paymentMethod === "stripe") {
-              setClientSecret(
-                cart.payment_session?.data.client_secret as string,
-              );
-            }
-            await dispatch(replaceCart(cart));
-            if (posLocation) {
-              await sendToPos(cart.id);
-            }
-            setLoadingPaymentSection(false);
-          })
-          .catch((e: any) => {
-            if (paymentSessionErrorHandler) {
-              paymentSessionErrorHandler(
-                "Could not set payment session after one was created. " +
-                  e.toString(),
-              );
-            }
-            setLoadingPaymentSection(false);
-          });
-      })
-      .catch((e: any) => {
-        if (paymentSessionErrorHandler) {
-          paymentSessionErrorHandler(
-            "Could not create a payment session. " + e.toString(),
-          );
-        }
-        setLoadingPaymentSection(false);
-      });
+      }
+      dispatch(replaceCart(cart_with_payment_session_response.cart));
+      if (posLocation) {
+        await sendToPos(cart.id);
+      }
+    } catch (e) {
+      if (paymentSessionErrorHandler) {
+        paymentSessionErrorHandler(
+          "Exception during payment session management " + e,
+        );
+      }
+    }
+    setLoadingPaymentSection(false);
   };
 
   return (
