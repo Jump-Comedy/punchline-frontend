@@ -6,11 +6,11 @@ import {
   Product as MedusaProduct,
   ProductCollection,
   ProductVariant as MedusaProductVariant,
-  Region,
   User as MedusaUser,
 } from "@medusajs/medusa";
 import { PaginationInput } from "@hooks/pagination";
 import { SeatStatus } from "@utils/seating-map/seat";
+import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
 
 export interface VenueArrangement {
   id: string;
@@ -1016,4 +1016,10 @@ export type ReferralLink = {
   name: string;
   inserted_at: Date;
   orders: Order[];
+};
+
+export type PaymentFormProps = {
+  total: string | undefined;
+  customerValues: CartCustomerValues;
+  onSuccessCallback?: (cartId: string) => void;
 };

@@ -3,8 +3,13 @@ import { useState } from "react";
 import { useMedusa } from "@hooks/medusa";
 import { useCart } from "@hooks/cart";
 import { useCartId } from "@hooks/cart-id";
+import { PaymentFormProps } from "@models/models";
 
-export default function PaypalForm() {
+export default function PaypalForm({
+  total,
+  customerValues,
+  onSuccessCallback,
+}: PaymentFormProps) {
   const { medusa } = useMedusa();
   const [errorMessage, setErrorMessage] = useState<string>();
   const [processing, setProcessing] = useState(false);

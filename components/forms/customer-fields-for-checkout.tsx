@@ -314,7 +314,13 @@ export default function CustomerFieldsForCheckout({
           </div>
         </form>
       )}
-      {showPaymentSection && paymentMethod === "paypal" && <PaypalForm />}
+      {showPaymentSection && paymentMethod === "paypal" && (
+        <PaypalForm
+          onSuccessCallback={onSuccessCallback}
+          customerValues={customerInfoInitialValues}
+          total={formatRegionAmount(cart.region, cart.total)}
+        />
+      )}
       {posStatus && (
         <dialog className="modal modal-open">
           <div className="modal-box h-96 w-full flex flex-col gap-y-4 justify-between">

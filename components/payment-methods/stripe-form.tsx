@@ -12,22 +12,17 @@ import { useSelector } from "react-redux";
 import { StripeElements } from "@stripe/stripe-js";
 import { addError, clearMessages } from "@store/messages-slice";
 import { BeatLoader } from "react-spinners";
-import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
 import { Cart } from "@medusajs/medusa";
 import { useLazyCheckInventoryQuery } from "@store/apiSlice";
 import _ from "lodash";
 import toast from "react-hot-toast";
+import { PaymentFormProps } from "@models/models";
 
-type FormProps = {
-  total: string | undefined;
-  customerValues: CartCustomerValues;
-  onSuccessCallback?: (cartId: string) => void;
-};
 export default function StripeForm({
   total,
   customerValues,
   onSuccessCallback,
-}: FormProps) {
+}: PaymentFormProps) {
   const stripe = useStripe();
   const elements = useElements();
   const dispatch = useAppDispatch();
