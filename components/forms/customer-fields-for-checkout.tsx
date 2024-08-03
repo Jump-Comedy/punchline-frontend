@@ -73,6 +73,7 @@ export default function CustomerFieldsForCheckout({
   const [posStatus, setPosStatus] = useState<PosStatus>();
   const [intervalId, setIntervalId] = useState<any>();
   const posthog = usePostHog();
+  const [paymentMethod, setPaymentMethod] = useState<string>("stripe");
   const paypalEnabled = useFeatureFlagEnabled("paypal_enabled");
 
   const [storeUrl, setStoreUrl] = useState("");
@@ -175,10 +176,15 @@ export default function CustomerFieldsForCheckout({
     if (cart.payment_sessions && cart.payment_sessions.length !== 0) {
       medusa.carts
         .setPaymentSession(cart.id as string, {
-          provider_id: getStripePaymentProviderId(),
+          provider_id:
+            paymentMethod === "paypal"
+              ? "paypal"
+              : getStripePaymentProviderId(),
         })
         .then(async ({ cart }) => {
-          setClientSecret(cart.payment_session?.data.client_secret as string);
+          if (paymentMethod === "stripe") {
+            setClientSecret(cart.payment_session?.data.client_secret as string);
+          }
           await dispatch(replaceCart(cart));
           if (posLocation) {
             await sendToPos(cart.id);
@@ -212,10 +218,17 @@ export default function CustomerFieldsForCheckout({
         //select stripe payment session
         medusa.carts
           .setPaymentSession(cart.id, {
-            provider_id: getStripePaymentProviderId(),
+            provider_id:
+              paymentMethod === "paypal"
+                ? "paypal"
+                : getStripePaymentProviderId(),
           })
           .then(async ({ cart }) => {
-            setClientSecret(cart.payment_session?.data.client_secret as string);
+            if (paymentMethod === "stripe") {
+              setClientSecret(
+                cart.payment_session?.data.client_secret as string,
+              );
+            }
             await dispatch(replaceCart(cart));
             if (posLocation) {
               await sendToPos(cart.id);
@@ -260,15 +273,51 @@ export default function CustomerFieldsForCheckout({
               props={props}
               pathname={pathname}
             />
-            {paypalEnabled && <PaypalForm />}
             {!showPaymentSection && !loadingPaymentSection && (
               <div className="mt-4">
                 {cart.items.filter(
                   (i) => i.variant.product.status !== "published",
                 ).length === 0 ? (
-                  <button type={"submit"} className="btn btn-primary w-full">
-                    {cart.total !== 0 ? "Continue to Payment" : "Confirm Order"}
-                  </button>
+                  <div className={"flex flex-col gap-y-4"}>
+                    {paypalEnabled && (
+                      <div className={"flex  justify-center gap-x-4"}>
+                        <div className={"flex gap-x-2"}>
+                          <input
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setPaymentMethod(e.target.value);
+                              }
+                            }}
+                            name={"payment_method"}
+                            className={"radio"}
+                            type={"radio"}
+                            defaultChecked={true}
+                            value={"stripe"}
+                          />
+                          <div>Credit Card</div>
+                        </div>
+                        <div className={"flex gap-x-2"}>
+                          <input
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setPaymentMethod(e.target.value);
+                              }
+                            }}
+                            className={"radio"}
+                            name={"payment_method"}
+                            type={"radio"}
+                            value={"paypal"}
+                          />
+                          <div>PayPal</div>
+                        </div>
+                      </div>
+                    )}
+                    <button type={"submit"} className="btn btn-primary w-full">
+                      {cart.total !== 0
+                        ? "Continue to Payment"
+                        : "Confirm Order"}
+                    </button>
+                  </div>
                 ) : (
                   <div>
                     <Message
@@ -293,7 +342,7 @@ export default function CustomerFieldsForCheckout({
       )}
 
       {/* Payment */}
-      {showPaymentSection && (
+      {showPaymentSection && paymentMethod === "stripe" && (
         <form id={"payment-form"}>
           <div className="mt-10 border-t border-gray-200 pt-10">
             <h2 className="text-lg font-medium text-gray-900">Payment</h2>
@@ -317,7 +366,7 @@ export default function CustomerFieldsForCheckout({
           </div>
         </form>
       )}
-
+      {showPaymentSection && paymentMethod === "paypal" && <PaypalForm />}
       {posStatus && (
         <dialog className="modal modal-open">
           <div className="modal-box h-96 w-full flex flex-col gap-y-4 justify-between">
