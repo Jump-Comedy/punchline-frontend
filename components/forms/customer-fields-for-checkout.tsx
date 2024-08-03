@@ -307,7 +307,6 @@ export default function CustomerFieldsForCheckout({
                     onSuccessCallback={onSuccessCallback}
                     customerValues={customerInfoInitialValues}
                     total={formatRegionAmount(cart.region, cart.total)}
-                    clientSecret={clientSecret}
                   />
                 </Elements>
               )}

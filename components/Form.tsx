@@ -19,13 +19,11 @@ import _ from "lodash";
 import toast from "react-hot-toast";
 
 type FormProps = {
-  clientSecret: string;
   total: string | undefined;
   customerValues: CartCustomerValues;
   onSuccessCallback?: (cartId: string) => void;
 };
 export default function Form({
-  clientSecret,
   total,
   customerValues,
   onSuccessCallback,
