@@ -122,7 +122,7 @@ export default function Page() {
           .map((i) => (i.variant.product as Product).account.name)
           .join(","),
         { strict: true },
-      ).toLowerCase(),
+      )?.toLowerCase(),
     );
     const productTitles = encodeURIComponent(
       cart.items.map((i) => (i.variant.product as Product).handle).join(","),
