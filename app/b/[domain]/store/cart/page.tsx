@@ -44,7 +44,6 @@ export default function Page() {
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const cartId = searchParams.get("cartId");
   const cart = useSelector(selectCartState) as Cart;
-  const [showPromoCodeForm, setShowPromoCodeForm] = useState(false);
   const [showGiftCardForm, setShowGiftCardForm] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [giftCardCode, setGiftCardCode] = useState("");
