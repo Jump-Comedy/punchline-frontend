@@ -74,7 +74,7 @@ export default function CustomerFieldsForCheckout({
   const [intervalId, setIntervalId] = useState<any>();
   const posthog = usePostHog();
   const [paymentMethod, setPaymentMethod] = useState<string>("stripe");
-  const paypalEnabled = true; //useFeatureFlagEnabled("paypal_enabled");
+  const paypalEnabled = useFeatureFlagEnabled("paypal_enabled");
 
   const [storeUrl, setStoreUrl] = useState("");
   useEffect(() => {
