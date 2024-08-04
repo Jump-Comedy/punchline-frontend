@@ -13,10 +13,10 @@ import { StripeElements } from "@stripe/stripe-js";
 import { addError, clearMessages } from "@store/messages-slice";
 import { BeatLoader } from "react-spinners";
 import { Cart } from "@medusajs/medusa";
-import { useLazyCheckInventoryQuery } from "@store/apiSlice";
 import _ from "lodash";
 import toast from "react-hot-toast";
 import { PaymentFormProps } from "@models/models";
+import useCheckInventory from "@hooks/inventory-check";
 
 export default function StripeForm({
   total,
@@ -29,7 +29,7 @@ export default function StripeForm({
   const cart = useSelector(selectCartState) as Cart;
   const router = useRouter();
   const [submittingPayment, setSubmittingPayment] = useState(false);
-  const [checkInventory] = useLazyCheckInventoryQuery();
+  const { checkInventory } = useCheckInventory();
 
   const handlePayment = useCallback(
     async (e: any) => {
@@ -37,27 +37,7 @@ export default function StripeForm({
       e.preventDefault();
       try {
         setSubmittingPayment(true);
-        // check if inventory for any item is low
-        const remainingInventory = cart.items.map(
-          (i) => i.variant.inventory_quantity,
-        );
-        const doInventoryCheck = remainingInventory.some((n) => n < 10);
-        if (doInventoryCheck) {
-          try {
-            const result = await checkInventory(cart.id).unwrap();
-            if (!result) {
-              toast.error(
-                "Not enough inventory for some of the items in your cart.",
-              );
-              setSubmittingPayment(false);
-              return;
-            }
-          } catch (e: any) {
-            setSubmittingPayment(false);
-            toast.error(e.message);
-            return;
-          }
-        }
+        await checkInventory(cart);
         const result = await stripe?.confirmPayment({
           elements: elements as StripeElements,
           confirmParams: {
@@ -84,8 +64,8 @@ export default function StripeForm({
         } else {
           router.push(`/store/order/complete/${cartId}`);
         }
-      } catch (e) {
-        toast.error("There was a problem with your payment " + e, {
+      } catch (e: any) {
+        toast.error(e.message, {
           position: "bottom-center",
         });
       }

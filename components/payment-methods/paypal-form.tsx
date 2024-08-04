@@ -4,20 +4,31 @@ import { useMedusa } from "@hooks/medusa";
 import { useCart } from "@hooks/cart";
 import { useCartId } from "@hooks/cart-id";
 import { PaymentFormProps } from "@models/models";
+import useCheckInventory from "@hooks/inventory-check";
+import { Cart } from "@medusajs/medusa";
+import toast from "react-hot-toast";
+import { completeCart } from "@store/cart-slice";
+import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@store/store";
 
-export default function PaypalForm({
-  total,
-  customerValues,
-  onSuccessCallback,
-}: PaymentFormProps) {
+export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const { medusa } = useMedusa();
   const [errorMessage, setErrorMessage] = useState<string>();
   const [processing, setProcessing] = useState(false);
   const cartId = useCartId();
   const cart = useCart();
+  const { checkInventory } = useCheckInventory();
+  const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const handlePayment = async (data: any, actions: any) => {
-    if (!cartId) throw new Error("No cart found");
+    if (!cartId || !cart) throw new Error("No cart found");
+    try {
+      await checkInventory(cart as Cart);
+    } catch (e: any) {
+      toast.error(e.message);
+      return;
+    }
     actions.order.authorize().then(async (authorization: any) => {
       if (authorization.status !== "COMPLETED") {
         setErrorMessage(`An error occurred, status: ${authorization.status}`);
@@ -42,15 +53,14 @@ export default function PaypalForm({
         },
       });
 
-      const { data } = await medusa.carts.complete(cartId);
-
-      if (!data || (data as any).object !== "order") {
+      await dispatch(completeCart(cartId));
+      if (onSuccessCallback) {
+        onSuccessCallback(cartId);
         setProcessing(false);
-        return;
+      } else {
+        router.push(`/store/order/complete/${cartId}`);
+        setProcessing(false);
       }
-
-      // order successful
-      alert("success");
     });
   };
 
