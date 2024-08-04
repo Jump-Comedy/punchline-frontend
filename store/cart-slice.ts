@@ -207,17 +207,24 @@ export const removeGiftCardCode = createAsyncThunk(
 
 export const completeCart = createAsyncThunk(
   "medusa/carts/complete",
-  async (cartId: string, thunkAPI): Promise<Cart | undefined> => {
+  async (cartId: string, thunkAPI): Promise<void> => {
     try {
       const { type, data } = await medusa.carts.complete(cartId);
       if (type !== "order") {
         thunkAPI.dispatch(setCartCompleteError(data));
+        thunkAPI.dispatch(newCart());
       }
     } catch (e) {
       thunkAPI.dispatch(setCartCompleteError(e));
+      thunkAPI.dispatch(newCart());
     }
-    localStorage.removeItem("cartId");
+  },
+);
 
+export const newCart = createAsyncThunk(
+  "medusa/carts/new-cart",
+  async (thunkAPI): Promise<Cart | undefined> => {
+    localStorage.removeItem("cartId");
     return await createOrFetchCart(thunkAPI);
   },
 );
@@ -392,10 +399,18 @@ const cartSlice = createSlice({
       })
       .addCase(completeCart.fulfilled, (state, action) => {
         state.status = "succeeded";
-        // Add any fetched posts to the array
-        state.cart = action.payload;
       })
       .addCase(completeCart.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message;
+      })
+      .addCase(newCart.pending, (state, action) => {
+        state.status = "loading";
+      })
+      .addCase(newCart.fulfilled, (state, action) => {
+        state.status = "succeeded";
+      })
+      .addCase(newCart.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
       })
