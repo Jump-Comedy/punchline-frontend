@@ -25,8 +25,10 @@ import getCustomerName from "@utils/get-customer-name";
 import _ from "lodash";
 import { useCheckInOrderMutation } from "@store/adsSlice";
 import toast from "react-hot-toast";
+import { useDocumentTitle } from "usehooks-ts";
 
 const searchFilter = (t: Ticket, searchTerm: string) => {
+  useDocumentTitle("Scan Tickets");
   if (!searchTerm) return true;
   return (
     t.order.display_id.toString().toLowerCase().includes(searchTerm) ||

@@ -21,6 +21,7 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import Toggle from "@components/linktree/toggle";
 import CheckoutFieldsTabs from "@components/checkout-fields-tabs";
+import { useDocumentTitle } from "usehooks-ts";
 
 const CommonFields = ({
   checkoutField,
@@ -50,6 +51,7 @@ const CommonFields = ({
   );
 };
 export default function Page() {
+  useDocumentTitle("Checkout Fields");
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
   const [checkoutField, setCheckoutField] = useState<AdditionalCheckoutField>();

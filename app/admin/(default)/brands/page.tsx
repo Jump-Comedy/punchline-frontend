@@ -16,11 +16,14 @@ import SmallThumbnail from "@components/small-thumbnail";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { Brand } from "@models/models";
 import { FaLink } from "react-icons/fa";
+import { useDocumentTitle } from "usehooks-ts";
 
 function getUrl(b: Brand) {
   return b.domain ? b.domain : `https://jumpcomedy.com/b/${b.slug}`;
 }
 export default function Page() {
+  useDocumentTitle("Brands");
+
   const { brands, refetch: refetchBrands } = useBrands();
   const account = useSelector(selectAccount);
   const [createBrand] = useCreateBrandMutation();

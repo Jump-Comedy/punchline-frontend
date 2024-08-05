@@ -1,16 +1,19 @@
 "use client";
-import useSeatingCharts from "../../../../hooks/seating-charts";
-import TableWrapper from "../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../components/tables/table-column";
-import { formatDate } from "../../../../utils/date";
-import EmptyListState from "../../../../components/empty-list-state";
+import useSeatingCharts from "@hooks/seating-charts";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import { formatDate } from "@utils/date";
+import EmptyListState from "@components/empty-list-state";
 import { useState } from "react";
-import CreateSeatingChart from "../../../../components/create-seating-chart";
-import TableLink from "../../../../components/tables/table-link";
-import { PageNameNew } from "../../../../components/page-name-new";
-import { SeatingChartTabs } from "../../../../components/seating-chart-tabs";
+import CreateSeatingChart from "@components/create-seating-chart";
+import TableLink from "@components/tables/table-link";
+import { PageNameNew } from "@components/page-name-new";
+import { SeatingChartTabs } from "@components/seating-chart-tabs";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Seating Charts");
+
   const seatingCharts = useSeatingCharts();
   const [openAddModal, setOpenAddModal] = useState(false);
   if (!seatingCharts) return <div>Loading...</div>;

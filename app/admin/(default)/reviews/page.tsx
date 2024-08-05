@@ -1,8 +1,10 @@
 "use client";
-import { PageName } from "../../../../components/page-name";
-import ReviewBreakdown from "../../../../components/review-breakdown";
+import { PageName } from "@components/page-name";
+import ReviewBreakdown from "@components/review-breakdown";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Reviews");
   return (
     <>
       <PageName title={"Reviews"} />
