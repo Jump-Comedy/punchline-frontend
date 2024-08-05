@@ -28,7 +28,6 @@ import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
 
 const searchFilter = (t: Ticket, searchTerm: string) => {
-  useDocumentTitle("Scan Tickets");
   if (!searchTerm) return true;
   return (
     t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
@@ -50,6 +49,7 @@ const searchFilter = (t: Ticket, searchTerm: string) => {
 };
 
 export default function Page({ params }: any) {
+  useDocumentTitle("Scan Tickets");
   let qrScanner: QrScanner;
   const [getTickets] = useLazyGetTicketsQuery();
   const [getProductVariant] = useLazyGetProductVariantQuery();
