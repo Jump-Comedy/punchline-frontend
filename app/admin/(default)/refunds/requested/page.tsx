@@ -9,8 +9,11 @@ import { formatAmount } from "@utils/price";
 import { RefundTabs } from "@components/refund-tabs";
 import TableLink from "@components/tables/table-link";
 import Link from "next/link";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Requested Refunds");
+
   const { data: returns } = useGetReturnsQuery("requested");
 
   if (!returns || !returns.items) return <div>Loading...</div>;

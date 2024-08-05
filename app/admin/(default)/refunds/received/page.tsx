@@ -1,15 +1,18 @@
 "use client";
-import { PageName } from "../../../../../components/page-name";
-import { useGetReturnsQuery } from "../../../../../store/apiSlice";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../components/tables/table-column";
-import CustomerBasicInfo from "../../../../../components/customer-basic-info";
-import { toShowtime } from "../../../../../utils/date";
-import { formatAmount } from "../../../../../utils/price";
-import { RefundTabs } from "../../../../../components/refund-tabs";
-import TableLink from "../../../../../components/tables/table-link";
+import { PageName } from "@components/page-name";
+import { useGetReturnsQuery } from "@store/apiSlice";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import CustomerBasicInfo from "@components/customer-basic-info";
+import { toShowtime } from "@utils/date";
+import { formatAmount } from "@utils/price";
+import { RefundTabs } from "@components/refund-tabs";
+import TableLink from "@components/tables/table-link";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Completed Refunds");
+
   const { data: returns } = useGetReturnsQuery("received");
 
   if (!returns || !returns.items) return <div>Loading...</div>;
