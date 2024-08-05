@@ -27,10 +27,10 @@ import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import { formatDate } from "@utils/date";
 import { SelectInput } from "@components/forms/select-input";
-import { FaCopy } from "react-icons/fa6";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import CopyUrl from "@components/copy-url";
+import { useDocumentTitle } from "usehooks-ts";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -47,6 +47,7 @@ export type UpdateLinkValues = {
 };
 
 export default function Page({ params }: any) {
+  useDocumentTitle("Comp Tickets");
   const [showAddModal, setShowAddModal] = useState(false);
   const [showAddEmailInviteModal, setShowAddEmailInviteModal] = useState(false);
   const [showAddToGuestListModal, setShowAddToGuestListModal] = useState(false);

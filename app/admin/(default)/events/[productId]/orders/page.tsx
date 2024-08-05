@@ -4,23 +4,23 @@ import { useEffect, useState } from "react";
 import {
   useGetProductQuery,
   useLazyGetOrdersByProductIdQuery,
-} from "../../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { Order } from "@medusajs/medusa";
-import { formatDate } from "../../../../../../utils/date";
-import { getVariantShowtimeOnly } from "../../../../../../components/variant-info";
-import Link from "next/link";
-import CustomerBasicInfo from "../../../../../../components/customer-basic-info";
-import TableActionHeader from "../../../../../../components/tables/table-action-header";
-import TableWrapper from "../../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../../components/tables/table-column";
-import TableLink from "../../../../../../components/tables/table-link";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import { PageNameNew } from "../../../../../../components/page-name-new";
-import DownloadTickets from "../../../../../../components/download-tickets";
-import ResendTickets from "../../../../../../components/resend-tickets";
+import { formatDate } from "@utils/date";
+import { getVariantShowtimeOnly } from "@components/variant-info";
+import CustomerBasicInfo from "@components/customer-basic-info";
+import TableActionHeader from "@components/tables/table-action-header";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import TableLink from "@components/tables/table-link";
+import { EventTabs } from "@components/event-tabs";
+import { PageNameNew } from "@components/page-name-new";
+import DownloadTickets from "@components/download-tickets";
+import ResendTickets from "@components/resend-tickets";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { useDocumentTitle } from "usehooks-ts";
 
 const itemsInfo = (order: Order) => {
   const result = order.items.map((i) => (
@@ -32,6 +32,7 @@ const itemsInfo = (order: Order) => {
   return <>{result}</>;
 };
 export default function Page({ params }: any) {
+  useDocumentTitle("Orders");
   const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery();
   const [orders, setOrders] = useState<Order[]>([]);
   const { data: product } = useGetProductQuery(params.productId);

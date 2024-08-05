@@ -1,6 +1,6 @@
 "use client";
-import { useLazyGetOrdersForLoggedInAdminUserQuery } from "../../../../../store/apiSlice";
-import OrderList from "../../../../../components/order-list";
+import { useLazyGetOrdersForLoggedInAdminUserQuery } from "@store/apiSlice";
+import OrderList from "@components/order-list";
 import ReactPaginate from "react-paginate";
 import { useCallback, useEffect, useState } from "react";
 import { Order } from "@medusajs/medusa";
@@ -8,15 +8,15 @@ import {
   defaultPaginationInput,
   PaginationInput,
   usePagination,
-} from "../../../../../hooks/pagination";
-import Head from "next/head";
-import { OrderTabs } from "../../../../../components/order-tabs";
-import TableActionHeader from "../../../../../components/tables/table-action-header";
+} from "@hooks/pagination";
+import { OrderTabs } from "@components/order-tabs";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../store/account-slice";
-import { PageNameNew } from "../../../../../components/page-name-new";
+import { selectAccount } from "@store/account-slice";
+import { PageNameNew } from "@components/page-name-new";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Orders");
   const [getOrders] = useLazyGetOrdersForLoggedInAdminUserQuery();
   const [orders, setOrders] = useState<Order[]>();
   const account = useSelector(selectAccount);

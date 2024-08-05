@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
-import { PageNameNew } from "../../../../components/page-name-new";
-import { useGetFavoritesQuery } from "../../../../store/apiSlice";
+import { PageNameNew } from "@components/page-name-new";
+import { useGetFavoritesQuery } from "@store/apiSlice";
 import React from "react";
-import MiniAdminProductView from "../../../../components/mini-admin-product-view";
+import MiniAdminProductView from "@components/mini-admin-product-view";
 import RecentReviews from "@components/recent-reviews";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Dashboard");
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
   if (!favorites) return <div>Loading...</div>;
   return (

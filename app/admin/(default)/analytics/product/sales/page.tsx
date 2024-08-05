@@ -1,21 +1,21 @@
 "use client";
-import { useLazyGetProductSalesSummaryQuery } from "../../../../../../store/apiSlice";
-import {
-  PaginationInput,
-  usePagination,
-} from "../../../../../../hooks/pagination";
+import { useLazyGetProductSalesSummaryQuery } from "@store/apiSlice";
+import { PaginationInput, usePagination } from "@hooks/pagination";
 import { useState } from "react";
 import ReactPaginate from "react-paginate";
 import Head from "next/head";
-import { OrderTabs } from "../../../../../../components/order-tabs";
-import TableActionHeader from "../../../../../../components/tables/table-action-header";
-import SalesSummary from "../../../../../../components/sales-summary";
+import { OrderTabs } from "@components/order-tabs";
+import TableActionHeader from "@components/tables/table-action-header";
+import SalesSummary from "@components/sales-summary";
 import { useSelector } from "react-redux";
-import { selectAccount } from "../../../../../../store/account-slice";
-import { useAppDispatch } from "../../../../../../store/store";
-import { setIsLoading } from "../../../../../../store/site-slice";
+import { selectAccount } from "@store/account-slice";
+import { useAppDispatch } from "@store/store";
+import { setIsLoading } from "@store/site-slice";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Sales Summary");
+
   const account = useSelector(selectAccount);
   const [getSalesSummary, getSalesSummaryStatus] =
     useLazyGetProductSalesSummaryQuery();

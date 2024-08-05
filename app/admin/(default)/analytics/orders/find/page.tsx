@@ -8,12 +8,15 @@ import { useState } from "react";
 import { useLazyFindOrdersQuery } from "@store/apiSlice";
 import { Order } from "@medusajs/medusa";
 import OrderList from "@components/order-list";
+import { useDocumentTitle } from "usehooks-ts";
 
 export type FindOrderValues = {
   orderDisplayId: string;
   customerEmail: string;
 };
 export default function Page() {
+  useDocumentTitle("Find Order");
+
   const [findOrders] = useLazyFindOrdersQuery();
   const [orders, setOrders] = useState<Order[]>();
 
