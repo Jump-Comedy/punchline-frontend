@@ -36,23 +36,6 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
         return;
       }
 
-      const response = await medusa.carts.setPaymentSession(cartId, {
-        provider_id: "paypal",
-      });
-
-      if (!response.cart) {
-        setProcessing(false);
-        return;
-      }
-
-      await medusa.carts.updatePaymentSession(cartId, "paypal", {
-        data: {
-          data: {
-            ...authorization,
-          },
-        },
-      });
-
       await dispatch(completeCart(cartId));
       if (onSuccessCallback) {
         onSuccessCallback(cartId);
