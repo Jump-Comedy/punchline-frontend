@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import { completeCart } from "@store/cart-slice";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@store/store";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const { medusa } = useMedusa();
@@ -21,15 +22,9 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const handlePayment = async (data: any, actions: any) => {
-    if (!cartId || !cart) throw new Error("No cart found");
-    try {
-      await checkInventory(cart as Cart);
-    } catch (e: any) {
-      toast.error(e.message);
-      return;
-    }
-    actions.order.authorize().then(async (authorization: any) => {
+  const authorizationHandler = useErrorHandler(
+    async (authorization: any) => {
+      if (!cartId) return;
       if (authorization.status !== "COMPLETED") {
         setErrorMessage(`An error occurred, status: ${authorization.status}`);
         setProcessing(false);
@@ -52,7 +47,19 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
         router.push(`/store/order/complete/${cartId}`);
         setProcessing(false);
       }
-    });
+    },
+    { showLoader: true },
+  );
+
+  const handlePayment = async (data: any, actions: any) => {
+    if (!cartId || !cart) throw new Error("No cart found");
+    try {
+      await checkInventory(cart as Cart);
+    } catch (e: any) {
+      toast.error(e.message);
+      return;
+    }
+    actions.order.authorize().then(authorizationHandler);
   };
 
   if (!cart || !cart.region) return <div>Loading...</div>;
@@ -64,7 +71,6 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
             clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID as string,
             currency: cart.region.currency_code.toUpperCase(),
             intent: "authorize",
-            debug: true,
           }}
         >
           {errorMessage && (
