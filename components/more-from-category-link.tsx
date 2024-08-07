@@ -11,7 +11,7 @@ function getPageInfo(
     : "See more from this creator";
   return {
     label,
-    path: isRootDomain() ? `/b/${product.brand.slug}` : "/index",
+    path: isRootDomain() ? `/b/${product.brand?.slug}` : "/index",
   };
 }
 
