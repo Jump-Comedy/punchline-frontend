@@ -144,14 +144,6 @@ export default function AudienceBuilder({
       />
       <div className={"mt-6 gap-2"}>
         {audienceSize !== 0 && <div>Audience size is {audienceSize}</div>}
-        {selected.map((s) => (
-          <div
-            key={s.id}
-            className={"rounded bg-primary text-white p-2 text-sm m-1"}
-          >
-            {s.description} - {showIndexDescription(s.indexUid)}
-          </div>
-        ))}
         <div className={"flex justify-center border p-4 m-4 gap-x-2"}>
           <button className={"btn"} type={"button"} onClick={() => onCancel()}>
             Cancel
