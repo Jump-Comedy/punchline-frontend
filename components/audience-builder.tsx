@@ -1,6 +1,5 @@
 import { MeiliSearch } from "meilisearch";
 import React, { useEffect, useState } from "react";
-import _ from "lodash";
 import { AudienceSegmentType } from "@models/models";
 import { useGetAudienceSizeMutation } from "@store/apiSlice";
 import { useSelector } from "react-redux";
@@ -117,6 +116,9 @@ export default function AudienceBuilder({
         getOptionLabel={(item) => item.description}
         isMulti={true}
         placeholder={"Search for events, comics, venues"}
+        onChange={(values: any) => {
+          setSelected(values);
+        }}
         loadOptions={(v, cb) => {
           if (v && v.length >= 3) {
             client
@@ -127,8 +129,14 @@ export default function AudienceBuilder({
                 })),
               })
               .then((result) => {
-                const items = result.results.flatMap((item) => item.hits);
-                cb(_.uniqBy(items, (n) => n.id));
+                const items = result.results.flatMap(({ hits, indexUid }) =>
+                  hits.map((hit) => ({
+                    ...hit,
+                    type: getAudienceSegmentType(indexUid),
+                    indexUid,
+                  })),
+                );
+                cb(items);
               });
           }
         }}
