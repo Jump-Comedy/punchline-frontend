@@ -1701,14 +1701,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getAudienceSize: builder.mutation<number, AudienceSegment[]>({
-      query: (payload) => ({
-        url: `/admin/audiences/size`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: number }) => response.data,
-    }),
     sendTicketsFromLastOrderByEmail: builder.mutation<{ data: string }, string>(
       {
         query: (email) => ({
@@ -1840,7 +1832,6 @@ export const {
   useCreateDraftOrderInviteWithEmailMutation,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
-  useGetAudienceSizeMutation,
   useGroupTicketsByOrderMutation,
   useLazyGetProfitSharingVariantPaymentAmountsQuery,
   useLazySearchSubscribersQuery,

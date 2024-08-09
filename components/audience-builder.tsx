@@ -1,7 +1,7 @@
 import { MeiliSearch } from "meilisearch";
 import React, { useEffect, useState } from "react";
 import { AudienceSegmentType } from "@models/models";
-import { useGetAudienceSizeMutation } from "@store/apiSlice";
+import { useGetAudienceSizeMutation } from "@store/adsSlice";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useAdminUser } from "@hooks/admin-user";
@@ -71,10 +71,7 @@ export default function AudienceBuilder({
         audience_name: name,
         audience_segments: selected,
         ad_platform_account_id: adPlatformAccountId,
-        provider: "medusa",
-        provider_action: "get-emails-by-audience-segment",
         account_id: account.id,
-        provider_api_token: user.apiToken,
       };
       const result = await createCustomAudience(payload).unwrap();
       onCreate(result.data.meta_audience_id);

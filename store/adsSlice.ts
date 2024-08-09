@@ -8,6 +8,7 @@ import {
   AdPlatformCampaign,
   AnalyticsElement,
   AnalyticsElementType,
+  AudienceSegment,
   Brand,
   Campaign,
   City,
@@ -902,11 +903,20 @@ export const adsSlice = createApi({
       query: (params) => ({ url: `/store/gift-cards`, params }),
       transformResponse: (response: { data: Product[] }) => response.data,
     }),
+    getAudienceSize: builder.mutation<number, AudienceSegment[]>({
+      query: (payload) => ({
+        url: `/api/audiences/size`,
+        method: "POST",
+        body: { audience_segments: payload },
+      }),
+      transformResponse: (response: { data: number }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetAudienceSizeMutation,
   useUpdateBrandThemeSettingMutation,
   useGetGiftCardsQuery,
   useGetPassesQuery,
