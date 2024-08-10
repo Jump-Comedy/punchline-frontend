@@ -110,7 +110,9 @@ export default function AudienceBuilder({
       </div>
 
       <AsyncSelect
-        getOptionLabel={(item) => item.description}
+        getOptionLabel={(item) =>
+          `${item.description} (${showIndexDescription(item.indexUid)}) ${showAdditionalContext(item, item.indexUid)}`
+        }
         isMulti={true}
         placeholder={"Search for events, comics, venues"}
         onChange={(values: any) => {
