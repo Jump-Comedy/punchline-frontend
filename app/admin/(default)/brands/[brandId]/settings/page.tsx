@@ -118,15 +118,15 @@ export default function Page({ params }: any) {
           display={
             <>
               {brand.thumbnail ? (
-                <div className="avatar">
-                  <div className="w-16 rounded">
-                    <Image
-                      height={200}
-                      width={200}
-                      src={brand.thumbnail as string}
-                      alt={""}
-                    />
-                  </div>
+                <div className="w-32 h-auto">
+                  <Image
+                    alt={"Logo"}
+                    src={brand.thumbnail}
+                    width={0}
+                    height={0}
+                    sizes="150vw"
+                    style={{ width: "100%", height: "auto" }} // optional
+                  />
                 </div>
               ) : (
                 "Add Logo"

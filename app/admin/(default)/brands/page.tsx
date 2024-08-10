@@ -17,6 +17,7 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import { Brand } from "@models/models";
 import { FaLink } from "react-icons/fa";
 import { useDocumentTitle } from "usehooks-ts";
+import Image from "next/image";
 
 function getUrl(b: Brand) {
   return b.domain ? b.domain : `https://jumpcomedy.com/b/${b.slug}`;
@@ -68,7 +69,16 @@ export default function Page() {
             {brands.map((b) => (
               <tr key={b.id}>
                 <TableColumn>
-                  <SmallThumbnail title={b.name} url={b.thumbnail as string} />
+                  <div className="w-16 md:w-24 h-auto">
+                    <Image
+                      alt={"Logo"}
+                      src={b.thumbnail}
+                      width={0}
+                      height={0}
+                      sizes="100vw"
+                      style={{ width: "100%", height: "auto" }} // optional
+                    />
+                  </div>
                 </TableColumn>
                 <TableColumn>
                   <div className={"flex flex-col"}>
