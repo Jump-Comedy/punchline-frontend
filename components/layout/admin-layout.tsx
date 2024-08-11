@@ -567,7 +567,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
             </div>
 
             <main className="flex-1">
-              <div className="py-6">
+              <div className="py-2">
                 <PageName title={pageName} />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
                   <div className="py-4">

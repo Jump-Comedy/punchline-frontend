@@ -4,7 +4,7 @@ export default function BreadcrumbsWrapper({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mb-3 text-sm md:text-lg breadcrumbs bg-gray-600 text-white rounded p-2">
+    <div className="mb-2 text-sm breadcrumbs border-b text-gray-700 rounded p-1">
       <ul>{children}</ul>
     </div>
   );

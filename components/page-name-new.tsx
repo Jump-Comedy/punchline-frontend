@@ -10,8 +10,8 @@ export function PageNameNew({
   return (
     <>
       {title && (
-        <div className={"flex justify-between items-center mb-4 border-b pb-2"}>
-          <h2 className="pb-2 text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
+        <div className={"flex justify-between items-center mb-2 border-b"}>
+          <h2 className="pb-2 text-xl font-semibold leading-7 text-gray-900 sm:truncate sm:text-2xl sm:tracking-tight">
             {title}
           </h2>
           {children}
