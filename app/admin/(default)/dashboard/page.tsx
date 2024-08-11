@@ -43,10 +43,13 @@ export default function Page() {
       <div>
         <div className={"flex flex-col gap-2 "}>
           {brands.map((b) => (
-            <div key={b.id} className={"flex flex-col bg-gray-50 rounded"}>
+            <div
+              key={b.id}
+              className={"flex flex-col bg-gray-50 w-fit p-2 rounded"}
+            >
               <div className={"flex flex-col"}>
                 <div>
-                  <div className={"text-sm font-semibold"}>Your Brand URL</div>
+                  <div className={"font-bold"}>Your Brand URL</div>
                   <div className={"flex items-center gap-x-2"}>
                     <div className={"text-sm"}>{getBrandUrl(b)}</div>
                     <div>
