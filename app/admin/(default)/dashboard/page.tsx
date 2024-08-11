@@ -6,11 +6,17 @@ import React from "react";
 import MiniAdminProductView from "@components/mini-admin-product-view";
 import RecentReviews from "@components/recent-reviews";
 import { useDocumentTitle } from "usehooks-ts";
-
+import useBrands from "@hooks/brands";
+import { Brand } from "@models/models";
+import { FaLink } from "react-icons/fa";
+function getBrandUrl(b: Brand) {
+  return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
+}
 export default function Page() {
   useDocumentTitle("Dashboard");
+  const { brands } = useBrands();
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
-  if (!favorites) return <div>Loading...</div>;
+  if (!favorites || !brands) return <div>Loading...</div>;
   return (
     <div className={"flex flex-col gap-y-4"}>
       <PageNameNew title={"Welcome to Jump!"} />
@@ -32,6 +38,35 @@ export default function Page() {
           <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
             Manage Email Campaigns
           </Link>
+        </div>
+      </div>
+      <div>
+        <div className={"flex flex-col gap-2 "}>
+          {brands.map((b) => (
+            <div key={b.id} className={"flex flex-col bg-gray-50 rounded"}>
+              <div className={"flex flex-col"}>
+                <div>
+                  <div className={"text-sm font-semibold"}>Your Brand URL</div>
+                  <div className={"flex items-center gap-x-2"}>
+                    <div className={"text-sm"}>{getBrandUrl(b)}</div>
+                    <div>
+                      <a href={getBrandUrl(b)} target={"_blank"}>
+                        <FaLink className={"text-xs"} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className={""}>
+                <Link
+                  className={"text-xs text-gray-500 link"}
+                  href={`/admin/brands/${b.id}/settings`}
+                >
+                  Manage Settings (e.g., domains, colors, emails)
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <div className={"max-w-lg"}>
