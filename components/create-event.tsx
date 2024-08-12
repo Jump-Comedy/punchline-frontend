@@ -15,12 +15,18 @@ import { useSelector } from "react-redux";
 import dayjs from "dayjs";
 import { SHOWTIME_FORMAT_STORED } from "@utils/date";
 import CurrencyField from "@components/forms/currency-field";
+import { useRouter } from "next/navigation";
 
 type CreateEventProps = {
-  onSuccess: (product: Product) => void;
-  onCancel: () => void;
+  onSuccess?: (product: Product) => void;
+  classNames?: string;
 };
-export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
+export default function CreateEvent({
+  classNames,
+  onSuccess,
+}: CreateEventProps) {
+  const [showCreateEventModal, setShowCreateEventModal] = useState(false);
+  const router = useRouter();
   const [createProduct] = useCreateProductMutation();
   const [date, setDate] = useState<Date>();
   const account = useSelector(selectAccount);
@@ -30,7 +36,11 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
         ...values,
         amount: Number(values.amount * 100),
       }).unwrap();
-      onSuccess(product);
+      if (onSuccess) {
+        onSuccess(product);
+      } else {
+        router.push(`/admin/events/${product.id}/edit`);
+      }
     },
     {
       successMessage: "Event created",
@@ -38,82 +48,97 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
   );
   if (!account) return <div></div>;
   return (
-    <dialog className="modal modal-open">
-      <div className="modal-box h-full overflow-visible">
-        <Formik
-          initialValues={{
-            title: "",
-            showtime: "",
-            place_id: "",
-            is_virtual: false,
-            account_id: account.id,
-            currency_code: "cad",
-            amount: 10,
-          }}
-          onSubmit={handle}
-        >
-          {(props) => (
-            <Form className={"flex flex-col mb-2"}>
-              <h3 className="font-bold text-lg">Create Event</h3>
-              <p className="py-2">
-                Enter some basic info to create the event. All of this can be
-                changed later.
-              </p>
-              <TextInput name={"title"} label={"Event Title"} />
-              <div>
-                <div className={"label-text"}>Show Time</div>
-                <DatePicker
-                  selected={date}
-                  showTimeSelect
-                  autoComplete="off"
-                  dateFormat={"MMM d, yyyy h:mm a"}
-                  name={`showtime`}
-                  className={"input input-bordered"}
-                  onChange={(date: any) => {
-                    setDate(date);
-                    props.setFieldValue(
-                      "showtime",
-                      dayjs(date).format(SHOWTIME_FORMAT_STORED),
-                    );
-                  }}
-                />
-              </div>
-              <div>
-                <div className={"flex gap-2"}>
+    <>
+      {showCreateEventModal && (
+        <dialog className="modal modal-open">
+          <div className="modal-box h-full overflow-visible">
+            <Formik
+              initialValues={{
+                title: "",
+                showtime: "",
+                place_id: "",
+                is_virtual: false,
+                account_id: account.id,
+                currency_code: "cad",
+                amount: 10,
+              }}
+              onSubmit={handle}
+            >
+              {(props) => (
+                <Form className={"flex flex-col mb-2 gap-1"}>
+                  <h3 className="font-bold text-lg">Create Event</h3>
+                  <p className="py-2">
+                    Enter some basic info to create the event. All of this can
+                    be changed later.
+                  </p>
+                  <TextInput name={"title"} label={"Event Title"} />
                   <div>
-                    <CurrencyField name={"currency_code"} />
+                    <div className={"label-text"}>Show Time</div>
+                    <DatePicker
+                      selected={date}
+                      showTimeSelect
+                      autoComplete="off"
+                      dateFormat={"MMM d, yyyy h:mm a"}
+                      name={`showtime`}
+                      className={"input input-bordered"}
+                      onChange={(date: any) => {
+                        setDate(date);
+                        props.setFieldValue(
+                          "showtime",
+                          dayjs(date).format(SHOWTIME_FORMAT_STORED),
+                        );
+                      }}
+                    />
                   </div>
-                  <div className={"w-44"}>
-                    <TextInput name={"amount"} label={"Price"} />
+                  <div>
+                    <div className={"flex gap-2"}>
+                      <div>
+                        <CurrencyField name={"currency_code"} />
+                      </div>
+                      <div className={"w-44"}>
+                        <TextInput name={"amount"} label={"Price"} />
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div>
-                <SelectVenue
-                  is_virtual={false}
-                  onVirtualChange={(virtual) => {
-                    props.setFieldValue("is_virtual", virtual);
-                  }}
-                  onPlaceIdChange={(place_id) =>
-                    props.setFieldValue("place_id", place_id)
-                  }
-                />
-              </div>
-              <div>
-                <div className="flex gap-x-2 justify-end">
-                  {/* if there is a button in form, it will close the modal */}
-                  <button type={"button"} className="btn" onClick={onCancel}>
-                    Cancel
-                  </button>
-                  <button type={"submit"} className="btn btn-primary">
-                    Create
-                  </button>
-                </div>
-              </div>
-            </Form>
-          )}
-        </Formik>
-      </div>
-    </dialog>
+                  <div>
+                    <SelectVenue
+                      is_virtual={false}
+                      onVirtualChange={(virtual) => {
+                        props.setFieldValue("is_virtual", virtual);
+                      }}
+                      onPlaceIdChange={(place_id) =>
+                        props.setFieldValue("place_id", place_id)
+                      }
+                    />
+                  </div>
+                  <div>
+                    <div className="flex gap-x-2 justify-end">
+                      {/* if there is a button in form, it will close the modal */}
+                      <button
+                        type={"button"}
+                        className="btn"
+                        onClick={() => setShowCreateEventModal(false)}
+                      >
+                        Cancel
+                      </button>
+                      <button type={"submit"} className="btn btn-primary">
+                        Create
+                      </button>
+                    </div>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </dialog>
+      )}
+
+      <button
+        onClick={() => setShowCreateEventModal(true)}
+        className={`${classNames ? classNames : "btn btn-primary btn-sm sm:btn-md"}`}
+      >
+        Create Event
+      </button>
+    </>
   );
 }

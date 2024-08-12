@@ -9,6 +9,7 @@ import { useDocumentTitle } from "usehooks-ts";
 import useBrands from "@hooks/brands";
 import { Brand } from "@models/models";
 import { FaLink } from "react-icons/fa";
+import CreateEvent from "@components/create-event";
 function getBrandUrl(b: Brand) {
   return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
 }
@@ -26,9 +27,7 @@ export default function Page() {
           <Link className={"btn btn-sm"} href={"/admin/events/upcoming"}>
             Manage Events
           </Link>
-          <Link className={"btn btn-sm"} href={"/admin/events/create"}>
-            Create Event
-          </Link>
+          <CreateEvent classNames={"btn btn-sm"} />
           <Link className={"btn btn-sm"} href={"/admin/referrals/links"}>
             Manage Referral Links
           </Link>

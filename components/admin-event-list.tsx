@@ -76,7 +76,6 @@ export default function AdminEventList({
   const [showCampaignsModal, setShowCampaignsModal] = useState(false);
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
-  const [showCreateEventModal, setShowCreateEventModal] = useState(false);
 
   useEffect(() => {
     scrollToTop();
@@ -289,12 +288,7 @@ export default function AdminEventList({
           </div>
           {!showSearchBox && (
             <div className={"flex gap-x-2"}>
-              <button
-                onClick={() => setShowCreateEventModal(true)}
-                className={"btn btn-primary btn-sm sm:btn-md"}
-              >
-                Create Event
-              </button>
+              <CreateEvent />
             </div>
           )}
         </div>
@@ -465,16 +459,6 @@ export default function AdminEventList({
           </TableWrapper>
         </div>
       </dialog>
-
-      {showCreateEventModal && (
-        <CreateEvent
-          onSuccess={(product) => {
-            setShowCreateEventModal(false);
-            router.push(`/admin/events/${product.id}/edit`);
-          }}
-          onCancel={() => setShowCreateEventModal(false)}
-        />
-      )}
     </>
   );
 }
