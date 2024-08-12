@@ -25,21 +25,21 @@ export default function Page() {
       <div className={"flex flex-col gap-y-2"}>
         <div className={"flex gap-2 flex-col md:flex-row flex-wrap"}>
           <CardText title={"Quick Links"}>
-            <ul className={"text-xs space-y-1"}>
+            <ul className={"text-sm space-y-1"}>
               <li>
                 <Link
-                  className={"link hover:no-underline"}
+                  className={"link no-underline hover:underline"}
                   href={"/admin/events/upcoming"}
                 >
                   Manage Events
                 </Link>
               </li>
               <li>
-                <CreateEvent classNames={"link hover:no-underline"} />
+                <CreateEvent classNames={"link no-underline hover:underline"} />
               </li>
               <li>
                 <Link
-                  className={"link hover:no-underline"}
+                  className={"link no-underline hover:underline"}
                   href={"/admin/referrals/links"}
                 >
                   Manage Referral Links
@@ -47,7 +47,7 @@ export default function Page() {
               </li>
               <li>
                 <Link
-                  className={"link hover:no-underline"}
+                  className={"link no-underline hover:underline"}
                   href={"/admin/analytics/orders/find"}
                 >
                   Find Order
@@ -55,7 +55,7 @@ export default function Page() {
               </li>
               <li>
                 <Link
-                  className={"link hover:no-underline"}
+                  className={"link no-underline hover:underline"}
                   href={"/admin/marketing/campaigns"}
                 >
                   Manage Email Campaigns
@@ -79,10 +79,10 @@ export default function Page() {
               </div>
               <div className={""}>
                 <Link
-                  className={"text-xs text-gray-500 link"}
+                  className={"link no-underline hover:underline text-sm"}
                   href={`/admin/brands/${b.id}/settings`}
                 >
-                  Manage Settings (e.g., domains, colors, emails)
+                  Manage Settings (e.g., domains, logo)
                 </Link>
               </div>
             </CardText>
