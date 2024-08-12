@@ -100,7 +100,9 @@ export default function Page() {
             </CardText>
           )}
         </div>
-        <RecentReviews />
+        <div className={"w-full md:w-1/2"}>
+          <RecentReviews />
+        </div>
       </div>
     </>
   );
