@@ -226,37 +226,39 @@ export default function CustomerFieldsForCheckout({
                   (i) => i.variant.product.status !== "published",
                 ).length === 0 ? (
                   <div className={"flex flex-col gap-y-4"}>
-                    <div className={"flex  justify-center gap-x-4"}>
-                      <div className={"flex gap-x-2"}>
-                        <input
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setPaymentMethod(e.target.value);
-                            }
-                          }}
-                          name={"payment_method"}
-                          className={"radio"}
-                          type={"radio"}
-                          defaultChecked={true}
-                          value={"stripe"}
-                        />
-                        <div>Credit Card</div>
+                    {cart.total !== 0 && (
+                      <div className={"flex  justify-center gap-x-4"}>
+                        <div className={"flex gap-x-2"}>
+                          <input
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setPaymentMethod(e.target.value);
+                              }
+                            }}
+                            name={"payment_method"}
+                            className={"radio"}
+                            type={"radio"}
+                            defaultChecked={true}
+                            value={"stripe"}
+                          />
+                          <div>Credit Card</div>
+                        </div>
+                        <div className={"flex gap-x-2"}>
+                          <input
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setPaymentMethod(e.target.value);
+                              }
+                            }}
+                            className={"radio"}
+                            name={"payment_method"}
+                            type={"radio"}
+                            value={"paypal"}
+                          />
+                          <div>PayPal</div>
+                        </div>
                       </div>
-                      <div className={"flex gap-x-2"}>
-                        <input
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setPaymentMethod(e.target.value);
-                            }
-                          }}
-                          className={"radio"}
-                          name={"payment_method"}
-                          type={"radio"}
-                          value={"paypal"}
-                        />
-                        <div>PayPal</div>
-                      </div>
-                    </div>
+                    )}
                     <button type={"submit"} className="btn btn-primary w-full">
                       {cart.total !== 0
                         ? "Continue to Payment"
