@@ -39,7 +39,7 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
   if (!account) return <div></div>;
   return (
     <dialog className="modal modal-open">
-      <div className="modal-box overflow-visible">
+      <div className="modal-box h-full overflow-visible">
         <Formik
           initialValues={{
             title: "",
@@ -53,9 +53,9 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
           onSubmit={handle}
         >
           {(props) => (
-            <Form className={"flex flex-col gap-y-4"}>
+            <Form className={"flex flex-col mb-2"}>
               <h3 className="font-bold text-lg">Create Event</h3>
-              <p className="py-4">
+              <p className="py-2">
                 Enter some basic info to create the event. All of this can be
                 changed later.
               </p>
@@ -88,23 +88,27 @@ export default function CreateEvent({ onCancel, onSuccess }: CreateEventProps) {
                   </div>
                 </div>
               </div>
-              <SelectVenue
-                is_virtual={false}
-                onVirtualChange={(virtual) => {
-                  props.setFieldValue("is_virtual", virtual);
-                }}
-                onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("place_id", place_id)
-                }
-              />
-              <div className="modal-action">
-                {/* if there is a button in form, it will close the modal */}
-                <button type={"button"} className="btn" onClick={onCancel}>
-                  Cancel
-                </button>
-                <button type={"submit"} className="btn btn-primary">
-                  Create
-                </button>
+              <div>
+                <SelectVenue
+                  is_virtual={false}
+                  onVirtualChange={(virtual) => {
+                    props.setFieldValue("is_virtual", virtual);
+                  }}
+                  onPlaceIdChange={(place_id) =>
+                    props.setFieldValue("place_id", place_id)
+                  }
+                />
+              </div>
+              <div>
+                <div className="flex gap-x-2 justify-end">
+                  {/* if there is a button in form, it will close the modal */}
+                  <button type={"button"} className="btn" onClick={onCancel}>
+                    Cancel
+                  </button>
+                  <button type={"submit"} className="btn btn-primary">
+                    Create
+                  </button>
+                </div>
               </div>
             </Form>
           )}
