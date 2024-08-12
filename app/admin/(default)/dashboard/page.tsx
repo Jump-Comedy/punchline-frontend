@@ -8,9 +8,10 @@ import RecentReviews from "@components/recent-reviews";
 import { useDocumentTitle } from "usehooks-ts";
 import useBrands from "@hooks/brands";
 import { Brand } from "@models/models";
-import { FaLink } from "react-icons/fa";
 import CreateEvent from "@components/create-event";
 import CardText from "@components/card-text";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+
 function getBrandUrl(b: Brand) {
   return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
 }
@@ -71,7 +72,7 @@ export default function Page() {
                     <div className={"text-xs"}>{getBrandUrl(b)}</div>
                     <div>
                       <a href={getBrandUrl(b)} target={"_blank"}>
-                        <FaLink className={"text-xs"} />
+                        <FaArrowUpRightFromSquare className={"text-xs"} />
                       </a>
                     </div>
                   </div>
