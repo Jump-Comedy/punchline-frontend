@@ -51,7 +51,7 @@ export default function CreateEvent({
     <>
       {showCreateEventModal && (
         <dialog className="modal modal-open">
-          <div className="modal-box h-full overflow-visible">
+          <div className="modal-box fixed h-full overflow-visible">
             <Formik
               initialValues={{
                 title: "",
@@ -135,7 +135,7 @@ export default function CreateEvent({
 
       <button
         onClick={() => setShowCreateEventModal(true)}
-        className={`${classNames ? classNames : "btn btn-primary btn-sm sm:btn-md"}`}
+        className={classNames}
       >
         Create Event
       </button>

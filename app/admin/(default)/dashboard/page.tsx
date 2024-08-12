@@ -10,6 +10,7 @@ import useBrands from "@hooks/brands";
 import { Brand } from "@models/models";
 import { FaLink } from "react-icons/fa";
 import CreateEvent from "@components/create-event";
+import CardText from "@components/card-text";
 function getBrandUrl(b: Brand) {
   return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
 }
@@ -19,38 +20,55 @@ export default function Page() {
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
   if (!favorites || !brands) return <div>Loading...</div>;
   return (
-    <div className={"flex flex-col gap-y-4"}>
+    <>
       <PageNameNew title={"Welcome to Jump!"} />
       <div className={"flex flex-col gap-y-2"}>
-        <div className={"font-bold"}>Quick Links:</div>
-        <div className={"flex flex-col md:flex-row gap-2"}>
-          <Link className={"btn btn-sm"} href={"/admin/events/upcoming"}>
-            Manage Events
-          </Link>
-          <CreateEvent classNames={"btn btn-sm"} />
-          <Link className={"btn btn-sm"} href={"/admin/referrals/links"}>
-            Manage Referral Links
-          </Link>
-          <Link className={"btn btn-sm"} href={"/admin/analytics/orders/find"}>
-            Find Order
-          </Link>
-          <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
-            Manage Email Campaigns
-          </Link>
-        </div>
-      </div>
-      <div>
-        <div className={"flex flex-col gap-2 "}>
+        <div className={"flex gap-2 flex-col md:flex-row flex-wrap"}>
+          <CardText title={"Quick Links"}>
+            <ul className={"text-xs space-y-1"}>
+              <li>
+                <Link
+                  className={"link hover:no-underline"}
+                  href={"/admin/events/upcoming"}
+                >
+                  Manage Events
+                </Link>
+              </li>
+              <li>
+                <CreateEvent classNames={"link hover:no-underline"} />
+              </li>
+              <li>
+                <Link
+                  className={"link hover:no-underline"}
+                  href={"/admin/referrals/links"}
+                >
+                  Manage Referral Links
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={"link hover:no-underline"}
+                  href={"/admin/analytics/orders/find"}
+                >
+                  Find Order
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={"link hover:no-underline"}
+                  href={"/admin/marketing/campaigns"}
+                >
+                  Manage Email Campaigns
+                </Link>
+              </li>
+            </ul>
+          </CardText>
           {brands.map((b) => (
-            <div
-              key={b.id}
-              className={"flex flex-col bg-gray-50 w-fit p-2 rounded"}
-            >
+            <CardText key={b.id} title={"Your Brand"}>
               <div className={"flex flex-col"}>
                 <div>
-                  <div className={"font-bold"}>Your Brand URL</div>
                   <div className={"flex items-center gap-x-2"}>
-                    <div className={"text-sm"}>{getBrandUrl(b)}</div>
+                    <div className={"text-xs"}>{getBrandUrl(b)}</div>
                     <div>
                       <a href={getBrandUrl(b)} target={"_blank"}>
                         <FaLink className={"text-xs"} />
@@ -67,25 +85,22 @@ export default function Page() {
                   Manage Settings (e.g., domains, colors, emails)
                 </Link>
               </div>
-            </div>
+            </CardText>
           ))}
+          {favorites.products && favorites.products.length !== 0 && (
+            <CardText title={"Starred Events"}>
+              {favorites.products.map((p) => (
+                <MiniAdminProductView
+                  key={p.id}
+                  onFavoriteChange={() => refetchFavorites()}
+                  product={p}
+                />
+              ))}
+            </CardText>
+          )}
         </div>
-      </div>
-      <div className={"max-w-lg"}>
         <RecentReviews />
       </div>
-      {favorites.products && favorites.products.length !== 0 && (
-        <div className={"flex flex-col gap-y-2 max-w-md"}>
-          <div className={"font-bold"}>Starred Events:</div>
-          {favorites.products.map((p) => (
-            <MiniAdminProductView
-              key={p.id}
-              onFavoriteChange={() => refetchFavorites()}
-              product={p}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+    </>
   );
 }

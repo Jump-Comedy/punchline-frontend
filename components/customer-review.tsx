@@ -21,7 +21,7 @@ export default function CustomerReview({
 }) {
   return (
     <div className={`${showInCard ? "shadow-md p-4" : ""}`}>
-      <div className={"flex items-center gap-x-2 mb-2"}>
+      <div className={"flex flex-col md:flex-row items-center gap-2 mb-2"}>
         <div>
           <RatingStars rating={review.rating} />
         </div>

@@ -288,7 +288,7 @@ export default function AdminEventList({
           </div>
           {!showSearchBox && (
             <div className={"flex gap-x-2"}>
-              <CreateEvent />
+              <CreateEvent classNames={"btn btn-primary btn-sm sm:btn-md"} />
             </div>
           )}
         </div>
