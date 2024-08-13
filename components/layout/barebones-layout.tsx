@@ -12,5 +12,6 @@ export default function BarebonesLayout({ children }: any) {
     if (!loggedIn) return;
     dispatch(initializeAccounts());
   }, [loggedIn, dispatch]);
+  if (!loggedIn) return null; // to avoid server render not matching client render
   return <div>{loggedIn && <>{children}</>}</div>;
 }
