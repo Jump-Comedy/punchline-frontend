@@ -28,7 +28,6 @@ export default function Page({ params }: any) {
 
   const submit = async (values: VenueValues) => {
     try {
-      if (!(await validateImage(dispatch, medusa, values))) return;
       const updated = await updateVenue(values).unwrap();
       setInitialValues(venueToInitialValues(updated));
       dispatch(addSuccess("Venue successfully updated"));
