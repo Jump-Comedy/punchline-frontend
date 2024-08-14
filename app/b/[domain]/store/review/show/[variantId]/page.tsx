@@ -52,7 +52,7 @@ export default async function Page({ params }: any) {
                     src={
                       vp.participant.picture
                         ? vp.participant.picture
-                        : "https://external-preview.redd.it/fBai3DKZrSGf3YRd89f9pUHJua_lyGNS3LF0I-joA8Y.jpg?auto=webp&s=a2792118a8b080350240abc745d3ca6e53f18ca1"
+                        : "https://static.wikia.nocookie.net/simpsons/images/1/10/McBain_-_Let%27s_Get_Silly.jpg"
                     }
                   />
                   <div className={"text-xl font-bold"}>
