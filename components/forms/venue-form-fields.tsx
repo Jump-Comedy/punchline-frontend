@@ -1,18 +1,12 @@
 import { Form, Formik } from "formik";
 import { TextInput } from "./text-input";
 import * as React from "react";
-import {
-  useGetCitiesQuery,
-  useGetCountriesQuery,
-  useGetProvincesQuery,
-  useGetTimezonesQuery,
-} from "../../store/apiSlice";
+import { useGetCitiesQuery, useGetTimezonesQuery } from "../../store/apiSlice";
 import { SelectInput } from "./select-input";
-import Image from "next/image";
-import { FileInput } from "./file-input";
 import { makeSlugUrl } from "../../utils/slug";
 import CountryField from "./countries-field";
 import ProvincesField from "./provinces-field";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 
 export type VenueValues = {
   id?: string;
@@ -54,20 +48,7 @@ export function VenueFormFields({
       {(props) => (
         <Form>
           <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 max-w-lg">
-            {props.values.thumbnail && (
-              <div className="mb-6">
-                <Image
-                  src={props.values.thumbnail}
-                  alt={props.values.name}
-                  width={50}
-                  height={50}
-                />
-              </div>
-            )}
-            <FileInput
-              name="thumbnail"
-              className="file-input file-input-bordered w-full max-w-xs"
-            />
+            <SingleImageUploadAndDisplay formProps={props} />
             <TextInput label="Venue Name" name="name" type="text" />
             <SelectInput
               label={"Allow Groups?"}
