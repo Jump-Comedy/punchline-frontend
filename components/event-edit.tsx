@@ -498,6 +498,48 @@ export default function EventEdit({
                 )}
               </EditableField>
             </GridItem>
+            <GridItem
+              label={"Order Email Message"}
+              tooltip={
+                "This message is shown at the top of the email received by the customer when they place an order."
+              }
+            >
+              <EditableField
+                initialValues={{
+                  name: "order_email_message",
+                  value: product.order_email_message,
+                }}
+                onSave={handleAttributeSave}
+                display={
+                  <div>
+                    {product.order_email_message ? (
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: product.order_email_message
+                            ? product.order_email_message.length >= 500
+                              ? `${product.order_email_message.substring(0, 500)}...`
+                              : product.order_email_message
+                            : "",
+                        }}
+                      ></div>
+                    ) : (
+                      <div>No custom message</div>
+                    )}
+                  </div>
+                }
+              >
+                {(props: any) => (
+                  <div className={"w-full"}>
+                    <TiptapEditor
+                      onUpdate={(html: string) => {
+                        props.setFieldValue("value", html);
+                      }}
+                      content={product.order_email_message as string}
+                    />
+                  </div>
+                )}
+              </EditableField>
+            </GridItem>
           </div>
         )}
       </div>

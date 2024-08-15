@@ -59,5 +59,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     is_virtual: boolean;
     pass_usage_limit: number;
     rank: number;
+    order_email_message: string;
   }
 }
