@@ -5,6 +5,7 @@ import { FormikProps } from "formik";
 import { CheckboxInput } from "./forms/checkbox-input";
 import { useState } from "react";
 import { AdditionalCheckoutField } from "@models/models";
+import _ from "lodash";
 
 type CustomerPersonalInfoFieldsProps = {
   loggedIn: boolean;
@@ -31,6 +32,7 @@ export default function CustomerPersonalInfoFields({
       <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
         <div className="form-control w-full">
           <TextInput
+            required={true}
             label="First Name"
             name="firstName"
             type="text"
@@ -40,6 +42,7 @@ export default function CustomerPersonalInfoFields({
         </div>
         <div className="form-control w-full">
           <TextInput
+            required={true}
             label="Last Name"
             name="lastName"
             type="text"
@@ -49,6 +52,7 @@ export default function CustomerPersonalInfoFields({
         </div>
         <div className="form-control w-full">
           <TextInput
+            required={true}
             label="Email"
             name="email"
             type="text"
@@ -57,16 +61,23 @@ export default function CustomerPersonalInfoFields({
             className={`input w-full ${props.values.email && loggedIn ? "input-disabled focus:ring-0 outline-0 border-none" : "input-bordered "}`}
           />
         </div>
-        {additionalCheckoutFields.map((field) => (
-          <div key={field.id} className="form-control w-full">
-            <TextInput
-              label={field.name}
-              name={field.id}
-              type={"text"}
-              className={`input w-full input-bordered "}`}
-            />
-          </div>
-        ))}
+        {_.sortBy(additionalCheckoutFields, (f) => f.display_order).map(
+          (field) => (
+            <div key={field.id} className="form-control w-full">
+              <TextInput
+                required={
+                  field.validation_schema?.rules?.find(
+                    (r) => r === "required",
+                  ) !== undefined
+                }
+                label={field.name}
+                name={field.id}
+                type={"text"}
+                className={`input w-full input-bordered "}`}
+              />
+            </div>
+          ),
+        )}
         {enableCustomerLogin && !loggedIn && (
           <div className="mt-1 mb-1">
             <Link

@@ -5,6 +5,7 @@ export const TextInput = ({
   label,
   secondaryLabel,
   textarea,
+  required,
   ...props
 }: any) => {
   const [field] = useField(props);
@@ -14,7 +15,16 @@ export const TextInput = ({
         <label className="form-control">
           {label && (
             <div className="label">
-              <span className="label-text">{label}</span>
+              <span className="label-text">
+                {label}
+                {required ? (
+                  <span>
+                    <sup className={"text-red-600 font-bold"}>*</sup>
+                  </span>
+                ) : (
+                  ""
+                )}
+              </span>
             </div>
           )}
           <div>

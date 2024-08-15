@@ -931,6 +931,7 @@ export type AdditionalCheckoutField = {
   account?: Account;
   product?: Product;
   is_enabled: boolean;
+  display_order: number;
 };
 
 export type FeaturedProductReview = {

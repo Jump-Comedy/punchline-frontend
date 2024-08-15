@@ -1,6 +1,6 @@
 import { Cart } from "@medusajs/medusa";
 import _ from "lodash";
-import { number } from "yup";
+import { number, string } from "yup";
 
 export function getAdditionalCheckoutFields(
   cart: Cart,
@@ -21,21 +21,22 @@ export function getAdditionalCheckoutFields(
       let schema;
       if (field.validation_schema.rules.includes("number")) {
         schema = number().typeError(`${field.name} must be a number.`);
-      } else {
-        return additionalCheckoutFields;
+        schema.validateSync(field.value);
       }
       if (field.validation_schema.rules.includes("required")) {
-        schema = schema.required(`${field.name} is required.`);
+        schema = string().required(`${field.name} is required.`);
+        schema.validateSync(field.value);
       }
       if (field.validation_schema.rules.includes("positive")) {
-        schema = schema.positive(`${field.name} must be a positive number.`);
+        schema = number().positive(`${field.name} must be a positive number.`);
+        schema.validateSync(field.value);
       }
       if (field.validation_schema.rules.includes("integer")) {
-        schema = schema.positive(
+        schema = number().positive(
           `${field.name} must be an number with no decimal places.`,
         );
+        schema.validateSync(field.value);
       }
-      schema.validateSync(field.value);
     }
   }
   return additionalCheckoutFields;

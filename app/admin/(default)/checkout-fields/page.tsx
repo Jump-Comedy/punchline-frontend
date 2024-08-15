@@ -31,6 +31,7 @@ const CommonFields = ({
   return (
     <>
       <TextInput name={"name"} label={"Name"} />
+      <TextInput name={"display_order"} label={"Display Order"} />
       <CheckboxInput
         defaultChecked={checkoutField?.validation_schema?.rules?.includes(
           "required",
@@ -83,6 +84,7 @@ export default function Page() {
     async (values) => {
       await updateAdditionalCheckoutField({
         ...values,
+        display_order: Number(values.display_order),
         is_required: values.is_required ? "1" : "0",
         is_number: values.is_number ? "1" : "0",
         account_id: account?.id,
@@ -128,6 +130,7 @@ export default function Page() {
           <tr>
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>When to ask</TableColumn>
+            <TableColumn heading={true}>Display Order</TableColumn>
             <TableColumn heading={true}>Validation</TableColumn>
             <TableColumn heading={true}>Enabled</TableColumn>
           </tr>
@@ -147,6 +150,7 @@ export default function Page() {
               <TableColumn>
                 {field.account ? "Every Time" : field.product?.title}
               </TableColumn>
+              <TableColumn>{field.display_order}</TableColumn>
               <TableColumn>
                 {field.validation_schema
                   ? field.validation_schema.rules.join(", ")
@@ -218,6 +222,7 @@ export default function Page() {
               initialValues={{
                 id: checkoutField.id,
                 name: checkoutField.name,
+                display_order: checkoutField.display_order,
                 is_required:
                   checkoutField.validation_schema?.rules?.includes("required"),
                 is_number:

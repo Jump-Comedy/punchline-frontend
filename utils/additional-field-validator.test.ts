@@ -27,12 +27,13 @@ function createCartWithAdditionalFields(
 }
 describe("additional checkout field validation", () => {
   describe("getAdditionalCheckoutFields", () => {
-    it("validates a required positive number", () => {
+    it("validates a required number", () => {
       const cart = createCartWithAdditionalFields([
         {
           id: "id",
           name: "test",
           type: "number",
+          display_order: 0,
           validation_schema: { rules: ["number"] },
           is_enabled: true,
         },
@@ -46,6 +47,24 @@ describe("additional checkout field validation", () => {
           id: "id",
           name: "test",
           type: "number",
+          display_order: 0,
+          validation_schema: { rules: ["required", "number"] },
+          is_enabled: true,
+        },
+      ]);
+      const f = () =>
+        getAdditionalCheckoutFields(cart, {
+          id: "abc",
+        });
+      expect(f).to.throw("test must be a number.");
+    });
+    it("validates the number aspect of a required number", () => {
+      const cart = createCartWithAdditionalFields([
+        {
+          id: "id",
+          name: "test",
+          type: "number",
+          display_order: 0,
           validation_schema: { rules: ["required", "number"] },
           is_enabled: true,
         },
@@ -56,12 +75,13 @@ describe("additional checkout field validation", () => {
         });
       expect(f).to.throw("test is required.");
     });
-    it("validates the positive aspect of a requited positive number", () => {
+    it("validates the positive aspect of a positive number", () => {
       const cart = createCartWithAdditionalFields([
         {
           id: "id",
           name: "test",
           type: "number",
+          display_order: 0,
           validation_schema: { rules: ["positive", "number"] },
           is_enabled: true,
         },
@@ -75,6 +95,7 @@ describe("additional checkout field validation", () => {
           id: "id",
           name: "test",
           type: "number",
+          display_order: 0,
           validation_schema: { rules: ["required", "positive", "number"] },
           is_enabled: true,
         },
@@ -87,6 +108,7 @@ describe("additional checkout field validation", () => {
           id: "id",
           name: "test",
           type: "number",
+          display_order: 0,
           validation_schema: undefined as unknown as any,
           is_enabled: true,
         },
@@ -99,6 +121,7 @@ describe("additional checkout field validation", () => {
           id: "id",
           name: "test",
           type: "number",
+          display_order: 0,
           validation_schema: { aaa: "hi" } as any,
           is_enabled: true,
         },
@@ -113,6 +136,7 @@ describe("additional checkout field validation", () => {
           id: "id1",
           name: "test1",
           type: "number",
+          display_order: 0,
           validation_schema: { rules: [] },
           is_enabled: false,
         },
@@ -120,6 +144,7 @@ describe("additional checkout field validation", () => {
           id: "id2",
           name: "test2",
           type: "number",
+          display_order: 0,
           validation_schema: { rules: [] },
           is_enabled: true,
         },
@@ -135,6 +160,7 @@ describe("additional checkout field validation", () => {
             id: "id1",
             name: "test1",
             type: "number",
+            display_order: 0,
             validation_schema: { rules: [] },
             is_enabled: true,
           },
@@ -144,6 +170,7 @@ describe("additional checkout field validation", () => {
             id: "id2",
             name: "test2",
             type: "number",
+            display_order: 0,
             validation_schema: { rules: [] },
             is_enabled: true,
           },
@@ -161,6 +188,7 @@ describe("additional checkout field validation", () => {
             id: "id1",
             name: "test1",
             type: "number",
+            display_order: 0,
             validation_schema: { rules: [] },
             is_enabled: true,
           },
@@ -170,6 +198,7 @@ describe("additional checkout field validation", () => {
             id: "id1",
             name: "test2",
             type: "number",
+            display_order: 0,
             validation_schema: { rules: [] },
             is_enabled: true,
           },
