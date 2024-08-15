@@ -22,7 +22,7 @@ export function ViewOrder({ order }: ViewOrderProps) {
           {formatRegionAmount(order.region, order.shipping_total)}
         </GridItem>
       )}
-      {order.discounts?.length && (
+      {order.discount_total !== 0 && (
         <GridItem label="Discounts">
           <div className="flex" key={"discounts"}>
             <div>-{formatRegionAmount(order.region, order.discount_total)}</div>
