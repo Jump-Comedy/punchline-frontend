@@ -946,6 +946,11 @@ export type Page = {
   slug: string;
   editor_content: string;
   brand: Brand;
+  url: string;
+  is_enabled: boolean;
+  show_in_menu: boolean;
+  is_external: boolean;
+  parent_page: Page;
 };
 export type Brand = {
   id: number;
