@@ -78,6 +78,7 @@ export const getVariantDisplayTitle = (
       : "");
   const title = variant.title;
   if (!title || title.trim() === "" || title === showtime) {
+    if (!variant.display_showtime) return <></>;
     return withFormatting === true ? (
       <div className={"text-md font-semibold text-jump"}>{showtime}</div>
     ) : (
@@ -86,12 +87,17 @@ export const getVariantDisplayTitle = (
   } else if (showtime && title) {
     return withFormatting === true ? (
       <>
-        <div className={"text-md  font-semibold text-jump"}>{showtime}</div>
+        <>
+          {variant.display_showtime && (
+            <div className={"text-md  font-semibold text-jump"}>{showtime}</div>
+          )}
+        </>
         <div className={"text-sm"}>{title}</div>
       </>
     ) : (
       <>
-        {showtime} / {title}
+        {variant.display_showtime && <>{showtime} / </>}
+        {title}
       </>
     );
   } else {

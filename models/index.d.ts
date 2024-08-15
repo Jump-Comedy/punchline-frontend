@@ -42,6 +42,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     is_pay_what_you_like: boolean;
     passes_and_orders: { orders: Order[]; pass: GiftCard }[];
     virtual_event_timezone: string;
+    display_showtime: boolean;
   }
 }
 
