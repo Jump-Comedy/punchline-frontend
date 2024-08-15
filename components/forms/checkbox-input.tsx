@@ -1,7 +1,12 @@
 import React from "react";
 import { useField } from "formik";
 
-export const CheckboxInput = ({ label, labelClassNames, ...props }: any) => {
+export const CheckboxInput = ({
+  label,
+  required,
+  labelClassNames,
+  ...props
+}: any) => {
   const [field] = useField(props);
   return (
     <>
@@ -17,7 +22,14 @@ export const CheckboxInput = ({ label, labelClassNames, ...props }: any) => {
             <span
               className={`label-text ${labelClassNames ? labelClassNames : ""}`}
             >
-              {label}
+              {label}{" "}
+              {required ? (
+                <span>
+                  <sup className={"text-red-600 font-bold"}>*</sup>
+                </span>
+              ) : (
+                ""
+              )}
             </span>
           </div>
         </label>

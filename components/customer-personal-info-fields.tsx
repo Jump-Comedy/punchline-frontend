@@ -64,17 +64,34 @@ export default function CustomerPersonalInfoFields({
         {_.sortBy(additionalCheckoutFields, (f) => f.display_order).map(
           (field) => (
             <div key={field.id} className="form-control w-full">
-              <TextInput
-                required={
-                  field.validation_schema?.rules?.find(
-                    (r) => r === "required",
-                  ) !== undefined
-                }
-                label={field.name}
-                name={field.id}
-                type={"text"}
-                className={`input w-full input-bordered "}`}
-              />
+              {field.type === "text" && (
+                <TextInput
+                  required={
+                    field.validation_schema?.rules?.find(
+                      (r) => r === "required",
+                    ) !== undefined
+                  }
+                  label={field.name}
+                  name={field.id}
+                  type={"text"}
+                  className={`input w-full input-bordered "}`}
+                />
+              )}
+              {field.type === "checkbox" && (
+                <div>
+                  <CheckboxInput
+                    required={
+                      field.validation_schema?.rules?.find(
+                        (r) => r === "required",
+                      ) !== undefined
+                    }
+                    defaultChecked={false}
+                    value={true}
+                    name={field.id}
+                    label={field.name}
+                  />
+                </div>
+              )}
             </div>
           ),
         )}

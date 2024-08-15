@@ -31,6 +31,7 @@ const CommonFields = ({
   return (
     <>
       <TextInput name={"name"} label={"Name"} />
+      <SelectInput name={"type"} options={["text", "checkbox"]} />
       <TextInput name={"display_order"} label={"Display Order"} />
       <CheckboxInput
         defaultChecked={checkoutField?.validation_schema?.rules?.includes(
@@ -146,6 +147,7 @@ export default function Page() {
                 >
                   {field.name}
                 </button>
+                <div className={"text-xs text-gray-500"}>{field.type}</div>
               </TableColumn>
               <TableColumn>
                 {field.account ? "Every Time" : field.product?.title}
@@ -179,6 +181,7 @@ export default function Page() {
               initialValues={{
                 name: "",
                 product_id: "",
+                type: "text",
               }}
               onSubmit={handleCreateAdditionalCheckoutField}
             >
@@ -223,6 +226,7 @@ export default function Page() {
                 id: checkoutField.id,
                 name: checkoutField.name,
                 display_order: checkoutField.display_order,
+                type: checkoutField.type ? checkoutField.type : "text",
                 is_required:
                   checkoutField.validation_schema?.rules?.includes("required"),
                 is_number:
