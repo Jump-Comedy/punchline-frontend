@@ -11,19 +11,21 @@ export const consolidatedShowtimes = (
 ) => {
   let showtimes;
   if (product.inactiveVariants || product.activeVariants) {
-    showtimes = (
-      showPast ? product.inactiveVariants : product.activeVariants
-    ).map(
-      (v) =>
-        toShowtime(v.startsAt) +
-        (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
-    );
+    showtimes = (showPast ? product.inactiveVariants : product.activeVariants)
+      .filter((v) => v.display_showtime)
+      .map(
+        (v) =>
+          toShowtime(v.startsAt) +
+          (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
+      );
   } else {
-    showtimes = product.variants.map(
-      (v) =>
-        toShowtime(v.startsAt) +
-        (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
-    );
+    showtimes = product.variants
+      .filter((v) => v.display_showtime)
+      .map(
+        (v) =>
+          toShowtime(v.startsAt) +
+          (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
+      );
   }
   if (!showPast && showtimes.length > 2) {
     return showtimes.slice(0, 2).concat("More...");
