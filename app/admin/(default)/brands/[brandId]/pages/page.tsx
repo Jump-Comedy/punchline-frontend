@@ -157,7 +157,7 @@ export default function Page({ params }: any) {
         </div>
         {page && (
           <div className={"w-full"}>
-            <GridItem label={"Name"}>
+            <GridItem label={"Name"} key={`${page.id}-name`}>
               <EditableField
                 initialValues={{
                   page_id: page.id,
@@ -170,7 +170,7 @@ export default function Page({ params }: any) {
                 {(props: any) => <TextInput name={"value"} />}
               </EditableField>
             </GridItem>
-            <GridItem label={"Show in Menu"}>
+            <GridItem label={"Show in Menu"} key={`${page.id}-show-in-menu`}>
               <EditableToggleField
                 defaultChecked={page.show_in_menu}
                 onValue={true}
@@ -185,6 +185,7 @@ export default function Page({ params }: any) {
               />{" "}
             </GridItem>
             <GridItem
+              key={`${page.id}-external-link`}
               label={"External Link"}
               tooltip={
                 "If this is on, then you can enter a URL. If it is off, then it goes to the page you designed."
@@ -226,6 +227,7 @@ export default function Page({ params }: any) {
             {!page.is_external && (
               <>
                 <GridItem
+                  key={`${page.id}-slug`}
                   label={"Page Handle"}
                   tooltip={"This becomes part of the URL of the page."}
                 >
@@ -251,7 +253,7 @@ export default function Page({ params }: any) {
                 </GridItem>
               </>
             )}
-            <GridItem label={"Delete"}>
+            <GridItem label={"Delete"} key={`${page.id}-delete`}>
               <ConfirmPromptButton
                 classNames={"btn btn-warning btn-xs"}
                 buttonLabel={"Delete"}
