@@ -27,7 +27,7 @@ export function ViewOrder({ order }: ViewOrderProps) {
           <div className="flex" key={"discounts"}>
             <div>-{formatRegionAmount(order.region, order.discount_total)}</div>
             <div>
-              {order.discounts?.map((d) => (
+              {order.discounts.map((d) => (
                 <div key={d.id} className={"badge"}>
                   {d.code}
                 </div>
