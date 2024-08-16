@@ -47,7 +47,9 @@ export default function Page({ params }: any) {
   const [createPage] = useCreatePageMutation();
   const [deletePage] = useDeletePageMutation();
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, {
+      activationConstraint: { delay: 100, tolerance: 5 },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
@@ -134,21 +136,19 @@ export default function Page({ params }: any) {
                   strategy={verticalListSortingStrategy}
                 >
                   {pages.map((p) => (
-                    <div className={"flex gap-x-2 items-center"}>
-                      <SortableItem id={p.id}>
-                        <div className={"flex gap-x-2 items-center"}>
-                          <div>
-                            <FaGrip />
-                          </div>
+                    <SortableItem id={p.id} key={p.id}>
+                      <div className={"flex gap-x-2 items-center"}>
+                        <div>
+                          <FaGrip />
                         </div>
-                      </SortableItem>
-                      <button
-                        className={`${page?.id === p.id ? "font-bold" : ""}`}
-                        onClick={() => setPage(p)}
-                      >
-                        {p.name}
-                      </button>
-                    </div>
+                        <button
+                          className={`${page?.id === p.id ? "font-bold" : ""}`}
+                          onClick={() => setPage(p)}
+                        >
+                          {p.name}
+                        </button>
+                      </div>
+                    </SortableItem>
                   ))}
                 </SortableContext>
               </DndContext>
