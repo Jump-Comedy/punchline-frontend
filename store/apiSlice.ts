@@ -265,7 +265,7 @@ export const apiSlice = createApi({
     }),
     getOrderDetail: builder.query<Order, string>({
       query: (orderId) =>
-        `/store/orders/${orderId}?expand=items.variant.product,region,customer`,
+        `/store/orders/${orderId}?expand=items.variant.product,region,customer,discounts,gift_cards`,
       transformResponse: (response: { order: Order }) => response.order,
     }),
     getVenue: builder.query<Venue, string>({
