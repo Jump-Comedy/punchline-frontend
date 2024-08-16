@@ -952,6 +952,7 @@ export type Page = {
   show_in_menu: boolean;
   is_external: boolean;
   parent_page: Page;
+  display_order: number;
 };
 export type Brand = {
   id: number;
