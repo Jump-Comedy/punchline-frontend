@@ -113,22 +113,20 @@ export default function StoreLayout({ children }: any) {
                 style={{ color: menu_link_color }}
                 className={`border-t border-gray-200 py-6 px-4 space-y-6`}
               >
-                {brand.pages
-                  .filter((p) => p.show_in_menu)
-                  .map((page) => (
-                    <div
-                      key={getMenuItemResolvedLabel(page)}
-                      className="flow-root"
+                {brand.default_menu?.menu_items.map((menu_item: MenuItem) => (
+                  <div
+                    key={getMenuItemResolvedLabel(menu_item)}
+                    className="flow-root"
+                  >
+                    <Link
+                      onClick={() => setMobileMenuOpen(false)}
+                      href={getMenuItemResolvedUrl(brand, menu_item)}
+                      className="-m-2 p-2 block font-medium hover:text-black"
                     >
-                      <Link
-                        onClick={() => setMobileMenuOpen(false)}
-                        href={getMenuItemResolvedUrl(brand, page)}
-                        className="-m-2 p-2 block font-medium hover:text-black"
-                      >
-                        {getMenuItemResolvedLabel(page)}
-                      </Link>
-                    </div>
-                  ))}
+                      {getMenuItemResolvedLabel(menu_item)}
+                    </Link>
+                  </div>
+                ))}
               </div>
             </div>
           </Transition.Child>
@@ -165,17 +163,17 @@ export default function StoreLayout({ children }: any) {
                   </div>
 
                   <div className="hidden h-full lg:flex">
-                    {brand.pages
-                      .filter((p) => p.show_in_menu)
-                      .map((page) => (
+                    {brand.default_menu?.menu_items.map(
+                      (menu_item: MenuItem) => (
                         <Link
-                          key={getMenuItemResolvedLabel(page)}
-                          href={getMenuItemResolvedUrl(brand, page)}
+                          key={getMenuItemResolvedLabel(menu_item)}
+                          href={getMenuItemResolvedUrl(brand, menu_item)}
                           className={`flex items-center text-base font-medium hover:text-gray-800 mr-1 ml-5`}
                         >
-                          {getMenuItemResolvedLabel(page)}
+                          {getMenuItemResolvedLabel(menu_item)}
                         </Link>
-                      ))}
+                      ),
+                    )}
                   </div>
 
                   {/* Mobile menu and search (lg-) */}

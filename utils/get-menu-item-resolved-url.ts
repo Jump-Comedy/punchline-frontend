@@ -1,12 +1,18 @@
 "use client";
-import { Brand, Page } from "@models/models";
+import { Brand, MenuItem } from "@models/models";
 
-export default function getMenuItemResolvedUrl(brand: Brand, page: Page) {
-  if (page.is_external && page.url) return page.url;
-  if (isRootDomain()) {
-    return `/b/${brand.slug}/${page.slug}`;
+export default function getMenuItemResolvedUrl(
+  brand: Brand,
+  menu_item: MenuItem,
+) {
+  if (menu_item.page) {
+    if (isRootDomain()) {
+      return `/b/${brand.slug}/${menu_item.page.slug}`;
+    } else {
+      return `/${menu_item.page.slug}`;
+    }
   } else {
-    return `/${page.slug}`;
+    return menu_item.url;
   }
 }
 
