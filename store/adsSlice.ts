@@ -928,11 +928,24 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    sortPage: builder.mutation<
+      { status: string },
+      { page_id: number; other_page_id: number }
+    >({
+      query: (payload) => ({
+        url: `/api/pages/${payload.page_id}/sort`,
+        method: "POST",
+        body: { other_page_id: payload.other_page_id },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useSortPageMutation,
   useDeletePageMutation,
   useUpdatePageSettingMutation,
   useGetAudienceSizeMutation,

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@auth0/auth0-react": "^1.12.1",
+    "@dnd-kit/sortable": "^8.0.0",
     "@fontsource/roboto": "^4.5.8",
     "@headlessui/react": "^1.7.14",
     "@heroicons/react": "1.0.6",

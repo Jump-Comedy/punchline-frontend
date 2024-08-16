@@ -8,6 +8,7 @@ import Link from "next/link";
 import {
   useCreatePageMutation,
   useDeletePageMutation,
+  useSortPageMutation,
   useUpdatePageSettingMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
@@ -19,14 +20,38 @@ import { Page } from "@models/models";
 import { EditableField } from "@components/forms/editable-field";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { SortableItem } from "@components/sortable-item";
+import { FaGrip } from "react-icons/fa6";
 
 export default function Page({ params }: any) {
   const { brand, refetch: refreshBrands } = useBrand(params.brandId);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [pages, setPages] = useState<Page[]>();
   const [updatePageSetting] = useUpdatePageSettingMutation();
+  const [sortPage] = useSortPageMutation();
   const [page, setPage] = useState<Page>();
   const [createPage] = useCreatePageMutation();
   const [deletePage] = useDeletePageMutation();
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
   const handleDeletePage = useErrorHandler(
     async (page_id) => {
       await deletePage({ page_id }).unwrap();
@@ -52,12 +77,35 @@ export default function Page({ params }: any) {
     { successMessage: "Page updated" },
   );
 
+  const handleDragEnd = useErrorHandler(
+    async (event: any) => {
+      const { active, over } = event;
+      if (active.id !== over.id) {
+        setPages((items) => {
+          if (!items) return;
+
+          const oldIndex = items.findIndex((p) => p.id === active.id);
+          const newIndex = items.findIndex((p) => p.id === over.id);
+          return arrayMove(items, oldIndex, newIndex);
+        });
+      }
+      await sortPage({ page_id: active.id, other_page_id: over.id });
+      refreshBrands();
+    },
+    { successMessage: "Reordered page" },
+  );
+
   useEffect(() => {
     if (!page || !brand) return;
     setPage(brand.pages.find((p) => p.id === page.id));
   }, [brand]);
 
-  if (!brand) return <div>Loading...</div>;
+  useEffect(() => {
+    if (!brand) return;
+    setPages(brand.pages);
+  }, [brand]);
+
+  if (!pages || !brand) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
@@ -74,18 +122,36 @@ export default function Page({ params }: any) {
       </PageNameNew>
       <div className={"flex gap-10"}>
         <div className={"w-fit whitespace-nowrap"}>
-          {brand.pages.length > 0 && (
+          {pages.length > 0 && (
             <div className="flex flex-col gap-4">
-              {brand.pages.map((p) => (
-                <div key={p.id}>
-                  <button
-                    className={`${page?.id === p.id ? "font-bold" : ""}`}
-                    onClick={() => setPage(p)}
-                  >
-                    {p.name}
-                  </button>
-                </div>
-              ))}
+              <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                onDragEnd={handleDragEnd}
+              >
+                <SortableContext
+                  items={brand.pages}
+                  strategy={verticalListSortingStrategy}
+                >
+                  {pages.map((p) => (
+                    <div className={"flex gap-x-2 items-center"}>
+                      <SortableItem id={p.id}>
+                        <div className={"flex gap-x-2 items-center"}>
+                          <div>
+                            <FaGrip />
+                          </div>
+                        </div>
+                      </SortableItem>
+                      <button
+                        className={`${page?.id === p.id ? "font-bold" : ""}`}
+                        onClick={() => setPage(p)}
+                      >
+                        {p.name}
+                      </button>
+                    </div>
+                  ))}
+                </SortableContext>
+              </DndContext>
             </div>
           )}
         </div>
