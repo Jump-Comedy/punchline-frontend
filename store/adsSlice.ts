@@ -911,11 +911,24 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: number }) => response.data,
     }),
+    updatePageSetting: builder.mutation<
+      { status: string },
+      { page_id: number; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/api/pages/${payload.page_id}/settings`,
+        method: "POST",
+        body: { ...payload, page_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdatePageSettingMutation,
   useGetAudienceSizeMutation,
   useUpdateBrandThemeSettingMutation,
   useGetGiftCardsQuery,
