@@ -201,7 +201,9 @@ export default function Page({ params }: any) {
         <dialog className="modal modal-open">
           <div className="modal-box">
             <h3 className="font-bold text-lg">Create Page</h3>
-            <p className="py-4">Enter a name and a URL to create a page.</p>
+            <p className="py-4">
+              Enter a name for this page (you can always change it later)
+            </p>
 
             <Formik onSubmit={handleCreatePage} initialValues={{}}>
               <Form className={"flex flex-col gap-y-4"}>
