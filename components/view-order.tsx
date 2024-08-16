@@ -24,7 +24,7 @@ export function ViewOrder({ order }: ViewOrderProps) {
       )}
       {order.discount_total !== 0 && (
         <GridItem label="Discounts">
-          <div className="flex" key={"discounts"}>
+          <div className="flex gap-x-2" key={"discounts"}>
             <div>-{formatRegionAmount(order.region, order.discount_total)}</div>
             <div>
               {order.discounts.map((d) => (
@@ -41,7 +41,7 @@ export function ViewOrder({ order }: ViewOrderProps) {
       </GridItem>
       {order.gift_card_total !== 0 && (
         <GridItem label="Gift Cards">
-          <div className="flex">
+          <div className="flex gap-x-2">
             <div>
               -{formatRegionAmount(order.region, order.gift_card_total)}
             </div>
