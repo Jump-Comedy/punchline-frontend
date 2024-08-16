@@ -62,7 +62,6 @@ export default function Page() {
               <th></th>
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Pages</TableColumn>
-              <TableColumn heading={true}>Menus</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -101,11 +100,6 @@ export default function Page() {
                 <TableColumn>
                   <Link className={"link"} href={`/admin/brands/${b.id}/pages`}>
                     Manage Pages
-                  </Link>
-                </TableColumn>
-                <TableColumn>
-                  <Link className={"link"} href={`/admin/brands/${b.id}/menus`}>
-                    Manage Menus
                   </Link>
                 </TableColumn>
               </tr>
