@@ -39,7 +39,7 @@ export function ViewOrder({ order }: ViewOrderProps) {
       <GridItem label={"Tax Total"}>
         {formatRegionAmount(order.region, order.tax_total)}
       </GridItem>
-      {order.gift_cards?.length && (
+      {order.gift_card_total !== 0 && (
         <GridItem label="Gift Cards">
           <div className="flex">
             <div>
