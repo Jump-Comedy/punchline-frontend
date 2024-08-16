@@ -163,21 +163,22 @@ export default function Page({ params }: any) {
                   label={"Page Handle"}
                   tooltip={"This becomes part of the URL of the page."}
                 >
-                  <EditableField
-                    initialValues={{
-                      page_id: page.id,
-                      name: "slug",
-                      value: page.slug,
-                    }}
-                    onSave={handleUpdatePageSetting}
-                    display={page.slug}
-                  >
-                    {(props: any) => <TextInput name={"value"} />}
-                  </EditableField>{" "}
-                </GridItem>
-                <GridItem label={"Design"}>
-                  <div className={"flex gap-x-2 items-center"}>
-                    <Link href={"#"} className={"link"}>
+                  <div className={"flex gap-x-2"}>
+                    <EditableField
+                      initialValues={{
+                        page_id: page.id,
+                        name: "slug",
+                        value: page.slug,
+                      }}
+                      onSave={handleUpdatePageSetting}
+                      display={page.slug}
+                    >
+                      {(props: any) => <TextInput name={"value"} />}
+                    </EditableField>
+                    <Link
+                      href={`/admin/brands/${brand.id}/pages/${page.id}/editor`}
+                      className={"link"}
+                    >
                       Design Page
                     </Link>
                   </div>
@@ -205,14 +206,6 @@ export default function Page({ params }: any) {
             <Formik onSubmit={handleCreatePage} initialValues={{}}>
               <Form className={"flex flex-col gap-y-4"}>
                 <TextInput name={"name"} label={"Page Name"} />
-
-                <div className={"flex join items-center"}>
-                  <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
-                    https://jumpcomedy.com/b/{brand.slug}/
-                  </div>
-                  <TextInput additionalClassNames={"join-item"} name={"slug"} />
-                </div>
-
                 <div className="modal-action">
                   {/* if there is a button in form, it will close the modal */}
                   <button

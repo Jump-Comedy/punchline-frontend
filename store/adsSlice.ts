@@ -483,10 +483,7 @@ export const adsSlice = createApi({
         body: { ...payload, account_id: undefined },
       }),
     }),
-    createPage: builder.mutation<
-      Brand,
-      { name: string; slug: string; brand_id: string }
-    >({
+    createPage: builder.mutation<Brand, { name: string; brand_id: string }>({
       query: (payload) => ({
         url: `/api/pages`,
         method: "POST",
