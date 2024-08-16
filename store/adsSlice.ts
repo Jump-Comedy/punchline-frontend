@@ -923,11 +923,20 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    deletePage: builder.mutation<{ status: string }, { page_id: number }>({
+      query: (payload) => ({
+        url: `/api/pages/${payload.page_id}`,
+        method: "DELETE",
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeletePageMutation,
   useUpdatePageSettingMutation,
   useGetAudienceSizeMutation,
   useUpdateBrandThemeSettingMutation,
