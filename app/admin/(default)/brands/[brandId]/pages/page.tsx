@@ -122,7 +122,7 @@ export default function Page({ params }: any) {
           Create Page
         </button>
       </PageNameNew>
-      <div className={"flex gap-10"}>
+      <div className={"flex"}>
         <div className={"w-fit whitespace-nowrap"}>
           {pages.length > 0 && (
             <div className="flex flex-col gap-4">
@@ -137,7 +137,9 @@ export default function Page({ params }: any) {
                 >
                   {pages.map((p) => (
                     <SortableItem id={p.id} key={p.id}>
-                      <div className={"flex gap-x-2 items-center"}>
+                      <div
+                        className={`flex gap-x-2 items-center ${p.id === page?.id ? "bg-gray-200 p-4  pr-14 rounded-tl rounded-bl" : "p-4"}`}
+                      >
                         <div>
                           <FaGrip />
                         </div>
@@ -156,20 +158,22 @@ export default function Page({ params }: any) {
           )}
         </div>
         {page && (
-          <div className={"w-full"}>
-            <GridItem label={"Name"} key={`${page.id}-name`}>
-              <EditableField
-                initialValues={{
-                  page_id: page.id,
-                  name: "name",
-                  value: page.name,
-                }}
-                onSave={handleUpdatePageSetting}
-                display={page.name}
-              >
-                {(props: any) => <TextInput name={"value"} />}
-              </EditableField>
-            </GridItem>
+          <div className={"w-full pl-4 bg-gray-200 rounded"}>
+            <div>
+              <GridItem label={"Name"} key={`${page.id}-name`}>
+                <EditableField
+                  initialValues={{
+                    page_id: page.id,
+                    name: "name",
+                    value: page.name,
+                  }}
+                  onSave={handleUpdatePageSetting}
+                  display={page.name}
+                >
+                  {(props: any) => <TextInput name={"value"} />}
+                </EditableField>
+              </GridItem>
+            </div>
             <GridItem label={"Show in Menu"} key={`${page.id}-show-in-menu`}>
               <EditableToggleField
                 defaultChecked={page.show_in_menu}
