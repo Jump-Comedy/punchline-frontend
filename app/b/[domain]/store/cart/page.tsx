@@ -29,6 +29,7 @@ import { Product } from "@models/models";
 import slugify from "slugify";
 import { useErrorHandler } from "@hooks/error-handler";
 import toast from "react-hot-toast";
+import { useDocumentTitle } from "usehooks-ts";
 
 export type CartCustomerValues = {
   firstName: string;
@@ -40,6 +41,7 @@ export type CartCustomerValues = {
   additionalFieldValues?: string[];
 };
 export default function Page() {
+  useDocumentTitle("Cart: Jump Comedy");
   const router = useRouter();
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const cartId = searchParams.get("cartId");
