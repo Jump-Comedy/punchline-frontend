@@ -57,6 +57,7 @@ export default function Page() {
         <div className={"flex gap-4 flex-wrap"}>
           {brands.map((b) => (
             <CardImage
+              key={b.id}
               image={
                 <Image
                   alt={"Logo"}
