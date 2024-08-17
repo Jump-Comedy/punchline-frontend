@@ -10,11 +10,11 @@ import DownloadTickets from "@components/download-tickets";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import ReprocessOrderButton from "@components/reprocess-order-button";
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
   const [isRefundable, setIsRefundable] = useState(false);
-
   useEffect(() => {
     if (!order) return;
     setIsRefundable(!order.items.some((i) => i.fulfilled_quantity === null));
@@ -56,6 +56,7 @@ export default function Page({ params }: any) {
                 >
                   Swap Tickets
                 </Link>
+                <ReprocessOrderButton id={order.id} classNames={"btn btn-sm"} />
               </div>
             </div>
           </div>

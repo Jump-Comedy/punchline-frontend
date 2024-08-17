@@ -1813,11 +1813,18 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
     }),
+    reprocessOrder: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/admin/ops/orders/${id}/order-placed-event`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useReprocessOrderMutation,
   useDeleteStoreProductCacheMutation,
   useDeleteVariantMutation,
   useAddVariantMutation,
