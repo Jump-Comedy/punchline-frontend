@@ -19,7 +19,7 @@ type OrderListProps = {
 const itemsInfo = (order: Order) => {
   const result = order.items.map((i) => (
     <div key={i.id} className={"flex flex-col"}>
-      <div>{i.variant.product.title}</div>
+      <div>{i.variant.product?.title}</div>
       <div>
         {formatDate2(i.variant.startsAt, {
           hide_year_if_current: true,
