@@ -16,6 +16,21 @@ type OrderListProps = {
   hideTotals?: boolean;
 };
 
+const itemsInfo = (order: Order) => {
+  const result = order.items.map((i) => (
+    <div key={i.id} className={"flex flex-col"}>
+      <div>{i.variant.product.title}</div>
+      <div>
+        {formatDate2(i.variant.startsAt, {
+          hide_year_if_current: true,
+        })}{" "}
+        - {i.quantity}
+      </div>
+    </div>
+  ));
+  return <>{result}</>;
+};
+
 export default function OrderList({ orders, hideTotals }: OrderListProps) {
   if (!orders) return <div></div>;
   if (orders.length === 0) {
@@ -61,6 +76,9 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                 {!hideTotals && (
                   <TableColumn>
                     {formatAmount(item.currency_code, item.total)}
+                    <div className={"text-gray-500 text-xs"}>
+                      {itemsInfo(item)}
+                    </div>
                   </TableColumn>
                 )}
                 <TableColumn>
