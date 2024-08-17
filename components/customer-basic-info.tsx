@@ -18,10 +18,9 @@ export default function CustomerBasicInfo({
           <div className={"flex flex-col"}>
             <div>
               {customer.last_name}, {customer.first_name}
-              {avoidEmail &&
-                !customer.last_name &&
-                !customer.first_name &&
-                customer.email}
+              {!customer.last_name && !customer.first_name && (
+                <div>{customer.email}</div>
+              )}
             </div>
             {avoidEmail ? (
               ""
