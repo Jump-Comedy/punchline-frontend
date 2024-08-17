@@ -122,6 +122,10 @@ export default function Page({ params }: any) {
           Create Page
         </button>
       </PageNameNew>
+      <p className={"mb-6"}>
+        You can re-order the pages in the menu by dragging them up or down.
+        Click on a page to see other options.
+      </p>
       <div className={"flex"}>
         <div className={"w-fit whitespace-nowrap"}>
           {pages.length > 0 && (
