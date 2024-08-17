@@ -2,8 +2,6 @@
 import useBrands from "@hooks/brands";
 import { PageNameNew } from "@components/page-name-new";
 import React, { useState } from "react";
-import TableWrapper from "@components/tables/table-wrapper";
-import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
@@ -12,12 +10,12 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import Link from "next/link";
-import SmallThumbnail from "@components/small-thumbnail";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { Brand } from "@models/models";
 import { FaLink } from "react-icons/fa";
 import { useDocumentTitle } from "usehooks-ts";
 import Image from "next/image";
+import CardImage from "@components/card-image";
 
 function getUrl(b: Brand) {
   return b.domain ? b.domain : `https://jumpcomedy.com/b/${b.slug}`;
@@ -56,56 +54,48 @@ export default function Page() {
       </PageNameNew>
 
       {brands.length > 0 ? (
-        <TableWrapper>
-          <thead className="bg-gray-50">
-            <tr>
-              <th></th>
-              <TableColumn heading={true}>Name</TableColumn>
-              <TableColumn heading={true}>Pages</TableColumn>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {brands.map((b) => (
-              <tr key={b.id}>
-                <TableColumn>
-                  <div className="w-16 md:w-24 h-auto">
-                    <Image
-                      alt={"Logo"}
-                      src={b.thumbnail}
-                      width={0}
-                      height={0}
-                      sizes="100vw"
-                      style={{ width: "100%", height: "auto" }} // optional
-                    />
-                  </div>
-                </TableColumn>
-                <TableColumn>
-                  <div className={"flex flex-col"}>
-                    <Link
-                      className={"link"}
-                      href={`/admin/brands/${b.id}/settings`}
-                    >
-                      {b.name}
-                    </Link>
-                    <div className={"text-xs flex gap-x-2 items-center"}>
-                      <div>{getUrl(b)}</div>
-                      <div>
-                        <Link href={getUrl(b)} target={"_blank"}>
-                          <FaLink />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </TableColumn>
-                <TableColumn>
-                  <Link className={"link"} href={`/admin/brands/${b.id}/pages`}>
+        <div className={"flex gap-4 flex-wrap"}>
+          {brands.map((b) => (
+            <CardImage
+              image={
+                <Image
+                  alt={"Logo"}
+                  src={b.thumbnail}
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  style={{ maxHeight: "125px", width: "auto", height: "auto" }} // optional
+                />
+              }
+              title={b.name}
+              actions={
+                <>
+                  <Link
+                    className={"btn btn-primary btn-sm"}
+                    href={`/admin/brands/${b.id}/settings`}
+                  >
+                    Manage Settings
+                  </Link>
+                  <Link
+                    className={"btn btn-primary btn-sm"}
+                    href={`/admin/brands/${b.id}/pages`}
+                  >
                     Manage Pages
                   </Link>
-                </TableColumn>
-              </tr>
-            ))}
-          </tbody>
-        </TableWrapper>
+                </>
+              }
+            >
+              <div className={"mb-6 text-xs flex gap-x-2 items-center"}>
+                <div>{getUrl(b)}</div>
+                <div>
+                  <Link href={getUrl(b)} target={"_blank"}>
+                    <FaLink />
+                  </Link>
+                </div>
+              </div>
+            </CardImage>
+          ))}
+        </div>
       ) : (
         <EmptyListState list={brands} message={"No brands exist"} />
       )}
