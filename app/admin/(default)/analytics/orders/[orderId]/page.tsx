@@ -11,6 +11,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import ReprocessOrderButton from "@components/reprocess-order-button";
+import DeleteOrderCache from "@components/delete-order-cache";
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
@@ -57,6 +58,7 @@ export default function Page({ params }: any) {
                   Swap Tickets
                 </Link>
                 <ReprocessOrderButton id={order.id} classNames={"btn btn-sm"} />
+                <DeleteOrderCache id={order.id} classNames={"btn btn-sm"} />
               </div>
             </div>
           </div>
