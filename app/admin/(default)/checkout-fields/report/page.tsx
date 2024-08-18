@@ -2,7 +2,10 @@
 import CheckoutFieldsTabs from "@components/checkout-fields-tabs";
 import * as React from "react";
 import { PageNameNew } from "@components/page-name-new";
-import { useLazyGetCheckoutFieldReportQuery } from "@store/adsSlice";
+import {
+  useGetCheckoutFieldReportCsvMutation,
+  useLazyGetCheckoutFieldReportQuery,
+} from "@store/adsSlice";
 import useProductsToManage from "@hooks/products-to-manage";
 import { EventListFilterTypes, Product } from "@models/models";
 import Select, { SingleValue } from "react-select";
@@ -11,12 +14,26 @@ import DataGrid from "react-data-grid";
 import { formatDate } from "@utils/date";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
+import { useRef, useState } from "react";
+import downloadFile from "@utils/download-file";
 
 export default function Page() {
   const [getCheckoutFieldReport] = useLazyGetCheckoutFieldReportQuery();
+  const [getCheckoutFieldReportCsv] = useGetCheckoutFieldReportCsvMutation();
   const [report, setReport] = React.useState<any>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const account = useSelector(selectAccount);
+  const [productId, setProductId] = useState<string>();
+  const downloadLinkRef = useRef<any>(null);
+
+  const handleGetCheckoutFieldReportCsv = async (product_id: string) => {
+    if (!account) return;
+    const blobUrl = await getCheckoutFieldReportCsv({
+      product_id,
+      account_id: account.id,
+    }).unwrap();
+    await downloadFile(blobUrl, `jump.csv`, downloadLinkRef);
+  };
 
   const getCheckoutFieldReportForProduct = (id: string) => {
     if (!account) return;
@@ -42,11 +59,19 @@ export default function Page() {
             onChange={(e: SingleValue<Product>) => {
               if (e) {
                 getCheckoutFieldReportForProduct(e?.id);
+                setProductId(e?.id);
+              } else {
+                setProductId(undefined);
               }
             }}
           />
         </div>
       </div>
+      {productId && (
+        <button onClick={() => handleGetCheckoutFieldReportCsv(productId)}>
+          Download as CSV
+        </button>
+      )}
       {report && report.length && (
         <div className={"mt-10"}>
           <DataGrid
@@ -84,6 +109,7 @@ export default function Page() {
         </div>
       )}
       {report && report.length === 0 && <div>No data</div>}
+      <a ref={downloadLinkRef}></a>
     </div>
   );
 }
