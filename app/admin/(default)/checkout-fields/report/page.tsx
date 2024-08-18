@@ -3,7 +3,7 @@ import CheckoutFieldsTabs from "@components/checkout-fields-tabs";
 import * as React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import {
-  useGetCheckoutFieldReportCsvMutation,
+  useLazyGetCheckoutFieldReportCsvQuery,
   useLazyGetCheckoutFieldReportQuery,
 } from "@store/adsSlice";
 import useProductsToManage from "@hooks/products-to-manage";
@@ -19,7 +19,7 @@ import downloadFile from "@utils/download-file";
 
 export default function Page() {
   const [getCheckoutFieldReport] = useLazyGetCheckoutFieldReportQuery();
-  const [getCheckoutFieldReportCsv] = useGetCheckoutFieldReportCsvMutation();
+  const [getCheckoutFieldReportCsv] = useLazyGetCheckoutFieldReportCsvQuery();
   const [report, setReport] = React.useState<any>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const account = useSelector(selectAccount);

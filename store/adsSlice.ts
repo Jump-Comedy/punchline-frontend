@@ -412,14 +412,13 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: AdditionalCheckoutField[] }) =>
         response.data,
     }),
-    getCheckoutFieldReportCsv: builder.mutation<
+    getCheckoutFieldReportCsv: builder.query<
       string,
       { account_id: string; product_id: string }
     >({
       query(payload) {
         return {
           url: `/api/products/${payload.product_id}/checkout-field-values?format=csv&account_id=${payload.account_id}`,
-          method: "POST",
           responseHandler: async (response) =>
             window.URL.createObjectURL(await response.blob()),
           cache: "no-cache",
@@ -959,7 +958,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useGetCheckoutFieldReportCsvMutation,
+  useLazyGetCheckoutFieldReportCsvQuery,
   useSortPageMutation,
   useDeletePageMutation,
   useUpdatePageSettingMutation,
