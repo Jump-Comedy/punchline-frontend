@@ -16,6 +16,7 @@ import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useRef, useState } from "react";
 import downloadFile from "@utils/download-file";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {
   const [getCheckoutFieldReport] = useLazyGetCheckoutFieldReportQuery();
@@ -26,14 +27,17 @@ export default function Page() {
   const [productId, setProductId] = useState<string>();
   const downloadLinkRef = useRef<any>(null);
 
-  const handleGetCheckoutFieldReportCsv = async (product_id: string) => {
-    if (!account) return;
-    const blobUrl = await getCheckoutFieldReportCsv({
-      product_id,
-      account_id: account.id,
-    }).unwrap();
-    await downloadFile(blobUrl, `jump.csv`, downloadLinkRef);
-  };
+  const handleGetCheckoutFieldReportCsv = useErrorHandler(
+    async (product_id: string) => {
+      if (!account) return;
+      const blobUrl = await getCheckoutFieldReportCsv({
+        product_id,
+        account_id: account.id,
+      }).unwrap();
+      await downloadFile(blobUrl, `jump.csv`, downloadLinkRef);
+    },
+    { successMessage: "Downloaded file" },
+  );
 
   const getCheckoutFieldReportForProduct = (id: string) => {
     if (!account) return;
@@ -68,7 +72,10 @@ export default function Page() {
         </div>
       </div>
       {productId && (
-        <button onClick={() => handleGetCheckoutFieldReportCsv(productId)}>
+        <button
+          className={"btn btn-sm btn-secondary mt-4"}
+          onClick={() => handleGetCheckoutFieldReportCsv(productId)}
+        >
           Download as CSV
         </button>
       )}
