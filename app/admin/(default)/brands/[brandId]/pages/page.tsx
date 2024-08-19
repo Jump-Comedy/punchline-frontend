@@ -36,6 +36,8 @@ import {
 } from "@dnd-kit/sortable";
 import { SortableItem } from "@components/sortable-item";
 import { FaGrip } from "react-icons/fa6";
+import { FaExternalLinkAlt } from "react-icons/fa";
+import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
 
 export default function Page({ params }: any) {
   const { brand, refetch: refreshBrands } = useBrand(params.brandId);
@@ -205,6 +207,8 @@ export default function Page({ params }: any) {
                     defaultChecked={page.is_external}
                     onValue={true}
                     offValue={false}
+                    offText={"This is a page you design using the editor."}
+                    onText={"This is a link to a page you specify."}
                     onSave={async (value: string) => {
                       await handleUpdatePageSetting({
                         page_id: page.id,
@@ -223,7 +227,18 @@ export default function Page({ params }: any) {
                         value: page.url,
                       }}
                       onSave={handleUpdatePageSetting}
-                      display={page.url}
+                      display={
+                        <div className={"flex gap-x-2 items-center"}>
+                          <div>{page.url ? page.url : "No link specified"}</div>
+                          {page.url && (
+                            <div>
+                              <a href={page.url} target={"_blank"}>
+                                <FaExternalLinkAlt />
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      }
                       emptyDisplay={"No URL specified"}
                     >
                       {(props: any) => <TextInput name={"value"} />}
@@ -257,6 +272,13 @@ export default function Page({ params }: any) {
                     >
                       Design Page
                     </Link>
+                    <a
+                      className={"link"}
+                      target={"_blank"}
+                      href={getMenuItemResolvedUrl(brand, page)}
+                    >
+                      View Page
+                    </a>
                   </div>
                 </GridItem>
               </>
