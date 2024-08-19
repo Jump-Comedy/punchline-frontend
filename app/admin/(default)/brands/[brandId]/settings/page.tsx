@@ -226,7 +226,9 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
-      <GridHeader title={"Website Color Settings"} />
+      <GridHeader
+        title={"Website Color Settings (Applied to Custom Domains)"}
+      />
 
       <BrandThemeColorSettingField
         name={"Site Background Color"}
