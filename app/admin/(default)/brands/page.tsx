@@ -16,6 +16,7 @@ import { FaLink } from "react-icons/fa";
 import { useDocumentTitle } from "usehooks-ts";
 import Image from "next/image";
 import CardImage from "@components/card-image";
+import { isMobile } from "react-device-detect";
 
 function getUrl(b: Brand) {
   return b.domain ? b.domain : `https://jumpcomedy.com/b/${b.slug}`;
@@ -65,7 +66,11 @@ export default function Page() {
                   width={0}
                   height={0}
                   sizes="100vw"
-                  style={{ maxHeight: "125px", width: "auto", height: "auto" }} // optional
+                  style={{
+                    maxHeight: isMobile ? "75px" : "125px",
+                    width: "auto",
+                    height: "auto",
+                  }} // optional
                 />
               }
               title={b.name}
