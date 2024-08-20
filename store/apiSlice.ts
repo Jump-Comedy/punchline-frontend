@@ -1778,7 +1778,6 @@ export const apiSlice = createApi({
         url: `/admin/products/${payload.product_id}/attributes`,
         method: "POST",
         body: { name: payload.name, value: payload.value },
-        cache: "no-cache",
       }),
     }),
     updateVariantAttribute: builder.mutation<
