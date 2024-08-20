@@ -11,7 +11,6 @@ import {
   useDeleteSpoofUserMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
-import toast from "react-hot-toast";
 
 export default function Page() {
   const { data: users = [], isLoading } = useGetAdminUsersQuery();
@@ -30,13 +29,7 @@ export default function Page() {
       console.log("spoofed amplify");
       localStorage.removeItem("accountId");
     },
-    {
-      successMessage: "User spoofed",
-      onErrorHandler: (error) => {
-        console.log("Error is ", error);
-        toast.error(error.message);
-      },
-    },
+    { successMessage: "User spoofed" },
   );
 
   const deleteSpoofedUserHandler = useErrorHandler(
