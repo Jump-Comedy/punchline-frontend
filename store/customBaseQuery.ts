@@ -12,20 +12,15 @@ const baseQuery = () =>
     prepareHeaders: (headers, { getState, endpoint }) => {
       console.log("in prepare headers...", endpoint);
       const adminUser = (getState() as any).user.admin;
-      console.log("admin user is ", adminUser);
       if (adminUser) {
-        console.log("TOKEN IS ", adminUser.api_token);
+        console.log("is admin user");
         headers.set("x-medusa-access-token", `${adminUser.api_token}`);
       }
       const customer = (getState() as any).user.customer;
-      console.log("CUSTOMER Is ", customer);
       if (customer && customer.metadata) {
-        console.log("cusotmer api token ", customer.metadata.api_token);
+        console.log("is customer");
         headers.set("x-medusa-access-token", `${customer.metadata.api_token}`);
       }
-
-      console.log("returning headers ", headers);
-      console.log("ENTRIES ARE ", headers.entries());
       return headers;
     },
     cache: "no-cache",
