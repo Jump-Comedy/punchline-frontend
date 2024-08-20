@@ -18,6 +18,7 @@ const baseQuery = fetchBaseQuery({
     }
     return headers;
   },
+  cache: "no-cache",
   credentials: "include", // This allows server to set cookies
 });
 export const baseQueryWithReauth: BaseQueryFn<
@@ -30,6 +31,7 @@ export const baseQueryWithReauth: BaseQueryFn<
 
 export const reportingBaseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_REPORTING_SERVICE_BASE_URL as string,
+  cache: "no-cache",
   credentials: "include", // This allows server to set cookies
 });
 
@@ -42,5 +44,6 @@ export const adsBaseQuery = fetchBaseQuery({
     }
     return headers;
   },
+  cache: "no-cache",
   credentials: "include",
 });
