@@ -1,5 +1,4 @@
 "use client";
-import { useFeatureFlagEnabled, usePostHog } from "posthog-js/react";
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
 import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
@@ -278,7 +277,6 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const pathname = usePathname() as string;
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
-  const posthog = usePostHog();
   const nav = getNav();
 
   useEffect(() => {
@@ -311,7 +309,6 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const logout = async () => {
     logoutAdminUser();
     localStorage.removeItem("accountId");
-    posthog.reset();
     window.location.href = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/logout`;
   };
   return (
