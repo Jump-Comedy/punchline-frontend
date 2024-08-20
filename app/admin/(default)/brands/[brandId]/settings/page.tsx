@@ -21,7 +21,6 @@ import GridItem from "@components/grid-item";
 import { BRAND_THEME_SETTING_KEYS } from "@store/site-slice";
 import BrandThemeColorSettingField from "@components/brand-color-theme-setting-field";
 import GridHeader from "@components/grid-header";
-import { FaExternalLinkAlt } from "react-icons/fa";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -99,17 +98,9 @@ export default function Page({ params }: any) {
       >
         <EditableField
           initialValues={{ value: brand.slug, name: "slug" }}
-          display={
-            <div className={"flex gap-x-2 items-center"}>
-              <div>jumpcomedy.com/b/{brand.slug}</div>
-              <div>
-                <a target="_blank" href={`/b/${brand.slug}`}>
-                  <FaExternalLinkAlt />
-                </a>
-              </div>
-            </div>
-          }
+          display={<div>jumpcomedy.com/b/{brand.slug}</div>}
           onSave={handleUpdateBrandSetting}
+          emptyDisplay={"Add Slug"}
         >
           {(props: any) => (
             <div>
