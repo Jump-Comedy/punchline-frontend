@@ -20,6 +20,7 @@ const baseQuery = () =>
       const customer = (getState() as any).user.customer;
       console.log("CUSTOMER Is ", customer);
       if (customer && customer.metadata) {
+        console.log("cusotmer api token ", customer.metadata.api_token);
         headers.set("x-medusa-access-token", `${customer.metadata.api_token}`);
       }
 
