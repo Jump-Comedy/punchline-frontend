@@ -29,7 +29,6 @@ import { Message } from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
 import { useCart } from "@hooks/cart";
-import { usePostHog } from "posthog-js/react";
 import { FaSpinner } from "react-icons/fa";
 import MoreFromCreatorLink from "@components/more-from-category-link";
 import Image from "next/image";
@@ -76,10 +75,9 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [availableForSale, setIsAvailableForSale] = useState(false);
   const [hasPricesForCartRegion, setHasPricesForCartRegion] =
     useState<boolean>();
-  const posthog = usePostHog();
 
   useEffect(() => {
-    if (!cart?.region?.currency_code || !posthog) return;
+    if (!cart?.region?.currency_code) return;
     const cartCurrency = cart.region.currency_code;
     const productCurrencies = product.variants.flatMap((v) =>
       v.prices.map((p) => p.currency_code),
@@ -109,17 +107,6 @@ export default function ProductDetail({ product }: { product: Product }) {
       setHasPricesForCartRegion(true);
     }
   }, [cart, product]);
-
-  useEffect(() => {
-    if (!posthog) return;
-    posthog.capture("product_page_viewed", {
-      custom: {
-        productId: product.id,
-        accountId: product.account.id,
-        productHandle: product.handle,
-      },
-    });
-  }, [posthog]);
 
   const addToCart = async (
     action: string,
