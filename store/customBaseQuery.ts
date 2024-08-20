@@ -24,6 +24,7 @@ const baseQuery = () =>
       }
 
       console.log("returning headers ", headers);
+      console.log("ENTRIES ARE ", headers.entries());
       return headers;
     },
     cache: "no-cache",
