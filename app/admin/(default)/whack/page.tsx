@@ -73,7 +73,7 @@ export default function Page() {
                 <td>{item.email}</td>
                 <td>
                   <button
-                    onClick={(e) => spoofUserHandler(item.id)}
+                    onClick={async (e) => await spoofUserHandler(item.id)}
                     className="btn btn-link"
                   >
                     Spoof
