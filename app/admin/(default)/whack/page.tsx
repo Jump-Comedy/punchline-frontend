@@ -22,11 +22,8 @@ export default function Page() {
 
   const spoofUserHandler = useErrorHandler(
     async (userId: string) => {
-      console.log("Spoofing ", userId);
       await spoofUser(userId).unwrap();
-      console.log("Spoofed medusa");
       await spoofAmplifyUser(userId).unwrap();
-      console.log("spoofed amplify");
       localStorage.removeItem("accountId");
     },
     { successMessage: "User spoofed" },
