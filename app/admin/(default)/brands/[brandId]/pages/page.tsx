@@ -100,14 +100,8 @@ export default function Page({ params }: any) {
   );
 
   useEffect(() => {
-    if (!brand) return;
-    setPage(
-      page
-        ? brand.pages.find((p) => p.id === page.id)
-        : brand.pages
-          ? brand.pages[0]
-          : undefined,
-    );
+    if (!page || !brand) return;
+    setPage(brand.pages.find((p) => p.id === page.id));
   }, [brand]);
 
   useEffect(() => {
