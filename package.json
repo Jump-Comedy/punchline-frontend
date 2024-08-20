@@ -54,6 +54,7 @@
     "next-redux-wrapper": "^8.0.0",
     "pixi-viewport": "^5.0.2",
     "pixi.js": "^7.2.4",
+    "posthog-js": "^1.96.1",
     "qr-scanner": "^1.4.2",
     "qrcode": "^1.5.3",
     "quill": "^2.0.1",

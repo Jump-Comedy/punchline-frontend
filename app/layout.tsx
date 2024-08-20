@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { clearMessages } from "@store/messages-slice";
 import Script from "next/script";
 import Spinner from "@components/spinner";
+import { PHProvider } from "./providers";
 import { Toaster } from "react-hot-toast";
 
 export default function RootLayout({
@@ -44,13 +45,15 @@ export default function RootLayout({
       </Script>
       <html lang="en">
         <body>
-          <Providers>
-            <AppWrapper>
-              <Toaster />
-              <Spinner />
-              {children}
-            </AppWrapper>
-          </Providers>
+          <PHProvider>
+            <Providers>
+              <AppWrapper>
+                <Toaster />
+                <Spinner />
+                {children}
+              </AppWrapper>
+            </Providers>
+          </PHProvider>
         </body>
       </html>
     </>

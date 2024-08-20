@@ -19,6 +19,7 @@ import {
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
 import CartCompleteError from "../cart-complete-error";
+import { usePostHog } from "posthog-js/react";
 import UtmCampaignDetector from "../utm-campaign-detector";
 import Fallback from "../fallback";
 import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
@@ -31,17 +32,19 @@ export default function StoreLayout({ children }: any) {
   const [getCustomerUser, getCustomerUserStatus] =
     useLazyGetCustomerUserQuery();
   const dispatch = useAppDispatch();
+  const posthog = usePostHog();
   useEffect(() => {
     const load = async () => {
       const result: Customer = (await getCustomerUser()).data as Customer;
       if (result) {
+        posthog.identify(result.id, { email: result.email });
         dispatch(setCustomer(result));
       }
     };
     if (!loggedIn) {
       load();
     }
-  }, [getCustomerUser, dispatch, loggedIn]);
+  }, [getCustomerUser, dispatch, loggedIn, posthog]);
 
   const brand = useSelector(selectBrand);
   const site_background_color = useSelector(

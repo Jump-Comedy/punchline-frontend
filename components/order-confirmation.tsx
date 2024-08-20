@@ -11,6 +11,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import isGiftCardOnlyOrder from "../utils/is-gift-card-only-order";
 import { FaCircleNotch } from "react-icons/fa";
 import downloadFile from "../utils/download-file";
+import { usePostHog } from "posthog-js/react";
 import OrderPlacedTracker from "@components/order-placed-tracker";
 import { createPurchasePayload, sendGaEvent } from "@utils/google-analytics";
 import OrderPassEligibleEvents from "@components/order-pass-eligible-events";
@@ -27,6 +28,7 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
   const downloadLinkRef = useRef<any>(null);
   const [generatingTicketsIndicator, setGeneratingTicketsIndicator] =
     useState(true);
+  const posthog = usePostHog();
 
   const downloadTicketsHandler = useErrorHandler(
     async (orderId: string) => {
@@ -37,24 +39,48 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
   );
 
   useEffect(() => {
-    if (cartId) {
+    if (cartId && posthog) {
       const load = async () => {
         const orderByCardIdResult = await getOrderByCartId(cartId).unwrap();
         setOrder(orderByCardIdResult);
+        posthog.identify(orderByCardIdResult.customer_id, {
+          email: orderByCardIdResult.email,
+        });
         setTimeout(() => {
           setGeneratingTicketsIndicator(false);
         }, 5000);
       };
       load();
     }
-  }, [cartId, getOrderByCartId]);
+  }, [cartId, getOrderByCartId, posthog]);
 
   useEffect(() => {
-    if (!order) return;
+    if (!posthog || !order) return;
     for (const item of order.items) {
+      posthog.capture("order_placed", {
+        custom: {
+          productId: item.variant.product_id,
+          productTitle: item.variant.product.title,
+          startsAtUtc: item.variant.startsAtUtc,
+          startsAt: item.variant.startsAt,
+          variantId: item.variant_id,
+          accountId: item.variant.product.account.id,
+          itemId: item.id,
+          quantity: item.quantity,
+          cartId: item.cart_id,
+          itemTotal: item.total,
+          itemSubtotal: item.subtotal,
+          customerId: order.customer_id,
+          orderId: order.id,
+          orderTotal: order.total,
+          orderSubtotal: order.subtotal,
+          orderDisplayId: order.display_id,
+          email: order.email,
+        },
+      });
     }
     sendGaEvent("purchase", createPurchasePayload(order));
-  }, [order]);
+  }, [posthog, order]);
   if (order === undefined) return <></>;
   return (
     <>
