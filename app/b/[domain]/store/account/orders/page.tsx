@@ -34,13 +34,13 @@ export default function Page() {
 
   const downloadTickets = useErrorHandler(
     async (orderId: string) => {
+      const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
+      await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
       await updateProductAttribute({
         product_id: "prod_01GWJ1GN8Z7TQ4H585CRSP35Q7",
         value: Math.random() + "",
         name: "title",
       }).unwrap();
-      const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
-      await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
     },
     { successMessage: "Tickets Downloaded" },
   );
