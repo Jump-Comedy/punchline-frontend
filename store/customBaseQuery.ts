@@ -4,11 +4,13 @@ import type {
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query";
 import { fetchBaseQuery } from "@reduxjs/toolkit/query";
+import axios, { AxiosRequestConfig, AxiosError } from "axios";
 
 const baseQuery = () =>
   fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_MEDUSA_BASE_URL as string,
     prepareHeaders: (headers, { getState, endpoint }) => {
+      console.log("in prepare headers...", endpoint);
       const adminUser = (getState() as any).user.admin;
       if (adminUser) {
         headers.set("x-medusa-access-token", `${adminUser.api_token}`);
@@ -17,6 +19,7 @@ const baseQuery = () =>
       if (customer && customer.metadata) {
         headers.set("x-medusa-access-token", `${customer.metadata.api_token}`);
       }
+      console.log("returning headers ", headers);
       return headers;
     },
     cache: "no-cache",
@@ -48,3 +51,33 @@ export const adsBaseQuery = fetchBaseQuery({
   cache: "no-cache",
   credentials: "include",
 });
+
+const axiosBaseQuery =
+  ({
+    baseUrl,
+  }: {
+    baseUrl: string;
+  }): BaseQueryFn<
+    {
+      url: string;
+      method: AxiosRequestConfig["method"];
+      data?: AxiosRequestConfig["data"];
+      params?: AxiosRequestConfig["params"];
+    },
+    unknown,
+    unknown
+  > =>
+  async ({ url, method, data, params }) => {
+    try {
+      const result = await axios({ url: baseUrl + url, method, data, params });
+      return { data: result.data };
+    } catch (axiosError) {
+      let err = axiosError as AxiosError;
+      return {
+        error: {
+          status: err.response?.status,
+          data: err.response?.data || err.message,
+        },
+      };
+    }
+  };
