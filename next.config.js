@@ -18,7 +18,7 @@ const nextConfig = {
       },
     ],
   },
-  reactStrictMode: false,
+  reactStrictMode: true,
   swcMinify: true,
   async redirects() {
     const response = await fetch(
