@@ -21,23 +21,14 @@ export default function Page() {
   const [spoofAmplifyUser] = useCreateSpoofUserMutation();
   const [deleteAmplifyUser] = useDeleteSpoofUserMutation();
 
-  const spoofUserHandler = useErrorHandler(
-    async (userId: string) => {
-      console.log("Spoofing ", userId);
-      await spoofUser(userId).unwrap();
-      console.log("Spoofed medusa");
-      await spoofAmplifyUser(userId).unwrap();
-      console.log("spoofed amplify");
-      localStorage.removeItem("accountId");
-    },
-    {
-      successMessage: "User spoofed",
-      onErrorHandler: (error) => {
-        console.log("Error is ", error);
-        toast.error(error.message);
-      },
-    },
-  );
+  const spoofUserHandler = async (userId: string) => {
+    console.log("Spoofing ", userId);
+    await spoofUser(userId).unwrap();
+    console.log("Spoofed medusa");
+    await spoofAmplifyUser(userId).unwrap();
+    console.log("spoofed amplify");
+    localStorage.removeItem("accountId");
+  };
 
   const deleteSpoofedUserHandler = useErrorHandler(
     async () => {
