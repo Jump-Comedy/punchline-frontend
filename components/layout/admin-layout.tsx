@@ -82,7 +82,7 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
-    name: "My Profile",
+    name: "Comic Profile",
     href: "/admin/comic/profile/edit",
     icon: FaAddressCard,
     current: false,

@@ -191,7 +191,7 @@ export default [
   {
     title: "Tip Comics",
     description:
-      "Tip comics who made you laugh by visiting their profile page - the money goes directly to the comic instantly.",
+      "Tip comics who made you laugh by visiting their comic profile page - the money goes directly to the comic instantly.",
   },
 
   {
