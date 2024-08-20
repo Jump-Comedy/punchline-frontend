@@ -57,21 +57,30 @@ export default function SeatSelector() {
   useEffect(() => {
     if (!showSeatSelector || !cart) return;
     const load = async () => {
+      console.log("1...");
       const seating = cart.context.seating as Seating;
       const variantSeating = seating.variantSeating.find(
         (vs) => vs.seatSelections.length < vs.seatSelectionsRequired,
       );
       if (variantSeating) {
+        console.log("2...");
+
         const variant = await getVariant(variantSeating.variantId).unwrap();
+        console.log("3...");
+
         setVariant(variant);
         const seatSelectionsRequired = getNumSeatsNeedingToBeSelected(
           cart,
           variantSeating.variantId,
         );
+        console.log("3.1...");
+
         const seatAllocations = await getSeatAllocations({
           cartId: cart.id,
           variantId: variantSeating.variantId,
         }).unwrap();
+        console.log("4...");
+
         const seatingChart = await getSeatingChart(
           variant.seatingChart.id,
         ).unwrap();
