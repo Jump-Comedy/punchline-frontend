@@ -5,7 +5,6 @@ import { Order } from "@medusajs/medusa";
 import {
   useDownloadPdfByOrderIdMutation,
   useLazyGetCustomerOrdersQuery,
-  useUpdateProductAttributeMutation,
 } from "@store/apiSlice";
 import { useStoreUser } from "@hooks/store-user";
 import { PaginationInput, usePagination } from "@hooks/pagination";
@@ -22,7 +21,6 @@ export default function Page() {
   const [getOrdersByCustomerId, result] = useLazyGetCustomerOrdersQuery();
   const [orders, setOrders] = useState<Partial<Order>[]>();
   const [downloadPdfByOrderId] = useDownloadPdfByOrderIdMutation();
-  const [updateProductAttribute] = useUpdateProductAttributeMutation();
 
   const loadItems = async (input: PaginationInput) => {
     if (!customer) return;
@@ -36,11 +34,6 @@ export default function Page() {
     async (orderId: string) => {
       const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
       await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
-      await updateProductAttribute({
-        product_id: "prod_01GWJ1GN8Z7TQ4H585CRSP35Q7",
-        value: Math.random() + "",
-        name: "title",
-      }).unwrap();
     },
     { successMessage: "Tickets Downloaded" },
   );

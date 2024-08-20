@@ -11,7 +11,6 @@ export default function FindMyTickets() {
 
   const submit = useErrorHandler(
     async (values) => {
-      console.log(values);
       await sendTicketsFromLastOrderByEmail(values.email).unwrap();
     },
     {

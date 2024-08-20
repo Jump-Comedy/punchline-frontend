@@ -80,7 +80,6 @@ export default function Page() {
         id: analyticsElement.id,
         account_id: account.id,
       };
-      console.log("pa ", payload);
       await updateAccountAnalyticsElement(payload).unwrap();
       setAnalyticsElement(undefined);
       setAnalyticsElementType(undefined);
