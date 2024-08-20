@@ -21,7 +21,6 @@
     "@paypal/react-paypal-js": "^8.5.0",
     "@pixi/react": "^7.1.0",
     "@reduxjs/toolkit": "^2.2.7",
-    "@sentry/nextjs": "^7.85.0",
     "@stripe/react-stripe-js": "^2.4.0",
     "@stripe/stripe-js": "^2.2.2",
     "@tailwindcss/aspect-ratio": "^0.4.2",
