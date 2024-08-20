@@ -12,7 +12,9 @@ const baseQuery = () =>
     prepareHeaders: (headers, { getState, endpoint }) => {
       console.log("in prepare headers...", endpoint);
       const adminUser = (getState() as any).user.admin;
+      console.log("admin user is ", adminUser);
       if (adminUser) {
+        console.log("TOKEN IS ", adminUser.api_token);
         headers.set("x-medusa-access-token", `${adminUser.api_token}`);
       }
       const customer = (getState() as any).user.customer;
