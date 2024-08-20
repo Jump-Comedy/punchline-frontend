@@ -47,6 +47,7 @@ export function useErrorHandler<T extends any[], R>(
         }
       }
     } catch (error) {
+      console.log("ERROR is ", error);
       if (options?.onErrorHandler) {
         options.onErrorHandler(error);
       }
