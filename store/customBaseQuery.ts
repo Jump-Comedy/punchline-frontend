@@ -18,9 +18,11 @@ const baseQuery = () =>
         headers.set("x-medusa-access-token", `${adminUser.api_token}`);
       }
       const customer = (getState() as any).user.customer;
+      console.log("CUSTOMER Is ", customer);
       if (customer && customer.metadata) {
         headers.set("x-medusa-access-token", `${customer.metadata.api_token}`);
       }
+
       console.log("returning headers ", headers);
       return headers;
     },
@@ -45,7 +47,9 @@ export const adsBaseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL as string,
   prepareHeaders: (headers, { getState, endpoint }) => {
     const adminUser = (getState() as any).user.admin;
+    console.log("ADM user is ", adminUser);
     if (adminUser) {
+      console.log("tok is ", adminUser.api_token);
       headers.set("Authorization", `Bearer ${adminUser.api_token}`);
     }
     return headers;
