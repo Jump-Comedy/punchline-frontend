@@ -61,7 +61,6 @@ export function useErrorHandler<T extends any[], R>(
       } else {
         toast.error(errorMessage);
       }
-      throw error;
     }
     if (options?.showLoader) {
       dispatch(setIsLoading(false));
