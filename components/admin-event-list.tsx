@@ -317,7 +317,7 @@ export default function AdminEventList({
                     Tickets
                   </TableColumn>
                   <TableColumn heading={true}>Options</TableColumn>
-                  <TableColumn heading={true}>Location</TableColumn>
+                  <TableColumn heading={true}>City</TableColumn>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 bg-white">
@@ -381,14 +381,8 @@ export default function AdminEventList({
                     </TableColumn>
                     <TableColumn>
                       <span className={"text-gray-500 font-normal"}>
-                        {p.venueArrangement.venue.is_virtual ? (
-                          p.venueArrangement.venue.description
-                        ) : (
-                          <>
-                            {p.venueArrangement.venue.city.name},{" "}
-                            {p.venueArrangement.venue.province}
-                          </>
-                        )}
+                        {p.venueArrangement.venue.city.name},{" "}
+                        {p.venueArrangement.venue.province}
                       </span>
                     </TableColumn>
                   </tr>
