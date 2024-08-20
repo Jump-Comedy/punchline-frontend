@@ -12,6 +12,7 @@ import {
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import toast from "react-hot-toast";
+import { useCallback } from "react";
 
 export default function Page() {
   const { data: users = [], isLoading } = useGetAdminUsersQuery();
@@ -21,14 +22,17 @@ export default function Page() {
   const [spoofAmplifyUser] = useCreateSpoofUserMutation();
   const [deleteAmplifyUser] = useDeleteSpoofUserMutation();
 
-  const spoofUserHandler = async (userId: string) => {
-    console.log("Spoofing ", userId);
-    await spoofUser(userId).unwrap();
-    console.log("Spoofed medusa");
-    await spoofAmplifyUser(userId).unwrap();
-    console.log("spoofed amplify");
-    localStorage.removeItem("accountId");
-  };
+  const spoofUserHandler = useCallback(
+    async (userId: string) => {
+      console.log("Spoofing ", userId);
+      await spoofUser(userId).unwrap();
+      console.log("Spoofed medusa");
+      await spoofAmplifyUser(userId).unwrap();
+      console.log("spoofed amplify");
+      localStorage.removeItem("accountId");
+    },
+    [spoofUser, spoofAmplifyUser],
+  );
 
   const deleteSpoofedUserHandler = useErrorHandler(
     async () => {
@@ -64,7 +68,7 @@ export default function Page() {
                 <td>{item.email}</td>
                 <td>
                   <button
-                    onClick={async (e) => await spoofUserHandler(item.id)}
+                    onClick={(e) => spoofUserHandler(item.id)}
                     className="btn btn-link"
                   >
                     Spoof
