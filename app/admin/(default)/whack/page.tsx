@@ -15,7 +15,7 @@ import toast from "react-hot-toast";
 import { useCallback } from "react";
 
 export default function Page() {
-  const { data: users, isLoading } = useGetAdminUsersQuery();
+  const { data: users = [], isLoading } = useGetAdminUsersQuery();
 
   const [spoofUser] = useSpoofUserMutation();
   const [deleteSpoofedUser] = useDeleteSpoofedUserMutation();
@@ -24,10 +24,10 @@ export default function Page() {
 
   const spoofUserHandler = useCallback(
     async (userId: string) => {
-      console.log("Spoofing ", userId, spoofUser);
-      await spoofUser(userId);
+      console.log("Spoofing ", userId);
+      await spoofUser(userId).unwrap();
       console.log("Spoofed medusa");
-      await spoofAmplifyUser(userId);
+      await spoofAmplifyUser(userId).unwrap();
       console.log("spoofed amplify");
       localStorage.removeItem("accountId");
     },
@@ -43,7 +43,6 @@ export default function Page() {
     { successMessage: "Spoofed user removed." },
   );
 
-  if (!users) return <div>Loading...</div>;
   return (
     <>
       <div>
