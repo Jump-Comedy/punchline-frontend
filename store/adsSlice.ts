@@ -953,11 +953,24 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    updateParticipantSetting: builder.mutation<
+      { status: string },
+      { participant_id: string; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/api/participants/${payload.participant_id}/settings`,
+        method: "POST",
+        body: { ...payload, participant_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateParticipantSettingMutation,
   useLazyGetCheckoutFieldReportCsvQuery,
   useSortPageMutation,
   useDeletePageMutation,

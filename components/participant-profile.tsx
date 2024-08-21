@@ -5,12 +5,10 @@ import { useErrorHandler } from "@hooks/error-handler";
 import React, { useEffect, useState } from "react";
 import AddLink from "./linktree/add-link";
 import UpdateParticipantSlug from "./linktree/update-participant-slug";
-import UpdateParticipantProfilePicture from "./linktree/update-participant-profile-picture";
 import { makeSlugUrl } from "@utils/slug";
 import QrCode from "./qr-code";
 import Link from "next/link";
 import Profile from "./linktree/profile";
-import UpdateParticipantProfile from "./linktree/update-participant-profile";
 import {
   useAddParticipantContentBlockMutation,
   useDeleteParticipantContentBlockMutation,
@@ -18,6 +16,12 @@ import {
   useToggleContentBlockMutation,
   useUpdateContentBlockMutation,
 } from "../store/apiSlice";
+import { useUpdateParticipantSettingMutation } from "@store/adsSlice";
+import GridItem from "@components/grid-item";
+import { EditableField } from "@components/forms/editable-field";
+import Image from "next/image";
+import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import { TextInput } from "@components/forms/text-input";
 
 export type ParticipantContentBlockValues = {
   contentBlockId?: string;
@@ -41,6 +45,8 @@ export default function ParticipantProfile({
     useParticipant(participantId);
   const { participantContentBlocks, refetch } =
     useParticipantContentBlocks(participantId);
+  const [updateParticipantSetting] = useUpdateParticipantSettingMutation();
+
   const [addParticipantContentBlock] = useAddParticipantContentBlockMutation();
   const [updateContentBlock] = useUpdateContentBlockMutation();
   const [deleteParticipantContentBlock] =
@@ -51,6 +57,21 @@ export default function ParticipantProfile({
 
   const [addLinkBlock, setAddLinkBlock] = useState(false);
 
+  const handleUpdateParticipantSetting = useErrorHandler(
+    async (values) => {
+      if (!participant) return;
+      await updateParticipantSetting({
+        value: values.value,
+        name: values.name,
+        participant_id: participantId,
+      }).unwrap();
+      if (onParticipantUpdate) {
+        onParticipantUpdate();
+      }
+      participantRefetch();
+    },
+    { successMessage: "Updated setting" },
+  );
   useEffect(() => {
     participantRefetch();
     refetch();
@@ -114,19 +135,58 @@ export default function ParticipantProfile({
         }
       >
         <div className={"flex flex-col gap-4 w-full max-w-xl"}>
-          <UpdateParticipantProfilePicture
-            participant={participant}
-            onSuccess={() => participantRefetch()}
-          />
-          <UpdateParticipantProfile
-            participant={participant}
-            onSuccess={() => {
-              if (onParticipantUpdate) {
-                onParticipantUpdate();
+          <GridItem label={"Name"}>
+            <EditableField
+              initialValues={{ value: participant.name, name: "name" }}
+              display={participant.name}
+              onSave={handleUpdateParticipantSetting}
+            >
+              {(props: any) => <TextInput name={"value"} />}
+            </EditableField>
+          </GridItem>
+          <GridItem label={"Profile Pic"}>
+            <EditableField
+              initialValues={{
+                value: participant.picture,
+                name: "picture",
+              }}
+              display={
+                <>
+                  {participant.picture ? (
+                    <div className="w-32 h-auto">
+                      <Image
+                        alt={"Logo"}
+                        src={participant.picture}
+                        width={0}
+                        height={0}
+                        sizes="150vw"
+                        style={{ width: "100%", height: "auto" }} // optional
+                      />
+                    </div>
+                  ) : (
+                    "Add Logo"
+                  )}
+                </>
               }
-              participantRefetch();
-            }}
-          />
+              onSave={handleUpdateParticipantSetting}
+            >
+              {(props: any) => (
+                <SingleImageUploadAndDisplay formProps={props} name={"value"} />
+              )}
+            </EditableField>
+          </GridItem>
+          <GridItem label={"Profile"}>
+            <EditableField
+              initialValues={{
+                value: participant.profile,
+                name: "profile",
+              }}
+              display={participant.profile}
+              onSave={handleUpdateParticipantSetting}
+            >
+              {(props: any) => <TextInput name={"value"} textarea={true} />}
+            </EditableField>
+          </GridItem>
           <div className={"flex gap-x-2 place-content-start   "}>
             <button
               className={"btn btn-primary"}
