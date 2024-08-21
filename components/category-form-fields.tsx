@@ -49,7 +49,7 @@ export default function CategoryFormFields({
             <div>
               <TextInput label={"URL Suffix"} name={"handle"} />
               <p className="text-sm text-gray-500">
-                {makeSlugUrl(`/x/${props.values.handle}`)}
+                {makeSlugUrl(`x/${props.values.handle}`)}
               </p>
             </div>
             <TextInput textarea={true} name={"description"} />
