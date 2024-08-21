@@ -195,12 +195,14 @@ export default function ParticipantProfile({
             <EditableField
               initialValues={{ value: participant.slug, name: "slug" }}
               display={
-                <div className={"flex gap-x-2 items-center"}>
-                  <div>jumpcomedy.com/p/{participant.slug}</div>
-                  <div>
-                    <a target="_blank" href={`/p/${participant.slug}`}>
-                      <FaExternalLinkAlt />
-                    </a>
+                <div className={"flex flex-col gap-2"}>
+                  <div className={"flex gap-x-2 items-center"}>
+                    <div>jumpcomedy.com/p/{participant.slug}</div>
+                    <div>
+                      <a target="_blank" href={`/p/${participant.slug}`}>
+                        <FaExternalLinkAlt />
+                      </a>
+                    </div>
                   </div>
                   <div>
                     <CopyUrl path={`/p/${participant.slug}`}>
