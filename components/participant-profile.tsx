@@ -134,6 +134,16 @@ export default function ParticipantProfile({
         }
       >
         <div className={"flex flex-col gap-4 w-full max-w-xl"}>
+          <p>
+            This information on this page shows up on your comic profile page.
+            Here you can add social media links, your comic avatar, profile
+            information, and configure the URL for your comic profile page.
+          </p>
+          <p>
+            You can add comics to your shows and their info including social
+            media links appears on the event page.
+          </p>
+
           <GridHeader title={"Basic Settings"} />
           <GridItem label={"Name"} key={`name-${participant.id}`}>
             <EditableField
