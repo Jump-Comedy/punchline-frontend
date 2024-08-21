@@ -49,11 +49,7 @@ export default async function Page({ params }: any) {
                     height={200}
                     width={200}
                     className="w-24 h-24 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4"
-                    src={
-                      vp.participant.picture
-                        ? vp.participant.picture
-                        : "https://static.wikia.nocookie.net/simpsons/images/1/10/McBain_-_Let%27s_Get_Silly.jpg"
-                    }
+                    src={vp.participant.picture}
                   />
                   <div className={"text-xl font-bold"}>
                     How was {vp.participant.name}?

@@ -162,7 +162,7 @@ export default function ParticipantProfile({
                       />
                     </div>
                   ) : (
-                    "Add Logo"
+                    "Add Profile Pic"
                   )}
                 </>
               }

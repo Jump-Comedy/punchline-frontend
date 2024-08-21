@@ -6,14 +6,12 @@ export default function Avatar({ participant }: { participant: Participant }) {
   return (
     <div className="avatar flex justify-center">
       <div className="w-32 rounded-xl">
-        {participant.picture && (
-          <Image
-            alt={participant.name}
-            src={participant.picture}
-            height={300}
-            width={300}
-          />
-        )}
+        <Image
+          alt={participant.name}
+          src={participant.picture}
+          height={300}
+          width={300}
+        />
       </div>
     </div>
   );

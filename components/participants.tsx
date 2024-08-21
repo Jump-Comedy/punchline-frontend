@@ -26,17 +26,13 @@ export function Participants({ variantParticipants }: ParticipantsProps) {
               className="h-full flex items-center border-gray-200 border p-4 rounded-lg"
               style={{ backgroundColor: card_background_color }}
             >
-              <Link href={`/${p.slug}`}>
+              <Link href={`/p/${p.slug}`}>
                 <Image
                   alt="team"
                   height={200}
                   width={200}
                   className="w-24 h-24 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4"
-                  src={
-                    p.picture
-                      ? p.picture
-                      : "https://static.wikia.nocookie.net/simpsons/images/1/10/McBain_-_Let%27s_Get_Silly.jpg"
-                  }
+                  src={p.picture}
                 />
               </Link>
               <div className="flex-grow">

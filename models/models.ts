@@ -11,7 +11,6 @@ import {
 import { PaginationInput } from "@hooks/pagination";
 import { SeatStatus } from "@utils/seating-map/seat";
 import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
-
 export interface VenueArrangement {
   id: string;
   name: string;
