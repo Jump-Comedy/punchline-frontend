@@ -190,30 +190,6 @@ export default function Page({ params }: any) {
         </EditableField>
       </GridItem>
       <GridHeader title={"Web Settings"} />
-      <GridItem label={"Active Menu"}>
-        <EditableField
-          saveMessage={"Successfully updated default menu"}
-          valueType={"integer"}
-          initialValues={{
-            value: brand.default_menu?.id,
-            name: "default_menu",
-          }}
-          display={brand.default_menu?.name}
-          onSave={handleUpdateBrandSetting}
-          emptyDisplay={"Set Default Menu"}
-        >
-          {(props: any) => (
-            <SelectInput
-              defaultDisplay={"Select Menu"}
-              defaultDisplayValue={""}
-              name={"value"}
-              options={menus}
-              optionValueField={"id"}
-              optionDisplayField={"name"}
-            />
-          )}
-        </EditableField>
-      </GridItem>
       <GridItem
         bottom_border={false}
         label={"More From"}
