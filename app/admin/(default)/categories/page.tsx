@@ -34,7 +34,6 @@ export default function Page() {
           <thead className="bg-gray-50">
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>URL</TableColumn>
-            <TableColumn heading={true}>Created</TableColumn>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {categories.map((c) => (
@@ -49,6 +48,9 @@ export default function Page() {
                   >
                     {c.name}
                   </TableLink>
+                  <div className={"text-xs text-gray500"}>
+                    {formatDate(c.created_at)}
+                  </div>
                 </TableColumn>
                 <TableColumn>
                   <div className={"flex gap-x-4 items-center"}>
@@ -58,7 +60,6 @@ export default function Page() {
                     </Link>
                   </div>
                 </TableColumn>
-                <TableColumn>{formatDate(c.created_at)}</TableColumn>
               </tr>
             ))}
           </tbody>
