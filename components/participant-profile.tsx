@@ -22,6 +22,8 @@ import { EditableField } from "@components/forms/editable-field";
 import Image from "next/image";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { TextInput } from "@components/forms/text-input";
+import { FaExternalLinkAlt } from "react-icons/fa";
+import CopyUrl from "@components/copy-url";
 
 export type ParticipantContentBlockValues = {
   contentBlockId?: string;
@@ -135,7 +137,7 @@ export default function ParticipantProfile({
         }
       >
         <div className={"flex flex-col gap-4 w-full max-w-xl"}>
-          <GridItem label={"Name"}>
+          <GridItem label={"Name"} key={`name-${participant.id}`}>
             <EditableField
               initialValues={{ value: participant.name, name: "name" }}
               display={participant.name}
@@ -144,7 +146,7 @@ export default function ParticipantProfile({
               {(props: any) => <TextInput name={"value"} />}
             </EditableField>
           </GridItem>
-          <GridItem label={"Profile Pic"}>
+          <GridItem label={"Profile Pic"} key={`picture-${participant.id}`}>
             <EditableField
               initialValues={{
                 value: participant.picture,
@@ -175,7 +177,7 @@ export default function ParticipantProfile({
               )}
             </EditableField>
           </GridItem>
-          <GridItem label={"Profile"}>
+          <GridItem label={"Profile"} key={`profile-${participant.id}`}>
             <EditableField
               initialValues={{
                 value: participant.profile,
@@ -185,6 +187,37 @@ export default function ParticipantProfile({
               onSave={handleUpdateParticipantSetting}
             >
               {(props: any) => <TextInput name={"value"} textarea={true} />}
+            </EditableField>
+          </GridItem>
+          <GridItem
+            tooltip={"URL this person"}
+            label={"URL"}
+            key={`slug-${participant.id}`}
+          >
+            <EditableField
+              initialValues={{ value: participant.slug, name: "slug" }}
+              display={
+                <div className={"flex gap-x-2 items-center"}>
+                  <div>jumpcomedy.com/p/{participant.slug}</div>
+                  <div>
+                    <a target="_blank" href={`/p/${participant.slug}`}>
+                      <FaExternalLinkAlt />
+                    </a>
+                  </div>
+                  <div>
+                    <CopyUrl path={`/p/${participant.slug}`}>
+                      <div className={"btn btn-xs"}>Copy URL / QR Code</div>
+                    </CopyUrl>
+                  </div>
+                </div>
+              }
+              onSave={handleUpdateParticipantSetting}
+            >
+              {(props: any) => (
+                <div>
+                  <TextInput name={"value"} />
+                </div>
+              )}
             </EditableField>
           </GridItem>
           <div className={"flex gap-x-2 place-content-start   "}>
@@ -230,28 +263,6 @@ export default function ParticipantProfile({
         </div>
 
         <div className={"flex flex-col gap-y-2 items-center"}>
-          <div className={"flex gap-x-1"}>
-            <QrCode
-              downloadLinkText={"Download QR Code"}
-              showLinkOnly={true}
-              fileNameWithoutExtension={`profile-qrcode`}
-              data={makeSlugUrl(participant.slug)}
-            />
-            <div>
-              <Link
-                target={"_blank"}
-                className={"btn btn-sm"}
-                href={makeSlugUrl(participant.slug)}
-              >
-                Visit Profile
-              </Link>
-            </div>
-          </div>
-          <UpdateParticipantSlug
-            participant={participant}
-            onSuccess={() => participantRefetch()}
-          />
-
           <div className="mockup-phone">
             <div className="camera"></div>
             <div className="display">
