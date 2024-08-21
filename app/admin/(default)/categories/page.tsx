@@ -29,6 +29,11 @@ export default function Page() {
           Add Category
         </button>
       </PageNameNew>
+      <p>
+        Categories are mostly used to group events so that they can be packaged
+        as part of Gift Cards or Passes. You can also use categories to display
+        a subset of events on pages you create using Brands & Pages.
+      </p>
       {categories.length !== 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">

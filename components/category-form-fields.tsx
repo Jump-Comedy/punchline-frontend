@@ -13,7 +13,6 @@ type CategoryValues = {
   accountId: string;
   name: string;
   handle: string;
-  description: string;
 };
 type CategoryFormFieldsProps = {
   initialValues: CategoryValues;
@@ -45,14 +44,13 @@ export default function CategoryFormFields({
       {(props) => (
         <Form>
           <div className="mt-2 flex flex-col gap-y-4">
-            <TextInput label={"Collection Name"} name={"name"} />
+            <TextInput label={"Category Name"} name={"name"} />
             <div>
               <TextInput label={"URL Suffix"} name={"handle"} />
               <p className="text-sm text-gray-500">
                 {makeSlugUrl(`x/${props.values.handle}`)}
               </p>
             </div>
-            <TextInput textarea={true} name={"description"} />
             {mode == FormModes.CREATE && accounts && accounts.length > 1 && (
               <SelectInput
                 label={"Account"}
