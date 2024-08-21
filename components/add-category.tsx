@@ -37,7 +37,6 @@ export default function AddCategory(props: AddCategoryProps) {
             name: "",
             accountId: "",
             handle: "example",
-            description: "",
           }}
           submitButtonText={"Create Category"}
         />

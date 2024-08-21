@@ -45,7 +45,6 @@ export default function EditCategory(props: EditCategoryProps) {
             name: category.name,
             accountId: "",
             handle: category.handle,
-            description: category.description,
           }}
           submitButtonText={"Update Category"}
         />
