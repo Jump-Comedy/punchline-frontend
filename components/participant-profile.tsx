@@ -20,6 +20,7 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import { TextInput } from "@components/forms/text-input";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import CopyUrl from "@components/copy-url";
+import GridHeader from "@components/grid-header";
 
 export type ParticipantContentBlockValues = {
   contentBlockId?: string;
@@ -133,6 +134,7 @@ export default function ParticipantProfile({
         }
       >
         <div className={"flex flex-col gap-4 w-full max-w-xl"}>
+          <GridHeader title={"Basic Settings"} />
           <GridItem label={"Name"} key={`name-${participant.id}`}>
             <EditableField
               initialValues={{ value: participant.name, name: "name" }}
@@ -216,6 +218,19 @@ export default function ParticipantProfile({
               )}
             </EditableField>
           </GridItem>
+          <GridHeader title={"Profile Links"} />
+          <p>
+            Links you add here show up on your{" "}
+            <a
+              target={"_blank"}
+              className={"link"}
+              href={`/p/${participant.slug}`}
+            >
+              profile page
+            </a>
+            . Shows that you are tagged in are automatically added to your
+            profile page.
+          </p>
           <div className={"flex gap-x-2 place-content-start   "}>
             <button
               className={"btn btn-primary"}
@@ -224,7 +239,6 @@ export default function ParticipantProfile({
               + Add Link
             </button>
           </div>
-
           {addLinkBlock && (
             <AddLink
               openByDefault={true}
@@ -235,7 +249,6 @@ export default function ParticipantProfile({
               onSave={onAdd}
             />
           )}
-
           {participantContentBlocks.map((pcb, idx) => (
             <div key={pcb.id}>
               <AddLink
@@ -258,7 +271,7 @@ export default function ParticipantProfile({
           ))}
         </div>
 
-        <div className={"flex flex-col gap-y-2 items-center"}>
+        <div className={"hidden md:block gap-y-2 items-center"}>
           <div className="mockup-phone">
             <div className="camera"></div>
             <div className="display">
