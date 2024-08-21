@@ -26,7 +26,7 @@ export default async function Page() {
               className="grid grid-cols-1 sm:grid-cols-2 items-start"
             >
               <div className={"relative h-80 place-self-auto"}>
-                <Link href={`${p.slug}`}>
+                <Link href={`/p/${p.slug}`}>
                   <Image
                     className="grayscale object-cover h-80 w-full rounded-lg h-fit md:h-auto md:w-48"
                     src={p.picture}

@@ -4,10 +4,6 @@ import { useParticipantContentBlocks } from "@hooks/participant-content-blocks";
 import { useErrorHandler } from "@hooks/error-handler";
 import React, { useEffect, useState } from "react";
 import AddLink from "./linktree/add-link";
-import UpdateParticipantSlug from "./linktree/update-participant-slug";
-import { makeSlugUrl } from "@utils/slug";
-import QrCode from "./qr-code";
-import Link from "next/link";
 import Profile from "./linktree/profile";
 import {
   useAddParticipantContentBlockMutation,
@@ -190,7 +186,7 @@ export default function ParticipantProfile({
             </EditableField>
           </GridItem>
           <GridItem
-            tooltip={"URL this person"}
+            tooltip={"URL for this person"}
             label={"URL"}
             key={`slug-${participant.id}`}
           >

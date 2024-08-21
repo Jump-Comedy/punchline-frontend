@@ -40,7 +40,7 @@ export function Participants({ variantParticipants }: ParticipantsProps) {
                 />
               </Link>
               <div className="flex-grow">
-                <Link href={`/x/${p.slug}`}>
+                <Link href={`/p/${p.slug}`}>
                   <h2 className="text-gray-900 title-font font-medium">
                     {p.name}
                   </h2>
