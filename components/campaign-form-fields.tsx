@@ -79,7 +79,8 @@ export default function CampaignFormFields({
     SubscriberFilter[]
   >(initialValues.subscriberFilters);
   const { campaigns: sentCampaigns } = useCampaigns(CampaignStatus.SENT);
-  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL);
+  // TODO: Usage dynamic filtering at some point
+  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL, 100);
   function isStrategy(strategy: SendStrategy): boolean {
     return strategy.toString() === formProps.values.sendStrategy?.toString();
   }
