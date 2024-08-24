@@ -12,7 +12,11 @@ export const PAYMENT_STRATEGIES = [
   },
   {
     id: "skip-destination-account",
-    name: "One-time payment at the end",
+    name: "One-time payment at the end using Stripe",
+  },
+  {
+    id: "interac-email-money-transfer",
+    name: "One-time payment at the end using Interac Email Money Transfer",
   },
   {
     id: "hold",
@@ -110,7 +114,10 @@ export enum AnalyticsElementType {
   TRADABLE_BITS_PIXEL = "tradable-bits-pixel",
 }
 
-export function getNameFromId (id: string, nameList: {id: string, name: any}[]) : string | undefined {
-  const result = nameList.find(item => item.id === id);
+export function getNameFromId(
+  id: string,
+  nameList: { id: string; name: any }[],
+): string | undefined {
+  const result = nameList.find((item) => item.id === id);
   return result ? result.name : undefined;
 }

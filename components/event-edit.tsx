@@ -32,7 +32,9 @@ function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
     return "Every order is immediately paid out to your Stripe account";
   } else if (code === "skip-destination-account") {
-    return "A one-time payment is made 2-3 days after showtime";
+    return "A one-time payment to your Stripe is made 2-3 days after showtime";
+  } else if (code === "interac-email-money-transfer") {
+    return "A one-time Interac Email Money Transfer is made 2-3 days after showtime";
   } else if (code === "hold") {
     return "Manual arrangements will be made to pay you out";
   } else {
