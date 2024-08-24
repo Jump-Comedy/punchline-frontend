@@ -24,7 +24,7 @@ export default function FeedbackForm() {
         className="btn btn-xs btn-outline btn-secondary"
         onClick={() => setShowModal(true)}
       >
-        Send Feedback
+        Got a Question?
       </button>
       <dialog
         id="my_modal_5"
@@ -34,9 +34,10 @@ export default function FeedbackForm() {
           {(props) => (
             <Form>
               <div className="modal-box">
-                <h3 className="font-bold text-lg">Talk to Human</h3>
+                <h3 className="font-bold text-lg">Talk to a Human</h3>
                 <p>
-                  Need a feature? See a bug? Tell us and we&apos;ll get on it.
+                  Got a question? Need a feature? See a bug? Tell us and
+                  we&apos;ll get on it.
                 </p>
 
                 <TextInput textarea={true} name={"text"} />
