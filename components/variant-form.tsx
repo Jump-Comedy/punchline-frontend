@@ -252,7 +252,7 @@ export default function VariantForm({
                   </EditableField>
                 </GridItem>
                 <GridItem
-                  label={"Subtitle"}
+                  label={"Title"}
                   tooltip={
                     "Shown right on the ticket and next to show information. Fill this out if you want the user to read something for sure."
                   }
