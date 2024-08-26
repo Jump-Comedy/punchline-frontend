@@ -30,6 +30,7 @@ export default function EditDraftOrderInvite({
       <Formik
         initialValues={{
           id: draftOrderInvite.id,
+          name: draftOrderInvite.name,
           defaultTicketsPerShowPerEmail:
             draftOrderInvite.defaultTicketsPerShowPerEmail,
           maxTickets: draftOrderInvite.maxTickets,
@@ -40,6 +41,11 @@ export default function EditDraftOrderInvite({
         {(props) => (
           <Form>
             <div className="flex flex-col gap-x-6 gap-y-4">
+              <TextInput
+                label={"Name (optional)"}
+                placeholder={"So you can recognize this invite later"}
+                name={"name"}
+              />
               <TextInput
                 label={"Maximum Tickets per Showtime per Email"}
                 name={"maxTicketsPerShowPerEmail"}

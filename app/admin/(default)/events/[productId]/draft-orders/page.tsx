@@ -41,6 +41,7 @@ export type CreateLinkValues = {
 
 export type UpdateLinkValues = {
   id: string;
+  name?: string;
   maxTicketsPerShowPerEmail: number;
   defaultTicketsPerShowPerEmail: number;
   maxTickets: number;
@@ -159,6 +160,7 @@ export default function Page({ params }: any) {
             {invites.map((d) => (
               <tr key={d.id}>
                 <TableColumn classnames={"max-w-56"}>
+                  {d.name && <div className={"font-semibold"}>{d.name}</div>}
                   <button
                     className={"link text-left"}
                     onClick={() => setDraftOrderInvite(d)}
@@ -309,6 +311,11 @@ export default function Page({ params }: any) {
                           ))}
                       </div>
                     </div>
+                    <TextInput
+                      label={"Name (optional)"}
+                      placeholder={"So you can recognize this invite later"}
+                      name={"name"}
+                    />
                     <TextInput
                       label={"Number of Tickets"}
                       name={"numberOfTickets"}

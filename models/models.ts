@@ -315,6 +315,7 @@ export type EmailContent = {
 
 export type DraftOrderInvite = {
   id: string;
+  name: string;
   code: string;
   draftOrderInviteVariants: DraftOrderInviteVariant[];
   maxTicketsPerShowPerEmail: number;

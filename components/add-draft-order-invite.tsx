@@ -65,6 +65,11 @@ export default function AddDraftOrderInvite({
                 </div>
               </div>
               <TextInput
+                label={"Name (optional)"}
+                placeholder={"So you can recognize this invite later"}
+                name={"name"}
+              />
+              <TextInput
                 label={"Maximum Tickets per Showtime per Email"}
                 name={"maxTicketsPerShowPerEmail"}
               />
