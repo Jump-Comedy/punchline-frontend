@@ -265,7 +265,7 @@ export default function VariantForm({
                     }}
                     onSave={handleVariantAttributeSave}
                     display={variant.title}
-                    emptyDisplay={"No subtitle exists"}
+                    emptyDisplay={"No title exists"}
                   >
                     {(props: any) => (
                       <TextInput name={"value"} label={"Subtitle"} />
@@ -309,7 +309,6 @@ export default function VariantForm({
                                 : "Add Call to Action"}
                             </div>
                           }
-                          emptyDisplay={"No subtitle exists"}
                         >
                           {(props: any) => (
                             <TextInput
