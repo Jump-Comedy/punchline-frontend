@@ -21,14 +21,15 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import EventEdit from "@components/event-edit";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
   const [updateEvent] = useUpdateEventMutation();
   const dispatch = useAppDispatch();
   const { medusa } = useMedusa();
-
   const { data: product, refetch } = useGetProductQuery(params.productId);
   const [initialValues, setInitialValues] = useState<EventValues>();
+  useDocumentTitle(product?.title ? product.title : "");
 
   const update = async (values: EventValues) => {
     try {
