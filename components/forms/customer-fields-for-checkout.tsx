@@ -33,6 +33,7 @@ import {
   useSimulatePaymentMutation,
 } from "@store/apiSlice";
 import { selectPosCardReader } from "@store/pos-slice";
+import { usePostHog } from "posthog-js/react";
 import {
   getAdditionalCheckoutFields,
   uniqueAdditionalCheckoutFields,
@@ -70,6 +71,7 @@ export default function CustomerFieldsForCheckout({
   const [getPosCartStatus] = useGetPosCartStatusMutation();
   const [posStatus, setPosStatus] = useState<PosStatus>();
   const [intervalId, setIntervalId] = useState<any>();
+  const posthog = usePostHog();
   const [paymentMethod, setPaymentMethod] = useState<string>("stripe");
 
   const [storeUrl, setStoreUrl] = useState("");
@@ -140,10 +142,14 @@ export default function CustomerFieldsForCheckout({
     if (!loggedIn) {
       try {
         const customerId = await createCustomer(values, cart.id, medusa);
+        if (customerId) {
+          posthog.identify(customerId, { email: values.email });
+        }
       } catch (e: any) {
         await medusa.carts.update(cart.id, {
           email: values.email,
         });
+        posthog.identify(cart.email, { email: cart.email });
       }
     }
     sendGaEvent("begin_checkout", createBeginCheckoutPayload(cart as Cart));

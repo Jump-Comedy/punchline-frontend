@@ -9,6 +9,7 @@ import { User } from "@medusajs/medusa";
 import { AccountPrivilegesBare, AuthError } from "../models/models";
 import { selectAccount } from "../store/account-slice";
 import _ from "lodash";
+import { usePostHog } from "posthog-js/react";
 
 export const ROLE_ADMIN = "admin";
 
@@ -39,6 +40,7 @@ export function useAdminUser(
   const dispatch = useAppDispatch();
   const router = useRouter();
   const account = useSelector(selectAccount);
+  const posthog = usePostHog();
 
   useEffect(() => {
     const load = async () => {
@@ -46,6 +48,10 @@ export function useAdminUser(
       if (!isError && isAdminUser(data)) {
         dispatch(setAdmin(data));
         setLoggedInFields(data);
+        posthog.identify(
+          data.id, // Replace 'distinct_id' with your user's unique identifier
+          { email: data.email, name: data.first_name + " " + data.last_name }, // optional: set additional user properties
+        );
       } else if (redirectIfLoggedOut) {
         router.push("/admin/not-logged-in");
       }
@@ -53,6 +59,13 @@ export function useAdminUser(
     if (!adminUser) {
       load();
     } else if (isAdminUser(adminUser)) {
+      posthog.identify(
+        adminUser.id, // Replace 'distinct_id' with your user's unique identifier
+        {
+          email: adminUser.email,
+          name: adminUser.first_name + " " + adminUser.last_name,
+        }, // optional: set additional user properties
+      );
       setLoggedInFields(adminUser);
     } else {
       console.log("Not logged in and not admin");

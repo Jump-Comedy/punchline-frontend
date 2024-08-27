@@ -22,6 +22,7 @@ import { useSelector } from "react-redux";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import { VariantSeating } from "@utils/seating";
 import { ReserveSeatValues } from "@components/seat-selector";
+import { usePostHog } from "posthog-js/react";
 import { useCart } from "@hooks/cart";
 
 export type CreateDraftOrderValues = {
@@ -53,6 +54,7 @@ export default function Page({ params }: any) {
   ] = useState<string[]>([]);
   const [variantSeating, setVariantSeating] = useState<VariantSeating>();
   const [selectedSeats, setSelectedSeats] = useState<ReserveSeatValues>();
+  const posthog = usePostHog();
 
   const [storeUrl, setStoreUrl] = useState("");
   useEffect(() => {
@@ -125,6 +127,7 @@ export default function Page({ params }: any) {
           addSuccess("Your tickets have been claimed and emailed to you."),
         );
         setTicketsClaimed(true);
+        posthog.identify(order.customer_id, { email: order.email });
       } catch (e: any) {
         dispatch(addError(e.data.error));
       }
