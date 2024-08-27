@@ -21,7 +21,6 @@ import { usePostHog } from "posthog-js/react";
 import { FaSpinner } from "react-icons/fa";
 import MoreFromCreatorLink from "@components/more-from-category-link";
 import Image from "next/image";
-import { isMobile } from "react-device-detect";
 import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
 import { useSelector } from "react-redux";
@@ -32,24 +31,14 @@ import {
 import useCurrencyBasedCartRegionSwitcher from "@hooks/currency-based-cart-region-switcher";
 import NoPricesForCountryMessage from "@components/no-prices-for-country-message";
 import useAddToCart from "@hooks/add-to-cart";
+import ProductDescription from "@components/product-description";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
-const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
-const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
 export default function EventProductDetail({ product }: { product: Product }) {
   const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>();
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
-  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
-  const [descriptionCanExpand, setDescriptionCanExpand] = useState(
-    product.description
-      ? product.description.split(" ").length >
-          (isMobile
-            ? MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR
-            : DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR)
-      : false,
-  );
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
   const {
@@ -168,28 +157,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
                   ))}
                 </div>
               )}
-              <h2 id="information-heading" className="sr-only">
-                {product.description}
-              </h2>
-              <div
-                className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-24" : "h-60"}  text-opacity-gradient overflow-hidden` : ""} mt-4 space-y-6`}
-              >
-                <div
-                  style={{ whiteSpace: "pre-wrap" }}
-                  dangerouslySetInnerHTML={{
-                    __html: product.description as string,
-                  }}
-                ></div>
-              </div>
-              {!descriptionExpanded && descriptionCanExpand && (
-                <button
-                  className={"mt-2 text-center text-gray-400 text-sm w-full"}
-                  onClick={() => setDescriptionExpanded(true)}
-                >
-                  Read More
-                </button>
-              )}
-
+              <ProductDescription description={product.description} />
               <div className="mt-4">
                 <section aria-labelledby="options-heading">
                   {hasPricesForCartRegion ? (
