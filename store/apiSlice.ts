@@ -575,8 +575,13 @@ export const apiSlice = createApi({
     >({
       query: (params) =>
         `/store/products/${params.productId}?cart_id=${params.cart_id}&region_id=${params.regionId}&expand=${additionalStoreProductsRelations.join(",")}`,
-      transformResponse: (response: { product: Product }) =>
-        productTransformer(response.product),
+      transformResponse: (response: { product: Product }) => {
+        if (response.product.type_id === "product_type_digital_product") {
+          return response.product;
+        } else {
+          return productTransformer(response.product);
+        }
+      },
     }),
     getPaymentAccounts: builder.query<User, void>({
       query: () => `/admin/users/current`,

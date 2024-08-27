@@ -2,14 +2,11 @@
 import { useLazyGetProductDetailQuery } from "@store/apiSlice";
 import { useSelector } from "react-redux";
 import { selectCartState } from "@store/cart-slice";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Product } from "@models/models";
-import { useErrorHandler } from "@hooks/error-handler";
-import ProductDetail from "@components/product-detail";
-import { productTransformer } from "../transformers/getProduct";
-import structuredClone from "@ungap/structured-clone";
+import DigitalProductDetail from "./digital-product-detail";
 
-export default function ProductDetailWrapper({
+export default function DigitalProductDetailWrapper({
   productId,
 }: {
   productId: string;
@@ -28,12 +25,12 @@ export default function ProductDetailWrapper({
       regionId: regionId,
       cart_id: cartId,
     }).unwrap();
-    setProduct(productTransformer(structuredClone(product)));
+    setProduct(product);
   };
 
   useEffect(() => {
     if (!productId || !cart?.region_id || !cart?.id) return;
     loadProduct(productId, cart.id, cart.region_id);
   }, [productId, cart?.region_id, cart?.id, getProductDetail]);
-  return <>{product && <ProductDetail product={product} />}</>;
+  return <>{product && <DigitalProductDetail product={product} />}</>;
 }

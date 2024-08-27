@@ -49,7 +49,7 @@ dayjs.extend(require("dayjs/plugin/timezone"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
 const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
-export default function ProductDetail({ product }: { product: Product }) {
+export default function EventProductDetail({ product }: { product: Product }) {
   const cart = useCart();
   const router = useRouter();
   const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>();

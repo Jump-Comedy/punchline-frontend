@@ -4,6 +4,7 @@ import { amplifyGet, get } from "./fetch";
 
 export const additionalStoreProductsRelations: string[] = [];
 additionalStoreProductsRelations.push("options");
+additionalStoreProductsRelations.push("type");
 additionalStoreProductsRelations.push("featured_reviews");
 additionalStoreProductsRelations.push("featured_reviews.review");
 additionalStoreProductsRelations.push("featured_reviews.review.variant");
