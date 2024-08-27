@@ -1,13 +1,9 @@
 "use client";
 import { CityName } from "./city-name";
-import { Cart } from "@medusajs/medusa";
 import { Product, ProductVariant } from "@models/models";
 import { Venue } from "./venue";
 import { Participants } from "./participants";
 import React, { useCallback, useEffect, useState } from "react";
-import { addLineItemToCart, replaceCart } from "@store/cart-slice";
-import { createAddToCartPayload, sendGaEvent } from "@utils/google-analytics";
-import { useAppDispatch } from "@store/store";
 import { useRouter } from "next/navigation";
 import ProductVariantOptions from "./product-variant-options";
 import ProductQuantitySelector from "./product-quantity-selector";
@@ -17,8 +13,6 @@ import {
   formatAvailableDate,
   isAvailableForSale,
 } from "@utils/event-display-helpers";
-import { isApiError } from "@guards/isApiError";
-import { toastWarning } from "@utils/display-errors";
 import ProductContentBlocks from "./product-content-blocks";
 import dayjs from "dayjs";
 import { Message } from "./message";
@@ -32,7 +26,6 @@ import Image from "next/image";
 import { isMobile } from "react-device-detect";
 import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
-import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import {
   BRAND_THEME_SETTING_KEYS,
@@ -40,6 +33,7 @@ import {
 } from "@store/site-slice";
 import useCurrencyBasedCartRegionSwitcher from "@hooks/currency-based-cart-region-switcher";
 import NoPricesForCountryMessage from "@components/no-prices-for-country-message";
+import useAddToCart from "@hooks/add-to-cart";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -47,17 +41,9 @@ dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
 const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
 export default function EventProductDetail({ product }: { product: Product }) {
-  const cart = useCart();
-  const router = useRouter();
   const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>();
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
-  const [loadingAddToCart, setLoadingAddToCart] = useState(false);
-  const dispatch = useAppDispatch();
-  const [addToCartMessageRead, setAddToCartMessageRead] = useState(false);
-  const [showAddToCartMessage, setShowAddToCartMessage] = useState(false);
-  const [action, setAction] = useState("");
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
-  const [payWhatYouCanPrice, setPayWhatYouCanPrice] = useState<number>();
   const [descriptionCanExpand, setDescriptionCanExpand] = useState(
     product.description
       ? product.description.split(" ").length >
@@ -68,6 +54,15 @@ export default function EventProductDetail({ product }: { product: Product }) {
   );
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
+  const {
+    addToCart,
+    loadingAddToCart,
+    setPayWhatYouCanPrice,
+    showAddToCartMessage,
+    setAddToCartMessageRead,
+    setShowAddToCartMessage,
+    action,
+  } = useAddToCart(product);
 
   const posthog = usePostHog();
   const { hasPricesForCartRegion } =
@@ -83,51 +78,6 @@ export default function EventProductDetail({ product }: { product: Product }) {
       },
     });
   }, [posthog]);
-
-  const addToCart = async (
-    action: string,
-    options?: { skip_add_to_cart_message_check?: boolean },
-  ) => {
-    if (
-      product.add_to_cart_message &&
-      product.add_to_cart_message.trim() !== "" &&
-      !addToCartMessageRead &&
-      !options?.skip_add_to_cart_message_check
-    ) {
-      setShowAddToCartMessage(true);
-      setAction(action);
-      return;
-    }
-    setLoadingAddToCart(true);
-    const lineItem = {
-      variant_id: selectedVariant?.id as string,
-      quantity: selectedQuantity,
-      pay_what_you_can_price: payWhatYouCanPrice,
-    };
-    const result = await dispatch(
-      addLineItemToCart({ ...lineItem, cartId: cart?.id as string }),
-    );
-    if (isApiError(result.payload)) {
-      toastWarning(result.payload);
-    } else {
-      sendGaEvent(
-        "add_to_cart",
-        createAddToCartPayload(result.payload as Cart, selectedVariant?.id),
-      );
-      if (selectedVariant?.seatingChart) {
-        dispatch(replaceCart(result.payload));
-        setLoadingAddToCart(false);
-        return;
-      }
-      if (action === "checkout") {
-        toast.success("Tickets added to cart!");
-        router.push("/store/cart");
-      } else {
-        toast.success("Tickets added to cart!");
-      }
-    }
-    setLoadingAddToCart(false);
-  };
 
   const setVariantId = useCallback(
     (variantId: string) => {
@@ -279,7 +229,14 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                 {!loadingAddToCart && showAddToBag && (
                                   <div className={"flex flex-col items-center"}>
                                     <button
-                                      onClick={() => addToCart("checkout")}
+                                      onClick={() =>
+                                        addToCart(
+                                          "checkout",
+                                          selectedVariant?.id as string,
+                                          selectedQuantity,
+                                          !selectedVariant?.seatingChart,
+                                        )
+                                      }
                                       disabled={loadingAddToCart}
                                       className="mb-3 btn btn-primary btn-block"
                                       type={"button"}
@@ -287,7 +244,14 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                       Add to Cart & Checkout
                                     </button>
                                     <button
-                                      onClick={() => addToCart("")}
+                                      onClick={() =>
+                                        addToCart(
+                                          "",
+                                          selectedVariant?.id as string,
+                                          selectedQuantity,
+                                          !selectedVariant?.seatingChart,
+                                        )
+                                      }
                                       disabled={loadingAddToCart}
                                       className="mb-3 link"
                                       type={"button"}
@@ -373,7 +337,16 @@ export default function EventProductDetail({ product }: { product: Product }) {
                 onClick={() => {
                   setAddToCartMessageRead(true);
                   setShowAddToCartMessage(false);
-                  addToCart(action, { skip_add_to_cart_message_check: true });
+                  addToCart(
+                    action,
+                    selectedVariant?.id as string,
+                    selectedQuantity,
+                    !selectedVariant?.seatingChart,
+
+                    {
+                      skip_add_to_cart_message_check: true,
+                    },
+                  );
                 }}
               >
                 Acknowledge
