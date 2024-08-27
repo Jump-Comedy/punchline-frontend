@@ -1,4 +1,3 @@
-import ProductDetail from "@components/product-detail";
 import { Metadata } from "next";
 import Fallback from "@components/fallback";
 import { Suspense } from "react";
