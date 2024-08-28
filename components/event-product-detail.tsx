@@ -18,14 +18,7 @@ import { Message } from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
 import MoreFromCreatorLink from "@components/more-from-category-link";
-import Image from "next/image";
-import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
-import { useSelector } from "react-redux";
-import {
-  BRAND_THEME_SETTING_KEYS,
-  selectBrandThemeSetting,
-} from "@store/site-slice";
 import useCurrencyBasedCartRegionSwitcher from "@hooks/currency-based-cart-region-switcher";
 import NoPricesForCountryMessage from "@components/no-prices-for-country-message";
 import useAddToCart from "@hooks/add-to-cart";
@@ -74,12 +67,6 @@ export default function EventProductDetail({ product }: { product: Product }) {
     setShowAddToBag(firstVariantCanBeAddedToCart(product));
   }, [product, setVariantId]);
 
-  const product_detail_background_color = useSelector(
-    selectBrandThemeSetting(
-      BRAND_THEME_SETTING_KEYS.product_detail_background_color,
-    ),
-  );
-  if (!product_detail_background_color) return <div>Loading...</div>;
   if (product === undefined || hasPricesForCartRegion === undefined)
     return <></>;
   return (
