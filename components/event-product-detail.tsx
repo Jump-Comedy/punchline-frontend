@@ -33,6 +33,9 @@ import ProductDescription from "@components/product-description";
 import useProductPageViewed from "@hooks/product-page-viewed";
 import AddToCartButtons from "@components/add-to-cart-buttons";
 import AddToCartDisabled from "@components/add-to-cart-disabled";
+import ProductDetailImageAndTitleMobile from "@components/product-detail-image-and-title-mobile";
+import ProductDetailTitleDesktop from "@components/product-detail-title-desktop";
+import ProductDetailContainer from "@components/product-detail-container";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -80,160 +83,126 @@ export default function EventProductDetail({ product }: { product: Product }) {
   if (product === undefined || hasPricesForCartRegion === undefined)
     return <></>;
   return (
-    <>
-      <div
-        style={{ backgroundColor: product_detail_background_color }}
-        className={`p-2 rounded`}
-      >
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 flex flex-col lg:flex-row lg:gap-x-8">
-          <div className="lg:self-auto w-full lg:w-2/3">
-            <div
-              className={
-                "w-full justify-between flex flex-row gap-4 lg:hidden items-center"
-              }
-            >
-              <div
-                className={
-                  "font-extrabold tracking-tight  text-2xl md:text-3xl"
-                }
-              >
-                {product.title}
-              </div>
-              <div className={"flex-none"}>
-                {product.thumbnail && (
-                  <Image
-                    alt={product.title}
-                    src={product.thumbnail as string}
-                    priority={true}
-                    width={50}
-                    height={50}
-                    className="rounded-xl w-full h-full object-center object-cover"
-                  />
-                )}
-              </div>
-            </div>
-            <h1 className="hidden lg:block text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {product.title}
-            </h1>
-            {!product.is_giftcard && !availableForSale && (
-              <div className={"mt-10"}>
-                <Message
-                  message={`This item is available for sale on ${formatAvailableDate(product)}`}
-                  type={"success"}
-                  title={"Availability"}
+    <ProductDetailContainer product={product}>
+      <div className="lg:self-auto w-full lg:w-2/3">
+        <ProductDetailImageAndTitleMobile product={product} />
+        <ProductDetailTitleDesktop product={product} />
+        {!product.is_giftcard && !availableForSale && (
+          <div className={"mt-10"}>
+            <Message
+              message={`This item is available for sale on ${formatAvailableDate(product)}`}
+              type={"success"}
+              title={"Availability"}
+            />
+            <NotifyWhenProductAvailableForm productId={product.id} />
+          </div>
+        )}
+
+        <section aria-labelledby="information-heading" className="mt-4">
+          {product.featured_reviews.length !== 0 && (
+            <div className={"flex flex-col gap-y-2"}>
+              {product.featured_reviews.map((featured_review) => (
+                <CustomerReview
+                  key={featured_review.id}
+                  review={featured_review.review}
+                  showProductTitle={false}
+                  showInCard={true}
                 />
-                <NotifyWhenProductAvailableForm productId={product.id} />
-              </div>
-            )}
-
-            <section aria-labelledby="information-heading" className="mt-4">
-              {product.featured_reviews.length !== 0 && (
-                <div className={"flex flex-col gap-y-2"}>
-                  {product.featured_reviews.map((featured_review) => (
-                    <CustomerReview
-                      key={featured_review.id}
-                      review={featured_review.review}
-                      showProductTitle={false}
-                      showInCard={true}
+              ))}
+            </div>
+          )}
+          <ProductDescription description={product.description} />
+          <div className="mt-4">
+            <section aria-labelledby="options-heading">
+              {hasPricesForCartRegion ? (
+                <form>
+                  <div className="sm:flex sm:justify-between">
+                    <ProductVariantOptions
+                      product={product}
+                      onPayWhatYouCanPriceChange={(price) =>
+                        setPayWhatYouCanPrice(price)
+                      }
+                      setVariantId={(variantId) => setVariantId(variantId)}
                     />
-                  ))}
-                </div>
-              )}
-              <ProductDescription description={product.description} />
-              <div className="mt-4">
-                <section aria-labelledby="options-heading">
-                  {hasPricesForCartRegion ? (
-                    <form>
-                      <div className="sm:flex sm:justify-between">
-                        <ProductVariantOptions
-                          product={product}
-                          onPayWhatYouCanPriceChange={(price) =>
-                            setPayWhatYouCanPrice(price)
-                          }
-                          setVariantId={(variantId) => setVariantId(variantId)}
-                        />
-                      </div>
-                      {availableForSale && (
-                        <>
-                          {product.externalOrderUrl ? (
-                            <div className={"mt-10"}>
-                              <Link
-                                href={product.externalOrderUrl}
-                                className={"mb-5 btn btn-secondary btn-block"}
-                              >
-                                Click Here to Purchase Tickets for This Event
-                              </Link>
-                            </div>
-                          ) : (
-                            <div className={"w-full items-center"}>
-                              <div className={"mt-4"}>
-                                <ProductQuantitySelector
-                                  setSelectedQuantity={(quantity) =>
-                                    setSelectedQuantity(quantity)
-                                  }
-                                />
-                              </div>
-                              <div className="mt-4 mb-8">
-                                {!loadingAddToCart && showAddToBag && (
-                                  <AddToCartButtons
-                                    product={product}
-                                    variant_id={selectedVariant?.id as string}
-                                    quantity={selectedQuantity}
-                                    navigate_to_cart_after_adding={
-                                      !selectedVariant?.seatingChart
-                                    }
-                                  />
-                                )}
-                                {!showAddToBag && <AddToCartDisabled />}
-                              </div>
-                            </div>
-                          )}
-                        </>
+                  </div>
+                  {availableForSale && (
+                    <>
+                      {product.externalOrderUrl ? (
+                        <div className={"mt-10"}>
+                          <Link
+                            href={product.externalOrderUrl}
+                            className={"mb-5 btn btn-secondary btn-block"}
+                          >
+                            Click Here to Purchase Tickets for This Event
+                          </Link>
+                        </div>
+                      ) : (
+                        <div className={"w-full items-center"}>
+                          <div className={"mt-4"}>
+                            <ProductQuantitySelector
+                              setSelectedQuantity={(quantity) =>
+                                setSelectedQuantity(quantity)
+                              }
+                            />
+                          </div>
+                          <div className="mt-4 mb-8">
+                            {!loadingAddToCart && showAddToBag && (
+                              <AddToCartButtons
+                                product={product}
+                                variant_id={selectedVariant?.id as string}
+                                quantity={selectedQuantity}
+                                navigate_to_cart_after_adding={
+                                  !selectedVariant?.seatingChart
+                                }
+                              />
+                            )}
+                            {!showAddToBag && <AddToCartDisabled />}
+                          </div>
+                        </div>
                       )}
-                    </form>
-                  ) : (
-                    <NoPricesForCountryMessage />
+                    </>
                   )}
+                </form>
+              ) : (
+                <NoPricesForCountryMessage />
+              )}
 
-                  <div className="mt-10">
-                    <Participants
-                      variantParticipants={selectedVariant?.variantParticipants}
-                    />
-                  </div>
-                  <div className="mt-8">
-                    <div className={"mt-8"}>
-                      <ProductContentBlocks
-                        cards={product.productContentBlocks.map(
-                          (pcb) => pcb.contentBlock,
-                        )}
-                      />
-                    </div>
-                  </div>
-                </section>
+              <div className="mt-10">
+                <Participants
+                  variantParticipants={selectedVariant?.variantParticipants}
+                />
+              </div>
+              <div className="mt-8">
+                <div className={"mt-8"}>
+                  <ProductContentBlocks
+                    cards={product.productContentBlocks.map(
+                      (pcb) => pcb.contentBlock,
+                    )}
+                  />
+                </div>
               </div>
             </section>
           </div>
+        </section>
+      </div>
 
-          {/* Product image */}
-          <div className="mt-2 lg:mt-0 lg:col-start-2 lg:row-span-2">
-            <div className="aspect-h-1 rounded-lg overflow-hidden">
-              {!product.is_giftcard && (
-                <CityName venue={product.venueArrangement.venue} />
-              )}
-              <ProductThumbnail product={product} />
-              {!product.is_giftcard && (
-                <div>
-                  <MoreFromCreatorLink product={product} />
-                  <Venue venue={product.venueArrangement.venue} />
-                </div>
-              )}
+      {/* Product image */}
+      <div className="mt-2 lg:mt-0 lg:col-start-2 lg:row-span-2">
+        <div className="aspect-h-1 rounded-lg overflow-hidden">
+          {!product.is_giftcard && (
+            <CityName venue={product.venueArrangement.venue} />
+          )}
+          <ProductThumbnail product={product} />
+          {!product.is_giftcard && (
+            <div>
+              <MoreFromCreatorLink product={product} />
+              <Venue venue={product.venueArrangement.venue} />
             </div>
-          </div>
-
-          {/* Product form */}
+          )}
         </div>
       </div>
-      <PageViewTracker analyticsElements={product.account.analytics_elements} />
-    </>
+
+      {/* Product form */}
+    </ProductDetailContainer>
   );
 }
