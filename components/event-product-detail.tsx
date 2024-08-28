@@ -17,7 +17,6 @@ import dayjs from "dayjs";
 import { Message } from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
-import { FaSpinner } from "react-icons/fa";
 import MoreFromCreatorLink from "@components/more-from-category-link";
 import Image from "next/image";
 import PageViewTracker from "@components/vendors/page-view-tracker";
