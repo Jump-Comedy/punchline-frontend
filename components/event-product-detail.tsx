@@ -32,6 +32,7 @@ import useAddToCart from "@hooks/add-to-cart";
 import ProductDescription from "@components/product-description";
 import useProductPageViewed from "@hooks/product-page-viewed";
 import AddToCartButtons from "@components/add-to-cart-buttons";
+import AddToCartDisabled from "@components/add-to-cart-disabled";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -174,25 +175,16 @@ export default function EventProductDetail({ product }: { product: Product }) {
                               </div>
                               <div className="mt-4 mb-8">
                                 {!loadingAddToCart && showAddToBag && (
-                                  <div className={"flex flex-col items-center"}>
-                                    <AddToCartButtons
-                                      product={product}
-                                      variant_id={selectedVariant?.id as string}
-                                      quantity={selectedQuantity}
-                                      navigate_to_cart_after_adding={
-                                        !selectedVariant?.seatingChart
-                                      }
-                                    />
-                                  </div>
+                                  <AddToCartButtons
+                                    product={product}
+                                    variant_id={selectedVariant?.id as string}
+                                    quantity={selectedQuantity}
+                                    navigate_to_cart_after_adding={
+                                      !selectedVariant?.seatingChart
+                                    }
+                                  />
                                 )}
-                                {!showAddToBag && (
-                                  <button
-                                    disabled={true}
-                                    className="mb-5  btn ghost btn-block"
-                                  >
-                                    Add to Cart
-                                  </button>
-                                )}
+                                {!showAddToBag && <AddToCartDisabled />}
                               </div>
                             </div>
                           )}

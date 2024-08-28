@@ -22,7 +22,7 @@ export default function AddToCartButtons({
     setAddToCartMessageRead,
   } = useAddToCart(product);
   return (
-    <>
+    <div className={"flex flex-col items-center"}>
       {!loadingAddToCart && (
         <div className={"flex flex-col w-full items-center"}>
           <button
@@ -86,6 +86,6 @@ export default function AddToCartButtons({
           </div>
         </dialog>
       )}
-    </>
+    </div>
   );
 }
