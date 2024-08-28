@@ -26,43 +26,47 @@ export default function ProductQuantitySelector({
   };
 
   return (
-    <>
-      <label
-        htmlFor="quantity"
-        className="block text-sm font-medium text-gray-700 mb-2"
-      >
-        Quantity
-      </label>
-      {!showManualQuantity ? (
-        <select
-          id="quantity"
-          name="location"
-          onChange={(e) => updateQuantity(e.target.value)}
-          className="select select-bordered w-full max-w-xs"
-          defaultValue={quantity}
+    <div className={"flex justify-center w-full"}>
+      <div className={"flex flex-col w-full items-center"}>
+        <label
+          htmlFor="quantity"
+          className="block text-sm font-medium text-gray-700 mb-2"
         >
-          <option>1</option>
-          <option>2</option>
-          <option>3</option>
-          <option>4</option>
-          <option>5</option>
-          <option>6</option>
-          <option>7</option>
-          <option>8</option>
-          <option>9</option>
-          <option>10</option>
-          <option>10+</option>
-        </select>
-      ) : (
-        <input
-          ref={quantityRef}
-          autoComplete={"off"}
-          name={"quantity"}
-          type={"text"}
-          onChange={(e) => updateQuantity(e.target.value)}
-          className="input input-bordered"
-        />
-      )}
-    </>
+          Quantity
+        </label>
+        <div>
+          {!showManualQuantity ? (
+            <select
+              id="quantity"
+              name="location"
+              onChange={(e) => updateQuantity(e.target.value)}
+              className="select select-bordered w-64 max-w-xs"
+              defaultValue={quantity}
+            >
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+              <option>10</option>
+              <option>10+</option>
+            </select>
+          ) : (
+            <input
+              ref={quantityRef}
+              autoComplete={"off"}
+              name={"quantity"}
+              type={"text"}
+              onChange={(e) => updateQuantity(e.target.value)}
+              className="input input-bordered"
+            />
+          )}
+        </div>
+      </div>
+    </div>
   );
 }

@@ -32,6 +32,7 @@ import NoPricesForCountryMessage from "@components/no-prices-for-country-message
 import useAddToCart from "@hooks/add-to-cart";
 import ProductDescription from "@components/product-description";
 import useProductPageViewed from "@hooks/product-page-viewed";
+import AddToCartButtons from "@components/add-to-cart-buttons";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -172,7 +173,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
                               </Link>
                             </div>
                           ) : (
-                            <>
+                            <div className={"w-full items-center"}>
                               <div className={"mt-4"}>
                                 <ProductQuantitySelector
                                   setSelectedQuantity={(quantity) =>
@@ -183,48 +184,16 @@ export default function EventProductDetail({ product }: { product: Product }) {
                               <div className="mt-4 mb-8">
                                 {!loadingAddToCart && showAddToBag && (
                                   <div className={"flex flex-col items-center"}>
-                                    <button
-                                      onClick={() =>
-                                        addToCart(
-                                          "checkout",
-                                          selectedVariant?.id as string,
-                                          selectedQuantity,
-                                          !selectedVariant?.seatingChart,
-                                        )
+                                    <AddToCartButtons
+                                      product={product}
+                                      variant_id={selectedVariant?.id as string}
+                                      quantity={selectedQuantity}
+                                      navigate_to_cart_after_adding={
+                                        !selectedVariant?.seatingChart
                                       }
-                                      disabled={loadingAddToCart}
-                                      className="mb-3 btn btn-primary btn-block"
-                                      type={"button"}
-                                    >
-                                      Add to Cart & Checkout
-                                    </button>
-                                    <button
-                                      onClick={() =>
-                                        addToCart(
-                                          "",
-                                          selectedVariant?.id as string,
-                                          selectedQuantity,
-                                          !selectedVariant?.seatingChart,
-                                        )
-                                      }
-                                      disabled={loadingAddToCart}
-                                      className="mb-3 link"
-                                      type={"button"}
-                                    >
-                                      Add to Cart & Keep Shopping
-                                    </button>
+                                    />
                                   </div>
                                 )}
-                                {loadingAddToCart && (
-                                  <div
-                                    className={
-                                      "flex items-center place-content-center"
-                                    }
-                                  >
-                                    <FaSpinner className={"fa-spin text-xl"} />
-                                  </div>
-                                )}
-
                                 {!showAddToBag && (
                                   <button
                                     disabled={true}
@@ -234,7 +203,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                   </button>
                                 )}
                               </div>
-                            </>
+                            </div>
                           )}
                         </>
                       )}
