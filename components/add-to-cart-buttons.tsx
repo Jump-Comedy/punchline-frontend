@@ -14,7 +14,13 @@ export default function AddToCartButtons({
   quantity: number;
   navigate_to_cart_after_adding: boolean;
 }) {
-  const { addToCart, loadingAddToCart } = useAddToCart(product);
+  const {
+    addToCart,
+    loadingAddToCart,
+    showAddToCartMessage,
+    setShowAddToCartMessage,
+    setAddToCartMessageRead,
+  } = useAddToCart(product);
   return (
     <>
       {!loadingAddToCart && (
@@ -50,6 +56,35 @@ export default function AddToCartButtons({
         <div className={"flex items-center place-content-center"}>
           <FaSpinner className={"fa-spin text-xl"} />
         </div>
+      )}
+      {showAddToCartMessage && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <div className="flex flex-col items-center text-center">
+              <p className="py-4 text-2xl">{product.add_to_cart_message}</p>
+
+              <button
+                className={"btn btn-primary"}
+                onClick={() => {
+                  setAddToCartMessageRead(true);
+                  setShowAddToCartMessage(false);
+                  addToCart(
+                    "checkout",
+                    variant_id,
+                    quantity,
+                    navigate_to_cart_after_adding,
+
+                    {
+                      skip_add_to_cart_message_check: true,
+                    },
+                  );
+                }}
+              >
+                Acknowledge
+              </button>
+            </div>
+          </div>
+        </dialog>
       )}
     </>
   );

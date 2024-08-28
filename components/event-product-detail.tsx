@@ -41,15 +41,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
-  const {
-    addToCart,
-    loadingAddToCart,
-    setPayWhatYouCanPrice,
-    showAddToCartMessage,
-    setAddToCartMessageRead,
-    setShowAddToCartMessage,
-    action,
-  } = useAddToCart(product);
+  const { loadingAddToCart, setPayWhatYouCanPrice } = useAddToCart(product);
 
   useProductPageViewed(product);
   const { hasPricesForCartRegion } =
@@ -249,35 +241,6 @@ export default function EventProductDetail({ product }: { product: Product }) {
           {/* Product form */}
         </div>
       </div>
-      {showAddToCartMessage && (
-        <dialog className="modal modal-open">
-          <div className="modal-box">
-            <div className="flex flex-col items-center text-center">
-              <p className="py-4 text-2xl">{product.add_to_cart_message}</p>
-
-              <button
-                className={"btn btn-primary"}
-                onClick={() => {
-                  setAddToCartMessageRead(true);
-                  setShowAddToCartMessage(false);
-                  addToCart(
-                    action,
-                    selectedVariant?.id as string,
-                    selectedQuantity,
-                    !selectedVariant?.seatingChart,
-
-                    {
-                      skip_add_to_cart_message_check: true,
-                    },
-                  );
-                }}
-              >
-                Acknowledge
-              </button>
-            </div>
-          </div>
-        </dialog>
-      )}
       <PageViewTracker analyticsElements={product.account.analytics_elements} />
     </>
   );
