@@ -32,6 +32,7 @@ import useCurrencyBasedCartRegionSwitcher from "@hooks/currency-based-cart-regio
 import NoPricesForCountryMessage from "@components/no-prices-for-country-message";
 import useAddToCart from "@hooks/add-to-cart";
 import ProductDescription from "@components/product-description";
+import useProductPageViewed from "@hooks/product-page-viewed";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -51,20 +52,9 @@ export default function EventProductDetail({ product }: { product: Product }) {
     action,
   } = useAddToCart(product);
 
-  const posthog = usePostHog();
+  useProductPageViewed(product);
   const { hasPricesForCartRegion } =
     useCurrencyBasedCartRegionSwitcher(product);
-
-  useEffect(() => {
-    if (!posthog) return;
-    posthog.capture("product_page_viewed", {
-      custom: {
-        productId: product.id,
-        accountId: product.account.id,
-        productHandle: product.handle,
-      },
-    });
-  }, [posthog]);
 
   const setVariantId = useCallback(
     (variantId: string) => {
