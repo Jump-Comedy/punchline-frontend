@@ -31,6 +31,7 @@ import ProductCreatedBy from "@components/fields/product-created-by";
 import ProductAddToCartMessage from "@components/fields/product-add-to-cart-message";
 import ProductOrderEmailMessage from "@components/fields/product-order-email-message";
 import ProductHandle from "@components/fields/product-handle";
+import PageSectionHeader from "@components/page-section-header";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -89,19 +90,14 @@ export default function EventEdit({
     return <>Loading...</>;
   return (
     <div>
-      <div className={"flex justify-between  bg-gray-200 p-2 rounded mb-2"}>
-        <h2 className={"text-xl font-bold"}>Basic Event Info</h2>
-        <div className={"flex gap-x-2 items-center"}>
-          <div>
-            <CopyUrl path={`/e/${product.handle}`}>
-              <div className="btn btn-accent btn-xs">
-                <FaCopy />
-                Copy URL / QR Code
-              </div>
-            </CopyUrl>
+      <PageSectionHeader title={"Basic Event Info"}>
+        <CopyUrl path={`/e/${product.handle}`}>
+          <div className="btn btn-accent btn-xs">
+            <FaCopy />
+            Copy URL / QR Code
           </div>
-        </div>
-      </div>
+        </CopyUrl>
+      </PageSectionHeader>
       <ProductThumbnail product={product} onSave={onSave} />
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
@@ -333,13 +329,8 @@ export default function EventEdit({
         is_more={showMore}
         onChange={() => setShowMore(!showMore)}
       />
-      <div
-        className={
-          "mt-6 flex justify-between items-center gap-x-2  bg-gray-200 p-2 rounded mb-2"
-        }
-      >
-        <h2 className={"text-xl font-bold"}>Show Info</h2>
-        <div className={"flex gap-x-2"}>
+      <PageSectionHeader title={"Show Info"}>
+        <div className={"flex gap-x-2 items-center"}>
           {showToggleShowsInPastOption && (
             <div className={"flex gap-x-2 items-center"}>
               <div className={"text-xs"}>See Older Shows</div>
@@ -367,7 +358,7 @@ export default function EventEdit({
             Add Showtime
           </button>
         </div>
-      </div>
+      </PageSectionHeader>
       <div>
         <div className={"flex flex-col gap-4"}>
           {_.orderBy(
