@@ -2,12 +2,7 @@ import CopyUrl from "@components/copy-url";
 import { FaCopy } from "react-icons/fa";
 import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
-import Image from "next/image";
-import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
-import toast from "react-hot-toast";
 import { TextInput } from "@components/forms/text-input";
-import TiptapEditor from "@components/tiptap-editor";
-import EditableToggleField from "@components/forms/editable-toggle-field";
 import SelectVenue from "@components/select-venue";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { SelectInput } from "@components/forms/select-input";
@@ -20,14 +15,22 @@ import { isUtcShowtimeInFuture } from "@components/variant-info";
 import VariantForm from "@components/variant-form";
 import AddVariant from "@components/add-variant";
 import useProductCategories from "@hooks/product-categories";
-import { useUpdateProductAttributeMutation } from "@store/apiSlice";
 import { useAccount } from "@hooks/account";
-import { useErrorHandler } from "@hooks/error-handler";
 import { Product } from "@models/models";
 import { FaSortDown, FaSortUp } from "react-icons/fa6";
 import _ from "lodash";
 import { PAYMENT_STRATEGIES } from "@utils/reference";
 import useBrands from "@hooks/brands";
+import useUpdateProductAttribute from "@hooks/update-product-attribute";
+import ProductThumbnail from "@components/fields/product-thumbnail";
+import ProductTitle from "@components/fields/product-title";
+import ProductDescription from "@components/fields/product-description";
+import ProductStatus from "@components/fields/product-status";
+import ProductIsTaxable from "@components/fields/product-is-taxable";
+import ProductCreatedBy from "@components/fields/product-created-by";
+import ProductAddToCartMessage from "@components/fields/product-add-to-cart-message";
+import ProductOrderEmailMessage from "@components/fields/product-order-email-message";
+
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
     return "Every order is immediately paid out to your Stripe account";
@@ -50,7 +53,6 @@ export default function EventEdit({
 }) {
   const { brands } = useBrands();
   const { productCategories } = useProductCategories();
-  const [updateProductAttribute] = useUpdateProductAttributeMutation();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [variantSortDirection, setVariantSortDirection] = useState<
@@ -61,16 +63,11 @@ export default function EventEdit({
   const [showOlderShows, setShowOlderShows] = useState(false);
   const { account } = useAccount();
 
-  const handleAttributeSave = useErrorHandler(
-    async (values: { name: string; value: string }) => {
-      await updateProductAttribute({
-        product_id: product.id,
-        ...values,
-      }).unwrap();
-      onSave();
-    },
-    { successMessage: "Saved successfully" },
-  );
+  const { updateProductAttribute: handleAttributeSave } =
+    useUpdateProductAttribute({
+      product_id: product.id,
+      onSave,
+    });
 
   useEffect(() => {
     if (!product || showToggleShowsInPastOption !== undefined) return;
@@ -104,104 +101,10 @@ export default function EventEdit({
           </div>
         </div>
       </div>
-      <GridItem label={"Poster"}>
-        <EditableField
-          initialValues={{
-            name: "thumbnail",
-            value: product.thumbnail,
-            thumbnail: product.thumbnail,
-          }}
-          onSave={handleAttributeSave}
-          display={
-            <div className="avatar">
-              <div className="w-16 rounded">
-                <Image
-                  height={200}
-                  width={200}
-                  src={product.thumbnail as string}
-                  alt={product.title}
-                />
-              </div>
-            </div>
-          }
-        >
-          {(props: any) => (
-            <div>
-              <SingleImageUploadAndDisplay
-                formProps={props}
-                validateSquare={true}
-                instructions={
-                  <div className={"text-xs text-gray-500"}>
-                    <span className={"font-bold"}>Must be square</span> and at
-                    least 400 pixels in width and height
-                  </div>
-                }
-                layout={"vertical"}
-                onValidationFailed={(e: any) => {
-                  toast.error(e.message);
-                }}
-                onSuccessfulUpload={async (thumbnail: string) => {
-                  if (thumbnail) {
-                    props.setFieldValue("value", thumbnail);
-                  }
-                }}
-              />
-            </div>
-          )}
-        </EditableField>
-      </GridItem>
-      <GridItem label={"Title"}>
-        <EditableField
-          initialValues={{ name: "title", value: product.title }}
-          onSave={handleAttributeSave}
-          display={product.title}
-        >
-          {(props: any) => (
-            <TextInput label="Event Title" name="value" type="text" />
-          )}
-        </EditableField>
-      </GridItem>
-      <GridItem label={"Description"}>
-        <EditableField
-          initialValues={{
-            name: "description",
-            value: product.description,
-          }}
-          onSave={handleAttributeSave}
-          display={
-            <div
-              dangerouslySetInnerHTML={{
-                __html: product.description
-                  ? product.description.length >= 500
-                    ? `${product.description.substring(0, 500)}...`
-                    : product.description
-                  : "",
-              }}
-            ></div>
-          }
-        >
-          {(props: any) => (
-            <TiptapEditor
-              onUpdate={(html: string) => {
-                props.setFieldValue("value", html);
-              }}
-              content={product.description as string}
-            />
-          )}
-        </EditableField>
-      </GridItem>
-      <GridItem label={"Status"}>
-        <EditableToggleField
-          defaultChecked={product.status === "published"}
-          offValue={"draft"}
-          onValue={"published"}
-          onText={"Event is published"}
-          offText={"Event is in draft"}
-          onSave={async (value: string) => {
-            await handleAttributeSave({ name: "status", value });
-          }}
-        />
-      </GridItem>
+      <ProductThumbnail product={product} onSave={onSave} />
+      <ProductTitle product={product} onSave={onSave} />
+      <ProductDescription product={product} onSave={onSave} />
+      <ProductStatus product={product} onSave={onSave} />
       <GridItem label={"Venue"}>
         <EditableField
           initialValues={{
@@ -350,70 +253,13 @@ export default function EventEdit({
                 </EditableField>
               </GridItem>
             )}
-            <GridItem label={"Tax"}>
-              <EditableToggleField
-                defaultChecked={product.isTaxable}
-                offValue={false}
-                onValue={true}
-                onText={"Tax is charged"}
-                offText={"Tax is not charged"}
-                onSave={async (value: string) => {
-                  await handleAttributeSave({ name: "is_taxable", value });
-                }}
-              />
-            </GridItem>
-            <GridItem
-              label={"Created By"}
-              tooltip={
-                "The person that created the event. By default, order notifications are sent to this email."
-              }
-            >
-              <EditableField
-                initialValues={{
-                  name: "created_by",
-                  value: product.createdBy.id,
-                }}
-                onSave={handleAttributeSave}
-                display={product.createdBy.email}
-              >
-                {(props: any) => (
-                  <SelectInput
-                    label={"Created By"}
-                    name={"value"}
-                    optionValueField={"id"}
-                    optionDisplayField={"email"}
-                    options={account.users}
-                  />
-                )}
-              </EditableField>
-            </GridItem>
-            <GridItem
-              label={"Add to Cart Message"}
-              tooltip={
-                "The customer is shown this message when they add this event to their cart. They have to acknowledge they saw this message before it can be added to cart. Use it for things you REALLY want the customer to read before buying."
-              }
-            >
-              <EditableField
-                initialValues={{
-                  name: "add_to_cart_message",
-                  value: product.add_to_cart_message,
-                }}
-                onSave={handleAttributeSave}
-                display={product.add_to_cart_message}
-                emptyDisplay={"None"}
-              >
-                {(props: any) => (
-                  <TextInput
-                    textarea={true}
-                    name="value"
-                    label={"Add to Cart Message"}
-                    placeholder={
-                      "This message is displayed in a popup when hitting the Add To Cart button. Leave blank to avoid showing this."
-                    }
-                  />
-                )}
-              </EditableField>
-            </GridItem>
+            <ProductIsTaxable product={product} onSave={onSave} />
+            <ProductCreatedBy
+              product={product}
+              users={account.users}
+              onSave={onSave}
+            />
+            <ProductAddToCartMessage product={product} onSave={onSave} />
             <GridItem
               label={"Event On-Sale Date"}
               tooltip={
@@ -500,48 +346,7 @@ export default function EventEdit({
                 )}
               </EditableField>
             </GridItem>
-            <GridItem
-              label={"Order Email Message"}
-              tooltip={
-                "This message is shown at the top of the email received by the customer when they place an order."
-              }
-            >
-              <EditableField
-                initialValues={{
-                  name: "order_email_message",
-                  value: product.order_email_message,
-                }}
-                onSave={handleAttributeSave}
-                display={
-                  <div>
-                    {product.order_email_message ? (
-                      <div
-                        dangerouslySetInnerHTML={{
-                          __html: product.order_email_message
-                            ? product.order_email_message.length >= 500
-                              ? `${product.order_email_message.substring(0, 500)}...`
-                              : product.order_email_message
-                            : "",
-                        }}
-                      ></div>
-                    ) : (
-                      <div>No custom message</div>
-                    )}
-                  </div>
-                }
-              >
-                {(props: any) => (
-                  <div className={"w-full"}>
-                    <TiptapEditor
-                      onUpdate={(html: string) => {
-                        props.setFieldValue("value", html);
-                      }}
-                      content={product.order_email_message as string}
-                    />
-                  </div>
-                )}
-              </EditableField>
-            </GridItem>
+            <ProductOrderEmailMessage product={product} onSave={onSave} />
           </div>
         )}
       </div>
