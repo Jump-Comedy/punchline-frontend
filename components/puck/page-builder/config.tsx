@@ -15,9 +15,11 @@ import { RedeemTickets } from "@components/puck/page-builder/components/redeem-t
 import { PlayContest } from "@components/puck/page-builder/components/play-contest";
 import { Passes } from "@components/puck/page-builder/components/passes";
 import { GiftCards } from "@components/puck/page-builder/components/gift-cards";
+import { ProductComponent } from "@components/puck/page-builder/components/product";
 
 const config: Config = {
   components: {
+    ProductComponent,
     UpcomingEvents,
     Passes,
     GiftCards,

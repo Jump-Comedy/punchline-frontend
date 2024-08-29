@@ -13,6 +13,8 @@ import Script from "next/script";
 import Spinner from "@components/spinner";
 import { PHProvider } from "./providers";
 import { Toaster } from "react-hot-toast";
+import { initializeLocation } from "@utils/product-page-utils";
+import { fetchCart } from "@store/cart-slice";
 
 export default function RootLayout({
   children,
@@ -63,6 +65,14 @@ export default function RootLayout({
 function AppWrapper({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
   const pathname = usePathname();
+
+  useEffect(() => {
+    const load = async () => {
+      await initializeLocation();
+      dispatch(fetchCart());
+    };
+    load();
+  }, []);
 
   useEffect(() => {
     dispatch(clearMessages());

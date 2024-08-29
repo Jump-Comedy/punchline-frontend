@@ -17,8 +17,6 @@ export default function Layout({ children, params }: any) {
   useEffect(() => {
     if (!brand_info || brand_info.status !== "ok") return;
     const load = async () => {
-      await initializeLocation();
-      dispatch(fetchCart());
       dispatch(setBrand(brand_info.data));
     };
     load();
