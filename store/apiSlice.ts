@@ -287,14 +287,6 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Product", "Products"],
     }),
-    updateEvent: builder.mutation({
-      query: ({ productId, product }) => ({
-        url: `/admin/products/${productId}`,
-        method: "POST",
-        body: product,
-      }),
-      invalidatesTags: ["Product", "Products"],
-    }),
     getPaymentAccount: builder.query<PaymentAccount, void>({
       query: () => `/admin/c/stripe/payment-account`,
     }),
@@ -2061,7 +2053,6 @@ export const {
   useAddEventMutation,
   useCheckInTicketMutation,
   useUndoCheckInTicketMutation,
-  useUpdateEventMutation,
   useLazyGetTicketsQuery,
   useLazyGetProductQuery,
   useLazyGetOrderByCartIdQuery,
