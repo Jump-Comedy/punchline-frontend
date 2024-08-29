@@ -27,7 +27,6 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b/index`;
     } else if (
       path.startsWith("/e/") ||
-      path.startsWith("/d/") ||
       path.startsWith("/store/") ||
       path.startsWith("/x/") ||
       path.startsWith("/p/") ||

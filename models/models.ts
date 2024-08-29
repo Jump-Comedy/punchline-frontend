@@ -11,6 +11,8 @@ import {
 import { PaginationInput } from "@hooks/pagination";
 import { SeatStatus } from "@utils/seating-map/seat";
 import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
+export const PRODUCT_TYPE_DIGITAL = "product_type_digital_product";
+export const PRODUCT_TYPE_EVENT = "product_type_event";
 export interface VenueArrangement {
   id: string;
   name: string;

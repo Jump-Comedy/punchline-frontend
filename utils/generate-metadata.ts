@@ -8,9 +8,9 @@ const striptags = require("striptags");
 export async function generateProductMetadata(
   productId: string,
 ): Promise<Metadata> {
-  const product = productTransformer(await getProductById(productId));
+  const product = await getProductById(productId);
   const comics = product.variants.flatMap((v) =>
-    v.variantParticipants.flatMap((vp) => vp.participant.name),
+    v.variantParticipants.flatMap((vp) => vp.participant?.name),
   );
 
   return {

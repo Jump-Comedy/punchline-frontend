@@ -3,7 +3,6 @@ import {
   getProductBySlug,
   getProductIdBySlug,
 } from "@utils/get-products-helpers";
-import { productTransformer } from "../transformers/getProduct";
 import { Metadata } from "next";
 import { generateProductMetadata } from "@utils/generate-metadata";
 import dayjs from "dayjs";
@@ -11,8 +10,7 @@ import dayjs from "dayjs";
 export async function getTransformedProductBySlug(
   slug: string,
 ): Promise<Product | null> {
-  const product = await getProductBySlug(slug);
-  return product ? productTransformer(product) : null;
+  return await getProductBySlug(slug);
 }
 
 export async function generateMetadataBySlug(slug: string): Promise<Metadata> {
