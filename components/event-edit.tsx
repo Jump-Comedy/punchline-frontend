@@ -30,6 +30,7 @@ import ProductIsTaxable from "@components/fields/product-is-taxable";
 import ProductCreatedBy from "@components/fields/product-created-by";
 import ProductAddToCartMessage from "@components/fields/product-add-to-cart-message";
 import ProductOrderEmailMessage from "@components/fields/product-order-email-message";
+import ProductHandle from "@components/fields/product-handle";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -189,29 +190,7 @@ export default function EventEdit({
                 )}
               </EditableField>
             </GridItem>
-            <GridItem label={"Event URL"}>
-              <EditableField
-                initialValues={{ name: "handle", value: product.handle }}
-                onSave={handleAttributeSave}
-                display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
-              >
-                {(props: any) => (
-                  <div className={"flex join items-center"}>
-                    <div
-                      className={"join-item bg-gray-200 p-3 text-sm rounded"}
-                    >
-                      https://jumpcomedy.com/e/
-                    </div>
-                    <div className={"w-full  join-item"}>
-                      <TextInput
-                        additionalClassNames={"text-sm"}
-                        name={"value"}
-                      />
-                    </div>
-                  </div>
-                )}
-              </EditableField>
-            </GridItem>
+            <ProductHandle product={product} onSave={onSave} />
             {productCategories.length > 1 && (
               <GridItem label={"Categories"}>
                 <EditableField
