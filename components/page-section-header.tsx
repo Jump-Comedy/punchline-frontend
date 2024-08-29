@@ -5,7 +5,7 @@ export default function PageSectionHeader({
   children,
 }: {
   title: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <div className={"flex justify-between  bg-gray-200 p-2 rounded mb-2"}>

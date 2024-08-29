@@ -71,6 +71,14 @@ const getNav = (): NavItem[] => [
     icon: CalendarIcon,
     current: false,
     roles: [ROLE_ADMIN],
+    privileges: [],
+  },
+  {
+    name: "Digital Products",
+    href: "/admin/digital-products",
+    icon: CalendarIcon,
+    current: false,
+    roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.SCANNER],
   },
   {

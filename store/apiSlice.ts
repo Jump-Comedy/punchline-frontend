@@ -229,6 +229,15 @@ export const apiSlice = createApi({
         params: input,
       }),
     }),
+    getDigitalProducts: builder.query<
+      PaginatedList<Product>,
+      PaginationInput & { account_id: string }
+    >({
+      query: (input) => ({
+        url: "/admin/digital-products",
+        params: input,
+      }),
+    }),
     getEventsForCalendar: builder.query<CalendarEvent[], string>({
       query: (accountId) => ({
         url: `/admin/products/calendar?accountId=${accountId}`,
@@ -238,7 +247,13 @@ export const apiSlice = createApi({
     getProduct: builder.query<Product, string>({
       query: (productId) => `/admin/products/${productId}`,
       providesTags: ["Product"],
-      transformResponse: productTransformer,
+      transformResponse: (product: Product) => {
+        if (product.type_id === "product_type_digital_product") {
+          return product;
+        } else {
+          return productTransformer(product);
+        }
+      },
     }),
     getProductByEncryptedId: builder.query<Product, string>({
       query: (encryptedProductId) =>
@@ -1827,6 +1842,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetDigitalProductsQuery,
   useDeleteOrderCacheMutation,
   useReprocessOrderMutation,
   useDeleteStoreProductCacheMutation,
