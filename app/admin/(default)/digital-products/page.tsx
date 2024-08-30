@@ -1,4 +1,5 @@
 "use client";
+import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
 import {
   defaultPaginationInput,
@@ -10,7 +11,6 @@ import { useLazyGetDigitalProductsQuery } from "@store/apiSlice";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import ReactPaginate from "react-paginate";
-import * as React from "react";
 import EmptyListState from "@components/empty-list-state";
 import TableWrapper from "@components/tables/table-wrapper";
 import { PageNameNew } from "@components/page-name-new";
@@ -18,6 +18,7 @@ import TableColumn from "@components/tables/table-column";
 import { useDocumentTitle } from "usehooks-ts";
 import { formatDate2 } from "@utils/date";
 import TableLink from "@components/tables/table-link";
+import CreateDigitalProduct from "@components/create-digital-product";
 
 export default function Page() {
   useDocumentTitle("Digital Products");
@@ -49,51 +50,54 @@ export default function Page() {
   if (!products) return <div>Loading...</div>;
   return (
     <>
-      <PageNameNew title={"Digital Products"}></PageNameNew>
+      <PageNameNew title={"Digital Products"}>
+        <CreateDigitalProduct classNames={"btn btn-primary btn-sm sm:btn-md"} />
+      </PageNameNew>
       {products.length === 0 && (
         <EmptyListState list={products} message={"No digital products exist"} />
       )}
       {products.length !== 0 && (
-        <TableWrapper>
-          <thead className="bg-gray-50">
-            <tr>
-              <TableColumn heading={true}>Title</TableColumn>
-              <TableColumn heading={true}>Sales Summary</TableColumn>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {products.map((p) => (
-              <tr key={p.id}>
-                <TableColumn>
-                  <TableLink href={`/admin/digital-products/${p.id}/edit`}>
-                    {p.title}{" "}
-                  </TableLink>
-
-                  <div className={"text-gray-500 text-xs"}>
-                    {formatDate2(p.created_at)}
-                  </div>
-                </TableColumn>
-                <TableColumn>
-                  {" "}
-                  <TableLink
-                    href={`/admin/digital-products/${p.id}/sales-summary`}
-                  >
-                    Sales Summary
-                  </TableLink>
-                </TableColumn>
+        <>
+          <TableWrapper>
+            <thead className="bg-gray-50">
+              <tr>
+                <TableColumn heading={true}>Title</TableColumn>
+                <TableColumn heading={true}>Sales Summary</TableColumn>
               </tr>
-            ))}
-          </tbody>
-        </TableWrapper>
-      )}
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+              {products.map((p) => (
+                <tr key={p.id}>
+                  <TableColumn>
+                    <TableLink href={`/admin/digital-products/${p.id}/edit`}>
+                      {p.title}{" "}
+                    </TableLink>
 
-      <div>
-        <ReactPaginate
-          onPageChange={handlePageChange}
-          pageRangeDisplayed={5}
-          pageCount={pageCount}
-        />
-      </div>
+                    <div className={"text-gray-500 text-xs"}>
+                      {formatDate2(p.created_at)}
+                    </div>
+                  </TableColumn>
+                  <TableColumn>
+                    {" "}
+                    <TableLink
+                      href={`/admin/digital-products/${p.id}/sales-summary`}
+                    >
+                      Sales Summary
+                    </TableLink>
+                  </TableColumn>
+                </tr>
+              ))}
+            </tbody>
+          </TableWrapper>
+          <div>
+            <ReactPaginate
+              onPageChange={handlePageChange}
+              pageRangeDisplayed={5}
+              pageCount={pageCount}
+            />
+          </div>
+        </>
+      )}
     </>
   );
 }
