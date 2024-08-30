@@ -10,6 +10,7 @@ import TableLink from "./tables/table-link";
 import ResendTickets from "./resend-tickets";
 import DownloadTickets from "./download-tickets";
 import Link from "next/link";
+import { PRODUCT_TYPE_DIGITAL, PRODUCT_TYPE_EVENT } from "@models/models";
 
 type OrderListProps = {
   orders: Partial<Order>[] | undefined;
@@ -17,18 +18,32 @@ type OrderListProps = {
 };
 
 const itemsInfo = (order: Order) => {
-  const result = order.items.map((i) => (
-    <div key={i.id} className={"flex flex-col"}>
-      <div>{i.variant.product?.title}</div>
-      <div>
-        {formatDate2(i.variant.startsAt, {
-          hide_year_if_current: true,
-        })}{" "}
-        - {i.quantity}
+  const result = order.items
+    .filter((i) => i.variant.product.type_id === PRODUCT_TYPE_EVENT)
+    .map((i) => (
+      <div key={i.id} className={"flex flex-col"}>
+        <div>{i.variant.product?.title}</div>
+        <div>
+          {formatDate2(i.variant.startsAt, {
+            hide_year_if_current: true,
+          })}{" "}
+          - {i.quantity}
+        </div>
       </div>
-    </div>
-  ));
-  return <>{result}</>;
+    ));
+  const digital_result = order.items
+    .filter((i) => i.variant.product.type_id === PRODUCT_TYPE_DIGITAL)
+    .map((i) => (
+      <div key={i.id} className={"flex flex-col"}>
+        <div>{i.variant.product.title}</div>
+      </div>
+    ));
+  return (
+    <>
+      {result}
+      {digital_result}
+    </>
+  );
 };
 
 export default function OrderList({ orders, hideTotals }: OrderListProps) {
