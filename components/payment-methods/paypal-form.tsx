@@ -1,5 +1,5 @@
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useMedusa } from "@hooks/medusa";
 import { useCart } from "@hooks/cart";
 import { useCartId } from "@hooks/cart-id";
@@ -10,6 +10,7 @@ import { completeCart } from "@store/cart-slice";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@store/store";
 import { extractErrorMessage, useErrorHandler } from "@hooks/error-handler";
+import CancelCart from "@components/cancel-cart";
 
 export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const { medusa } = useMedusa();
@@ -65,23 +66,26 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   return (
     <div style={{ marginTop: "10px", marginLeft: "10px" }}>
       {cartId !== undefined && (
-        <PayPalScriptProvider
-          options={{
-            clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID as string,
-            currency: cart.region.currency_code.toUpperCase(),
-            intent: "authorize",
-          }}
-        >
-          {errorMessage && (
-            <span className="text-rose-500 mt-4">{errorMessage}</span>
-          )}
-          <PayPalButtons
-            style={{ layout: "horizontal" }}
-            createOrder={async () => cart.payment_session?.data.id as string}
-            onApprove={handlePayment}
-            disabled={processing}
-          />
-        </PayPalScriptProvider>
+        <div className={"flex flex-col gap-y-2"}>
+          <PayPalScriptProvider
+            options={{
+              clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID as string,
+              currency: cart.region.currency_code.toUpperCase(),
+              intent: "authorize",
+            }}
+          >
+            {errorMessage && (
+              <span className="text-rose-500 mt-4">{errorMessage}</span>
+            )}
+            <PayPalButtons
+              style={{ layout: "horizontal" }}
+              createOrder={async () => cart.payment_session?.data.id as string}
+              onApprove={handlePayment}
+              disabled={processing}
+            />
+          </PayPalScriptProvider>
+          <CancelCart />
+        </div>
       )}
     </div>
   );

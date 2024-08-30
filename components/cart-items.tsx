@@ -119,7 +119,11 @@ export default function CartItems({
                   {deleteItemLoadingIndicator === item.id ? (
                     <FaCircleNotch className={"fa-spin h-5 w-5"} />
                   ) : (
-                    <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                    <>
+                      {!cart.payment_session && (
+                        <TrashIcon className="h-5 w-5" aria-hidden="true" />
+                      )}
+                    </>
                   )}
                 </button>
               </div>
@@ -141,6 +145,7 @@ export default function CartItems({
                 >
                   <input
                     name={"quantity"}
+                    disabled={!!cart.payment_session}
                     autoComplete={"off"}
                     onChange={(e) => {
                       setQuantityMap((qm) => {

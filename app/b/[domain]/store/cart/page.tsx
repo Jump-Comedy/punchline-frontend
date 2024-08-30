@@ -213,62 +213,66 @@ export default function Page() {
                 onRemoveDiscount={(code: string) => removeDiscount(code)}
                 cart={cart}
               />
-              <ul role="list" className="divide-y divide-gray-200">
-                <li className={"flex py-6 px-4 sm:px-6 items-end"}>
-                  <div className={"flex flex-col gap-y-1"}>
-                    <p className={"text-sm"}>
-                      Enter Promo Code and click Apply
-                    </p>
-                    <input
-                      type={"text"}
-                      placeholder={"Enter code"}
-                      className={"w-full input input-bordered"}
-                      onChange={(e) => setPromoCode(e.target.value)}
-                    />
-                  </div>
-                  {applyPromoCodeLoadingIndicator ? (
-                    <div className={"flex items-center h-12 ml-4"}>
-                      <FaCircleNotch className={"fa-spin h-6 w-6"} />
-                    </div>
-                  ) : (
-                    <button
-                      className={"ml-2 btn btn-md"}
-                      onClick={applyPromoCode}
-                    >
-                      Apply
-                    </button>
-                  )}
-                </li>
-                {!showGiftCardForm && (
-                  <li className={"flex py-6 px-4 sm:px-6"}>
-                    <a
-                      href={"#"}
-                      onClick={(e: any) => {
-                        e.preventDefault();
-                        setShowGiftCardForm(true);
-                      }}
-                    >
-                      Have a gift card or pass?
-                    </a>
-                  </li>
-                )}
-                {showGiftCardForm && (
-                  <li className={"flex py-6 px-4 sm:px-6"}>
-                    <input
-                      type={"text"}
-                      className={"input input-bordered"}
-                      onChange={(e) => setGiftCardCode(e.target.value)}
-                    />{" "}
-                    <button className={"ml-2"} onClick={applyGiftCardCode}>
-                      {applyGiftCardLoadingIndicator ? (
-                        <FaCircleNotch className={"fa-spin h-5 w-5"} />
+              <>
+                {!cart.payment_session && (
+                  <ul role="list" className="divide-y divide-gray-200">
+                    <li className={"flex py-6 px-4 sm:px-6 items-end"}>
+                      <div className={"flex flex-col gap-y-1"}>
+                        <p className={"text-sm"}>
+                          Enter Promo Code and click Apply
+                        </p>
+                        <input
+                          type={"text"}
+                          placeholder={"Enter code"}
+                          className={"w-full input input-bordered"}
+                          onChange={(e) => setPromoCode(e.target.value)}
+                        />
+                      </div>
+                      {applyPromoCodeLoadingIndicator ? (
+                        <div className={"flex items-center h-12 ml-4"}>
+                          <FaCircleNotch className={"fa-spin h-6 w-6"} />
+                        </div>
                       ) : (
-                        <div>Apply Gift Card/Pass</div>
+                        <button
+                          className={"ml-2 btn btn-md"}
+                          onClick={applyPromoCode}
+                        >
+                          Apply
+                        </button>
                       )}
-                    </button>
-                  </li>
+                    </li>
+                    {!showGiftCardForm && (
+                      <li className={"flex py-6 px-4 sm:px-6"}>
+                        <a
+                          href={"#"}
+                          onClick={(e: any) => {
+                            e.preventDefault();
+                            setShowGiftCardForm(true);
+                          }}
+                        >
+                          Have a gift card or pass?
+                        </a>
+                      </li>
+                    )}
+                    {showGiftCardForm && (
+                      <li className={"flex py-6 px-4 sm:px-6"}>
+                        <input
+                          type={"text"}
+                          className={"input input-bordered"}
+                          onChange={(e) => setGiftCardCode(e.target.value)}
+                        />{" "}
+                        <button className={"ml-2"} onClick={applyGiftCardCode}>
+                          {applyGiftCardLoadingIndicator ? (
+                            <FaCircleNotch className={"fa-spin h-5 w-5"} />
+                          ) : (
+                            <div>Apply Gift Card/Pass</div>
+                          )}
+                        </button>
+                      </li>
+                    )}
+                  </ul>
                 )}
-              </ul>
+              </>
             </div>
           </div>
           <div>

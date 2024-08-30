@@ -6,7 +6,7 @@ import {
 } from "@stripe/react-stripe-js";
 import { completeCart, selectCartState } from "@store/cart-slice";
 import { useAppDispatch } from "@store/store";
-import { useCallback, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { StripeElements } from "@stripe/stripe-js";
@@ -18,6 +18,7 @@ import toast from "react-hot-toast";
 import { PaymentFormProps } from "@models/models";
 import useCheckInventory from "@hooks/inventory-check";
 import { extractErrorMessage } from "@hooks/error-handler";
+import CancelCart from "@components/cancel-cart";
 
 export default function StripeForm({
   total,
@@ -96,13 +97,16 @@ export default function StripeForm({
       <PaymentElement id={"paymentElement"} />
       <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
         {!submittingPayment && (
-          <button
-            form={"payment-form"}
-            onClick={_.throttle(handlePayment, 3000, { leading: true })}
-            className="btn btn-primary w-full"
-          >
-            Pay {total}
-          </button>
+          <div className={"flex flex-col gap-y-2"}>
+            <button
+              form={"payment-form"}
+              onClick={_.throttle(handlePayment, 3000, { leading: true })}
+              className="btn btn-primary w-full"
+            >
+              Pay {total}
+            </button>
+            <CancelCart />
+          </div>
         )}
         {submittingPayment && <BeatLoader color="#c41141" />}
       </div>

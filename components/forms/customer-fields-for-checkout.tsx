@@ -40,6 +40,10 @@ import {
 } from "@utils/additional-field-validator";
 import { Message } from "@components/message";
 import PaypalForm from "@components/payment-methods/paypal-form";
+import useInventoryCheck from "@hooks/inventory-check";
+import { extractErrorMessage } from "@hooks/error-handler";
+import toast from "react-hot-toast";
+import CancelCart from "@components/cancel-cart";
 
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
@@ -79,6 +83,8 @@ export default function CustomerFieldsForCheckout({
     setStoreUrl(`${window.location.protocol}//${window.location.hostname}`);
   }, []);
 
+  const { checkInventory } = useInventoryCheck();
+
   const sendToPos = async (cartId: string) => {
     const posStatus = await sendPaymentPromptToPos(cartId).unwrap();
     setPosStatus(posStatus);
@@ -110,6 +116,13 @@ export default function CustomerFieldsForCheckout({
 
   const continueToPayment = async (values: CartCustomerValues) => {
     setLoadingPaymentSection(true);
+    try {
+      await checkInventory(cart.id);
+    } catch (e: any) {
+      toast.error(extractErrorMessage(e));
+      setLoadingPaymentSection(false);
+      return;
+    }
     if (preContinueToPaymentHook) {
       preContinueToPaymentHook();
     }
@@ -264,6 +277,7 @@ export default function CustomerFieldsForCheckout({
                         ? "Continue to Payment"
                         : "Confirm Order"}
                     </button>
+                    <CancelCart />
                   </div>
                 ) : (
                   <div>
