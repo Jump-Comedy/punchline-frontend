@@ -38,7 +38,7 @@ export default function StripeForm({
       e.preventDefault();
       try {
         setSubmittingPayment(true);
-        // await checkInventory(cart.id);
+        await checkInventory(cart.id);
 
         const result = await stripe?.confirmPayment({
           elements: elements as StripeElements,
