@@ -2,20 +2,20 @@ import React from "react";
 
 import { ComponentConfig } from "@measured/puck";
 import { Product } from "@models/models";
-import product from "@components/puck/page-builder/fields/product";
+import product from "@components/puck/page-builder/fields/digital-product";
 import ProductDisplay from "@components/product-display";
 
-export type ProductProps = {
+export type DigitalProductProps = {
   product?: Product;
 };
 
-export const ProductComponent: ComponentConfig<ProductProps> = {
-  label: "Single Event/Product",
+export const DigitalProductComponent: ComponentConfig<DigitalProductProps> = {
+  label: "Digital Product",
   fields: {
     product,
   },
 
-  render: ({ product }: ProductProps) => {
+  render: ({ product }: DigitalProductProps) => {
     if (!product)
       return (
         <div className={"p-2 text-center w-full border b-1"}>

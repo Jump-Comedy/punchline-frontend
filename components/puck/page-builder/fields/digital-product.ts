@@ -4,7 +4,7 @@ import axios from "axios";
 
 const field: Field<Product | undefined> = {
   type: "external",
-  label: "Product",
+  label: "Digital Product",
   showSearch: true,
   getItemSummary: (item: Product) => item.title,
   mapRow: (item: Product) => ({
@@ -12,7 +12,7 @@ const field: Field<Product | undefined> = {
   }),
   fetchList: async ({ query }) => {
     const result = await axios.get(
-      `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/products?accountId=${localStorage.getItem("accountId")}&limit=100&offset=0`,
+      `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/digital-products?account_id=${localStorage.getItem("accountId")}&limit=100&offset=0`,
       {
         headers: { "x-medusa-access-token": localStorage.getItem("api_token") },
         withCredentials: true,
