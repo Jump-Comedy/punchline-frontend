@@ -17,6 +17,7 @@ import _ from "lodash";
 import toast from "react-hot-toast";
 import { PaymentFormProps } from "@models/models";
 import useCheckInventory from "@hooks/inventory-check";
+import { extractErrorMessage } from "@hooks/error-handler";
 
 export default function StripeForm({
   total,
@@ -37,7 +38,8 @@ export default function StripeForm({
       e.preventDefault();
       try {
         setSubmittingPayment(true);
-        await checkInventory(cart);
+        await checkInventory(cart.id);
+
         const result = await stripe?.confirmPayment({
           elements: elements as StripeElements,
           confirmParams: {
@@ -65,9 +67,7 @@ export default function StripeForm({
           router.push(`/store/order/complete/${cartId}`);
         }
       } catch (e: any) {
-        toast.error(e.message, {
-          position: "bottom-center",
-        });
+        toast.error(extractErrorMessage(e));
       }
       setSubmittingPayment(false);
     },

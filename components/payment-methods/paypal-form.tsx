@@ -5,12 +5,11 @@ import { useCart } from "@hooks/cart";
 import { useCartId } from "@hooks/cart-id";
 import { PaymentFormProps } from "@models/models";
 import useCheckInventory from "@hooks/inventory-check";
-import { Cart } from "@medusajs/medusa";
 import toast from "react-hot-toast";
 import { completeCart } from "@store/cart-slice";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@store/store";
-import { useErrorHandler } from "@hooks/error-handler";
+import { extractErrorMessage, useErrorHandler } from "@hooks/error-handler";
 
 export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const { medusa } = useMedusa();
@@ -54,9 +53,9 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const handlePayment = async (data: any, actions: any) => {
     if (!cartId || !cart) throw new Error("No cart found");
     try {
-      await checkInventory(cart as Cart);
+      await checkInventory(cartId);
     } catch (e: any) {
-      toast.error(e.message);
+      toast.error(extractErrorMessage(e));
       return;
     }
     actions.order.authorize().then(authorizationHandler);

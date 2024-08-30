@@ -7,6 +7,7 @@ import ProductThumbnail from "@components/fields/product-thumbnail";
 import ProductTitle from "@components/fields/product-title";
 import ProductDescription from "@components/fields/product-description";
 import ProductStatus from "@components/fields/product-status";
+import VariantPrice from "@components/fields/variant-prices";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -24,6 +25,7 @@ export default function Page({ params }: any) {
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
       <ProductStatus product={product} onSave={onSave} />
+      <VariantPrice onSave={onSave} variant={product.variants[0]} />
     </div>
   );
 }

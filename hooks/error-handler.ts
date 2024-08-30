@@ -80,7 +80,7 @@ export function useNonModalErrorHandler<T extends any[], R>(
   });
 }
 
-function extractErrorMessage(e: any) {
+export function extractErrorMessage(e: any) {
   if (e.data?.message) {
     return e.data.message;
   } else if (e.response?.data?.message) {
