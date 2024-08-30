@@ -39,7 +39,7 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { FaCircleNodes, FaHouse } from "react-icons/fa6";
+import { FaCircleNodes, FaCube, FaHouse } from "react-icons/fa6";
 
 type NavItem = {
   name: string;
@@ -74,9 +74,9 @@ const getNav = (): NavItem[] => [
     privileges: [],
   },
   {
-    name: "Digital Products",
+    name: "Digital Products (Beta)",
     href: "/admin/digital-products",
-    icon: CalendarIcon,
+    icon: FaCube,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.SCANNER],
