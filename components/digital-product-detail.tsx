@@ -13,6 +13,7 @@ import AddToCartButtons from "@components/add-to-cart-buttons";
 import ProductDetailImageAndTitleMobile from "@components/product-detail-image-and-title-mobile";
 import ProductDetailTitleDesktop from "@components/product-detail-title-desktop";
 import ProductDetailContainer from "@components/product-detail-container";
+import VariantPriceDisplay from "@components/variant-price-display";
 
 export default function DigitalProductDetail({
   product,
@@ -40,16 +41,22 @@ export default function DigitalProductDetail({
             <section aria-labelledby="options-heading">
               {hasPricesForCartRegion ? (
                 <form>
-                  <div className="sm:flex sm:justify-between">
-                    variant options
-                  </div>
                   <div className={"w-full items-center"}>
-                    <div className={"mt-4"}>
-                      <ProductQuantitySelector
-                        setSelectedQuantity={(quantity) =>
-                          setSelectedQuantity(quantity)
-                        }
-                      />
+                    <div
+                      className={
+                        "mt-4 flex flex-col items-center justify-center"
+                      }
+                    >
+                      <div className={"font-bold p-2"}>
+                        <VariantPriceDisplay variant={product.variants[0]} />
+                      </div>
+                      <div>
+                        <ProductQuantitySelector
+                          setSelectedQuantity={(quantity) =>
+                            setSelectedQuantity(quantity)
+                          }
+                        />
+                      </div>
                     </div>
                     <div className="mt-4 mb-8">
                       {!loadingAddToCart && (
