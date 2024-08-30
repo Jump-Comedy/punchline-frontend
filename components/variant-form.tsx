@@ -5,7 +5,7 @@ import {
   TaxStrategy,
 } from "@models/models";
 import * as React from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { getVariantShowtimeOnly } from "@components/variant-info";
 import { FaInfo, FaTrash } from "react-icons/fa";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
@@ -21,21 +21,15 @@ import { SelectInput } from "@components/forms/select-input";
 import AddParticipantToVariant from "@components/add-participant-to-variant";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import { useErrorHandler } from "@hooks/error-handler";
-import {
-  useDeleteStoreProductCacheMutation,
-  useDeleteVariantMutation,
-  useUpdateVariantAttributeMutation,
-} from "@store/apiSlice";
+import { useDeleteVariantMutation } from "@store/apiSlice";
 import useSeatingCharts from "@hooks/seating-charts";
 import VariantSeatingManager from "@components/variant-seating-manager";
 import ShowVariantInfo from "@components/show-variant-info";
 import EditReminderMessage from "@components/edit-reminder-message";
-import { formatMoneyAmount } from "@utils/price";
-import CurrencyField from "@components/forms/currency-field";
 import GridItem from "@components/grid-item";
 import ShowMoreLess from "@components/show-more-less";
-import VariantPricing from "@components/variant-pricing";
-import { MoneyAmount } from "@medusajs/medusa";
+import useUpdateVariantAttribute from "@hooks/update-variant-attribute";
+import VariantPrice from "@components/fields/variant-prices";
 
 export default function VariantForm({
   variant,
@@ -51,15 +45,12 @@ export default function VariantForm({
   const seatingCharts = useSeatingCharts();
   const [showVariantInfo, setShowVariantInfo] = useState<ProductVariant>();
 
-  const [deleteStoreProductCache] = useDeleteStoreProductCacheMutation();
-  const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
   const [deleteVariant] = useDeleteVariantMutation();
   const [showSeatingChartManagementForm, setShowSeatingChartManagementForm] =
     useState(false);
   const [showEditReminderMessageForm, setShowEditReminderMessageForm] =
     useState(false);
   const [showMore, setShowMore] = useState(false);
-  const [nonPriceListPrices, setNonPriceListPrices] = useState<MoneyAmount[]>();
 
   const handleDeleteVariant = useErrorHandler(
     async (variant_id: string) => {
@@ -69,22 +60,9 @@ export default function VariantForm({
     { successMessage: "Show deleted successfully" },
   );
 
-  const handleVariantAttributeSave = useErrorHandler(
-    async (values: { variant_id: string; name: string; value: string }) => {
-      await updateVariantAttribute({
-        ...values,
-      }).unwrap();
-      onSave();
-    },
-    { successMessage: "Saved successfully" },
-  );
+  const { saveVariantAttribute: handleVariantAttributeSave } =
+    useUpdateVariantAttribute({ variant_id: variant.id, onSave });
 
-  useEffect(() => {
-    if (!variant) return;
-    setNonPriceListPrices(variant.prices.filter((p) => !p.price_list));
-  }, [variant]);
-
-  if (!nonPriceListPrices) return <div>Loading...</div>;
   return (
     <div key={variant.id}>
       <div className={"border-2 border-solid border-accent"}>
@@ -135,62 +113,7 @@ export default function VariantForm({
               )}
             </EditableField>
           </GridItem>
-          <GridItem label={"Price"}>
-            <div className={"flex flex-col gap-y-4"}>
-              <div className={"flex gap-x-4"}>
-                {nonPriceListPrices.map((p) => (
-                  <div key={p.id}>
-                    <EditableField
-                      initialValues={{
-                        value: "",
-                        currencyCode: p.currency_code,
-                        amount: Number(p.amount) / 100,
-                        variant_id: variant.id,
-                        name: "regular_price",
-                        price_id: p.id,
-                      }}
-                      onSave={async (values) => {
-                        await handleVariantAttributeSave({
-                          variant_id: variant.id,
-                          name: "regular_price",
-                          value: JSON.stringify({
-                            id: values.price_id,
-                            amount: Number(values.amount) * 100,
-                            currency_code: values.currencyCode,
-                          }),
-                        });
-                      }}
-                      display={
-                        <div className="p-1 text-xs text-black bg-gray-300 rounded">
-                          {formatMoneyAmount(p)}
-                        </div>
-                      }
-                    >
-                      {(props: any) => (
-                        <div className={"flex flex-col gap-2"}>
-                          <div>
-                            <CurrencyField />
-                          </div>
-                          <div className={"w-44"}>
-                            <TextInput name={"amount"} label={"Price"} />
-                          </div>
-                        </div>
-                      )}
-                    </EditableField>
-                  </div>
-                ))}
-              </div>
-              <div>
-                <VariantPricing
-                  onUpdate={() => {
-                    deleteStoreProductCache(variant.product_id);
-                    onSave();
-                  }}
-                  variant={variant}
-                />
-              </div>
-            </div>
-          </GridItem>
+          <VariantPrice variant={variant} onSave={onSave} />
           <GridItem label={"Inventory"}>
             <EditableField
               initialValues={{
@@ -286,7 +209,6 @@ export default function VariantForm({
                         onValue={true}
                         onSave={async (value: string) => {
                           await handleVariantAttributeSave({
-                            variant_id: variant.id,
                             name: "is_pay_what_you_like",
                             value,
                           });
@@ -338,7 +260,6 @@ export default function VariantForm({
                     offText={"Service fees are passed to customer"}
                     onSave={async (value: string) => {
                       await handleVariantAttributeSave({
-                        variant_id: variant.id,
                         name: "service_fee_strategy",
                         value,
                       });
@@ -363,7 +284,6 @@ export default function VariantForm({
                         offText={"Customer pays taxes on the ticket price"}
                         onSave={async (value: string) => {
                           await handleVariantAttributeSave({
-                            variant_id: variant.id,
                             name: "tax_strategy",
                             value,
                           });
@@ -574,7 +494,6 @@ export default function VariantForm({
                         onValue={ReminderNotificationStrategy.SEND_DEFAULT}
                         onSave={async (value: string) => {
                           await handleVariantAttributeSave({
-                            variant_id: variant.id,
                             name: "reminder_notification_strategy",
                             value,
                           });
@@ -623,7 +542,6 @@ export default function VariantForm({
           defaultValue={variant.reminderMessage}
           onSave={async (message: string) => {
             await handleVariantAttributeSave({
-              variant_id: variant.id,
               name: "reminder_message",
               value: message,
             });
