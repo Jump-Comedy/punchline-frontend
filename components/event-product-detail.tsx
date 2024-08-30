@@ -75,7 +75,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
         <ProductDetailImageAndTitleMobile product={product} />
         <ProductDetailTitleDesktop product={product} />
         {!product.is_giftcard && !availableForSale && (
-          <div className={"mt-10"}>
+          <div className={"mt-4 flex flex-col gap-y-4"}>
             <Message
               message={`This item is available for sale on ${formatAvailableDate(product)}`}
               type={"success"}
