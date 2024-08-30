@@ -53,6 +53,10 @@ export default function Page() {
       <PageNameNew title={"Digital Products"}>
         <CreateDigitalProduct classNames={"btn btn-primary btn-sm sm:btn-md"} />
       </PageNameNew>
+      <p className={"mb-2"}>
+        Digital products allow you to sell anything. If you have ideas on how
+        this should work, let us know: info@mycomedytickets.com
+      </p>
       {products.length === 0 && (
         <EmptyListState list={products} message={"No digital products exist"} />
       )}

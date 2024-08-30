@@ -8,6 +8,9 @@ import ProductTitle from "@components/fields/product-title";
 import ProductDescription from "@components/fields/product-description";
 import ProductStatus from "@components/fields/product-status";
 import VariantPrice from "@components/fields/variant-prices";
+import CopyUrl from "@components/copy-url";
+import { FaCopy } from "react-icons/fa";
+import Link from "next/link";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -18,9 +21,26 @@ export default function Page({ params }: any) {
   if (!product) return <div>Loading...</div>;
   return (
     <div>
-      <PageNameNew title={"Edit Digital Product"} />
+      <PageNameNew title={"Edit Digital Product"}>
+        <div className={"text-center"}>
+          <Link
+            target={"_blank"}
+            className={"text-xs"}
+            href={`/e/${product.handle}`}
+          >
+            View Product Page
+          </Link>
+        </div>
+      </PageNameNew>
 
-      <PageSectionHeader title={"Basic Info"} />
+      <PageSectionHeader title={"Basic Info"}>
+        <CopyUrl path={`/e/${product.handle}`}>
+          <div className="btn btn-accent btn-xs">
+            <FaCopy />
+            Copy URL / QR Code
+          </div>
+        </CopyUrl>
+      </PageSectionHeader>
       <ProductThumbnail product={product} onSave={onSave} />
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
