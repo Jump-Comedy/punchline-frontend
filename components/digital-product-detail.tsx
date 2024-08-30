@@ -78,7 +78,7 @@ export default function DigitalProductDetail({
         </section>
       </div>
 
-      <div className="mt-2 lg:mt-0 lg:col-start-2 lg:row-span-2">
+      <div className="mt-2 lg:mt-0 lg:col-start-2 lg:row-span-2 hidden lg:block lg:w-1/2">
         <div className="aspect-h-1 rounded-lg overflow-hidden">
           <ProductThumbnail product={product} />
           <div>
