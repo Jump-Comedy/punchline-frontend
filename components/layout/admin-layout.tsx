@@ -74,14 +74,6 @@ const getNav = (): NavItem[] => [
     privileges: [],
   },
   {
-    name: "Digital Products (Beta)",
-    href: "/admin/digital-products",
-    icon: FaCube,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL, Privileges.SCANNER],
-  },
-  {
     name: "Orders",
     href: "/admin/analytics/orders",
     icon: FaFileInvoice,
@@ -96,6 +88,14 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+  },
+  {
+    name: "Digital Products (Beta)",
+    href: "/admin/digital-products",
+    icon: FaCube,
+    current: false,
+    roles: [ROLE_ADMIN],
+    privileges: [Privileges.FULL, Privileges.SCANNER],
   },
   {
     name: "Ad Campaigns (Beta)",
