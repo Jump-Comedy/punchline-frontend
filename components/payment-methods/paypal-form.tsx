@@ -53,7 +53,7 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const handlePayment = async (data: any, actions: any) => {
     if (!cartId || !cart) throw new Error("No cart found");
     try {
-      await checkInventory(cartId);
+      // await checkInventory(cartId);
     } catch (e: any) {
       toast.error(extractErrorMessage(e));
       return;
