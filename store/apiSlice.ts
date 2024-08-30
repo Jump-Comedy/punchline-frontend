@@ -1760,6 +1760,17 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Product }) => response.data,
     }),
+    createDigitalProduct: builder.mutation<
+      Product,
+      CreateDigitalProductRequest
+    >({
+      query: (payload) => ({
+        url: `/admin/digital-products`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: Product }) => response.data,
+    }),
     getReferralLinkOrders: builder.query<CurrencyResults, number>({
       query: (referral_link_id) => ({
         url: `/admin/referral-links/${referral_link_id}/orders`,
@@ -1842,6 +1853,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateDigitalProductMutation,
   useLazyGetDigitalProductsQuery,
   useDeleteOrderCacheMutation,
   useReprocessOrderMutation,
@@ -2085,6 +2097,13 @@ export type CreateProductRequest = {
   place_id: string;
   showtime: string;
   is_virtual: boolean;
+  account_id: string;
+  currency_code: string;
+  amount: number;
+};
+
+export type CreateDigitalProductRequest = {
+  title: string;
   account_id: string;
   currency_code: string;
   amount: number;
