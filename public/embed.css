@@ -543,6 +543,11 @@ video {
   margin-bottom: 0.5rem;
 }
 
+.jc-my-4 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
 .jc-flex {
   display: flex;
 }
