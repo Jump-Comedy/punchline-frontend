@@ -28,7 +28,7 @@ export default function Page({ params }: any) {
           </p>
           <div className={"flex flex-wrap gap-4"}>
             {purchased_gift_cards.map((p) => (
-              <div>
+              <div key={p.id}>
                 <CardImage
                   actions={
                     p.email ? undefined : (
