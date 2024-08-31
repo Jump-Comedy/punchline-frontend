@@ -1033,3 +1033,16 @@ export type PaymentFormProps = {
   customerValues: CartCustomerValues;
   onSuccessCallback?: (cartId: string) => void;
 };
+
+export type PurchasedGiftCard = {
+  id: string;
+  code: string;
+  order_display_id: number;
+  order_created_at: Date;
+  customer_name: string;
+  product_title: string;
+  product_thumbnail: string;
+  email: string;
+  email_subject: string;
+  email_content: string;
+};

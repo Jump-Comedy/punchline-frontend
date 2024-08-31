@@ -27,6 +27,7 @@ import {
   Prize,
   Product,
   ProductCategory,
+  PurchasedGiftCard,
   ReferenceData,
   ReferralLink,
   Review,
@@ -913,6 +914,22 @@ export const adsSlice = createApi({
       query: (params) => ({ url: `/store/gift-cards`, params }),
       transformResponse: (response: { data: Product[] }) => response.data,
     }),
+    getGiftCardsByOrderId: builder.query<
+      PurchasedGiftCard[],
+      { order_id: string }
+    >({
+      query: (order_id) => ({ url: `/store/gift-cards/order/${order_id}` }),
+      transformResponse: (response: { data: PurchasedGiftCard[] }) =>
+        response.data,
+    }),
+    sendGiftCard: builder.mutation<string, SendGiftCardRequest>({
+      query: (payload) => ({
+        url: `/store/gift-cards/${payload.gift_card_id}/send`,
+        method: "POST",
+        body: { ...payload, gift_card_id: undefined },
+      }),
+      transformResponse: (response: { data: string }) => response.data,
+    }),
     getAudienceSize: builder.mutation<number, AudienceSegment[]>({
       query: (payload) => ({
         url: `/api/audiences/size`,
@@ -970,6 +987,8 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useSendGiftCardMutation,
+  useGetGiftCardsByOrderIdQuery,
   useUpdateParticipantSettingMutation,
   useLazyGetCheckoutFieldReportCsvQuery,
   useSortPageMutation,
@@ -1160,4 +1179,11 @@ export type CreateReferralLinkRequest = {
 
 export type UpdateReferralLinkRequest = CreateReferralLinkRequest & {
   id: number;
+};
+
+export type SendGiftCardRequest = {
+  email: string;
+  email_subject: string;
+  email_content: string;
+  gift_card_id: string;
 };
