@@ -543,13 +543,12 @@ video {
   margin-bottom: 0.5rem;
 }
 
-.jc-my-4 {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-
 .jc-flex {
   display: flex;
+}
+
+.jc-w-full {
+  width: 100%;
 }
 
 .jc-max-w-4xl {
@@ -601,6 +600,15 @@ video {
   border-width: 1px;
 }
 
+.jc-border-b {
+  border-bottom-width: 1px;
+}
+
+.jc-border-gray-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 213 219 / var(--tw-border-opacity));
+}
+
 .jc-border-snowedin {
   --tw-border-opacity: 1;
   border-color: rgb(19 43 74 / var(--tw-border-opacity));
@@ -612,6 +620,11 @@ video {
 
 .jc-p-2 {
   padding: 0.5rem;
+}
+
+.jc-py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
 .jc-text-center {
