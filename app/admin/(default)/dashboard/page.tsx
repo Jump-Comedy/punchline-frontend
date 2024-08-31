@@ -23,6 +23,7 @@ export default function Page() {
   return (
     <>
       <PageNameNew title={"Welcome to Jump!"} />
+      <div className={"border-b border-gray-300 my-6"}></div>
       <div className={"flex flex-col gap-y-2"}>
         <div className={"flex gap-2 flex-col md:flex-row flex-wrap"}>
           <CardText title={"Quick Links"}>
