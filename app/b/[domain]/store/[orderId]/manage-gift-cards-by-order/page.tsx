@@ -8,8 +8,10 @@ import { FaCopy } from "react-icons/fa6";
 import SendGiftCard from "@components/send-gift-card";
 import { PageNameNew } from "@components/page-name-new";
 import { formatDate2 } from "@utils/date";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
+  useDocumentTitle("Manage Gift Cards");
   const { data: purchased_gift_cards, refetch } = useGetGiftCardsByOrderIdQuery(
     params.orderId,
   );
