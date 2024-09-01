@@ -2100,6 +2100,7 @@ export type CreateProductRequest = {
   account_id: string;
   currency_code: string;
   amount: number;
+  inventory_quantity: number;
 };
 
 export type CreateDigitalProductRequest = {

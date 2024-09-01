@@ -61,6 +61,7 @@ export default function CreateEvent({
                 account_id: account.id,
                 currency_code: "cad",
                 amount: 10,
+                inventory_quantity: 50,
               }}
               onSubmit={handle}
             >
@@ -100,6 +101,10 @@ export default function CreateEvent({
                       </div>
                     </div>
                   </div>
+                  <TextInput
+                    name={"inventory_quantity"}
+                    label={"Venue Capacity"}
+                  />
                   <div>
                     <SelectVenue
                       is_virtual={false}
