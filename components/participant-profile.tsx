@@ -21,6 +21,7 @@ import { TextInput } from "@components/forms/text-input";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import CopyUrl from "@components/copy-url";
 import GridHeader from "@components/grid-header";
+import ParticipantSocialMediaUrlContentBlock from "@components/fields/participant-social-media-url-content-block";
 
 export type ParticipantContentBlockValues = {
   contentBlockId?: string;
@@ -101,6 +102,11 @@ export default function ParticipantProfile({
     },
     { successMessage: "Successfully updated" },
   );
+
+  const getUrlByType = (type: string) => {
+    return participantContentBlocks!.find((p) => p.contentBlock.type === type)
+      ?.contentBlock.url;
+  };
 
   const onUpdate = useErrorHandler(
     async (values: ParticipantContentBlockValues) => {
@@ -185,6 +191,34 @@ export default function ParticipantProfile({
               )}
             </EditableField>
           </GridItem>
+          <ParticipantSocialMediaUrlContentBlock
+            participant_id={participant.id}
+            onSave={() => refetch()}
+            type={"instagram"}
+            label={"Instagram URL"}
+            value={getUrlByType("instagram")}
+          />
+          <ParticipantSocialMediaUrlContentBlock
+            participant_id={participant.id}
+            onSave={() => refetch()}
+            type={"tiktok"}
+            label={"TikTok URL"}
+            value={getUrlByType("tiktok")}
+          />
+          <ParticipantSocialMediaUrlContentBlock
+            participant_id={participant.id}
+            onSave={() => refetch()}
+            type={"youtube"}
+            label={"YouTube URL"}
+            value={getUrlByType("youtube")}
+          />
+          <ParticipantSocialMediaUrlContentBlock
+            participant_id={participant.id}
+            onSave={() => refetch()}
+            type={"facebook"}
+            label={"Facebook URL"}
+            value={getUrlByType("facebook")}
+          />
           <GridItem label={"Profile"} key={`profile-${participant.id}`}>
             <EditableField
               initialValues={{
@@ -199,7 +233,7 @@ export default function ParticipantProfile({
           </GridItem>
           <GridItem
             tooltip={"URL for this person"}
-            label={"URL"}
+            label={"Jump Profile URL"}
             key={`slug-${participant.id}`}
           >
             <EditableField
@@ -261,26 +295,28 @@ export default function ParticipantProfile({
               onSave={onAdd}
             />
           )}
-          {participantContentBlocks.map((pcb, idx) => (
-            <div key={pcb.id}>
-              <AddLink
-                onToggle={() => onToggle(pcb.contentBlock.id)}
-                onDelete={() => onDelete(pcb.id)}
-                onMoveUp={idx !== 0 ? () => onMove(pcb.id, "up") : undefined}
-                onMoveDown={
-                  idx !== participantContentBlocks.length - 1
-                    ? () => onMove(pcb.id, "down")
-                    : undefined
-                }
-                initialValues={{
-                  ...pcb.contentBlock,
-                  contentBlockId: pcb.contentBlock.id,
-                  participantId: participant.id,
-                }}
-                onSave={onUpdate}
-              />
-            </div>
-          ))}
+          {participantContentBlocks
+            .filter((pcb) => !pcb.contentBlock.type)
+            .map((pcb, idx) => (
+              <div key={pcb.id}>
+                <AddLink
+                  onToggle={() => onToggle(pcb.contentBlock.id)}
+                  onDelete={() => onDelete(pcb.id)}
+                  onMoveUp={idx !== 0 ? () => onMove(pcb.id, "up") : undefined}
+                  onMoveDown={
+                    idx !== participantContentBlocks.length - 1
+                      ? () => onMove(pcb.id, "down")
+                      : undefined
+                  }
+                  initialValues={{
+                    ...pcb.contentBlock,
+                    contentBlockId: pcb.contentBlock.id,
+                    participantId: participant.id,
+                  }}
+                  onSave={onUpdate}
+                />
+              </div>
+            ))}
         </div>
 
         <div className={"hidden md:block gap-y-2 items-center"}>

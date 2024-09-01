@@ -982,11 +982,24 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    updateParticipantSocialMediaUrlContentBlock: builder.mutation<
+      { status: string },
+      UpdateParticipantSocialMediaUrlContentBlockRequest
+    >({
+      query: (payload) => ({
+        url: `/api/participants/${payload.participant_id}/social-media-url-content-block`,
+        method: "POST",
+        body: { ...payload, participant_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateParticipantSocialMediaUrlContentBlockMutation,
   useSendGiftCardMutation,
   useGetGiftCardsByOrderIdQuery,
   useUpdateParticipantSettingMutation,
@@ -1186,4 +1199,10 @@ export type SendGiftCardRequest = {
   email_subject: string;
   email_content: string;
   gift_card_id: string;
+};
+
+export type UpdateParticipantSocialMediaUrlContentBlockRequest = {
+  participant_id: string;
+  value: string;
+  type: string;
 };

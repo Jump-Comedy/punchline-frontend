@@ -430,6 +430,7 @@ export type ContentBlock = {
   created_at: Date;
   displayFormat: string;
   enabled: boolean;
+  type: string;
 };
 
 export type ProductContentBlock = {
