@@ -215,6 +215,13 @@ export default function ParticipantProfile({
           <ParticipantSocialMediaUrlContentBlock
             participant_id={participant.id}
             onSave={() => refetch()}
+            type={"twitter"}
+            label={"Twitter URL"}
+            value={getUrlByType("twitter")}
+          />
+          <ParticipantSocialMediaUrlContentBlock
+            participant_id={participant.id}
+            onSave={() => refetch()}
             type={"facebook"}
             label={"Facebook URL"}
             value={getUrlByType("facebook")}
