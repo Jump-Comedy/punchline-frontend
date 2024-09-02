@@ -14,7 +14,7 @@ export default function ProductDisplay({ product }: { product: Product }) {
       {product.type_id === PRODUCT_TYPE_EVENT && (
         <EventProductDetailWrapper productId={product.id} />
       )}
-      {product.type_id === PRODUCT_TYPE_DIGITAL && (
+      {(product.type_id === PRODUCT_TYPE_DIGITAL || product.isPass) && (
         <DigitalProductDetailWrapper productId={product.id} />
       )}{" "}
     </div>
