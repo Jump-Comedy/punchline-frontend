@@ -22,6 +22,7 @@ import ProductCategories from "@components/fields/product-categories";
 import ProductRank from "./fields/product-rank";
 import ProductPassUsageLimit from "@components/fields/product-pass-usage-limit";
 import ProductPassInventory from "@components/fields/product-pass-inventory";
+import ProductReservePassesOnCheckout from "@components/fields/product-reserve-passes-on-checkout";
 
 export default function GiftCardEdit({
   product,
@@ -64,22 +65,22 @@ export default function GiftCardEdit({
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
       <ProductStatus product={product} onSave={onSave} />
-      {product.isPass && <ProductRank product={product} onSave={onSave} />}
       {product.isPass && (
-        <GridItem label={"Price"}>
-          <VariantRegularPrice
-            variant={product.variants[0]}
-            price={product.variants[0].prices[0]}
-            onSave={onSave}
-          />
-        </GridItem>
+        <>
+          <ProductRank product={product} onSave={onSave} />
+          <GridItem label={"Price"}>
+            <VariantRegularPrice
+              variant={product.variants[0]}
+              price={product.variants[0].prices[0]}
+              onSave={onSave}
+            />
+          </GridItem>
+          <ProductPassInventory variant={product.variants[0]} onSave={onSave} />
+          <ProductPassUsageLimit product={product} onSave={onSave} />
+          <ProductReservePassesOnCheckout product={product} onSave={onSave} />
+        </>
       )}
-      {product.isPass && (
-        <ProductPassInventory variant={product.variants[0]} onSave={onSave} />
-      )}
-      {product.isPass && (
-        <ProductPassUsageLimit product={product} onSave={onSave} />
-      )}
+
       <ProductAddToCartMessage product={product} onSave={onSave} />
 
       {!product.isPass && (
