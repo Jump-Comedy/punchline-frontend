@@ -150,7 +150,7 @@ export default function Page() {
           <li>You can sell gift card and passes</li>
           <li>You can sell digital products</li>
           <li>You can get paid out immediately upon order</li>
-          <li>You can get collect tips</li>
+          <li>You can collect tips</li>
         </ul>
         {user.accounts.map((account) => (
           <div key={account.id} className={"grid grid-cols-1"}>
