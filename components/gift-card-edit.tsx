@@ -101,7 +101,10 @@ export default function GiftCardEdit({
       {!product.isPass && (
         <>
           {product.variants.map((v) => (
-            <GridItem label={`Denomination ${formatMoneyAmount(v.prices[0])}`}>
+            <GridItem
+              key={v.id}
+              label={`Denomination ${formatMoneyAmount(v.prices[0])}`}
+            >
               <div className={"flex gap-x-2 items-center"}>
                 <VariantRegularPrice
                   variant={v}
