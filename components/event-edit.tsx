@@ -32,6 +32,7 @@ import ProductAddToCartMessage from "@components/fields/product-add-to-cart-mess
 import ProductOrderEmailMessage from "@components/fields/product-order-email-message";
 import ProductHandle from "@components/fields/product-handle";
 import PageSectionHeader from "@components/page-section-header";
+import ProductCategories from "@components/fields/product-categories";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -54,7 +55,6 @@ export default function EventEdit({
   onSave: () => void;
 }) {
   const { brands } = useBrands();
-  const { productCategories } = useProductCategories();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [variantSortDirection, setVariantSortDirection] = useState<
@@ -84,7 +84,6 @@ export default function EventEdit({
     !product ||
     !account ||
     !brands ||
-    !productCategories ||
     showToggleShowsInPastOption === undefined
   )
     return <>Loading...</>;
@@ -187,47 +186,11 @@ export default function EventEdit({
               </EditableField>
             </GridItem>
             <ProductHandle product={product} onSave={onSave} />
-            {productCategories.length > 1 && (
-              <GridItem label={"Categories"}>
-                <EditableField
-                  initialValues={{
-                    name: "product_categories",
-                    value: product.categories.map((pc) => pc.id),
-                  }}
-                  onSave={handleAttributeSave}
-                  display={
-                    <div className={"flex gap-x-2"}>
-                      {product.categories.map((pc) => (
-                        <div
-                          key={pc.id}
-                          className={
-                            "p-1 text-xs text-black bg-gray-300 rounded"
-                          }
-                        >
-                          {pc.name}
-                        </div>
-                      ))}
-                    </div>
-                  }
-                >
-                  {(props: any) => (
-                    <div>
-                      {productCategories.map((pc, idx) => (
-                        <CheckboxInput
-                          key={pc.id}
-                          defaultChecked={product.categories
-                            .map((pc) => pc.id)
-                            .includes(pc.id)}
-                          label={pc.name}
-                          name={"value"}
-                          value={pc.id}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </EditableField>
-              </GridItem>
-            )}
+            <ProductCategories
+              hide_if_only_one={true}
+              categories={product.categories}
+              saveHandler={handleAttributeSave}
+            />
             <ProductIsTaxable product={product} onSave={onSave} />
             <ProductCreatedBy
               product={product}
