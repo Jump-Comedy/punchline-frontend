@@ -25,6 +25,7 @@ export default function CreateEvent({
   classNames,
   onSuccess,
 }: CreateEventProps) {
+  const [submitting, setSubmitting] = useState(false);
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
   const router = useRouter();
   const [createProduct] = useCreateProductMutation();
@@ -32,18 +33,23 @@ export default function CreateEvent({
   const account = useSelector(selectAccount);
   const handle = useErrorHandler(
     async (values: CreateProductRequest) => {
+      setSubmitting(true);
       const product = await createProduct({
         ...values,
         amount: Number(values.amount * 100),
       }).unwrap();
       if (onSuccess) {
         onSuccess(product);
+        setSubmitting(false);
       } else {
         router.push(`/admin/events/${product.id}/edit`);
       }
     },
     {
       successMessage: "Event created",
+      onErrorHandler: () => {
+        setSubmitting(false);
+      },
     },
   );
   if (!account) return <div></div>;
@@ -119,19 +125,30 @@ export default function CreateEvent({
                     />
                   </div>
                   <div>
-                    <div className="flex gap-x-2 justify-end">
-                      {/* if there is a button in form, it will close the modal */}
-                      <button
-                        type={"button"}
-                        className="btn"
-                        onClick={() => setShowCreateEventModal(false)}
-                      >
-                        Cancel
-                      </button>
-                      <button type={"submit"} className="btn btn-primary">
-                        Create
-                      </button>
-                    </div>
+                    {submitting && (
+                      <div className="flex gap-x-2 justify-end">
+                        <div className={"flex gap-x-2 items-center"}>
+                          <span className="loading loading-ring loading-md"></span>
+                          <span className="loading loading-ring loading-md"></span>
+                          <span className="loading loading-ring loading-md"></span>
+                        </div>
+                      </div>
+                    )}
+                    {!submitting && (
+                      <div className="flex gap-x-2 justify-end">
+                        {/* if there is a button in form, it will close the modal */}
+                        <button
+                          type={"button"}
+                          className="btn"
+                          onClick={() => setShowCreateEventModal(false)}
+                        >
+                          Cancel
+                        </button>
+                        <button type={"submit"} className="btn btn-primary">
+                          Create
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </Form>
               )}
