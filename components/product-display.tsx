@@ -8,6 +8,7 @@ import DigitalProductDetailWrapper from "@components/digital-product-detail-wrap
 import React from "react";
 
 export default function ProductDisplay({ product }: { product: Product }) {
+  console.log("in product display with ", product.id, product.handle);
   return (
     <div>
       {product.type_id === PRODUCT_TYPE_EVENT && (

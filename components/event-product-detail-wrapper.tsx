@@ -16,7 +16,7 @@ export default function EventProductDetailWrapper({
   const [getProductDetail] = useLazyGetProductDetailQuery();
   const cart = useSelector(selectCartState);
   const [product, setProduct] = useState<Product>();
-
+  console.log("in event product detail wrapper");
   const loadProduct = async (
     productId: string,
     cartId: string,
