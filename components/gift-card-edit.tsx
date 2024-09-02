@@ -19,6 +19,8 @@ import {
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import ProductCategories from "@components/fields/product-categories";
+import ProductRank from "./fields/product-rank";
+import ProductPassUsageLimit from "@components/fields/product-pass-usage-limit";
 
 export default function GiftCardEdit({
   product,
@@ -61,41 +63,62 @@ export default function GiftCardEdit({
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
       <ProductStatus product={product} onSave={onSave} />
+      {product.isPass && <ProductRank product={product} onSave={onSave} />}
+      {product.isPass && (
+        <GridItem label={"Price"}>
+          <VariantRegularPrice
+            variant={product.variants[0]}
+            price={product.variants[0].prices[0]}
+            onSave={onSave}
+          />
+        </GridItem>
+      )}
+      {product.isPass && (
+        <ProductPassUsageLimit product={product} onSave={onSave} />
+      )}
       <ProductAddToCartMessage product={product} onSave={onSave} />
 
-      <div className={"mb-4"} />
-      <PageSectionHeader title={"Denominations"}>
-        <AddGiftCardDenomination
-          product_id={product.id}
-          classNames={"btn btn-xs btn-accent"}
-          onSuccess={() => onSave()}
-        />
-      </PageSectionHeader>
-
-      {product.variants.map((v) => (
-        <GridItem label={`Denomination ${formatMoneyAmount(v.prices[0])}`}>
-          <div className={"flex gap-x-2 items-center"}>
-            <VariantRegularPrice
-              variant={v}
-              price={v.prices[0]}
-              onSave={onSave}
+      {!product.isPass && (
+        <>
+          <div className={"mb-4"} />
+          <PageSectionHeader title={"Denominations"}>
+            <AddGiftCardDenomination
+              product_id={product.id}
+              classNames={"btn btn-xs btn-accent"}
+              onSuccess={() => onSave()}
             />
-            {product.variants.length > 1 && (
-              <div>
-                <ConfirmPromptButton
-                  title={"Confirm Delete"}
-                  description={
-                    "Are you sure you want to delete this denomination?"
-                  }
-                  buttonLabel={<FaTrash />}
-                  classNames={"text-gray-500"}
-                  onConfirm={() => handleDeleteGiftCardDenomination(v.id)}
+          </PageSectionHeader>
+        </>
+      )}
+
+      {!product.isPass && (
+        <>
+          {product.variants.map((v) => (
+            <GridItem label={`Denomination ${formatMoneyAmount(v.prices[0])}`}>
+              <div className={"flex gap-x-2 items-center"}>
+                <VariantRegularPrice
+                  variant={v}
+                  price={v.prices[0]}
+                  onSave={onSave}
                 />
+                {product.variants.length > 1 && (
+                  <div>
+                    <ConfirmPromptButton
+                      title={"Confirm Delete"}
+                      description={
+                        "Are you sure you want to delete this denomination?"
+                      }
+                      buttonLabel={<FaTrash />}
+                      classNames={"text-gray-500"}
+                      onConfirm={() => handleDeleteGiftCardDenomination(v.id)}
+                    />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </GridItem>
-      ))}
+            </GridItem>
+          ))}
+        </>
+      )}
       <div className={"mb-4"} />
       <PageSectionHeader title={"Optionally Restrict to Categories"} />
       <ProductCategories

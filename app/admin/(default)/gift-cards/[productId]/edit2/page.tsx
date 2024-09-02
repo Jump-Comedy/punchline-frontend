@@ -16,11 +16,11 @@ export default function Page({ params }: any) {
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
           href={"/admin/gift-cards"}
-          text={"Manage Gift Cards"}
+          text={"Manage Gift Cards & Passes"}
         />
         <BreadcrumbsLastItem text={`Edit ${product.title}`} />
       </BreadcrumbsWrapper>
-      <PageName title={"Edit Gift Card"} />
+      <PageName title={`Edit ${product.isPass ? "Pass" : "Gift Card"}`} />
       <GiftCardEdit product={product} onSave={() => refetch()} />
     </>
   );
