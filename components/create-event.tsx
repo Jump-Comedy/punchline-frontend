@@ -51,7 +51,7 @@ export default function CreateEvent({
     <>
       {showCreateEventModal && (
         <dialog className="modal modal-open">
-          <div className="modal-box h-full overflow-visible">
+          <div className="modal-box h-fit overflow-visible">
             <Formik
               initialValues={{
                 title: "",
@@ -73,8 +73,8 @@ export default function CreateEvent({
                     be changed later.
                   </p>
                   <TextInput name={"title"} label={"Event Title"} />
-                  <div>
-                    <div className={"label-text"}>Show Time</div>
+                  <div className={"mt-1"}>
+                    <div className={"label-text mb-1"}>Showtime</div>
                     <DatePicker
                       selected={date}
                       showTimeSelect
@@ -96,15 +96,17 @@ export default function CreateEvent({
                       <div>
                         <CurrencyField name={"currency_code"} />
                       </div>
-                      <div className={"w-44"}>
+                      <div className={"w-32"}>
                         <TextInput name={"amount"} label={"Price"} />
                       </div>
                     </div>
                   </div>
-                  <TextInput
-                    name={"inventory_quantity"}
-                    label={"Venue Capacity"}
-                  />
+                  <div className={"w-32"}>
+                    <TextInput
+                      name={"inventory_quantity"}
+                      label={"Venue Capacity"}
+                    />
+                  </div>
                   <div>
                     <SelectVenue
                       is_virtual={false}
