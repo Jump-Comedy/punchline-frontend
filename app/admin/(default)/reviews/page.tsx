@@ -9,9 +9,9 @@ export default function Page() {
     <>
       <PageName title={"Reviews"} />
       <div className={" mb-4"}>
-        This page shows reviews left on shows you either organized or performed
-        in. Only you can see these, nobody else. These are sorted by most
-        recently submitted.
+        Reviews are sorted by most recently submitted. These reviews are not
+        publicly visible, but you can choose to feature a review on one of your
+        shows by clicking the "Feature" button.
       </div>
       <ReviewBreakdown />
     </>
