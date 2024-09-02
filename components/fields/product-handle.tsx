@@ -5,6 +5,7 @@ import useUpdateProductAttribute, {
   UpdateProductAttributeComponentProps,
 } from "@hooks/update-product-attribute";
 import { TextInput } from "@components/forms/text-input";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 export default function ProductHandle({
   product,
@@ -19,12 +20,24 @@ export default function ProductHandle({
       <EditableField
         initialValues={{ name: "handle", value: product.handle }}
         onSave={updateProductAttribute}
-        display={<div>https://jumpcomedy.com/e/{product.handle}</div>}
+        display={
+          <div className={"flex flex-2 items-center gap-x-2"}>
+            <div>jumpcomedy.com/e/{product.handle}</div>
+            <div>
+              <a
+                target={"_blank"}
+                href={`https://www.jumpcomedy.com/e/${product.handle}`}
+              >
+                <FaExternalLinkAlt />
+              </a>
+            </div>
+          </div>
+        }
       >
         {(props: any) => (
           <div className={"flex join items-center"}>
             <div className={"join-item bg-gray-200 p-3 text-sm rounded"}>
-              https://jumpcomedy.com/e/
+              jumpcomedy.com/e/
             </div>
             <div className={"w-full  join-item"}>
               <TextInput additionalClassNames={"text-sm"} name={"value"} />
