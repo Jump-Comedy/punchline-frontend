@@ -28,7 +28,7 @@ export default function ProductPassUsageLimit({
         }}
         onSave={updateProductAttribute}
         display={product.pass_usage_limit}
-        emptyDisplay={"Applies to all items"}
+        emptyDisplay={"Can be applied unlimited times"}
       >
         {(props: any) => (
           <TextInput label="Pass Usage Limit" name="value" type="text" />
