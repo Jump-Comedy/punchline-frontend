@@ -56,13 +56,14 @@ export default function Page() {
     <div>
       <PageNameNew title={"Manage Gift Cards & Passes"}>
         <div className={"flex gap-x-2 items-end"}>
-          <Link
-            href={"/admin/gift-cards/create"}
-            className={"btn btn-sm md:btn-md btn-primary"}
-          >
-            Create Gift Card or Pass
-          </Link>
-          <CreateGiftCard classNames={"btn btn-sm md:btn-md btn-primary"} />
+          <CreateGiftCard
+            is_pass={true}
+            classNames={"btn btn-sm md:btn-md btn-primary"}
+          />
+          <CreateGiftCard
+            is_pass={false}
+            classNames={"btn btn-sm md:btn-md btn-primary"}
+          />
         </div>
       </PageNameNew>
       {products.length !== 0 ? (

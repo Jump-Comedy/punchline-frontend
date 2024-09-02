@@ -17,8 +17,10 @@ import PriceInput from "@components/forms/price-input";
 type CreateGiftCardProps = {
   onSuccess?: (product: Product) => void;
   classNames?: string;
+  is_pass: boolean;
 };
 export default function CreateGiftCard({
+  is_pass,
   classNames,
   onSuccess,
 }: CreateGiftCardProps) {
@@ -32,6 +34,7 @@ export default function CreateGiftCard({
       setSubmitting(true);
       const product = await createProduct({
         ...values,
+        is_pass: is_pass,
         amount: Number(values.amount * 100),
       }).unwrap();
       if (onSuccess) {
@@ -42,7 +45,7 @@ export default function CreateGiftCard({
       }
     },
     {
-      successMessage: "Gift Card created",
+      successMessage: is_pass ? "Pass created" : "Gift Card created",
       onErrorHandler: () => {
         setSubmitting(false);
       },
@@ -53,24 +56,28 @@ export default function CreateGiftCard({
     <>
       {showModal && (
         <dialog className="modal modal-open">
-          <div className="modal-box h-full overflow-visible">
+          <div className="modal-box overflow-visible">
             <Formik
               initialValues={{
                 title: "",
                 account_id: account.id,
                 currency_code: "cad",
                 amount: 10,
+                is_pass,
               }}
               onSubmit={handle}
             >
               {(props) => (
                 <Form className={"flex flex-col mb-2 gap-1"}>
-                  <h3 className="font-bold text-lg">Create Gift Card</h3>
+                  <h3 className="font-bold text-lg">
+                    {is_pass ? "Create Pass" : "Create Gift Card"}
+                  </h3>
                   <p className="py-2">
-                    Enter some basic info to create the gift card. All of this
-                    can be changed later.
+                    Enter some basic info to create the
+                    {is_pass ? "pass" : "gift card"}. All of this can be changed
+                    later.
                   </p>
-                  <TextInput name={"title"} label={"Gift Card Name"} />
+                  <TextInput name={"title"} label={"Name"} />
                   <PriceInput />
                   <div>
                     <SubmitCancelActions
@@ -87,7 +94,7 @@ export default function CreateGiftCard({
       )}
 
       <button onClick={() => setShowModal(true)} className={classNames}>
-        Create Gift Card (Beta)
+        Create {is_pass ? "Pass" : "Gift Card"}
       </button>
     </>
   );

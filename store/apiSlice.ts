@@ -2148,6 +2148,7 @@ export type CreateGiftCardRequest = {
   account_id: string;
   currency_code: string;
   amount: number;
+  is_pass: boolean;
 };
 
 export type CreateDigitalProductRequest = {
