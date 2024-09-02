@@ -1779,6 +1779,24 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Product }) => response.data,
     }),
+    addGiftCardDenomination: builder.mutation<
+      ProductVariant,
+      AddGiftCardDenominationRequest
+    >({
+      query: (payload) => ({
+        url: `/admin/gift-card-products/${payload.product_id}/denominations`,
+        method: "POST",
+        body: { ...payload, product_id: undefined },
+      }),
+      transformResponse: (response: { data: ProductVariant }) => response.data,
+    }),
+    deleteGiftCardDenomination: builder.mutation<{ data: string }, string>({
+      query: (variant_id) => ({
+        url: `/admin/gift-card-products/denominations`,
+        method: "DELETE",
+        body: { variant_id },
+      }),
+    }),
     getReferralLinkOrders: builder.query<CurrencyResults, number>({
       query: (referral_link_id) => ({
         url: `/admin/referral-links/${referral_link_id}/orders`,
@@ -1861,6 +1879,8 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteGiftCardDenominationMutation,
+  useAddGiftCardDenominationMutation,
   useCreateGiftCardProductMutation,
   useCreateDigitalProductMutation,
   useLazyGetDigitalProductsQuery,
@@ -2140,4 +2160,10 @@ type CurrencyResult = {
 
 export type CurrencyResults = {
   currencies: CurrencyResult[];
+};
+
+export type AddGiftCardDenominationRequest = {
+  product_id: string;
+  amount: number;
+  currency_code: string;
 };

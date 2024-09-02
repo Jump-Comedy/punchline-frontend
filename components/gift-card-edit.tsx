@@ -1,7 +1,7 @@
 import { Product } from "@models/models";
 import PageSectionHeader from "@components/page-section-header";
 import CopyUrl from "@components/copy-url";
-import { FaCopy } from "react-icons/fa";
+import { FaCopy, FaTrash } from "react-icons/fa";
 import * as React from "react";
 import ProductThumbnail from "@components/fields/product-thumbnail";
 import ProductTitle from "@components/fields/product-title";
@@ -11,6 +11,10 @@ import ProductAddToCartMessage from "@components/fields/product-add-to-cart-mess
 import GridItem from "@components/grid-item";
 import VariantRegularPrice from "@components/fields/variant-regular-price";
 import { formatMoneyAmount } from "@utils/price";
+import AddGiftCardDenomination from "@components/add-gift-card denomination";
+import { useDeleteGiftCardDenominationMutation } from "@store/apiSlice";
+import { useErrorHandler } from "@hooks/error-handler";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function GiftCardEdit({
   product,
@@ -19,6 +23,14 @@ export default function GiftCardEdit({
   product: Product;
   onSave: () => void;
 }) {
+  const [deleteGiftCardDenomination] = useDeleteGiftCardDenominationMutation();
+  const handleDeleteGiftCardDenomination = useErrorHandler(
+    async (variant_id) => {
+      await deleteGiftCardDenomination(variant_id).unwrap();
+      onSave();
+    },
+    { successMessage: "Deleted successfully" },
+  );
   return (
     <>
       <PageSectionHeader title={"Basic Info"}>
@@ -36,18 +48,35 @@ export default function GiftCardEdit({
       <ProductAddToCartMessage product={product} onSave={onSave} />
 
       <PageSectionHeader title={"Denominations"}>
-        <button className={"btn btn-sm btn-accent"} onClick={() => ""}>
-          Add Denomination
-        </button>
+        <AddGiftCardDenomination
+          product_id={product.id}
+          classNames={"btn btn-sm btn-accent"}
+          onSuccess={() => onSave()}
+        />
       </PageSectionHeader>
 
       {product.variants.map((v) => (
         <GridItem label={`Denomination ${formatMoneyAmount(v.prices[0])}`}>
-          <VariantRegularPrice
-            variant={v}
-            price={v.prices[0]}
-            onSave={onSave}
-          />
+          <div className={"flex gap-x-2 items-center"}>
+            <VariantRegularPrice
+              variant={v}
+              price={v.prices[0]}
+              onSave={onSave}
+            />
+            {product.variants.length > 1 && (
+              <div>
+                <ConfirmPromptButton
+                  title={"Confirm Delete"}
+                  description={
+                    "Are you sure you want to delete this denomination?"
+                  }
+                  buttonLabel={<FaTrash />}
+                  classNames={"text-gray-500"}
+                  onConfirm={() => handleDeleteGiftCardDenomination(v.id)}
+                />
+              </div>
+            )}
+          </div>
         </GridItem>
       ))}
     </>
