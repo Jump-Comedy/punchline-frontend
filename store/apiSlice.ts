@@ -99,7 +99,6 @@ import {
   BlockSeatsValues,
   SeatPricesValues,
 } from "@components/variant-seating-manager";
-import { GiftCardValues } from "@components/gift-card-form-fields";
 import { additionalStoreProductsRelations } from "@utils/get-products-helpers";
 import { DiscountEmailActionValues } from "@components/discount-email-action-form-fields";
 import { AccountPrivilegeValues } from "@components/account-privilege-form-fields";
@@ -1204,23 +1203,6 @@ export const apiSlice = createApi({
       }),
       providesTags: ["GiftCards"],
     }),
-    addGiftCard: builder.mutation<Product, GiftCardValues>({
-      query: (payload) => ({
-        url: "/admin/gift-card-products",
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: Product }) => response.data,
-    }),
-    updateGiftCard: builder.mutation<Product, GiftCardValues>({
-      query: (payload) => ({
-        url: `/admin/gift-card-products/${payload.id}`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: Product }) => response.data,
-      invalidatesTags: ["GiftCards"],
-    }),
     getPosLocationByLocationIdentifier: builder.mutation<PosLocation, string>({
       query: (identifier) => ({
         url: "/store/pos/locations",
@@ -1980,8 +1962,6 @@ export const {
   useSendPaymentPromptToPosMutation,
   useGetPosLocationByLocationIdentifierMutation,
   useGetAllAccountsQuery,
-  useUpdateGiftCardMutation,
-  useAddGiftCardMutation,
   useLazyGetGiftCardProductsToManageQuery,
   useLazyGetProductCategoriesForAccountQuery,
   useUpdateSeatPricesMutation,
