@@ -39,7 +39,6 @@ export default function GiftCardEdit({
   );
   const handleUpdateGiftCardProductCategoryRestrictions = useErrorHandler(
     async ({ value }: { value: string[] }) => {
-      console.log("value is ", value);
       await updateGiftCardProductCategoryRestrictions({
         product_id: product.id,
         category_ids: value,
