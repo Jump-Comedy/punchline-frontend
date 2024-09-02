@@ -16,7 +16,7 @@ import dayjs from "dayjs";
 import { SHOWTIME_FORMAT_STORED } from "@utils/date";
 import CurrencyField from "@components/forms/currency-field";
 import { useRouter } from "next/navigation";
-import SmallSpinner from "@components/small-spinner";
+import SubmitCancelActions from "@components/submit-cancel-actions";
 
 type CreateEventProps = {
   onSuccess?: (product: Product) => void;
@@ -126,26 +126,11 @@ export default function CreateEvent({
                     />
                   </div>
                   <div>
-                    {submitting && (
-                      <div className="flex gap-x-2 justify-end">
-                        <SmallSpinner />
-                      </div>
-                    )}
-                    {!submitting && (
-                      <div className="flex gap-x-2 justify-end">
-                        {/* if there is a button in form, it will close the modal */}
-                        <button
-                          type={"button"}
-                          className="btn"
-                          onClick={() => setShowCreateEventModal(false)}
-                        >
-                          Cancel
-                        </button>
-                        <button type={"submit"} className="btn btn-primary">
-                          Create
-                        </button>
-                      </div>
-                    )}
+                    <SubmitCancelActions
+                      submitting={submitting}
+                      submitLabel={"Create Event"}
+                      onCancel={() => setShowCreateEventModal(false)}
+                    />
                   </div>
                 </Form>
               )}

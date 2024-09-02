@@ -12,7 +12,7 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import CurrencyField from "@components/forms/currency-field";
 import { useRouter } from "next/navigation";
-import SmallSpinner from "@components/small-spinner";
+import SubmitCancelActions from "@components/submit-cancel-actions";
 
 type CreateGiftCardProps = {
   onSuccess?: (product: Product) => void;
@@ -26,7 +26,6 @@ export default function CreateGiftCard({
   const [showModal, setShowModal] = useState(false);
   const router = useRouter();
   const [createProduct] = useCreateGiftCardProductMutation();
-  const [date, setDate] = useState<Date>();
   const account = useSelector(selectAccount);
   const handle = useErrorHandler(
     async (values: CreateGiftCardRequest) => {
@@ -83,26 +82,11 @@ export default function CreateGiftCard({
                     </div>
                   </div>
                   <div>
-                    {submitting && (
-                      <div className="flex gap-x-2 justify-end">
-                        <SmallSpinner />
-                      </div>
-                    )}
-                    {!submitting && (
-                      <div className="flex gap-x-2 justify-end">
-                        {/* if there is a button in form, it will close the modal */}
-                        <button
-                          type={"button"}
-                          className="btn"
-                          onClick={() => setShowModal(false)}
-                        >
-                          Cancel
-                        </button>
-                        <button type={"submit"} className="btn btn-primary">
-                          Create
-                        </button>
-                      </div>
-                    )}
+                    <SubmitCancelActions
+                      submitLabel={"Create"}
+                      submitting={submitting}
+                      onCancel={() => setShowModal(false)}
+                    />
                   </div>
                 </Form>
               )}

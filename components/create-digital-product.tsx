@@ -12,6 +12,7 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import CurrencyField from "@components/forms/currency-field";
 import { useRouter } from "next/navigation";
+import SubmitCancelActions from "@components/submit-cancel-actions";
 
 type CreateEventProps = {
   onSuccess?: (product: Product) => void;
@@ -23,22 +24,26 @@ export default function CreateDigitalProduct({
 }: CreateEventProps) {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
   const [createProduct] = useCreateDigitalProductMutation();
   const account = useSelector(selectAccount);
   const handle = useErrorHandler(
     async (values: CreateDigitalProductRequest) => {
+      setSubmitting(true);
       const product = await createProduct({
         ...values,
         amount: Number(values.amount * 100),
       }).unwrap();
       if (onSuccess) {
         onSuccess(product);
+        setSubmitting(false);
       } else {
         router.push(`/admin/digital-products/${product.id}/edit`);
       }
     },
     {
       successMessage: "Digital product created",
+      onErrorHandler: () => setSubmitting(false),
     },
   );
   if (!account) return <div></div>;
@@ -74,18 +79,11 @@ export default function CreateDigitalProduct({
                     </div>
                   </div>
                   <div>
-                    <div className="flex gap-x-2 justify-end">
-                      <button
-                        type={"button"}
-                        className="btn"
-                        onClick={() => setShowCreateModal(false)}
-                      >
-                        Cancel
-                      </button>
-                      <button type={"submit"} className="btn btn-primary">
-                        Create
-                      </button>
-                    </div>
+                    <SubmitCancelActions
+                      submitting={submitting}
+                      submitLabel={"Create"}
+                      onCancel={() => setShowCreateModal(false)}
+                    />
                   </div>
                 </Form>
               )}
