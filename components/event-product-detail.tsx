@@ -17,14 +17,21 @@ import dayjs from "dayjs";
 import { Message } from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
+import { FaSpinner } from "react-icons/fa";
 import MoreFromCreatorLink from "@components/more-from-category-link";
+import Image from "next/image";
+import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 import useCurrencyBasedCartRegionSwitcher from "@hooks/currency-based-cart-region-switcher";
 import NoPricesForCountryMessage from "@components/no-prices-for-country-message";
 import useAddToCart from "@hooks/add-to-cart";
 import ProductDescription from "@components/product-description";
 import useProductPageViewed from "@hooks/product-page-viewed";
-import AddToCartButtons from "@components/add-to-cart-buttons";
 import AddToCartDisabled from "@components/add-to-cart-disabled";
 import ProductDetailImageAndTitleMobile from "@components/product-detail-image-and-title-mobile";
 import ProductDetailTitleDesktop from "@components/product-detail-title-desktop";
@@ -38,7 +45,15 @@ export default function EventProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
-  const { loadingAddToCart, setPayWhatYouCanPrice } = useAddToCart(product);
+  const {
+    addToCart,
+    loadingAddToCart,
+    setPayWhatYouCanPrice,
+    showAddToCartMessage,
+    setAddToCartMessageRead,
+    setShowAddToCartMessage,
+    action,
+  } = useAddToCart(product);
 
   useProductPageViewed(product);
   const { hasPricesForCartRegion } =
@@ -134,16 +149,57 @@ export default function EventProductDetail({ product }: { product: Product }) {
                           </div>
                           <div className="mt-4 mb-8">
                             {!loadingAddToCart && showAddToBag && (
-                              <AddToCartButtons
-                                product={product}
-                                variant_id={selectedVariant?.id as string}
-                                quantity={selectedQuantity}
-                                navigate_to_cart_after_adding={
-                                  !selectedVariant?.seatingChart
-                                }
-                              />
+                              <div className={"flex flex-col items-center"}>
+                                <button
+                                  onClick={() =>
+                                    addToCart(
+                                      "checkout",
+                                      selectedVariant?.id as string,
+                                      selectedQuantity,
+                                      !selectedVariant?.seatingChart,
+                                    )
+                                  }
+                                  disabled={loadingAddToCart}
+                                  className="mb-3 btn btn-primary btn-block"
+                                  type={"button"}
+                                >
+                                  Add to Cart & Checkout
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    addToCart(
+                                      "",
+                                      selectedVariant?.id as string,
+                                      selectedQuantity,
+                                      !selectedVariant?.seatingChart,
+                                    )
+                                  }
+                                  disabled={loadingAddToCart}
+                                  className="mb-3 link"
+                                  type={"button"}
+                                >
+                                  Add to Cart & Keep Shopping
+                                </button>
+                              </div>
                             )}
-                            {!showAddToBag && <AddToCartDisabled />}
+                            {loadingAddToCart && (
+                              <div
+                                className={
+                                  "flex items-center place-content-center"
+                                }
+                              >
+                                <FaSpinner className={"fa-spin text-xl"} />
+                              </div>
+                            )}
+
+                            {!showAddToBag && (
+                              <button
+                                disabled={true}
+                                className="mb-5  btn ghost btn-block"
+                              >
+                                Add to Cart
+                              </button>
+                            )}
                           </div>
                         </div>
                       )}
@@ -189,7 +245,36 @@ export default function EventProductDetail({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* Product form */}
+      {showAddToCartMessage && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <div className="flex flex-col items-center text-center">
+              <p className="py-4 text-2xl">{product.add_to_cart_message}</p>
+
+              <button
+                className={"btn btn-primary"}
+                onClick={() => {
+                  setAddToCartMessageRead(true);
+                  setShowAddToCartMessage(false);
+                  addToCart(
+                    action,
+                    selectedVariant?.id as string,
+                    selectedQuantity,
+                    !selectedVariant?.seatingChart,
+
+                    {
+                      skip_add_to_cart_message_check: true,
+                    },
+                  );
+                }}
+              >
+                Acknowledge
+              </button>
+            </div>
+          </div>
+        </dialog>
+      )}
+      <PageViewTracker analyticsElements={product.account.analytics_elements} />
     </ProductDetailContainer>
   );
 }

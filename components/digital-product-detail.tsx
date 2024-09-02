@@ -9,11 +9,12 @@ import NoPricesForCountryMessage from "@components/no-prices-for-country-message
 import useAddToCart from "@hooks/add-to-cart";
 import ProductDescription from "@components/product-description";
 import useProductPageViewed from "@hooks/product-page-viewed";
-import AddToCartButtons from "@components/add-to-cart-buttons";
 import ProductDetailImageAndTitleMobile from "@components/product-detail-image-and-title-mobile";
 import ProductDetailTitleDesktop from "@components/product-detail-title-desktop";
 import ProductDetailContainer from "@components/product-detail-container";
 import VariantPriceDisplay from "@components/variant-price-display";
+import { FaSpinner } from "react-icons/fa";
+import PageViewTracker from "@components/vendors/page-view-tracker";
 
 export default function DigitalProductDetail({
   product,
@@ -21,7 +22,13 @@ export default function DigitalProductDetail({
   product: Product;
 }) {
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
-  const { loadingAddToCart, setPayWhatYouCanPrice } = useAddToCart(product);
+  const {
+    loadingAddToCart,
+    addToCart,
+    showAddToCartMessage,
+    setShowAddToCartMessage,
+    setAddToCartMessageRead,
+  } = useAddToCart(product);
 
   useProductPageViewed(product);
   const { hasPricesForCartRegion } =
@@ -60,12 +67,45 @@ export default function DigitalProductDetail({
                     </div>
                     <div className="mt-4 mb-8">
                       {!loadingAddToCart && (
-                        <AddToCartButtons
-                          product={product}
-                          variant_id={product.variants[0].id}
-                          quantity={selectedQuantity}
-                          navigate_to_cart_after_adding={true}
-                        />
+                        <div className={"flex flex-col items-center"}>
+                          <button
+                            onClick={() =>
+                              addToCart(
+                                "checkout",
+                                product.variants[0].id,
+                                selectedQuantity,
+                                true,
+                              )
+                            }
+                            disabled={loadingAddToCart}
+                            className="mb-3 btn btn-primary btn-block"
+                            type={"button"}
+                          >
+                            Add to Cart & Checkout
+                          </button>
+                          <button
+                            onClick={() =>
+                              addToCart(
+                                "",
+                                product.variants[0].id,
+                                selectedQuantity,
+                                true,
+                              )
+                            }
+                            disabled={loadingAddToCart}
+                            className="mb-3 link"
+                            type={"button"}
+                          >
+                            Add to Cart & Keep Shopping
+                          </button>
+                        </div>
+                      )}
+                      {loadingAddToCart && (
+                        <div
+                          className={"flex items-center place-content-center"}
+                        >
+                          <FaSpinner className={"fa-spin text-xl"} />
+                        </div>
                       )}
                     </div>
                   </div>
@@ -86,8 +126,36 @@ export default function DigitalProductDetail({
           </div>
         </div>
       </div>
+      {showAddToCartMessage && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <div className="flex flex-col items-center text-center">
+              <p className="py-4 text-2xl">{product.add_to_cart_message}</p>
 
-      {/* Product form */}
+              <button
+                className={"btn btn-primary"}
+                onClick={() => {
+                  setAddToCartMessageRead(true);
+                  setShowAddToCartMessage(false);
+                  addToCart(
+                    "checkout",
+                    product.variants[0].id,
+                    selectedQuantity,
+                    true,
+
+                    {
+                      skip_add_to_cart_message_check: true,
+                    },
+                  );
+                }}
+              >
+                Acknowledge
+              </button>
+            </div>
+          </div>
+        </dialog>
+      )}
+      <PageViewTracker analyticsElements={product.account.analytics_elements} />
     </ProductDetailContainer>
   );
 }
