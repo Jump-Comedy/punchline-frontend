@@ -36,11 +36,18 @@ export function Participants({ variantParticipants }: ParticipantsProps) {
                 />
               </Link>
               <div className="flex-grow">
-                <Link href={`/p/${p.slug}`}>
+                {p.slug && (
+                  <Link href={`/p/${p.slug}`}>
+                    <h2 className="text-gray-900 title-font font-medium">
+                      {p.name}
+                    </h2>
+                  </Link>
+                )}
+                {!p.slug && (
                   <h2 className="text-gray-900 title-font font-medium">
                     {p.name}
                   </h2>
-                </Link>{" "}
+                )}
                 {role === "headliner" && (
                   <span className={"badge badge-secondary"}>Headliner</span>
                 )}
