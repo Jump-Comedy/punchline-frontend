@@ -39,33 +39,6 @@ export default async function Page({ params }: any) {
               <Rating autoRate={true} variantId={variant.id} />
             </div>
           </div>
-          <div className="divider bg-accent h-1"></div>
-          <div className={"flex gap-4 flex-col"}>
-            {variant.variantParticipants.map((vp) => (
-              <React.Fragment key={vp.participant.id}>
-                <div className={"flex items-center"}>
-                  <Image
-                    alt="team"
-                    height={200}
-                    width={200}
-                    className="w-24 h-24 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4"
-                    src={vp.participant.picture}
-                  />
-                  <div className={"text-xl font-bold"}>
-                    How was {vp.participant.name}?
-                  </div>
-                </div>
-                <div>
-                  <Rating
-                    autoRate={false}
-                    variantId={variant.id}
-                    participantId={vp.participant.id}
-                  />{" "}
-                </div>
-                <div className="divider bg-accent h-1"></div>
-              </React.Fragment>
-            ))}
-          </div>
         </div>
       </div>
     </>
