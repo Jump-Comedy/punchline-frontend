@@ -23,7 +23,6 @@ import { FaCheckCircle, FaExclamation } from "react-icons/fa";
 import { Message } from "@components/message";
 import { PaymentTabs } from "@components/payment-tabs";
 import { PageName } from "@components/page-name";
-import ComicProfileNotSetupMessage from "@components/comic-profile-not-setup-message";
 import TableActionHeader from "@components/tables/table-action-header";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
@@ -139,16 +138,20 @@ export default function Page() {
             type={"error"}
           />
         )}
-        {user.participant && !user.paymentDestination && (
-          <ComicProfileNotSetupMessage />
-        )}
-
-        <div>
-          <PageName title={"Payment Methods"} />
-          <p>This page is where you can add Stripe accounts.</p>
-        </div>
+        <PageName title={"Payment Methods"} />
 
         <PaymentTabs activeId={"setup-stripe"} />
+        <p className={"mb-2"}>
+          This page is where you can add Stripe accounts. Though you can get
+          paid out without setting up Stripe, doing so gives you a few
+          advantages:
+        </p>
+        <ul className={"list-disc pl-4"}>
+          <li>You can sell gift card and passes</li>
+          <li>You can sell digital products</li>
+          <li>You can get paid out immediately upon order</li>
+          <li>You can get collect tips</li>
+        </ul>
         {user.accounts.map((account) => (
           <div key={account.id} className={"grid grid-cols-1"}>
             <TableActionHeader
