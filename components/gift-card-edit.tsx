@@ -12,9 +12,13 @@ import GridItem from "@components/grid-item";
 import VariantRegularPrice from "@components/fields/variant-regular-price";
 import { formatMoneyAmount } from "@utils/price";
 import AddGiftCardDenomination from "@components/add-gift-card denomination";
-import { useDeleteGiftCardDenominationMutation } from "@store/apiSlice";
+import {
+  useDeleteGiftCardDenominationMutation,
+  useUpdateGiftCardProductCategoryRestrictionsMutation,
+} from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import ProductCategories from "@components/fields/product-categories";
 
 export default function GiftCardEdit({
   product,
@@ -24,12 +28,25 @@ export default function GiftCardEdit({
   onSave: () => void;
 }) {
   const [deleteGiftCardDenomination] = useDeleteGiftCardDenominationMutation();
+  const [updateGiftCardProductCategoryRestrictions] =
+    useUpdateGiftCardProductCategoryRestrictionsMutation();
   const handleDeleteGiftCardDenomination = useErrorHandler(
     async (variant_id) => {
       await deleteGiftCardDenomination(variant_id).unwrap();
       onSave();
     },
     { successMessage: "Deleted successfully" },
+  );
+  const handleUpdateGiftCardProductCategoryRestrictions = useErrorHandler(
+    async ({ value }: { value: string[] }) => {
+      console.log("value is ", value);
+      await updateGiftCardProductCategoryRestrictions({
+        product_id: product.id,
+        category_ids: value,
+      }).unwrap();
+      onSave();
+    },
+    { successMessage: "Updated successfully" },
   );
   return (
     <>
@@ -79,6 +96,14 @@ export default function GiftCardEdit({
           </div>
         </GridItem>
       ))}
+      <PageSectionHeader title={"Restrictions"} />
+      <ProductCategories
+        hide_if_only_one={false}
+        categories={product.giftCardProductCategoryRestrictions.map(
+          (r) => r.productCategory,
+        )}
+        saveHandler={handleUpdateGiftCardProductCategoryRestrictions}
+      />
     </>
   );
 }

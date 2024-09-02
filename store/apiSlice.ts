@@ -1797,6 +1797,16 @@ export const apiSlice = createApi({
         body: { variant_id },
       }),
     }),
+    updateGiftCardProductCategoryRestrictions: builder.mutation<
+      { data: string },
+      UpdateGiftCardProductCategoryRestrictionsRequest
+    >({
+      query: (payload) => ({
+        url: `/admin/gift-card-products/${payload.product_id}/restrictions`,
+        method: "POST",
+        body: { ...payload, product_id: undefined },
+      }),
+    }),
     getReferralLinkOrders: builder.query<CurrencyResults, number>({
       query: (referral_link_id) => ({
         url: `/admin/referral-links/${referral_link_id}/orders`,
@@ -1879,6 +1889,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateGiftCardProductCategoryRestrictionsMutation,
   useDeleteGiftCardDenominationMutation,
   useAddGiftCardDenominationMutation,
   useCreateGiftCardProductMutation,
@@ -2166,4 +2177,9 @@ export type AddGiftCardDenominationRequest = {
   product_id: string;
   amount: number;
   currency_code: string;
+};
+
+export type UpdateGiftCardProductCategoryRestrictionsRequest = {
+  product_id: string;
+  category_ids: string[];
 };
