@@ -1,14 +1,14 @@
 "use client";
 import { PageName } from "@components/page-name";
 import * as React from "react";
-import useProduct from "@hooks/product";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import GiftCardEdit from "@components/gift-card-edit";
+import { useGetProductQuery } from "@store/apiSlice";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { data: product, refetch } = useGetProductQuery(params.productId);
 
   if (!product) return <div>Loading...</div>;
   return (
@@ -21,7 +21,7 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={`Edit ${product.title}`} />
       </BreadcrumbsWrapper>
       <PageName title={"Edit Gift Card"} />
-      <GiftCardEdit product={product} onSave={() => ""} />
+      <GiftCardEdit product={product} onSave={() => refetch()} />
     </>
   );
 }
