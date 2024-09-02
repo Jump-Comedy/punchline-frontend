@@ -64,10 +64,11 @@ export default function GiftCardEdit({
       <ProductStatus product={product} onSave={onSave} />
       <ProductAddToCartMessage product={product} onSave={onSave} />
 
+      <div className={"mb-4"} />
       <PageSectionHeader title={"Denominations"}>
         <AddGiftCardDenomination
           product_id={product.id}
-          classNames={"btn btn-sm btn-accent"}
+          classNames={"btn btn-xs btn-accent"}
           onSuccess={() => onSave()}
         />
       </PageSectionHeader>
@@ -96,7 +97,8 @@ export default function GiftCardEdit({
           </div>
         </GridItem>
       ))}
-      <PageSectionHeader title={"Restrictions"} />
+      <div className={"mb-4"} />
+      <PageSectionHeader title={"Optionally Restrict to Categories"} />
       <ProductCategories
         hide_if_only_one={false}
         categories={product.giftCardProductCategoryRestrictions.map(
