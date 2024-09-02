@@ -23,6 +23,7 @@ import ProductRank from "./fields/product-rank";
 import ProductPassUsageLimit from "@components/fields/product-pass-usage-limit";
 import ProductPassInventory from "@components/fields/product-pass-inventory";
 import ProductReservePassesOnCheckout from "@components/fields/product-reserve-passes-on-checkout";
+import ProductPassDates from "@components/fields/product-pass-dates";
 
 export default function GiftCardEdit({
   product,
@@ -77,6 +78,7 @@ export default function GiftCardEdit({
           </GridItem>
           <ProductPassInventory variant={product.variants[0]} onSave={onSave} />
           <ProductPassUsageLimit product={product} onSave={onSave} />
+          <ProductPassDates product={product} onSave={onSave} />
           <ProductReservePassesOnCheckout product={product} onSave={onSave} />
         </>
       )}
