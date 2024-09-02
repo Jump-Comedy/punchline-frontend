@@ -14,9 +14,9 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
 import { SHOWTIME_FORMAT_STORED } from "@utils/date";
-import CurrencyField from "@components/forms/currency-field";
 import { useRouter } from "next/navigation";
 import SubmitCancelActions from "@components/submit-cancel-actions";
+import PriceInput from "@components/forms/price-input";
 
 type CreateEventProps = {
   onSuccess?: (product: Product) => void;
@@ -98,16 +98,7 @@ export default function CreateEvent({
                       }}
                     />
                   </div>
-                  <div>
-                    <div className={"flex gap-2"}>
-                      <div>
-                        <CurrencyField name={"currency_code"} />
-                      </div>
-                      <div className={"w-32"}>
-                        <TextInput name={"amount"} label={"Price"} />
-                      </div>
-                    </div>
-                  </div>
+                  <PriceInput />
                   <div className={"w-32"}>
                     <TextInput
                       name={"inventory_quantity"}

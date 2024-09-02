@@ -10,9 +10,9 @@ import {
 } from "@store/apiSlice";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
-import CurrencyField from "@components/forms/currency-field";
 import { useRouter } from "next/navigation";
 import SubmitCancelActions from "@components/submit-cancel-actions";
+import PriceInput from "@components/forms/price-input";
 
 type CreateEventProps = {
   onSuccess?: (product: Product) => void;
@@ -68,16 +68,7 @@ export default function CreateDigitalProduct({
                     Enter some basic info. All of this can be changed later.
                   </p>
                   <TextInput name={"title"} label={"Product Title"} />
-                  <div>
-                    <div className={"flex gap-2"}>
-                      <div>
-                        <CurrencyField name={"currency_code"} />
-                      </div>
-                      <div className={"w-44"}>
-                        <TextInput name={"amount"} label={"Price"} />
-                      </div>
-                    </div>
-                  </div>
+                  <PriceInput />
                   <div>
                     <SubmitCancelActions
                       submitting={submitting}
