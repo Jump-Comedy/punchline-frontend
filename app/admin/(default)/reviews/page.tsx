@@ -11,7 +11,7 @@ export default function Page() {
       <div className={" mb-4"}>
         Reviews are sorted by most recently submitted. These reviews are not
         publicly visible, but you can choose to feature a review on one of your
-        shows by clicking the "Feature" button.
+        shows by clicking the &quot;Feature&quot; button.
       </div>
       <ReviewBreakdown />
     </>
