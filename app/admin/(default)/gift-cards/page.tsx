@@ -20,6 +20,7 @@ import { PageNameNew } from "@components/page-name-new";
 import Link from "next/link";
 import { formatDate } from "@utils/date";
 import DraftStatus from "@components/draft-status";
+import CreateGiftCard from "@components/create-gift-card";
 
 export default function Page() {
   const account = useSelector(selectAccount);
@@ -54,12 +55,15 @@ export default function Page() {
   return (
     <div>
       <PageNameNew title={"Manage Gift Cards & Passes"}>
-        <Link
-          href={"/admin/gift-cards/create"}
-          className={"btn btn-sm md:btn-md btn-primary"}
-        >
-          Create Gift Card or Pass
-        </Link>
+        <div className={"flex gap-x-2 items-end"}>
+          <Link
+            href={"/admin/gift-cards/create"}
+            className={"btn btn-sm md:btn-md btn-primary"}
+          >
+            Create Gift Card or Pass
+          </Link>
+          <CreateGiftCard classNames={"btn btn-sm md:btn-md btn-primary"} />
+        </div>
       </PageNameNew>
       {products.length !== 0 ? (
         <>

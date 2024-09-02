@@ -1771,6 +1771,14 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Product }) => response.data,
     }),
+    createGiftCardProduct: builder.mutation<Product, CreateGiftCardRequest>({
+      query: (payload) => ({
+        url: `/admin/v2/gift-card-products`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: Product }) => response.data,
+    }),
     getReferralLinkOrders: builder.query<CurrencyResults, number>({
       query: (referral_link_id) => ({
         url: `/admin/referral-links/${referral_link_id}/orders`,
@@ -1853,6 +1861,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateGiftCardProductMutation,
   useCreateDigitalProductMutation,
   useLazyGetDigitalProductsQuery,
   useDeleteOrderCacheMutation,
@@ -2101,6 +2110,13 @@ export type CreateProductRequest = {
   currency_code: string;
   amount: number;
   inventory_quantity: number;
+};
+
+export type CreateGiftCardRequest = {
+  title: string;
+  account_id: string;
+  currency_code: string;
+  amount: number;
 };
 
 export type CreateDigitalProductRequest = {

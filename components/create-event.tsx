@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import { SHOWTIME_FORMAT_STORED } from "@utils/date";
 import CurrencyField from "@components/forms/currency-field";
 import { useRouter } from "next/navigation";
+import SmallSpinner from "@components/small-spinner";
 
 type CreateEventProps = {
   onSuccess?: (product: Product) => void;
@@ -127,11 +128,7 @@ export default function CreateEvent({
                   <div>
                     {submitting && (
                       <div className="flex gap-x-2 justify-end">
-                        <div className={"flex gap-x-2 items-center"}>
-                          <span className="loading loading-ring loading-md"></span>
-                          <span className="loading loading-ring loading-md"></span>
-                          <span className="loading loading-ring loading-md"></span>
-                        </div>
+                        <SmallSpinner />
                       </div>
                     )}
                     {!submitting && (
