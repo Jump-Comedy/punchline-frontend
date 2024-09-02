@@ -21,6 +21,7 @@ import ConfirmPromptButton from "@components/confirm-prompt-button";
 import ProductCategories from "@components/fields/product-categories";
 import ProductRank from "./fields/product-rank";
 import ProductPassUsageLimit from "@components/fields/product-pass-usage-limit";
+import ProductPassInventory from "@components/fields/product-pass-inventory";
 
 export default function GiftCardEdit({
   product,
@@ -72,6 +73,9 @@ export default function GiftCardEdit({
             onSave={onSave}
           />
         </GridItem>
+      )}
+      {product.isPass && (
+        <ProductPassInventory variant={product.variants[0]} onSave={onSave} />
       )}
       {product.isPass && (
         <ProductPassUsageLimit product={product} onSave={onSave} />

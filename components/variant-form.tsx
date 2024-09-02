@@ -30,6 +30,7 @@ import GridItem from "@components/grid-item";
 import ShowMoreLess from "@components/show-more-less";
 import useUpdateVariantAttribute from "@hooks/update-variant-attribute";
 import VariantPrice from "@components/fields/variant-prices";
+import VariantInventory from "@components/fields/variant-inventory";
 
 export default function VariantForm({
   variant,
@@ -115,27 +116,7 @@ export default function VariantForm({
           </GridItem>
           <VariantPrice variant={variant} onSave={onSave} />
           <GridItem label={"Inventory"}>
-            <EditableField
-              initialValues={{
-                name: "inventory_quantity",
-                value: variant.inventory_quantity + variant.ticketsSoldCount,
-                variant_id: variant.id,
-              }}
-              onSave={handleVariantAttributeSave}
-              valueType={"integer"}
-              display={
-                <div>
-                  Sold {variant.ticketsSoldCount} of{" "}
-                  {variant.inventory_quantity + variant.ticketsSoldCount}
-                </div>
-              }
-            >
-              {(props: any) => (
-                <div className={"w-32"}>
-                  <TextInput name={"value"} label={"Total Inventory"} />
-                </div>
-              )}
-            </EditableField>
+            <VariantInventory variant={variant} onSave={onSave} />
           </GridItem>
           <div>
             {showMore && (
