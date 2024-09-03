@@ -20,8 +20,10 @@ import { PageNameNew } from "@components/page-name-new";
 import { formatDate } from "@utils/date";
 import DraftStatus from "@components/draft-status";
 import CreateGiftCard from "@components/create-gift-card";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Gift Cards & Passes");
   const account = useSelector(selectAccount);
   const [showGiftCardAddModal, setShowGiftCardAddModal] = useState(false);
   const [showPassAddModal, setShowPassAddModal] = useState(false);
