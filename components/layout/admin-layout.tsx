@@ -122,7 +122,7 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
-    name: "Campaigns",
+    name: "Email Campaigns",
     href: "/admin/marketing/campaigns",
     icon: FaEnvelopeSquare,
     current: false,
