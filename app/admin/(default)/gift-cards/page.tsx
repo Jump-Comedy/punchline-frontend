@@ -90,7 +90,6 @@ export default function Page() {
                 <th></th>
                 <TableColumn heading={true}>Name</TableColumn>
                 <TableColumn heading={true}>Sales</TableColumn>
-                <TableColumn heading={true}>Created At</TableColumn>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -117,6 +116,9 @@ export default function Page() {
                       <DraftStatus status={p.status} />
                       <TableLink href={`/admin/gift-cards/${p.id}/edit`}>
                         <span className={"text-lg lg:text-xl"}>{p.title}</span>
+                        <div className={"text-xs text-gray-500"}>
+                          {formatDate(p.created_at)}
+                        </div>
                       </TableLink>
                     </div>
                   </TableColumn>
@@ -127,7 +129,6 @@ export default function Page() {
                       </TableLink>
                     </div>
                   </TableColumn>
-                  <TableColumn>{formatDate(p.created_at)}</TableColumn>
                 </tr>
               ))}
             </tbody>
