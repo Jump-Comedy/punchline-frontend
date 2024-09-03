@@ -17,8 +17,10 @@ import { selectAccount } from "@store/account-slice";
 import { useRef, useState } from "react";
 import downloadFile from "@utils/download-file";
 import { useErrorHandler } from "@hooks/error-handler";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Checkout Fields Report");
   const [getCheckoutFieldReport] = useLazyGetCheckoutFieldReportQuery();
   const [getCheckoutFieldReportCsv] = useLazyGetCheckoutFieldReportCsvQuery();
   const [report, setReport] = React.useState<any>();
