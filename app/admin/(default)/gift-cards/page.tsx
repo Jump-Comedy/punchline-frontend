@@ -17,13 +17,14 @@ import ReactPaginate from "react-paginate";
 import EmptyListState from "@components/empty-list-state";
 import TableColumn from "@components/tables/table-column";
 import { PageNameNew } from "@components/page-name-new";
-import Link from "next/link";
 import { formatDate } from "@utils/date";
 import DraftStatus from "@components/draft-status";
 import CreateGiftCard from "@components/create-gift-card";
 
 export default function Page() {
   const account = useSelector(selectAccount);
+  const [showGiftCardAddModal, setShowGiftCardAddModal] = useState(false);
+  const [showPassAddModal, setShowPassAddModal] = useState(false);
 
   const [getGiftCardProductsToManage] =
     useLazyGetGiftCardProductsToManageQuery();
@@ -55,15 +56,30 @@ export default function Page() {
   return (
     <div>
       <PageNameNew title={"Manage Gift Cards & Passes"}>
-        <div className={"flex gap-x-2 items-end"}>
-          <CreateGiftCard
-            is_pass={true}
-            classNames={"btn btn-sm md:btn-md btn-primary"}
-          />
-          <CreateGiftCard
-            is_pass={false}
-            classNames={"btn btn-sm md:btn-md btn-primary"}
-          />
+        <div className="dropdown dropdown-end">
+          <div
+            tabIndex={0}
+            role="button"
+            className="btn btn-primary m-1 btn-sm md:btn-md"
+          >
+            Create
+          </div>
+          <ul
+            tabIndex={0}
+            className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+          >
+            <li>
+              {" "}
+              <button onClick={() => setShowGiftCardAddModal(true)}>
+                Create Gift Card
+              </button>
+            </li>
+            <li>
+              <button onClick={() => setShowPassAddModal(true)}>
+                Create Pass
+              </button>{" "}
+            </li>
+          </ul>
         </div>
       </PageNameNew>
       {products.length !== 0 ? (
@@ -124,6 +140,18 @@ export default function Page() {
         </>
       ) : (
         <EmptyListState list={products} message={"No gift cards found."} />
+      )}
+      {showGiftCardAddModal && (
+        <CreateGiftCard
+          is_pass={false}
+          onCancel={() => setShowGiftCardAddModal(false)}
+        />
+      )}
+      {showPassAddModal && (
+        <CreateGiftCard
+          is_pass={true}
+          onCancel={() => setShowPassAddModal(false)}
+        />
       )}
     </div>
   );

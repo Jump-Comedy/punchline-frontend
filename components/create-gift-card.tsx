@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import "react-datepicker/dist/react-datepicker.css";
@@ -16,16 +16,15 @@ import PriceInput from "@components/forms/price-input";
 
 type CreateGiftCardProps = {
   onSuccess?: (product: Product) => void;
-  classNames?: string;
+  onCancel: () => void;
   is_pass: boolean;
 };
 export default function CreateGiftCard({
   is_pass,
-  classNames,
   onSuccess,
+  onCancel,
 }: CreateGiftCardProps) {
   const [submitting, setSubmitting] = useState(false);
-  const [showModal, setShowModal] = useState(false);
   const router = useRouter();
   const [createProduct] = useCreateGiftCardProductMutation();
   const account = useSelector(selectAccount);
@@ -54,48 +53,43 @@ export default function CreateGiftCard({
   if (!account) return <div></div>;
   return (
     <>
-      {showModal && (
-        <dialog className="modal modal-open">
-          <div className="modal-box overflow-visible">
-            <Formik
-              initialValues={{
-                title: "",
-                account_id: account.id,
-                currency_code: "cad",
-                amount: 10,
-                is_pass,
-              }}
-              onSubmit={handle}
-            >
-              {(props) => (
-                <Form className={"flex flex-col mb-2 gap-1"}>
-                  <h3 className="font-bold text-lg">
-                    {is_pass ? "Create Pass" : "Create Gift Card"}
-                  </h3>
-                  <p className="py-2">
-                    Enter some basic info to create the
-                    {is_pass ? " pass" : " gift card"}. All of this can be
-                    changed later.
-                  </p>
-                  <TextInput name={"title"} label={"Name"} />
-                  <PriceInput />
-                  <div>
-                    <SubmitCancelActions
-                      submitLabel={"Create"}
-                      submitting={submitting}
-                      onCancel={() => setShowModal(false)}
-                    />
-                  </div>
-                </Form>
-              )}
-            </Formik>
-          </div>
-        </dialog>
-      )}
-
-      <button onClick={() => setShowModal(true)} className={classNames}>
-        Create {is_pass ? "Pass" : "Gift Card"}
-      </button>
+      <dialog className="modal modal-open">
+        <div className="modal-box fixed  overflow-visible">
+          <Formik
+            initialValues={{
+              title: "",
+              account_id: account.id,
+              currency_code: "cad",
+              amount: 10,
+              is_pass,
+            }}
+            onSubmit={handle}
+          >
+            {(props) => (
+              <Form className={"flex flex-col mb-2 gap-1"}>
+                <h3 className="font-bold text-lg">
+                  {is_pass ? "Create Pass" : "Create Gift Card"}
+                </h3>
+                <p className="py-2">
+                  Enter some basic info to create the
+                  {is_pass ? " pass" : " gift card"}. All of this can be changed
+                  later.
+                </p>
+                <TextInput name={"title"} label={"Name"} />
+                <PriceInput />
+                <div>
+                  <SubmitCancelActions
+                    submitLabel={"Create"}
+                    submitting={submitting}
+                    onCancel={() => onCancel()}
+                  />
+                </div>
+              </Form>
+            )}
+          </Formik>
+        </div>
+      </dialog>
+      )
     </>
   );
 }
