@@ -71,49 +71,49 @@ export default function Page() {
           />
         </div>
       </div>
-      {productId && (
-        <button
-          className={"btn btn-sm btn-secondary mt-4"}
-          onClick={() => handleGetCheckoutFieldReportCsv(productId)}
-        >
-          Download as CSV
-        </button>
-      )}
-      {report && report.length && (
-        <div className={"mt-10"}>
-          <DataGrid
-            className={"rdg-light"}
-            columns={[
-              {
-                key: "position",
-                renderCell: (c: any) => {
-                  return report.length - c.rowIdx;
+      {productId && report?.length !== 0 && (
+        <>
+          <button
+            className={"btn btn-sm btn-secondary mt-4"}
+            onClick={() => handleGetCheckoutFieldReportCsv(productId)}
+          >
+            Download as CSV
+          </button>
+          <div className={"mt-10"}>
+            <DataGrid
+              className={"rdg-light"}
+              columns={[
+                {
+                  key: "position",
+                  renderCell: (c: any) => {
+                    return report.length - c.rowIdx;
+                  },
+                  name: "#",
                 },
-                name: "#",
-              },
-              {
-                key: "field_name",
-                name: "Name",
-              },
-              { key: "field_value", name: "Value" },
-              { key: "customer_email", name: "Customer Email" },
-              {
-                key: "order_date",
-                name: "Order Date",
-                renderCell: (params) => (
-                  <div>
-                    {formatDate(
-                      (params.row as { order_date: Date }).order_date,
-                    )}
-                  </div>
-                ),
-              },
-              { key: "order_display_id", name: "Order ID" },
-              { key: "product_title", name: "Event" },
-            ]}
-            rows={report}
-          />
-        </div>
+                {
+                  key: "field_name",
+                  name: "Name",
+                },
+                { key: "field_value", name: "Value" },
+                { key: "customer_email", name: "Customer Email" },
+                {
+                  key: "order_date",
+                  name: "Order Date",
+                  renderCell: (params) => (
+                    <div>
+                      {formatDate(
+                        (params.row as { order_date: Date }).order_date,
+                      )}
+                    </div>
+                  ),
+                },
+                { key: "order_display_id", name: "Order ID" },
+                { key: "product_title", name: "Event" },
+              ]}
+              rows={report}
+            />
+          </div>
+        </>
       )}
       {report && report.length === 0 && <div>No data</div>}
       <a ref={downloadLinkRef}></a>
