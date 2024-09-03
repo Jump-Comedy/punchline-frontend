@@ -11,9 +11,7 @@ import JsonLd from "@components/json-ld";
 import ProductDisplay from "@components/product-display";
 
 export default async function Page({ params }: any) {
-  console.log("in page tsx with ", params);
   const product = await getTransformedProductBySlug(params.slug);
-  console.log("got the product ", product?.id);
   if (!product) {
     return notFound();
   }
