@@ -35,7 +35,6 @@ dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 export default function EventProductDetail({ product }: { product: Product }) {
-  console.log("in event product detail ", product.id, product.handle);
   const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>();
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
