@@ -25,6 +25,7 @@ import { PageNameNew } from "@components/page-name-new";
 import Image from "next/image";
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import { useDocumentTitle } from "usehooks-ts";
 
 const defaultThumbnail =
   "https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -107,6 +108,7 @@ const statusInfo = (c: Campaign) => (
   </>
 );
 export default function Page() {
+  useDocumentTitle("Email Campaigns");
   const account = useSelector(selectAccount);
   const [getCampaigns] = useLazyGetCampaignsQuery();
   const [deleteCampaign] = useDeleteCampaignMutation();

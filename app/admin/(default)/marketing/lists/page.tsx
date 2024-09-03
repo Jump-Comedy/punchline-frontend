@@ -11,11 +11,13 @@ import SubscriberCharts from "@components/subscriber-charts";
 import UnsubscribeStats from "@components/unsubscribe-stats";
 import { useDefaultMailingList } from "@hooks/default-mailing-list";
 import BasicStat from "@components/basic-stat";
+import { useDocumentTitle } from "usehooks-ts";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
 };
 export default function Page() {
+  useDocumentTitle("Mailing List");
   const mailingList = useDefaultMailingList();
   const [downloadSubscribersByMailingListId] =
     useLazyDownloadSubscribersByMailingListIdQuery();

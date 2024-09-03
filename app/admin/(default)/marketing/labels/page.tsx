@@ -12,8 +12,10 @@ import TableColumn from "@components/tables/table-column";
 import TableWrapper from "@components/tables/table-wrapper";
 import EmptyListState from "@components/empty-list-state";
 import { MarketingTabs } from "@components/mailing-list-tabs";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Subscriber Labels");
   const { labels, refetch } = useLabels();
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
