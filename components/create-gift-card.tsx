@@ -74,8 +74,8 @@ export default function CreateGiftCard({
                   </h3>
                   <p className="py-2">
                     Enter some basic info to create the
-                    {is_pass ? "pass" : "gift card"}. All of this can be changed
-                    later.
+                    {is_pass ? " pass" : " gift card"}. All of this can be
+                    changed later.
                   </p>
                   <TextInput name={"title"} label={"Name"} />
                   <PriceInput />
