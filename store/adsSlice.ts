@@ -163,6 +163,14 @@ export const adsSlice = createApi({
         `/api/meta/search/cities?ad_platform_account_id=${payload.ad_platform_account_id}&query=${payload.search_string}`,
       transformResponse: (response: { data: MetaCity[] }) => response.data,
     }),
+    cloneEmailCampaign: builder.mutation<{ status: string }, string>({
+      query: (campaign_id) => ({
+        url: `/api/campaigns/${campaign_id}/clone`,
+        method: "POST",
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
     searchMetaCountries: builder.query<
       MetaCountry[],
       { ad_platform_account_id: string; search_string: string }
@@ -1013,6 +1021,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCloneEmailCampaignMutation,
   useCloneMetaCampaignMutation,
   useUpdateParticipantSocialMediaUrlContentBlockMutation,
   useSendGiftCardMutation,

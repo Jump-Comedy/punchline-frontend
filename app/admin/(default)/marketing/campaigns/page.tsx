@@ -26,6 +26,7 @@ import Image from "next/image";
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { useDocumentTitle } from "usehooks-ts";
+import { useCloneEmailCampaignMutation } from "@store/adsSlice";
 
 const defaultThumbnail =
   "https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -112,6 +113,7 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [getCampaigns] = useLazyGetCampaignsQuery();
   const [deleteCampaign] = useDeleteCampaignMutation();
+  const [cloneCampaign] = useCloneEmailCampaignMutation();
   const [status, setStatus] = useState<CampaignStatus>();
   const [campaigns, setCampaigns] = useState<Campaign[]>();
   const [render, setRender] = useState(0);
@@ -128,6 +130,14 @@ export default function Page() {
       initialize(campaigns.count);
     },
     [getCampaigns, account, status, render],
+  );
+
+  const cloneCampaignHandler = useErrorHandler(
+    async (id: string) => {
+      await cloneCampaign(id).unwrap();
+      setRender((r) => r + 1);
+    },
+    { successMessage: "Successfully cloned" },
   );
 
   const deleteCampaignHandler = useErrorHandler(
@@ -196,6 +206,7 @@ export default function Page() {
                   <TableColumn heading={true}>Subject</TableColumn>
                   <TableColumn heading={true}>Status</TableColumn>
                   <TableColumn heading={true}>Stats</TableColumn>
+                  <TableColumn heading={true}>Clone</TableColumn>
                   {status !== CampaignStatus.SENT && (
                     <TableColumn heading={true}>Delete</TableColumn>
                   )}
@@ -224,6 +235,13 @@ export default function Page() {
                     </TableColumn>
                     <TableColumn>{statusInfo(c)}</TableColumn>
                     <TableColumn>{statsInfo(c)}</TableColumn>
+                    <TableColumn>
+                      <ConfirmPromptButton
+                        classNames={"btn btn-accent btn-xs"}
+                        buttonLabel={"Clone"}
+                        onConfirm={async () => await cloneCampaignHandler(c.id)}
+                      />
+                    </TableColumn>
                     {status !== CampaignStatus.SENT && (
                       <TableColumn>
                         <ConfirmPromptButton
