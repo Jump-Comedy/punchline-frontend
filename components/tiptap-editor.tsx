@@ -11,6 +11,7 @@ import {
   FaItalic,
   FaListOl,
   FaListUl,
+  FaQuoteLeft,
   FaUnderline,
 } from "react-icons/fa6";
 
@@ -67,6 +68,21 @@ const MenuBar = ({ editor }: { editor: any }) => {
 
       <button
         onClick={(e) => {
+          editor.chain().focus().toggleBlockquote().run();
+          e.preventDefault();
+          return false;
+        }}
+        disabled={!editor.can().chain().focus().toggleBlockquote().run()}
+      >
+        {editor.isActive("blockquote") ? (
+          <FaQuoteLeft className={"bg-gray-800 text-white rounded p-0.5"} />
+        ) : (
+          <FaQuoteLeft className={"bg-gray-100 text-black rounded p-0.5"} />
+        )}{" "}
+      </button>
+
+      <button
+        onClick={(e) => {
           editor.chain().focus().toggleBulletList().run();
           e.preventDefault();
           return false;
@@ -117,6 +133,11 @@ const extensions = [
       },
       keepMarks: true,
       keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
+    },
+    blockquote: {
+      HTMLAttributes: {
+        class: "border-l-2 border-gray-300 pl-4 ml-4",
+      },
     },
   }),
   Underline,
