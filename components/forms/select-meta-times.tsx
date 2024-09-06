@@ -18,6 +18,7 @@ export default function SelectMetaTimes({
             onChange={(date: any) => {
               props.setFieldValue(`start_time`, date);
             }}
+            showTimeSelect={true}
             selected={props.values.start_time}
             name={"start_time"}
             dateFormat={"MMM d, yyyy h:mm a"}
@@ -31,6 +32,7 @@ export default function SelectMetaTimes({
             onChange={(date: any) => {
               props.setFieldValue(`end_time`, date);
             }}
+            showTimeSelect={true}
             selected={props.values.end_time}
             name={"end_time"}
             dateFormat={"MMM d, yyyy h:mm a"}
