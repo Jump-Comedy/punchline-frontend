@@ -30,6 +30,7 @@ import slugify from "slugify";
 import { useErrorHandler } from "@hooks/error-handler";
 import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
+import CancelCart from "@components/cancel-cart";
 
 export type CartCustomerValues = {
   firstName: string;
@@ -201,7 +202,7 @@ export default function Page() {
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
           <div className="mt-10 lg:mt-0">
             <h2 className="text-lg font-medium text-gray-900">Order summary</h2>
-
+            <CancelCart />
             <div className="mt-4 bg-white border border-gray-200 rounded-lg shadow-sm">
               <h3 className="sr-only">Items in your cart</h3>
               <CartItems
