@@ -95,7 +95,7 @@ export default function Page({ params }: any) {
           className={"btn btn-primary"}
           href={`/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets/${params.metaAdSetId}/create-ad`}
         >
-          Create Ad
+          Ad Creative
         </Link>
       </PageNameNew>
       {ads.data.length !== 0 ? (
