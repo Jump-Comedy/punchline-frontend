@@ -69,7 +69,7 @@ export default function Page({ params }: any) {
   }, [metaCreateAdSetState, initialValues]);
 
   const createMetaAdSetHandler = useErrorHandler(async (values: Inputs) => {
-    await createMetaAdSet({
+    const ad_set_id = await createMetaAdSet({
       ...metaCreateAdSetState,
       ...values,
       budget_amount: fromDollarsToCents(values.budget_amount),
@@ -80,7 +80,7 @@ export default function Page({ params }: any) {
       bid_strategy: values.bid_strategy,
     }).unwrap();
 
-    window.location.href = `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets`;
+    window.location.href = `/admin/ad-campaigns/edit/meta/${params.adPlatformCampaignId}/ad-sets/${ad_set_id}/targeting`;
   });
   if (
     !metaAdPixels ||
