@@ -2,10 +2,17 @@ import { Color } from "@tiptap/extension-color";
 import ListItem from "@tiptap/extension-list-item";
 import TextStyle from "@tiptap/extension-text-style";
 import { EditorContent, useEditor } from "@tiptap/react";
+import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
 import React, { useEffect } from "react";
 import { generateHTML } from "@tiptap/html";
-import { FaBold, FaItalic, FaListOl, FaListUl } from "react-icons/fa6";
+import {
+  FaBold,
+  FaItalic,
+  FaListOl,
+  FaListUl,
+  FaUnderline,
+} from "react-icons/fa6";
 
 const MenuBar = ({ editor }: { editor: any }) => {
   if (!editor) {
@@ -40,6 +47,21 @@ const MenuBar = ({ editor }: { editor: any }) => {
           <FaItalic className={"bg-gray-800 text-white rounded p-0.5"} />
         ) : (
           <FaItalic className={"bg-gray-100 text-black rounded p-0.5"} />
+        )}{" "}
+      </button>
+
+      <button
+        onClick={(e) => {
+          editor.chain().focus().toggleUnderline().run();
+          e.preventDefault();
+          return false;
+        }}
+        disabled={!editor.can().chain().focus().toggleUnderline().run()}
+      >
+        {editor.isActive("underline") ? (
+          <FaUnderline className={"bg-gray-800 text-white rounded p-0.5"} />
+        ) : (
+          <FaUnderline className={"bg-gray-100 text-black rounded p-0.5"} />
         )}{" "}
       </button>
 
@@ -97,6 +119,7 @@ const extensions = [
       keepAttributes: false, // TODO : Making this as `false` becase marks are not preserved when I try to preserve attrs, awaiting a bit of help
     },
   }),
+  Underline,
 ];
 
 export default function TiptapEditor({
