@@ -9,8 +9,10 @@ import EmptyListState from "@components/empty-list-state";
 import { formatDate2 } from "@utils/date";
 import { useState } from "react";
 import MetaCloneCampaign from "@components/meta-clone-campaign";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Ad Campaigns");
   const { adCampaigns, refetch } = useAdCampaigns();
   const [adToClone, setAdToClone] = useState<any>(undefined);
 

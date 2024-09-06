@@ -17,8 +17,10 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import MetaAdSetStatus from "@components/ad-campaigns/meta-ad-set-status";
 import { formatDate2 } from "@utils/date";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
+  useDocumentTitle("Ad Sets");
   const { data: adSets, refetch: refetchAdSets } =
     useGetMetaCampaignAdSetsQuery(params.adPlatformCampaignId);
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
