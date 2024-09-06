@@ -104,7 +104,7 @@ export default function Page({ params }: any) {
             />
             <TextInput
               name={"radius"}
-              label={"City Search Radius in KM"}
+              label={"City Search Radius in Miles"}
               defaultValue={10}
             />
             <SelectMetaInterests

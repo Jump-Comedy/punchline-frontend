@@ -289,7 +289,7 @@ export default function MetaAdSet({
                   )}
                 </EditableField>
               </GridItem>
-              <GridItem label={"Radius (KM)"}>
+              <GridItem label={"Radius (miles)"}>
                 <EditableField
                   initialValues={{
                     cities:
