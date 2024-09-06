@@ -7,9 +7,12 @@ import TableColumn from "@components/tables/table-column";
 import TableLink from "@components/tables/table-link";
 import EmptyListState from "@components/empty-list-state";
 import { formatDate2 } from "@utils/date";
+import { useState } from "react";
+import MetaCloneCampaign from "@components/meta-clone-campaign";
 
 export default function Page() {
-  const { adCampaigns } = useAdCampaigns();
+  const { adCampaigns, refetch } = useAdCampaigns();
+  const [adToClone, setAdToClone] = useState<any>(undefined);
 
   if (!adCampaigns) return <div>Loading...</div>;
   return (
@@ -29,6 +32,7 @@ export default function Page() {
             <tr>
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Platform</TableColumn>
+              <TableColumn heading={true}>Clone</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -47,12 +51,33 @@ export default function Page() {
                 <TableColumn>
                   {ad.ad_platform_account.ad_platform.name}
                 </TableColumn>
+                <TableColumn>
+                  <button
+                    onClick={() => setAdToClone(ad)}
+                    className={"btn btn-accent btn-xs"}
+                  >
+                    Clone
+                  </button>
+                </TableColumn>
               </tr>
             ))}
           </tbody>
         </TableWrapper>
       ) : (
         <EmptyListState list={adCampaigns} message={"No ad campaigns exist."} />
+      )}
+
+      {adToClone && (
+        <MetaCloneCampaign
+          name={`Copy of ${adToClone.name}`}
+          onCancel={() => setAdToClone(undefined)}
+          onSuccess={() => {
+            refetch();
+            setAdToClone(undefined);
+          }}
+          meta_campaign_id={adToClone.external_campaign_identifier}
+          ad_platform_account_id={adToClone.ad_platform_account.id}
+        />
       )}
     </>
   );

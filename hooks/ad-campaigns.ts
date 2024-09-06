@@ -8,11 +8,11 @@ export default function useAdCampaigns() {
   const account = useSelector(selectAccount);
   const [adCampaigns, setAdCampaigns] = useState<AdPlatformCampaign[]>();
   const [getAdCampaigns] = useLazyGetAdCampaignsQuery();
-
+  const [render, setRender] = useState(0);
   useEffect(() => {
     if (!account) return;
     getAdCampaigns(account.id).then((r) => setAdCampaigns(r.data));
-  }, [account]);
+  }, [account, render]);
 
-  return { adCampaigns };
+  return { adCampaigns, refetch: () => setRender((r) => r + 1) };
 }

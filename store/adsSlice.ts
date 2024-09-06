@@ -299,6 +299,20 @@ export const adsSlice = createApi({
         body: { field: payload.field, value: payload.value },
       }),
     }),
+    cloneMetaCampaign: builder.mutation<
+      any,
+      {
+        meta_campaign_id: string;
+        ad_platform_account_id: string;
+        name: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/meta/campaigns/${payload.meta_campaign_id}/clone?ad_platform_account_id=${payload.ad_platform_account_id}`,
+        method: "POST",
+        body: { name: payload.name },
+      }),
+    }),
     updateMetaAd: builder.mutation<
       any,
       {
@@ -999,6 +1013,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCloneMetaCampaignMutation,
   useUpdateParticipantSocialMediaUrlContentBlockMutation,
   useSendGiftCardMutation,
   useGetGiftCardsByOrderIdQuery,
