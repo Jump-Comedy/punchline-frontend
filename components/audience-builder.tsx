@@ -45,7 +45,7 @@ const client = new MeiliSearch({
   apiKey: process.env.NEXT_PUBLIC_MEILISEARCH_API_KEY as string,
 });
 
-const indexes = [
+const default_indexes = [
   "products-audience-builder",
   "venues-audience-builder",
   "participants-audience-builder",
@@ -60,10 +60,33 @@ export default function AudienceBuilder({
   const [audienceSize, setAudienceSize] = useState(0);
   const [name, setName] = useState("");
   const [getAudienceSize] = useGetAudienceSizeMutation();
+  const [indexes, setIndexes] = useState(default_indexes);
 
   const account = useSelector(selectAccount);
   const user = useAdminUser();
   const [createCustomAudience] = useCreateCustomAudienceMutation();
+
+  const SearchOption = ({ name, label }: { name: string; label: string }) => (
+    <div className={"flex flex-row gap-x-2 items-center"}>
+      <input
+        defaultChecked={true}
+        name={"indexes"}
+        checked={indexes.includes(name)}
+        className={"checkbox"}
+        type={"checkbox"}
+        value={name}
+        onChange={(e) => {
+          const { checked, value } = e.target;
+          const updatedIndexes = checked
+            ? [...indexes, value]
+            : indexes.filter((item) => item !== value);
+
+          setIndexes(updatedIndexes);
+        }}
+      />
+      <div>{label}</div>
+    </div>
+  );
   const createAudience = useErrorHandler(
     async () => {
       if (!account || !user) return;
@@ -141,6 +164,20 @@ export default function AudienceBuilder({
         }}
         getOptionValue={(item: any) => item.description}
       />
+      <div className={"flex gap-x-4"}>
+        <SearchOption
+          name={"products-audience-builder"}
+          label={"Search Events"}
+        />
+        <SearchOption
+          name={"venues-audience-builder"}
+          label={"Search Venues"}
+        />
+        <SearchOption
+          name={"participants-audience-builder"}
+          label={"Search Comics"}
+        />
+      </div>
       <div className={"mt-6 gap-2"}>
         {audienceSize !== 0 && <div>Audience size is {audienceSize}</div>}
         <div className={"flex justify-center border p-4 m-4 gap-x-2"}>
