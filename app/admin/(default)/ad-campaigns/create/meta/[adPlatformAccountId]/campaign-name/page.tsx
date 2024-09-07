@@ -5,7 +5,6 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import React from "react";
-import AdsHelpMessage from "@components/ad-campaigns/ads-help-message";
 
 export default function Page({ params }: any) {
   return (
@@ -19,7 +18,6 @@ export default function Page({ params }: any) {
         <BreadcrumbsLastItem text={"Select Campaign Name & Goal"} />
       </BreadcrumbsWrapper>
       <PageNameNew title={"Select Campaign Name & Goal"} />
-      <AdsHelpMessage />
       <CreateMetaCampaign adPlatformAccountId={params.adPlatformAccountId} />
     </>
   );
