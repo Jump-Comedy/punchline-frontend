@@ -1047,3 +1047,13 @@ export type PurchasedGiftCard = {
   email_subject: string;
   email_content: string;
 };
+
+export type Affiliate = {
+  id: number;
+  name: string;
+};
+export type AffiliateCode = {
+  id: number;
+  code: string;
+  affiliate: Affiliate;
+};

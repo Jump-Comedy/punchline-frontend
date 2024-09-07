@@ -6,6 +6,7 @@ import {
   AdditionalCheckoutField,
   AdPlatformAccount,
   AdPlatformCampaign,
+  AffiliateCode,
   AnalyticsElement,
   AnalyticsElementType,
   AudienceSegment,
@@ -1016,6 +1017,10 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    getAffiliateCodeByCode: builder.query<AffiliateCode, string>({
+      query: (code) => ({ url: `/store/affiliate-codes/code/${code}` }),
+      transformResponse: (response: { data: AffiliateCode }) => response.data,
+    }),
   }),
 });
 
@@ -1023,6 +1028,7 @@ export const adsSlice = createApi({
 export const {
   useCloneEmailCampaignMutation,
   useCloneMetaCampaignMutation,
+  useGetAffiliateCodeByCodeQuery,
   useUpdateParticipantSocialMediaUrlContentBlockMutation,
   useSendGiftCardMutation,
   useGetGiftCardsByOrderIdQuery,
