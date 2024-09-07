@@ -11,14 +11,14 @@ export default function MetaAdSetTabs({
 }) {
   const tabs: Tab[] = [
     {
-      id: "targeting",
-      href: `/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}/ad-sets/${metaAdSetId}/targeting`,
-      name: "Targeting",
-    },
-    {
       id: "ad-set-details",
       href: `/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}/ad-sets/${metaAdSetId}/ad-set-details`,
       name: "Ad Set Details",
+    },
+    {
+      id: "targeting",
+      href: `/admin/ad-campaigns/edit/meta/${adPlatformCampaignId}/ad-sets/${metaAdSetId}/targeting`,
+      name: "Targeting",
     },
     {
       id: "ads",
