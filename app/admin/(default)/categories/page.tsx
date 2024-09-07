@@ -60,7 +60,7 @@ export default function Page() {
                 <TableColumn>
                   <div className={"flex gap-x-4 items-center"}>
                     <div>{makeSlugUrl(`x/${c.handle}`)}</div>{" "}
-                    <Link target={"_blank"} href={makeSlugUrl(c.handle)}>
+                    <Link target={"_blank"} href={makeSlugUrl(`x/${c.handle}`)}>
                       <FaLink />
                     </Link>
                   </div>
