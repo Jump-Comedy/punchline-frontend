@@ -894,6 +894,7 @@ export enum AudienceSegmentType {
   PARTICIPANT = "participant",
   VENUE = "venue",
   PRODUCT = "product",
+  LOCATION = "location",
 }
 export type AudienceSegment = {
   id: string;
