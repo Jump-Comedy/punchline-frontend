@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { isMobile } from "react-device-detect";
 import React from "react";
 import { Product } from "@models/models";
 import { useSelector } from "react-redux";
@@ -35,7 +34,7 @@ export default function FeaturedProducts({ product }: { product: Product }) {
                 height={0}
                 sizes="100vw"
                 style={{
-                  maxHeight: isMobile ? "50px" : "75px",
+                  maxHeight: "100px",
                   width: "auto",
                   height: "auto",
                 }}
