@@ -35,6 +35,8 @@ additionalStoreProductsRelations.push("productContentBlocks");
 additionalStoreProductsRelations.push("productContentBlocks.contentBlock");
 
 additionalStoreProductsRelations.push("brand");
+additionalStoreProductsRelations.push("featured_products");
+additionalStoreProductsRelations.push("featured_products.featured_product");
 
 export async function getProductsBySlug(
   slug: string,
