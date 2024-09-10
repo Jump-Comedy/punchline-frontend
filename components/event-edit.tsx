@@ -33,6 +33,7 @@ import ProductOrderEmailMessage from "@components/fields/product-order-email-mes
 import ProductHandle from "@components/fields/product-handle";
 import PageSectionHeader from "@components/page-section-header";
 import ProductCategories from "@components/fields/product-categories";
+import ProductFeaturedProducts from "@components/fields/product-featured-products";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -285,6 +286,7 @@ export default function EventEdit({
               </EditableField>
             </GridItem>
             <ProductOrderEmailMessage product={product} onSave={onSave} />
+            <ProductFeaturedProducts product={product} onSave={onSave} />
           </div>
         )}
       </div>
