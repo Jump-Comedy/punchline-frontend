@@ -15,6 +15,7 @@ import ProductDetailContainer from "@components/product-detail-container";
 import VariantPriceDisplay from "@components/variant-price-display";
 import { FaSpinner } from "react-icons/fa";
 import PageViewTracker from "@components/vendors/page-view-tracker";
+import FeaturedProducts from "@components/featured-products";
 
 export default function DigitalProductDetail({
   product,
@@ -113,6 +114,7 @@ export default function DigitalProductDetail({
               ) : (
                 <NoPricesForCountryMessage />
               )}
+              <FeaturedProducts product={product} />
             </section>
           </div>
         </section>

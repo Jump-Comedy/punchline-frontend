@@ -30,6 +30,7 @@ import useProductPageViewed from "@hooks/product-page-viewed";
 import ProductDetailImageAndTitleMobile from "@components/product-detail-image-and-title-mobile";
 import ProductDetailTitleDesktop from "@components/product-detail-title-desktop";
 import ProductDetailContainer from "@components/product-detail-container";
+import FeaturedProducts from "@components/featured-products";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -204,6 +205,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
                 <NoPricesForCountryMessage />
               )}
 
+              <FeaturedProducts product={product} />
               <div className="mt-10">
                 <Participants
                   variantParticipants={selectedVariant?.variantParticipants}
