@@ -82,7 +82,9 @@ export default function Editable({
       {editing &&
         (isMobile ? (
           <div className={"modal modal-open"}>
-            <div className={"modal-box w-full h-fit"}>{editContent}</div>
+            <div className={"modal-box w-full overflow-visible h-fit"}>
+              {editContent}
+            </div>
           </div>
         ) : (
           <div>{editContent}</div>
