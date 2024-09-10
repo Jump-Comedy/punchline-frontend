@@ -6,7 +6,7 @@ import useUpdateProductAttribute, {
   UpdateProductAttributeComponentProps,
 } from "@hooks/update-product-attribute";
 
-export default function FeaturedProducts({
+export default function ProductFeaturedProducts({
   product,
   onSave,
 }: UpdateProductAttributeComponentProps) {

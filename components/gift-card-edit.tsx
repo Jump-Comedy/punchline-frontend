@@ -24,7 +24,7 @@ import ProductPassUsageLimit from "@components/fields/product-pass-usage-limit";
 import ProductPassInventory from "@components/fields/product-pass-inventory";
 import ProductReservePassesOnCheckout from "@components/fields/product-reserve-passes-on-checkout";
 import ProductPassDates from "@components/fields/product-pass-dates";
-import FeaturedProducts from "@components/fields/product-featured-products";
+import ProductFeaturedProducts from "@components/fields/product-featured-products";
 
 export default function GiftCardEdit({
   product,
@@ -139,7 +139,7 @@ export default function GiftCardEdit({
         )}
         saveHandler={handleUpdateGiftCardProductCategoryRestrictions}
       />
-      <FeaturedProducts product={product} onSave={onSave} />
+      <ProductFeaturedProducts product={product} onSave={onSave} />
     </>
   );
 }
