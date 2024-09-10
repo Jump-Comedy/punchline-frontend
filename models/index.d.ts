@@ -12,6 +12,7 @@ import {
 import {
   AdditionalCheckoutField,
   Brand,
+  FeaturedProduct,
   FeaturedProductReview,
 } from "@models/models";
 import { GiftCard, Order } from "@medusajs/medusa";
@@ -53,6 +54,7 @@ export declare module "@medusajs/medusa/dist/models/product" {
     displayStrategy: string;
     additionalCheckoutFields: AdditionalCheckoutField[];
     featured_reviews: FeaturedProductReview[];
+    featured_products: FeaturedProduct[];
     isPass: boolean;
     reservation_option_on_checkout: boolean;
     add_to_cart_message: string;

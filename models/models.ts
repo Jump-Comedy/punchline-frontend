@@ -945,6 +945,12 @@ export type FeaturedProductReview = {
   review: Review;
 };
 
+export type FeaturedProduct = {
+  id: number;
+  product: Product;
+  featured_product: Product;
+};
+
 export type Page = {
   id: number;
   name: string;
