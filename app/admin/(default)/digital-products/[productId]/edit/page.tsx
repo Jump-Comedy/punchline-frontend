@@ -11,6 +11,7 @@ import VariantPrice from "@components/fields/variant-prices";
 import CopyUrl from "@components/copy-url";
 import { FaCopy } from "react-icons/fa";
 import Link from "next/link";
+import FeaturedProducts from "@components/fields/product-featured-products";
 
 export default function Page({ params }: any) {
   const { data: product, refetch } = useGetProductQuery(params.productId);
@@ -46,6 +47,7 @@ export default function Page({ params }: any) {
       <ProductDescription product={product} onSave={onSave} />
       <ProductStatus product={product} onSave={onSave} />
       <VariantPrice onSave={onSave} variant={product.variants[0]} />
+      <FeaturedProducts product={product} onSave={onSave} />
     </div>
   );
 }
