@@ -5,7 +5,8 @@ import { ParticipantSocial } from "@components/participant-social";
 import Image from "next/image";
 import { Metadata } from "next";
 import Link from "next/link";
-
+const PARTICIPANT_DEFAULT_PICTURE =
+  "https://static.wikia.nocookie.net/simpsons/images/1/10/McBain_-_Let%27s_Get_Silly.jpg";
 export default async function Page() {
   const participants = await getData();
 
@@ -55,7 +56,10 @@ export default async function Page() {
 }
 
 async function getData(): Promise<Participant[]> {
-  return await get("/store/participants");
+  const participants = await get("/store/participants");
+  return participants.filter(
+    (p: { picture: string }) => p.picture !== PARTICIPANT_DEFAULT_PICTURE,
+  );
 }
 
 export const metadata: Metadata = {
