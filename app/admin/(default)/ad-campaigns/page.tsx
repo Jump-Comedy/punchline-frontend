@@ -52,6 +52,10 @@ export default function Page() {
                 </TableColumn>
                 <TableColumn>
                   {ad.ad_platform_account.ad_platform.name}
+                  <div className={"text-xs text-gray-500"}>
+                    Ad account:{" "}
+                    {ad.ad_platform_account.external_ad_account_identifier}
+                  </div>
                 </TableColumn>
                 <TableColumn>
                   <button
