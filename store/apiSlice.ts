@@ -318,20 +318,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    resetConnectedAccount: builder.mutation({
-      query: (payload) => ({
-        url: `/admin/c/reset-connected-account`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
-    resetCustomerStripe: builder.mutation({
-      query: (payload) => ({
-        url: `/admin/customers/reset-stripe`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
     getParticipants: builder.query<ParticipantUser[], void>({
       query: () => `/admin/participants`,
       transformResponse: (response: { data: ParticipantUser[] }) =>
@@ -2084,8 +2070,6 @@ export const {
   useUpdateParticipantMutation,
   useCreateParticipantMutation,
   useGetParticipantsQuery,
-  useResetCustomerStripeMutation,
-  useResetConnectedAccountMutation,
   useCreateTransferMutation,
   useLazyGetProductsToManageQuery,
   useDeleteProductMutation,

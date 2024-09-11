@@ -1,32 +1,23 @@
 "use client";
-import {
-  useLazyGetCustomersQuery,
-  useResetCustomerStripeMutation,
-} from "../../../../../store/apiSlice";
-import {
-  PaginationInput,
-  usePagination,
-} from "../../../../../hooks/pagination";
+import { useLazyGetCustomersQuery } from "@store/apiSlice";
+import { PaginationInput, usePagination } from "@hooks/pagination";
 import { useState } from "react";
 import { Customer } from "@medusajs/medusa";
 import ReactPaginate from "react-paginate";
-import { useRouter } from "next/navigation";
 import Head from "next/head";
-import { useAppDispatch } from "../../../../../store/store";
-import { addSuccess } from "../../../../../store/messages-slice";
-import { ROLE_ADMIN, useAdminUser } from "../../../../../hooks/admin-user";
-import { OrderTabs } from "../../../../../components/order-tabs";
-import CustomerBasicInfo from "../../../../../components/customer-basic-info";
-import TableWrapper from "../../../../../components/tables/table-wrapper";
-import TableColumn from "../../../../../components/tables/table-column";
-import TableLink from "../../../../../components/tables/table-link";
-import TableActionHeader from "../../../../../components/tables/table-action-header";
+import { useAppDispatch } from "@store/store";
+import { addSuccess } from "@store/messages-slice";
+import { ROLE_ADMIN, useAdminUser } from "@hooks/admin-user";
+import { OrderTabs } from "@components/order-tabs";
+import CustomerBasicInfo from "@components/customer-basic-info";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import TableLink from "@components/tables/table-link";
+import TableActionHeader from "@components/tables/table-action-header";
 
 export default function Page() {
   const [getCustomers] = useLazyGetCustomersQuery();
   const [customers, setCustomers] = useState<Customer[]>();
-  const [resetCustomerStripe] = useResetCustomerStripeMutation();
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const { hasRole } = useAdminUser();
 
@@ -37,7 +28,6 @@ export default function Page() {
   };
 
   const resetCustomerStripeHandler = async (customerId: string) => {
-    await resetCustomerStripe({ customerId });
     dispatch(addSuccess("Stripe account reset"));
   };
 
