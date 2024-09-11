@@ -677,8 +677,9 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getAbandonedCarts: builder.query<Cart[], void>({
-      query: () => `/admin/abandoned-carts`,
+    getAbandonedCarts: builder.query<Cart[], string>({
+      query: (account_id) => `/admin/abandoned-carts?account_id=${account_id}`,
+      transformResponse: (response: { data: Cart[] }) => response.data,
     }),
     getAbandonedCartEmail: builder.query<EmailContent, string>({
       query: (cartId) => `/admin/abandoned-carts/${cartId}/email`,
@@ -2030,7 +2031,7 @@ export const {
   useGetPublicProductSalesSummaryQuery,
   useSendAbandonedCartEmailMutation,
   useLazyGetAbandonedCartEmailQuery,
-  useGetAbandonedCartsQuery,
+  useLazyGetAbandonedCartsQuery,
   useLazyGetCityQuery,
   useUpdateCityMutation,
   useAddCityMutation,

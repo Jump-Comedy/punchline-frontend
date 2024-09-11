@@ -1,19 +1,19 @@
 "use client";
 import {
-  useGetAbandonedCartsQuery,
   useLazyGetAbandonedCartEmailQuery,
   useSendAbandonedCartEmailMutation,
-} from "../../../../../store/apiSlice";
+} from "@store/apiSlice";
 import { Cart } from "@medusajs/medusa";
-import CustomerBasicInfo from "../../../../../components/customer-basic-info";
-import { formatDate } from "../../../../../utils/date";
-import { TextInput } from "../../../../../components/forms/text-input";
+import CustomerBasicInfo from "@components/customer-basic-info";
+import { formatDate } from "@utils/date";
+import { TextInput } from "@components/forms/text-input";
 import * as React from "react";
 import { useState } from "react";
 import { Form, Formik } from "formik";
-import { isEmailContent } from "../../../../../guards/isEmailContent";
-import { PageName } from "../../../../../components/page-name";
+import { isEmailContent } from "@guards/isEmailContent";
+import { PageName } from "@components/page-name";
 import toast from "react-hot-toast";
+import useAbandonedCarts from "@hooks/abandoned-carts";
 
 type EmailValues = {
   cartId: string;
@@ -31,12 +31,7 @@ export default function Page() {
   const [getAbandonedCartEmail] = useLazyGetAbandonedCartEmailQuery();
   const [sendAbandonedCartEmail, sendAbandonedCartEmailStatus] =
     useSendAbandonedCartEmailMutation();
-
-  const {
-    data: carts = [],
-    isLoading: getAbandonedCartsIsLoading,
-    refetch: refetchCarts,
-  } = useGetAbandonedCartsQuery();
+  const { carts, refetch } = useAbandonedCarts();
 
   const showReminderModal = async (cart: Cart) => {
     try {
@@ -54,7 +49,7 @@ export default function Page() {
     }
   };
 
-  if (getAbandonedCartsIsLoading) return <div>Loading...</div>;
+  if (!carts) return <div>Loading...</div>;
   return (
     <>
       <PageName title={"Abandoned Carts"} />
@@ -118,7 +113,7 @@ export default function Page() {
                     await sendAbandonedCartEmail(values);
                     toast.success("Email sent");
                     setShowEmailModal(false);
-                    refetchCarts();
+                    refetch();
                   } catch (e) {
                     toast.error("Problem sending email.");
                   }
