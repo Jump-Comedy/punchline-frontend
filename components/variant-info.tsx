@@ -49,7 +49,7 @@ export const conslidatedShowtimesDisplay = (
 ) => {
   const result = consolidatedShowtimes(product, options);
   const showtimes_to_display = 3;
-  if (result.length < showtimes_to_display) {
+  if (result.length <= showtimes_to_display) {
     return result.join(", ");
   } else {
     return `${result.slice(0, showtimes_to_display).join(", ")} and ${result.length - showtimes_to_display} more`;
