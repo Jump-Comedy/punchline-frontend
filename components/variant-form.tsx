@@ -304,6 +304,37 @@ export default function VariantForm({
                     )}
                   </EditableField>
                 </GridItem>
+                <GridItem
+                  label={"Low Inventory Message"}
+                  tooltip={
+                    "Message that is displayed when inventory falls below threshold."
+                  }
+                >
+                  <EditableField
+                    initialValues={{
+                      name: "low_inventory_message",
+                      value: variant.low_inventory_message,
+                      variant_id: variant.id,
+                    }}
+                    onSave={handleVariantAttributeSave}
+                    display={
+                      <div>
+                        {variant.low_inventory_message
+                          ? variant.low_inventory_message
+                          : "Only X left"}
+                      </div>
+                    }
+                  >
+                    {(props: any) => (
+                      <div className={"w-44"}>
+                        <TextInput
+                          name={"value"}
+                          label={"Low Inventory Message"}
+                        />
+                      </div>
+                    )}
+                  </EditableField>
+                </GridItem>
 
                 <>
                   {seatingCharts && seatingCharts.length !== 0 && (

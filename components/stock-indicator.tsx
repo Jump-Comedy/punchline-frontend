@@ -6,6 +6,7 @@ import {
 type StockIndicatorProps = {
   inventory_quantity?: number;
   lowInventoryWarningThreshold?: number;
+  low_inventory_message?: string;
   inStock?: boolean;
 };
 export default function StockIndicator(props: StockIndicatorProps) {
@@ -45,7 +46,9 @@ export default function StockIndicator(props: StockIndicatorProps) {
             aria-hidden="true"
           />
           <p className="ml-2 text-sm text-gray-500">
-            Only {props.inventory_quantity} left
+            {props.low_inventory_message
+              ? props.low_inventory_message
+              : `Only ${props.inventory_quantity} left`}
           </p>
         </div>
       )}
