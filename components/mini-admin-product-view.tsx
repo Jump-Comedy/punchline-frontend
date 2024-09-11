@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Product, ProductVariant } from "../models/models";
 import * as React from "react";
-import { consolidatedShowtimes, getCondensedShowtimes } from "./variant-info";
+import { conslidatedShowtimesDisplay } from "./variant-info";
 import Favorite from "./favorite";
 import DraftStatus from "./draft-status";
 
@@ -58,7 +58,7 @@ export default function MiniAdminProductView({
                 </Link>
               </div>
               <div className={"text-xs text-gray-500"}>
-                {consolidatedShowtimes(product, { hidePast: true }).join(", ")}
+                {conslidatedShowtimesDisplay(product, { hidePast: true })}
               </div>
             </div>
           )}
@@ -74,7 +74,7 @@ export default function MiniAdminProductView({
                 </Link>
               </div>
               <div className={"text-xs text-gray-500"}>
-                {consolidatedShowtimes(product, { hidePast: true })}
+                {conslidatedShowtimesDisplay(product, { hidePast: true })}
               </div>
               <div className={"flex gap-x-1"}>
                 <div className={"btn btn-xs"}>

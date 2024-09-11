@@ -39,7 +39,7 @@ import { FaX } from "react-icons/fa6";
 import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
 import ConfirmPromptButton from "./confirm-prompt-button";
-import { consolidatedShowtimes } from "./variant-info";
+import { conslidatedShowtimesDisplay } from "./variant-info";
 import DraftStatus from "./draft-status";
 import SmallEventThumbnail from "./small-event-thumbnail";
 import CreateEvent from "@components/create-event";
@@ -342,10 +342,10 @@ export default function AdminEventList({
                           </span>
                         </TableLink>
                         <span className={"text-gray-500 font-normal text-xs"}>
-                          {consolidatedShowtimes(p, {
+                          {conslidatedShowtimesDisplay(p, {
                             hidePast:
                               filterType === EventListFilterTypes.SHOW_UPCOMING,
-                          }).join(", ")}
+                          })}
                         </span>
                       </div>
                     </TableColumn>
