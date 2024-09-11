@@ -1713,7 +1713,12 @@ export const apiSlice = createApi({
     }),
     addToGuestList: builder.mutation<
       any,
-      { variant_id: string; name: string; number_of_tickets: number }
+      {
+        variant_id: string;
+        first_name: string;
+        last_name: string;
+        number_of_tickets: number;
+      }
     >({
       query: (payload) => ({
         url: `/admin/comp-ticket-invites/add-to-guest-list`,

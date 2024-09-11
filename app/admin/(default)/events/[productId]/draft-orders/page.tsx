@@ -81,7 +81,8 @@ export default function Page({ params }: any) {
 
   const addToGuestListHandler = useErrorHandler(
     async (values: {
-      name: string;
+      first_name: string;
+      last_name: string;
       variant_id: string;
       number_of_tickets: number;
     }) => {
@@ -215,7 +216,8 @@ export default function Page({ params }: any) {
           <div className="modal-box">
             <Formik
               initialValues={{
-                name: "",
+                first_name: "",
+                last_name: "",
                 variant_id: futureVariants?.length ? futureVariants[0].id : "",
                 number_of_tickets: 2,
               }}
@@ -234,11 +236,8 @@ export default function Page({ params }: any) {
                         be sent.
                       </div>
                     </div>
-                    <TextInput
-                      placeholder={"Name of guest"}
-                      name={"name"}
-                      label={"Name"}
-                    />
+                    <TextInput name={"first_name"} label={"First Name"} />
+                    <TextInput name={"last_name"} label={"Last Name"} />
                     <SelectInput
                       label={"Showtime"}
                       options={product.variants.filter((v) =>
