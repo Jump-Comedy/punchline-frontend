@@ -16,6 +16,7 @@ import { PlayContest } from "@components/puck/page-builder/components/play-conte
 import { Passes } from "@components/puck/page-builder/components/passes";
 import { GiftCards } from "@components/puck/page-builder/components/gift-cards";
 import { DigitalProductComponent } from "@components/puck/page-builder/components/product";
+import { WebImage } from "@components/puck/page-builder/components/image";
 
 const config: Config = {
   components: {
@@ -27,6 +28,7 @@ const config: Config = {
     ComicProfile,
     Container,
     FlexColumns,
+    WebImage,
     RichText,
     NotifyVenue,
     BrandLogo,
