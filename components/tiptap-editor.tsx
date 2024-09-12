@@ -4,7 +4,7 @@ import TextStyle from "@tiptap/extension-text-style";
 import { EditorContent, useEditor } from "@tiptap/react";
 import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { generateHTML } from "@tiptap/html";
 import {
   FaBold,
@@ -15,9 +15,39 @@ import {
   FaUnderline,
 } from "react-icons/fa6";
 
-const MenuBar = ({ editor }: { editor: any }) => {
+const webSafeFonts: string[] = [
+  "Times New Roman", // Serif
+  "Georgia", // Serif
+  "Garamond", // Serif
+  "Palatino Linotype", // Serif
+  "Arial", // Sans-Serif
+  "Verdana", // Sans-Serif
+  "Trebuchet MS", // Sans-Serif
+  "Tahoma", // Sans-Serif
+  "Courier New", // Monospace
+  "Lucida Console", // Monospace
+];
+
+const MenuBar = ({
+  editor,
+  selectedFont,
+}: {
+  editor: any;
+  selectedFont?: string;
+}) => {
+  console.log("selected font ", selectedFont);
+  const selectFontRef = useRef(null);
+  useEffect(() => {
+    if (selectedFont && selectFontRef && selectFontRef.current) {
+      (selectFontRef.current as any).value = selectedFont;
+    }
+  }, [selectedFont]);
   if (!editor) {
     return null;
+  }
+
+  function changeFont(fontFamily: string) {
+    editor.chain().focus().setMark("textStyle", { fontFamily }).run();
   }
 
   return (
@@ -108,6 +138,13 @@ const MenuBar = ({ editor }: { editor: any }) => {
           <FaListOl className={"bg-gray-100 text-black rounded p-0.5"} />
         )}{" "}
       </button>
+      <select ref={selectFontRef} onChange={(e) => changeFont(e.target.value)}>
+        {webSafeFonts.map((w) => (
+          <option id={w} value={w}>
+            {w}
+          </option>
+        ))}
+      </select>
     </div>
   );
 };
@@ -141,6 +178,24 @@ const extensions = [
     },
   }),
   Underline,
+  TextStyle.extend({
+    addAttributes() {
+      return {
+        fontFamily: {
+          default: null,
+          parseHTML: (element) => element.style.fontFamily.replace(/["']/g, ""), // Remove quotes from font-family
+          renderHTML: (attributes) => {
+            if (!attributes.fontFamily) {
+              return {};
+            }
+            return {
+              style: `font-family: ${attributes.fontFamily}`,
+            };
+          },
+        },
+      };
+    },
+  }),
 ];
 
 export default function TiptapEditor({
@@ -152,10 +207,15 @@ export default function TiptapEditor({
   onUpdate: any;
   height?: number;
 }) {
+  const [selectedFont, setSelectedFont] = useState();
   const editor = useEditor({
     extensions,
     content,
     onBlur: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
+    onTransaction({ editor }) {
+      const { fontFamily } = editor.getAttributes("textStyle");
+      setSelectedFont(fontFamily);
+    },
   });
 
   useEffect(() => {
@@ -167,7 +227,7 @@ export default function TiptapEditor({
       className={"border-2 rounded p-2 min-h-40 block overflow-scroll"}
       style={{ height }}
     >
-      <MenuBar editor={editor} />
+      <MenuBar editor={editor} selectedFont={selectedFont} />
       <EditorContent editor={editor} />
     </div>
   );
