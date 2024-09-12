@@ -4,6 +4,8 @@ import TextStyle from "@tiptap/extension-text-style";
 import { EditorContent, useEditor } from "@tiptap/react";
 import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
+import Image from "@tiptap/extension-image";
+
 import React, { useEffect, useRef, useState } from "react";
 import { generateHTML } from "@tiptap/html";
 import {
@@ -13,6 +15,7 @@ import {
   FaListUl,
   FaQuoteLeft,
   FaUnderline,
+  FaImage,
 } from "react-icons/fa6";
 
 const fontSizes = () => {
@@ -156,6 +159,19 @@ const MenuBar = ({
           <FaListOl className={"bg-gray-100 text-black rounded p-0.5"} />
         )}{" "}
       </button>
+      <button
+        onClick={(e) => {
+          const url = window.prompt("Image URL");
+
+          if (url) {
+            editor.chain().focus().setImage({ src: url }).run();
+          }
+          e.preventDefault();
+          return false;
+        }}
+      >
+        <FaImage className={"bg-gray-800 text-white rounded p-0.5"} />
+      </button>
       <select
         className={"text-xs"}
         ref={selectFontRef}
@@ -212,6 +228,7 @@ const extensions = [
       },
     },
   }),
+  Image,
   Underline,
   TextStyle.extend({
     addAttributes() {
