@@ -163,7 +163,7 @@ const MenuBar = ({
       >
         <option value={""}>Select Font Family</option>
         {webSafeFonts.map((w) => (
-          <option id={w} value={w}>
+          <option key={w} value={w}>
             {w}
           </option>
         ))}
@@ -175,7 +175,7 @@ const MenuBar = ({
       >
         <option value={""}>Select font size</option>
         {fontSizes().map((f) => (
-          <option id={`${f}`} value={f}>
+          <option key={`${f}`} value={f}>
             {f}
           </option>
         ))}
