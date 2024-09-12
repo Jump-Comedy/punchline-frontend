@@ -17,7 +17,7 @@ export type RichTextProps = {
   padding: string;
 };
 
-function MyQuill({
+function RichTextEditorWrapper({
   onChange,
   defaultValue,
 }: {
@@ -43,7 +43,7 @@ export const RichText: ComponentConfig<RichTextProps> = {
       type: "custom",
       render: ({ name, onChange, value }) => {
         return (
-          <MyQuill
+          <RichTextEditorWrapper
             defaultValue={value}
             onChange={(value) => {
               onChange(value);
