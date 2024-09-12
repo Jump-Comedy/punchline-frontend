@@ -35,7 +35,6 @@ const MenuBar = ({
   editor: any;
   selectedFont?: string;
 }) => {
-  console.log("selected font ", selectedFont);
   const selectFontRef = useRef(null);
   useEffect(() => {
     if (selectedFont && selectFontRef && selectFontRef.current) {
@@ -138,7 +137,11 @@ const MenuBar = ({
           <FaListOl className={"bg-gray-100 text-black rounded p-0.5"} />
         )}{" "}
       </button>
-      <select ref={selectFontRef} onChange={(e) => changeFont(e.target.value)}>
+      <select
+        className={"text-xs"}
+        ref={selectFontRef}
+        onChange={(e) => changeFont(e.target.value)}
+      >
         {webSafeFonts.map((w) => (
           <option id={w} value={w}>
             {w}
