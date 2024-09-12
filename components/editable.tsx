@@ -87,7 +87,9 @@ export default function Editable({
             </div>
           </div>
         ) : (
-          <div>{editContent}</div>
+          <div className={"max-w-full sm:w-full md:min-w-96"}>
+            {editContent}
+          </div>
         ))}
     </div>
   );
