@@ -129,6 +129,17 @@ export default function StoreLayout({ children }: any) {
                       </Link>
                     </div>
                   ))}
+                {brand.show_find_tickets_menu_item && (
+                  <div className="flow-root">
+                    <Link
+                      onClick={() => setMobileMenuOpen(false)}
+                      href={`/store/find-my-tickets`}
+                      className="-m-2 p-2 block font-medium hover:text-black"
+                    >
+                      Find My Tickets
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           </Transition.Child>
@@ -176,6 +187,14 @@ export default function StoreLayout({ children }: any) {
                           {getMenuItemResolvedLabel(page)}
                         </Link>
                       ))}
+                    {brand.show_find_tickets_menu_item && (
+                      <Link
+                        href={`/store/find-my-tickets`}
+                        className={`flex items-center text-base font-medium hover:text-gray-800 mr-1 ml-5`}
+                      >
+                        Find My Tickets
+                      </Link>
+                    )}
                   </div>
 
                   {/* Mobile menu and search (lg-) */}
