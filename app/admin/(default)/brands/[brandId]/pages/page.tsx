@@ -38,6 +38,8 @@ import { SortableItem } from "@components/sortable-item";
 import { FaGrip } from "react-icons/fa6";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
+import PageSectionHeader from "@components/page-section-header";
+import useUpdateBrandSetting from "@hooks/update-brand-setting";
 
 export default function Page({ params }: any) {
   const { brand, refetch: refreshBrands } = useBrand(params.brandId);
@@ -48,6 +50,10 @@ export default function Page({ params }: any) {
   const [page, setPage] = useState<Page>();
   const [createPage] = useCreatePageMutation();
   const [deletePage] = useDeletePageMutation();
+  const { updateBrandSetting } = useUpdateBrandSetting({
+    brand_id: Number(params.brandId),
+    onSave: () => refreshBrands(),
+  });
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: { delay: 200, tolerance: 5 },
@@ -301,6 +307,22 @@ export default function Page({ params }: any) {
           </div>
         )}
       </div>
+      <div className={"divider"} />
+      <PageSectionHeader title={"Common Menu Items"} />
+      <GridItem label={"Show 'Find My Tickets' in Menu"}>
+        <EditableToggleField
+          defaultChecked={brand.show_find_tickets_menu_item}
+          onValue={true}
+          offValue={false}
+          onSave={async (value: string) => {
+            await updateBrandSetting({
+              brand_id: brand.id,
+              name: "show_find_tickets_menu_item",
+              value: Boolean(value),
+            });
+          }}
+        />{" "}
+      </GridItem>
       {showAddModal && (
         <dialog className="modal modal-open">
           <div className="modal-box">

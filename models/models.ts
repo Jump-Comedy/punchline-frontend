@@ -976,6 +976,7 @@ export type Brand = {
   theme_settings: Record<string, any>;
   sender_name: string;
   reply_to_email: string;
+  show_find_tickets_menu_item: boolean;
 };
 
 export type Menu = {
