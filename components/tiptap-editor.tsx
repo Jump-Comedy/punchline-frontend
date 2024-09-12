@@ -72,130 +72,134 @@ const MenuBar = ({
   }
 
   return (
-    <div className={"flex gap-x-2 pb-2 border-b-2"}>
-      <button
-        onClick={(e) => {
-          editor.chain().focus().toggleBold().run();
-          e.preventDefault();
-          return false;
-        }}
-        disabled={!editor.can().chain().focus().toggleBold().run()}
-      >
-        {editor.isActive("bold") ? (
-          <FaBold className={"bg-gray-800 text-white rounded p-0.5"} />
-        ) : (
-          <FaBold className={"bg-gray-100 text-black rounded p-0.5"} />
-        )}
-      </button>
-      <button
-        onClick={(e) => {
-          editor.chain().focus().toggleItalic().run();
-          e.preventDefault();
-          return false;
-        }}
-        disabled={!editor.can().chain().focus().toggleItalic().run()}
-      >
-        {editor.isActive("italic") ? (
-          <FaItalic className={"bg-gray-800 text-white rounded p-0.5"} />
-        ) : (
-          <FaItalic className={"bg-gray-100 text-black rounded p-0.5"} />
-        )}{" "}
-      </button>
+    <div className={"flex flex-col gap-y-1"}>
+      <div className={"flex gap-x-2 pb-2 border-b-2"}>
+        <button
+          onClick={(e) => {
+            editor.chain().focus().toggleBold().run();
+            e.preventDefault();
+            return false;
+          }}
+          disabled={!editor.can().chain().focus().toggleBold().run()}
+        >
+          {editor.isActive("bold") ? (
+            <FaBold className={"bg-gray-800 text-white rounded p-0.5"} />
+          ) : (
+            <FaBold className={"bg-gray-100 text-black rounded p-0.5"} />
+          )}
+        </button>
+        <button
+          onClick={(e) => {
+            editor.chain().focus().toggleItalic().run();
+            e.preventDefault();
+            return false;
+          }}
+          disabled={!editor.can().chain().focus().toggleItalic().run()}
+        >
+          {editor.isActive("italic") ? (
+            <FaItalic className={"bg-gray-800 text-white rounded p-0.5"} />
+          ) : (
+            <FaItalic className={"bg-gray-100 text-black rounded p-0.5"} />
+          )}{" "}
+        </button>
 
-      <button
-        onClick={(e) => {
-          editor.chain().focus().toggleUnderline().run();
-          e.preventDefault();
-          return false;
-        }}
-        disabled={!editor.can().chain().focus().toggleUnderline().run()}
-      >
-        {editor.isActive("underline") ? (
-          <FaUnderline className={"bg-gray-800 text-white rounded p-0.5"} />
-        ) : (
-          <FaUnderline className={"bg-gray-100 text-black rounded p-0.5"} />
-        )}{" "}
-      </button>
+        <button
+          onClick={(e) => {
+            editor.chain().focus().toggleUnderline().run();
+            e.preventDefault();
+            return false;
+          }}
+          disabled={!editor.can().chain().focus().toggleUnderline().run()}
+        >
+          {editor.isActive("underline") ? (
+            <FaUnderline className={"bg-gray-800 text-white rounded p-0.5"} />
+          ) : (
+            <FaUnderline className={"bg-gray-100 text-black rounded p-0.5"} />
+          )}{" "}
+        </button>
 
-      <button
-        onClick={(e) => {
-          editor.chain().focus().toggleBlockquote().run();
-          e.preventDefault();
-          return false;
-        }}
-        disabled={!editor.can().chain().focus().toggleBlockquote().run()}
-      >
-        {editor.isActive("blockquote") ? (
-          <FaQuoteLeft className={"bg-gray-800 text-white rounded p-0.5"} />
-        ) : (
-          <FaQuoteLeft className={"bg-gray-100 text-black rounded p-0.5"} />
-        )}{" "}
-      </button>
+        <button
+          onClick={(e) => {
+            editor.chain().focus().toggleBlockquote().run();
+            e.preventDefault();
+            return false;
+          }}
+          disabled={!editor.can().chain().focus().toggleBlockquote().run()}
+        >
+          {editor.isActive("blockquote") ? (
+            <FaQuoteLeft className={"bg-gray-800 text-white rounded p-0.5"} />
+          ) : (
+            <FaQuoteLeft className={"bg-gray-100 text-black rounded p-0.5"} />
+          )}{" "}
+        </button>
 
-      <button
-        onClick={(e) => {
-          editor.chain().focus().toggleBulletList().run();
-          e.preventDefault();
-          return false;
-        }}
-      >
-        {editor.isActive("bulletList") ? (
-          <FaListUl className={"bg-gray-800 text-white rounded p-0.5"} />
-        ) : (
-          <FaListUl className={"bg-gray-100 text-black rounded p-0.5"} />
-        )}{" "}
-      </button>
+        <button
+          onClick={(e) => {
+            editor.chain().focus().toggleBulletList().run();
+            e.preventDefault();
+            return false;
+          }}
+        >
+          {editor.isActive("bulletList") ? (
+            <FaListUl className={"bg-gray-800 text-white rounded p-0.5"} />
+          ) : (
+            <FaListUl className={"bg-gray-100 text-black rounded p-0.5"} />
+          )}{" "}
+        </button>
 
-      <button
-        onClick={(e) => {
-          editor.chain().focus().toggleOrderedList().run();
-          e.preventDefault();
-          return false;
-        }}
-      >
-        {editor.isActive("orderedList") ? (
-          <FaListOl className={"bg-gray-800 text-white rounded p-0.5"} />
-        ) : (
-          <FaListOl className={"bg-gray-100 text-black rounded p-0.5"} />
-        )}{" "}
-      </button>
-      <button
-        onClick={(e) => {
-          const url = window.prompt("Image URL");
+        <button
+          onClick={(e) => {
+            editor.chain().focus().toggleOrderedList().run();
+            e.preventDefault();
+            return false;
+          }}
+        >
+          {editor.isActive("orderedList") ? (
+            <FaListOl className={"bg-gray-800 text-white rounded p-0.5"} />
+          ) : (
+            <FaListOl className={"bg-gray-100 text-black rounded p-0.5"} />
+          )}{" "}
+        </button>
+        <button
+          onClick={(e) => {
+            const url = window.prompt("Image URL");
 
-          if (url) {
-            editor.chain().focus().setImage({ src: url }).run();
-          }
-          e.preventDefault();
-          return false;
-        }}
-      >
-        <FaImage className={"bg-gray-800 text-white rounded p-0.5"} />
-      </button>
-      <select
-        className={"text-xs"}
-        ref={selectFontRef}
-        onChange={(e) => changeFont(e.target.value)}
-      >
-        <option value={""}>Font</option>
-        {webSafeFonts.map((w) => (
-          <option key={w} value={w}>
-            {w}
-          </option>
-        ))}
-      </select>
-      <select
-        className={"text-xs"}
-        ref={selectFontSizeRef}
-        onChange={(e) => changeFontSize(Number(e.target.value))}
-      >
-        <option value={""}>Size</option>
-        {fontSizes().map((f) => (
-          <option key={`${f}`} value={f}>
-            {f}
-          </option>
-        ))}
-      </select>
+            if (url) {
+              editor.chain().focus().setImage({ src: url }).run();
+            }
+            e.preventDefault();
+            return false;
+          }}
+        >
+          <FaImage className={"bg-gray-800 text-white rounded p-0.5"} />
+        </button>
+      </div>
+      <div className={"flex gap-x-2 pb-2 border-b-2"}>
+        <select
+          className={"text-xs"}
+          ref={selectFontRef}
+          onChange={(e) => changeFont(e.target.value)}
+        >
+          <option value={""}>Font</option>
+          {webSafeFonts.map((w) => (
+            <option key={w} value={w}>
+              {w}
+            </option>
+          ))}
+        </select>
+        <select
+          className={"text-xs"}
+          ref={selectFontSizeRef}
+          onChange={(e) => changeFontSize(Number(e.target.value))}
+        >
+          <option value={""}>Size</option>
+          {fontSizes().map((f) => (
+            <option key={`${f}`} value={f}>
+              {f}
+            </option>
+          ))}
+        </select>
+      </div>
     </div>
   );
 };
