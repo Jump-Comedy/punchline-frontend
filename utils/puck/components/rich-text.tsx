@@ -1,15 +1,14 @@
 "use client";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import "react-quill/dist/quill.snow.css";
 import { ComponentConfig, FieldLabel } from "@measured/puck";
-import dynamic from "next/dynamic";
 import container from "@components/puck/page-builder/fields/container";
 import {
   containerDefaults,
   ContainerOptions,
   spacingStyleProps,
 } from "@components/puck/page-builder/formatting/container-options";
+import TiptapEditor from "@components/tiptap-editor";
 
 export type RichTextProps = {
   html: string;
@@ -26,28 +25,13 @@ function MyQuill({
   onChange: (value: string) => void;
 }) {
   const [value, setValue] = useState(defaultValue);
-  const ReactQuill = useMemo(
-    () => dynamic(() => import("react-quill"), { ssr: false }),
-    [],
-  );
   useEffect(() => {
     onChange(value);
   }, [value]);
   return (
     <div className={"mb-10"}>
       <FieldLabel label={"Text"}>
-        <ReactQuill
-          modules={{
-            toolbar: [
-              ["bold", "italic", "underline", "strike"],
-              [{ color: [] }, { background: [] }],
-            ],
-          }}
-          style={{ height: "400px" }}
-          theme="snow"
-          value={value}
-          onChange={setValue}
-        />
+        <TiptapEditor content={value} onUpdate={setValue} />
       </FieldLabel>
     </div>
   );
