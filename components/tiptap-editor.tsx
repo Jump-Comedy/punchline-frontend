@@ -47,16 +47,14 @@ const MenuBar = ({
   const selectFontRef = useRef(null);
   const selectFontSizeRef = useRef(null);
   useEffect(() => {
-    if (selectedFont && selectFontRef && selectFontRef.current) {
-      (selectFontRef.current as any).value = selectedFont;
-    } else {
-      (selectFontRef.current as any).value = "";
-    }
-    if (selectedFontSize && selectFontSizeRef && selectFontSizeRef.current) {
-      (selectFontSizeRef.current as any).value = selectedFontSize;
-    } else {
-      (selectFontSizeRef.current as any).value = "";
-    }
+    const updateRefValue = (ref: any, value: any) => {
+      if (ref && ref.current) {
+        (ref.current as any).value = value || "";
+      }
+    };
+
+    updateRefValue(selectFontRef, selectedFont);
+    updateRefValue(selectFontSizeRef, selectedFontSize);
   }, [selectedFont, selectedFontSize]);
   if (!editor) {
     return null;
