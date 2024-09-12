@@ -2,17 +2,13 @@
 import React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useBrand from "@hooks/brand";
-import {
-  useUpdateBrandSettingMutation,
-  useUpdateBrandThemeSettingMutation,
-} from "@store/adsSlice";
+import { useUpdateBrandThemeSettingMutation } from "@store/adsSlice";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import { useErrorHandler } from "@hooks/error-handler";
 import DomainStatus from "@components/domain-status";
 import Image from "next/image";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
-import { SelectInput } from "@components/forms/select-input";
 import useMenus from "@hooks/menus";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
@@ -22,6 +18,7 @@ import { BRAND_THEME_SETTING_KEYS } from "@store/site-slice";
 import BrandThemeColorSettingField from "@components/brand-color-theme-setting-field";
 import GridHeader from "@components/grid-header";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import useUpdateBrandSetting from "@hooks/update-brand-setting";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -41,19 +38,11 @@ export default function Page({ params }: any) {
     { successMessage: "Updated setting" },
   );
 
-  const [updateBrandSetting] = useUpdateBrandSettingMutation();
-  const handleUpdateBrandSetting = useErrorHandler(
-    async (values) => {
-      if (!brand) return;
-      await updateBrandSetting({
-        value: values.value,
-        name: values.name,
-        brand_id: brand.id,
-      }).unwrap();
-      refetch();
-    },
-    { successMessage: "Updated setting" },
-  );
+  const { updateBrandSetting: handleUpdateBrandSetting } =
+    useUpdateBrandSetting({
+      brand_id: Number(params.brandId),
+      onSave: () => refetch(),
+    });
   if (!brand || !menus) return <div>Loading...</div>;
 
   return (
