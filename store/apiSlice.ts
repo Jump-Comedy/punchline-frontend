@@ -2069,7 +2069,7 @@ export const {
   useLazyGetTransfersForConnectedAccountQuery,
   useCancelTipPaymentIntentMutation,
   useCreateTipPaymentIntentMutation,
-  useLazyGetVenueQuery,
+  useGetVenueQuery,
   useUpdateVenueMutation,
   useLazyGetParticipantQuery,
   useUpdateParticipantMutation,

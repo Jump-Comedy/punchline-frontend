@@ -685,6 +685,18 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
+    updateVenueSetting: builder.mutation<
+      { status: string },
+      { venue_id: string; name: string; value: string }
+    >({
+      query: (payload) => ({
+        url: `/api/venues/${payload.venue_id}/settings`,
+        method: "POST",
+        body: { ...payload, venue_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
     updateBrandThemeSetting: builder.mutation<
       { status: string },
       { brand_id: number; name: string; value: string }
@@ -1026,6 +1038,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateVenueSettingMutation,
   useCloneEmailCampaignMutation,
   useCloneMetaCampaignMutation,
   useGetAffiliateCodeByCodeQuery,
