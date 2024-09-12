@@ -15,6 +15,13 @@ import {
   FaUnderline,
 } from "react-icons/fa6";
 
+const fontSizes = () => {
+  const fontSizes: number[] = [];
+  for (let size = 8; size <= 50; size += 2) {
+    fontSizes.push(size);
+  }
+  return fontSizes;
+};
 const webSafeFonts: string[] = [
   "Times New Roman", // Serif
   "Georgia", // Serif
@@ -31,22 +38,36 @@ const webSafeFonts: string[] = [
 const MenuBar = ({
   editor,
   selectedFont,
+  selectedFontSize,
 }: {
   editor: any;
   selectedFont?: string;
+  selectedFontSize?: number;
 }) => {
   const selectFontRef = useRef(null);
+  const selectFontSizeRef = useRef(null);
   useEffect(() => {
     if (selectedFont && selectFontRef && selectFontRef.current) {
       (selectFontRef.current as any).value = selectedFont;
+    } else {
+      (selectFontRef.current as any).value = "";
     }
-  }, [selectedFont]);
+    if (selectedFontSize && selectFontSizeRef && selectFontSizeRef.current) {
+      (selectFontSizeRef.current as any).value = selectedFontSize;
+    } else {
+      (selectFontSizeRef.current as any).value = "";
+    }
+  }, [selectedFont, selectedFontSize]);
   if (!editor) {
     return null;
   }
 
   function changeFont(fontFamily: string) {
     editor.chain().focus().setMark("textStyle", { fontFamily }).run();
+  }
+
+  function changeFontSize(fontSize: number) {
+    editor.chain().focus().setMark("textStyle", { fontSize }).run();
   }
 
   return (
@@ -142,9 +163,22 @@ const MenuBar = ({
         ref={selectFontRef}
         onChange={(e) => changeFont(e.target.value)}
       >
+        <option value={""}>Select Font Family</option>
         {webSafeFonts.map((w) => (
           <option id={w} value={w}>
             {w}
+          </option>
+        ))}
+      </select>
+      <select
+        className={"text-xs"}
+        ref={selectFontSizeRef}
+        onChange={(e) => changeFontSize(Number(e.target.value))}
+      >
+        <option value={""}>Select font size</option>
+        {fontSizes().map((f) => (
+          <option id={`${f}`} value={f}>
+            {f}
           </option>
         ))}
       </select>
@@ -196,6 +230,18 @@ const extensions = [
             };
           },
         },
+        fontSize: {
+          default: null,
+          parseHTML: (element) => element.style.fontSize.replace("px", ""),
+          renderHTML: (attributes) => {
+            if (!attributes.fontSize) {
+              return {};
+            }
+            return {
+              style: `font-size: ${attributes.fontSize}px`,
+            };
+          },
+        },
       };
     },
   }),
@@ -211,13 +257,15 @@ export default function TiptapEditor({
   height?: number;
 }) {
   const [selectedFont, setSelectedFont] = useState();
+  const [selectedFontSize, setSelectedFontSize] = useState();
   const editor = useEditor({
     extensions,
     content,
     onBlur: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
     onTransaction({ editor }) {
-      const { fontFamily } = editor.getAttributes("textStyle");
+      const { fontFamily, fontSize } = editor.getAttributes("textStyle");
       setSelectedFont(fontFamily);
+      setSelectedFontSize(fontSize);
     },
   });
 
@@ -230,7 +278,11 @@ export default function TiptapEditor({
       className={"border-2 rounded p-2 min-h-40 block overflow-scroll"}
       style={{ height }}
     >
-      <MenuBar editor={editor} selectedFont={selectedFont} />
+      <MenuBar
+        editor={editor}
+        selectedFont={selectedFont}
+        selectedFontSize={selectedFontSize}
+      />
       <EditorContent editor={editor} />
     </div>
   );
