@@ -44,8 +44,15 @@ function getSummaryInfo(obj: any) {
 function sortByTicketCustomer(a: Ticket, b: Ticket) {
   if (a.order.customer.last_name && b.order.customer.last_name) {
     return a.order.customer.last_name.localeCompare(b.order.customer.last_name);
-  } else {
+  } else if (a.order.email && b.order.email) {
     return a.order.email.localeCompare(b.order.email);
+  } else {
+    console.log(
+      "no email for order ",
+      a.order?.display_id,
+      b.order?.display_id,
+    );
+    return 0;
   }
 }
 export default function TicketList({
