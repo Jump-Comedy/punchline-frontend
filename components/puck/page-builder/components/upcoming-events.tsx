@@ -6,11 +6,13 @@ import SelectAccountId from "@components/puck/page-builder/components/select-acc
 import { Message } from "@components/message";
 import EventDisplay from "@components/puck/page-builder/data-components/event-display";
 import venue from "@components/puck/page-builder/fields/venue";
+import SelectPlatformId from "@components/puck/page-builder/components/select-platform-id";
 
 export type EventProps = {
   venue?: Venue;
   account?: string;
-  source: "account" | "venue";
+  platform?: number;
+  source: "account" | "venue" | "platform";
   show_calendar_option: boolean;
   default_display_view: EventDisplayMode;
 };
@@ -39,6 +41,7 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
       label: "Source",
       options: [
         { label: "Account", value: "account" },
+        { label: "Platform", value: "platform" },
         { label: "Venue", value: "venue" },
       ],
     },
@@ -47,15 +50,22 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
       type: "custom",
       render: ({ onChange }) => <SelectAccountId onSelectAccount={onChange} />,
     },
+    platform: {
+      type: "custom",
+      render: ({ onChange }) => (
+        <SelectPlatformId onSelectPlatform={onChange} />
+      ),
+    },
   },
   defaultProps: {
-    source: "account",
+    source: "platform",
     show_calendar_option: false,
     default_display_view: EventDisplayMode.LIST,
   },
   render: ({
     venue,
     account,
+    platform,
     source,
     show_calendar_option,
     default_display_view,
@@ -80,6 +90,15 @@ export const UpcomingEvents: ComponentConfig<EventProps> = {
           default_display_view={default_display_view}
           show_calendar_option={show_calendar_option}
           slug={venue.slug}
+          event_count={10}
+        />
+      );
+    } else if (source === "platform" && platform) {
+      return (
+        <EventDisplay
+          default_display_view={default_display_view}
+          show_calendar_option={show_calendar_option}
+          platform_id={platform}
           event_count={10}
         />
       );

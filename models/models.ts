@@ -277,6 +277,7 @@ export type Account = {
   alternateOrderNotificationEmail: string;
   additionalCheckoutFields: AdditionalCheckoutField[];
   analytics_elements: AnalyticsElement[];
+  platform_id: number;
 };
 
 export enum ReviewEmailStrategy {
