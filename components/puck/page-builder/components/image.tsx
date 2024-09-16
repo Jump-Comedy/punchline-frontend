@@ -56,7 +56,7 @@ export const WebImage: ComponentConfig<ImageProps> = {
                 sizes={`${width}vw`}
                 style={{
                   maxHeight: "1000px",
-                  width: "auto",
+                  width: `${width}px`,
                   height: "auto",
                 }}
               />
