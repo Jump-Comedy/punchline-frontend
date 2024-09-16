@@ -5,18 +5,25 @@ import { EventDisplayMode } from "@models/models";
 
 export default function EventDisplay({
   account_id,
+  platform_id,
   event_count,
   slug,
   show_calendar_option,
   default_display_view,
 }: {
   account_id?: string;
+  platform_id?: number;
   slug?: string;
   event_count: number;
   show_calendar_option: boolean;
   default_display_view: EventDisplayMode;
 }) {
-  const { events, refetch } = useEvents({ account_id, slug, type: "upcoming" });
+  const { events, refetch } = useEvents({
+    platform_id,
+    account_id,
+    slug,
+    type: "upcoming",
+  });
 
   useEffect(() => {
     refetch();
