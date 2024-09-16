@@ -9,7 +9,6 @@ import { NotifyVenue } from "@components/puck/page-builder/components/notify-ven
 import { BrandLogo } from "@components/puck/page-builder/components/brand-logo";
 import { VerticalSpace } from "@utils/puck/components/vertical-space";
 import { Container } from "@components/puck/page-builder/components/container";
-import { AllEvents } from "@components/puck/page-builder/components/all-events-widget";
 import { Search } from "@components/puck/page-builder/components/search";
 import { RedeemTickets } from "@components/puck/page-builder/components/redeem-tickets";
 import { PlayContest } from "@components/puck/page-builder/components/play-contest";
@@ -33,7 +32,6 @@ const config: Config = {
     NotifyVenue,
     BrandLogo,
     VerticalSpace,
-    AllEvents,
     Search,
     RedeemTickets,
     PlayContest,
