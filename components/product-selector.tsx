@@ -22,20 +22,25 @@ export default function ProductSelector({
   label = "Products",
 }: ProductSelectorProps) {
   const { account } = useAccount();
-  const loadOptions = useCallback((query: string, cb: any) => {
-    const minCharsBeforeSearching = 3;
-    if (query && query.length >= minCharsBeforeSearching) {
-      client
-        .multiSearch({
-          queries: ["products-admin"].map((index) => ({
-            q: query,
-            indexUid: index,
-            filter: account ? `accountIdHash = ${md5(account.id)}` : undefined,
-          })),
-        })
-        .then((result) => cb(result.results.flatMap((r) => r.hits)));
-    }
-  }, []);
+  const loadOptions = useCallback(
+    (query: string, cb: any) => {
+      const minCharsBeforeSearching = 3;
+      if (query && query.length >= minCharsBeforeSearching) {
+        client
+          .multiSearch({
+            queries: ["products-admin"].map((index) => ({
+              q: query,
+              indexUid: index,
+              filter: account
+                ? `accountIdHash = ${md5(account.id)}`
+                : undefined,
+            })),
+          })
+          .then((result) => cb(result.results.flatMap((r) => r.hits)));
+      }
+    },
+    [account],
+  );
   return (
     <div>
       <div className={"form-control"}>
