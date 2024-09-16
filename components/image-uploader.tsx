@@ -100,8 +100,14 @@ export default function ImageUploader({
                     onClick={() => selectImage(index)}
                     src={image.url}
                     alt="img"
-                    width={100}
-                    height={100}
+                    width={0}
+                    height={0}
+                    sizes={`50vw`}
+                    style={{
+                      maxHeight: "100px",
+                      width: "auto",
+                      height: "auto",
+                    }}
                   />
                 ))}
               </div>
