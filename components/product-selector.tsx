@@ -2,7 +2,8 @@ import { MeiliSearch } from "meilisearch";
 import React, { useCallback } from "react";
 import AsyncSelect from "react-select/async";
 import { Product } from "@models/models";
-
+import { useAccount } from "@hooks/account";
+const md5 = require("md5");
 const client = new MeiliSearch({
   host: process.env.NEXT_PUBLIC_MEILISEARCH_HOST as string,
   apiKey: process.env.NEXT_PUBLIC_MEILISEARCH_API_KEY as string,
@@ -20,6 +21,7 @@ export default function ProductSelector({
   onChange,
   label = "Products",
 }: ProductSelectorProps) {
+  const { account } = useAccount();
   const loadOptions = useCallback((query: string, cb: any) => {
     const minCharsBeforeSearching = 3;
     if (query && query.length >= minCharsBeforeSearching) {
@@ -28,6 +30,7 @@ export default function ProductSelector({
           queries: ["products-admin"].map((index) => ({
             q: query,
             indexUid: index,
+            filter: account ? `accountIdHash = ${md5(account.id)}` : undefined,
           })),
         })
         .then((result) => cb(result.results.flatMap((r) => r.hits)));
