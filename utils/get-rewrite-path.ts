@@ -17,8 +17,8 @@ export default function getRewritePath(
       }
     } else if (path.startsWith("/.well-known/")) {
       rewritePath = `/domains/${hostname}${path}`;
-    } else if (path === "/index") {
-      rewritePath = `/b/${root_domain}`;
+    } else if (path === "/" || path === "/index") {
+      rewritePath = `/b/${root_domain}/b/index`;
     } else {
       rewritePath = `/b/${root_domain}${path}`;
     }
@@ -39,6 +39,7 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b${path}`;
     }
   }
+  console.log("rewrite path is ", rewritePath);
   return rewritePath;
 }
 

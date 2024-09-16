@@ -7,12 +7,12 @@ describe("get rewrite path", () => {
   describe("root domain is hostname", () => {
     it("main page on root domain", () => {
       expect(getRewritePath(root_domain, root_domain, "/")).to.be.equals(
-        `/b/${root_domain}/`,
+        `/b/${root_domain}/b/index`,
       );
     });
     it("index for root domain points to /", () => {
       expect(getRewritePath(root_domain, root_domain, "/index")).to.be.equals(
-        `/b/${root_domain}`,
+        `/b/${root_domain}/b/index`,
       );
     });
     it("core sub-page on root domain", () => {
