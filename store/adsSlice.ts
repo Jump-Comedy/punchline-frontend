@@ -531,6 +531,7 @@ export const adsSlice = createApi({
       Product[],
       {
         account_id?: string;
+        platform_id?: number;
         slug?: string;
         type?: string;
         latitude?: number;
