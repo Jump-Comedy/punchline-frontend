@@ -73,7 +73,7 @@ export default function Page() {
           />
         </div>
       </div>
-      {productId && report?.length !== 0 && (
+      {productId && report && report?.length !== 0 && (
         <>
           <button
             className={"btn btn-sm btn-secondary mt-4"}
