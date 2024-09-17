@@ -1034,9 +1034,12 @@ export const adsSlice = createApi({
       query: (code) => ({ url: `/store/affiliate-codes/code/${code}` }),
       transformResponse: (response: { data: AffiliateCode }) => response.data,
     }),
-    getProductReferrers: builder.query<any, string>({
-      query: (productId) =>
-        `/api/web-analytics/products/${productId}/referrers`,
+    getWebAnalyticsForProduct: builder.query<
+      any,
+      { product_id: string; type: string }
+    >({
+      query: (payload) =>
+        `/api/web-analytics/products/${payload.product_id}/${payload.type}`,
       transformResponse: (response: { data: any }) => response.data,
     }),
   }),
@@ -1044,7 +1047,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useLazyGetProductReferrersQuery,
+  useLazyGetWebAnalyticsForProductQuery,
   useUpdateVenueSettingMutation,
   useCloneEmailCampaignMutation,
   useCloneMetaCampaignMutation,

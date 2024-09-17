@@ -2,26 +2,36 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { useGetProductQuery } from "@store/apiSlice";
-import { useLazyGetProductReferrersQuery } from "@store/adsSlice";
+import { useLazyGetWebAnalyticsForProductQuery } from "@store/adsSlice";
 import { AnalyticsTable } from "@components/analytics-table";
 import { EventTabs } from "@components/event-tabs";
 import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { Form, Formik } from "formik";
+import { SelectInput } from "@components/forms/select-input";
+import SmallSpinner from "@components/small-spinner";
 
 export default function Page({ params }: any) {
-  const [getProductReferrers] = useLazyGetProductReferrersQuery();
+  const [getWebAnalytics] = useLazyGetWebAnalyticsForProductQuery();
   const [data, setData] = useState();
   const { data: product } = useGetProductQuery(params.productId);
 
+  const [type, setType] = useState("referrer");
+  const [loading, setLoading] = useState(false);
+
   useEffect(() => {
     const load = async () => {
-      const data = (await getProductReferrers(params.productId)).data;
+      setLoading(true);
+      const data = (
+        await getWebAnalytics({ type, product_id: params.productId })
+      ).data;
       setData(data);
+      setLoading(false);
     };
     load();
-  }, [getProductReferrers, params.productId]);
+  }, [getWebAnalytics, params.productId, type]);
   if (!data || !product) return <div>Loading...</div>;
   return (
     <>
@@ -33,10 +43,39 @@ export default function Page({ params }: any) {
         />
         <BreadcrumbsLastItem text={`Traffic Sources for ${product.title}`} />
       </BreadcrumbsWrapper>
-      <PageNameNew title={"Traffic Sources"}>
+      <PageNameNew title={"Web Analytics"}>
         <EventTabs activeId={"analytics"} product={product} />
       </PageNameNew>
-      <AnalyticsTable data={data} />
+      <Formik
+        initialValues={{ type }}
+        onSubmit={(values) => {
+          setType(values.type);
+        }}
+      >
+        {(props) => (
+          <Form>
+            <div className={"flex gap-x-2 items-center"}>
+              <SelectInput
+                name="type"
+                optionValueField={"id"}
+                optionDisplayField={"name"}
+                options={[
+                  { id: "referrer", name: "Traffic Source" },
+                  { id: "device_type", name: "Device Type" },
+                  { id: "web_browser", name: "Web Browser" },
+                ]}
+              />
+              <button className={"btn btn-sm btn-accent"}>Show</button>
+            </div>
+          </Form>
+        )}
+      </Formik>
+      {!loading && <AnalyticsTable data={data} />}
+      {loading && (
+        <div className={"flex text-center my-4"}>
+          <SmallSpinner />
+        </div>
+      )}
     </>
   );
 }
