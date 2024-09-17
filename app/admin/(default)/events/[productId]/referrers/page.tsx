@@ -1,10 +1,8 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import {
-  useGetProductQuery,
-  useLazyGetProductReferrersQuery,
-} from "../../../../../../store/apiSlice";
+import { useGetProductQuery } from "../../../../../../store/apiSlice";
+import { useLazyGetProductReferrersQuery } from "../../../../../../store/adsSlice";
 import { GoogleAnalyticsTable } from "../../../../../../components/google-analytics-table";
 import Link from "next/link";
 import { EventTabs } from "../../../../../../components/event-tabs";

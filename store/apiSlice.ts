@@ -613,10 +613,6 @@ export const apiSlice = createApi({
         method: "POST",
       }),
     }),
-    getProductReferrers: builder.query<any, string>({
-      query: (productId) =>
-        `/admin/analytics/google/products/${productId}/referrers`,
-    }),
     cloneEvent: builder.mutation<Product, string>({
       query: (productId) => ({
         url: `/admin/products/${productId}/clone`,
@@ -2031,7 +2027,6 @@ export const {
   useLazyGetTicketGroupQuery,
   useInviteParticipantMutation,
   useCloneEventMutation,
-  useLazyGetProductReferrersQuery,
   useGetPaymentAccountsQuery,
   useEnablePaymentDestinationMutation,
   useMarkAsTippingPaymentDestinationMutation,
