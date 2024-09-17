@@ -1,12 +1,11 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { useGetProductQuery } from "../../../../../../store/apiSlice";
-import { useLazyGetProductReferrersQuery } from "../../../../../../store/adsSlice";
+import { useGetProductQuery } from "@store/apiSlice";
+import { useLazyGetProductReferrersQuery } from "@store/adsSlice";
 import { AnalyticsTable } from "@components/analytics-table";
-import Link from "next/link";
-import { EventTabs } from "../../../../../../components/event-tabs";
-import { PageNameNew } from "../../../../../../components/page-name-new";
+import { EventTabs } from "@components/event-tabs";
+import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
