@@ -28,5 +28,12 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     title: (page.editor_content as any)?.root?.props?.title,
     description: (page.editor_content as any)?.root?.props?.description,
     keywords: (page.editor_content as any)?.root?.props?.keywords,
+    openGraph: {
+      images: [
+        {
+          url: page.brand?.thumbnail,
+        },
+      ],
+    },
   };
 }
