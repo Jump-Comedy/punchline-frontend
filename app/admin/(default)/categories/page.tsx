@@ -12,8 +12,10 @@ import TableLink from "../../../../components/tables/table-link";
 import { formatDate } from "../../../../utils/date";
 import { PageNameNew } from "../../../../components/page-name-new";
 import useProductCategories from "../../../../hooks/product-categories";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Categories");
   const { productCategories: categories, refetch } = useProductCategories();
   const [showCreateCategoryModal, setShowCreateCategoryModal] = useState(false);
   const [categoryId, setCategoryId] = useState("");

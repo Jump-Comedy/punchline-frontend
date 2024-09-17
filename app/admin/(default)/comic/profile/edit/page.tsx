@@ -6,8 +6,10 @@ import { useGetParticipantsQuery } from "../../../../../../store/apiSlice";
 import { Form, Formik } from "formik";
 import { SelectInput } from "../../../../../../components/forms/select-input";
 import { ParticipantUser } from "../../../../../../models/models";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
+  useDocumentTitle("Comic Profile");
   const { data: participants, refetch } = useGetParticipantsQuery();
   const [participant, setParticipant] = useState<ParticipantUser>();
   useEffect(() => {

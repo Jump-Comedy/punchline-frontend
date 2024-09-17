@@ -30,6 +30,7 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import { formatDate } from "@utils/date";
 import { useErrorHandler } from "@hooks/error-handler";
+import { useDocumentTitle } from "usehooks-ts";
 
 const currencies = [
   { label: "Canadian Dollars", value: "cad" },
@@ -41,6 +42,7 @@ const countries = [
 ];
 
 export default function Page() {
+  useDocumentTitle("Payment Accounts");
   const router = useRouter();
   const account = useSelector(selectAccount);
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
