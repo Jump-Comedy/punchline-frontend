@@ -63,6 +63,7 @@ export default function Page({ params }: any) {
                   { id: "referrer", name: "Traffic Source" },
                   { id: "device_type", name: "Device Type" },
                   { id: "web_browser", name: "Web Browser" },
+                  { id: "operating_system", name: "Operating System" },
                 ]}
               />
               <button className={"btn btn-sm btn-accent"}>Show</button>
