@@ -36,13 +36,6 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Traffic Sources"}>
         <EventTabs activeId={"analytics"} product={product} />
       </PageNameNew>
-
-      <div className={"bg-gray-100 p-3 mb-6"}>
-        Information on this page is updated approximately daily.
-      </div>
-      <h2 className={"text-2xl pb-8"}>
-        Traffic Sources for Event Page (Last 30 days)
-      </h2>
       <AnalyticsTable data={data} />
     </>
   );
