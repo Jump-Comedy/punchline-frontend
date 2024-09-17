@@ -71,7 +71,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     {
       id: "analytics",
       href: `/admin/events/${product.id}/referrers`,
-      name: "Traffic Sources",
+      name: "Web Analytics",
     },
     {
       id: "charts",

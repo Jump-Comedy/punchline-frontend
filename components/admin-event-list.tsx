@@ -228,7 +228,7 @@ export default function AdminEventList({
           </li>
           <li>
             <TableLink href={`/admin/events/${p.id}/referrers`}>
-              Traffic Sources
+              Web Analytics
             </TableLink>
           </li>
           <li>

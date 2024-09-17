@@ -155,7 +155,7 @@ export default [
       "Manging shows for other partners? Send them order notification emails without them having to sign up for an account",
   },
   {
-    title: "Traffic Sources",
+    title: "Web Analytics",
     description:
       "Promoting the event on different websites or social media? See where traffic is coming for your shows on a per-show basis.",
   },
