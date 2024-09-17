@@ -3,7 +3,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { useGetProductQuery } from "../../../../../../store/apiSlice";
 import { useLazyGetProductReferrersQuery } from "../../../../../../store/adsSlice";
-import { GoogleAnalyticsTable } from "../../../../../../components/google-analytics-table";
+import { AnalyticsTable } from "@components/analytics-table";
 import Link from "next/link";
 import { EventTabs } from "../../../../../../components/event-tabs";
 import { PageNameNew } from "../../../../../../components/page-name-new";
@@ -44,7 +44,7 @@ export default function Page({ params }: any) {
       <h2 className={"text-2xl pb-8"}>
         Traffic Sources for Event Page (Last 30 days)
       </h2>
-      <GoogleAnalyticsTable data={data} />
+      <AnalyticsTable data={data} />
     </>
   );
 }

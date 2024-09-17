@@ -1,4 +1,4 @@
-export function GoogleAnalyticsTable({ data }: any) {
+export function AnalyticsTable({ data }: any) {
   return (
     <>
       <div className="overflow-x-auto">
