@@ -66,8 +66,11 @@ export default function Page({ params }: any) {
                   { id: "operating_system", name: "Operating System" },
                   { id: "city", name: "City" },
                 ]}
+                onChange={(e: any) => {
+                  props.handleChange(e);
+                  props.submitForm();
+                }}
               />
-              <button className={"btn btn-sm btn-accent"}>Show</button>
             </div>
           </Form>
         )}
