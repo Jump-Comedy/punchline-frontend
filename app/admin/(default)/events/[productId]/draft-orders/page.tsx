@@ -31,6 +31,7 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import CopyUrl from "@components/copy-url";
 import { useDocumentTitle } from "usehooks-ts";
+import SubmitCancelActions from "@components/submit-cancel-actions";
 
 export type CreateLinkValues = {
   maxTicketsPerShowPerEmail: number;
@@ -53,6 +54,7 @@ export default function Page({ params }: any) {
   const [showAddEmailInviteModal, setShowAddEmailInviteModal] = useState(false);
   const [showAddToGuestListModal, setShowAddToGuestListModal] = useState(false);
   const [draftOrderInvite, setDraftOrderInvite] = useState<DraftOrderInvite>();
+  const [submitting, setSubmitting] = useState(false);
   const [createDraftOrderInviteWithEmail] =
     useCreateDraftOrderInviteWithEmailMutation();
   const [addToGuestList] = useAddToGuestListMutation();
@@ -86,10 +88,13 @@ export default function Page({ params }: any) {
       variant_id: string;
       number_of_tickets: number;
     }) => {
+      setSubmitting(true);
       await addToGuestList(values).unwrap();
+      setSubmitting(false);
       setShowAddToGuestListModal(false);
     },
     {
+      onErrorHandler: () => setSubmitting(false),
       successMessage: "Added to guest list. No emails were sent.",
       showLoader: true,
     },
@@ -101,11 +106,14 @@ export default function Page({ params }: any) {
       variants: string[];
       numberOfTickets: number;
     }) => {
+      setSubmitting(true);
       await createDraftOrderInviteWithEmail(values).unwrap();
       setShowAddEmailInviteModal(false);
+      setSubmitting(false);
       refetch();
     },
     {
+      onErrorHandler: () => setSubmitting(false),
       successMessage: "Email with comp tickets sent successfully.",
       showLoader: true,
     },
@@ -255,20 +263,11 @@ export default function Page({ params }: any) {
                       name={"number_of_tickets"}
                     />
 
-                    <div className="modal-action">
-                      <button
-                        className={"btn btn-sm btn-ghost"}
-                        onClick={() => setShowAddToGuestListModal(false)}
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        className={"btn btn-primary btn-sm"}
-                        type={"submit"}
-                      >
-                        Add to Guest List
-                      </button>
-                    </div>
+                    <SubmitCancelActions
+                      submitLabel={"Add to Guest List"}
+                      onCancel={() => setShowAddToGuestListModal(false)}
+                      submitting={submitting}
+                    />
                   </div>
                 </Form>
               )}
@@ -321,20 +320,10 @@ export default function Page({ params }: any) {
                     />
                     <TextInput label={"Email"} name={"email"} />
 
-                    <div className="modal-action">
-                      <button
-                        className={"btn btn-sm btn-ghost"}
-                        onClick={() => setShowAddEmailInviteModal(false)}
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        className={"btn btn-primary btn-sm"}
-                        type={"submit"}
-                      >
-                        Send Email
-                      </button>
-                    </div>
+                    <SubmitCancelActions
+                      onCancel={() => setShowAddEmailInviteModal(false)}
+                      submitting={submitting}
+                    />
                   </div>
                 </Form>
               )}
