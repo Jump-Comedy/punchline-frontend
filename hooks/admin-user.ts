@@ -24,6 +24,7 @@ type UseAdminUserProps = {
 export enum Privileges {
   FULL = "full",
   SCANNER = "scanner",
+  MANAGER = "manager",
   COMIC_PROFILE = "comic-profile",
 }
 

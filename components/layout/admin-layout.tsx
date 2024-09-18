@@ -71,7 +71,7 @@ const getNav = (): NavItem[] => [
     icon: CalendarIcon,
     current: false,
     roles: [ROLE_ADMIN],
-    privileges: [],
+    privileges: [Privileges.FULL, Privileges.MANAGER],
   },
   {
     name: "Orders",
@@ -143,7 +143,7 @@ const getNav = (): NavItem[] => [
     icon: FaQrcode,
     current: false,
     roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL, Privileges.SCANNER],
+    privileges: [Privileges.FULL, Privileges.SCANNER, Privileges.MANAGER],
   },
   {
     name: "Categories",
