@@ -8,6 +8,7 @@ import { CreateLinkValues } from "@app/admin/(default)/events/[productId]/draft-
 import { Product } from "@models/models";
 import { useCreateDraftOrderInviteMutation } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import SubmitCancelActions from "@components/submit-cancel-actions";
 
 export default function AddDraftOrderInvite({
   product,
@@ -19,14 +20,19 @@ export default function AddDraftOrderInvite({
   onComplete: () => void;
 }) {
   const [createDraftOrderInvite] = useCreateDraftOrderInviteMutation();
-
+  const [submitting, setSubmitting] = useState(false);
   const createLink = useErrorHandler(
     async (values: CreateLinkValues) => {
+      setSubmitting(true);
       await createDraftOrderInvite(values).unwrap();
+      setSubmitting(false);
       onComplete();
       onClose();
     },
-    { successMessage: "Link created successfully" },
+    {
+      successMessage: "Link created successfully",
+      onErrorHandler: () => setSubmitting(false),
+    },
   );
 
   const [initialValues, setInitialValues] = useState<CreateLinkValues>({
@@ -77,17 +83,11 @@ export default function AddDraftOrderInvite({
                 label={"Maximum Tickets Overall"}
                 name={"maxTickets"}
               />
-              <div className="modal-action">
-                <button
-                  className={"btn btn-sm btn-ghost"}
-                  onClick={() => onClose()}
-                >
-                  Cancel
-                </button>
-                <button className={"btn btn-primary btn-sm"} type={"submit"}>
-                  Create Link
-                </button>
-              </div>
+              <SubmitCancelActions
+                submitLabel={"Create Link"}
+                onCancel={() => onClose()}
+                submitting={submitting}
+              />
             </div>
           </Form>
         )}
