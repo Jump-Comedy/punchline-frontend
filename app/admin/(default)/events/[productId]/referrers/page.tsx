@@ -64,6 +64,7 @@ export default function Page({ params }: any) {
                   { id: "device_type", name: "Device Type" },
                   { id: "web_browser", name: "Web Browser" },
                   { id: "operating_system", name: "Operating System" },
+                  { id: "city", name: "City" },
                 ]}
               />
               <button className={"btn btn-sm btn-accent"}>Show</button>
