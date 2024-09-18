@@ -12,8 +12,10 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { Form, Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import SmallSpinner from "@components/small-spinner";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
+  useDocumentTitle("Web Analytics");
   const [getWebAnalytics] = useLazyGetWebAnalyticsForProductQuery();
   const [data, setData] = useState();
   const { data: product } = useGetProductQuery(params.productId);
