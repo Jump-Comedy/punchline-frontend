@@ -11,7 +11,7 @@ export default function SelectAccountId({
   useEffect(() => {
     if (!account) return;
     onSelectAccount(account.id);
-  }, [account]);
+  });
 
   return <div></div>;
 }
