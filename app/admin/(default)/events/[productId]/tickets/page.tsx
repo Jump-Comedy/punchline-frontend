@@ -7,8 +7,10 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useProduct from "@hooks/product";
 import TicketList from "@components/ticket-list";
+import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
+  useDocumentTitle("Tickets");
   const product = useProduct(params.productId);
 
   if (!product) return <div>Loading...</div>;
