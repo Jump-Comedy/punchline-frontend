@@ -79,6 +79,7 @@ export default function ImageUploader({
           <div className="upload__image-wrapper">
             <div className={"flex gap-x-2"}>
               <button
+                type={"button"}
                 className={"btn btn-accent mb-2"}
                 style={isDragging ? { color: "red" } : undefined}
                 onClick={onImageUpload}
