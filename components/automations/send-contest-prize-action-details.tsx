@@ -13,8 +13,10 @@ import {
   getAutomationPayload,
 } from "./send-promo-code-action-details";
 import HtmlBuilder from "@components/html-builder";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SelectInput } from "@components/forms/select-input";
+import { useLazyGetPrizesQuery } from "@store/adsSlice";
+import { Prize } from "@models/models";
 
 export default function SendContestPrizeActionDetails({
   automationId,
@@ -24,6 +26,8 @@ export default function SendContestPrizeActionDetails({
   const account = useSelector(selectAccount);
   const [addActionToAutomation] = useAddActionToAutomationMutation();
   const { data: automation } = useGetAutomationQuery(automationId);
+  const [getPrizes] = useLazyGetPrizesQuery();
+  const [prizes, setPrizes] = useState<Prize[]>();
   const [editor, setEditor] = useState();
 
   const router = useRouter();
@@ -63,7 +67,15 @@ export default function SendContestPrizeActionDetails({
     [automation],
   );
 
-  if (!automation || !account) return <div>Loading...</div>;
+  useEffect(() => {
+    if (!automation) return;
+    const trigger_values = extractAutomationValues(automation, "trigger");
+    if (trigger_values["contestId"]) {
+      getPrizes(trigger_values["contestId"]).then((r) => setPrizes(r.data));
+    }
+  }, [automation]);
+
+  if (!prizes || !automation || !account) return <div>Loading...</div>;
   return (
     <div>
       <Formik
@@ -78,6 +90,12 @@ export default function SendContestPrizeActionDetails({
               "p-5 rounded-xl bg-gray-100 border-2 flex flex-col gap-y-4"
             }
           >
+            <TextInput
+              name={"max_promo_codes_allowed_per_email"}
+              label={
+                "Maximum number of promo codes allowed per email (leave blank for unlimited)"
+              }
+            />
             <TextInput
               name={"marketing_opt_in_promo_code_value"}
               label={"Marketing Opt In Promo Code Value"}
@@ -95,6 +113,16 @@ export default function SendContestPrizeActionDetails({
             />
           </div>
           <div className={"p-5 rounded-xl bg-gray-100 border-2"}>
+            <SelectInput
+              defaultDisplay={"Select a Prize"}
+              optionValueField={"id"}
+              optionDisplayField={"name"}
+              options={prizes}
+              name={"prize_id"}
+              label={
+                "Apply to a specific prize (leave blank to apply to all prizes)"
+              }
+            />
             <TextInput
               name={"winner_count"}
               label={"Number of Promo Codes to be sent to winner"}
