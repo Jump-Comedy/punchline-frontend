@@ -188,7 +188,7 @@ export const apiSlice = createApi({
         `/admin/analytics/products/sales/summary?accountId=${input.accountId}&limit=${input.limit}&offset=${input.offset}`,
     }),
     getCurrencies: builder.query<Currency[], void>({
-      query: () => "/admin/currencies",
+      query: () => "/admin/currencies?limit=150",
       transformResponse: (response: { currencies: any }) => response.currencies,
     }),
     getTickets: builder.query<
