@@ -35,10 +35,12 @@ import { useDocumentTitle } from "usehooks-ts";
 const currencies = [
   { label: "Canadian Dollars", value: "cad" },
   { label: "US Dollars", value: "usd" },
+  { label: "Great Britain Pounds", value: "gbp" },
 ];
 const countries = [
   { label: "Canada", value: "CA" },
   { label: "USA", value: "US" },
+  { label: "UK", value: "UK" },
 ];
 
 export default function Page() {
