@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLazyGetProductVariantQuery } from "@store/apiSlice";
-import { VariantSeating } from "@utils/seating";
+import { getSeatSelectionsRequired, VariantSeating } from "@utils/seating";
 import { LineItem } from "@medusajs/medusa";
-import { getSeatSelectionsRequired } from "@app/admin/(default)/analytics/orders/[orderId]/swap/page";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import { ReserveSeatValues } from "@components/seat-selector";
 import {

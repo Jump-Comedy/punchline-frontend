@@ -19,7 +19,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { ReserveSeatValues } from "@components/seat-selector";
-import { VariantSeating } from "@utils/seating";
+import { getSeatSelectionsRequired, VariantSeating } from "@utils/seating";
 import { useErrorHandler } from "@hooks/error-handler";
 
 export type SwapValues = {
@@ -28,9 +28,6 @@ export type SwapValues = {
   seatSelections: SeatNumberAndId[];
 };
 
-export function getSeatSelectionsRequired(lineItem: LineItem): number {
-  return lineItem.fulfilled_quantity || 0 - (lineItem.returned_quantity || 0);
-}
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
   const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING, 50);

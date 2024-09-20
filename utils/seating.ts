@@ -1,4 +1,8 @@
-import { Cart } from "@medusajs/medusa";
+import { Cart, LineItem } from "@medusajs/medusa";
+
+export const getSeatSelectionsRequired = (lineItem: LineItem): number => {
+  return lineItem.fulfilled_quantity || 0 - (lineItem.returned_quantity || 0);
+};
 
 export type Seating = {
   variantSeating: VariantSeating[];
