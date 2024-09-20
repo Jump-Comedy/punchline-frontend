@@ -19,7 +19,9 @@ export default function SeatSelectorForCompTickets({
   variantSeating,
   onSeatsSelected,
   onCancel,
+  seatIdentifiersToShowAsAvailable,
 }: {
+  seatIdentifiersToShowAsAvailable?: string[];
   variantSeating: VariantSeating;
   onSeatsSelected: (v: ReserveSeatValues) => void;
   onCancel: () => void;
@@ -40,9 +42,14 @@ export default function SeatSelectorForCompTickets({
     const load = async () => {
       const variant = await getVariant(variantSeating.variantId).unwrap();
       setVariant(variant);
-      const seatAllocations = await getSeatAllocations({
+      let seatAllocations = await getSeatAllocations({
         variantId: variantSeating.variantId,
       }).unwrap();
+      if (seatIdentifiersToShowAsAvailable) {
+        seatAllocations = seatAllocations.filter(
+          (s) => !seatIdentifiersToShowAsAvailable.includes(s.seatId),
+        );
+      }
       const seatingChart = await getSeatingChart(
         variant.seatingChart.id,
       ).unwrap();

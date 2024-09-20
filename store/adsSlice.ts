@@ -33,6 +33,7 @@ import {
   ReferralLink,
   Review,
   ReviewAnalyzerResults,
+  SeatAllocation,
   SeatPrice,
   Subscriber,
   Venue,
@@ -1042,11 +1043,30 @@ export const adsSlice = createApi({
         `/api/web-analytics/products/${payload.product_id}/${payload.type}`,
       transformResponse: (response: { data: any }) => response.data,
     }),
+    getSeatAllocationsByLineItemId: builder.query<SeatAllocation[], string>({
+      query: (line_item_id) =>
+        `/api/seat-allocations/line-items/${line_item_id}`,
+      transformResponse: (response: { data: any }) => response.data,
+    }),
+    updateSeatSelections: builder.mutation<
+      { status: string },
+      UpdateSeatSelectionsRequest
+    >({
+      query: (payload) => ({
+        url: `/api/seat-allocations/line-items/${payload.line_item_id}`,
+        method: "POST",
+        body: { ...payload, line_item_id: undefined },
+      }),
+      transformResponse: (response: { data: { status: string } }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateSeatSelectionsMutation,
+  useGetSeatAllocationsByLineItemIdQuery,
   useLazyGetWebAnalyticsForProductQuery,
   useUpdateVenueSettingMutation,
   useCloneEmailCampaignMutation,
@@ -1258,4 +1278,10 @@ export type UpdateParticipantSocialMediaUrlContentBlockRequest = {
   participant_id: string;
   value: string;
   type: string;
+};
+
+export type UpdateSeatSelectionsRequest = {
+  line_item_id: string;
+  seat_ids: string[];
+  seat_numbers: string[];
 };

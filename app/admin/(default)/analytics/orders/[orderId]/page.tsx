@@ -59,6 +59,12 @@ export default function Page({ params }: any) {
                 </Link>
                 <ReprocessOrderButton id={order.id} classNames={"btn btn-sm"} />
                 <DeleteOrderCache id={order.id} classNames={"btn btn-sm"} />
+                <Link
+                  className={"btn btn-sm"}
+                  href={`/admin/analytics/orders/${order.id}/change-seats`}
+                >
+                  Change Seats
+                </Link>
               </div>
             </div>
           </div>

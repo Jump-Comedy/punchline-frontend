@@ -28,7 +28,7 @@ export type SwapValues = {
   seatSelections: SeatNumberAndId[];
 };
 
-function getSeatSelectionsRequired(lineItem: LineItem): number {
+export function getSeatSelectionsRequired(lineItem: LineItem): number {
   return lineItem.fulfilled_quantity || 0 - (lineItem.returned_quantity || 0);
 }
 export default function Page({ params }: any) {
