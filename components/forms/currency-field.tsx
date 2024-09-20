@@ -16,7 +16,9 @@ export default function CurrencyField({
   useEffect(() => {
     if (!currencies) return;
     setActiveCurrencies(
-      currencies.filter((c) => c.code === "usd" || c.code === "cad"),
+      currencies.filter(
+        (c) => c.code === "usd" || c.code === "gbp" || c.code === "cad",
+      ),
     );
   }, [currencies]);
 
