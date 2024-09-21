@@ -139,7 +139,9 @@ export default function VariantForm({
                         : ""
                     }
                     onSave={handleVariantAttributeSave}
-                    emptyDisplay={"Sale ends right before showtime. "}
+                    emptyDisplay={
+                      "Sale ends a little after showtime. Only specify a date here if you want to end sales before showtime. "
+                    }
                   >
                     {(props: any) => (
                       <ShowtimeSelector
