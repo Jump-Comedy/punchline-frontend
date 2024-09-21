@@ -137,7 +137,7 @@ export function EventFormFields({
   initialValues,
   submitButtonText,
 }: EventFormFieldsProps) {
-  const { account} = useAccount();
+  const { account } = useAccount();
   const adminUser = useAdminUser();
   const { productCategories } = useProductCategories();
   const [getParticipants] = useLazyGetAllParticipantsQuery();
@@ -478,7 +478,7 @@ export function EventFormFields({
                         name="externalOrderUrl"
                       />
                       <TextInput
-                        label="Low Inventory Message (displays in widgets)"
+                        label="Low Stock Message (displays in widgets)"
                         name="lowInventoryMessage"
                       />
                       <CheckboxInput

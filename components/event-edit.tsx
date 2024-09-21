@@ -266,7 +266,7 @@ export default function EventEdit({
               </EditableField>
             </GridItem>
             <GridItem
-              label={"Widget Low Inventory Message"}
+              label={"Widget Low Stock Message"}
               tooltip={
                 "This is shown in some widgets when inventory is low. It not specified, the default message of 'Low Inventory' is shown."
               }
@@ -281,7 +281,7 @@ export default function EventEdit({
                 emptyDisplay={"None"}
               >
                 {(props: any) => (
-                  <TextInput name="value" label={"Low Inventory Message"} />
+                  <TextInput name="value" label={"Low Stock Message"} />
                 )}
               </EditableField>
             </GridItem>

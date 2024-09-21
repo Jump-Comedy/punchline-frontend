@@ -312,7 +312,7 @@ export default function VariantForm({
                   </EditableField>
                 </GridItem>
                 <GridItem
-                  label={"Low Inventory Message"}
+                  label={"Low Stock Message"}
                   tooltip={
                     "Message that is displayed when inventory falls below threshold."
                   }
@@ -334,10 +334,7 @@ export default function VariantForm({
                   >
                     {(props: any) => (
                       <div className={"w-44"}>
-                        <TextInput
-                          name={"value"}
-                          label={"Low Inventory Message"}
-                        />
+                        <TextInput name={"value"} label={"Low Stock Message"} />
                       </div>
                     )}
                   </EditableField>
