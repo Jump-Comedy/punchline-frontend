@@ -58,7 +58,7 @@ export default function CreateEvent({
     <>
       {showCreateEventModal && (
         <dialog className="modal modal-open">
-          <div className="modal-box h-full overflow-visible">
+          <div className="modal-box h-fit max-h-full overflow-visible">
             <Formik
               initialValues={{
                 title: "",
