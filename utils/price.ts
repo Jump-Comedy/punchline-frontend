@@ -30,8 +30,8 @@ const formatCurrencyAndAmount = (
     prefix = "US $";
   } else if (currency_code === "cad") {
     prefix = "CAD $";
-  } else if (currency_code === "eur") {
-    prefix = "€";
+  } else if (currency_code === "gbp") {
+    prefix = "£";
   }
   const moneyInSingleUnitsOfCurrency = amount / 100;
   const rounded =
