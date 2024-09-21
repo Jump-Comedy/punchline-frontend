@@ -42,7 +42,7 @@ export default function Page() {
                     </TableLink>
                   </TableColumn>
                   <TableColumn>
-                    {item.address} {item.city.name} {item.province}
+                    {item.address} {item.city?.name} {item.province}
                   </TableColumn>
                   <TableColumn>{item.slug}</TableColumn>
                 </tr>

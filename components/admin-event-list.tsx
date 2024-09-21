@@ -385,8 +385,18 @@ export default function AdminEventList({
                           p.venueArrangement.venue.description
                         ) : (
                           <>
-                            {p.venueArrangement.venue.city.name},{" "}
-                            {p.venueArrangement.venue.province}
+                            {p.venueArrangement.venue.city && (
+                              <>
+                                {p.venueArrangement.venue.city.name},{" "}
+                                {p.venueArrangement.venue.province}
+                              </>
+                            )}
+                            {!p.venueArrangement.venue.city && (
+                              <>
+                                {p.venueArrangement.venue.province},{" "}
+                                {p.venueArrangement.venue.country}
+                              </>
+                            )}
                           </>
                         )}
                       </span>

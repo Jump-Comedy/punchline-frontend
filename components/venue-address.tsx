@@ -9,7 +9,7 @@ export function VenueAddress({ condensed, venue }: VenueAddressProps) {
     <>
       {condensed ? (
         <p>
-          {venue.address} {venue.city.name} {venue.province} {venue.postalCode}
+          {venue.address} {venue.city?.name} {venue.province} {venue.postalCode}
           <br />
           {venue.phone}
         </p>
@@ -17,7 +17,16 @@ export function VenueAddress({ condensed, venue }: VenueAddressProps) {
         <p className={"whitespace-pre-line"}>
           {venue.address}
           <br />
-          {venue.city.name} {venue.province}
+          {venue.city && (
+            <>
+              {venue.city.name} {venue.province}
+            </>
+          )}
+          {!venue.city && (
+            <>
+              {venue.province} {venue.country}
+            </>
+          )}
           <br />
           {venue.postalCode}
           <br />

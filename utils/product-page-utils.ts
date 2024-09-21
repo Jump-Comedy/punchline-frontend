@@ -42,7 +42,7 @@ export function getJsonLd(product: Product) {
           address: {
             "@type": "PostalAddress",
             streetAddress: product.venueArrangement.venue.address,
-            addressLocality: product.venueArrangement.venue.city.name,
+            addressLocality: product.venueArrangement.venue.city?.name,
             postalCode: product.venueArrangement.venue.postalCode,
             addressRegion: product.venueArrangement.venue.province,
             addressCountry: product.venueArrangement.venue.country,

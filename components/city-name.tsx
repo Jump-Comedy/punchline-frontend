@@ -8,7 +8,16 @@ export function CityName({ venue }: { venue: Venue }) {
         <span>Virtual Event</span>
       ) : (
         <span>
-          {venue.city.name}, {venue.province}
+          {venue.city && (
+            <>
+              {venue.city.name}, {venue.province}
+            </>
+          )}
+          {!venue.city && (
+            <>
+              {venue.province}, {venue.country}
+            </>
+          )}
         </span>
       )}
     </div>

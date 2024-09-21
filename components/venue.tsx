@@ -37,7 +37,7 @@ export function Venue({ venue }: VenueProps) {
             {!venue.is_virtual && (
               <Link
                 target={"_blank"}
-                href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city.name} ${venue.province} ${venue.postalCode}`}
+                href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`}
                 className="btn btn-outline btn-xs"
               >
                 Google Maps
