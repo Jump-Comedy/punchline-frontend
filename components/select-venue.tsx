@@ -23,7 +23,7 @@ export default function SelectVenue({
     onVirtualChange(virtual ? virtual : false);
   }, [virtual]);
   return (
-    <>
+    <div>
       {!virtual && (
         <div className={"form-control"}>
           <div className={"label"}>
@@ -82,6 +82,6 @@ export default function SelectVenue({
           </span>
         </div>
       )}
-    </>
+    </div>
   );
 }
