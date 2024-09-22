@@ -42,10 +42,16 @@ function getSummaryInfo(obj: any) {
 }
 
 function sortByTicketCustomer(a: Ticket, b: Ticket) {
-  if (a.order.customer.last_name && b.order.customer.last_name) {
-    return a.order.customer.last_name.localeCompare(b.order.customer.last_name);
+  const customer_a = a.order.customer;
+  const customer_b = b.order.customer;
+  if (customer_a.last_name && customer_b.last_name) {
+    return customer_a.last_name.localeCompare(customer_b.last_name);
+  } else if (customer_a.last_name && !customer_b.last_name) {
+    return customer_a.last_name.localeCompare(customer_b.email);
+  } else if (!customer_a.last_name && customer_b.last_name) {
+    return customer_a.email.localeCompare(customer_b.last_name);
   } else {
-    return a.order.customer.email.localeCompare(b.order.customer.email);
+    return customer_a.email.localeCompare(customer_b.email);
   }
 }
 export default function TicketList({
