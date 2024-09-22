@@ -87,16 +87,27 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                   <div>
                     <div className={"flex gap-x-2"}>
                       <div className="avatar indicator">
-                        <div className="w-16 rounded">
-                          {order.items[0].variant.product.thumbnail && (
+                        {order.items?.length ? (
+                          <div className="w-16 rounded">
+                            {order.items[0].variant.product.thumbnail && (
+                              <Image
+                                src={order.items[0].variant.product.thumbnail}
+                                alt={"Image"}
+                                width={100}
+                                height={100}
+                              />
+                            )}
+                          </div>
+                        ) : (
+                          <div className="w-16 rounded">
                             <Image
-                              src={order.items[0].variant.product.thumbnail}
+                              src={"https://i.imgur.com/zK7SrtC.jpeg"}
                               alt={"Image"}
                               width={100}
                               height={100}
                             />
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </div>
                       <div className={"flex flex-col w-full gap-1"}>
                         <div
