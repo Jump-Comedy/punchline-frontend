@@ -31,10 +31,13 @@ import ShowMoreLess from "@components/show-more-less";
 import useUpdateVariantAttribute from "@hooks/update-variant-attribute";
 import VariantPrice from "@components/fields/variant-prices";
 import VariantInventory from "@components/fields/variant-inventory";
-import _ from "lodash";
+import { formatAmount } from "@utils/price";
 
-function roundCurrency(value: number) {
-  return _.round(value / 100, 2).toFixed(2); // Ensure two decimal places
+function getCustomerPaysPrice(variant: ProductVariant) {
+  return formatAmount(
+    variant.prices[0].currency_code,
+    variant.customerPaysPrice,
+  );
 }
 
 export default function VariantForm({
@@ -244,8 +247,8 @@ export default function VariantForm({
                     }
                     offValue={ServiceFeeStrategy.PASS_TO_CUSTOMER}
                     onValue={ServiceFeeStrategy.ABSORB}
-                    onText={`You absorb service fees and make less money. Customer pays ${roundCurrency(variant.customerPaysPrice)}`}
-                    offText={`Service fees are passed to customer who pays ${roundCurrency(variant.customerPaysPrice)}`}
+                    onText={`You absorb service fees and make less money. Customer pays ${getCustomerPaysPrice(variant)}`}
+                    offText={`Service fees are passed to customer who pays ${getCustomerPaysPrice(variant)}`}
                     onSave={async (value: string) => {
                       await handleVariantAttributeSave({
                         name: "service_fee_strategy",
@@ -268,8 +271,8 @@ export default function VariantForm({
                         }
                         offValue={TaxStrategy.PASS_TO_CUSTOMER}
                         onValue={TaxStrategy.ABSORB}
-                        onText={`You absorb taxes and make less money. Customer pays ${roundCurrency(variant.customerPaysPrice)}`}
-                        offText={`You pass taxes to customer who pays ${roundCurrency(variant.customerPaysPrice)}`}
+                        onText={`You absorb taxes and make less money. Customer pays ${getCustomerPaysPrice(variant)}`}
+                        offText={`You pass taxes to customer who pays ${getCustomerPaysPrice(variant)}`}
                         onSave={async (value: string) => {
                           await handleVariantAttributeSave({
                             name: "tax_strategy",
