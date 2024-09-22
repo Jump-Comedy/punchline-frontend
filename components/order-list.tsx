@@ -20,6 +20,15 @@ type OrderListProps = {
   hideTotals?: boolean;
 };
 
+const getTotal = (order: Order) => {
+  if (order.total !== undefined) {
+    return order.total;
+  } else if ((order.metadata as any).cache?.total) {
+    return (order.metadata as any).cache?.total;
+  } else {
+    return 0;
+  }
+};
 const paymentLogo = (order: Order) => {
   const is_paypal = order.payments.find((p) => p.provider_id === "paypal");
   const is_stripe = order.payments.find((p) =>
@@ -114,7 +123,7 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                               <div>
                                 {formatAmount(
                                   order.currency_code,
-                                  (order.metadata as any).cache?.total,
+                                  getTotal(order),
                                 )}
                               </div>
                               <div>{paymentLogo(order)}</div>
@@ -186,10 +195,7 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                       <TableColumn>
                         <div className={"flex gap-x-1 items-center"}>
                           <div>
-                            {formatAmount(
-                              item.currency_code,
-                              (item.metadata as any).cache?.total,
-                            )}
+                            {formatAmount(item.currency_code, getTotal(item))}
                           </div>
                           <div>{paymentLogo(item)}</div>
                         </div>
