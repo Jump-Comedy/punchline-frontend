@@ -38,8 +38,8 @@ export default function PriceFields({
           </div>
           <div className={"flex flex-col"}>
             <p className={"text-xs gap-y-2"}>
-              Specify the cart quantity for the price to apply: leave blank, set
-              a minimum, maximum, or range.
+              Specify how many items the customer has to buy for the price to
+              apply: leave blank for any or set a minimum, maximum, or range.
             </p>
             <div className={"flex gap-x-2"}>
               <TextInput name={"min_quantity"} label={"Min Qty"} />
