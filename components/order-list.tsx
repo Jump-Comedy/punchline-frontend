@@ -17,7 +17,6 @@ import Image from "next/image";
 
 type OrderListProps = {
   orders: Order[] | undefined;
-  hideTotals?: boolean;
 };
 
 const getTotal = (order: Order) => {
@@ -79,7 +78,7 @@ const itemsInfo = (order: Order) => {
   );
 };
 
-export default function OrderList({ orders, hideTotals }: OrderListProps) {
+export default function OrderList({ orders }: OrderListProps) {
   if (!orders) return <div></div>;
   if (orders.length === 0) {
     return <p>No orders found.</p>;
