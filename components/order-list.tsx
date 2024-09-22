@@ -11,10 +11,32 @@ import ResendTickets from "./resend-tickets";
 import DownloadTickets from "./download-tickets";
 import Link from "next/link";
 import { PRODUCT_TYPE_DIGITAL, PRODUCT_TYPE_EVENT } from "@models/models";
+import { FaCreditCard, FaPaypal } from "react-icons/fa6";
 
 type OrderListProps = {
   orders: Partial<Order>[] | undefined;
   hideTotals?: boolean;
+};
+
+const paymentLogo = (order: Order) => {
+  const is_paypal = order.payments.find((p) => p.provider_id === "paypal");
+  const is_stripe = order.payments.find((p) =>
+    p.provider_id.includes("stripe"),
+  );
+  if (is_paypal) {
+    return (
+      <div className={"tooltip"} data-tip={"PayPal Payment"}>
+        <FaPaypal className={"text-gray-500"} />
+      </div>
+    );
+  } else if (is_stripe) {
+    return (
+      <span className={"tooltip"} data-tip={"Credit Card Payment"}>
+        <FaCreditCard className={"mt-1 text-gray-500"} />
+      </span>
+    );
+  }
+  return <></>;
 };
 
 const itemsInfo = (order: Order) => {
@@ -90,7 +112,10 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                 </TableColumn>
                 {!hideTotals && (
                   <TableColumn>
-                    {formatAmount(item.currency_code, item.total)}
+                    <div className={"flex gap-x-1 items-center"}>
+                      <div>{formatAmount(item.currency_code, item.total)}</div>
+                      <div>{paymentLogo(item)}</div>
+                    </div>
                     <div className={"text-gray-500 text-xs"}>
                       {itemsInfo(item)}
                     </div>
