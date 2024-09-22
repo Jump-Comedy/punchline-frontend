@@ -65,7 +65,7 @@ export default function Page() {
               </div>
             </div>
             <div className={"mt-4"}>
-              <OrderList orders={orders} hideTotals={true} />
+              <OrderList orders={orders} />
             </div>
           </Form>
         )}
