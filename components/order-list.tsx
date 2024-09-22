@@ -87,30 +87,34 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
 
   return (
     <>
-      {isMobile ? (
-        <>
-          {orders && orders?.length !== 0 && (
-            <div className={"flex flex-col gap-y-4"}>
-              {orders.map((order: Order) => (
-                <React.Fragment key={`${order.id}-xs`}>
-                  <div>
-                    <div className={"flex gap-x-2"}>
-                      <div className="avatar indicator">
-                        <div className="w-16 rounded">
-                          {order.items[0].variant.product.thumbnail && (
-                            <Image
-                              src={order.items[0].variant.product.thumbnail}
-                              alt={"Image"}
-                              width={100}
-                              height={100}
-                            />
-                          )}
-                        </div>
+      <>
+        {orders && orders?.length !== 0 && (
+          <div className={"flex flex-col gap-y-4"}>
+            {orders.map((order: Order) => (
+              <React.Fragment key={`${order.id}-xs`}>
+                <div>
+                  <div className={"flex gap-x-2"}>
+                    <div className="avatar indicator">
+                      <div className={`${isMobile ? "w-16" : "w-24"} rounded`}>
+                        {order.items[0].variant.product.thumbnail && (
+                          <Image
+                            src={order.items[0].variant.product.thumbnail}
+                            alt={"Image"}
+                            width={100}
+                            height={100}
+                          />
+                        )}
                       </div>
-                      <div className={"flex flex-col w-full gap-1"}>
+                    </div>
+                    <div className={"flex flex-col w-full gap-1"}>
+                      <div
+                        className={
+                          "text-sm flex w-full justify-between items-center bg-gray-200 rounded p-0.5"
+                        }
+                      >
                         <div
                           className={
-                            "text-sm flex w-full justify-between items-center bg-gray-200 rounded p-0.5"
+                            "flex justify-between sm:justify-start w-full text-sm items-center sm:gap-x-4"
                           }
                         >
                           <div className={"font-bold link rounded p-1"}>
@@ -118,17 +122,15 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                               {order.display_id}
                             </Link>
                           </div>
-                          {!hideTotals && (
-                            <div className={"flex gap-x-1 items-center"}>
-                              <div>
-                                {formatAmount(
-                                  order.currency_code,
-                                  getTotal(order),
-                                )}
-                              </div>
-                              <div>{paymentLogo(order)}</div>
+                          <div className={"flex gap-x-1 items-center"}>
+                            <div>
+                              {formatAmount(
+                                order.currency_code,
+                                getTotal(order),
+                              )}
                             </div>
-                          )}
+                            <div>{paymentLogo(order)}</div>
+                          </div>
                           <div>
                             {formatDate2(order.created_at, {
                               format: "MMM D, 'YY h:mm A",
@@ -136,122 +138,63 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                             })}
                           </div>
                         </div>
-                        <div className={"text-sm"}>
-                          <CustomerBasicInfo
-                            modernDisplay={true}
-                            customer={order.customer}
-                          />
+                        <div className={"hidden sm:block"}>
+                          <div className={`dropdown dropdown-end`}>
+                            <label
+                              tabIndex={0}
+                              className={"btn btn-ghost btn-sm m-1"}
+                            >
+                              Options
+                            </label>
+                            <ul
+                              tabIndex={0}
+                              className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64"
+                            >
+                              <li>
+                                <Link
+                                  href={`/admin/analytics/orders/${order.id}/refund`}
+                                >
+                                  Start Refund
+                                </Link>
+                              </li>
+                              <li>
+                                <DownloadTickets
+                                  orderId={order.id}
+                                  className={"none"}
+                                />
+                              </li>
+                              <li>
+                                <ResendTickets
+                                  orderId={order.id}
+                                  className={"none"}
+                                />
+                              </li>
+                              <li>
+                                <Link
+                                  href={`/admin/analytics/orders/${order.id}/swap`}
+                                >
+                                  Swap Tickets
+                                </Link>
+                              </li>
+                            </ul>
+                          </div>
                         </div>
-                        <div className={"text-xs"}>{itemsInfo(order)}</div>
                       </div>
-                    </div>
-                  </div>
-                </React.Fragment>
-              ))}
-            </div>
-          )}
-        </>
-      ) : (
-        <>
-          {orders && orders?.length !== 0 && (
-            <TableWrapper>
-              <thead className="bg-gray-50">
-                <tr>
-                  <TableColumn heading={true}>Order</TableColumn>
-                  <TableColumn heading={true}>Customer</TableColumn>
-                  {!hideTotals && (
-                    <TableColumn heading={true}>Total</TableColumn>
-                  )}
-                  <TableColumn heading={true}>Options</TableColumn>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
-                {orders.map((item: any) => (
-                  <tr key={item.id}>
-                    <TableColumn>
-                      <TableLink href={`/admin/analytics/orders/${item.id}`}>
-                        {item.display_id}
-                        <div
-                          className={"text-xs text-gray-500 whitespace-nowrap"}
-                        >
-                          {formatDate2(item.created_at, {
-                            format: "MMM D, 'YY h:mm A",
-                            hide_year_if_current: true,
-                          })}
-                        </div>
-                      </TableLink>
-                    </TableColumn>
-                    <TableColumn>
-                      <Link
-                        href={`/admin/analytics/customers/orders/${item.customer?.id}`}
-                      >
+                      <div className={"text-sm"}>
                         <CustomerBasicInfo
                           modernDisplay={true}
-                          customer={item.customer}
+                          customer={order.customer}
                         />
-                      </Link>
-                    </TableColumn>
-                    {!hideTotals && (
-                      <TableColumn>
-                        <div className={"flex gap-x-1 items-center"}>
-                          <div>
-                            {formatAmount(item.currency_code, getTotal(item))}
-                          </div>
-                          <div>{paymentLogo(item)}</div>
-                        </div>
-                        <div className={"text-gray-500 text-xs"}>
-                          {itemsInfo(item)}
-                        </div>
-                      </TableColumn>
-                    )}
-                    <TableColumn>
-                      <div className={`dropdown dropdown-end`}>
-                        <label
-                          tabIndex={0}
-                          className={"btn btn-ghost btn-sm m-1"}
-                        >
-                          Options
-                        </label>
-                        <ul
-                          tabIndex={0}
-                          className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64"
-                        >
-                          <li>
-                            <Link
-                              href={`/admin/analytics/orders/${item.id}/refund`}
-                            >
-                              Start Refund
-                            </Link>
-                          </li>
-                          <li>
-                            <DownloadTickets
-                              orderId={item.id}
-                              className={"none"}
-                            />
-                          </li>
-                          <li>
-                            <ResendTickets
-                              orderId={item.id}
-                              className={"none"}
-                            />
-                          </li>
-                          <li>
-                            <Link
-                              href={`/admin/analytics/orders/${item.id}/swap`}
-                            >
-                              Swap Tickets
-                            </Link>
-                          </li>
-                        </ul>
                       </div>
-                    </TableColumn>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-          )}
-        </>
-      )}
+                      <div className={"text-xs"}>{itemsInfo(order)}</div>
+                    </div>
+                  </div>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+      </>
     </>
   );
 }
