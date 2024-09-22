@@ -1,9 +1,9 @@
 import { Product } from "@models/models";
 import Image from "next/image";
 import * as React from "react";
-import { consolidatedShowtimes } from "@utils/event-display-helpers";
 import { amplifyGet } from "@utils/fetch";
 import Link from "next/link";
+import { conslidatedShowtimesDisplay } from "@components/variant-info";
 
 type MiniEventListProps = {
   slug: string;
@@ -34,7 +34,9 @@ export default async function MiniEventList({ slug }: MiniEventListProps) {
                 {p.title}
               </Link>
             </div>
-            <div className={"text-white"}>{consolidatedShowtimes(p)}</div>
+            <div className={"text-white"}>
+              {conslidatedShowtimesDisplay(p, { hidePast: true })}
+            </div>
           </div>
         </div>
       ))}
