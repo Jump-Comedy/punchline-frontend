@@ -123,7 +123,10 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                           {!hideTotals && (
                             <div className={"flex gap-x-1 items-center"}>
                               <div>
-                                {formatAmount(order.currency_code, order.total)}
+                                {formatAmount(
+                                  order.currency_code,
+                                  (order.metadata.cache as any).total,
+                                )}
                               </div>
                               <div>{paymentLogo(order)}</div>
                             </div>
@@ -194,7 +197,10 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                       <TableColumn>
                         <div className={"flex gap-x-1 items-center"}>
                           <div>
-                            {formatAmount(item.currency_code, item.total)}
+                            {formatAmount(
+                              item.currency_code,
+                              item.metadata.cache?.total,
+                            )}
                           </div>
                           <div>{paymentLogo(item)}</div>
                         </div>
