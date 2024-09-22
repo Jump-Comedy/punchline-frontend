@@ -81,7 +81,7 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
       {isMobile ? (
         <>
           {orders && orders?.length !== 0 && (
-            <div>
+            <div className={"flex flex-col gap-y-4"}>
               {orders.map((order: Order) => (
                 <React.Fragment key={`${order.id}-xs`}>
                   <div>
@@ -134,7 +134,6 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                       </div>
                     </div>
                   </div>
-                  <div className={"divider my-0.5"} />
                 </React.Fragment>
               ))}
             </div>
