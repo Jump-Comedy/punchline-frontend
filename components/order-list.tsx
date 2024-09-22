@@ -114,7 +114,7 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                               <div>
                                 {formatAmount(
                                   order.currency_code,
-                                  (order.metadata?.cache as any).total,
+                                  (order.metadata as any).cache?.total,
                                 )}
                               </div>
                               <div>{paymentLogo(order)}</div>
@@ -188,7 +188,7 @@ export default function OrderList({ orders, hideTotals }: OrderListProps) {
                           <div>
                             {formatAmount(
                               item.currency_code,
-                              item.metadata.cache?.total,
+                              (item.metadata as any).cache?.total,
                             )}
                           </div>
                           <div>{paymentLogo(item)}</div>
