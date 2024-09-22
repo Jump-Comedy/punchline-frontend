@@ -27,7 +27,7 @@ const itemsInfo = (order: Order) => {
           {formatDate2(i.variant.startsAt, {
             hide_year_if_current: true,
           })}{" "}
-          - {i.quantity}
+          ({i.quantity})
         </div>
       </div>
     ));
