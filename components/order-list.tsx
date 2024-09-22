@@ -43,7 +43,7 @@ const paymentLogo = (order: Order) => {
 
 const itemsInfo = (order: Order) => {
   const result = order.items
-    ?.filter((i) => i.variant.product.type_id === PRODUCT_TYPE_EVENT)
+    .filter((i) => i.variant.product.type_id === PRODUCT_TYPE_EVENT)
     .map((i) => (
       <div key={i.id} className={"flex flex-col"}>
         <div>{i.variant.product?.title}</div>
@@ -56,7 +56,7 @@ const itemsInfo = (order: Order) => {
       </div>
     ));
   const digital_result = order.items
-    ?.filter((i) => i.variant.product.type_id === PRODUCT_TYPE_DIGITAL)
+    .filter((i) => i.variant.product.type_id === PRODUCT_TYPE_DIGITAL)
     .map((i) => (
       <div key={i.id} className={"flex flex-col"}>
         <div>{i.variant.product.title}</div>
