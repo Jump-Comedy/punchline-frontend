@@ -64,7 +64,9 @@ export default function Page() {
                 </button>
               </div>
             </div>
-            <OrderList orders={orders} hideTotals={true} />
+            <div className={"mt-4"}>
+              <OrderList orders={orders} hideTotals={true} />
+            </div>
           </Form>
         )}
       </Formik>
