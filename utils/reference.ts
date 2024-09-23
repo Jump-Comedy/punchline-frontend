@@ -16,7 +16,7 @@ export const PAYMENT_STRATEGIES = [
   },
   {
     id: "interac-email-money-transfer",
-    name: "One-time payment at the end using Interac Email Money Transfer",
+    name: "One-time payment at the end using Interac Email Money Transfer (Canada only)",
   },
   {
     id: "hold",
