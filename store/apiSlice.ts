@@ -1811,7 +1811,7 @@ export const apiSlice = createApi({
     }),
     updateVariantAttribute: builder.mutation<
       { data: string },
-      { variant_id: string; name: string; value: string }
+      { variant_id: string; name: string; value: string | null }
     >({
       query: (payload) => ({
         url: `/admin/variants/${payload.variant_id}/attributes`,

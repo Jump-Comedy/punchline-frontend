@@ -13,7 +13,7 @@ export default function useUpdateVariantAttribute({
   const [updateVariantAttribute] = useUpdateVariantAttributeMutation();
 
   const saveVariantAttribute = useErrorHandler(
-    async (values: { name: string; value: string }) => {
+    async (values: { name: string; value: string | null }) => {
       await updateVariantAttribute({
         variant_id,
         ...values,

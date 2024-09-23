@@ -6,6 +6,7 @@ import GridItem from "@components/grid-item";
 import * as React from "react";
 import { ProductVariant } from "@models/models";
 import useUpdateVariantAttribute from "@hooks/update-variant-attribute";
+import { FaXmark } from "react-icons/fa6";
 
 export default function VariantThumbnail({
   variant,
@@ -29,14 +30,29 @@ export default function VariantThumbnail({
         onSave={saveVariantAttribute}
         display={
           variant.thumbnail ? (
-            <div className="avatar">
-              <div className="w-16 rounded">
-                <Image
-                  height={200}
-                  width={200}
-                  src={variant.thumbnail as string}
-                  alt={"Thumbnail"}
-                />
+            <div className={"flex gap-x-2 items-center"}>
+              <div className="avatar">
+                <div className="w-16 rounded">
+                  <Image
+                    height={200}
+                    width={200}
+                    src={variant.thumbnail as string}
+                    alt={"Thumbnail"}
+                  />
+                </div>
+              </div>
+              <div>
+                <button
+                  type={"button"}
+                  onClick={async () =>
+                    await saveVariantAttribute({
+                      value: null,
+                      name: "thumbnail",
+                    })
+                  }
+                >
+                  <FaXmark className={"text-lg text-red-600"} />
+                </button>
               </div>
             </div>
           ) : (
