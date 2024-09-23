@@ -409,6 +409,9 @@ export default function AdminEventList({
           <div className={"md:hidden flex flex-col"}>
             {products.map((p) => (
               <MiniAdminProductView
+                hidePastShowtimes={
+                  filterType === EventListFilterTypes.SHOW_UPCOMING
+                }
                 key={`mapv-${p.id}`}
                 product={p}
                 showCounts={true}

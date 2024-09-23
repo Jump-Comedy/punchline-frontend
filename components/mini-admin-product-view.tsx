@@ -12,8 +12,10 @@ type MiniAdminProductViewProps = {
   children?: React.ReactNode;
   onFavoriteChange?: () => void;
   showScanOptionOnly?: boolean;
+  hidePastShowtimes: boolean;
 };
 export default function MiniAdminProductView({
+  hidePastShowtimes,
   showScanOptionOnly,
   product,
   children,
@@ -58,7 +60,9 @@ export default function MiniAdminProductView({
                 </Link>
               </div>
               <div className={"text-xs text-gray-500"}>
-                {conslidatedShowtimesDisplay(product, { hidePast: true })}
+                {conslidatedShowtimesDisplay(product, {
+                  hidePast: hidePastShowtimes,
+                })}
               </div>
             </div>
           )}
@@ -74,7 +78,9 @@ export default function MiniAdminProductView({
                 </Link>
               </div>
               <div className={"text-xs text-gray-500"}>
-                {conslidatedShowtimesDisplay(product, { hidePast: true })}
+                {conslidatedShowtimesDisplay(product, {
+                  hidePast: hidePastShowtimes,
+                })}
               </div>
               <div className={"flex gap-x-1"}>
                 <div className={"btn btn-xs"}>

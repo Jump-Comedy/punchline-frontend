@@ -14,6 +14,7 @@ export default function Page() {
       <PageNameNew title={"Scan Tickets"} />
       {products.map((p) => (
         <MiniAdminProductView
+          hidePastShowtimes={true}
           key={p.id}
           product={p}
           showScanOptionOnly={true}

@@ -93,6 +93,7 @@ export default function Page() {
             <CardText title={"Starred Events"}>
               {favorites.products.map((p) => (
                 <MiniAdminProductView
+                  hidePastShowtimes={true}
                   key={p.id}
                   onFavoriteChange={() => refetchFavorites()}
                   product={p}
