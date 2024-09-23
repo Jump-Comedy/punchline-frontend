@@ -17,7 +17,7 @@ export default async function Page({ params }: any) {
       <Head>
         <title>{participantUser.name}&#39;s Supporters</title>
       </Head>
-      <div className={"flex flex-col"}>
+      <div className={"flex flex-col gap-1"}>
         <div className={"grow"}>
           <h1 className="text-5xl font-bold">{participantUser.name}</h1>
           <ParticipantSocial participant={participantUser} />

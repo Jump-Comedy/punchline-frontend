@@ -29,7 +29,7 @@ export function ParticipantSocial({
           )}
 
           <div
-            className={`flex flex-row ${largeIcons ? "gap-x-4" : "gap-x-2"}`}
+            className={`flex items-center ${largeIcons ? "gap-x-4" : "gap-x-2"}`}
           >
             {!participant.contentBlocks.length && (
               <>
