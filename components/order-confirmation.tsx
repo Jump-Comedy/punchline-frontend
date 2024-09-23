@@ -95,7 +95,10 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
             Thank you!
           </h1>
           <p className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            It&apos;s on the way!
+            It&apos;s on the way!{" "}
+            {order.email.toLowerCase().includes("hotmail")
+              ? "Be sure to check your Junk Mail!"
+              : ""}
           </p>
           <p className="mt-2 text-base text-gray-500">
             Your tickets will be emailed to you in the next few minutes. You can
