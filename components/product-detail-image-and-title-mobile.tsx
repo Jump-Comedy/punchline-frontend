@@ -4,8 +4,10 @@ import { Product } from "@models/models";
 
 export default function ProductDetailImageAndTitleMobile({
   product,
+  thumbnail,
 }: {
   product: Product;
+  thumbnail?: string | null;
 }) {
   return (
     <div
@@ -20,7 +22,7 @@ export default function ProductDetailImageAndTitleMobile({
         {product.thumbnail && (
           <Image
             alt={product.title}
-            src={product.thumbnail as string}
+            src={thumbnail ? thumbnail : (product.thumbnail as string)}
             priority={true}
             width={50}
             height={50}

@@ -32,6 +32,7 @@ import useUpdateVariantAttribute from "@hooks/update-variant-attribute";
 import VariantPrice from "@components/fields/variant-prices";
 import VariantInventory from "@components/fields/variant-inventory";
 import { formatAmount } from "@utils/price";
+import VariantThumbnail from "@components/fields/variant-thumbnail";
 
 function getCustomerPaysPrice(variant: ProductVariant) {
   return formatAmount(
@@ -533,6 +534,7 @@ export default function VariantForm({
                     </div>
                   </div>
                 </GridItem>
+                <VariantThumbnail variant={variant} onSave={onSave} />
               </div>
             )}
           </div>

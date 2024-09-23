@@ -40,6 +40,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
+  const [thumbnail, setThumbnail] = useState(product.thumbnail);
   const {
     addToCart,
     loadingAddToCart,
@@ -56,9 +57,13 @@ export default function EventProductDetail({ product }: { product: Product }) {
 
   const setVariantId = useCallback(
     (variantId: string) => {
-      setSelectedVariant(
-        product.activeVariants.find((v) => v.id === variantId),
-      );
+      const variant = product.activeVariants.find((v) => v.id === variantId);
+      setSelectedVariant(variant);
+      if (!variant) return;
+      const thumbnail = variant.thumbnail
+        ? variant.thumbnail
+        : product.thumbnail;
+      setThumbnail(thumbnail);
       const hasInventory = product.activeVariants.find(
         (v) =>
           v.id === variantId &&
@@ -82,7 +87,10 @@ export default function EventProductDetail({ product }: { product: Product }) {
   return (
     <ProductDetailContainer product={product}>
       <div className="lg:self-auto w-full lg:w-2/3">
-        <ProductDetailImageAndTitleMobile product={product} />
+        <ProductDetailImageAndTitleMobile
+          product={product}
+          thumbnail={thumbnail}
+        />
         <ProductDetailTitleDesktop product={product} />
         {!product.is_giftcard && !availableForSale && (
           <div className={"mt-4 flex flex-col gap-y-4"}>
@@ -231,7 +239,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
           {!product.is_giftcard && (
             <CityName venue={product.venueArrangement.venue} />
           )}
-          <ProductThumbnail product={product} />
+          <ProductThumbnail thumbnail={thumbnail} product={product} />
           {!product.is_giftcard && (
             <div>
               <MoreFromCreatorLink product={product} />
