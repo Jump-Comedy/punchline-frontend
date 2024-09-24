@@ -1,5 +1,5 @@
 "use client";
-import { useUnsubscribeMutation } from "@store/apiSlice";
+import { useUnsubscribeMutation } from "@store/adsSlice";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
@@ -13,11 +13,15 @@ export default function Page() {
   const [problem, setProblem] = useState("");
   useEffect(() => {
     const load = async () => {
-      const subscriberId = searchParams.get("subscriberId") as string;
-      const mailingListId = searchParams.get("mailingListId") as string;
-      const campaignId = searchParams.get("campaignId") as string;
+      const subscriber_id = searchParams.get("subscriberId") as string;
+      const mailing_list_id = searchParams.get("mailingListId") as string;
+      const campaign_id = searchParams.get("campaignId") as string;
       try {
-        await unsubscribe({ subscriberId, mailingListId, campaignId }).unwrap();
+        await unsubscribe({
+          subscriber_id,
+          mailing_list_id,
+          campaign_id,
+        }).unwrap();
         setUnsubscribed(true);
       } catch (e: any) {
         setProblem("Problem unsubscribing.");

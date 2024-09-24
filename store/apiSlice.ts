@@ -1072,19 +1072,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Account }) => response.data,
     }),
-    unsubscribe: builder.mutation<
-      any,
-      { mailingListId: string; subscriberId: string; campaignId: string }
-    >({
-      query: (payload) => ({
-        url: `/store/mailing-lists/${payload.mailingListId}/unsubscribe`,
-        method: "POST",
-        body: {
-          subscriberId: payload.subscriberId,
-          campaignId: payload.campaignId,
-        },
-      }),
-    }),
     sendTestEmail: builder.mutation({
       query: (payload) => ({
         url: `/admin/campaigns/${payload.campaignId}/send-test-email`,
@@ -1962,7 +1949,6 @@ export const {
   useCreateSeatingChartMutation,
   useLazyGetSeatingChartsQuery,
   useSendTestEmailMutation,
-  useUnsubscribeMutation,
   useUpdateAccountSettingsMutation,
   useGetMailingListQuery,
   useLazyGetImagesQuery,
