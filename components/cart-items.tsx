@@ -72,7 +72,11 @@ export default function CartItems({
             {item.variant.product.thumbnail && (
               <Image
                 alt="Product Image"
-                src={item.variant.product.thumbnail as string}
+                src={
+                  item.variant.thumbnail
+                    ? item.variant.thumbnail
+                    : (item.variant.product.thumbnail as string)
+                }
                 priority={true}
                 width={300}
                 height={300}
