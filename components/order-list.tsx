@@ -97,7 +97,11 @@ export default function OrderList({ orders }: OrderListProps) {
                       <div className={`${isMobile ? "w-16" : "w-24"} rounded`}>
                         {order.items[0].variant.product.thumbnail && (
                           <Image
-                            src={order.items[0].variant.product.thumbnail}
+                            src={
+                              order.items[0].variant.thumbnail
+                                ? order.items[0].variant.thumbnail
+                                : order.items[0].variant.product.thumbnail
+                            }
                             alt={"Image"}
                             width={100}
                             height={100}

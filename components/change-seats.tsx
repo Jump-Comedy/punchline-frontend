@@ -68,7 +68,11 @@ export default function ChangeSeats({
         image={
           <Image
             alt={"Logo"}
-            src={line_item.variant.product.thumbnail as string}
+            src={
+              line_item.variant.thumbnail
+                ? line_item.variant.thumbnail
+                : (line_item.variant.product.thumbnail as string)
+            }
             width={0}
             height={0}
             sizes={`100vw`}
