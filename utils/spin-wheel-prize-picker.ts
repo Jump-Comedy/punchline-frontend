@@ -1,7 +1,7 @@
 import { Prize } from "@models/models";
 
 export function getSpinResultIndex(
-  options: { option?: string; style?: any }[],
+  options: { segmentText: string }[],
   winning_prize_id: number | undefined,
   prizes: Prize[],
 ) {
@@ -9,7 +9,7 @@ export function getSpinResultIndex(
     const winning_prize = prizes.find((p) => p.id === winning_prize_id);
     if (winning_prize) {
       const winning_option = options.reduce((acc, item, idx) => {
-        if (item.option === winning_prize.name) {
+        if (item.segmentText === winning_prize.name) {
           acc.push(idx);
         }
         return acc;
@@ -20,7 +20,7 @@ export function getSpinResultIndex(
     }
   } else {
     const losing_options = options.reduce((acc, item, idx) => {
-      if (item.option === "") {
+      if (item.segmentText === "") {
         acc.push(idx);
       }
       return acc;

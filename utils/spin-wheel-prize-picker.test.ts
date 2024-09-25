@@ -2,7 +2,11 @@ import { getSpinResultIndex } from "@utils/spin-wheel-prize-picker";
 import { Prize } from "@models/models";
 
 const expect = require("chai").expect;
-const options = [{ option: "Prize 1" }, { option: "" }, { option: "Prize 2" }];
+const options = [
+  { segmentText: "Prize 1" },
+  { segmentText: "" },
+  { segmentText: "Prize 2" },
+];
 const prizes: Prize[] = [
   { id: 1, name: "Prize 1" },
   { id: 2, name: "Prize 2" },
