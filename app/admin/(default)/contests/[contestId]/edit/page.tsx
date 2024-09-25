@@ -67,7 +67,7 @@ export default function Page({ params }: any) {
         <div className={"flex gap-x-2"}>
           <Link
             target={"_blank"}
-            className={"btn btn-accent btn-sm md:btn-md flex items-center"}
+            className={"btn btn-accent btn-sm flex items-center"}
             href={`/store/play?key=${contest.key}`}
           >
             <div>Preview</div>
@@ -77,14 +77,12 @@ export default function Page({ params }: any) {
           </Link>
           <div>
             <CopyUrl path={`/store/play?key=${contest.key}`}>
-              <div className={"btn btn-accent btn-sm md:btn-md"}>
-                URL / QR Code
-              </div>
+              <div className={"btn btn-accent btn-sm"}>URL / QR Code</div>
             </CopyUrl>
           </div>
           <div>
             <DeleteContestButton
-              classNames={"btn btn-sm md:btn-md btn-warning"}
+              classNames={"btn btn-sm btn-warning"}
               contestId={contest.id}
               onDelete={() => {
                 router.push("/admin/contests");
