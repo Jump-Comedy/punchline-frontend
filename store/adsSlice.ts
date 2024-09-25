@@ -796,6 +796,12 @@ export const adsSlice = createApi({
         body: { ...payload, id: undefined },
       }),
     }),
+    deletePrize: builder.mutation<{ data: string }, string>({
+      query: (prize_id) => ({
+        url: `/api/prizes/${prize_id}`,
+        method: "DELETE",
+      }),
+    }),
     getContest: builder.query<Contest, number>({
       query: (id) => ({ url: `/api/contests/${id}` }),
       transformResponse: (response: { data: Contest }) => response.data,
@@ -1078,6 +1084,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeletePrizeMutation,
   useUnsubscribeMutation,
   useUpdateSeatSelectionsMutation,
   useGetSeatAllocationsByLineItemIdQuery,

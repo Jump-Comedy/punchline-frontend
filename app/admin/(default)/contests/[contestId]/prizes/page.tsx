@@ -12,6 +12,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import {
   UpdatePrizeRequest,
   useCreatePrizeMutation,
+  useDeletePrizeMutation,
   useUpdatePrizeMutation,
 } from "@store/adsSlice";
 import { Prize } from "@models/models";
@@ -23,6 +24,7 @@ import SmallThumbnail from "@components/small-thumbnail";
 import { SelectInput } from "@components/forms/select-input";
 import { PRIZE_PERIODS } from "@utils/reference";
 import { formatDate } from "@utils/date";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 const humanizeDuration = require("humanize-duration");
 
 const PrizeFields = ({ props }: { props: FormikProps<any> }) => (
@@ -59,6 +61,7 @@ export default function Page({ params }: any) {
   const [prize, setPrize] = useState<Prize>();
   const [createPrize] = useCreatePrizeMutation();
   const [updatePrize] = useUpdatePrizeMutation();
+  const [deletePrize] = useDeletePrizeMutation();
 
   const handleCreatePrize = useErrorHandler(
     async (values) => {
@@ -71,6 +74,16 @@ export default function Page({ params }: any) {
     },
     {
       successMessage: "Prize added",
+    },
+  );
+
+  const handleDeletePrize = useErrorHandler(
+    async (prize_id) => {
+      await deletePrize(prize_id).unwrap();
+      refetch();
+    },
+    {
+      successMessage: "Prize deleted",
     },
   );
 
@@ -113,6 +126,7 @@ export default function Page({ params }: any) {
               <TableColumn heading={true}>Max Lifetime Winners</TableColumn>
               <TableColumn heading={true}>Max Winners Per Period</TableColumn>
               <TableColumn heading={true}>Winner Message</TableColumn>
+              <TableColumn heading={true}>Delete</TableColumn>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
@@ -148,6 +162,13 @@ export default function Page({ params }: any) {
                   )}
                 </TableColumn>
                 <TableColumn>{p.winner_message}</TableColumn>
+                <TableColumn>
+                  <ConfirmPromptButton
+                    buttonLabel={"Delete"}
+                    onConfirm={() => handleDeletePrize(p.id)}
+                    classNames={"btn btn-xs btn-warning"}
+                  />
+                </TableColumn>
               </tr>
             ))}
           </tbody>
