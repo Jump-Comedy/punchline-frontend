@@ -107,11 +107,13 @@ export default function SpinWheel({
           losing_labels_index++;
         }
       }
-    } else {
-      for (let i = gen_data.length - 1; i < WHEEL_SLICES; i++) {
+    }
+    for (let i = 0; i < gen_data.length; i++) {
+      if (gen_data[i].segmentText == "") {
         gen_data[i].segmentText = "Sorry!";
       }
     }
+
     setData(gen_data);
   }, []);
   if (!data || data.length === 0 || spinResultIndex === undefined)
