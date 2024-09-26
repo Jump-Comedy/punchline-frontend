@@ -107,6 +107,10 @@ export default function SpinWheel({
           losing_labels_index++;
         }
       }
+    } else {
+      for (let i = gen_data.length - 1; i < WHEEL_SLICES; i++) {
+        gen_data[i].segmentText = "Sorry!";
+      }
     }
     setData(gen_data);
   }, []);
