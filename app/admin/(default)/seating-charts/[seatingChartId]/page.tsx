@@ -239,7 +239,9 @@ export default function Page({ params }: any) {
             Save Changes
           </button>
         </div>
-        <SeatingChartForm seatingChartContainer={seatingChartContainer} />
+        <div className={"h-full w-full"}>
+          <SeatingChartForm seatingChartContainer={seatingChartContainer} />
+        </div>
       </div>
       <dialog className={`modal ${openAddSection ? "modal-open" : ""}`}>
         <div className={`modal-box`}>

@@ -46,7 +46,7 @@ export default function Page({ params }: any) {
           <a
             className={"link"}
             target={"_blank"}
-            href={`/store/play?contestId=${contest?.id}`}
+            href={`/store/play?key=${contest?.id}`}
           >
             view contest page in new window.
           </a>
