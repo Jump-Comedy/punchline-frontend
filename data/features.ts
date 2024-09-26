@@ -43,6 +43,21 @@ export default [
       "Instead of refunding and buying again, exchange tickets when customer accidentally buys the wrong tickets.",
   },
   {
+    title: "Powerful Ad Management",
+    description:
+      "Create Facebook and Instagram ads while leveraging Jump's powerful data capabilities.",
+  },
+  {
+    title: "Seamless Guest Lists",
+    description:
+      "Manage Guest Lists seamlessly and entirely digitally - no more scribbed names at the door",
+  },
+  {
+    title: "Graphics for each Recurring Showtime",
+    description:
+      "Have custom posters for each showtime within the same event - great for weekly/recurring shows.",
+  },
+  {
     title: "Control Low Inventory Thresholds",
     description:
       'Control at which level you want to display "low inventory" messages.',
