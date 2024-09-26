@@ -28,7 +28,7 @@ export default function VariantSelector({
   ) => void;
 }) {
   const [getProduct] = useLazyGetProductQuery();
-  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL);
+  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL, 300);
   const [products, setProducts] = useState<Product[]>();
 
   useEffect(() => {
