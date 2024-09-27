@@ -9,14 +9,12 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import CopyPublicSalesSummary from "@components/copy-public-sales-summary";
-import { useAdminUser } from "@hooks/admin-user";
 
 export default function Page({ params }: any) {
   const product = useProduct(params.productId);
   const { data: items } = useGetSingleProductSalesSummaryQuery(
     params.productId,
   );
-  const { hasFullPrivilege } = useAdminUser();
 
   if (!product || !items) return <div>Loading...</div>;
   return (
@@ -32,15 +30,11 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Sales Summary"}>
         <EventTabs activeId={"sales-summary"} product={product} />
       </PageNameNew>
-      {hasFullPrivilege() && (
-        <>
-          <div className={"flex justify-end mb-2"}>
-            <CopyPublicSalesSummary productId={product.id} />
-          </div>
+      <div className={"flex justify-end mb-2"}>
+        <CopyPublicSalesSummary productId={product.id} />
+      </div>
 
-          <SalesSummary items={items} />
-        </>
-      )}
+      <SalesSummary items={items} />
     </>
   );
 }
