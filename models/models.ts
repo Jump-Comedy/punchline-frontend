@@ -933,11 +933,15 @@ export type AdditionalCheckoutField = {
   id: string;
   name: string;
   type: string;
-  validation_schema: { rules: string[] };
+  validation_schema: {
+    rules: string[];
+    options: { value: string; label: string }[];
+  };
   account?: Account;
   product?: Product;
   is_enabled: boolean;
   display_order: number;
+  select_options: string[];
 };
 
 export type FeaturedProductReview = {

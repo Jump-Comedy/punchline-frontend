@@ -11,6 +11,7 @@ export const SelectInput = ({
   optionDisplayField,
   optionValueField,
   additionalClassNames,
+  required,
   ...props
 }: any) => {
   const [field] = useField(props);
@@ -19,7 +20,16 @@ export const SelectInput = ({
       <label>
         {label && (
           <div className="label">
-            <span className={"label-text"}>{label}</span>
+            <span className={"label-text"}>
+              {label}{" "}
+              {required ? (
+                <span>
+                  <sup className={"text-red-600 font-bold"}>*</sup>
+                </span>
+              ) : (
+                ""
+              )}
+            </span>
           </div>
         )}
         <select

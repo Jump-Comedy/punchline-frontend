@@ -1,6 +1,6 @@
 "use client";
 import { PageNameNew } from "@components/page-name-new";
-import { Form, Formik } from "formik";
+import { Form, Formik, FormikProps } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import { TextInput } from "@components/forms/text-input";
 import * as React from "react";
@@ -25,14 +25,24 @@ import { useDocumentTitle } from "usehooks-ts";
 
 const CommonFields = ({
   checkoutField,
+  props,
 }: {
   checkoutField?: AdditionalCheckoutField;
+  props: FormikProps<any>;
 }) => {
   return (
     <>
       <TextInput name={"name"} label={"Name"} />
-      <SelectInput name={"type"} options={["text", "checkbox"]} />
+      <SelectInput name={"type"} options={["text", "checkbox", "select"]} />
+      {props.values.type === "select" && (
+        <TextInput
+          name={"select_options"}
+          label={"Options - Enter one option per line"}
+          textarea={true}
+        />
+      )}
       <TextInput name={"display_order"} label={"Display Order"} />
+
       <CheckboxInput
         defaultChecked={checkoutField?.validation_schema?.rules?.includes(
           "required",
@@ -71,6 +81,9 @@ export default function Page() {
     async (values) => {
       await createAdditionalCheckoutField({
         ...values,
+        select_options: values.select_options
+          ? values.select_options?.split("\n")
+          : [],
         is_required: values.is_required ? "1" : "0",
         is_number: values.is_number ? "1" : "0",
         account_id: account?.id,
@@ -85,6 +98,9 @@ export default function Page() {
     async (values) => {
       await updateAdditionalCheckoutField({
         ...values,
+        select_options: values.select_options
+          ? values.select_options?.split("\n")
+          : [],
         display_order: Number(values.display_order),
         is_required: values.is_required ? "1" : "0",
         is_number: values.is_number ? "1" : "0",
@@ -197,7 +213,7 @@ export default function Page() {
                     optionDisplayField={"title"}
                     options={products}
                   />
-                  <CommonFields />
+                  <CommonFields props={props} />
                   <div className="modal-action">
                     <div className={"flex items-end gap-x-2"}>
                       {/* if there is a button in form, it will close the modal */}
@@ -226,6 +242,9 @@ export default function Page() {
                 id: checkoutField.id,
                 name: checkoutField.name,
                 display_order: checkoutField.display_order,
+                select_options: checkoutField.validation_schema?.options
+                  ?.map((o) => o.value)
+                  .join("\n"),
                 type: checkoutField.type ? checkoutField.type : "text",
                 is_required:
                   checkoutField.validation_schema?.rules?.includes("required"),
@@ -237,7 +256,7 @@ export default function Page() {
               {(props) => (
                 <Form className={"flex flex-col gap-y-4"}>
                   <h3 className="font-bold text-lg">Create Checkout Field</h3>
-                  <CommonFields checkoutField={checkoutField} />
+                  <CommonFields checkoutField={checkoutField} props={props} />
                   <div className="modal-action">
                     <div className={"flex items-end gap-x-2"}>
                       {/* if there is a button in form, it will close the modal */}

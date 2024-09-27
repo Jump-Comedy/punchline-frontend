@@ -6,6 +6,7 @@ import { CheckboxInput } from "./forms/checkbox-input";
 import { useState } from "react";
 import { AdditionalCheckoutField } from "@models/models";
 import _ from "lodash";
+import { SelectInput } from "@components/forms/select-input";
 
 type CustomerPersonalInfoFieldsProps = {
   loggedIn: boolean;
@@ -87,6 +88,22 @@ export default function CustomerPersonalInfoFields({
                     }
                     defaultChecked={false}
                     value={true}
+                    name={field.id}
+                    label={field.name}
+                  />
+                </div>
+              )}
+              {field.type === "select" && (
+                <div>
+                  <SelectInput
+                    required={
+                      field.validation_schema?.rules?.find(
+                        (r) => r === "required",
+                      ) !== undefined
+                    }
+                    options={field.validation_schema.options}
+                    optionDisplayField={"label"}
+                    optionValueField={"value"}
                     name={field.id}
                     label={field.name}
                   />
