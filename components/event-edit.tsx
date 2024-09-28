@@ -266,7 +266,7 @@ export default function EventEdit({
               </EditableField>
             </GridItem>
             <GridItem
-              label={"Widget Low Stock Message"}
+              label={"Embed Widget Message (Only for Widgets)"}
               tooltip={
                 "This is shown in some widgets when inventory is low. It not specified, the default message of 'Low Inventory' is shown."
               }
