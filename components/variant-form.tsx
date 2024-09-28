@@ -33,6 +33,7 @@ import VariantPrice from "@components/fields/variant-prices";
 import VariantInventory from "@components/fields/variant-inventory";
 import { formatAmount } from "@utils/price";
 import VariantThumbnail from "@components/fields/variant-thumbnail";
+import VariantLowStockMessage from "@components/fields/variant-low-stock-message";
 
 function getCustomerPaysPrice(variant: ProductVariant) {
   return formatAmount(
@@ -315,70 +316,7 @@ export default function VariantForm({
                     )}
                   </EditableField>
                 </GridItem>
-                <GridItem
-                  label={"Low Stock Message"}
-                  tooltip={
-                    "Message that is displayed when inventory falls below threshold."
-                  }
-                >
-                  <EditableField
-                    initialValues={{
-                      name: "low_inventory_message",
-                      value: variant.low_inventory_message,
-                      variant_id: variant.id,
-                    }}
-                    onSave={handleVariantAttributeSave}
-                    display={
-                      <div>
-                        {variant.low_inventory_message
-                          ? variant.low_inventory_message
-                          : "Only X left"}
-                      </div>
-                    }
-                  >
-                    {(props: any) => (
-                      <div className={"w-full"}>
-                        <p className={"mb-2"}>
-                          You can use these variables to customize the message:
-                        </p>
-                        <ul className={"list-disc pl-4"}>
-                          <li>
-                            <span className={"font-mono"}>
-                              &#123;&#123;remaining_quantity&#125;&#125;
-                            </span>{" "}
-                            - Prints the remaining quantity, e.g., 29
-                          </li>
-                          <li>
-                            <span className={"font-mono"}>
-                              &#123;&#123;remaining_percentage&#125;&#125;
-                            </span>{" "}
-                            - Prints the remaining quantity, e.g., 29%
-                          </li>
-                          <li>
-                            <span className={"font-mono"}>
-                              &#123;&#123;remaining_percentage_rounded_to_5&#125;&#125;
-                            </span>
-                            - Prints the remaining percentage rounded to the
-                            nearest 5, e.g., 30%, 35% and so on
-                          </li>
-                          <li>
-                            <span className={"font-mono"}>
-                              &#123;&#123;quantity_5_or_less_percentage_otherwise&#125;&#125;
-                            </span>
-                            - Prints the actual quantity left if it is 5 or
-                            less, and percentage otherwise
-                          </li>
-                        </ul>
-                        <TextInput
-                          textarea={true}
-                          name={"value"}
-                          label={"Low Stock Message"}
-                        />
-                      </div>
-                    )}
-                  </EditableField>
-                </GridItem>
-
+                <VariantLowStockMessage variant={variant} onSave={onSave} />
                 <>
                   {seatingCharts && seatingCharts.length !== 0 && (
                     <GridItem
