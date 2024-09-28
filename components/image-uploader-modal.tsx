@@ -3,7 +3,9 @@ import ImageUploader from "@components/image-uploader";
 
 export default function ImageUploaderModal({
   onImageSelect,
+  children,
 }: {
+  children?: React.ReactNode;
   onImageSelect: (payload: { url: string }) => void;
 }) {
   const [showImageUploader, setShowImageUploader] = useState(false);
@@ -12,10 +14,10 @@ export default function ImageUploaderModal({
     <>
       {!showImageUploader && (
         <button
-          className={"btn btn-primary"}
+          className={`${children ? "" : "btn btn-primary"}`}
           onClick={() => setShowImageUploader(true)}
         >
-          Select Image
+          {children ? children : "Select Image"}
         </button>
       )}
       <>

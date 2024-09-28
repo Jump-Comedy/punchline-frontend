@@ -10,13 +10,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { generateHTML } from "@tiptap/html";
 import {
   FaBold,
+  FaImage,
   FaItalic,
   FaListOl,
   FaListUl,
   FaQuoteLeft,
   FaUnderline,
-  FaImage,
 } from "react-icons/fa6";
+import ImageUploaderModal from "@components/image-uploader-modal";
+import { FaUpload } from "react-icons/fa";
 
 const fontSizes = () => {
   const fontSizes: number[] = [];
@@ -173,6 +175,16 @@ const MenuBar = ({
         >
           <FaImage className={"bg-gray-800 text-white rounded p-0.5"} />
         </button>
+        <ImageUploaderModal
+          onImageSelect={(payload: { url: string }) => {
+            if (payload.url) {
+              editor.chain().focus().setImage({ src: payload.url }).run();
+            }
+            return false;
+          }}
+        >
+          <FaUpload className={"bg-gray-800 text-white rounded p-0.5"} />
+        </ImageUploaderModal>
       </div>
       <div className={"flex gap-x-2 pb-2 border-b-2"}>
         <select
