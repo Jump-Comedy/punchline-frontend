@@ -19,6 +19,7 @@ import BrandThemeColorSettingField from "@components/brand-color-theme-setting-f
 import GridHeader from "@components/grid-header";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import useUpdateBrandSetting from "@hooks/update-brand-setting";
+import EditableToggleField from "@components/forms/editable-toggle-field";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -199,6 +200,30 @@ export default function Page({ params }: any) {
             <TextInput label={"More From Label"} name={"value"} />
           )}
         </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Show Map on Event Page"}
+        tooltip={
+          "When turned off, the address and a link to Google Maps is shown on the event page. When on, we embed the Google Maps widget on the event page. "
+        }
+      >
+        <EditableToggleField
+          defaultChecked={brand.is_map_shown_on_event_page}
+          offValue={false}
+          onValue={true}
+          onText={
+            "In addition to the venue address, a Google Maps widget is currently being shown on the page."
+          }
+          offText={
+            "The venue address is shown on the page with a link to Google Maps. Turn this on to show the full map."
+          }
+          onSave={async (value: string) => {
+            await handleUpdateBrandSetting({
+              name: "is_map_shown_on_event_page",
+              value,
+            });
+          }}
+        />
       </GridItem>
       <GridHeader
         title={"Website Color Settings (Applied to Custom Domains)"}

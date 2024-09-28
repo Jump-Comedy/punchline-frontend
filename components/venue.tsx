@@ -12,8 +12,19 @@ import {
 
 type VenueProps = {
   venue: Venue;
+  show_map?: boolean;
 };
-export function Venue({ venue }: VenueProps) {
+function getGoogleQuery(venue: Venue) {
+  return `${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`;
+}
+function getGoogleMapsLink(venue: Venue): string {
+  return `https://maps.google.com/?q=${getGoogleQuery(venue)}`;
+}
+
+function getGoogleMapsApiKey(): string {
+  return process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string;
+}
+export function Venue({ venue, show_map = false }: VenueProps) {
   const card_background_color = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_background_color),
   );
@@ -37,7 +48,7 @@ export function Venue({ venue }: VenueProps) {
             {!venue.is_virtual && (
               <Link
                 target={"_blank"}
-                href={`https://maps.google.com/?q=${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`}
+                href={getGoogleMapsLink(venue)}
                 className="btn btn-outline btn-xs"
               >
                 Google Maps
@@ -61,6 +72,18 @@ export function Venue({ venue }: VenueProps) {
           />
         </div>
       </div>
+      {show_map && (
+        <div className={"flex justify-center mt-3"}>
+          <iframe
+            width="450"
+            height="250"
+            style={{ border: 0 }}
+            referrerPolicy="no-referrer-when-downgrade"
+            src={`https://www.google.com/maps/embed/v1/place?key=${getGoogleMapsApiKey()}&q=${getGoogleQuery(venue)}`}
+            allowFullScreen
+          ></iframe>
+        </div>
+      )}
     </div>
   );
 }

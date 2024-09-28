@@ -982,6 +982,7 @@ export type Brand = {
   sender_name: string;
   reply_to_email: string;
   show_find_tickets_menu_item: boolean;
+  is_map_shown_on_event_page: boolean;
 };
 
 export type Menu = {
