@@ -5,6 +5,7 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
+import ImageResize from "tiptap-extension-resize-image";
 
 import React, { useEffect, useRef, useState } from "react";
 import { generateHTML } from "@tiptap/html";
@@ -246,6 +247,7 @@ const extensions = [
   }),
   Image,
   Underline,
+  ImageResize,
   TextStyle.extend({
     addAttributes() {
       return {
