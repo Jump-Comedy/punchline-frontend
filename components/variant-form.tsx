@@ -337,8 +337,36 @@ export default function VariantForm({
                     }
                   >
                     {(props: any) => (
-                      <div className={"w-44"}>
-                        <TextInput name={"value"} label={"Low Stock Message"} />
+                      <div className={"w-full"}>
+                        <p className={"mb-2"}>
+                          You can use these variables to customize the message:
+                        </p>
+                        <ul className={"list-disc pl-4"}>
+                          <li>
+                            <span className={"font-mono"}>
+                              &#123;&#123;remaining_quantity&#125;&#125;
+                            </span>{" "}
+                            - Prints the remaining quantity, e.g., 29
+                          </li>
+                          <li>
+                            <span className={"font-mono"}>
+                              &#123;&#123;remaining_percentage&#125;&#125;
+                            </span>{" "}
+                            - Prints the remaining quantity, e.g., 29%
+                          </li>
+                          <li>
+                            <span className={"font-mono"}>
+                              &#123;&#123;remaining_percentage_rounded_to_5&#125;&#125;
+                            </span>
+                            - Prints the remaining percentage rounded to the
+                            nearest 5, e.g., 30%, 35% and so on
+                          </li>
+                        </ul>
+                        <TextInput
+                          textarea={true}
+                          name={"value"}
+                          label={"Low Stock Message"}
+                        />
                       </div>
                     )}
                   </EditableField>
