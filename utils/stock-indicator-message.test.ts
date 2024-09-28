@@ -67,4 +67,24 @@ describe("getStockIndicatorMessage", () => {
       }),
     ).to.be.equal(`I only have 75% left`);
   });
+  it("show count when 5 or less, show percentage otherwise", () => {
+    expect(
+      getStockIndicatorMessage({
+        inventory_quantity: 8,
+        original_inventory_quantity: 15,
+        lowInventoryWarningThreshold: 12,
+        low_inventory_message:
+          "I only have {{quantity_5_or_less_percentage_otherwise}} left",
+      }),
+    ).to.be.equal(`I only have 53% left`);
+    expect(
+      getStockIndicatorMessage({
+        inventory_quantity: 3,
+        original_inventory_quantity: 15,
+        lowInventoryWarningThreshold: 12,
+        low_inventory_message:
+          "I only have {{quantity_5_or_less_percentage_otherwise}} left",
+      }),
+    ).to.be.equal(`I only have 3 left`);
+  });
 });

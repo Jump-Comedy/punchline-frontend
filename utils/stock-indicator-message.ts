@@ -41,6 +41,10 @@ function formatMessage(props: StockIndicatorProps) {
         /\{\{remaining_percentage_rounded_to_5\}\}/,
         `${Math.round(roundToNearestFive((props.inventory_quantity / props.original_inventory_quantity) * 100))}%`,
       );
+      result = result.replace(
+        /\{\{quantity_5_or_less_percentage_otherwise\}\}/,
+        `${props.inventory_quantity <= 5 ? props.inventory_quantity : `${Math.round((props.inventory_quantity / props.original_inventory_quantity) * 100)}%`}`,
+      );
     }
     return result;
   }

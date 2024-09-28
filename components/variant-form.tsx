@@ -361,6 +361,13 @@ export default function VariantForm({
                             - Prints the remaining percentage rounded to the
                             nearest 5, e.g., 30%, 35% and so on
                           </li>
+                          <li>
+                            <span className={"font-mono"}>
+                              &#123;&#123;quantity_5_or_less_percentage_otherwise&#125;&#125;
+                            </span>
+                            - Prints the actual quantity left if it is 5 or
+                            less, and percentage otherwise
+                          </li>
                         </ul>
                         <TextInput
                           textarea={true}
