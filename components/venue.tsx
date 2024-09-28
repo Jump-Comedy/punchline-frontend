@@ -72,7 +72,7 @@ export function Venue({ venue, show_map = false }: VenueProps) {
           />
         </div>
       </div>
-      {show_map && (
+      {!venue.is_virtual && show_map && (
         <div className={"flex justify-center mt-3"}>
           <iframe
             width="450"
