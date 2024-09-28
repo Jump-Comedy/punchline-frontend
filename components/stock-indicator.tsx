@@ -3,12 +3,10 @@ import {
   ExclamationCircleIcon,
   XCircleIcon,
 } from "@heroicons/react/solid";
-type StockIndicatorProps = {
-  inventory_quantity?: number;
-  lowInventoryWarningThreshold?: number;
-  low_inventory_message?: string;
-  inStock?: boolean;
-};
+import getStockIndicatorMessage, {
+  StockIndicatorProps,
+} from "@utils/stock-indicator-message";
+
 export default function StockIndicator(props: StockIndicatorProps) {
   const isInStock = (props: StockIndicatorProps) => {
     return !isOutOfStock(props);
@@ -46,9 +44,7 @@ export default function StockIndicator(props: StockIndicatorProps) {
             aria-hidden="true"
           />
           <p className="ml-2 text-sm text-gray-500">
-            {props.low_inventory_message
-              ? props.low_inventory_message
-              : `Only ${props.inventory_quantity} left`}
+            {getStockIndicatorMessage(props)}
           </p>
         </div>
       )}

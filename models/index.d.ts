@@ -46,6 +46,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     display_showtime: boolean;
     low_inventory_message: string;
     thumbnail: string;
+    original_inventory_quantity: number;
   }
 }
 

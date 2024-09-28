@@ -68,6 +68,9 @@ export default function ProductVariantOptions({
                         <StockIndicator
                           low_inventory_message={v.low_inventory_message}
                           inventory_quantity={v.inventory_quantity}
+                          original_inventory_quantity={
+                            v.original_inventory_quantity
+                          }
                           lowInventoryWarningThreshold={
                             v.lowInventoryWarningThreshold
                           }
