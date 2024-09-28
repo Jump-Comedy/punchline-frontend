@@ -16,6 +16,7 @@ export default function CopyToClipboard({
   return (
     <div>
       <button
+        type={"button"}
         onClick={() => {
           copy(text);
           toast.success(message ? message : "Copied text!");
