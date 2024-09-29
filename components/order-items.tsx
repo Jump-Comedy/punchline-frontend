@@ -22,7 +22,11 @@ export default function OrderItems({ order }: OrderItemsProps) {
                 width={200}
                 height={200}
                 alt={"Product Image"}
-                src={item.variant.product.thumbnail as string}
+                src={
+                  item.variant.thumbnail
+                    ? item.variant.thumbnail
+                    : (item.variant.product.thumbnail as string)
+                }
                 className="rounded w-12 h-12"
               />
             )}
