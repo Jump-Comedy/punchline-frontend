@@ -95,18 +95,19 @@ export default function OrderList({ orders }: OrderListProps) {
                   <div className={"flex gap-x-2"}>
                     <div className="avatar indicator">
                       <div className={`${isMobile ? "w-16" : "w-24"} rounded`}>
-                        {order.items[0].variant.product.thumbnail && (
-                          <Image
-                            src={
-                              order.items[0].variant.thumbnail
-                                ? order.items[0].variant.thumbnail
-                                : order.items[0].variant.product.thumbnail
-                            }
-                            alt={"Image"}
-                            width={100}
-                            height={100}
-                          />
-                        )}
+                        {order.items?.length &&
+                          order.items[0].variant.product.thumbnail && (
+                            <Image
+                              src={
+                                order.items[0].variant.thumbnail
+                                  ? order.items[0].variant.thumbnail
+                                  : order.items[0].variant.product.thumbnail
+                              }
+                              alt={"Image"}
+                              width={100}
+                              height={100}
+                            />
+                          )}
                       </div>
                     </div>
                     <div className={"flex flex-col w-full gap-1"}>
