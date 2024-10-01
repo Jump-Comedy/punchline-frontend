@@ -5,7 +5,7 @@ import _ from "lodash";
 import toast from "react-hot-toast";
 import React from "react";
 import { scrollToTop } from "@utils/scroll-to-top";
-
+import { extractErrorMessage } from "@jumpcomedy/utils";
 type Func<T extends any[], R> = (...args: T) => Promise<R | undefined>;
 
 type DisplayType = "toast" | "alert";
@@ -74,25 +74,4 @@ export function useNonModalErrorHandler<T extends any[], R>(
     successDisplay: "alert",
     ...options,
   });
-}
-
-export function extractErrorMessage(e: any) {
-  if (e.data?.message) {
-    return e.data.message;
-  } else if (e.response?.data?.message) {
-    return e.response.data.message;
-  } else if (e.data?.error) {
-    if (!_.isArray(e.data.error)) {
-      return e.data.error;
-    }
-    if (e.data.error[0]?.message) {
-      return e.data.error[0].message;
-    } else {
-      return e.data.error[0];
-    }
-  } else if (e.message) {
-    return e.message;
-  } else {
-    return e.toString();
-  }
 }

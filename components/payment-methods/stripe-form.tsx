@@ -17,8 +17,8 @@ import _ from "lodash";
 import toast from "react-hot-toast";
 import { PaymentFormProps } from "@models/models";
 import useCheckInventory from "@hooks/inventory-check";
-import { extractErrorMessage } from "@hooks/error-handler";
 import CancelCart from "@components/cancel-cart";
+import { extractErrorMessage } from "@jumpcomedy/utils";
 
 export default function StripeForm({
   total,

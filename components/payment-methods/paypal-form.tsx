@@ -9,8 +9,9 @@ import toast from "react-hot-toast";
 import { completeCart } from "@store/cart-slice";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@store/store";
-import { extractErrorMessage, useErrorHandler } from "@hooks/error-handler";
+import { useErrorHandler } from "@hooks/error-handler";
 import CancelCart from "@components/cancel-cart";
+import { extractErrorMessage } from "@jumpcomedy/utils";
 
 export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
   const { medusa } = useMedusa();

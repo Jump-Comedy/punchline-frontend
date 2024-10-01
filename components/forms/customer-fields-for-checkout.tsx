@@ -41,9 +41,9 @@ import {
 import { Message } from "@components/message";
 import PaypalForm from "@components/payment-methods/paypal-form";
 import useInventoryCheck from "@hooks/inventory-check";
-import { extractErrorMessage } from "@hooks/error-handler";
 import toast from "react-hot-toast";
 import CancelCart from "@components/cancel-cart";
+import { extractErrorMessage } from "@jumpcomedy/utils";
 
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
