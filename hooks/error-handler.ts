@@ -31,10 +31,7 @@ export function useErrorHandler<T extends any[], R>(
       dispatch(setIsLoading(true));
     }
     try {
-      console.log("calling...", func, args);
       result = await func(...args);
-      console.log("after call ");
-      console.log("result is ", result);
       if (options?.successMessage) {
         if (options?.successDisplay === "alert") {
           dispatch(addSuccess(options.successMessage));
@@ -50,7 +47,6 @@ export function useErrorHandler<T extends any[], R>(
         }
       }
     } catch (error) {
-      console.log("ERROR is ", error);
       if (options?.onErrorHandler) {
         options.onErrorHandler(error);
       }
