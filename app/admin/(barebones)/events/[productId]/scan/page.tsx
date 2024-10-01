@@ -12,6 +12,7 @@ import { Product, Ticket, TicketStatus } from "@models/models";
 import { ProductVariant } from "@medusajs/medusa";
 import Link from "next/link";
 import { isProduct } from "@guards/isProduct";
+import { isTicketMatchingSearchTerm } from "@jumpcomedy/utils";
 import {
   getVariantShowtimeOnly,
   getVariantsShowtimeOnly,
@@ -26,27 +27,6 @@ import _ from "lodash";
 import { useCheckInOrderMutation } from "@store/adsSlice";
 import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
-
-const searchFilter = (t: Ticket, searchTerm: string) => {
-  if (!searchTerm) return true;
-  return (
-    t.order.display_id.toString().toLowerCase().includes(searchTerm) ||
-    t.order.customer?.first_name
-      ?.toString()
-      .toLowerCase()
-      .includes(searchTerm) ||
-    t.order.customer?.last_name
-      ?.toString()
-      .toLowerCase()
-      .includes(searchTerm) ||
-    t.seatAllocation?.seatNumber
-      ?.toString()
-      .toLowerCase()
-      .includes(searchTerm) ||
-    t.order.email.toLowerCase().includes(searchTerm) ||
-    t.id.slice(-4).toLowerCase().includes(searchTerm)
-  );
-};
 
 export default function Page({ params }: any) {
   useDocumentTitle("Scan Tickets");
@@ -237,6 +217,7 @@ export default function Page({ params }: any) {
   };
 
   if (!product) return <div>Loading...</div>;
+
   return (
     <>
       {/*
@@ -329,7 +310,7 @@ export default function Page({ params }: any) {
           {tickets && tickets.length !== 0 && (
             <div className="grid grid-cols-1 gap-6 p-4">
               {tickets
-                .filter((t) => searchFilter(t, searchTerm))
+                .filter((t) => isTicketMatchingSearchTerm(t, searchTerm))
                 .map((t) => (
                   <div
                     key={t.id}
