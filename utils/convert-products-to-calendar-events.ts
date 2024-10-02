@@ -21,7 +21,7 @@ export function convertProductsToCalendarEvents(
         start: v.startsAtUtc,
         startTime: dayjs(v.startsAt, SHOWTIME_FORMAT_STORED).format("h:mm A"),
         productId: p.id,
-        thumbnail: p.thumbnail as string,
+        thumbnail: v.thumbnail ? v.thumbnail : (p.thumbnail as string),
         handle: p.handle as string,
         startsAt: v.startsAt,
       };
