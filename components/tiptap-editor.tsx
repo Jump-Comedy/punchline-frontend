@@ -6,7 +6,25 @@ import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import ImageResize from "tiptap-extension-resize-image";
+import Youtube from "@tiptap/extension-youtube";
 
+const CustomYoutube = Youtube.extend({
+  renderHTML(x) {
+    // Call the parent renderHTML method to get the original iframe
+    const originalIframe = this.parent?.(x);
+
+    // Now, wrap the original content with a div
+    return [
+      "div",
+      {
+        class: "relative w-full my-3",
+        style: "padding-top: 56.25%;",
+      },
+      // Insert the original iframe inside the div
+      originalIframe,
+    ];
+  },
+});
 import React, { useEffect, useRef, useState } from "react";
 import { generateHTML } from "@tiptap/html";
 import {
@@ -17,6 +35,7 @@ import {
   FaListUl,
   FaQuoteLeft,
   FaUnderline,
+  FaYoutube,
 } from "react-icons/fa6";
 import ImageUploaderModal from "@components/image-uploader-modal";
 import { FaUpload } from "react-icons/fa";
@@ -64,6 +83,16 @@ const MenuBar = ({
   }, [selectedFont, selectedFontSize]);
   if (!editor) {
     return null;
+  }
+
+  function addYoutubeVideo() {
+    const url = prompt("Enter YouTube URL");
+
+    if (url) {
+      editor.commands.setYoutubeVideo({
+        src: url,
+      });
+    }
   }
 
   function changeFont(fontFamily: string) {
@@ -186,6 +215,16 @@ const MenuBar = ({
         >
           <FaUpload className={"bg-gray-800 text-white rounded p-0.5"} />
         </ImageUploaderModal>
+        <button
+          type={"button"}
+          onClick={(e) => {
+            addYoutubeVideo();
+            e.preventDefault();
+            return false;
+          }}
+        >
+          <FaYoutube className={"bg-gray-800 text-white rounded p-0.5"} />
+        </button>
       </div>
       <div className={"flex gap-x-2 pb-2 border-b-2"}>
         <select
@@ -248,6 +287,11 @@ const extensions = [
   Image,
   Underline,
   ImageResize,
+  CustomYoutube.configure({
+    HTMLAttributes: {
+      class: "absolute top-0 left-0 w-full h-full",
+    },
+  }),
   TextStyle.extend({
     addAttributes() {
       return {
@@ -294,7 +338,7 @@ export default function TiptapEditor({
   const editor = useEditor({
     extensions,
     content,
-    onBlur: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
+    onUpdate: (e) => onUpdate(generateHTML(e.editor.getJSON(), extensions)),
     onTransaction({ editor }) {
       const { fontFamily, fontSize } = editor.getAttributes("textStyle");
       setSelectedFont(fontFamily);

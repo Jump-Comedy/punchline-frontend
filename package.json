@@ -31,6 +31,7 @@
     "@tiptap/extension-text-align": "^2.4.0",
     "@tiptap/extension-text-style": "^2.6.6",
     "@tiptap/extension-underline": "^2.6.6",
+    "@tiptap/extension-youtube": "^2.8.0",
     "@tiptap/html": "^2.4.0",
     "@tiptap/pm": "^2.4.0",
     "@tiptap/react": "^2.4.0",
