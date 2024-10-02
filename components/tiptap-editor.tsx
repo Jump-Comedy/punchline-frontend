@@ -7,6 +7,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import ImageResize from "tiptap-extension-resize-image";
 import Youtube from "@tiptap/extension-youtube";
+import Link from "@tiptap/extension-link";
 
 const CustomYoutube = Youtube.extend({
   renderHTML(x) {
@@ -25,7 +26,7 @@ const CustomYoutube = Youtube.extend({
     ];
   },
 });
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { generateHTML } from "@tiptap/html";
 import {
   FaBold,
@@ -38,7 +39,7 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import ImageUploaderModal from "@components/image-uploader-modal";
-import { FaUpload } from "react-icons/fa";
+import { FaLink, FaUnlink, FaUpload } from "react-icons/fa";
 
 const fontSizes = () => {
   const fontSizes: number[] = [];
@@ -103,6 +104,26 @@ const MenuBar = ({
     editor.chain().focus().setMark("textStyle", { fontSize }).run();
   }
 
+  const setLink = () => {
+    const previousUrl = editor.getAttributes("link").href;
+    const url = window.prompt("URL", previousUrl);
+
+    // cancelled
+    if (url === null) {
+      return;
+    }
+
+    // empty
+    if (url === "") {
+      editor.chain().focus().extendMarkRange("link").unsetLink().run();
+
+      return;
+    }
+
+    // update link
+    editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
+  };
+
   return (
     <div className={"flex flex-col gap-y-1"}>
       <div className={"flex gap-x-2 pb-2 border-b-2"}>
@@ -148,6 +169,21 @@ const MenuBar = ({
           ) : (
             <FaUnderline className={"bg-gray-100 text-black rounded p-0.5"} />
           )}{" "}
+        </button>
+
+        <button
+          type={"button"}
+          onClick={setLink}
+          className={editor.isActive("link") ? "is-active" : ""}
+        >
+          <FaLink className={"bg-gray-800 text-white rounded p-0.5"} />
+        </button>
+        <button
+          type={"button"}
+          onClick={() => editor.chain().focus().unsetLink().run()}
+          disabled={!editor.isActive("link")}
+        >
+          <FaUnlink className={"bg-gray-100 text-black rounded p-0.5"} />
         </button>
 
         <button
@@ -290,6 +326,14 @@ const extensions = [
   CustomYoutube.configure({
     HTMLAttributes: {
       class: "absolute top-0 left-0 w-full h-full",
+    },
+  }),
+  Link.configure({
+    openOnClick: false,
+    autolink: true,
+    defaultProtocol: "https",
+    HTMLAttributes: {
+      class: "link text-blue-600",
     },
   }),
   TextStyle.extend({
