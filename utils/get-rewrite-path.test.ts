@@ -82,4 +82,9 @@ describe("get rewrite path", () => {
       );
     });
   });
+  it("query parameters must pass through", () => {
+    expect(
+      getRewritePath(root_domain, non_root_domain, "/?asdf=asdf"),
+    ).to.be.equals(`/b/${non_root_domain}/b/index/?asdf=asdf`);
+  });
 });
