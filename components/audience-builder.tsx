@@ -20,6 +20,7 @@ function showIndexDescription(indexUid: string) {
   else if (indexUid === "participants-audience-builder") return "Comic";
   else if (indexUid === "venues-audience-builder") return "Venue";
   else if (indexUid === "locations-audience-builder") return "City";
+  else if (indexUid === "contests-audience-builder") return "Contest";
 }
 
 function getAudienceSegmentType(indexUid: string): AudienceSegmentType {
@@ -31,6 +32,8 @@ function getAudienceSegmentType(indexUid: string): AudienceSegmentType {
     return AudienceSegmentType.VENUE;
   else if (indexUid === "locations-audience-builder")
     return AudienceSegmentType.LOCATION;
+  else if (indexUid === "contests-audience-builder")
+    return AudienceSegmentType.CONTEST;
   throw new Error("could not find type for " + indexUid);
 }
 
@@ -53,6 +56,7 @@ const default_indexes = [
   "venues-audience-builder",
   "participants-audience-builder",
   "locations-audience-builder",
+  "contests-audience-builder",
 ];
 
 export default function AudienceBuilder({
@@ -182,6 +186,10 @@ export default function AudienceBuilder({
           label={"Search Comics"}
         />
         <SearchOption name={"locations-audience-builder"} label={"Cities"} />
+        <SearchOption
+          name={"contests-audience-builder"}
+          label={"Search Contests"}
+        />
       </div>
       <div className={"mt-6 gap-2"}>
         {audienceSize !== 0 && <div>Audience size is {audienceSize}</div>}
