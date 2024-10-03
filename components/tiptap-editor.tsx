@@ -93,7 +93,6 @@ const MenuBar = ({
       editor.commands.setYoutubeVideo({
         src: url,
       });
-      editor.commands.focus("start");
     }
   }
 
@@ -235,7 +234,6 @@ const MenuBar = ({
 
             if (url) {
               editor.chain().focus().setImage({ src: url }).run();
-              editor.commands.focus("start");
             }
             e.preventDefault();
             return false;
@@ -247,7 +245,6 @@ const MenuBar = ({
           onImageSelect={(payload: { url: string }) => {
             if (payload.url) {
               editor.chain().focus().setImage({ src: payload.url }).run();
-              editor.commands.focus("start");
             }
             return false;
           }}
