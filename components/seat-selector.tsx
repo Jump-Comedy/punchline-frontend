@@ -24,6 +24,7 @@ import { useRouter } from "next/navigation";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
 import SeatsSelectedStatus from "@components/seats-selected-status";
+import CancelCart from "@components/cancel-cart";
 
 export type ReserveSeatValues = {
   cartId?: string;
@@ -119,12 +120,6 @@ export default function SeatSelector() {
     router.push("/store/cart");
   });
 
-  const cancelSeatSelection = async () => {
-    localStorage.removeItem("cartId");
-    setShowSeatSelector(false);
-    window.location.reload();
-  };
-
   function onSeatingChartUpdate(seatsSelected: SeatNumberAndId[]): undefined {
     setSeatsSelected((s) => {
       return structuredClone(seatsSelected);
@@ -166,12 +161,10 @@ export default function SeatSelector() {
                 </div>
 
                 <div className={"flex gap-x-2"}>
-                  <button
+                  <CancelCart
                     className={"btn btn-error"}
-                    onClick={cancelSeatSelection}
-                  >
-                    Cancel and Start Over
-                  </button>
+                    onCancel={() => setShowSeatSelector(false)}
+                  />
                   <button
                     className={"btn btn-primary"}
                     onClick={saveSeatSelection}

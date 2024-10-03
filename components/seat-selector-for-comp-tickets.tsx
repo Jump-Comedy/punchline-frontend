@@ -14,6 +14,7 @@ import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { useErrorHandler } from "@hooks/error-handler";
 import { ReserveSeatValues } from "./seat-selector";
 import SeatsSelectedStatus from "@components/seats-selected-status";
+import CancelCart from "@components/cancel-cart";
 
 export default function SeatSelectorForCompTickets({
   variantSeating,
@@ -85,11 +86,6 @@ export default function SeatSelectorForCompTickets({
     setSeatingChartContainer((scc) => null);
   });
 
-  const cancelSeatSelection = async () => {
-    setShowSeatSelector(false);
-    onCancel();
-  };
-
   function onSeatingChartUpdate(seatsSelected: SeatNumberAndId[]): undefined {
     setSeatsSelected((s) => {
       return structuredClone(seatsSelected);
@@ -131,12 +127,10 @@ export default function SeatSelectorForCompTickets({
                 </div>
 
                 <div className={"flex gap-x-2"}>
-                  <button
+                  <CancelCart
                     className={"btn btn-error"}
-                    onClick={cancelSeatSelection}
-                  >
-                    Cancel and Start Over
-                  </button>
+                    onCancel={() => onCancel()}
+                  />
                   <button
                     className={"btn btn-primary"}
                     onClick={saveSeatSelection}
