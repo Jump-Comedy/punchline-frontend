@@ -24,15 +24,23 @@ function RichTextEditorWrapper({
   defaultValue: string;
   onChange: (value: string) => void;
 }) {
-  const [value, setValue] = useState(defaultValue);
-  useEffect(() => {
-    onChange(value);
-  }, [value]);
+  const [value, setValue] = useState("");
   return (
-    <div className={"mb-10"}>
-      <FieldLabel label={"Text"}>
-        <TiptapEditor content={value} onUpdate={setValue} />
-      </FieldLabel>
+    <div className={"mb-6"}>
+      <div className={"flex flex-col gap-y-2"}>
+        <TiptapEditor
+          content={defaultValue}
+          onUpdate={(v: string) => setValue(v)}
+        />
+        <button
+          className={"btn btn-sm "}
+          onClick={() => {
+            onChange(value);
+          }}
+        >
+          Save
+        </button>
+      </div>
     </div>
   );
 }
