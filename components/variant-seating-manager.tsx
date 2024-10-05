@@ -233,10 +233,7 @@ export default function VariantSeatingManager({
                 </div>
               </div>
             </div>
-            <SeatingChartForm
-              bound={true}
-              seatingChartContainer={seatingChartContainer}
-            />
+            <SeatingChartForm seatingChartContainer={seatingChartContainer} />
           </div>
         </div>
       </dialog>
