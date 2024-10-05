@@ -62,7 +62,7 @@ function onDragMove(event: PIXI.FederatedPointerEvent) {
     }
   }
   if (obj.dragging === 2) {
-    const dragPointerEnd = data.getLocalPosition(obj.parent);
+    const dragPointerEnd = data.getLocalPosition(obj.parent.parent);
     // DRAG
     obj.position.set(
       obj.dragObjStart.x + (dragPointerEnd.x - obj.dragPointerStart.x),

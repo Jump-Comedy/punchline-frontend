@@ -20,6 +20,14 @@ export class Rubberband {
     this.containsSeatsCallback = containsSeatsCallback;
   }
 
+  async destroy() {
+    this.mainObject
+      .off("pointerdown", this.onDragStart.bind(this))
+      .off("pointerup", this.onDragEnd.bind(this))
+      .off("pointerupoutside", this.onDragEnd.bind(this))
+      .off("pointermove", this.onDragMove.bind(this));
+  }
+
   private onDragStart(event: PIXI.FederatedPointerEvent) {
     this.dragging = 1;
     this.startMousePoint = event.getLocalPosition(this.mainObject);
@@ -61,7 +69,9 @@ export class Rubberband {
 
   private onDragMove(event: PIXI.FederatedPointerEvent) {
     if (!this.dragging || !this.startMousePoint || !this.mainObject) return;
-    this.currentMousePoint = event.getLocalPosition(this.mainObject);
+    this.currentMousePoint = event.getLocalPosition(
+      this.mainObject.parent.parent,
+    );
     const x = Math.min(this.startMousePoint.x, this.currentMousePoint.x);
     const y = Math.min(this.startMousePoint.y, this.currentMousePoint.y);
     const width =

@@ -24,6 +24,8 @@ export type OnAdminSeatSelectProps = {
 };
 const backgroundImageUrl = "https://i.imgur.com/mjeNKSi.png";
 export class SeatingChartContainer extends Container {
+  rubberBand?: Rubberband;
+
   draggable: boolean;
   showDeleteOptionOnObjects: boolean;
   seatSelectionsRequired: number;
@@ -37,7 +39,6 @@ export class SeatingChartContainer extends Container {
   onAdminSeatSelect?: (props: OnAdminSeatSelectProps) => void;
   onSeatEditHandler: (seat: Seat, cb: any) => void;
   onSeatingBlockEditHandler: (seatingBlock: SeatingBlock, cb: any) => void;
-
   onSeatingChartUpdate: (seatsSelected: SeatNumberAndId[]) => undefined;
   constructor({
     manageSeats = false,
@@ -105,12 +106,19 @@ export class SeatingChartContainer extends Container {
         this.load();
       }
     }
-
-    if (selectable) {
-      new Rubberband(this, this.containsSeatsCallback.bind(this));
-    }
     this.draggable = !selectable;
     this.showDeleteOptionOnObjects = showDeleteOptionOnObjects;
+  }
+
+  setRubberbrand(value: boolean) {
+    if (value) {
+      this.rubberBand = new Rubberband(
+        this,
+        this.containsSeatsCallback.bind(this),
+      );
+    } else if (this.rubberBand) {
+      this.rubberBand.destroy();
+    }
   }
 
   async containsSeatsCallback(seats: Seat[]) {
