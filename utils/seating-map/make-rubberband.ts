@@ -45,7 +45,8 @@ export class Rubberband {
           if (sb.children) {
             for (const seat of sb.children) {
               if (seat instanceof Seat) {
-                const seatPosition = seat.toGlobal(seat);
+                const seatPosition =
+                  this.calculateSeatPositionRelativeToViewport(seat);
                 const seatCenterX = seatPosition.x + seat.width / 2;
                 const seatCenterY = seatPosition.y + seat.height / 2;
                 if (
@@ -69,9 +70,7 @@ export class Rubberband {
 
   private onDragMove(event: PIXI.FederatedPointerEvent) {
     if (!this.dragging || !this.startMousePoint || !this.mainObject) return;
-    this.currentMousePoint = event.getLocalPosition(
-      this.mainObject.parent.parent,
-    );
+    this.currentMousePoint = event.getLocalPosition(this.mainObject);
     const x = Math.min(this.startMousePoint.x, this.currentMousePoint.x);
     const y = Math.min(this.startMousePoint.y, this.currentMousePoint.y);
     const width =
@@ -88,5 +87,26 @@ export class Rubberband {
     this.selection.beginFill(0xff0000);
     this.mainObject.addChild(this.selection);
     this.selection.drawRect(x, y, width, height);
+  }
+
+  calculateSeatPositionRelativeToViewport(seat: Seat) {
+    // The object's local position within the viewport
+    let localPosition = seat.toGlobal(this.mainObject);
+    const viewport = this.mainObject.parent;
+    // Get the viewport's current translation and scale
+    let viewportTransform = {
+      x: viewport.x,
+      y: viewport.y,
+      scaleX: viewport.scale.x,
+      scaleY: viewport.scale.y,
+    };
+
+    // Calculate the new global position after panning
+    let globalX =
+      localPosition.x * viewportTransform.scaleX + viewportTransform.x * -1;
+    let globalY =
+      localPosition.y * viewportTransform.scaleY + viewportTransform.y * -1;
+
+    return { x: globalX, y: globalY };
   }
 }
