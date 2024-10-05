@@ -22,7 +22,7 @@ export type OnAdminSeatSelectProps = {
   openSeats: Seat[];
   blockedSeats: Seat[];
 };
-const backgroundImageUrl = "https://i.imgur.com/mjeNKSi.png";
+const backgroundImageUrl = "https://i.imgur.com/WWZLEvT.png";
 export class SeatingChartContainer extends Container {
   rubberBand?: Rubberband;
 
