@@ -12,6 +12,7 @@ import UnsubscribeStats from "@components/unsubscribe-stats";
 import { useDefaultMailingList } from "@hooks/default-mailing-list";
 import BasicStat from "@components/basic-stat";
 import { useDocumentTitle } from "usehooks-ts";
+import CopyUrl from "@components/copy-url";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
@@ -87,6 +88,11 @@ export default function Page() {
             >
               View List Page
             </Link>
+            <CopyUrl path={`/join/${mailingList.slug}`}>
+              <div className={"btn btn-accent btn-sm w-full"}>
+                Copy URL / QR Code
+              </div>
+            </CopyUrl>
           </div>
         </div>
         <div className={"divider"} />
