@@ -22,11 +22,11 @@ import { FaQrcode } from "react-icons/fa";
 import { PageName } from "@components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from "uuid";
-import getCustomerName from "@utils/get-customer-name";
 import _ from "lodash";
 import { useCheckInOrderMutation } from "@store/adsSlice";
 import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
+import { getCustomerInfo } from "@jumpcomedy/utils";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Scan Tickets");
@@ -318,7 +318,7 @@ export default function Page({ params }: any) {
                   >
                     <div>
                       <span className={"font-bold"}>
-                        {getCustomerName(t.order.customer)}
+                        {getCustomerInfo(t.order.customer)}
                       </span>{" "}
                       <br />
                       <span className={"text-sm text-gray-400"}>
