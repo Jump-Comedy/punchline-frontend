@@ -156,14 +156,14 @@ export default function VariantSeatingManager({
                 <div className={"flex gap-x-2 items-center"}>
                   <input
                     type={"checkbox"}
-                    className={"toggle togggle-success"}
+                    className={"toggle toggle-success"}
                     onChange={(e) => {
                       if (seatingChartContainer.setRubberbrand) {
                         seatingChartContainer.setRubberbrand(e.target.checked);
                       }
                     }}
                   />
-                  <div>Selection Mode</div>
+                  <div className={"text-sm"}>Selection Mode</div>
                 </div>
                 <button
                   onClick={() => {
