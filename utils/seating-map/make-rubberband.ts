@@ -103,9 +103,10 @@ export class Rubberband {
 
     // Calculate the new global position after panning
     let globalX =
-      localPosition.x * viewportTransform.scaleX + viewportTransform.x * -1;
+      (localPosition.x + viewportTransform.x * -1) / viewportTransform.scaleX;
     let globalY =
-      localPosition.y * viewportTransform.scaleY + viewportTransform.y * -1;
+      (localPosition.y + viewportTransform.scaleY + viewportTransform.y * -1) /
+      viewportTransform.scaleY;
 
     return { x: globalX, y: globalY };
   }
