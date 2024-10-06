@@ -9,23 +9,28 @@ export class Rubberband {
   dragging = 0;
   selection: any;
   containsSeatsCallback: (seats: Seat[]) => void;
-
+  boundOnDragStart;
+  boundOnDragEnd;
+  boundOnDragMove;
   constructor(obj: Container, containsSeatsCallback: (seats: Seat[]) => void) {
     this.mainObject = obj;
+    this.boundOnDragStart = this.onDragStart.bind(this);
+    this.boundOnDragEnd = this.onDragEnd.bind(this);
+    this.boundOnDragMove = this.onDragMove.bind(this);
     this.mainObject
-      .on("pointerdown", this.onDragStart.bind(this))
-      .on("pointerup", this.onDragEnd.bind(this))
-      .on("pointerupoutside", this.onDragEnd.bind(this))
-      .on("pointermove", this.onDragMove.bind(this));
+      .on("pointerdown", this.boundOnDragStart)
+      .on("pointerup", this.boundOnDragEnd)
+      .on("pointerupoutside", this.boundOnDragEnd)
+      .on("pointermove", this.boundOnDragMove);
     this.containsSeatsCallback = containsSeatsCallback;
   }
 
   async destroy() {
     this.mainObject
-      .off("pointerdown", this.onDragStart.bind(this))
-      .off("pointerup", this.onDragEnd.bind(this))
-      .off("pointerupoutside", this.onDragEnd.bind(this))
-      .off("pointermove", this.onDragMove.bind(this));
+      .off("pointerdown", this.boundOnDragStart)
+      .off("pointerup", this.boundOnDragEnd)
+      .off("pointerupoutside", this.boundOnDragEnd)
+      .off("pointermove", this.boundOnDragMove);
   }
 
   private onDragStart(event: PIXI.FederatedPointerEvent) {
