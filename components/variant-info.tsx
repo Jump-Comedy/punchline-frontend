@@ -1,7 +1,7 @@
 import { ProductVariant } from "@medusajs/medusa";
-import { toShowtime } from "../utils/date";
 import { Product } from "../models/models";
 import dayjs from "dayjs";
+import { formatDate } from "@jumpcomedy/utils";
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 type VariantInfoProps = {
@@ -13,7 +13,7 @@ export function VariantInfo({ variant }: VariantInfoProps) {
 }
 
 export const getVariantShowtimeOnly = (variant: ProductVariant) => {
-  return toShowtime(variant.startsAt);
+  return formatDate(variant.startsAt);
 };
 
 export const getVariantsShowtimeOnly = (product: Product) => {
@@ -23,7 +23,7 @@ export const getVariantsShowtimeOnly = (product: Product) => {
 export const getCondensedShowtimes = (product: Product) => {
   let result = "";
   product.variants.forEach((value, index) => {
-    result += toShowtime(value.startsAt, "ddd MMM D, h:mm A");
+    result += formatDate(value.startsAt, { format: "ddd MMM D, h:mm A" });
     if (index !== product.variants.length - 1) {
       result += ", ";
     }
@@ -76,7 +76,7 @@ export const consolidatedShowtimes = (
         !s.startsAtUtc,
     );
   }
-  const result = showtimes.map((s) => toShowtime(s.startsAt)).flat();
+  const result = showtimes.map((s) => formatDate(s.startsAt)).flat();
   return [...new Set(result)];
 };
 
@@ -85,7 +85,7 @@ export const getVariantDisplayTitle = (
   withFormatting: boolean = true,
 ) => {
   const showtime =
-    toShowtime(variant.startsAt, "ddd MMM D, YYYY h:mm A") +
+    formatDate(variant.startsAt) +
     (variant.virtual_event_timezone
       ? ` ${variant.virtual_event_timezone}`
       : "");

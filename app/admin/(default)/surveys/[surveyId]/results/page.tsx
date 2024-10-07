@@ -9,7 +9,7 @@ import EmptyListState from "../../../../../../components/empty-list-state";
 import { PageNameNew } from "../../../../../../components/page-name-new";
 import Link from "next/link";
 import * as React from "react";
-import { formatDate } from "../../../../../../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 
 export default function Page({ params }: any) {
   const { data: results } = useGetSurveyResultsQuery(params.surveyId);

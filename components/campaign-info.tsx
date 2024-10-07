@@ -5,8 +5,9 @@ import {
   SubscriberFilter,
 } from "../models/models";
 import * as React from "react";
-import { formatDate, fromDateStoredToDate } from "../utils/date";
+import { fromDateStoredToDate } from "../utils/date";
 import LabelAndValue from "@components/label-and-value";
+import { formatDate } from "@jumpcomedy/utils";
 
 function atLeastOneFilterExists(filters: SubscriberFilter[]): boolean {
   if (!filters || filters.length === 0) return false;

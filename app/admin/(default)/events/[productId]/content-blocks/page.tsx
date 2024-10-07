@@ -12,7 +12,7 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
 import AddContentBlock from "@components/add-content-block";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import EditContentBlock from "@components/edit-content-block";
 import TableLink from "@components/tables/table-link";
 import { useErrorHandler } from "@hooks/error-handler";

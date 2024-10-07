@@ -1,6 +1,6 @@
 import { Product, ProductVariant } from "../models/models";
-import { toShowtime } from "./date";
 import dayjs from "dayjs";
+import { formatDate } from "@jumpcomedy/utils";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -15,7 +15,7 @@ export const consolidatedShowtimes = (
       .filter((v) => v.display_showtime)
       .map(
         (v) =>
-          toShowtime(v.startsAt) +
+          formatDate(v.startsAt) +
           (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
       );
   } else {
@@ -23,7 +23,7 @@ export const consolidatedShowtimes = (
       .filter((v) => v.display_showtime)
       .map(
         (v) =>
-          toShowtime(v.startsAt) +
+          formatDate(v.startsAt) +
           (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
       );
   }

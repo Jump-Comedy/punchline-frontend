@@ -25,7 +25,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useErrorHandler } from "@hooks/error-handler";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { SelectInput } from "@components/forms/select-input";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";

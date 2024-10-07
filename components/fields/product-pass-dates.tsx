@@ -5,7 +5,7 @@ import useUpdateProductAttribute, {
   UpdateProductAttributeComponentProps,
 } from "@hooks/update-product-attribute";
 import DatePickerField from "@components/date-picker-field";
-import { formatDate2 } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 
 export default function ProductPassDates({
   product,
@@ -39,18 +39,18 @@ export default function ProductPassDates({
           <div>
             {product.passStartsAt && product.passEndsAt && (
               <div>
-                {formatDate2(product.passStartsAt)} to{" "}
-                {formatDate2(product.passEndsAt)}
+                {formatDate(product.passStartsAt)} to{" "}
+                {formatDate(product.passEndsAt)}
               </div>
             )}
             {!product.passStartsAt && !product.passEndsAt && (
               <div>No date limits</div>
             )}
             {product.passStartsAt && !product.passEndsAt && (
-              <div>Valid starting on {formatDate2(product.passStartsAt)} </div>
+              <div>Valid starting on {formatDate(product.passStartsAt)} </div>
             )}
             {!product.passStartsAt && product.passEndsAt && (
-              <div>Valid until {formatDate2(product.passEndsAt)}</div>
+              <div>Valid until {formatDate(product.passEndsAt)}</div>
             )}
           </div>
         }

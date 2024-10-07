@@ -16,7 +16,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import MetaAdSetStatus from "@components/ad-campaigns/meta-ad-set-status";
-import { formatDate2 } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
@@ -71,7 +71,7 @@ export default function Page({ params }: any) {
                     {adSet.name}
                   </TableLink>
                   <div className={"text-xs text-gray-500"}>
-                    {formatDate2(adSet.created_time)}
+                    {formatDate(adSet.created_time)}
                   </div>
                 </TableColumn>
                 <TableColumn>{adSet.id}</TableColumn>

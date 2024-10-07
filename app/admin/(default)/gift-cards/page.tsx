@@ -17,7 +17,7 @@ import ReactPaginate from "react-paginate";
 import EmptyListState from "@components/empty-list-state";
 import TableColumn from "@components/tables/table-column";
 import { PageNameNew } from "@components/page-name-new";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import DraftStatus from "@components/draft-status";
 import CreateGiftCard from "@components/create-gift-card";
 import { useDocumentTitle } from "usehooks-ts";

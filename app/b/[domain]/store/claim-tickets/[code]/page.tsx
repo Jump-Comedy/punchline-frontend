@@ -5,7 +5,7 @@ import {
   useCreateDraftOrderMutation,
   useGetDraftOrderInviteVariantsQuery,
 } from "@store/apiSlice";
-import { toShowtimeShort } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { TextInput } from "@components/forms/text-input";
 import { Form, Formik } from "formik";
 import CustomerPersonalInfoFields from "@components/customer-personal-info-fields";
@@ -191,7 +191,7 @@ export default function Page({ params }: any) {
                       </h1>
                       <p className="text-sm font-medium text-gray-500">
                         <span className="text-gray-900">
-                          {toShowtimeShort(v.startsAt)}
+                          {formatDate(v.startsAt)}
                         </span>
                       </p>
                     </div>

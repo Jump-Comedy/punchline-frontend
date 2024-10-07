@@ -6,7 +6,7 @@ import { AddDiscount } from "./add-discount";
 import { EditDiscount } from "./edit-discount";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
-import { formatDate } from "../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import toast from "react-hot-toast";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import Link from "next/link";

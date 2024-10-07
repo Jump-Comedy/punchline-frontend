@@ -5,7 +5,7 @@ import {
 } from "@store/apiSlice";
 import { Cart } from "@medusajs/medusa";
 import CustomerBasicInfo from "@components/customer-basic-info";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { TextInput } from "@components/forms/text-input";
 import * as React from "react";
 import { useState } from "react";

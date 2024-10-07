@@ -9,7 +9,7 @@ import { FaLink } from "react-icons/fa";
 import Link from "next/link";
 import EditCategory from "../../../../components/edit-category";
 import TableLink from "../../../../components/tables/table-link";
-import { formatDate } from "../../../../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { PageNameNew } from "../../../../components/page-name-new";
 import useProductCategories from "../../../../hooks/product-categories";
 import { useDocumentTitle } from "usehooks-ts";

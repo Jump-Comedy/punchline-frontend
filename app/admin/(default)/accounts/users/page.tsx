@@ -15,7 +15,7 @@ import {
   useDeleteAccountPrivilegeMutation,
   useUpdateAccountPrivilegeMutation,
 } from "@store/apiSlice";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page() {

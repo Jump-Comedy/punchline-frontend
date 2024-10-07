@@ -27,7 +27,7 @@ import EmptyListState from "./empty-list-state";
 import { makeSlugUrl } from "../utils/slug";
 import { selectAccount } from "../store/account-slice";
 import { useSelector } from "react-redux";
-import { formatDate } from "../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { scrollToTop } from "../utils/scroll-to-top";

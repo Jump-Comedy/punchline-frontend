@@ -13,7 +13,7 @@ import { PageName } from "../../../../../../../components/page-name";
 import { Message } from "../../../../../../../components/message";
 import { useLazyGetBatchJobLogsQuery } from "../../../../../../../store/apiSlice";
 import { BatchJobLog } from "../../../../../../../models/models";
-import { formatDate } from "../../../../../../../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";

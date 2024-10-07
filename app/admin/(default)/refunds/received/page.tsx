@@ -4,11 +4,11 @@ import { useGetReturnsQuery } from "@store/apiSlice";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import CustomerBasicInfo from "@components/customer-basic-info";
-import { toShowtime } from "@utils/date";
 import { formatAmount } from "@utils/price";
 import { RefundTabs } from "@components/refund-tabs";
 import TableLink from "@components/tables/table-link";
 import { useDocumentTitle } from "usehooks-ts";
+import { formatDate } from "@jumpcomedy/utils";
 
 export default function Page() {
   useDocumentTitle("Completed Refunds");
@@ -39,7 +39,7 @@ export default function Page() {
                 <TableColumn>
                   {r.items.map((r) => (
                     <div key={r.item_id}>
-                      {r.item.title} / {toShowtime(r.item.variant?.startsAt)}
+                      {r.item.title} / {formatDate(r.item.variant?.startsAt)}
                       <div className={"text-gray-500"}>
                         Quantity: {r.requested_quantity}
                       </div>

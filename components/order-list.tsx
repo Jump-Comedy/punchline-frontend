@@ -1,7 +1,7 @@
 "use client";
 import { formatAmount } from "../utils/price";
 import { Order } from "@medusajs/medusa";
-import { formatDate2 } from "../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import CustomerBasicInfo from "./customer-basic-info";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
@@ -56,7 +56,7 @@ const itemsInfo = (order: Order) => {
       <div key={i.id} className={"flex flex-col"}>
         <div>{i.variant.product?.title}</div>
         <div>
-          {formatDate2(i.variant.startsAt, {
+          {formatDate(i.variant.startsAt, {
             hide_year_if_current: true,
           })}{" "}
           ({i.quantity})
@@ -136,7 +136,7 @@ export default function OrderList({ orders }: OrderListProps) {
                             <div>{paymentLogo(order)}</div>
                           </div>
                           <div>
-                            {formatDate2(order.created_at, {
+                            {formatDate(order.created_at, {
                               format: "MMM D, 'YY h:mm A",
                               hide_year_if_current: true,
                             })}

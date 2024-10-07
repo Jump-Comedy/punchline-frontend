@@ -1,4 +1,3 @@
-import { toShowtime } from "../utils/date";
 import { formatAmount } from "../utils/price";
 import EmptyListState from "./empty-list-state";
 import { FaCircleMinus, FaCirclePlus } from "react-icons/fa6";
@@ -6,12 +5,13 @@ import { FaCheckCircle } from "react-icons/fa";
 import TableWrapper from "./tables/table-wrapper";
 import TableColumn from "./tables/table-column";
 import React, { useState } from "react";
+import { formatDate } from "@jumpcomedy/utils";
 
 const itemName = (item: any) => (
   <div className={"flex flex-col"}>
     <div className={"text-lg font-bold"}>{item.productTitle}</div>
-    <div className={"text-gray-500"}>{toShowtime(item.showtime)}</div>
-    {item.variantTitle && item.variantTitle !== toShowtime(item.showtime) && (
+    <div className={"text-gray-500"}>{formatDate(item.showtime)}</div>
+    {item.variantTitle && item.variantTitle !== formatDate(item.showtime) && (
       <div className={"text-gray-500"}>{item.variantTitle}</div>
     )}
   </div>

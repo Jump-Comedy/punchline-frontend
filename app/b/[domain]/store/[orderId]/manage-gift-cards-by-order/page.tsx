@@ -7,7 +7,7 @@ import CopyToClipboard from "@components/copy-to-clipboard";
 import { FaCopy } from "react-icons/fa6";
 import SendGiftCard from "@components/send-gift-card";
 import { PageNameNew } from "@components/page-name-new";
-import { formatDate2 } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
@@ -26,7 +26,7 @@ export default function Page({ params }: any) {
             Welcome {purchased_gift_cards[0].customer_name} - on this page you
             can manage the gift cards you have purchased as part of Order #
             {purchased_gift_cards[0].order_display_id} on{" "}
-            {formatDate2(purchased_gift_cards[0].order_created_at)}
+            {formatDate(purchased_gift_cards[0].order_created_at)}
           </p>
           <div className={"flex flex-wrap gap-4"}>
             {purchased_gift_cards.map((p) => (

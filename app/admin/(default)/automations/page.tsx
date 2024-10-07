@@ -11,7 +11,7 @@ import EmptyListState from "@components/empty-list-state";
 import Link from "next/link";
 import { useSetAutomationStatusMutation } from "@store/apiSlice";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { useDeleteAutomationMutation } from "@store/adsSlice";

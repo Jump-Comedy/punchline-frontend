@@ -3,7 +3,7 @@ import TableWrapper from "@components/tables/table-wrapper";
 import { useReferralLinks } from "@hooks/referral-links";
 import TableColumn from "@components/tables/table-column";
 import React, { useState } from "react";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { PageNameNew } from "@components/page-name-new";
 import { Form, Formik, FormikProps } from "formik";
 import { useErrorHandler } from "@hooks/error-handler";
@@ -43,7 +43,7 @@ const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
 };
 export default function Page() {
   const { referralLinks, refetch } = useReferralLinks();
-  const {account} = useAccount();
+  const { account } = useAccount();
   const [showAddModal, setShowAddModal] = useState(false);
   const [showCopyEventLinkModal, setShowCopyEventLinkModal] =
     useState<ReferralLink>();

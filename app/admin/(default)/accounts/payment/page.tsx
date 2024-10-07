@@ -28,9 +28,9 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
-import { formatDate } from "@utils/date";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useDocumentTitle } from "usehooks-ts";
+import { formatDate } from "@jumpcomedy/utils";
 
 const currencies = [
   { label: "Canadian Dollars", value: "cad" },

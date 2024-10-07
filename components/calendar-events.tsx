@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { isMobile } from "react-device-detect";
-import { formatDate2 } from "../utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import format from "date-fns/format";
 import parse from "date-fns/parse";
 import startOfWeek from "date-fns/startOfWeek";
@@ -68,7 +68,7 @@ const EventDisplayAgenda = ({ event }: { event: CalendarEvent }) => {
           {event.title}
         </div>
         <div className={"text-md text-gray-500"}>
-          {formatDate2(event.startsAt, { format: "ddd MMM D, h:mm A" })}
+          {formatDate(event.startsAt)}
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ import {
 import { useStoreUser } from "@hooks/store-user";
 import { PaginationInput, usePagination } from "@hooks/pagination";
 import ReactPaginate from "react-paginate";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { formatAmount } from "@utils/price";
 import Link from "next/link";
 import LinkButton from "@components/forms/link-button";

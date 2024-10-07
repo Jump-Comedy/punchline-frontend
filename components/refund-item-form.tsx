@@ -1,5 +1,4 @@
 import { Form, Formik, FormikProps } from "formik";
-import { toShowtime } from "../utils/date";
 import { formatAmount } from "../utils/price";
 import { ItemServiceFeeInfo } from "../models/models";
 import { SelectInput } from "./forms/select-input";
@@ -8,6 +7,7 @@ import { LineItem, Order, ReturnItem } from "@medusajs/medusa";
 import { addError, addSuccess } from "../store/messages-slice";
 import { useMedusa } from "../hooks/medusa";
 import { useAppDispatch } from "../store/store";
+import { formatDate } from "@jumpcomedy/utils";
 
 type RefundValues = {
   refundQuantity: number;
@@ -183,7 +183,7 @@ export default function RefundItemForm({
                     {item.variant.product.title}
                   </div>
                   <div className={"text-gray-500"}>
-                    {toShowtime(item.variant.startsAt)}
+                    {formatDate(item.variant.startsAt)}
                   </div>
                 </div>
 

@@ -1,6 +1,6 @@
 import RatingStars from "@components/rating-stars";
 import { getVariantShowtimeOnly } from "@components/variant-info";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import * as React from "react";
 import { Customer, Review } from "@models/models";
 import { FaCircleCheck, FaCopy } from "react-icons/fa6";

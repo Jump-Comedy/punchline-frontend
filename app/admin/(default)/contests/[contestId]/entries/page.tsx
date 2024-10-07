@@ -1,7 +1,7 @@
 "use client";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import EmptyListState from "@components/empty-list-state";
 import { PageName } from "@components/page-name";
 import * as React from "react";

@@ -2,7 +2,7 @@
 import useSeatingCharts from "@hooks/seating-charts";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import EmptyListState from "@components/empty-list-state";
 import { useState } from "react";
 import CreateSeatingChart from "@components/create-seating-chart";

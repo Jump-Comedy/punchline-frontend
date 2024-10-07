@@ -5,7 +5,7 @@ import {
   useDeleteCampaignMutation,
   useLazyGetCampaignsQuery,
 } from "@store/apiSlice";
-import { formatDate, MONTH_DAY_TIME_FORMAT } from "@utils/date";
+import { MONTH_DAY_TIME_FORMAT } from "@utils/date";
 import { MarketingTabs } from "@components/mailing-list-tabs";
 import EmptyListState from "@components/empty-list-state";
 import TableLink from "@components/tables/table-link";
@@ -27,6 +27,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { useDocumentTitle } from "usehooks-ts";
 import { useCloneEmailCampaignMutation } from "@store/adsSlice";
+import { formatDate } from "@jumpcomedy/utils";
 
 const defaultThumbnail =
   "https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -84,7 +85,8 @@ const statusInfo = (c: Campaign) => (
         <div className={"text-blue-500 font-bold"}>Scheduled</div>
         <div className={"text-gray-500 text-xs"}>
           {" "}
-          for {formatDate(c.scheduledAt as Date, MONTH_DAY_TIME_FORMAT)}
+          for{" "}
+          {formatDate(c.scheduledAt as Date, { format: MONTH_DAY_TIME_FORMAT })}
         </div>
       </div>
     )}
@@ -94,7 +96,7 @@ const statusInfo = (c: Campaign) => (
           Sent to {c.sentToCount}{" "}
         </div>
         <div className={"text-gray-500 text-xs"}>
-          at {formatDate(c.sentAt, MONTH_DAY_TIME_FORMAT)}
+          at {formatDate(c.sentAt, { format: MONTH_DAY_TIME_FORMAT })}
         </div>
       </div>
     )}
@@ -102,7 +104,8 @@ const statusInfo = (c: Campaign) => (
       <div className={"flex flex-col"}>
         <div className={"text-yellow-600 font-bold"}>Draft</div>
         <div className={"text-gray-500 text-xs"}>
-          Updated at {formatDate(c.updated_at, MONTH_DAY_TIME_FORMAT)}
+          Updated at{" "}
+          {formatDate(c.updated_at, { format: MONTH_DAY_TIME_FORMAT })}
         </div>
       </div>
     )}

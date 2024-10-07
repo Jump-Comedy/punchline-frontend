@@ -23,7 +23,7 @@ import SingleImageUploadAndDisplay from "@components/linktree/single-image-uploa
 import SmallThumbnail from "@components/small-thumbnail";
 import { SelectInput } from "@components/forms/select-input";
 import { PRIZE_PERIODS } from "@utils/reference";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 const humanizeDuration = require("humanize-duration");
 

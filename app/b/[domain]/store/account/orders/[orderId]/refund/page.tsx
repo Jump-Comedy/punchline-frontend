@@ -3,7 +3,7 @@ import { PageName } from "@components/page-name";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import { useGetOrderDetailQuery } from "@store/apiSlice";
-import { toShowtime } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { Form, Formik } from "formik";
 import Button from "@components/forms/button";
 import { useMedusa } from "@hooks/medusa";
@@ -61,7 +61,7 @@ export default function Page({ params }: any) {
                 {order.items.map((i, idx) => (
                   <tr key={i.id}>
                     <TableColumn>{i.title}</TableColumn>
-                    <TableColumn>{toShowtime(i.variant.startsAt)}</TableColumn>
+                    <TableColumn>{formatDate(i.variant.startsAt)}</TableColumn>
                     <TableColumn>
                       {i.refundable !== 0 && (
                         <select

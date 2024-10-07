@@ -6,7 +6,7 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import TableLink from "@components/tables/table-link";
 import EmptyListState from "@components/empty-list-state";
-import { formatDate2 } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useState } from "react";
 import MetaCloneCampaign from "@components/meta-clone-campaign";
 import { useDocumentTitle } from "usehooks-ts";
@@ -46,7 +46,7 @@ export default function Page() {
                   >
                     {ad.name}
                     <div className={"text-gray-500 text-xs"}>
-                      {formatDate2(ad.inserted_at)}
+                      {formatDate(ad.inserted_at)}
                     </div>
                   </TableLink>
                 </TableColumn>

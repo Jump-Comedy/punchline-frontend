@@ -11,7 +11,7 @@ import { EventListFilterTypes, Product } from "@models/models";
 import Select, { SingleValue } from "react-select";
 import "react-data-grid/lib/styles.css";
 import DataGrid from "react-data-grid";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useRef, useState } from "react";

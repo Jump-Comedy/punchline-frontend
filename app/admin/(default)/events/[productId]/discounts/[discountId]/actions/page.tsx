@@ -16,7 +16,7 @@ import {
   useDeleteDiscountCodeEmailActionMutation,
   useSaveDiscountCodeEmailActionMutation,
 } from "@store/apiSlice";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { EventTabs } from "@components/event-tabs";
 import Link from "next/link";
 import useProduct from "@hooks/product";

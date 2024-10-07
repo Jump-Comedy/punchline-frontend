@@ -7,49 +7,8 @@ export const SHOWTIME_FORMAT_DISPLAY = "MMM D, YYYY h:mm A";
 export const MONTH_DAY_TIME_FORMAT = "MMM D, h:mm A";
 export const SHOWTIME_FORMAT_STORED = "YYYY-MM-DDTHH:mm";
 
-export const toShowtime = (
-  showtime: string,
-  format = SHOWTIME_FORMAT_DISPLAY,
-): string => {
-  if (!showtime) return "";
-  const date = dayjs(showtime, SHOWTIME_FORMAT_STORED);
-  if (date.isValid()) {
-    return date.format(format);
-  }
-  return showtime;
-};
-
-export const toShowtimeShort = (showtime: string): string => {
-  if (!showtime) return "";
-  const date = dayjs(showtime, SHOWTIME_FORMAT_STORED);
-  if (date.isValid()) {
-    return date.format("ddd MMM D, h:mm A");
-  }
-  return showtime;
-};
-
-export const formatDate = (
-  fullDateString: string | Date,
-  format = SHOWTIME_FORMAT_DISPLAY,
-): string => {
-  return dayjs(fullDateString).format(format);
-};
-
-export const formatDate2 = (
-  fullDateString: string | Date,
-  options?: { format?: string; hide_year_if_current?: boolean },
-): string => {
-  let format = options?.format ? options.format : SHOWTIME_FORMAT_DISPLAY;
-  const hide_year_if_current = options?.hide_year_if_current
-    ? options.hide_year_if_current
-    : false;
-  if (hide_year_if_current) {
-    const date = dayjs(fullDateString);
-    if (date.get("year") === dayjs().get("year")) {
-      format = "MMM D, h:mm A";
-    }
-  }
-  return dayjs(fullDateString).format(format);
+export const formatOffsetDate = (offset: number): string => {
+  return dayjs.unix(offset).format(SHOWTIME_FORMAT_DISPLAY);
 };
 
 export const formatDateStored = (fullDateString: string): string => {
@@ -63,8 +22,4 @@ export const fromDateStoredToDate = (date: string, timezone?: string): Date => {
   } else {
     return dayjs(date, SHOWTIME_FORMAT_STORED).toDate();
   }
-};
-
-export const formatOffsetDate = (offset: number): string => {
-  return dayjs.unix(offset).format(SHOWTIME_FORMAT_DISPLAY);
 };

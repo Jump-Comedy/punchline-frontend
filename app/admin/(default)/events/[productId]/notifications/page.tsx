@@ -10,7 +10,7 @@ import { useState } from "react";
 import TableWrapper from "@components/tables/table-wrapper";
 import EmptyListState from "@components/empty-list-state";
 import TableColumn from "@components/tables/table-column";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import AddProductNotification from "@components/add-product-notification";
 import TableActionHeader from "@components/tables/table-action-header";
 import { PageNameNew } from "@components/page-name-new";

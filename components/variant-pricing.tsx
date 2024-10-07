@@ -3,7 +3,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { MoneyAmount, PriceList } from "@medusajs/medusa";
 import { useMedusa } from "@hooks/medusa";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import PriceListFields from "@components/price-list-fields";
 import "react-datepicker/dist/react-datepicker.css";
 import PriceFields from "@components/price-fields";

@@ -9,7 +9,7 @@ import CreateContest from "@components/create-contest";
 import useContests from "@hooks/contests";
 import SmallThumbnail from "@components/small-thumbnail";
 import CopyUrl from "@components/copy-url";
-import { formatDate } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import DeleteContestButton from "@components/delete-contest-button";
 
 export default function Page() {

@@ -16,7 +16,7 @@ import TableWrapper from "@components/tables/table-wrapper";
 import { PageNameNew } from "@components/page-name-new";
 import TableColumn from "@components/tables/table-column";
 import { useDocumentTitle } from "usehooks-ts";
-import { formatDate2 } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import TableLink from "@components/tables/table-link";
 import CreateDigitalProduct from "@components/create-digital-product";
 
@@ -78,7 +78,7 @@ export default function Page() {
                     </TableLink>
 
                     <div className={"text-gray-500 text-xs"}>
-                      {formatDate2(p.created_at)}
+                      {formatDate(p.created_at)}
                     </div>
                   </TableColumn>
                   <TableColumn>

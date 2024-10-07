@@ -11,11 +11,7 @@ import { FaInfo, FaTrash } from "react-icons/fa";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { EditableField } from "@components/forms/editable-field";
 import ShowtimeSelector from "@components/showtime-selector";
-import {
-  formatDate,
-  formatDateStored,
-  fromDateStoredToDate,
-} from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { TextInput } from "@components/forms/text-input";
 import { SelectInput } from "@components/forms/select-input";
 import AddParticipantToVariant from "@components/add-participant-to-variant";
@@ -34,6 +30,7 @@ import VariantInventory from "@components/fields/variant-inventory";
 import { formatAmount } from "@utils/price";
 import VariantThumbnail from "@components/fields/variant-thumbnail";
 import VariantLowStockMessage from "@components/fields/variant-low-stock-message";
+import { formatDateStored, fromDateStoredToDate } from "@utils/date";
 
 function getCustomerPaysPrice(variant: ProductVariant) {
   return formatAmount(

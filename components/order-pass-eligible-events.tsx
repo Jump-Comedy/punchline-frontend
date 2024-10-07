@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { VariantSeating } from "@utils/seating";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import Image from "next/image";
-import { formatDate, toShowtimeShort } from "@utils/date";
+import { formatDate } from "@jumpcomedy/utils";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useMedusa } from "@hooks/medusa";
 import { SeatNumberAndId } from "@utils/seating-map/seat";
@@ -75,7 +75,7 @@ const Fields = ({
         </figure>
         <div className="card-body">
           <h2 className="card-title">{event.title}</h2>
-          <p>{toShowtimeShort(variant.startsAt)}</p>
+          <p>{formatDate(variant.startsAt)}</p>
           <p>
             {passes.map((p, index) => (
               <div key={p.id}>

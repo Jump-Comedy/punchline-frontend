@@ -11,7 +11,7 @@ import {
   useLazyGetParticipantQuery,
 } from "../../store/apiSlice";
 import { Form, Formik, FormikProps } from "formik";
-import { formatDateStored, toShowtime } from "../../utils/date";
+import { formatDateStored } from "../../utils/date";
 import { DropdownMultipleCombobox } from "../participant-picker";
 import {
   Participant,
@@ -43,6 +43,8 @@ import { ActionMeta } from "react-select";
 import TiptapEditor from "@components/tiptap-editor";
 import SelectVenue from "@components/select-venue";
 import toast from "react-hot-toast";
+import format from "date-fns/format";
+import { formatDate } from "@jumpcomedy/utils";
 
 type EventFormFieldsProps = {
   onSubmit: (a: EventValues) => void;
@@ -573,7 +575,7 @@ export function EventFormFields({
                           id={`show-${i}`}
                         >
                           {show.variantId
-                            ? toShowtime(show.startDateTime)
+                            ? formatDate(show.startDateTime)
                             : "Create New Show"}
                         </a>
 
