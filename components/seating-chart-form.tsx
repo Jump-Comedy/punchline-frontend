@@ -18,7 +18,7 @@ export default function SeatingChartForm({
   const stageContainer = useRef(null);
   useEffect(() => {
     if (!app || !seatingChartContainer || !stageContainer) return;
-    if (app && !seatingChartContainer) {
+    if (app) {
       app.stage.removeChildren();
     }
     const load = async () => {
