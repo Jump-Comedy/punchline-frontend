@@ -55,6 +55,7 @@ export default function VariantSeatingManager({
   const [updateSeatPrices] = useUpdateSeatPricesMutation();
   const [variant, setVariant] = useState<ProductVariant>();
   const [showPriceDialog, setShowPriceDialog] = useState(false);
+  const [selectionMode, setSelectionMode] = useState(false);
   const [selectedSeats, setSelectedSeats] = useState<OnAdminSeatSelectProps>({
     openSeats: [],
     blockedSeats: [],
@@ -76,6 +77,7 @@ export default function VariantSeatingManager({
       setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
       setShowPriceDialog(false);
       setRender((r) => r + 1);
+      setSelectionMode(false);
     },
     { successMessage: "Prices updated" },
   );
@@ -88,6 +90,7 @@ export default function VariantSeatingManager({
       }).unwrap();
       setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
       setRender((r) => r + 1);
+      setSelectionMode(false);
     },
     { successMessage: "Seats blocked" },
   );
@@ -100,6 +103,7 @@ export default function VariantSeatingManager({
       }).unwrap();
       setSelectedSeats((s) => ({ blockedSeats: [], openSeats: [] }));
       setRender((r) => r + 1);
+      setSelectionMode(false);
     },
     { successMessage: "Seats unblocked" },
   );
@@ -156,10 +160,13 @@ export default function VariantSeatingManager({
                 <div className={"flex gap-x-2 items-center"}>
                   <input
                     type={"checkbox"}
+                    defaultChecked={false}
+                    checked={selectionMode}
                     className={"toggle toggle-success"}
-                    onChange={(e) => {
+                    onClick={(e) => {
                       if (seatingChartContainer.setRubberbrand) {
-                        seatingChartContainer.setRubberbrand(e.target.checked);
+                        seatingChartContainer.setRubberbrand(!selectionMode);
+                        setSelectionMode(!selectionMode);
                       }
                     }}
                   />
