@@ -66,12 +66,6 @@ export default function Page() {
         >
           My Templates
         </button>
-        <button
-          className={`join-item btn btn-outline ${tabType === TabType.PREDEFINED ? "btn-primary" : ""}`}
-          onClick={() => setTabType(TabType.PREDEFINED)}
-        >
-          Pre-Built Templates
-        </button>
       </div>
       <div className={"flex flex-wrap gap-6 mt-2"}>
         {products.length > 0 && tabType === TabType.PRODUCT && (
