@@ -2,9 +2,9 @@ import { useAddVariantMutation } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { Form, Formik } from "formik";
 import ShowtimeSelector from "@components/showtime-selector";
-import { formatDate } from "@jumpcomedy/utils";
 import * as React from "react";
 import { ProductVariant } from "@models/models";
+import { formatDateStored } from "@utils/date";
 
 type AddVariantProps = {
   onSuccess: (variant: ProductVariant) => void;
@@ -50,7 +50,7 @@ export default function AddVariant({
                   onChange={(date: Date) => {
                     props.setFieldValue(
                       "starts_at",
-                      formatDate(date.toString()),
+                      formatDateStored(date.toString()),
                     );
                   }}
                 />
