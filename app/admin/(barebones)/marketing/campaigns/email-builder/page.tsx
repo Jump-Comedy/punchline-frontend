@@ -102,12 +102,16 @@ export default function Page() {
         setTitle(c.name);
         setDesign(c.editorContent);
       }
+      if (!templateId && !campaignId) {
+        setTitle("New Campaign");
+        setDesign(`{"content":[],"root":{"props":{}},"zones":{}}`);
+      }
       dispatch(setIsLoading(false));
     };
     onReady();
   }, [campaignId, templateId]);
 
-  if (!design && (campaignId || templateId)) return <div>Loading...</div>;
+  if (!design) return <div>Loading...</div>;
   return (
     <div>
       <HtmlBuilder2
