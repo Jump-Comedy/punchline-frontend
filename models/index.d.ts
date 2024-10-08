@@ -65,5 +65,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     pass_usage_limit: number;
     rank: number;
     order_email_message: string;
+    on_sale_notification_email_message: string;
   }
 }

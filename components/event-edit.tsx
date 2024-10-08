@@ -34,6 +34,7 @@ import ProductHandle from "@components/fields/product-handle";
 import PageSectionHeader from "@components/page-section-header";
 import ProductCategories from "@components/fields/product-categories";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
+import ProductOnSaleNotificationEmailMessage from "@components/fields/product-on-sale-notification-email-message";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -287,6 +288,12 @@ export default function EventEdit({
             </GridItem>
             <ProductOrderEmailMessage product={product} onSave={onSave} />
             <ProductFeaturedProducts product={product} onSave={onSave} />
+            {product.availableAt && (
+              <ProductOnSaleNotificationEmailMessage
+                product={product}
+                onSave={onSave}
+              />
+            )}
           </div>
         )}
       </div>
