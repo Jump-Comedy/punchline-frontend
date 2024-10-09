@@ -53,7 +53,7 @@ export default function Page() {
                   <TableLink href={`/admin/contests/${c.id}/edit`}>
                     {c.name}
                     <div className={"text-xs text-gray-500"}>
-                      {formatDate(c.inserted_at)}
+                      {formatDate(c.inserted_at, { hide_day: true })}
                     </div>
                   </TableLink>
                 </TableColumn>

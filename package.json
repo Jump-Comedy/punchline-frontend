@@ -16,7 +16,7 @@
     "@fontsource/roboto": "^4.5.8",
     "@headlessui/react": "^1.7.14",
     "@heroicons/react": "1.0.6",
-    "@jumpcomedy/utils": "^1.0.16",
+    "@jumpcomedy/utils": "^1.0.17",
     "@measured/puck": "^0.16.0",
     "@medusajs/medusa-js": "6.1.4",
     "@paypal/react-paypal-js": "^8.5.0",
