@@ -12,14 +12,23 @@ export default function SurveyForm({ survey }: { survey: Survey }) {
   const [submitSurvey] = useSubmitSurveyMutation();
   const [submitted, setSubmitted] = useState(false);
   const locationInfo = useLocationInfo();
-  const submit = useErrorHandler(async (values) => {
-    await submitSurvey({
-      ...values,
-      locationInfo,
-      surveyId: survey.id,
-    }).unwrap();
-    setSubmitted(true);
-  });
+  const [submitting, setSubmitting] = useState(false);
+  const submit = useErrorHandler(
+    async (values) => {
+      setSubmitting(true);
+      await submitSurvey({
+        ...values,
+        locationInfo,
+        surveyId: survey.id,
+      }).unwrap();
+      setSubmitted(true);
+    },
+    {
+      onErrorHandler: () => {
+        setSubmitting(false);
+      },
+    },
+  );
 
   return (
     <div>
@@ -46,7 +55,9 @@ export default function SurveyForm({ survey }: { survey: Survey }) {
                 </div>
               ))}
               <div>
-                <button className={"btn btn-primary"}>Submit</button>
+                <button disabled={submitting} className={"btn btn-primary"}>
+                  Submit
+                </button>
               </div>
             </Form>
           )}
