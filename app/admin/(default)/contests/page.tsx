@@ -34,7 +34,6 @@ export default function Page() {
               <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Game</TableColumn>
               <TableColumn heading={true}>Entries</TableColumn>
-              <TableColumn heading={true}>Created At</TableColumn>
               <TableColumn heading={true}>Download QR Code</TableColumn>
               <TableColumn heading={true}>Delete</TableColumn>
             </tr>
@@ -53,6 +52,9 @@ export default function Page() {
                 <TableColumn>
                   <TableLink href={`/admin/contests/${c.id}/edit`}>
                     {c.name}
+                    <div className={"text-xs text-gray-500"}>
+                      {formatDate(c.inserted_at)}
+                    </div>
                   </TableLink>
                 </TableColumn>
                 <TableColumn>{c.game.name}</TableColumn>
@@ -61,7 +63,6 @@ export default function Page() {
                     Entries
                   </TableLink>
                 </TableColumn>
-                <TableColumn>{formatDate(c.inserted_at)}</TableColumn>
                 <TableColumn>
                   <div className={"flex items-center gap-x-2"}>
                     <CopyUrl path={`/store/play?key=${c.key}`}>
