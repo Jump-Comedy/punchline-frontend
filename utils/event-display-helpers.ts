@@ -1,6 +1,7 @@
 import { Product, ProductVariant } from "../models/models";
 import dayjs from "dayjs";
 import { formatDate } from "@jumpcomedy/utils";
+import { Cart } from "@medusajs/medusa";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -52,7 +53,7 @@ export function firstVariantCanBeAddedToCart(product: Product) {
   }
 }
 
-export const isAvailableForSale = (product: Product): boolean => {
+export const isAvailableForSale = (product: Product, cart: Cart): boolean => {
   if (!product.availableAt) {
     return true;
   } else {
@@ -62,7 +63,11 @@ export const isAvailableForSale = (product: Product): boolean => {
     const availableAt = dayjs(product.availableAt).tz(
       product.venueArrangement.venue.timezone,
     );
-    return today.isSameOrAfter(availableAt);
+    const date_check_ok = today.isSameOrAfter(availableAt);
+    const pre_sale_check_ok = (
+      cart.context.pre_sale_auths as { product_id: string }[]
+    )?.find((auth) => auth.product_id === product.id);
+    return date_check_ok || pre_sale_check_ok;
   }
 };
 

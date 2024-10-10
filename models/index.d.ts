@@ -66,5 +66,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     rank: number;
     order_email_message: string;
     on_sale_notification_email_message: string;
+    pre_sale_code: string;
   }
 }

@@ -31,6 +31,9 @@ import ProductDetailImageAndTitleMobile from "@components/product-detail-image-a
 import ProductDetailTitleDesktop from "@components/product-detail-title-desktop";
 import ProductDetailContainer from "@components/product-detail-container";
 import FeaturedProducts from "@components/featured-products";
+import { useCart } from "@hooks/cart";
+import { Cart } from "@medusajs/medusa";
+import PreSaleCodeForm from "@components/pre-sale-code-form";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -41,6 +44,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
   const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
   const [availableForSale, setIsAvailableForSale] = useState(false);
   const [thumbnail, setThumbnail] = useState(product.thumbnail);
+  const cart = useCart();
   const {
     addToCart,
     loadingAddToCart,
@@ -78,9 +82,9 @@ export default function EventProductDetail({ product }: { product: Product }) {
     if (product.activeVariants.length !== 0) {
       setVariantId(product.activeVariants[0].id as string);
     }
-    setIsAvailableForSale(isAvailableForSale(product));
+    setIsAvailableForSale(isAvailableForSale(product, cart as Cart));
     setShowAddToBag(firstVariantCanBeAddedToCart(product));
-  }, [product, setVariantId]);
+  }, [product, setVariantId, cart]);
 
   if (product === undefined || hasPricesForCartRegion === undefined)
     return <></>;
@@ -99,6 +103,13 @@ export default function EventProductDetail({ product }: { product: Product }) {
               type={"success"}
               title={"Availability"}
             />
+            {product.pre_sale_code && (
+              <PreSaleCodeForm
+                product_id={product.id}
+                pre_sale_code={product.pre_sale_code}
+              />
+            )}
+
             <NotifyWhenProductAvailableForm productId={product.id} />
           </div>
         )}

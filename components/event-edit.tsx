@@ -201,6 +201,48 @@ export default function EventEdit({
             />
             <ProductAddToCartMessage product={product} onSave={onSave} />
             <GridItem
+              label={"External Order Link"}
+              tooltip={
+                "Sometimes you want a show to be on Jump but are selling it elsewhere. Specifying a link will give the customer the option to go to that page from the Jump event page."
+              }
+            >
+              <EditableField
+                initialValues={{
+                  name: "external_order_url",
+                  value: product.externalOrderUrl,
+                }}
+                onSave={handleAttributeSave}
+                display={product.externalOrderUrl}
+                emptyDisplay={"None, this event is sold on Jump."}
+              >
+                {(props: any) => (
+                  <TextInput name="value" label={"External Order Link"} />
+                )}
+              </EditableField>
+            </GridItem>
+            <GridItem
+              label={"Embed Widget Message (Only for Widgets)"}
+              tooltip={
+                "This is shown in some widgets when inventory is low. It not specified, the default message of 'Low Inventory' is shown."
+              }
+            >
+              <EditableField
+                initialValues={{
+                  name: "low_inventory_message",
+                  value: product.lowInventoryMessage,
+                }}
+                onSave={handleAttributeSave}
+                display={product.lowInventoryMessage}
+                emptyDisplay={"None"}
+              >
+                {(props: any) => (
+                  <TextInput name="value" label={"Low Stock Message"} />
+                )}
+              </EditableField>
+            </GridItem>
+            <ProductOrderEmailMessage product={product} onSave={onSave} />
+            <ProductFeaturedProducts product={product} onSave={onSave} />
+            <GridItem
               label={"Event On-Sale Date"}
               tooltip={
                 "If specified, the event remains published but cannot be purchased. Instead, a form is shown to the user where they can enter their email to get notified when the event does go on sale."
@@ -246,53 +288,33 @@ export default function EventEdit({
                 )}
               </EditableField>
             </GridItem>
-            <GridItem
-              label={"External Order Link"}
-              tooltip={
-                "Sometimes you want a show to be on Jump but are selling it elsewhere. Specifying a link will give the customer the option to go to that page from the Jump event page."
-              }
-            >
-              <EditableField
-                initialValues={{
-                  name: "external_order_url",
-                  value: product.externalOrderUrl,
-                }}
-                onSave={handleAttributeSave}
-                display={product.externalOrderUrl}
-                emptyDisplay={"None, this event is sold on Jump."}
-              >
-                {(props: any) => (
-                  <TextInput name="value" label={"External Order Link"} />
-                )}
-              </EditableField>
-            </GridItem>
-            <GridItem
-              label={"Embed Widget Message (Only for Widgets)"}
-              tooltip={
-                "This is shown in some widgets when inventory is low. It not specified, the default message of 'Low Inventory' is shown."
-              }
-            >
-              <EditableField
-                initialValues={{
-                  name: "low_inventory_message",
-                  value: product.lowInventoryMessage,
-                }}
-                onSave={handleAttributeSave}
-                display={product.lowInventoryMessage}
-                emptyDisplay={"None"}
-              >
-                {(props: any) => (
-                  <TextInput name="value" label={"Low Stock Message"} />
-                )}
-              </EditableField>
-            </GridItem>
-            <ProductOrderEmailMessage product={product} onSave={onSave} />
-            <ProductFeaturedProducts product={product} onSave={onSave} />
             {product.availableAt && (
-              <ProductOnSaleNotificationEmailMessage
-                product={product}
-                onSave={onSave}
-              />
+              <>
+                <ProductOnSaleNotificationEmailMessage
+                  product={product}
+                  onSave={onSave}
+                />
+                <GridItem
+                  label={"Pre-Sale Code"}
+                  tooltip={
+                    "When available date is set, allows customers to still purchase using this code."
+                  }
+                >
+                  <EditableField
+                    initialValues={{
+                      name: "pre_sale_code",
+                      value: product.pre_sale_code,
+                    }}
+                    onSave={handleAttributeSave}
+                    display={product.pre_sale_code}
+                    emptyDisplay={"No pre-sale code specified."}
+                  >
+                    {(props: any) => (
+                      <TextInput name="value" label={"Pre-Sale Code"} />
+                    )}
+                  </EditableField>
+                </GridItem>
+              </>
             )}
           </div>
         )}
