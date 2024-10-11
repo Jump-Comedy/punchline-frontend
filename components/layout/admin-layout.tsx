@@ -40,6 +40,7 @@ import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
 import { FaCircleNodes, FaCube, FaHouse } from "react-icons/fa6";
+import useLogoutAdminUser from "@hooks/logout-admin-user";
 
 type NavItem = {
   name: string;
@@ -282,11 +283,10 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [navigation, setNavigation] = useState<NavItem[]>([]);
   const { loggedIn, hasRole, hasPrivilege, hasFullPrivilege } = useAdminUser();
-  const [logoutAdminUser] = useLogoutAdminUserMutation();
+  const { logout } = useLogoutAdminUser();
   const pathname = usePathname() as string;
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
-  const posthog = usePostHog();
   const nav = getNav();
 
   useEffect(() => {
@@ -316,12 +316,6 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
     });
   }, [account]);
 
-  const logout = async () => {
-    logoutAdminUser();
-    localStorage.removeItem("accountId");
-    posthog.reset();
-    window.location.href = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/logout`;
-  };
   return (
     <>
       <Head>
@@ -556,7 +550,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                         <Menu.Item key="logout">
                           {({ active }) => (
                             <a
-                              onClick={logout}
+                              onClick={() => logout()}
                               href="#"
                               className={classNames(
                                 active ? "bg-gray-100" : "",

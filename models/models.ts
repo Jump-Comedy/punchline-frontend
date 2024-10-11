@@ -278,6 +278,7 @@ export type Account = {
   additionalCheckoutFields: AdditionalCheckoutField[];
   analytics_elements: AnalyticsElement[];
   platform_id: number;
+  is_marked_for_deletion: boolean;
 };
 
 export enum ReviewEmailStrategy {

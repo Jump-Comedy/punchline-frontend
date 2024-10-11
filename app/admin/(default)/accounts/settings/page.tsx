@@ -1,12 +1,6 @@
 "use client";
 import { SelectInput } from "@components/forms/select-input";
-import {
-  getNameFromId,
-  MARKETING_STRATEGIES,
-  PAYMENT_STRATEGIES,
-  REMINDER_OPTIONS,
-  SEND_SALE_NOTIFICATIONS_STRATEGIES,
-} from "@utils/reference";
+import { getNameFromId, PAYMENT_STRATEGIES } from "@utils/reference";
 import * as React from "react";
 import { TextInput } from "@components/forms/text-input";
 import CountryField from "@components/forms/countries-field";
@@ -25,11 +19,15 @@ import {
   SendSaleNotificationsStrategy,
 } from "@models/models";
 import GridHeader from "@components/grid-header";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
+import useLogoutAdminUser from "@hooks/logout-admin-user";
 
 export default function Page() {
   const { account, refetch } = useAccount();
+
   const [updateIndividualAccountSettings] =
     useUpdateIndividualAccountSettingsMutation();
+  const { logout } = useLogoutAdminUser();
 
   const handleUpdateIndividualSetting = useErrorHandler(
     async (values) => {
@@ -307,6 +305,24 @@ export default function Page() {
           >
             {(props: any) => <TextInput name={"value"} textarea />}
           </EditableField>
+        </GridItem>
+        <GridHeader title={"Danger Zone"} />
+        <GridItem
+          label={"Delete Account"}
+          tooltip={"This deletes your account and cannot be undone."}
+        >
+          <ConfirmPromptButton
+            title={"Delete Account"}
+            buttonLabel={"Delete Account (Cannot be Undone)"}
+            classNames={"btn btn-error"}
+            onConfirm={async () => {
+              await handleUpdateIndividualSetting({
+                name: "is_marked_for_deletion",
+                value: true,
+              });
+              logout();
+            }}
+          />
         </GridItem>
       </div>
     </>
