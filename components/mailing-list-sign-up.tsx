@@ -29,41 +29,47 @@ export default function MailingListSignUp({
   const locationInfo = useLocationInfo();
   const [subscribed, setSubscribed] = useState(false);
   return (
-    <Formik
-      enableReinitialize={true}
-      initialValues={{ name: "", email: "", id: mailingListId, locationInfo }}
-      onSubmit={async (values: MailingListSubscriberValues) => {
-        try {
-          await subscribe(values).unwrap();
-          setSubscribed(true);
-        } catch (e: any) {
-          toast.error("Had problem subscribing - please try again");
-        }
-      }}
+    <div
+      className={
+        "flex w-full sm:w-fit p-4  rounded-xl bg-gray-100 items-center justify-center"
+      }
     >
-      {subscribed ? (
-        <Message
-          message={"Thank you for subscribing!"}
-          type={"success"}
-          title={"Subscribed successfully"}
-        />
-      ) : (
-        <Form className={"flex flex-col gap-y-4"}>
-          <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-            {mailingListName && (
-              <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
-                Join {mailingListName}
-              </h2>
-            )}
-          </div>
+      <Formik
+        enableReinitialize={true}
+        initialValues={{ name: "", email: "", id: mailingListId, locationInfo }}
+        onSubmit={async (values: MailingListSubscriberValues) => {
+          try {
+            await subscribe(values).unwrap();
+            setSubscribed(true);
+          } catch (e: any) {
+            toast.error("Had problem subscribing - please try again");
+          }
+        }}
+      >
+        {subscribed ? (
+          <Message
+            message={"Thank you for subscribing!"}
+            type={"success"}
+            title={"Subscribed successfully"}
+          />
+        ) : (
+          <Form className={"flex flex-col gap-y-4"}>
+            <div className="sm:mx-auto sm:w-full sm:max-w-sm">
+              {mailingListName && (
+                <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
+                  Join {mailingListName}
+                </h2>
+              )}
+            </div>
 
-          <TextInput label={"Name"} name={"name"} />
-          <TextInput label={"Email"} type={"email"} name={"email"} />
-          <div className={"flex"}>
-            <Button type={"submit"}>Sign Up</Button>
-          </div>
-        </Form>
-      )}
-    </Formik>
+            <TextInput label={"Name"} name={"name"} />
+            <TextInput label={"Email"} type={"email"} name={"email"} />
+            <div className={"flex"}>
+              <Button type={"submit"}>Sign Up</Button>
+            </div>
+          </Form>
+        )}
+      </Formik>
+    </div>
   );
 }
