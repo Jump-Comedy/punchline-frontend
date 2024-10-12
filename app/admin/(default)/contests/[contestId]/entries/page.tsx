@@ -9,14 +9,31 @@ import { ContestTabs } from "@components/contest-tabs";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import { useGetContestEntriesQuery, useGetContestQuery } from "@store/adsSlice";
+import { useGetContestQuery } from "@store/adsSlice";
 import { FaCheck, FaX } from "react-icons/fa6";
+import { useState } from "react";
+import useContestEntries from "@hooks/contest-entries";
+import { PaginationParams } from "@utils/get-pagination-params";
 
 export default function Page({ params }: any) {
-  const { data: entries } = useGetContestEntriesQuery(params.contestId);
+  const [showWinnersOnly, setShowWinnersOnly] = useState(false);
+  const [sort_directions, setSortDirections] = useState<"asc" | "desc">("desc");
+  const [page_size, setPageSize] = useState(20);
+  const [paginationParams, setPaginationParams] = useState<PaginationParams>({
+    first: page_size,
+  });
+
+  const { contest_entries, metadata } = useContestEntries(
+    {
+      contest_id: params.contestId,
+      show_winners_only: showWinnersOnly,
+    },
+    paginationParams,
+  );
+
   const { data: contest } = useGetContestQuery(params.contestId);
 
-  if (!entries || !contest) return <div>Loading...</div>;
+  if (!contest_entries || !metadata || !contest) return <div>Loading...</div>;
   return (
     <div>
       <BreadcrumbsWrapper>
@@ -25,7 +42,22 @@ export default function Page({ params }: any) {
       </BreadcrumbsWrapper>
       <ContestTabs activeId={"entries"} contestId={params.contestId} />
       <PageName title={"Contest Entries"} />
-      {entries.length !== 0 ? (
+      <div className={"flex flex-row my-2 gap-2 items-end"}>
+        <input
+          type={"checkbox"}
+          className={"toggle toggle-success"}
+          checked={showWinnersOnly}
+          onClick={() => {
+            setShowWinnersOnly(!showWinnersOnly);
+            setPaginationParams({
+              order_directions: sort_directions,
+              first: page_size,
+            });
+          }}
+        />
+        <div>Show winners only</div>
+      </div>
+      {contest_entries.length !== 0 ? (
         <TableWrapper>
           <thead className="bg-gray-50">
             <TableColumn heading={true}>Name</TableColumn>
@@ -34,7 +66,7 @@ export default function Page({ params }: any) {
             <TableColumn heading={true}>Played</TableColumn>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
-            {entries.map((e) => (
+            {contest_entries.map((e) => (
               <tr key={e.id}>
                 <TableColumn>
                   {e.name}
@@ -66,7 +98,43 @@ export default function Page({ params }: any) {
           </tbody>
         </TableWrapper>
       ) : (
-        <EmptyListState list={entries} message={"No entries found."} />
+        <EmptyListState list={contest_entries} message={"No entries found."} />
+      )}
+      {contest_entries.length !== 0 && (
+        <div className={"flex w-full justify-center"}>
+          <div className="join">
+            <button
+              onClick={() =>
+                setPaginationParams({
+                  order_directions: sort_directions,
+                  before: metadata.start_cursor,
+                  last: page_size,
+                })
+              }
+              className="join-item btn btn-sm"
+            >
+              «
+            </button>
+            {metadata.total_count && (
+              <div className="join-item btn btn-sm">
+                {metadata.total_count} Records on{" "}
+                {Math.max(1, Math.ceil(metadata.total_count / page_size))} pages
+              </div>
+            )}
+            <button
+              onClick={() =>
+                setPaginationParams({
+                  order_directions: sort_directions,
+                  after: metadata.end_cursor,
+                  first: page_size,
+                })
+              }
+              className="join-item btn btn-sm"
+            >
+              »
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

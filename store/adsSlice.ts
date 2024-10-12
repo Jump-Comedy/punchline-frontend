@@ -40,6 +40,8 @@ import {
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 import { PaginatedCursorList } from "@hooks/cursor-pagination";
+import _ from "lodash";
+import { PaginationParams } from "@utils/get-pagination-params";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -855,9 +857,20 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: ContestEntry }) => response.data,
     }),
-    getContestEntries: builder.query<ContestEntry[], string>({
-      query: (id) => ({ url: `/api/contests/${id}/contest-entries` }),
-      transformResponse: (response: { data: ContestEntry[] }) => response.data,
+    getContestEntries: builder.query<
+      { data: ContestEntry[]; metadata: any },
+      {
+        contest_id: number;
+        show_winners_only: boolean;
+      } & PaginationParams
+    >({
+      query: (params) => ({
+        url: `/api/contests/${params.contest_id}/contest-entries`,
+        params: {
+          ..._.omitBy(params, (item) => item === "" || item === null),
+          contest_id: undefined,
+        },
+      }),
     }),
     completeContestEntry: builder.mutation<{ status: string }, string>({
       query: (contest_entry_id) => ({
@@ -1122,7 +1135,7 @@ export const {
   useReorderMenuItemMutation,
   useGetVirtualVenuesQuery,
   useCompleteContestEntryMutation,
-  useGetContestEntriesQuery,
+  useLazyGetContestEntriesQuery,
   useCreateContestEntryMutation,
   useUpdateContestMutation,
   useLazyGetContestsQuery,
