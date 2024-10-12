@@ -12,11 +12,13 @@ import { Product, Ticket, TicketStatus } from "@models/models";
 import { ProductVariant } from "@medusajs/medusa";
 import Link from "next/link";
 import { isProduct } from "@guards/isProduct";
-import { isTicketMatchingSearchTerm } from "@jumpcomedy/utils";
+import {
+  isTicketMatchingSearchTerm,
+  isUtcShowtimeInFuture,
+} from "@jumpcomedy/utils";
 import {
   getVariantShowtimeOnly,
   getVariantsShowtimeOnly,
-  isUtcShowtimeInFuture,
 } from "@components/variant-info";
 import { FaQrcode } from "react-icons/fa";
 import { PageName } from "@components/page-name";

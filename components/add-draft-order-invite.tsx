@@ -1,6 +1,6 @@
 import { Form, Formik } from "formik";
 import { CheckboxInput } from "./forms/checkbox-input";
-import { getVariantShowtimeOnly, isUtcShowtimeInFuture } from "./variant-info";
+import { getVariantShowtimeOnly } from "./variant-info";
 import { TextInput } from "./forms/text-input";
 import * as React from "react";
 import { useState } from "react";
@@ -9,6 +9,7 @@ import { Product } from "@models/models";
 import { useCreateDraftOrderInviteMutation } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import SubmitCancelActions from "@components/submit-cancel-actions";
+import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 
 export default function AddDraftOrderInvite({
   product,

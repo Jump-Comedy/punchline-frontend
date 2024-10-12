@@ -11,7 +11,6 @@ import DatePicker from "react-datepicker";
 import ShowMoreLess from "@components/show-more-less";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { isUtcShowtimeInFuture } from "@components/variant-info";
 import VariantForm from "@components/variant-form";
 import AddVariant from "@components/add-variant";
 import useProductCategories from "@hooks/product-categories";
@@ -35,6 +34,7 @@ import PageSectionHeader from "@components/page-section-header";
 import ProductCategories from "@components/fields/product-categories";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
 import ProductOnSaleNotificationEmailMessage from "@components/fields/product-on-sale-notification-email-message";
+import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {

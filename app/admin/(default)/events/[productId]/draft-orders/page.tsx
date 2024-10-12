@@ -12,10 +12,7 @@ import { DraftOrderInvite, Product, ProductVariant } from "@models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "@components/forms/text-input";
 import AddDraftOrderInvite from "@components/add-draft-order-invite";
-import {
-  getVariantShowtimeOnly,
-  isUtcShowtimeInFuture,
-} from "@components/variant-info";
+import { getVariantShowtimeOnly } from "@components/variant-info";
 import { EventTabs } from "@components/event-tabs";
 import EmptyListState from "@components/empty-list-state";
 import EditDraftOrderInvite from "@components/edit-draft-order-invite";
@@ -25,7 +22,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useErrorHandler } from "@hooks/error-handler";
-import { formatDate } from "@jumpcomedy/utils";
+import { formatDate, isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 import { SelectInput } from "@components/forms/select-input";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";

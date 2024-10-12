@@ -31,14 +31,6 @@ export const getCondensedShowtimes = (product: Product) => {
   return result;
 };
 
-export function isUtcShowtimeInFuture(date: Date): boolean {
-  if (!date) return true;
-  // @ts-ignore
-  const threeHoursAgo = dayjs.utc().subtract(3, "h");
-  // @ts-ignore
-  return dayjs.utc(date).isSameOrAfter(threeHoursAgo);
-}
-
 type ConsolidatedShowTimesOptions = {
   hidePast?: boolean;
 };
