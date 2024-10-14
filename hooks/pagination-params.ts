@@ -3,11 +3,20 @@ import { PaginationParams } from "@utils/get-pagination-params";
 
 export default function usePaginationParams() {
   const [sort_directions, setSortDirections] = useState<"asc" | "desc">("desc");
-  const [page_size, setPageSize] = useState(20);
+  const [page_size, internalSetPageSize] = useState(20);
   const [page_number, setPageNumber] = useState(1);
   const [pagination_params, setPaginationParams] = useState<PaginationParams>({
     first: page_size,
   });
+
+  const setPageSize = (page_size: number) => {
+    internalSetPageSize(page_size);
+    setPaginationParams({
+      order_directions: sort_directions,
+      first: page_size,
+    });
+    setPageNumber(1);
+  };
 
   const next = (end_cursor: string) => {
     setPaginationParams({
@@ -48,5 +57,6 @@ export default function usePaginationParams() {
     next,
     page_number,
     page_size,
+    setPageSize,
   };
 }
