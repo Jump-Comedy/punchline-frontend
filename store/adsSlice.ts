@@ -41,7 +41,7 @@ import {
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 import { PaginatedCursorList } from "@hooks/cursor-pagination";
 import _ from "lodash";
-import { PaginationParams } from "@utils/get-pagination-params";
+import { PaginationRequest, PaginationResponse } from "@models/pagination";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -858,11 +858,11 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: ContestEntry }) => response.data,
     }),
     getContestEntries: builder.query<
-      { data: ContestEntry[]; metadata: any },
+      { data: ContestEntry[]; metadata: PaginationResponse },
       {
         contest_id: number;
         show_winners_only: boolean;
-      } & PaginationParams
+      } & PaginationRequest
     >({
       query: (params) => ({
         url: `/api/contests/${params.contest_id}/contest-entries`,

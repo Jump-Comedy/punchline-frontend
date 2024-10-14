@@ -1,14 +1,14 @@
-import { PaginationParams } from "@utils/get-pagination-params";
 import { useLazyGetContestEntriesQuery } from "@store/adsSlice";
 import { useEffect, useState } from "react";
 import { ContestEntry } from "@models/models";
+import { PaginationRequest } from "@models/pagination";
 
 export default function useContestEntries(
   {
     contest_id,
     show_winners_only,
   }: { contest_id: number; show_winners_only: boolean },
-  pagination_params?: PaginationParams,
+  pagination_params?: PaginationRequest,
 ) {
   const [getContestEntries] = useLazyGetContestEntriesQuery();
   const [contest_entries, setContestEntries] = useState<ContestEntry[]>();

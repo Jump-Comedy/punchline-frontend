@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { PaginationParams } from "@utils/get-pagination-params";
+import { PaginationContext, PaginationRequest } from "@models/pagination";
 
-export default function usePaginationParams() {
+export default function usePaginationContext(): PaginationContext {
   const [sort_directions, setSortDirections] = useState<"asc" | "desc">("desc");
   const [page_size, internalSetPageSize] = useState(20);
   const [page_number, setPageNumber] = useState(1);
-  const [pagination_params, setPaginationParams] = useState<PaginationParams>({
+  const [pagination_params, setPaginationParams] = useState<PaginationRequest>({
     first: page_size,
   });
 

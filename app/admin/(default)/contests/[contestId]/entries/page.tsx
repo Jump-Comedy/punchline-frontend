@@ -13,12 +13,12 @@ import { useGetContestQuery } from "@store/adsSlice";
 import { FaCheck, FaX } from "react-icons/fa6";
 import { useState } from "react";
 import useContestEntries from "@hooks/contest-entries";
-import usePaginationParams from "@hooks/pagination-params";
-import Pagination from "@components/pagination";
+import usePaginationContext from "@hooks/pagination-params";
+import PaginationControls from "@components/pagination-controls";
 
 export default function Page({ params }: any) {
   const [showWinnersOnly, setShowWinnersOnly] = useState(false);
-  const pagination = usePaginationParams();
+  const pagination = usePaginationContext();
 
   const { contest_entries, metadata } = useContestEntries(
     {
@@ -94,7 +94,7 @@ export default function Page({ params }: any) {
       ) : (
         <EmptyListState list={contest_entries} message={"No entries found."} />
       )}
-      <Pagination metadata={metadata} pagination={pagination} />
+      <PaginationControls metadata={metadata} pagination={pagination} />
     </div>
   );
 }

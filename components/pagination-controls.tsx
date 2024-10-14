@@ -1,11 +1,12 @@
 import * as React from "react";
+import { PaginationContext, PaginationResponse } from "@models/pagination";
 
-export default function Pagination({
+export default function PaginationControls({
   metadata,
   pagination,
 }: {
-  metadata?: any;
-  pagination?: any;
+  metadata?: PaginationResponse;
+  pagination?: PaginationContext;
 }) {
   if (!metadata || !pagination) return <></>;
   return (
@@ -14,7 +15,7 @@ export default function Pagination({
         <select
           value={pagination.page_size}
           className="w-fit select select-bordered select-xs max-w-xs"
-          onChange={(e) => pagination.setPageSize(e.target.value)}
+          onChange={(e) => pagination.setPageSize(Number(e.target.value))}
         >
           <option value={10}>Show 10 per page</option>
           <option value={20}>Show 20 per page</option>
