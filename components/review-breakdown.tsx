@@ -157,6 +157,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           ratingBreakdown={reviews_summary}
           onSelect={async (rating: number) => {
             setFilterParams((params) => ({ ...params, rating }));
+            pagination.first();
           }}
         />
         <RatingBreakdownDisplay
@@ -164,6 +165,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           ratingBreakdown={reviews_summary}
           onSelect={async (rating: number) => {
             setFilterParams((params) => ({ ...params, rating }));
+            pagination.first();
           }}
         />
         <RatingBreakdownDisplay
@@ -171,6 +173,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           ratingBreakdown={reviews_summary}
           onSelect={async (rating: number) => {
             setFilterParams((params) => ({ ...params, rating }));
+            pagination.first();
           }}
         />
         <RatingBreakdownDisplay
@@ -178,6 +181,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           ratingBreakdown={reviews_summary}
           onSelect={async (rating: number) => {
             setFilterParams((params) => ({ ...params, rating }));
+            pagination.first();
           }}
         />
         <RatingBreakdownDisplay
@@ -185,6 +189,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           ratingBreakdown={reviews_summary}
           onSelect={async (rating: number) => {
             setFilterParams((params) => ({ ...params, rating }));
+            pagination.first();
           }}
         />
       </div>
@@ -205,6 +210,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                     ...params,
                     with_notes_only: e.target.checked ? "1" : "0",
                   }));
+                  pagination.first();
                 }}
                 type={"checkbox"}
                 value={"1"}
@@ -224,6 +230,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                     ...params,
                     featured_review_only: e.target.checked ? "1" : "0",
                   }));
+                  pagination.first();
                 }}
                 type={"checkbox"}
                 value={"1"}
