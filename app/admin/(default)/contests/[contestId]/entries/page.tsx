@@ -13,23 +13,26 @@ import { useGetContestQuery } from "@store/adsSlice";
 import { FaCheck, FaX } from "react-icons/fa6";
 import { useState } from "react";
 import useContestEntries from "@hooks/contest-entries";
-import { PaginationParams } from "@utils/get-pagination-params";
+import usePaginationParams from "@hooks/pagination-params";
 
 export default function Page({ params }: any) {
   const [showWinnersOnly, setShowWinnersOnly] = useState(false);
-  const [sort_directions, setSortDirections] = useState<"asc" | "desc">("desc");
-  const [page_size, setPageSize] = useState(20);
-  const [page_number, setPageNumber] = useState(1);
-  const [paginationParams, setPaginationParams] = useState<PaginationParams>({
-    first: page_size,
-  });
+  const {
+    pagination_params,
+    last,
+    first,
+    previous,
+    next,
+    page_number,
+    page_size,
+  } = usePaginationParams();
 
   const { contest_entries, metadata } = useContestEntries(
     {
       contest_id: params.contestId,
       show_winners_only: showWinnersOnly,
     },
-    paginationParams,
+    pagination_params,
   );
 
   const { data: contest } = useGetContestQuery(params.contestId);
@@ -50,11 +53,7 @@ export default function Page({ params }: any) {
           checked={showWinnersOnly}
           onClick={() => {
             setShowWinnersOnly(!showWinnersOnly);
-            setPaginationParams({
-              order_directions: sort_directions,
-              first: page_size,
-            });
-            setPageNumber(1);
+            first();
           }}
         />
         <div>Show winners only</div>
@@ -108,23 +107,14 @@ export default function Page({ params }: any) {
             <button
               className={"join-item btn btn-sm"}
               onClick={() => {
-                setPaginationParams({
-                  order_directions: sort_directions,
-                  first: page_size,
-                });
-                setPageNumber(1);
+                first();
               }}
             >
               «
             </button>
             <button
               onClick={() => {
-                setPaginationParams({
-                  order_directions: sort_directions,
-                  before: metadata.start_cursor,
-                  last: page_size,
-                });
-                setPageNumber((n) => n - 1);
+                previous(metadata.start_cursor);
               }}
               className="join-item btn btn-sm"
             >
@@ -139,12 +129,7 @@ export default function Page({ params }: any) {
             )}
             <button
               onClick={() => {
-                setPaginationParams({
-                  order_directions: sort_directions,
-                  after: metadata.end_cursor,
-                  first: page_size,
-                });
-                setPageNumber((n) => n + 1);
+                next(metadata.end_cursor);
               }}
               className="join-item btn btn-sm"
             >
@@ -153,11 +138,7 @@ export default function Page({ params }: any) {
             <button
               className={"join-item btn btn-sm"}
               onClick={() => {
-                setPaginationParams({
-                  order_directions: sort_directions,
-                  last: page_size,
-                });
-                setPageNumber(Math.ceil(metadata.total_count / page_size));
+                last(metadata.total_count);
               }}
             >
               »
