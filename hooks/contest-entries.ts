@@ -1,7 +1,7 @@
 import { useLazyGetContestEntriesQuery } from "@store/adsSlice";
 import { useEffect, useState } from "react";
 import { ContestEntry } from "@models/models";
-import { PaginationRequest } from "@models/pagination";
+import { PaginationRequest, PaginationResponse } from "@models/pagination";
 
 export default function useContestEntries(
   {
@@ -12,7 +12,7 @@ export default function useContestEntries(
 ) {
   const [getContestEntries] = useLazyGetContestEntriesQuery();
   const [contest_entries, setContestEntries] = useState<ContestEntry[]>();
-  const [metadata, setMetadata] = useState<any>();
+  const [metadata, setMetadata] = useState<PaginationResponse>();
   useEffect(() => {
     getContestEntries({
       contest_id,

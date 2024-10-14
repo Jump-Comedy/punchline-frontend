@@ -68,7 +68,10 @@ type CampaignFormFieldsProps = {
   initialValues: CampaignValues;
   formProps: FormikProps<CampaignValues>;
 };
-
+const get_all_results_campaign_options = {
+  paginate: false,
+  order_by: "created_at",
+};
 export default function CampaignFormFields({
   initialValues,
   formProps,
@@ -78,7 +81,10 @@ export default function CampaignFormFields({
   const [subscriberFilters, setSubscriberFilters] = useState<
     SubscriberFilter[]
   >(initialValues.subscriberFilters);
-  const { campaigns: sentCampaigns } = useCampaigns(CampaignStatus.SENT);
+  const { campaigns: sentCampaigns } = useCampaigns(
+    { status: CampaignStatus.SENT },
+    get_all_results_campaign_options,
+  );
   // TODO: Usage dynamic filtering at some point
   const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL, 100);
   function isStrategy(strategy: SendStrategy): boolean {

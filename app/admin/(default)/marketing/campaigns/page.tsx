@@ -1,24 +1,15 @@
 "use client";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
-import {
-  useDeleteCampaignMutation,
-  useLazyGetCampaignsQuery,
-} from "@store/apiSlice";
+import { useDeleteCampaignMutation } from "@store/apiSlice";
 import { MONTH_DAY_TIME_FORMAT } from "@utils/date";
 import { MarketingTabs } from "@components/mailing-list-tabs";
 import EmptyListState from "@components/empty-list-state";
 import TableLink from "@components/tables/table-link";
 import Link from "next/link";
 import * as React from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { Campaign, CampaignStatus } from "@models/models";
-import ReactPaginate from "react-paginate";
-import {
-  defaultPaginationInput,
-  PaginationInput,
-  usePagination,
-} from "@hooks/pagination";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { PageNameNew } from "@components/page-name-new";
@@ -28,6 +19,9 @@ import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { useDocumentTitle } from "usehooks-ts";
 import { useCloneEmailCampaignMutation } from "@store/adsSlice";
 import { formatDate } from "@jumpcomedy/utils";
+import usePaginationContext from "@hooks/pagination-params";
+import useCampaigns from "@hooks/campaigns";
+import PaginationControls from "@components/pagination-controls";
 
 const defaultThumbnail =
   "https://images.unsplash.com/photo-1485115905815-74a5c9fda2f5?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -114,31 +108,20 @@ const statusInfo = (c: Campaign) => (
 export default function Page() {
   useDocumentTitle("Email Campaigns");
   const account = useSelector(selectAccount);
-  const [getCampaigns] = useLazyGetCampaignsQuery();
+  const [status, setStatus] = useState<CampaignStatus>();
+
+  const pagination = usePaginationContext({ order_by: "created_at" });
+  const { campaigns, metadata, refetch } = useCampaigns(
+    { status },
+    pagination.pagination_params,
+  );
   const [deleteCampaign] = useDeleteCampaignMutation();
   const [cloneCampaign] = useCloneEmailCampaignMutation();
-  const [status, setStatus] = useState<CampaignStatus>();
-  const [campaigns, setCampaigns] = useState<Campaign[]>();
-  const [render, setRender] = useState(0);
-
-  const loadItems = useCallback(
-    async (input: PaginationInput) => {
-      if (!account) return;
-      const campaigns = await getCampaigns({
-        ...input,
-        accountId: account.id,
-        status: status ? status.toString() : undefined,
-      }).unwrap();
-      setCampaigns(campaigns.items);
-      initialize(campaigns.count);
-    },
-    [getCampaigns, account, status, render],
-  );
 
   const cloneCampaignHandler = useErrorHandler(
     async (id: string) => {
       await cloneCampaign(id).unwrap();
-      setRender((r) => r + 1);
+      refetch();
     },
     { successMessage: "Successfully cloned" },
   );
@@ -146,19 +129,10 @@ export default function Page() {
   const deleteCampaignHandler = useErrorHandler(
     async (id: string) => {
       await deleteCampaign(id).unwrap();
-      setRender((r) => r + 1);
+      refetch();
     },
     { successMessage: "Successfully deleted" },
   );
-
-  useEffect(() => {
-    if (!account) return;
-    loadItems(defaultPaginationInput);
-  }, [account, status, loadItems]);
-
-  const { pageCount, initialize, handlePageChange } = usePagination({
-    loadItems,
-  });
 
   if (!campaigns || !account) return <div>Loading...</div>;
   return (
@@ -174,25 +148,37 @@ export default function Page() {
       </PageNameNew>
       <div className="join flex place-content-end">
         <button
-          onClick={() => setStatus(undefined)}
+          onClick={() => {
+            setStatus(undefined);
+            pagination.first();
+          }}
           className={`btn btn-sm join-item ${!status && "btn-accent"}`}
         >
           All
         </button>
         <button
-          onClick={() => setStatus(CampaignStatus.SENT)}
+          onClick={() => {
+            setStatus(CampaignStatus.SENT);
+            pagination.first();
+          }}
           className={`btn btn-sm join-item ${status === CampaignStatus.SENT ? "btn-accent" : ""}`}
         >
           Sent
         </button>
         <button
-          onClick={() => setStatus(CampaignStatus.SCHEDULED)}
+          onClick={() => {
+            setStatus(CampaignStatus.SCHEDULED);
+            pagination.first();
+          }}
           className={`btn btn-sm join-item ${status === CampaignStatus.SCHEDULED ? "btn-accent" : ""}`}
         >
           Scheduled
         </button>
         <button
-          onClick={() => setStatus(CampaignStatus.DRAFT)}
+          onClick={() => {
+            setStatus(CampaignStatus.DRAFT);
+            pagination.first();
+          }}
           className={`btn btn-sm join-item ${status === CampaignStatus.DRAFT ? "btn-accent" : ""}`}
         >
           Draft
@@ -292,11 +278,7 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <ReactPaginate
-            onPageChange={handlePageChange}
-            pageRangeDisplayed={5}
-            pageCount={pageCount}
-          />
+          <PaginationControls pagination={pagination} metadata={metadata} />
         </>
       ) : (
         <EmptyListState list={campaigns} message={"No campaigns found."} />

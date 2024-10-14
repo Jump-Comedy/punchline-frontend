@@ -2,7 +2,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { adsBaseQuery } from "./customBaseQuery";
 import {
-  Account,
   AdditionalCheckoutField,
   AdPlatformAccount,
   AdPlatformCampaign,
@@ -619,6 +618,15 @@ export const adsSlice = createApi({
       query: (campaign_id) => ({ url: `/api/campaigns/${campaign_id}` }),
       transformResponse: (response: { data: Campaign }) => response.data,
     }),
+    getCampaigns: builder.query<
+      { data: Campaign[]; metadata: PaginationResponse },
+      { account_id: string; status?: string } & PaginationRequest
+    >({
+      query: (params) => ({
+        url: `/api/campaigns`,
+        params: { ...params },
+      }),
+    }),
     updateCampaignAmplify: builder.mutation<
       { status: string },
       {
@@ -1097,6 +1105,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetCampaignsQuery,
   useDeletePrizeMutation,
   useUnsubscribeMutation,
   useUpdateSeatSelectionsMutation,

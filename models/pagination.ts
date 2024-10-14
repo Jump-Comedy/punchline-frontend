@@ -5,7 +5,9 @@ export type PaginationResponse = {
 };
 
 export type PaginationRequest = {
+  paginate?: boolean;
   order_directions?: string;
+  order_by?: string;
   before?: string;
   after?: string;
   first?: number;

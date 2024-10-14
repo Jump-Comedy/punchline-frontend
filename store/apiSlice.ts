@@ -789,16 +789,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getCampaigns: builder.query<
-      PaginatedList<Campaign>,
-      { accountId: string; status?: string } & PaginationInput
-    >({
-      query: (params) => ({
-        url: `/admin/campaigns`,
-        params: { ...params, ...cacheBusterQueryParams() },
-      }),
-    }),
-
     getCampaign: builder.query<Campaign, string>({
       query: (campaignId) => ({
         url: `/admin/campaigns/${campaignId}`,
@@ -1983,7 +1973,6 @@ export const {
   useLazyGetCampaignQuery,
   useCreateCampaignMutation,
   useLazyGetMailingListsQuery,
-  useLazyGetCampaignsQuery,
   useGetCustomerReviewsQuery,
   useGetProductQuery,
   useGetSingleReviewMutation,
