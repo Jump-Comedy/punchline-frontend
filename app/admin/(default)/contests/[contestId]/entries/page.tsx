@@ -19,6 +19,7 @@ export default function Page({ params }: any) {
   const [showWinnersOnly, setShowWinnersOnly] = useState(false);
   const [sort_directions, setSortDirections] = useState<"asc" | "desc">("desc");
   const [page_size, setPageSize] = useState(20);
+  const [page_number, setPageNumber] = useState(1);
   const [paginationParams, setPaginationParams] = useState<PaginationParams>({
     first: page_size,
   });
@@ -53,6 +54,7 @@ export default function Page({ params }: any) {
               order_directions: sort_directions,
               first: page_size,
             });
+            setPageNumber(1);
           }}
         />
         <div>Show winners only</div>
@@ -104,32 +106,59 @@ export default function Page({ params }: any) {
         <div className={"flex w-full justify-center"}>
           <div className="join">
             <button
-              onClick={() =>
+              className={"join-item btn btn-sm"}
+              onClick={() => {
+                setPaginationParams({
+                  order_directions: sort_directions,
+                  first: page_size,
+                });
+                setPageNumber(1);
+              }}
+            >
+              «
+            </button>
+            <button
+              onClick={() => {
                 setPaginationParams({
                   order_directions: sort_directions,
                   before: metadata.start_cursor,
                   last: page_size,
-                })
-              }
+                });
+                setPageNumber((n) => n - 1);
+              }}
               className="join-item btn btn-sm"
             >
-              «
+              ‹
             </button>
             {metadata.total_count && (
               <div className="join-item btn btn-sm">
-                {metadata.total_count} Records on{" "}
-                {Math.max(1, Math.ceil(metadata.total_count / page_size))} pages
+                {page_number * page_size - page_size + 1}-
+                {Math.min(page_number * page_size, metadata.total_count)} of{" "}
+                {metadata.total_count} results
               </div>
             )}
             <button
-              onClick={() =>
+              onClick={() => {
                 setPaginationParams({
                   order_directions: sort_directions,
                   after: metadata.end_cursor,
                   first: page_size,
-                })
-              }
+                });
+                setPageNumber((n) => n + 1);
+              }}
               className="join-item btn btn-sm"
+            >
+              ›
+            </button>
+            <button
+              className={"join-item btn btn-sm"}
+              onClick={() => {
+                setPaginationParams({
+                  order_directions: sort_directions,
+                  last: page_size,
+                });
+                setPageNumber(Math.ceil(metadata.total_count / page_size));
+              }}
             >
               »
             </button>
