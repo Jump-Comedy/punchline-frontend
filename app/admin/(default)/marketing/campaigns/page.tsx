@@ -110,7 +110,7 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [status, setStatus] = useState<CampaignStatus>();
 
-  const pagination = usePaginationContext({ order_by: "created_at" });
+  const pagination = usePaginationContext({ order_by: "updated_at" });
   const { campaigns, metadata, refetch } = useCampaigns(
     { status },
     pagination.pagination_params,
