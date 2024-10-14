@@ -14,25 +14,18 @@ import { FaCheck, FaX } from "react-icons/fa6";
 import { useState } from "react";
 import useContestEntries from "@hooks/contest-entries";
 import usePaginationParams from "@hooks/pagination-params";
+import Pagination from "@components/pagination";
 
 export default function Page({ params }: any) {
   const [showWinnersOnly, setShowWinnersOnly] = useState(false);
-  const {
-    pagination_params,
-    last,
-    first,
-    previous,
-    next,
-    page_number,
-    page_size,
-  } = usePaginationParams();
+  const pagination = usePaginationParams();
 
   const { contest_entries, metadata } = useContestEntries(
     {
       contest_id: params.contestId,
       show_winners_only: showWinnersOnly,
     },
-    pagination_params,
+    pagination.pagination_params,
   );
 
   const { data: contest } = useGetContestQuery(params.contestId);
@@ -53,7 +46,7 @@ export default function Page({ params }: any) {
           checked={showWinnersOnly}
           onClick={() => {
             setShowWinnersOnly(!showWinnersOnly);
-            first();
+            pagination.first();
           }}
         />
         <div>Show winners only</div>
@@ -102,49 +95,7 @@ export default function Page({ params }: any) {
         <EmptyListState list={contest_entries} message={"No entries found."} />
       )}
       {contest_entries.length !== 0 && (
-        <div className={"flex w-full justify-center"}>
-          <div className="join">
-            <button
-              className={"join-item btn btn-sm"}
-              onClick={() => {
-                first();
-              }}
-            >
-              «
-            </button>
-            <button
-              onClick={() => {
-                previous(metadata.start_cursor);
-              }}
-              className="join-item btn btn-sm"
-            >
-              ‹
-            </button>
-            {metadata.total_count && (
-              <div className="join-item btn btn-sm">
-                {page_number * page_size - page_size + 1}-
-                {Math.min(page_number * page_size, metadata.total_count)} of{" "}
-                {metadata.total_count} results
-              </div>
-            )}
-            <button
-              onClick={() => {
-                next(metadata.end_cursor);
-              }}
-              className="join-item btn btn-sm"
-            >
-              ›
-            </button>
-            <button
-              className={"join-item btn btn-sm"}
-              onClick={() => {
-                last(metadata.total_count);
-              }}
-            >
-              »
-            </button>
-          </div>
-        </div>
+        <Pagination metadata={metadata} pagination={pagination} />
       )}
     </div>
   );
