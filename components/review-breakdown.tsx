@@ -7,21 +7,19 @@ import {
 } from "@models/models";
 import RatingStars from "./rating-stars";
 import * as React from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import _ from "lodash";
 import useProductsToManage from "@hooks/products-to-manage";
 import Select, { MultiValue } from "react-select";
 import { useErrorHandler } from "@hooks/error-handler";
-import {
-  useLazyFilterReviewsQuery,
-  usePostFeaturedReviewMutation,
-} from "@store/adsSlice";
+import { usePostFeaturedReviewMutation } from "@store/adsSlice";
 import { CheckIcon } from "@heroicons/react/solid";
 import CustomerReview from "@components/customer-review";
-import { useAccount } from "@hooks/account";
-import { PaginatedCursor, PaginatedCursorList } from "@hooks/cursor-pagination";
 import { useReviewsSummary } from "@hooks/reviews-summary";
+import usePaginationContext from "@hooks/pagination-params";
+import useReviews, { ReviewsFilterParams } from "@hooks/reviews";
+import PaginationControls from "@components/pagination-controls";
 
 type ReviewLineProps = {
   ratingBreakdown: ReviewAnalyzerResults;
@@ -99,57 +97,24 @@ const RatingBreakdownDisplay = ({
 };
 
 export default function ReviewBreakdown({ productId }: { productId?: string }) {
-  const [visibleReviews, setVisibleReviews] = useState<Review[]>([]);
-  const [paginatedReviews, setPaginatedReviews] =
-    useState<PaginatedCursorList<Review>>();
-  const [getReviewsByUser] = useLazyFilterReviewsQuery();
-  const [withNotesOnly, setWithNotesOnly] = useState("0");
-  const [featuredReviewsOnly, setFeaturedReviewsOnly] = useState("0");
-  const [rating, setRating] = useState<number>();
-  const { reviewsSummary: reviews } = useReviewsSummary({
+  const [filter_params, setFilterParams] = useState<ReviewsFilterParams>({
+    with_notes_only: "0",
+    featured_review_only: "0",
     product_id: productId,
   });
-  const {account} = useAccount();
+  const { reviewsSummary: reviews_summary } = useReviewsSummary({
+    product_id: productId,
+  });
   const [review, setReview] = useState<Review>();
   const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
   const [selectedProducts, setSelectedProducts] = useState<Product[]>();
-  const [render, setRender] = useState(0);
-  const [paginatedCursor, setPaginatedCursor] = useState<PaginatedCursor>();
+  const pagination = usePaginationContext({ order_by: "created_at" });
 
-  useEffect(() => {
-    if (!account) return;
-    getReviewsByUser({
-      rating,
-      with_notes_only: withNotesOnly,
-      product_id: productId,
-      featured_review_only: featuredReviewsOnly,
-      account_id: account?.id,
-    }).then((r: any) => {
-      setVisibleReviews([]);
-      setPaginatedReviews(r.data);
-    });
-  }, [withNotesOnly, featuredReviewsOnly, rating, render, account]);
-
-  useEffect(() => {
-    if (!account) return;
-    getReviewsByUser({
-      rating,
-      with_notes_only: withNotesOnly,
-      product_id: productId,
-      featured_review_only: featuredReviewsOnly,
-      account_id: account?.id,
-      after: paginatedCursor?.after,
-    }).then((r: any) => {
-      setPaginatedReviews(r.data);
-    });
-  }, [paginatedCursor]);
-
-  useEffect(() => {
-    if (paginatedReviews) {
-      setVisibleReviews((reviews) => reviews.concat(paginatedReviews.data));
-    }
-  }, [paginatedReviews]);
+  const { reviews, metadata, refetch } = useReviews(
+    filter_params,
+    pagination.pagination_params,
+  );
 
   const featureReview = useErrorHandler(
     async () => {
@@ -160,12 +125,12 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
       }).unwrap();
       setSelectedProducts(undefined);
       setReview(undefined);
-      setRender((r) => r + 1);
+      refetch();
     },
     { successMessage: "Reviews updated", showLoader: true },
   );
 
-  if (!reviews || !products || !paginatedReviews) {
+  if (!reviews || !products || !reviews_summary) {
     return <div>Loading...</div>;
   }
   return (
@@ -177,49 +142,49 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           </div>
           <div className={"flex items-center gap-x-2 mb-2"}>
             <div>
-              <RatingStars rating={reviews.average_rating} />
+              <RatingStars rating={reviews_summary.average_rating} />
             </div>
             <div className={"text-md"}>
-              {_.round(reviews.average_rating, 1)} out of 5
+              {_.round(reviews_summary.average_rating, 1)} out of 5
             </div>
           </div>
           <div className={"text-sm text-gray-500 mb-2"}>
-            {reviews.total_ratings} ratings
+            {reviews_summary.total_ratings} ratings
           </div>
         </div>
         <RatingBreakdownDisplay
           type={5}
-          ratingBreakdown={reviews}
-          onSelect={async (type: number) => {
-            setRating(type);
+          ratingBreakdown={reviews_summary}
+          onSelect={async (rating: number) => {
+            setFilterParams((params) => ({ ...params, rating }));
           }}
         />
         <RatingBreakdownDisplay
           type={4}
-          ratingBreakdown={reviews}
-          onSelect={async (type: number) => {
-            setRating(type);
+          ratingBreakdown={reviews_summary}
+          onSelect={async (rating: number) => {
+            setFilterParams((params) => ({ ...params, rating }));
           }}
         />
         <RatingBreakdownDisplay
           type={3}
-          ratingBreakdown={reviews}
-          onSelect={async (type: number) => {
-            setRating(type);
+          ratingBreakdown={reviews_summary}
+          onSelect={async (rating: number) => {
+            setFilterParams((params) => ({ ...params, rating }));
           }}
         />
         <RatingBreakdownDisplay
           type={2}
-          ratingBreakdown={reviews}
-          onSelect={async (type: number) => {
-            setRating(type);
+          ratingBreakdown={reviews_summary}
+          onSelect={async (rating: number) => {
+            setFilterParams((params) => ({ ...params, rating }));
           }}
         />
         <RatingBreakdownDisplay
           type={1}
-          ratingBreakdown={reviews}
-          onSelect={async (type: number) => {
-            setRating(type);
+          ratingBreakdown={reviews_summary}
+          onSelect={async (rating: number) => {
+            setFilterParams((params) => ({ ...params, rating }));
           }}
         />
       </div>
@@ -236,7 +201,10 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
             <div className={"flex gap-x-2 items-center"}>
               <input
                 onClick={async (e: any) => {
-                  setWithNotesOnly(e.target.checked ? "1" : "0");
+                  setFilterParams((params) => ({
+                    ...params,
+                    with_notes_only: e.target.checked ? "1" : "0",
+                  }));
                 }}
                 type={"checkbox"}
                 value={"1"}
@@ -252,7 +220,10 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
             <div className={"flex gap-x-2 items-center"}>
               <input
                 onClick={async (e: any) => {
-                  setFeaturedReviewsOnly(e.target.checked ? "1" : "0");
+                  setFilterParams((params) => ({
+                    ...params,
+                    featured_review_only: e.target.checked ? "1" : "0",
+                  }));
                 }}
                 type={"checkbox"}
                 value={"1"}
@@ -265,8 +236,8 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
           </div>
         </div>
 
-        {visibleReviews.length !== 0 ? (
-          visibleReviews.map((r) => (
+        {reviews.length !== 0 ? (
+          reviews.map((r) => (
             <div key={r.id}>
               <div className={"flex justify-between shadow-md p-4"}>
                 <CustomerReview review={r} customer={r.customer} />
@@ -310,16 +281,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
         ) : (
           <div>No reviews to show</div>
         )}
-        {paginatedReviews?.metadata.after && (
-          <button
-            onClick={() =>
-              setPaginatedCursor({ after: paginatedReviews.metadata.after })
-            }
-            className={"btn btn-accent"}
-          >
-            Load More
-          </button>
-        )}
+        <PaginationControls pagination={pagination} metadata={metadata} />
       </div>
 
       {review && (

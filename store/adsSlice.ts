@@ -38,9 +38,9 @@ import {
   Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
-import { PaginatedCursorList } from "@hooks/cursor-pagination";
 import _ from "lodash";
 import { PaginationRequest, PaginationResponse } from "@models/pagination";
+import { ReviewsFilterParams } from "@hooks/reviews";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -899,15 +899,8 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: Review[] }) => response.data,
     }),
     filterReviews: builder.query<
-      PaginatedCursorList<Review>,
-      {
-        rating?: number;
-        with_notes_only?: string;
-        product_id?: string;
-        featured_review_only?: string;
-        account_id: string;
-        after?: string;
-      }
+      { data: Review[]; metadata: PaginationResponse },
+      ReviewsFilterParams & PaginationRequest
     >({
       query: (params) => ({ url: `/api/reviews`, params }),
     }),
