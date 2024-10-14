@@ -10,11 +10,15 @@ export default function PaginationControls({
 }) {
   if (!metadata || !pagination) return <></>;
   return (
-    <div className={"mt-2 pb-20 flex gap-x-2 items-center w-full justify-end"}>
+    <div
+      className={
+        "mt-2 pb-20 flex flex-col md:flex-row gap-2 items-center w-full justify-center"
+      }
+    >
       <div>
         <select
           value={pagination.page_size}
-          className="w-fit select select-bordered select-xs max-w-xs"
+          className="w-fit select select-bordered select-md max-w-md"
           onChange={(e) => pagination.setPageSize(Number(e.target.value))}
         >
           <option value={10}>Show 10 per page</option>
@@ -26,7 +30,7 @@ export default function PaginationControls({
       <div>
         <div className="join">
           <button
-            className={"join-item btn btn-xs"}
+            className={"join-item btn btn-md"}
             onClick={() => {
               pagination.first();
             }}
@@ -37,12 +41,12 @@ export default function PaginationControls({
             onClick={() => {
               pagination.previous(metadata.start_cursor);
             }}
-            className="join-item btn btn-xs"
+            className="join-item btn btn-md"
           >
             ‹
           </button>
           {metadata.total_count && (
-            <div className="join-item btn btn-xs">
+            <div className="join-item btn btn-md">
               {pagination.page_number * pagination.page_size -
                 pagination.page_size +
                 1}
@@ -58,12 +62,12 @@ export default function PaginationControls({
             onClick={() => {
               pagination.next(metadata.end_cursor);
             }}
-            className="join-item btn btn-xs"
+            className="join-item btn btn-md"
           >
             ›
           </button>
           <button
-            className={"join-item btn btn-xs"}
+            className={"join-item btn btn-md"}
             onClick={() => {
               pagination.last(metadata.total_count);
             }}
