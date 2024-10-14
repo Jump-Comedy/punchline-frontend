@@ -94,9 +94,7 @@ export default function Page({ params }: any) {
       ) : (
         <EmptyListState list={contest_entries} message={"No entries found."} />
       )}
-      {contest_entries.length !== 0 && (
-        <Pagination metadata={metadata} pagination={pagination} />
-      )}
+      <Pagination metadata={metadata} pagination={pagination} />
     </div>
   );
 }

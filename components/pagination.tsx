@@ -4,9 +4,10 @@ export default function Pagination({
   metadata,
   pagination,
 }: {
-  metadata: any;
-  pagination: any;
+  metadata?: any;
+  pagination?: any;
 }) {
+  if (!metadata || !pagination) return <></>;
   return (
     <div className={"flex w-full justify-center"}>
       <div className="join">
