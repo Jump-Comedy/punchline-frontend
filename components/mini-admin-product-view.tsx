@@ -12,12 +12,10 @@ type MiniAdminProductViewProps = {
   children?: React.ReactNode;
   onFavoriteChange?: () => void;
   showScanOptionOnly?: boolean;
-  productStats?: { order_count: number; tickets_sold_count: number }[];
+  productStats?: { order_count: number; tickets_sold_count: number };
   hidePastShowtimes: boolean;
-  productIndex?: number;
 };
 export default function MiniAdminProductView({
-  productIndex,
   hidePastShowtimes,
   showScanOptionOnly,
   product,
@@ -90,12 +88,7 @@ export default function MiniAdminProductView({
                 <div className={"btn btn-xs"}>
                   <Link href={`/admin/events/${product.id}/orders`}>
                     {showCounts ? (
-                      <>
-                        {" "}
-                        {productStats && productIndex && (
-                          <>{productStats[productIndex].order_count}</>
-                        )}
-                      </>
+                      <> {productStats && <>{productStats.order_count}</>}</>
                     ) : (
                       ""
                     )}{" "}
@@ -106,9 +99,7 @@ export default function MiniAdminProductView({
                   <Link href={`/admin/events/${product.id}/tickets`}>
                     {showCounts ? (
                       <>
-                        {productStats && productIndex && (
-                          <>{productStats[productIndex].tickets_sold_count}</>
-                        )}
+                        {productStats && <>{productStats.tickets_sold_count}</>}
                       </>
                     ) : (
                       ""
