@@ -12,15 +12,19 @@ type MiniAdminProductViewProps = {
   children?: React.ReactNode;
   onFavoriteChange?: () => void;
   showScanOptionOnly?: boolean;
+  productStats?: { order_count: number; tickets_sold_count: number }[];
   hidePastShowtimes: boolean;
+  productIndex?: number;
 };
 export default function MiniAdminProductView({
+  productIndex,
   hidePastShowtimes,
   showScanOptionOnly,
   product,
   children,
   showCounts,
   onFavoriteChange,
+  productStats,
 }: MiniAdminProductViewProps) {
   return (
     <>
@@ -85,26 +89,30 @@ export default function MiniAdminProductView({
               <div className={"flex gap-x-1"}>
                 <div className={"btn btn-xs"}>
                   <Link href={`/admin/events/${product.id}/orders`}>
-                    {showCounts
-                      ? product.variants
-                          .map(
-                            (v) => (v as ProductVariant).orderCount as number,
-                          )
-                          .reduce((partialSum, a) => partialSum + a, 0)
-                      : ""}{" "}
+                    {showCounts ? (
+                      <>
+                        {" "}
+                        {productStats && productIndex && (
+                          <>{productStats[productIndex].order_count}</>
+                        )}
+                      </>
+                    ) : (
+                      ""
+                    )}{" "}
                     Orders
                   </Link>
                 </div>
                 <div className={"btn btn-xs"}>
                   <Link href={`/admin/events/${product.id}/tickets`}>
-                    {showCounts
-                      ? product.variants
-                          .map(
-                            (v) =>
-                              (v as ProductVariant).ticketsSoldCount as number,
-                          )
-                          .reduce((partialSum, a) => partialSum + a, 0)
-                      : ""}{" "}
+                    {showCounts ? (
+                      <>
+                        {productStats && productIndex && (
+                          <>{productStats[productIndex].tickets_sold_count}</>
+                        )}
+                      </>
+                    ) : (
+                      ""
+                    )}{" "}
                     Tickets
                   </Link>
                 </div>

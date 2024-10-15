@@ -2,6 +2,7 @@
 import {
   useCloneEventMutation,
   useDeleteProductMutation,
+  useGetStatsForProductsMutation,
   useLazyGetProductQuery,
   useLazyGetProductsToManageQuery,
 } from "../store/apiSlice";
@@ -69,6 +70,8 @@ export default function AdminEventList({
   const [getProduct] = useLazyGetProductQuery();
   const [getProducts] = useLazyGetProductsToManageQuery();
   const [products, setProducts] = useState<Product[]>();
+  const [productStats, setProductStats] =
+    useState<{ order_count: number; tickets_sold_count: number }[]>();
   const [render, setRender] = useState(0);
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
@@ -76,6 +79,7 @@ export default function AdminEventList({
   const [showCampaignsModal, setShowCampaignsModal] = useState(false);
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
+  const [getStatsForProductsMutation] = useGetStatsForProductsMutation();
 
   useEffect(() => {
     scrollToTop();
@@ -91,6 +95,11 @@ export default function AdminEventList({
       });
       setProducts(products.data?.items as Product[]);
       initialize(products.data?.count as number);
+      if (products.data?.items) {
+        getStatsForProductsMutation(products.data.items.map((p) => p.id)).then(
+          (r: any) => setProductStats(r.data),
+        );
+      }
     },
     [getProducts, account, filterType],
   );
@@ -321,7 +330,7 @@ export default function AdminEventList({
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 bg-white">
-                {products.map((p) => (
+                {products.map((p, product_index) => (
                   <tr key={p.id} className={"overflow-visible"}>
                     <TableColumn>
                       <SmallEventThumbnail product={p} />
@@ -354,12 +363,11 @@ export default function AdminEventList({
                       classnames={"whitespace-nowrap"}
                     >
                       <TableLink href={`/admin/events/${p.id}/orders`}>
-                        {p.variants
-                          .map(
-                            (v) => (v as ProductVariant).orderCount as number,
-                          )
-                          .reduce((partialSum, a) => partialSum + a, 0)}{" "}
-                        Orders
+                        {productStats && (
+                          <span>
+                            {productStats[product_index].order_count} Orders
+                          </span>
+                        )}
                       </TableLink>
                     </TableColumn>
                     <TableColumn
@@ -367,13 +375,12 @@ export default function AdminEventList({
                       classnames={"whitespace-nowrap"}
                     >
                       <TableLink href={`/admin/events/${p.id}/tickets`}>
-                        {p.variants
-                          .map(
-                            (v) =>
-                              (v as ProductVariant).ticketsSoldCount as number,
-                          )
-                          .reduce((partialSum, a) => partialSum + a, 0)}{" "}
-                        Tickets
+                        {productStats && (
+                          <span>
+                            {productStats[product_index].tickets_sold_count}{" "}
+                            Tickets
+                          </span>
+                        )}
                       </TableLink>
                     </TableColumn>
                     <TableColumn>
@@ -407,8 +414,10 @@ export default function AdminEventList({
             </TableWrapper>
           </div>
           <div className={"md:hidden flex flex-col"}>
-            {products.map((p) => (
+            {products.map((p, product_index) => (
               <MiniAdminProductView
+                productIndex={product_index}
+                productStats={productStats}
                 hidePastShowtimes={
                   filterType === EventListFilterTypes.SHOW_UPCOMING
                 }

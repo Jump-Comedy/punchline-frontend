@@ -228,6 +228,16 @@ export const apiSlice = createApi({
         params: input,
       }),
     }),
+    getStatsForProducts: builder.mutation<
+      { order_count: number; tickets_sold_count: number }[],
+      string[]
+    >({
+      query: (product_ids) => ({
+        url: "/admin/products/stats/order-stats",
+        body: { product_ids },
+        method: "POST",
+      }),
+    }),
     getDigitalProducts: builder.query<
       PaginatedList<Product>,
       PaginationInput & { account_id: string }
@@ -1813,6 +1823,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetStatsForProductsMutation,
   useUpdateGiftCardProductCategoryRestrictionsMutation,
   useDeleteGiftCardDenominationMutation,
   useAddGiftCardDenominationMutation,
