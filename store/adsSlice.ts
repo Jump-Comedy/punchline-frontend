@@ -1103,11 +1103,22 @@ export const adsSlice = createApi({
         params: { ...params, mailing_list_id: undefined },
       }),
     }),
+    downloadSubscribersByMailingListId: builder.query<string, string>({
+      query(mailing_list_id) {
+        return {
+          url: `/api/mailing-lists/${mailing_list_id}/subscriptions/download`,
+          responseHandler: async (response) =>
+            window.URL.createObjectURL(await response.blob()),
+          cache: "no-cache",
+        };
+      },
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyDownloadSubscribersByMailingListIdQuery,
   useGetSubscribersQuery,
   useLazyGetCampaignsQuery,
   useDeletePrizeMutation,

@@ -1323,16 +1323,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    downloadSubscribersByMailingListId: builder.query<string, string>({
-      query(mailingListId) {
-        return {
-          url: `/admin/mailing-lists/${mailingListId}/download`,
-          responseHandler: async (response) =>
-            window.URL.createObjectURL(await response.blob()),
-          cache: "no-cache",
-        };
-      },
-    }),
     resendVerificationEmail: builder.mutation<any, string>({
       query: (sub) => ({
         url: `/store/auth/resend-verification-email`,
@@ -1893,7 +1883,6 @@ export const {
   useCreateMassRefundForProductVariantMutation,
   useResendVerificationEmailMutation,
   usePublicDownloadPdfByOrderIdMutation,
-  useLazyDownloadSubscribersByMailingListIdQuery,
   useCreateProductAvailableNotificationMutation,
   useGetSingleProductSalesSummaryQuery,
   useGetReferredAccountsSummaryMutation,

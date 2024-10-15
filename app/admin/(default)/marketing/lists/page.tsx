@@ -1,5 +1,4 @@
 "use client";
-import { useLazyDownloadSubscribersByMailingListIdQuery } from "@store/apiSlice";
 import { PageName } from "@components/page-name";
 import { MarketingTabs } from "@components/mailing-list-tabs";
 import * as React from "react";
@@ -13,6 +12,7 @@ import { useDefaultMailingList } from "@hooks/default-mailing-list";
 import BasicStat from "@components/basic-stat";
 import { useDocumentTitle } from "usehooks-ts";
 import CopyUrl from "@components/copy-url";
+import { useLazyDownloadSubscribersByMailingListIdQuery } from "@store/adsSlice";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
