@@ -8,15 +8,15 @@ import {
 export const PAYMENT_STRATEGIES = [
   {
     id: "instant-payments",
-    name: "Every order is immediately paid out",
+    name: "Every order is immediately paid out to Stripe",
   },
   {
     id: "skip-destination-account",
-    name: "One-time payment at the end using Stripe",
+    name: "One-time payment will be processed through Stripe, 1 day after the showtime",
   },
   {
     id: "interac-email-money-transfer",
-    name: "One-time payment at the end using Interac Email Money Transfer (Canada only)",
+    name: "One-time payment via Interac Email Money Transfer will be sent 3 days after the showtime (Canada only).",
   },
   {
     id: "hold",
