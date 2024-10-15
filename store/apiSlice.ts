@@ -1459,19 +1459,6 @@ export const apiSlice = createApi({
       transformResponse: (response: { data: UnsubscribeStats }) =>
         response.data,
     }),
-    searchSubscribers: builder.query<
-      PaginatedList<Subscription>,
-      { listId: string; q: string } & PaginationInput
-    >({
-      query: (params) => ({
-        url: `/admin/mailing-lists/${params.listId}/subscribers/search`,
-        params: {
-          offset: params.offset,
-          limit: params.limit,
-          q: params.q,
-        },
-      }),
-    }),
     getDefaultMailingListForAccount: builder.query<MailingList, string>({
       query: (accountId) => `/admin/accounts/${accountId}/default-mailing-list`,
       transformResponse: (response: { data: MailingList }) => response.data,
@@ -1860,7 +1847,6 @@ export const {
   useGetProductByEncryptedIdQuery,
   useGroupTicketsByOrderMutation,
   useLazyGetProfitSharingVariantPaymentAmountsQuery,
-  useLazySearchSubscribersQuery,
   useDeleteCampaignMutation,
   useGetAllParticipantsQuery,
   useLazyGetAllParticipantsQuery,

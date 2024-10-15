@@ -35,6 +35,7 @@ import {
   SeatAllocation,
   SeatPrice,
   Subscriber,
+  Subscription,
   Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
@@ -1093,11 +1094,21 @@ export const adsSlice = createApi({
         },
       }),
     }),
+    getSubscribers: builder.query<
+      { data: Subscription[]; metadata: PaginationResponse },
+      { mailing_list_id: string; query: string } & PaginationRequest
+    >({
+      query: (params) => ({
+        url: `/api/mailing-lists/${params.mailing_list_id}/subscriptions`,
+        params: { ...params, mailing_list_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetSubscribersQuery,
   useLazyGetCampaignsQuery,
   useDeletePrizeMutation,
   useUnsubscribeMutation,

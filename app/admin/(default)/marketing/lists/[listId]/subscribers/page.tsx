@@ -1,18 +1,8 @@
 "use client";
-import {
-  useLazyGetListSubscribersQuery,
-  useLazySearchSubscribersQuery,
-} from "@store/apiSlice";
 import TableWrapper from "@components/tables/table-wrapper";
 import * as React from "react";
-import { useCallback, useEffect, useState } from "react";
-import {
-  defaultPaginationInput,
-  PaginationInput,
-  usePagination,
-} from "@hooks/pagination";
-import { Label, Subscription } from "@models/models";
-import ReactPaginate from "react-paginate";
+import { useState } from "react";
+import { Label } from "@models/models";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
 import { MarketingTabs } from "@components/mailing-list-tabs";
@@ -25,31 +15,36 @@ import useLabels from "@hooks/labels";
 import Select, { MultiValue } from "react-select";
 import {
   useAssignLabelsMutation,
+  useGetSubscribersQuery,
   useRemoveLabelMutation,
   useUnsubscribeSubscriptionsMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { FaX } from "react-icons/fa6";
+import usePaginationContext from "@hooks/pagination-params";
+import PaginationControls from "@components/pagination-controls";
 
 export default function Page({ params }: any) {
-  const [getListSubscribers, status] = useLazyGetListSubscribersQuery();
-  const [getSearchSubscribers] = useLazySearchSubscribersQuery();
-  const [query, setQuery] = useState("");
-  const [subscribers, setSubscribers] = useState<Subscription[]>();
+  const [search_params, setSearchParams] = useState({
+    query: "",
+    mailing_list_id: params.listId,
+  });
   const [showAssignLabelsModal, setShowAssignLabelsModal] = useState(false);
   const { labels } = useLabels();
   const [subscriptionIds, setSubscriptionIds] = useState<string[]>([]);
   const [labelIds, setLabelIds] = useState<number[]>([]);
-  const [paginationInput, setPaginationInput] = useState<PaginationInput>(
-    defaultPaginationInput,
-  );
+  const pagination = usePaginationContext({ order_by: "updated_at" });
+  const { data: results, refetch } = useGetSubscribersQuery({
+    ...search_params,
+    ...pagination.pagination_params,
+  });
   const [assignLabels] = useAssignLabelsMutation();
   const [removeLabel] = useRemoveLabelMutation();
   const [unsubscribeSubscriptions] = useUnsubscribeSubscriptionsMutation();
   const handleUnsubscribe = useErrorHandler(
     async (subscription_ids) => {
       await unsubscribeSubscriptions(subscription_ids).unwrap();
-      loadItems(paginationInput);
+      refetch();
     },
     { successMessage: "Unsubscribed successfully" },
   );
@@ -59,7 +54,7 @@ export default function Page({ params }: any) {
         subscription_id,
         label_id,
       }).unwrap();
-      loadItems(paginationInput);
+      refetch();
     },
     { successMessage: "Labels updated" },
   );
@@ -70,42 +65,12 @@ export default function Page({ params }: any) {
         label_ids: labelIds,
       }).unwrap();
       setShowAssignLabelsModal(false);
-      loadItems(paginationInput);
+      refetch();
     },
     { successMessage: "Labels updated" },
   );
-  const loadItems = useCallback(
-    async (input: PaginationInput) => {
-      setPaginationInput(input);
-      let result;
-      if (query && query.trim().length > 4) {
-        result = await getSearchSubscribers({
-          ...input,
-          listId: params.listId as string,
-          q: query,
-        });
-      } else {
-        result = await getListSubscribers({
-          ...input,
-          listId: params.listId as string,
-        });
-      }
-      setSubscribers(result.data?.items);
-      initialize(result.data?.count as number);
-    },
-    [getListSubscribers, params.listId, query],
-  );
 
-  const { pageCount, initialize, handlePageChange } = usePagination({
-    loadItems,
-    dependencies: [params.listId, query],
-  });
-
-  useEffect(() => {
-    loadItems(paginationInput);
-  }, [loadItems]);
-
-  if (status.isLoading || !subscribers) return <div>Loading...</div>;
+  if (!results) return <div>Loading...</div>;
   return (
     <>
       <MarketingTabs activeId={"lists"} />
@@ -119,12 +84,16 @@ export default function Page({ params }: any) {
               <div className={"flex"}>
                 <div>
                   <TextInput
-                    placeholder={"Enter at least 5 characters"}
+                    placeholder={"Search subscribers"}
                     onChange={(e: any) => {
                       props.handleChange(e);
-                      setQuery(e.target.value);
+                      setSearchParams((search_params) => ({
+                        ...search_params,
+                        query: e.target.value,
+                      }));
+                      pagination.first();
                     }}
-                    name={"q"}
+                    name={"query"}
                   />
                 </div>
                 <div></div>
@@ -151,7 +120,7 @@ export default function Page({ params }: any) {
           Remove From List
         </button>
       </div>
-      {subscribers.length !== 0 ? (
+      {results.data.length !== 0 ? (
         <>
           <TableWrapper>
             <thead className="bg-gray-50">
@@ -166,7 +135,7 @@ export default function Page({ params }: any) {
               <TableColumn heading={true}>Activities</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
-              {subscribers.map((s) => (
+              {results.data.map((s) => (
                 <tr key={s.id}>
                   <TableColumn>
                     <input
@@ -209,7 +178,7 @@ export default function Page({ params }: any) {
                     <EditSubscriber
                       key={s.subscriber.id}
                       subscriptionId={s.id}
-                      onUpdate={() => loadItems(paginationInput)}
+                      onUpdate={() => refetch()}
                       subscriberId={s.subscriber.id}
                     />
                   </TableColumn>
@@ -225,16 +194,12 @@ export default function Page({ params }: any) {
         </>
       ) : (
         <EmptyListState
-          list={subscribers}
+          list={results.data}
           message={"There are no subscribers in this list."}
         />
       )}
 
-      <ReactPaginate
-        onPageChange={handlePageChange}
-        pageRangeDisplayed={5}
-        pageCount={pageCount}
-      />
+      <PaginationControls pagination={pagination} metadata={results.metadata} />
       {showAssignLabelsModal && (
         <dialog className="modal modal-open">
           <div className="modal-box overflow-visible">
