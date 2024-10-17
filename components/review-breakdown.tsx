@@ -10,7 +10,6 @@ import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
 import _ from "lodash";
-import useProductsToManage from "@hooks/products-to-manage";
 import Select, { MultiValue } from "react-select";
 import { useErrorHandler } from "@hooks/error-handler";
 import { usePostFeaturedReviewMutation } from "@store/adsSlice";
@@ -20,6 +19,7 @@ import { useReviewsSummary } from "@hooks/reviews-summary";
 import usePaginationContext from "@hooks/pagination-params";
 import useReviews, { ReviewsFilterParams } from "@hooks/reviews";
 import PaginationControls from "@components/pagination-controls";
+import useAdminEvents from "@hooks/admin-events";
 
 type ReviewLineProps = {
   ratingBreakdown: ReviewAnalyzerResults;
@@ -106,7 +106,12 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
     product_id: productId,
   });
   const [review, setReview] = useState<Review>();
-  const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
+  const { events: products } = useAdminEvents(
+    { filter_type: EventListFilterTypes.SHOW_ALL },
+    {
+      paginate: false,
+    },
+  );
   const [postFeaturedReview] = usePostFeaturedReviewMutation();
   const [selectedProducts, setSelectedProducts] = useState<Product[]>();
   const pagination = usePaginationContext({ order_by: "created_at" });

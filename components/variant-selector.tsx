@@ -1,4 +1,3 @@
-import useProductsToManage from "@hooks/products-to-manage";
 import { EventListFilterTypes, Product } from "@models/models";
 import Select, { MultiValue, SingleValue } from "react-select";
 import {
@@ -9,6 +8,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import _ from "lodash";
 import { useLazyGetProductQuery } from "@store/apiSlice";
+import useAdminEvents from "@hooks/admin-events";
 
 export type SelectedVariantInfo = { id: string; title: string };
 
@@ -28,7 +28,12 @@ export default function VariantSelector({
   ) => void;
 }) {
   const [getProduct] = useLazyGetProductQuery();
-  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL, 300);
+  const { events: allProducts } = useAdminEvents(
+    { filter_type: EventListFilterTypes.SHOW_ALL },
+    {
+      paginate: false,
+    },
+  );
   const [products, setProducts] = useState<Product[]>();
 
   useEffect(() => {

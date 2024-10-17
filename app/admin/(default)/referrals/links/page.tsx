@@ -19,11 +19,11 @@ import { useAccount } from "@hooks/account";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import { EventListFilterTypes, Product, ReferralLink } from "@models/models";
 import CopyUrl from "@components/copy-url";
-import useProductsToManage from "@hooks/products-to-manage";
 import Select from "react-select";
 import ReferralLinkOrderSummary from "@components/referral-link-order-summary";
 import EmptyListState from "@components/empty-list-state";
 import { ReferralTabs } from "@components/referral-tabs";
+import useAdminEvents from "@hooks/admin-events";
 
 const ReferralLinkFields = ({ props }: { props: FormikProps<any> }) => {
   return (
@@ -53,7 +53,12 @@ export default function Page() {
   const [deleteReferralLink] = useDeleteReferralLinkMutation();
   const [updateReferralLink] = useUpdateReferralLinkMutation();
   const [referralLink, setReferralLink] = useState<ReferralLink>();
-  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
+  const { events: products } = useAdminEvents(
+    { filter_type: EventListFilterTypes.SHOW_UPCOMING },
+    {
+      paginate: false,
+    },
+  );
   const [product, setProduct] = useState<Product>();
 
   const handleCreateReferralLink = useErrorHandler(

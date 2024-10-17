@@ -5,7 +5,6 @@ import useTemplates from "@hooks/templates";
 import { useEffect, useState } from "react";
 import { EventListFilterTypes, Template } from "@models/models";
 import Image from "next/image";
-import useProductsToManage from "@hooks/products-to-manage";
 import { Form, Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import { useRouter } from "next/navigation";
@@ -13,6 +12,7 @@ import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useAdminEvents from "@hooks/admin-events";
 
 enum TabType {
   PRODUCT = "product",
@@ -21,7 +21,12 @@ enum TabType {
 }
 export default function Page() {
   const router = useRouter();
-  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
+  const { events: products } = useAdminEvents(
+    { filter_type: EventListFilterTypes.SHOW_UPCOMING },
+    {
+      paginate: false,
+    },
+  );
   const { templates: allTemplates } = useTemplates("campaign-template");
   const [tabType, setTabType] = useState<TabType>();
   const [templates, setTemplates] = useState<Template[]>([]);
