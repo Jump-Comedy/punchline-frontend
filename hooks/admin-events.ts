@@ -13,8 +13,6 @@ export default function useAdminEvents(
 ) {
   const [getProducts] = useLazyGetProductsToManageQuery();
   const [getStatsForProductsMutation] = useGetStatsForProductsMutation();
-  const [internal_search_params] = useState(search_params);
-  const [internal_pagination_params] = useState(pagination_params);
 
   const [render, setRender] = useState(0);
   const [metadata, setMetadata] = useState<PaginationResponse>();
@@ -42,7 +40,7 @@ export default function useAdminEvents(
         ).then((r: any) => setProductStats(r.data));
       }
     });
-  }, [internal_search_params, internal_pagination_params, render, account]);
+  }, [search_params, pagination_params, render, account]);
 
   return {
     events,
