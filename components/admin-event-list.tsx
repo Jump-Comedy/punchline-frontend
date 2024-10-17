@@ -2,16 +2,28 @@
 import {
   useCloneEventMutation,
   useDeleteProductMutation,
+  useGetStatsForProductsMutation,
   useLazyGetProductQuery,
+  useLazyGetProductsToManageQuery,
 } from "../store/apiSlice";
 import { useAppDispatch } from "../store/store";
 import { addError, addSuccess } from "../store/messages-slice";
 import * as React from "react";
-import { useEffect, useState } from "react";
-import { EventListFilterTypes, Product } from "../models/models";
+import { useCallback, useEffect, useState } from "react";
+import {
+  EventListFilterTypes,
+  Product,
+  ProductVariant,
+} from "../models/models";
 import TableColumn from "./tables/table-column";
 import TableLink from "./tables/table-link";
 import TableWrapper from "./tables/table-wrapper";
+import {
+  defaultPaginationInput,
+  PaginationInput,
+  usePagination,
+} from "../hooks/pagination";
+import ReactPaginate from "react-paginate";
 import EmptyListState from "./empty-list-state";
 import { makeSlugUrl } from "../utils/slug";
 import { selectAccount } from "../store/account-slice";
@@ -33,9 +45,6 @@ import DraftStatus from "./draft-status";
 import SmallEventThumbnail from "./small-event-thumbnail";
 import CreateEvent from "@components/create-event";
 import toast from "react-hot-toast";
-import usePaginationContext from "@hooks/pagination-params";
-import useAdminEvents from "@hooks/admin-events";
-import PaginationControls from "@components/pagination-controls";
 
 const md5 = require("md5");
 
@@ -59,26 +68,46 @@ export default function AdminEventList({
   filterType: EventListFilterTypes;
 }) {
   const [getProduct] = useLazyGetProductQuery();
-
+  const [getProducts] = useLazyGetProductsToManageQuery();
+  const [products, setProducts] = useState<Product[]>();
+  const [productStats, setProductStats] =
+    useState<{ order_count: number; tickets_sold_count: number }[]>();
+  const [render, setRender] = useState(0);
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
   const [product, setProduct] = useState<Product>();
   const [showCampaignsModal, setShowCampaignsModal] = useState(false);
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
-  const [search_params] = useState({ filter_type: filterType });
-
-  const pagination = usePaginationContext();
-  const {
-    events: products,
-    event_stats,
-    metadata,
-    refetch,
-  } = useAdminEvents(search_params, pagination.pagination_params);
+  const [getStatsForProductsMutation] = useGetStatsForProductsMutation();
 
   useEffect(() => {
     scrollToTop();
   }, [products]);
+
+  const loadItems = useCallback(
+    async (input: PaginationInput) => {
+      if (!account) return;
+      const products = await getProducts({
+        ...input,
+        filterType,
+        accountId: account ? account.id : "",
+      });
+      setProducts(products.data?.items as Product[]);
+      initialize(products.data?.count as number);
+      if (products.data?.items) {
+        getStatsForProductsMutation(products.data.items.map((p) => p.id)).then(
+          (r: any) => setProductStats(r.data),
+        );
+      }
+    },
+    [getProducts, account, filterType],
+  );
+
+  useEffect(() => {
+    if (!account) return;
+    loadItems(defaultPaginationInput);
+  }, [getProducts, render, account, loadItems]);
 
   const [deleteProduct] = useDeleteProductMutation();
   const [cloneEvent] = useCloneEventMutation();
@@ -86,7 +115,7 @@ export default function AdminEventList({
   const deleteProductHandler = async (id: string) => {
     await deleteProduct(id).unwrap();
     dispatch(addSuccess("Product deleted"));
-    refetch();
+    setRender((r) => r + 1);
   };
 
   const cloneProductHandler = async (e: any, productId: string) => {
@@ -94,7 +123,7 @@ export default function AdminEventList({
     try {
       await cloneEvent(productId).unwrap();
       toast.success("Event cloned");
-      refetch();
+      setRender((r) => r + 1);
     } catch (e: any) {
       dispatch(addError(e.data.error));
       window.scrollTo(0, 0);
@@ -115,6 +144,10 @@ export default function AdminEventList({
       dispatch(addError(e.data.error));
     }
   };
+
+  const { pageCount, initialize, handlePageChange } = usePagination({
+    loadItems,
+  });
 
   if (!products) return <div>Loading...</div>;
 
@@ -330,12 +363,11 @@ export default function AdminEventList({
                       classnames={"whitespace-nowrap"}
                     >
                       <TableLink href={`/admin/events/${p.id}/orders`}>
-                        {event_stats &&
-                          event_stats.length === products.length && (
-                            <span>
-                              {event_stats[product_index].order_count} Orders
-                            </span>
-                          )}
+                        {productStats && (
+                          <span>
+                            {productStats[product_index].order_count} Orders
+                          </span>
+                        )}
                       </TableLink>
                     </TableColumn>
                     <TableColumn
@@ -343,13 +375,12 @@ export default function AdminEventList({
                       classnames={"whitespace-nowrap"}
                     >
                       <TableLink href={`/admin/events/${p.id}/tickets`}>
-                        {event_stats &&
-                          event_stats.length === products.length && (
-                            <span>
-                              {event_stats[product_index].tickets_sold_count}{" "}
-                              Tickets
-                            </span>
-                          )}
+                        {productStats && (
+                          <span>
+                            {productStats[product_index].tickets_sold_count}{" "}
+                            Tickets
+                          </span>
+                        )}
                       </TableLink>
                     </TableColumn>
                     <TableColumn>
@@ -386,9 +417,7 @@ export default function AdminEventList({
             {products.map((p, product_index) => (
               <MiniAdminProductView
                 productStats={
-                  event_stats && event_stats.length === products.length
-                    ? event_stats[product_index]
-                    : undefined
+                  productStats ? productStats[product_index] : undefined
                 }
                 hidePastShowtimes={
                   filterType === EventListFilterTypes.SHOW_UPCOMING
@@ -403,7 +432,11 @@ export default function AdminEventList({
               </MiniAdminProductView>
             ))}
           </div>
-          <PaginationControls pagination={pagination} metadata={metadata} />
+          <ReactPaginate
+            onPageChange={handlePageChange}
+            pageRangeDisplayed={5}
+            pageCount={pageCount}
+          />
         </>
       ) : (
         <EmptyListState list={products} message={"No events found."} />
