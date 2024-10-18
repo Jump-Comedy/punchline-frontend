@@ -14,8 +14,8 @@ export default function useAdminEvents(
   const [getProducts] = useLazyGetProductsToManageQuery();
   const [getStatsForProductsMutation] = useGetStatsForProductsMutation();
   const [internal_search_params] = useState(search_params);
-  const [internal_pagination_params] = useState(pagination_params);
-
+  const [internal_pagination_params, setInternalPaginationParams] =
+    useState(pagination_params);
   const [render, setRender] = useState(0);
   const [metadata, setMetadata] = useState<PaginationResponse>();
 
@@ -26,6 +26,10 @@ export default function useAdminEvents(
   const { account } = useAccount();
 
   useEffect(() => {
+    setInternalPaginationParams(pagination_params);
+  }, [pagination_params]);
+
+  useEffect(() => {
     if (!account) return;
 
     getProducts({
@@ -33,7 +37,6 @@ export default function useAdminEvents(
       ...pagination_params,
       account_id: account.id,
     }).then((r) => {
-      console.log("setting events...");
       if (r.data) {
         setEvents(r.data.data);
         setMetadata(r.data.metadata);
