@@ -35,32 +35,37 @@ export default function Page({ params }: any) {
       <div className={"flex flex-col gap-4"}>
         <div>
           <div
-            className={"flex flex-col gap-4 md:flex-row items-center gap-x-4"}
+            className={"flex flex-col gap-4 sm:flex-row items-center gap-x-4"}
           >
-            <div className={"font-bold"}>Order Options</div>
             <div>
               {" "}
-              <div className={"flex flex-col md:flex-row gap-2 w-fit"}>
+              <div className={"flex flex-col sm:flex-row gap-3 w-fit"}>
                 {isRefundable && (
                   <Link
-                    className={"btn btn-sm"}
+                    className={"link text-sm"}
                     href={`/admin/analytics/orders/${order.id}/refund`}
                   >
                     Start Refund
                   </Link>
                 )}
-                <ResendTickets className={"btn btn-sm"} orderId={order.id} />
-                <DownloadTickets className={"btn btn-sm"} orderId={order.id} />
+                <ResendTickets className={"link text-sm"} orderId={order.id} />
+                <DownloadTickets
+                  className={"link text-sm"}
+                  orderId={order.id}
+                />
                 <Link
-                  className={"btn btn-sm"}
+                  className={"link text-sm"}
                   href={`/admin/analytics/orders/${order.id}/swap`}
                 >
                   Swap Tickets
                 </Link>
-                <ReprocessOrderButton id={order.id} classNames={"btn btn-sm"} />
-                <DeleteOrderCache id={order.id} classNames={"btn btn-sm"} />
+                <ReprocessOrderButton
+                  id={order.id}
+                  classNames={"link text-sm"}
+                />
+                <DeleteOrderCache id={order.id} classNames={"link text-sm"} />
                 <Link
-                  className={"btn btn-sm"}
+                  className={"link text-sm"}
                   href={`/admin/analytics/orders/${order.id}/change-seats`}
                 >
                   Change Seats
