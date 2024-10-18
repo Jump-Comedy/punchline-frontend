@@ -24,13 +24,13 @@ import dayjs from "dayjs";
 import { FaPlusCircle, FaTimes } from "react-icons/fa";
 import Select, { MultiValue } from "react-select";
 import _ from "lodash";
+import useProductsToManage from "../hooks/products-to-manage";
 import { getVariantShowtimeOnly } from "./variant-info";
 import useCampaigns from "../hooks/campaigns";
 import useLabels from "@hooks/labels";
 import VariantSelector, {
   SelectedVariantInfo,
 } from "@components/variant-selector";
-import useAdminEvents from "@hooks/admin-events";
 
 export type CampaignValues = {
   id?: string;
@@ -86,12 +86,7 @@ export default function CampaignFormFields({
     get_all_results_campaign_options,
   );
   // TODO: Usage dynamic filtering at some point
-  const { events: allProducts } = useAdminEvents(
-    { filter_type: EventListFilterTypes.SHOW_ALL },
-    {
-      paginate: false,
-    },
-  );
+  const allProducts = useProductsToManage(EventListFilterTypes.SHOW_ALL, 100);
   function isStrategy(strategy: SendStrategy): boolean {
     return strategy.toString() === formProps.values.sendStrategy?.toString();
   }

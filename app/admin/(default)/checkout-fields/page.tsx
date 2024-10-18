@@ -6,6 +6,7 @@ import { TextInput } from "@components/forms/text-input";
 import * as React from "react";
 import { useState } from "react";
 import { CheckboxInput } from "@components/forms/checkbox-input";
+import useProductsToManage from "@hooks/products-to-manage";
 import { AdditionalCheckoutField, EventListFilterTypes } from "@models/models";
 import { useCheckoutFields } from "@hooks/checkout-fields";
 import TableWrapper from "@components/tables/table-wrapper";
@@ -21,7 +22,6 @@ import { useSelector } from "react-redux";
 import Toggle from "@components/linktree/toggle";
 import CheckoutFieldsTabs from "@components/checkout-fields-tabs";
 import { useDocumentTitle } from "usehooks-ts";
-import useAdminEvents from "@hooks/admin-events";
 
 const CommonFields = ({
   checkoutField,
@@ -67,12 +67,7 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
   const [checkoutField, setCheckoutField] = useState<AdditionalCheckoutField>();
-  const { events: products } = useAdminEvents(
-    { filter_type: EventListFilterTypes.SHOW_UPCOMING },
-    {
-      paginate: false,
-    },
-  );
+  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
   const { checkoutFields, refetch: refreshCheckoutFields } =
     useCheckoutFields();
   const [createAdditionalCheckoutField] =

@@ -66,6 +66,7 @@ export default function AdminEventList({
   const [showCampaignsModal, setShowCampaignsModal] = useState(false);
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
+  const [search_params] = useState({ filter_type: filterType });
 
   const pagination = usePaginationContext();
   const {
@@ -73,7 +74,7 @@ export default function AdminEventList({
     event_stats,
     metadata,
     refetch,
-  } = useAdminEvents({ filter_type: filterType }, pagination.pagination_params);
+  } = useAdminEvents(search_params, pagination.pagination_params);
 
   useEffect(() => {
     scrollToTop();

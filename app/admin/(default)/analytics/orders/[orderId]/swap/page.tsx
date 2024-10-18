@@ -10,6 +10,7 @@ import { getVariantShowtimeOnly } from "@components/variant-info";
 import React, { useEffect, useState } from "react";
 import { LineItem, ProductVariant } from "@medusajs/medusa";
 import { PageNameNew } from "@components/page-name-new";
+import useProductsToManage from "@hooks/products-to-manage";
 import { EventListFilterTypes } from "@models/models";
 import { FaCircleNotch } from "react-icons/fa";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
@@ -20,7 +21,6 @@ import { SeatNumberAndId } from "@utils/seating-map/seat";
 import { ReserveSeatValues } from "@components/seat-selector";
 import { getSeatSelectionsRequired, VariantSeating } from "@utils/seating";
 import { useErrorHandler } from "@hooks/error-handler";
-import useAdminEvents from "@hooks/admin-events";
 
 export type SwapValues = {
   variantId: string;
@@ -30,12 +30,7 @@ export type SwapValues = {
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
-  const { events: products } = useAdminEvents(
-    { filter_type: EventListFilterTypes.SHOW_UPCOMING },
-    {
-      paginate: false,
-    },
-  );
+  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING, 50);
   const [lineItem, setLineItem] = useState<LineItem>();
   const [variants, setVariants] = useState<ProductVariant[]>();
   const [variant, setVariant] = useState<ProductVariant>();
