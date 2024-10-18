@@ -73,7 +73,10 @@ export default function AdminEventList({
     event_stats,
     metadata,
     refetch,
-  } = useAdminEvents({ filter_type: filterType }, pagination.pagination_params);
+  } = useAdminEvents(
+    { filter_type: filterType, load_stats: true },
+    pagination.pagination_params,
+  );
 
   useEffect(() => {
     scrollToTop();
