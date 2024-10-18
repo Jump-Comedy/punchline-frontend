@@ -12,13 +12,20 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import ReprocessOrderButton from "@components/reprocess-order-button";
 import DeleteOrderCache from "@components/delete-order-cache";
+import { PRODUCT_TYPE_DIGITAL } from "@models/models";
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
   const [isRefundable, setIsRefundable] = useState(false);
+  const [isDigitalProductOrder, setIsDigitalProductOrder] = useState(false);
   useEffect(() => {
     if (!order) return;
     setIsRefundable(!order.items.some((i) => i.fulfilled_quantity === null));
+    setIsDigitalProductOrder(
+      order.items.some(
+        (i) => i.variant.product.type_id === PRODUCT_TYPE_DIGITAL,
+      ),
+    );
   }, [order, params.orderId]);
   if (!order) return <></>;
   return (
@@ -48,28 +55,35 @@ export default function Page({ params }: any) {
                     Start Refund
                   </Link>
                 )}
-                <ResendTickets className={"link text-sm"} orderId={order.id} />
-                <DownloadTickets
-                  className={"link text-sm"}
-                  orderId={order.id}
-                />
-                <Link
-                  className={"link text-sm"}
-                  href={`/admin/analytics/orders/${order.id}/swap`}
-                >
-                  Swap Tickets
-                </Link>
+                {!isDigitalProductOrder && (
+                  <>
+                    <ResendTickets
+                      className={"link text-sm"}
+                      orderId={order.id}
+                    />
+                    <DownloadTickets
+                      className={"link text-sm"}
+                      orderId={order.id}
+                    />
+                    <Link
+                      className={"link text-sm"}
+                      href={`/admin/analytics/orders/${order.id}/swap`}
+                    >
+                      Swap Tickets
+                    </Link>
+                    <Link
+                      className={"link text-sm"}
+                      href={`/admin/analytics/orders/${order.id}/change-seats`}
+                    >
+                      Change Seats
+                    </Link>
+                  </>
+                )}
                 <ReprocessOrderButton
                   id={order.id}
                   classNames={"link text-sm"}
                 />
                 <DeleteOrderCache id={order.id} classNames={"link text-sm"} />
-                <Link
-                  className={"link text-sm"}
-                  href={`/admin/analytics/orders/${order.id}/change-seats`}
-                >
-                  Change Seats
-                </Link>
               </div>
             </div>
           </div>
