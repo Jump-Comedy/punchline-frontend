@@ -193,7 +193,7 @@ export const apiSlice = createApi({
     }),
     getTickets: builder.query<
       Ticket[],
-      { productId?: string; variantId?: string }
+      { productId?: string; variantId?: string; orderId?: string }
     >({
       query: (params) => ({ url: `/admin/tickets`, params }),
       transformResponse: (response: any) => response,
@@ -1809,11 +1809,22 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
     }),
+    swapPartialTickets: builder.mutation<
+      void,
+      { ticket_ids: string[]; variant_id: string }
+    >({
+      query: (params) => ({
+        url: `/admin/swap-partial-tickets`,
+        method: "POST",
+        body: params,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useSwapPartialTicketsMutation,
   useGetStatsForProductsMutation,
   useUpdateGiftCardProductCategoryRestrictionsMutation,
   useDeleteGiftCardDenominationMutation,
@@ -2038,6 +2049,7 @@ export const {
   useCheckInTicketMutation,
   useUndoCheckInTicketMutation,
   useLazyGetTicketsQuery,
+  useGetTicketsQuery,
   useLazyGetProductQuery,
   useLazyGetOrderByCartIdQuery,
   useLazyGetProductSalesSummaryQuery,

@@ -21,11 +21,15 @@ import { ReserveSeatValues } from "@components/seat-selector";
 import { getSeatSelectionsRequired, VariantSeating } from "@utils/seating";
 import { useErrorHandler } from "@hooks/error-handler";
 import useAdminEvents from "@hooks/admin-events";
+import SwapPartialTickets from "@components/swap-partial-tickets";
+import { RadioInput } from "@components/forms/radio-input";
+import toast from "react-hot-toast";
 
 export type SwapValues = {
   variantId: string;
   lineItemId: string;
   seatSelections: SeatNumberAndId[];
+  swapAll: string;
 };
 
 export default function Page({ params }: any) {
@@ -46,6 +50,8 @@ export default function Page({ params }: any) {
   const [getProductVariant] = useLazyGetProductVariantQuery();
   const [variantSeating, setVariantSeating] = useState<VariantSeating>();
   const [determinedSeatingStatus, setDeterminedSeatingStatus] = useState(false);
+  const [showSwapPartialTicketsModal, setShowSwapPartialTicketsModal] =
+    useState(false);
 
   useEffect(() => {
     if (!variantId || !lineItem) return;
@@ -74,13 +80,18 @@ export default function Page({ params }: any) {
   const createSwap = useErrorHandler(
     async (values: SwapValues) => {
       if (!order) return;
-      setSwappingLoader(true);
-      await swapTickets({ ...values, seatSelections }).unwrap();
-      setSwappingLoader(false);
+      if (values.swapAll === "1") {
+        setSwappingLoader(true);
+        await swapTickets({ ...values, seatSelections }).unwrap();
+        toast.success(
+          "Successfully swapped tickets. Customer has been emailed.",
+        );
+        setSwappingLoader(false);
+      } else {
+        setShowSwapPartialTicketsModal(true);
+      }
     },
     {
-      successMessage:
-        "Successfully swapped tickets. Customer has been emailed.",
       onErrorHandler: () => setSwappingLoader(false),
     },
   );
@@ -106,6 +117,7 @@ export default function Page({ params }: any) {
             variantId: "",
             lineItemId: lineItem.id,
             seatSelections: [],
+            swapAll: "1",
           }}
           onSubmit={createSwap}
         >
@@ -176,6 +188,22 @@ export default function Page({ params }: any) {
                         options={variants}
                       />
                     )}
+                    {variant && (
+                      <div>
+                        <RadioInput
+                          label={"Swap All Tickets"}
+                          checked={props.values.swapAll === "1"}
+                          value={"1"}
+                          name={"swapAll"}
+                        />
+                        <RadioInput
+                          checked={props.values.swapAll === "0"}
+                          label={"Select Tickets to Swap"}
+                          value={"0"}
+                          name={"swapAll"}
+                        />
+                      </div>
+                    )}
                   </div>
                 )}
                 <div>
@@ -205,6 +233,17 @@ export default function Page({ params }: any) {
           }}
           onCancel={() => {
             setVariant(undefined);
+          }}
+        />
+      )}
+      {variant && showSwapPartialTicketsModal && (
+        <SwapPartialTickets
+          onCancel={() => setShowSwapPartialTicketsModal(false)}
+          order_id={params.orderId}
+          variant_swapping_in={variant.id}
+          line_item_swapping_out={lineItem.id}
+          onSuccess={() => {
+            setShowSwapPartialTicketsModal(false);
           }}
         />
       )}
