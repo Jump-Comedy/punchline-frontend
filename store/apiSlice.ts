@@ -219,6 +219,15 @@ export const apiSlice = createApi({
         method: "POST",
       }),
     }),
+    getProductsToManage: builder.query<
+      PaginatedList<Product>,
+      PaginationInput & { accountId: string; filterType: EventListFilterTypes }
+    >({
+      query: (input) => ({
+        url: "/admin/products",
+        params: input,
+      }),
+    }),
     getStatsForProducts: builder.mutation<
       { order_count: number; tickets_sold_count: number }[],
       string[]
@@ -2023,6 +2032,7 @@ export const {
   useCreateParticipantMutation,
   useGetParticipantsQuery,
   useCreateTransferMutation,
+  useLazyGetProductsToManageQuery,
   useDeleteProductMutation,
   useGetAdminUsersQuery,
   useLogoutCustomerMutation,

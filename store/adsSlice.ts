@@ -15,7 +15,6 @@ import {
   Contest,
   ContestEntry,
   DomainConfig,
-  EventListFilterTypes,
   Game,
   Label,
   LocationResult,
@@ -1114,24 +1113,11 @@ export const adsSlice = createApi({
         };
       },
     }),
-    getProductsToManage: builder.query<
-      { data: Product[]; metadata: PaginationResponse },
-      {
-        account_id: string;
-        filter_type: EventListFilterTypes;
-      } & PaginationRequest
-    >({
-      query: (input) => ({
-        url: "/api/events",
-        params: input,
-      }),
-    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useLazyGetProductsToManageQuery,
   useLazyDownloadSubscribersByMailingListIdQuery,
   useGetSubscribersQuery,
   useLazyGetCampaignsQuery,
