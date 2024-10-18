@@ -10,7 +10,7 @@ type OrderItemsProps = {
 export default function OrderItems({ order }: OrderItemsProps) {
   if (!order.items) return <></>;
   return (
-    <>
+    <div className={"flex flex-col gap-1"}>
       {order.items.map((item) => (
         <div
           key={item.id}
@@ -50,6 +50,6 @@ export default function OrderItems({ order }: OrderItemsProps) {
           </div>
         </div>
       ))}
-    </>
+    </div>
   );
 }
