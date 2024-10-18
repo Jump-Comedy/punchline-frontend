@@ -322,10 +322,11 @@ export default function Page({ params }: any) {
                       <span className={"font-bold"}>
                         {getCustomerInfo(t.order.customer)}
                       </span>{" "}
-                      <br />
-                      <span className={"text-sm text-gray-400"}>
-                        {t.order.email}
-                      </span>
+                      {t.order.notes?.length && (
+                        <div className={"text-sm"}>
+                          {t.order.notes.map((n) => n.note).join(" | ")}
+                        </div>
+                      )}
                     </div>
                     <div className={"text-right"}>
                       {t.status !== TicketStatus.CHECKED.toString() ? (
