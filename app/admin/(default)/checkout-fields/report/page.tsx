@@ -6,7 +6,6 @@ import {
   useLazyGetCheckoutFieldReportCsvQuery,
   useLazyGetCheckoutFieldReportQuery,
 } from "@store/adsSlice";
-import useProductsToManage from "@hooks/products-to-manage";
 import { EventListFilterTypes, Product } from "@models/models";
 import Select, { SingleValue } from "react-select";
 import "react-data-grid/lib/styles.css";
@@ -18,13 +17,19 @@ import { useRef, useState } from "react";
 import downloadFile from "@utils/download-file";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useDocumentTitle } from "usehooks-ts";
+import useAdminEvents from "@hooks/admin-events";
 
 export default function Page() {
   useDocumentTitle("Checkout Fields Report");
   const [getCheckoutFieldReport] = useLazyGetCheckoutFieldReportQuery();
   const [getCheckoutFieldReportCsv] = useLazyGetCheckoutFieldReportCsvQuery();
   const [report, setReport] = React.useState<any>();
-  const products = useProductsToManage(EventListFilterTypes.SHOW_ALL);
+  const { events: products } = useAdminEvents(
+    { filter_type: EventListFilterTypes.SHOW_ALL },
+    {
+      paginate: false,
+    },
+  );
   const account = useSelector(selectAccount);
   const [productId, setProductId] = useState<string>();
   const downloadLinkRef = useRef<any>(null);

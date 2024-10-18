@@ -3,15 +3,20 @@ import * as React from "react";
 import { PageNameNew } from "../../../../components/page-name-new";
 import useAccountDiscounts from "../../../../hooks/account-discounts";
 import Discounts from "../../../../components/discounts";
-import useProductsToManage from "../../../../hooks/products-to-manage";
 import { EventListFilterTypes } from "../../../../models/models";
 import { Form, Formik } from "formik";
 import { SelectInput } from "../../../../components/forms/select-input";
 import { useRouter } from "next/navigation";
+import useAdminEvents from "@hooks/admin-events";
 
 export default function Page() {
   const { discounts, refetch } = useAccountDiscounts();
-  const products = useProductsToManage(EventListFilterTypes.SHOW_UPCOMING);
+  const { events: products } = useAdminEvents(
+    { filter_type: EventListFilterTypes.SHOW_UPCOMING },
+    {
+      paginate: false,
+    },
+  );
   const router = useRouter();
 
   if (!discounts || !products) return <div>Loading...</div>;
