@@ -15,7 +15,7 @@ import DeleteOrderCache from "@components/delete-order-cache";
 import { PRODUCT_TYPE_DIGITAL } from "@models/models";
 
 export default function Page({ params }: any) {
-  const { data: order, refetch } = useGetOrderDetailQuery(params.orderId);
+  const { data: order } = useGetOrderDetailQuery(params.orderId);
   const [isRefundable, setIsRefundable] = useState(false);
   const [isDigitalProductOrder, setIsDigitalProductOrder] = useState(false);
   useEffect(() => {
@@ -89,7 +89,7 @@ export default function Page({ params }: any) {
           </div>
         </div>
         <div>
-          <ViewOrder order={order} onSave={() => refetch()} />
+          <ViewOrder order={order} />
         </div>
       </div>
     </>

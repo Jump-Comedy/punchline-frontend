@@ -2,24 +2,15 @@ import { Order } from "@medusajs/medusa";
 import OrderItems from "./order-items";
 import GridItem from "@components/grid-item";
 import { formatRegionAmount } from "@utils/price";
-import OrderNotes from "@components/fields/order-notes";
 
 type ViewOrderProps = {
   order: Order;
-  onSave?: () => void;
 };
-export function ViewOrder({ order, onSave }: ViewOrderProps) {
+export function ViewOrder({ order }: ViewOrderProps) {
   return (
     <main>
       <GridItem label={"Order Number"}>{order.display_id}</GridItem>
       <GridItem label={"Customer Email"}>{order.email}</GridItem>
-      {onSave && (
-        <OrderNotes
-          order_id={order.id}
-          notes={order.notes.length ? order.notes[0].note : ""}
-          onSave={() => onSave()}
-        />
-      )}
       <GridItem label={"Items"}>
         <OrderItems order={order} />
       </GridItem>

@@ -47,10 +47,6 @@ export interface Venue {
   is_virtual: boolean;
 }
 
-export type OrderNote = {
-  note: string;
-};
-
 export interface Currency {
   code: string;
 }
