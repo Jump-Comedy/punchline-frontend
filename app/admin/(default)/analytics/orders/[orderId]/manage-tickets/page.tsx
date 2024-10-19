@@ -1,0 +1,41 @@
+"use client";
+import { useGetOrderDetailQuery, useGetTicketsQuery } from "@store/apiSlice";
+import { PageNameNew } from "@components/page-name-new";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import React from "react";
+import ManageTicketsList from "@components/manage-tickets-list";
+import { useAdminAssignTicketsMutation } from "@store/adsSlice";
+
+export default function Page({ params }: any) {
+  const { data: order } = useGetOrderDetailQuery(params.orderId);
+  const { data: tickets, refetch: refetchTickets } = useGetTicketsQuery({
+    orderId: params.orderId as string,
+  });
+  const assignTicketsMutation = useAdminAssignTicketsMutation();
+
+  if (!order || !tickets) return <div>Loading...</div>;
+  return (
+    <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={"/admin/analytics/orders"}
+          text={"Manage Orders"}
+        />
+        <BreadcrumbsLink
+          href={`/admin/analytics/orders/${order.id}`}
+          text={`Order ${order.display_id} Details`}
+        />
+        <BreadcrumbsLastItem text={"Manage Tickets"} />
+      </BreadcrumbsWrapper>
+      <PageNameNew title={"Manage Tickets"} />
+      <ManageTicketsList
+        tickets={tickets}
+        order={order}
+        assignTicketsMutation={assignTicketsMutation}
+        onReassignTickets={() => refetchTickets()}
+      />
+    </>
+  );
+}

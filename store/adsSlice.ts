@@ -1136,11 +1136,22 @@ export const adsSlice = createApi({
         body: { notes: payload.notes },
       }),
     }),
+    adminAssignTickets: builder.mutation<
+      void,
+      { ticket_ids: []; assigned_to: string }
+    >({
+      query: (payload) => ({
+        url: `/api/tickets/assign`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useAdminAssignTicketsMutation,
   useUpdateOrderNotesMutation,
   useLazyGetProductsToManageQuery,
   useLazyDownloadSubscribersByMailingListIdQuery,

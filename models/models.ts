@@ -64,6 +64,7 @@ export interface Ticket {
   seatAllocation: SeatAllocation;
   groupInfo: string;
   line_item_id: string;
+  assigned_to: string;
 }
 
 export type PaginationContext = PaginationInput & {
