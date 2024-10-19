@@ -1,7 +1,6 @@
 import { group } from "group-items";
 import CustomerBasicInfo from "./customer-basic-info";
 import * as React from "react";
-import { OrderNote } from "@models/models";
 
 export default function TicketListGrouped({ items }: any) {
   return (
@@ -28,11 +27,6 @@ export default function TicketListGrouped({ items }: any) {
               className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
             >
               <CustomerBasicInfo customer={t.items[0].order.customer} />
-              {t[0].order.notes?.length && (
-                <div className={"font-bold"}>
-                  {t[0].order.notes.map((n: OrderNote) => n.note).join(" | ")}
-                </div>
-              )}{" "}
             </td>
             <td
               className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}

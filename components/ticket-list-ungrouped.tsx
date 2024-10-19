@@ -1,6 +1,5 @@
 import CustomerBasicInfo from "./customer-basic-info";
 import * as React from "react";
-import { OrderNote } from "@models/models";
 
 export default function TicketListUngrouped({ items }: any) {
   return (
@@ -25,11 +24,6 @@ export default function TicketListUngrouped({ items }: any) {
             className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
           >
             <CustomerBasicInfo customer={t.order.customer} />
-            {t.order.notes?.length && (
-              <div className={"font-bold"}>
-                {t.order.notes.map((n: OrderNote) => n.note).join(" | ")}
-              </div>
-            )}{" "}
           </td>
           <td
             className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
