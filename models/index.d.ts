@@ -14,12 +14,19 @@ import {
   Brand,
   FeaturedProduct,
   FeaturedProductReview,
+  OrderNote,
 } from "@models/models";
 import { GiftCard, Order } from "@medusajs/medusa";
 
 export declare module "@medusajs/medusa/dist/models/user" {
   declare interface User {
     participant: Participant;
+  }
+}
+
+export declare module "@medusajs/medusa/dist/models/order" {
+  declare interface Order {
+    notes: OrderNote[];
   }
 }
 

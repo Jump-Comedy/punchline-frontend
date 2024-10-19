@@ -1126,11 +1126,22 @@ export const adsSlice = createApi({
         params: input,
       }),
     }),
+    updateOrderNotes: builder.mutation<
+      void,
+      { order_id: string; notes: string }
+    >({
+      query: (payload) => ({
+        url: `/api/orders/${payload.order_id}/notes`,
+        method: "POST",
+        body: { notes: payload.notes },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateOrderNotesMutation,
   useLazyGetProductsToManageQuery,
   useLazyDownloadSubscribersByMailingListIdQuery,
   useGetSubscribersQuery,
