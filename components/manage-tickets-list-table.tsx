@@ -13,11 +13,13 @@ export default function ManageTicketsListTable({
   order,
   onReassignTickets,
   onDownloadTickets,
+  onSendTickets,
 }: {
   tickets: Ticket[];
   order: Order;
   onReassignTickets: (ticket_ids: string[]) => void;
   onDownloadTickets: (ticket_ids: string[]) => Promise<void>;
+  onSendTickets: (ticket_ids: string[]) => void;
 }) {
   const props = useFormikContext<any>();
   if (!props) return <></>;
@@ -33,6 +35,16 @@ export default function ManageTicketsListTable({
           disabled={props.values.ticket_ids.length === 0}
         >
           Reassign Tickets
+        </button>
+        <button
+          type={"button"}
+          onClick={() => {
+            onSendTickets(props.values.ticket_ids);
+          }}
+          className={`btn btn-secondary btn-sm ${props.values.ticket_ids.length === 0 ? "disabled" : ""}`}
+          disabled={props.values.ticket_ids.length === 0}
+        >
+          Send Tickets
         </button>
         <button
           type={"button"}

@@ -6,7 +6,10 @@ import { TextInput } from "@components/forms/text-input";
 import SubmitCancelActions from "@components/submit-cancel-actions";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useAdminAssignTicketsMutation } from "@store/adsSlice";
-import { usePublicDownloadPdfByOrderIdMutation } from "@store/apiSlice";
+import {
+  usePublicDownloadPdfByOrderIdMutation,
+  useSendCustomerTicketsMutation,
+} from "@store/apiSlice";
 import ManageTicketsListTable from "@components/manage-tickets-list-table";
 import downloadFile from "@utils/download-file";
 
@@ -22,10 +25,13 @@ export default function ManageTicketsList({
   assignTicketsMutation: ReturnType<typeof useAdminAssignTicketsMutation>;
 }) {
   const [showReassignModal, setShowReassignModal] = useState(false);
+  const [showSendTicketsModal, setShowSendTicketsModal] = useState(false);
   const [submitting_reassign, setSubmittingReassign] = useState(false);
+  const [submitting_send_tickets, setSubmittingSendTickets] = useState(false);
   const [assignTickets] = assignTicketsMutation;
   const [ticket_ids, setTicketIds] = useState<string[]>();
   const [downloadTickets] = usePublicDownloadPdfByOrderIdMutation();
+  const [sendTickets] = useSendCustomerTicketsMutation();
   const downloadLinkRef = useRef<any>(null);
 
   const handleReassignTickets = useErrorHandler(
@@ -37,8 +43,22 @@ export default function ManageTicketsList({
       onReassignTickets();
     },
     {
-      successMessage: "Tickets re-assigned",
+      successMessage: "Tickets sent",
       onErrorHandler: () => setSubmittingReassign(false),
+    },
+  );
+
+  const handleSendTickets = useErrorHandler(
+    async (values) => {
+      setSubmittingSendTickets(true);
+      await sendTickets({ ...values, ticket_ids, order_id: order.id }).unwrap();
+      setSubmittingSendTickets(false);
+      setShowSendTicketsModal(false);
+      onReassignTickets();
+    },
+    {
+      successMessage: "Tickets re-assigned",
+      onErrorHandler: () => setSubmittingSendTickets(false),
     },
   );
 
@@ -68,6 +88,10 @@ export default function ManageTicketsList({
                 setTicketIds(ticket_ids);
                 setShowReassignModal(true);
               }}
+              onSendTickets={(ticket_ids: string[]) => {
+                setTicketIds(ticket_ids);
+                setShowSendTicketsModal(true);
+              }}
               onDownloadTickets={handleDownloadTickets}
             />
           </Form>
@@ -83,12 +107,36 @@ export default function ManageTicketsList({
             </p>
             <Formik onSubmit={handleReassignTickets} initialValues={{}}>
               <Form>
-                <TextInput name={"assigned_to"} />
+                <TextInput label={"Name"} name={"assigned_to"} />
                 <div className="modal-action">
                   <SubmitCancelActions
                     submitLabel={"Reassign Tickets"}
                     onCancel={() => setShowReassignModal(false)}
                     submitting={submitting_reassign}
+                  />
+                </div>
+              </Form>
+            </Formik>
+          </div>
+        </dialog>
+      )}
+      {showSendTicketsModal && (
+        <dialog className="modal modal-open">
+          <div className="modal-box">
+            <h3 className="font-bold text-lg">Send Tickets</h3>
+            <p className="py-4">
+              Enter the name of the person who you want to re-assign to. This
+              will appear on the ticket.
+            </p>
+            <Formik onSubmit={handleSendTickets} initialValues={{}}>
+              <Form>
+                <TextInput label={"Email"} name={"email"} />
+                <TextInput label={"Note (optional)"} name={"note"} />
+                <div className="modal-action">
+                  <SubmitCancelActions
+                    submitLabel={"Reassign Tickets"}
+                    onCancel={() => setShowSendTicketsModal(false)}
+                    submitting={submitting_send_tickets}
                   />
                 </div>
               </Form>

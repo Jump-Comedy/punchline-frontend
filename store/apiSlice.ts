@@ -1460,10 +1460,14 @@ export const apiSlice = createApi({
       query: (accountId) => `/admin/accounts/${accountId}/default-mailing-list`,
       transformResponse: (response: { data: MailingList }) => response.data,
     }),
-    sendCustomerTickets: builder.mutation<void, string>({
-      query: (orderId) => ({
-        url: `/admin/orders/${orderId}/send-customer-tickets`,
+    sendCustomerTickets: builder.mutation<
+      void,
+      { order_id: string; ticket_ids?: string[]; email?: string; note?: string }
+    >({
+      query: (payload) => ({
+        url: `/admin/orders/${payload.order_id}/send-customer-tickets`,
         method: "POST",
+        body: { ...payload, order_id: undefined },
       }),
     }),
     addParticipantContentBlock: builder.mutation<

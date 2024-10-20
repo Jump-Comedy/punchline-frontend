@@ -18,7 +18,7 @@ export default function ResendTickets({
   const sendCustomerTicketsHandler = useErrorHandler(
     async (orderId: string) => {
       setSendingTicketsLoader(orderId);
-      await sendCustomerTickets(orderId).unwrap();
+      await sendCustomerTickets({ order_id: orderId }).unwrap();
       setSendingTicketsLoader("");
     },
     {
