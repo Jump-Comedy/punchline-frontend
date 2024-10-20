@@ -69,13 +69,19 @@ export default function Page({ params }: any) {
                       className={"link text-sm"}
                       href={`/admin/analytics/orders/${order.id}/swap`}
                     >
-                      Swap Tickets
+                      Swap Shows
                     </Link>
                     <Link
                       className={"link text-sm"}
                       href={`/admin/analytics/orders/${order.id}/change-seats`}
                     >
                       Change Seats
+                    </Link>
+                    <Link
+                      className={"link text-sm"}
+                      href={`/admin/analytics/orders/${order.id}/manage-tickets`}
+                    >
+                      Re-assign Tickets
                     </Link>
                   </>
                 )}
