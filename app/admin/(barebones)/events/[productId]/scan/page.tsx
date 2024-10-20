@@ -321,6 +321,11 @@ export default function Page({ params }: any) {
                     <div>
                       <span className={"font-bold"}>
                         {getCustomerInfo(t.order.customer)}
+                        {t.assigned_to ? (
+                          <div>{`Assigned to: ${t.assigned_to}`}</div>
+                        ) : (
+                          ""
+                        )}
                       </span>{" "}
                       {t.order.notes?.length && (
                         <div className={"text-sm"}>
