@@ -220,6 +220,9 @@ export default function TicketList({
                       </td>
                       <td className={"text-left p-1 text-xs"}>
                         <CustomerBasicInfo customer={t.order.customer} />
+                        {t.assigned_to && (
+                          <div>Assigned to: {t.assigned_to}</div>
+                        )}
                         {t.order.notes?.length && (
                           <div className={"font-bold"}>
                             {t.order.notes.map((n) => n.note).join(" | ")}
@@ -255,6 +258,9 @@ export default function TicketList({
                       </td>
                       <td className={"text-left p-1 text-xs"}>
                         <CustomerBasicInfo customer={t[0].order.customer} />
+                        {t[0].assigned_to && (
+                          <div>Assigned to: {t[0].assigned_to}</div>
+                        )}
                         {t[0].order.notes?.length && (
                           <div className={"font-bold"}>
                             {t[0].order.notes.map((n) => n.note).join(" | ")}

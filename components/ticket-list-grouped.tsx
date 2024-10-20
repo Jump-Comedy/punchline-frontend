@@ -28,6 +28,9 @@ export default function TicketListGrouped({ items }: any) {
               className={`p-1 text-xs ${idx === 0 ? "border-t-2 border-black" : ""}`}
             >
               <CustomerBasicInfo customer={t.items[0].order.customer} />
+              {t.items[0].assigned_to && (
+                <div>Assigned to: {t.items[0].assigned_to}</div>
+              )}
               {t.items[0].order.notes?.length && (
                 <div className={"font-bold"}>
                   {t.items[0].order.notes
