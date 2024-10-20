@@ -223,7 +223,7 @@ export default function TicketList({
                         {t.assigned_to && (
                           <div>Assigned to: {t.assigned_to}</div>
                         )}
-                        {t.order.notes?.length && (
+                        {t.order.notes.length !== 0 && (
                           <div className={"font-bold"}>
                             {t.order.notes.map((n) => n.note).join(" | ")}
                           </div>
@@ -261,7 +261,7 @@ export default function TicketList({
                         {t[0].assigned_to && (
                           <div>Assigned to: {t[0].assigned_to}</div>
                         )}
-                        {t[0].order.notes?.length && (
+                        {t[0].order.notes.length !== 0 && (
                           <div className={"font-bold"}>
                             {t[0].order.notes.map((n) => n.note).join(" | ")}
                           </div>

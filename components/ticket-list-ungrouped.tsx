@@ -26,7 +26,7 @@ export default function TicketListUngrouped({ items }: any) {
           >
             <CustomerBasicInfo customer={t.order.customer} />
             {t.assigned_to && <div>Assigned to: {t.assigned_to}</div>}
-            {t.order.notes?.length && (
+            {t.order.notes.length !== 0 && (
               <div className={"font-bold"}>
                 {t.order.notes.map((n: OrderNote) => n.note).join(" | ")}
               </div>

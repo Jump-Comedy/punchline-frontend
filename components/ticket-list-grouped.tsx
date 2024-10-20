@@ -31,7 +31,7 @@ export default function TicketListGrouped({ items }: any) {
               {t.items[0].assigned_to && (
                 <div>Assigned to: {t.items[0].assigned_to}</div>
               )}
-              {t.items[0].order.notes?.length && (
+              {t.items[0].order.notes.length !== 0 && (
                 <div className={"font-bold"}>
                   {t.items[0].order.notes
                     .map((n: OrderNote) => n.note)
