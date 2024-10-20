@@ -6,7 +6,7 @@ export default function usePaginationContext(params?: {
 }): PaginationContext {
   const [sort_directions] = useState<"asc" | "desc">("desc");
   const [order_by] = useState<string | undefined>(params?.order_by);
-  const [page_size, internalSetPageSize] = useState(20);
+  const [page_size, internalSetPageSize] = useState(50);
   const [page_number, setPageNumber] = useState(1);
   const [pagination_params, setPaginationParams] = useState<PaginationRequest>({
     first: page_size,
