@@ -32,7 +32,9 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
 
   const downloadTicketsHandler = useErrorHandler(
     async (orderId: string) => {
-      const blobUrl = await publicDownloadPdfByOrderId(orderId).unwrap();
+      const blobUrl = await publicDownloadPdfByOrderId({
+        order_id: orderId,
+      }).unwrap();
       await downloadFile(blobUrl, `jump-comedy-tickets.pdf`, downloadLinkRef);
     },
     { successMessage: "Tickets Downloaded" },

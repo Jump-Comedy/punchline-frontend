@@ -1,16 +1,14 @@
 import { Form, Formik } from "formik";
-import TableWrapper from "@components/tables/table-wrapper";
-import TableColumn from "@components/tables/table-column";
-import { CheckboxInput } from "@components/forms/checkbox-input";
-import { formatDate } from "@jumpcomedy/utils";
-import CustomerBasicInfo from "@components/customer-basic-info";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Ticket } from "@models/models";
 import { Order } from "@medusajs/medusa";
 import { TextInput } from "@components/forms/text-input";
 import SubmitCancelActions from "@components/submit-cancel-actions";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useAdminAssignTicketsMutation } from "@store/adsSlice";
+import { usePublicDownloadPdfByOrderIdMutation } from "@store/apiSlice";
+import ManageTicketsListTable from "@components/manage-tickets-list-table";
+import downloadFile from "@utils/download-file";
 
 export default function ManageTicketsList({
   tickets,
@@ -27,6 +25,8 @@ export default function ManageTicketsList({
   const [submitting_reassign, setSubmittingReassign] = useState(false);
   const [assignTickets] = assignTicketsMutation;
   const [ticket_ids, setTicketIds] = useState<string[]>();
+  const [downloadTickets] = usePublicDownloadPdfByOrderIdMutation();
+  const downloadLinkRef = useRef<any>(null);
 
   const handleReassignTickets = useErrorHandler(
     async (values) => {
@@ -42,63 +42,34 @@ export default function ManageTicketsList({
     },
   );
 
+  const handleDownloadTickets = useErrorHandler(
+    async (ticket_ids: string[]) => {
+      console.log("here....", ticket_ids);
+      const blob_url = await downloadTickets({
+        order_id: order.id,
+        ticket_ids,
+      }).unwrap();
+      await downloadFile(blob_url, `comedy-tickets.pdf`, downloadLinkRef);
+    },
+    {
+      successMessage: "Tickets Downloaded",
+    },
+  );
+
   return (
     <>
       <Formik initialValues={{ ticket_ids: [] }} onSubmit={() => undefined}>
         {(props) => (
           <Form>
-            <div className={"flex gap-x-2 mb-2"}>
-              <button
-                type={"button"}
-                onClick={() => {
-                  setTicketIds(props.values.ticket_ids);
-                  setShowReassignModal(true);
-                }}
-                className={`btn btn-secondary btn-sm ${props.values.ticket_ids.length === 0 ? "disabled" : ""}`}
-                disabled={props.values.ticket_ids.length === 0}
-              >
-                Reassign Tickets
-              </button>
-              <button
-                className={`btn btn-secondary btn-sm ${props.values.ticket_ids.length === 0 ? "disabled" : ""}`}
-                disabled={props.values.ticket_ids.length === 0}
-              >
-                Email Tickets
-              </button>
-            </div>
-            <TableWrapper>
-              <thead className="bg-gray-50">
-                <TableColumn heading={true}>Select</TableColumn>
-                <TableColumn heading={true}>Event</TableColumn>
-                <TableColumn heading={true}>Assigned To</TableColumn>
-              </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
-                {tickets.map((t) => (
-                  <tr key={t.id}>
-                    <TableColumn>
-                      <CheckboxInput
-                        name={"ticket_ids"}
-                        value={t.id}
-                        label={t.id.slice(-4)}
-                      />
-                    </TableColumn>
-                    <TableColumn>
-                      {t.productVariant.product.title}
-                      <div className={"text-gray-500 text-xs"}>
-                        {formatDate(t.productVariant.startsAt)}
-                      </div>
-                    </TableColumn>
-                    <TableColumn>
-                      {t.assigned_to ? (
-                        t.assigned_to
-                      ) : (
-                        <CustomerBasicInfo customer={order.customer} />
-                      )}
-                    </TableColumn>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
+            <ManageTicketsListTable
+              tickets={tickets}
+              order={order}
+              onReassignTickets={(ticket_ids: string[]) => {
+                setTicketIds(ticket_ids);
+                setShowReassignModal(true);
+              }}
+              onDownloadTickets={handleDownloadTickets}
+            />
           </Form>
         )}
       </Formik>
@@ -125,6 +96,7 @@ export default function ManageTicketsList({
           </div>
         </dialog>
       )}
+      <a ref={downloadLinkRef}></a>
     </>
   );
 }

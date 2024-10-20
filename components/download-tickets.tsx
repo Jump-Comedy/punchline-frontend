@@ -16,7 +16,9 @@ export default function DownloadTickets({
 
   const downloadTickets = useErrorHandler(
     async (orderId: string) => {
-      const blobUrl = await downloadPdfByOrderId(orderId).unwrap();
+      const blobUrl = await downloadPdfByOrderId({
+        order_id: orderId,
+      }).unwrap();
       await downloadFile(blobUrl, `comedy-tickets.pdf`, downloadLinkRef);
     },
     { successMessage: "Tickets Downloaded" },

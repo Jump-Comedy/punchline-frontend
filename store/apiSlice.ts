@@ -1028,14 +1028,20 @@ export const apiSlice = createApi({
         };
       },
     }),
-    publicDownloadPdfByOrderId: builder.mutation<string, string>({
-      query(orderId) {
+    publicDownloadPdfByOrderId: builder.mutation<
+      string,
+      { order_id: string; ticket_ids?: string[] }
+    >({
+      query(payload) {
         return {
-          url: `/store/orders/${orderId}/download-tickets`,
+          url: `/store/orders/${payload.order_id}/download-tickets`,
           method: "POST",
           responseHandler: async (response) =>
             window.URL.createObjectURL(await response.blob()),
           cache: "no-cache",
+          body: payload.ticket_ids
+            ? { ticket_ids: payload.ticket_ids }
+            : undefined,
         };
       },
     }),
