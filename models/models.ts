@@ -263,8 +263,6 @@ export type Account = {
   twitterUrl: string;
   brandColor1: string;
   brandColor2: string;
-  tradableBitsAccountId: string;
-  tradableBitsBusinessId: string;
   paymentStrategy: string;
   country: string;
   province: string;
