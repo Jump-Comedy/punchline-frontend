@@ -8,21 +8,21 @@ import HtmlBuilder from "../html-builder";
 import { useCallback, useState } from "react";
 import { Form, Formik, FormikValues } from "formik";
 import { useErrorHandler } from "@hooks/error-handler";
-import {
-  ActionNew,
-  ActionValues,
-  Automation,
-  Trigger,
-  TriggerValues,
-} from "@models/models";
+import { ActionNew, Automation, Trigger } from "@models/models";
 import { TextInput } from "../forms/text-input";
 import { useRouter } from "next/navigation";
-import { AutomationTriggerActionValues } from "./tradable-bits-game-played-trigger-details";
 import { SelectInput } from "../forms/select-input";
 import { TRUE_OR_FALSE } from "@utils/reference";
 
 type SendPromoCodeActionDetailsProps = {
   automationId: string;
+};
+
+export type AutomationTriggerActionValues = {
+  accountId: string;
+  automationId: string;
+  staticFields?: { name: string; value: string }[];
+  dynamicFields?: { name: string; value?: string }[];
 };
 
 export function getAutomationPayload(
