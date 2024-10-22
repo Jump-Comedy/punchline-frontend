@@ -77,7 +77,6 @@ import {
 import { baseQueryWithReauth } from "@store/customBaseQuery";
 import { PaginationInput } from "@hooks/pagination";
 import { productTransformer } from "../transformers/getProduct";
-import { EventValues } from "@components/forms/event-form-fields";
 import { VenueValues } from "@components/forms/venue-form-fields";
 import { UnknownCountInput, UnknownCountList } from "@hooks/unknown-count-list";
 import { JoinTicketGroupValues } from "@app/b/[domain]/store/join-group/[ticketGroupId]/page";
@@ -293,14 +292,6 @@ export const apiSlice = createApi({
         body: venueValues,
       }),
       invalidatesTags: ["Venue"],
-    }),
-    addEvent: builder.mutation<Product, EventValues>({
-      query: (eventInfo) => ({
-        url: "/admin/products",
-        method: "POST",
-        body: eventInfo,
-      }),
-      invalidatesTags: ["Product", "Products"],
     }),
     getPaymentAccount: builder.query<PaymentAccount, void>({
       query: () => `/admin/c/stripe/payment-account`,
@@ -2055,7 +2046,6 @@ export const {
   useLazyGetCustomersQuery,
   useLazyGetOrdersByCustomerIdQuery,
   useLazyGetProductVariantQuery,
-  useAddEventMutation,
   useCheckInTicketMutation,
   useUndoCheckInTicketMutation,
   useLazyGetTicketsQuery,
