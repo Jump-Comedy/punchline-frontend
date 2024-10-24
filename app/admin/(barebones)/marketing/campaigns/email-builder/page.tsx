@@ -115,6 +115,8 @@ export default function Page() {
   return (
     <div>
       <HtmlBuilder2
+        back_label={"Back to Campaigns"}
+        onBack={() => router.push("/admin/marketing/campaigns")}
         title={title}
         initial_data={design}
         onSave={next}

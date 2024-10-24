@@ -19,6 +19,8 @@ function escapeHtml(text: string) {
 type HtmlBuilderProps = {
   onSave: (data: string, html: string) => void;
   onTemplateSave?: (data: string, html: string) => void;
+  onBack?: () => void;
+  back_label?: string;
   title?: string;
   event_replacement_vars?: {
     logo: string;
@@ -36,9 +38,13 @@ type HtmlBuilderProps = {
 function ActionButtons({
   onSave,
   onTemplateSave,
+  back_label,
+  onBack,
 }: {
+  back_label?: string;
+  onBack?: () => void;
   onSave: (data: any) => void;
-  onTemplateSave: (data: any) => void;
+  onTemplateSave?: (data: any) => void;
 }) {
   const puck = usePuck();
 
@@ -53,9 +59,15 @@ function ActionButtons({
       >
         Save & Continue
       </button>
-      <Link className={"btn btn-sm"} href={"/admin/marketing/campaigns"}>
-        Back to Campaigns
-      </Link>
+      {back_label && onBack && (
+        <button
+          type={"button"}
+          className={"btn btn-sm"}
+          onClick={() => onBack()}
+        >
+          {back_label}
+        </button>
+      )}
       {onTemplateSave && (
         <button
           className={"btn btn-sm"}
@@ -70,6 +82,8 @@ function ActionButtons({
 export default function HtmlBuilder2({
   event_replacement_vars,
   initial_data,
+  back_label,
+  onBack,
   onSave,
   title,
   onTemplateSave,
@@ -159,8 +173,10 @@ export default function HtmlBuilder2({
         overrides={{
           headerActions: ({ children }) => (
             <ActionButtons
+              onBack={onBack}
+              back_label={back_label}
               onSave={internalSave}
-              onTemplateSave={internalTemplateSave}
+              onTemplateSave={onTemplateSave ? internalTemplateSave : undefined}
             />
           ),
         }}
