@@ -1146,11 +1146,50 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
+    createMailingListWelcomeEmail: builder.mutation<void, string>({
+      query: (mailing_list_id) => ({
+        url: `/api/mailing-lists/${mailing_list_id}/welcome-email`,
+        method: "POST",
+      }),
+    }),
+    updateEmailSetting: builder.mutation<
+      void,
+      {
+        email_id: number;
+        value: string;
+        name: string;
+        account_id: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/emails/${payload.email_id}/settings`,
+        method: "POST",
+        body: { ...payload, email_id: undefined },
+      }),
+    }),
+    updateEmailContent: builder.mutation<
+      void,
+      {
+        email_id: number;
+        content: string;
+        body: string;
+        account_id: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/emails/${payload.email_id}/content`,
+        method: "POST",
+        body: { ...payload, email_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateEmailContentMutation,
+  useUpdateEmailSettingMutation,
+  useCreateMailingListWelcomeEmailMutation,
   useAdminAssignTicketsMutation,
   useUpdateOrderNotesMutation,
   useLazyGetProductsToManageQuery,

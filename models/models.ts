@@ -352,6 +352,7 @@ export type MailingList = {
   created_at: Date;
   subscriberCount: number;
   slug: string;
+  welcome_email: Email;
 };
 
 export type Campaign = {
@@ -1074,4 +1075,13 @@ export type AffiliateCode = {
   id: number;
   code: string;
   affiliate: Affiliate;
+};
+
+export type Email = {
+  id: number;
+  content: string;
+  body: string;
+  subject: string;
+  from_name: string;
+  reply_to_email: string;
 };
