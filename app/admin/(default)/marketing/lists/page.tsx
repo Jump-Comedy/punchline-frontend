@@ -8,18 +8,18 @@ import { useErrorHandler } from "@hooks/error-handler";
 import downloadFile from "@utils/download-file";
 import SubscriberCharts from "@components/subscriber-charts";
 import UnsubscribeStats from "@components/unsubscribe-stats";
-import { useDefaultMailingList } from "@hooks/default-mailing-list";
 import BasicStat from "@components/basic-stat";
 import { useDocumentTitle } from "usehooks-ts";
 import CopyUrl from "@components/copy-url";
 import { useLazyDownloadSubscribersByMailingListIdQuery } from "@store/adsSlice";
+import useMailingList from "@hooks/mailing-list";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
 };
 export default function Page() {
   useDocumentTitle("Mailing List");
-  const mailingList = useDefaultMailingList();
+  const { mailing_list } = useMailingList();
   const [downloadSubscribersByMailingListId] =
     useLazyDownloadSubscribersByMailingListIdQuery();
 
@@ -38,7 +38,7 @@ export default function Page() {
     { successMessage: "CSV downloaded" },
   );
 
-  if (!mailingList) return <div>Loading...</div>;
+  if (!mailing_list) return <div>Loading...</div>;
   return (
     <>
       <MarketingTabs activeId={"lists"} />
@@ -48,7 +48,7 @@ export default function Page() {
           <div className={"w-64"}>
             <BasicStat
               headline={"Total Subscribers"}
-              metric={mailingList.subscriberCount}
+              metric={mailing_list.subscriberCount}
               detail={"All subscribers ever"}
             />
           </div>
@@ -56,18 +56,18 @@ export default function Page() {
             className={"flex flex-col bg-gray-200 p-4 rounded-xl gap-y-2 w-fit"}
           >
             <div className={"font-bold"}>Unsubscribe Stats</div>
-            <UnsubscribeStats mailingListId={mailingList.id} />
+            <UnsubscribeStats mailingListId={mailing_list.id} />
           </div>
           <div className={"flex flex-col p-4 gap-y-2 w-64"}>
             <Link
               className={"btn btn-accent btn-sm"}
-              href={`/admin/marketing/lists/${mailingList.id}/subscribers`}
+              href={`/admin/marketing/lists/${mailing_list.id}/subscribers`}
             >
               View Subscribers
             </Link>
             <Link
               className={"btn btn-accent btn-sm"}
-              href={`/admin/marketing/lists/${mailingList.id}/import`}
+              href={`/admin/marketing/lists/${mailing_list.id}/import`}
             >
               Import Subscribers
             </Link>
@@ -75,7 +75,7 @@ export default function Page() {
               className={"btn btn-accent btn-sm"}
               href={"#"}
               onClick={() => {
-                downloadCsv(mailingList.id);
+                downloadCsv(mailing_list.id);
                 return false;
               }}
             >
@@ -84,11 +84,17 @@ export default function Page() {
             <Link
               className={"btn btn-accent btn-sm"}
               target={"_blank"}
-              href={listUrl(mailingList.slug)}
+              href={listUrl(mailing_list.slug)}
             >
               View List Page
             </Link>
-            <CopyUrl path={`/join/${mailingList.slug}`}>
+            <Link
+              className={"btn btn-accent btn-sm"}
+              href={`/admin/marketing/lists/${mailing_list.id}/welcome-email`}
+            >
+              Welcome Email
+            </Link>
+            <CopyUrl path={`/join/${mailing_list.slug}`}>
               <div className={"btn btn-accent btn-sm w-full"}>
                 Copy URL / QR Code
               </div>

@@ -1447,10 +1447,6 @@ export const apiSlice = createApi({
       transformResponse: (response: { data: UnsubscribeStats }) =>
         response.data,
     }),
-    getDefaultMailingListForAccount: builder.query<MailingList, string>({
-      query: (accountId) => `/admin/accounts/${accountId}/default-mailing-list`,
-      transformResponse: (response: { data: MailingList }) => response.data,
-    }),
     sendCustomerTickets: builder.mutation<
       void,
       { order_id: string; ticket_ids?: string[]; email?: string; note?: string }
@@ -1876,7 +1872,6 @@ export const {
   useCreateSeatingChartFromTemplateMutation,
   useLazyGetSeatingChartTemplatesQuery,
   useSendCustomerTicketsMutation,
-  useLazyGetDefaultMailingListForAccountQuery,
   useLazyDownloadSurveyResultsQuery,
   useGetSurveyQuery,
   useLazyGetSurveysQuery,

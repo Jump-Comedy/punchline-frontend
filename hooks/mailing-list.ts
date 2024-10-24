@@ -1,13 +1,13 @@
 import { useSelector } from "react-redux";
 import { selectAccount } from "../store/account-slice";
-import { useLazyGetMailingListsQuery } from "../store/apiSlice";
 import { useEffect, useState } from "react";
 import { MailingList } from "../models/models";
+import { useLazyGetMailingListsByAccountIdQuery } from "@store/adsSlice";
 
-export default function useMailingLists() {
+export default function useMailingList() {
   const account = useSelector(selectAccount);
-  const [getMailingLists] = useLazyGetMailingListsQuery();
-  const [mailingLists, setMailingLists] = useState<MailingList[]>();
+  const [getMailingListsByAccountId] = useLazyGetMailingListsByAccountIdQuery();
+  const [mailing_list, setMailingList] = useState<MailingList>();
   const [render, setRender] = useState(0);
 
   const refetch = () => {
@@ -17,12 +17,11 @@ export default function useMailingLists() {
   useEffect(() => {
     if (!account) return;
     const load = async () => {
-      try {
-        setMailingLists(await getMailingLists(account.id).unwrap());
-      } catch (e: any) {}
+      const result = await getMailingListsByAccountId(account.id).unwrap();
+      setMailingList(result[0]);
     };
     load();
   }, [account, render]);
 
-  return { mailingLists, refetch };
+  return { mailing_list, refetch };
 }
