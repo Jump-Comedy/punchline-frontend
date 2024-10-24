@@ -92,6 +92,7 @@ export default function Page() {
                 <th></th>
                 <TableColumn heading={true}>Name</TableColumn>
                 <TableColumn heading={true}>Sales</TableColumn>
+                <TableColumn heading={true}>Orders</TableColumn>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -128,6 +129,13 @@ export default function Page() {
                     <div className={"flex flex-col"}>
                       <TableLink href={`/admin/events/${p.id}/sales-summary`}>
                         Sales Summary
+                      </TableLink>
+                    </div>
+                  </TableColumn>
+                  <TableColumn>
+                    <div className={"flex flex-col"}>
+                      <TableLink href={`/admin/events/${p.id}/orders`}>
+                        Orders
                       </TableLink>
                     </div>
                   </TableColumn>

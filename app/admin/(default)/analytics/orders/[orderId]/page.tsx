@@ -18,12 +18,18 @@ export default function Page({ params }: any) {
   const { data: order, refetch } = useGetOrderDetailQuery(params.orderId);
   const [isRefundable, setIsRefundable] = useState(false);
   const [isDigitalProductOrder, setIsDigitalProductOrder] = useState(false);
+  const [isGiftCardOrPassOrder, setIsGiftCardOrPassOrder] = useState(false);
   useEffect(() => {
     if (!order) return;
     setIsRefundable(!order.items.some((i) => i.fulfilled_quantity === null));
     setIsDigitalProductOrder(
       order.items.some(
         (i) => i.variant.product.type_id === PRODUCT_TYPE_DIGITAL,
+      ),
+    );
+    setIsGiftCardOrPassOrder(
+      order.items.some(
+        (i) => i.variant.product.isPass || i.variant.product.is_giftcard,
       ),
     );
   }, [order, params.orderId]);
@@ -55,7 +61,7 @@ export default function Page({ params }: any) {
                     Start Refund
                   </Link>
                 )}
-                {!isDigitalProductOrder && (
+                {!isDigitalProductOrder && !isGiftCardOrPassOrder && (
                   <>
                     <ResendTickets
                       className={"link text-sm"}
