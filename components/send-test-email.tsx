@@ -6,8 +6,10 @@ import { useAdminUser } from "@hooks/admin-user";
 
 export default function SendTestEmail({
   onSubmit,
+  className,
 }: {
   onSubmit: (email: string) => Promise<void>;
+  className: string;
 }) {
   const [open, setOpen] = useState(false);
   const { email } = useAdminUser();
@@ -20,7 +22,10 @@ export default function SendTestEmail({
   if (!email) return <div>Loading...</div>;
   return (
     <div>
-      <button onClick={() => setOpen(true)} className={"btn btn-secondary"}>
+      <button
+        onClick={() => setOpen(true)}
+        className={`${className ? className : "btn btn-secondary"}`}
+      >
         Send Test Email
       </button>
 

@@ -10,11 +10,13 @@ import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import useUpdateEmailSetting from "@hooks/update-email-setting";
 import Link from "next/link";
+import SendTestEmail from "@components/send-test-email";
+import useSendTestEmail from "@hooks/send-test-email";
 
 export default function Page({ params }: any) {
   const { mailing_list, refetch } = useMailingList();
   const [createWelcomeEmail] = useCreateMailingListWelcomeEmailMutation();
-
+  const { sendTestEmail } = useSendTestEmail();
   const { updateEmailSetting } = useUpdateEmailSetting();
   const handleUpdateEmailSetting = async (values: any) => {
     updateEmailSetting(values).then(() => refetch());
@@ -103,6 +105,17 @@ export default function Page({ params }: any) {
             >
               Edit Email Content
             </Link>
+          </GridItem>
+          <GridItem label={"Send Test Email"}>
+            <SendTestEmail
+              className={"link"}
+              onSubmit={async (email) =>
+                await sendTestEmail({
+                  email,
+                  email_id: mailing_list.welcome_email.id,
+                })
+              }
+            />
           </GridItem>
         </>
       )}

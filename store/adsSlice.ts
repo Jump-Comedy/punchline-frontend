@@ -1182,11 +1182,26 @@ export const adsSlice = createApi({
         body: { ...payload, email_id: undefined },
       }),
     }),
+    sendTestEmail: builder.mutation<
+      void,
+      {
+        email_id: number;
+        email: string;
+        account_id: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/emails/${payload.email_id}/send-test-email`,
+        method: "POST",
+        body: { ...payload, email_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useSendTestEmailMutation,
   useUpdateEmailContentMutation,
   useUpdateEmailSettingMutation,
   useCreateMailingListWelcomeEmailMutation,
