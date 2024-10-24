@@ -9,7 +9,7 @@ export default function SendTestEmail({
   className,
 }: {
   onSubmit: (email: string) => Promise<void>;
-  className: string;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const { email } = useAdminUser();
