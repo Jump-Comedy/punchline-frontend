@@ -88,12 +88,6 @@ export default function Page() {
             >
               View List Page
             </Link>
-            <Link
-              className={"btn btn-accent btn-sm"}
-              href={`/admin/marketing/lists/${mailing_list.id}/welcome-email`}
-            >
-              Welcome Email
-            </Link>
             <CopyUrl path={`/join/${mailing_list.slug}`}>
               <div className={"btn btn-accent btn-sm w-full"}>
                 Copy URL / QR Code
