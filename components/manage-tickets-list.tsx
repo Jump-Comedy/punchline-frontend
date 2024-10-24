@@ -43,7 +43,7 @@ export default function ManageTicketsList({
       onReassignTickets();
     },
     {
-      successMessage: "Tickets sent",
+      successMessage: "Tickets re-assigned",
       onErrorHandler: () => setSubmittingReassign(false),
     },
   );
@@ -57,14 +57,13 @@ export default function ManageTicketsList({
       onReassignTickets();
     },
     {
-      successMessage: "Tickets re-assigned",
+      successMessage: "Tickets sent",
       onErrorHandler: () => setSubmittingSendTickets(false),
     },
   );
 
   const handleDownloadTickets = useErrorHandler(
     async (ticket_ids: string[]) => {
-      console.log("here....", ticket_ids);
       const blob_url = await downloadTickets({
         order_id: order.id,
         ticket_ids,
