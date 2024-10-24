@@ -1,23 +1,21 @@
 "use client";
-import { useSendTestEmailMutation } from "@store/apiSlice";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import { useState } from "react";
 import { useAdminUser } from "@hooks/admin-user";
-import { useErrorHandler } from "@hooks/error-handler";
 
-export default function SendTestEmail({ campaignId }: { campaignId: string }) {
+export default function SendTestEmail({
+  onSubmit,
+}: {
+  onSubmit: (email: string) => Promise<void>;
+}) {
   const [open, setOpen] = useState(false);
   const { email } = useAdminUser();
-  const [sendTestEmail] = useSendTestEmailMutation();
 
-  const submit = useErrorHandler(
-    async (values) => {
-      await sendTestEmail({ campaignId, email: values.email }).unwrap();
-      setOpen(false);
-    },
-    { successMessage: "Test email successfully sent" },
-  );
+  const handleOnSubmit = async ({ email }: { email: string }) => {
+    await onSubmit(email);
+    setOpen(false);
+  };
 
   if (!email) return <div>Loading...</div>;
   return (
@@ -28,7 +26,7 @@ export default function SendTestEmail({ campaignId }: { campaignId: string }) {
 
       <dialog className={`modal ${open ? "modal-open" : ""}`}>
         <div className="modal-box">
-          <Formik initialValues={{ email }} onSubmit={submit}>
+          <Formik initialValues={{ email }} onSubmit={handleOnSubmit}>
             {(props) => (
               <Form>
                 <h3 className="font-bold text-lg">Send Test Email</h3>

@@ -10,12 +10,14 @@ import CampaignReview from "../../../../../../../components/campaign-review";
 import SendTestEmail from "../../../../../../../components/send-test-email";
 import { useState } from "react";
 import { CampaignStatus } from "../../../../../../../models/models";
+import useSendCampaignTestEmail from "@hooks/send-campaign-test-email";
 
 export default function Page({ params }: any) {
   const router = useRouter();
   const campaign = useCampaign(params.campaignId);
   const publishCampaign = usePublishCampaign();
   const [publishing, setPublishing] = useState(false);
+  const { sendCampaignTestEmail } = useSendCampaignTestEmail();
 
   const publishCampaignHandler = async () => {
     setPublishing(true);
@@ -40,7 +42,14 @@ export default function Page({ params }: any) {
             </Link>
           </div>
           <div className={"flex items-center grow place-content-end gap-x-2"}>
-            <SendTestEmail campaignId={campaign.id} />
+            <SendTestEmail
+              onSubmit={async (email: string) =>
+                await sendCampaignTestEmail({
+                  email,
+                  campaign_id: params.campaignId,
+                })
+              }
+            />
             {campaign.status === CampaignStatus.DRAFT.toString() && (
               <>
                 {!publishing && (

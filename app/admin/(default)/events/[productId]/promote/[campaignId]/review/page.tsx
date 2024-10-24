@@ -11,6 +11,7 @@ import { FaAngleDoubleLeft, FaCircleNotch } from "react-icons/fa";
 import CampaignReview from "../../../../../../../../components/campaign-review";
 import SendTestEmail from "../../../../../../../../components/send-test-email";
 import { useState } from "react";
+import useSendCampaignTestEmail from "@hooks/send-campaign-test-email";
 
 export default function Page({ params }: any) {
   const campaign = useCampaign(params.campaignId);
@@ -18,6 +19,7 @@ export default function Page({ params }: any) {
   const router = useRouter();
   const { data: product } = useGetProductQuery(params.productId);
   const [publishing, setPublishing] = useState(false);
+  const { sendCampaignTestEmail } = useSendCampaignTestEmail();
 
   const publishCampaignHandler = async () => {
     setPublishing(true);
@@ -44,7 +46,14 @@ export default function Page({ params }: any) {
             </Link>
           </div>
           <div className={"flex grow place-content-end gap-x-2"}>
-            <SendTestEmail campaignId={campaign.id} />
+            <SendTestEmail
+              onSubmit={async (email: string) =>
+                await sendCampaignTestEmail({
+                  email,
+                  campaign_id: params.campaignId,
+                })
+              }
+            />{" "}
             {!publishing && (
               <button
                 onClick={publishCampaignHandler}
