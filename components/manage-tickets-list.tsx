@@ -124,8 +124,7 @@ export default function ManageTicketsList({
           <div className="modal-box">
             <h3 className="font-bold text-lg">Send Tickets</h3>
             <p className="py-4">
-              Enter the name of the person who you want to re-assign to. This
-              will appear on the ticket.
+              Enter the email of the person who you want to send tickets to.
             </p>
             <Formik onSubmit={handleSendTickets} initialValues={{}}>
               <Form>
