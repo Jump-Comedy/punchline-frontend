@@ -2,18 +2,15 @@
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import Button from "./forms/button";
-import { useAddSubscriberToMailingListMutation } from "../store/apiSlice";
+import { useAddSubscriberToMailingListMutation } from "../store/adsSlice";
 import { useState } from "react";
 import { Message } from "./message";
-import useLocationInfo from "../hooks/location-info";
-import { LocationResult } from "../models/models";
-import toast from "react-hot-toast";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export type MailingListSubscriberValues = {
   name: string;
   email: string;
-  id: string;
-  locationInfo?: LocationResult;
+  mailing_list_id: string;
 };
 
 type MailingListSignUpProps = {
@@ -25,9 +22,15 @@ export default function MailingListSignUp({
   mailingListId,
   mailingListName,
 }: MailingListSignUpProps) {
-  const [subscribe, subscribeStatus] = useAddSubscriberToMailingListMutation();
-  const locationInfo = useLocationInfo();
+  const [subscribe] = useAddSubscriberToMailingListMutation();
   const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = useErrorHandler(
+    async (values: MailingListSubscriberValues) => {
+      await subscribe(values).unwrap();
+      setSubscribed(true);
+    },
+  );
   return (
     <div
       className={
@@ -36,15 +39,12 @@ export default function MailingListSignUp({
     >
       <Formik
         enableReinitialize={true}
-        initialValues={{ name: "", email: "", id: mailingListId, locationInfo }}
-        onSubmit={async (values: MailingListSubscriberValues) => {
-          try {
-            await subscribe(values).unwrap();
-            setSubscribed(true);
-          } catch (e: any) {
-            toast.error("Had problem subscribing - please try again");
-          }
+        initialValues={{
+          name: "",
+          email: "",
+          mailing_list_id: mailingListId,
         }}
+        onSubmit={handleSubscribe}
       >
         {subscribed ? (
           <Message

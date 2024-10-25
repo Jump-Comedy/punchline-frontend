@@ -844,16 +844,6 @@ export const apiSlice = createApi({
         body: { status: payload.status },
       }),
     }),
-    addSubscriberToMailingList: builder.mutation<
-      void,
-      MailingListSubscriberValues
-    >({
-      query: (payload) => ({
-        url: `/store/subscribers`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
     importSubscribersIntoList: builder.mutation<
       BatchJob,
       { mailingListId: string; formData: any }
@@ -1950,7 +1940,6 @@ export const {
   useLazyGetAccountQuery,
   useLazyGetListSubscribersQuery,
   useImportSubscribersIntoListMutation,
-  useAddSubscriberToMailingListMutation,
   useUpdateCampaignStatusMutation,
   useUpdateCampaignMutation,
   useGetCampaignQuery,

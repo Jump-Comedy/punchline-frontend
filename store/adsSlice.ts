@@ -43,6 +43,7 @@ import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 import _ from "lodash";
 import { PaginationRequest, PaginationResponse } from "@models/pagination";
 import { ReviewsFilterParams } from "@hooks/reviews";
+import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -1196,11 +1197,22 @@ export const adsSlice = createApi({
         body: { ...payload, email_id: undefined },
       }),
     }),
+    addSubscriberToMailingList: builder.mutation<
+      void,
+      MailingListSubscriberValues
+    >({
+      query: (payload) => ({
+        url: `/store/subscriptions`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useAddSubscriberToMailingListMutation,
   useSendTestEmailMutation,
   useUpdateEmailContentMutation,
   useUpdateEmailSettingMutation,
