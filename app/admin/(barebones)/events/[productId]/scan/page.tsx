@@ -327,7 +327,7 @@ export default function Page({ params }: any) {
                           ""
                         )}
                       </span>{" "}
-                      {t.order.notes?.length && (
+                      {t.order.notes?.length !== 0 && (
                         <div className={"text-sm"}>
                           {t.order.notes.map((n) => n.note).join(" | ")}
                         </div>
