@@ -12,6 +12,7 @@ import useUpdateEmailSetting from "@hooks/update-email-setting";
 import Link from "next/link";
 import SendTestEmail from "@components/send-test-email";
 import useSendTestEmail from "@hooks/send-test-email";
+import EditableToggleField from "@components/forms/editable-toggle-field";
 
 export default function Page({ params }: any) {
   const { mailing_list, refetch } = useMailingList();
@@ -53,6 +54,20 @@ export default function Page({ params }: any) {
       )}
       {mailing_list.welcome_email && (
         <>
+          <GridItem label={"Enable Welcome Email"}>
+            <EditableToggleField
+              defaultChecked={mailing_list.welcome_email.is_enabled}
+              onValue={true}
+              offValue={false}
+              onSave={async (value) =>
+                await handleUpdateEmailSetting({
+                  email_id: mailing_list.welcome_email.id,
+                  name: "is_enabled",
+                  value,
+                })
+              }
+            />
+          </GridItem>
           <GridItem label={"Subject"}>
             <EditableField
               initialValues={{

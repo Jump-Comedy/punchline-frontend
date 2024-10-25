@@ -1084,4 +1084,5 @@ export type Email = {
   subject: string;
   from_name: string;
   reply_to_email: string;
+  is_enabled: boolean;
 };
