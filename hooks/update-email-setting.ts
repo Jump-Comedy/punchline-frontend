@@ -25,6 +25,7 @@ export default function useUpdateEmailSetting() {
         account_id: account.id,
       }).unwrap();
     },
+    { successMessage: "Setting updated" },
   );
 
   return { updateEmailSetting: handleUpdateEmailSetting };
