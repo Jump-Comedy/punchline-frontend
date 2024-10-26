@@ -1218,11 +1218,25 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: Ticket[] }) => response.data,
     }),
+    checkInTicket: builder.mutation<
+      { result: string; ticket?: Ticket },
+      { ticket_id: string; device_id: string }
+    >({
+      query: (payload) => ({
+        url: `/api/tickets/${payload.ticket_id}/check-in`,
+        method: "POST",
+        body: { device_id: payload.device_id },
+      }),
+      transformResponse: (response: {
+        data: { result: string; ticket?: Ticket };
+      }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCheckInTicketMutation,
   useLazyGetTicketsQuery,
   useAddSubscriberToMailingListMutation,
   useSendTestEmailMutation,

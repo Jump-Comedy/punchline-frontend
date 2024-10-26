@@ -1,6 +1,5 @@
 "use client";
 import {
-  useCheckInTicketMutation,
   useLazyGetProductQuery,
   useLazyGetProductVariantQuery,
   useUndoCheckInTicketMutation,
@@ -26,6 +25,7 @@ import { v4 as uuidv4 } from "uuid";
 import _ from "lodash";
 import {
   useCheckInOrderMutation,
+  useCheckInTicketMutation,
   useLazyGetTicketsQuery,
 } from "@store/adsSlice";
 import toast from "react-hot-toast";
@@ -122,11 +122,15 @@ export default function Page({ params }: any) {
         scannedDeviceId = uuidv4();
         localStorage.setItem("deviceId", scannedDeviceId);
       }
-      let ticketAndStatus: { status: string };
+      let ticketAndStatus: {
+        status?: string;
+        result?: string;
+        ticket?: Ticket;
+      };
       if (!options?.check_in_order) {
         ticketAndStatus = await checkIn({
-          ticketId,
-          scannedDeviceId,
+          ticket_id: ticketId,
+          device_id: scannedDeviceId,
         }).unwrap();
       } else {
         ticketAndStatus = await checkInOrder({
@@ -135,8 +139,9 @@ export default function Page({ params }: any) {
         }).unwrap();
       }
       if (
-        options?.from_scanner &&
-        ticketAndStatus.status === TicketStatus.CHECKED.toString()
+        (options?.from_scanner &&
+          ticketAndStatus.status === TicketStatus.CHECKED.toString()) ||
+        ticketAndStatus.result === TicketStatus.CHECKED.toString()
       ) {
         toast.success(
           options?.check_in_order
@@ -145,12 +150,20 @@ export default function Page({ params }: any) {
         );
       } else if (
         (options?.from_scanner &&
-          ticketAndStatus.status === "already-checked") ||
-        ticketAndStatus.status === "refunded"
+          (ticketAndStatus.status === "already-checked" ||
+            ticketAndStatus.result === "already-checked")) ||
+        ticketAndStatus.status === "refunded" ||
+        ticketAndStatus.result === "refunded"
       ) {
-        if (ticketAndStatus.status === "refunded") {
+        if (
+          ticketAndStatus.status === "refunded" ||
+          ticketAndStatus.status === "refunded"
+        ) {
           toast.error("This ticket has been refunded. ");
-        } else if (ticketAndStatus.status === "already-checked") {
+        } else if (
+          ticketAndStatus.status === "already-checked" ||
+          ticketAndStatus.result === "already-checked"
+        ) {
           toast.error("This ticket has already been checked-in. ");
         } else {
           toast.error("Problem checking in ticket.");

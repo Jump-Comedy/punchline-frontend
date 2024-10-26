@@ -197,18 +197,6 @@ export const apiSlice = createApi({
       query: (params) => ({ url: `/admin/tickets`, params }),
       transformResponse: (response: any) => response,
     }),
-    checkInTicket: builder.mutation<
-      { status: string },
-      { ticketId: string; scannedDeviceId: string | undefined }
-    >({
-      query: (payload) => ({
-        url: `/admin/tickets/${payload.ticketId}/check-in`,
-        method: "POST",
-        body: { scannedDeviceId: payload.scannedDeviceId },
-      }),
-      transformResponse: (response: { data: { status: string } }) =>
-        response.data,
-    }),
     undoCheckInTicket: builder.mutation<
       { ticket: Ticket; status: string },
       { ticketId: string }
@@ -2030,7 +2018,6 @@ export const {
   useLazyGetCustomersQuery,
   useLazyGetOrdersByCustomerIdQuery,
   useLazyGetProductVariantQuery,
-  useCheckInTicketMutation,
   useUndoCheckInTicketMutation,
   useLazyGetTicketsQuery,
   useGetTicketsQuery,
