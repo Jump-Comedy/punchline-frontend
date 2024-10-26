@@ -37,7 +37,6 @@ import {
   SeatPrice,
   Subscriber,
   Subscription,
-  Ticket,
   Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
@@ -1208,22 +1207,11 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
-    getTickets: builder.query<
-      Ticket[],
-      { productId?: string; variantId?: string }
-    >({
-      query: (params) => ({
-        url: `/api/tickets`,
-        params: { product_id: params.productId, variant_id: params.variantId },
-      }),
-      transformResponse: (response: { data: Ticket[] }) => response.data,
-    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useLazyGetTicketsQuery,
   useAddSubscriberToMailingListMutation,
   useSendTestEmailMutation,
   useUpdateEmailContentMutation,
