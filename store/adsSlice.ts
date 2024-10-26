@@ -1210,11 +1210,15 @@ export const adsSlice = createApi({
     }),
     getTickets: builder.query<
       Ticket[],
-      { productId?: string; variantId?: string }
+      { productId?: string; variantId?: string; orderId?: string }
     >({
       query: (params) => ({
         url: `/api/tickets`,
-        params: { product_id: params.productId, variant_id: params.variantId },
+        params: {
+          product_id: params.productId,
+          variant_id: params.variantId,
+          order_id: params.orderId,
+        },
       }),
       transformResponse: (response: { data: Ticket[] }) => response.data,
     }),
@@ -1245,6 +1249,7 @@ export const {
   useUndoCheckInTicketMutation,
   useCheckInTicketMutation,
   useLazyGetTicketsQuery,
+  useGetTicketsQuery,
   useAddSubscriberToMailingListMutation,
   useSendTestEmailMutation,
   useUpdateEmailContentMutation,

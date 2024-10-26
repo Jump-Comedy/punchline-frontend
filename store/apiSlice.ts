@@ -190,13 +190,6 @@ export const apiSlice = createApi({
       query: () => "/admin/currencies?limit=150",
       transformResponse: (response: { currencies: any }) => response.currencies,
     }),
-    getTickets: builder.query<
-      Ticket[],
-      { productId?: string; variantId?: string; orderId?: string }
-    >({
-      query: (params) => ({ url: `/admin/tickets`, params }),
-      transformResponse: (response: any) => response,
-    }),
     getStatsForProducts: builder.mutation<
       { order_count: number; tickets_sold_count: number }[],
       string[]
@@ -2009,8 +2002,6 @@ export const {
   useLazyGetCustomersQuery,
   useLazyGetOrdersByCustomerIdQuery,
   useLazyGetProductVariantQuery,
-  useLazyGetTicketsQuery,
-  useGetTicketsQuery,
   useLazyGetProductQuery,
   useLazyGetOrderByCartIdQuery,
   useLazyGetProductSalesSummaryQuery,
