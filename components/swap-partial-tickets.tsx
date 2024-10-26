@@ -1,13 +1,11 @@
-import {
-  useGetTicketsQuery,
-  useSwapPartialTicketsMutation,
-} from "@store/apiSlice";
+import { useSwapPartialTicketsMutation } from "@store/apiSlice";
 import { useState } from "react";
 import { Form, Formik } from "formik";
 import SubmitCancelActions from "@components/submit-cancel-actions";
 import { useErrorHandler } from "@hooks/error-handler";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { formatDate } from "@jumpcomedy/utils";
+import { useGetTicketsQuery } from "@store/adsSlice";
 
 export type SwapPartialTickets = {
   order_id: string;
