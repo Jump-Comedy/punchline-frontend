@@ -3,7 +3,6 @@ import {
   useCheckInTicketMutation,
   useLazyGetProductQuery,
   useLazyGetProductVariantQuery,
-  useLazyGetTicketsQuery,
   useUndoCheckInTicketMutation,
 } from "@store/apiSlice";
 import * as React from "react";
@@ -25,7 +24,10 @@ import { PageName } from "@components/page-name";
 import QrScanner from "qr-scanner";
 import { v4 as uuidv4 } from "uuid";
 import _ from "lodash";
-import { useCheckInOrderMutation } from "@store/adsSlice";
+import {
+  useCheckInOrderMutation,
+  useLazyGetTicketsQuery,
+} from "@store/adsSlice";
 import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
 import { getCustomerInfo } from "@jumpcomedy/utils";
