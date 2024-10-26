@@ -1231,11 +1231,18 @@ export const adsSlice = createApi({
         data: { result: string; ticket?: Ticket };
       }) => response.data,
     }),
+    undoCheckInTicket: builder.mutation<{ status: string }, string>({
+      query: (ticket_id) => ({
+        url: `/api/tickets/${ticket_id}/undo-check-in`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUndoCheckInTicketMutation,
   useCheckInTicketMutation,
   useLazyGetTicketsQuery,
   useAddSubscriberToMailingListMutation,

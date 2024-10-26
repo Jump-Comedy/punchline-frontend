@@ -2,7 +2,6 @@
 import {
   useLazyGetProductQuery,
   useLazyGetProductVariantQuery,
-  useUndoCheckInTicketMutation,
 } from "@store/apiSlice";
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -27,6 +26,7 @@ import {
   useCheckInOrderMutation,
   useCheckInTicketMutation,
   useLazyGetTicketsQuery,
+  useUndoCheckInTicketMutation,
 } from "@store/adsSlice";
 import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
@@ -96,7 +96,7 @@ export default function Page({ params }: any) {
 
   const undoCheckInByTicketId = async (ticketId: string) => {
     try {
-      await undoCheckIn({ ticketId }).unwrap();
+      await undoCheckIn(ticketId).unwrap();
       if (variant) {
         setTickets(
           (await getTickets({ variantId: variant?.id as string }))
