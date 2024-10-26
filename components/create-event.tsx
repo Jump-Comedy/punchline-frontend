@@ -76,8 +76,8 @@ export default function CreateEvent({
                 <Form className={"flex flex-col mb-2 gap-1"}>
                   <h3 className="font-bold text-lg">Create Event</h3>
                   <p className="py-2">
-                    Enter some basic info to create the event. All of this can
-                    be changed later.
+                    Enter some basic information to create the event. This event
+                    will be saved as a draft. All of this can be changed later.
                   </p>
                   <TextInput name={"title"} label={"Event Title"} />
                   <div className={"mt-1"}>
