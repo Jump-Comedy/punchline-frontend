@@ -6,6 +6,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { useCreateProductAvailableNotificationMutation } from "@store/adsSlice";
 
 export type NotifyWhenProductAvailableValues = {
+  name: string;
   email: string;
   product_id: string;
 };
@@ -28,7 +29,7 @@ export default function NotifyWhenProductAvailableForm({
 
   return (
     <Formik
-      initialValues={{ product_id: productId, email: "" }}
+      initialValues={{ product_id: productId, name: "", email: "" }}
       onSubmit={onSubmit}
     >
       {success ? (
@@ -44,6 +45,7 @@ export default function NotifyWhenProductAvailableForm({
           <div
             className={"flex flex-col gap-y-2 max-w-xs bg-gray-100 rounded p-4"}
           >
+            <TextInput label={"Name"} type={"text"} name={"name"} />
             <TextInput label={"Email"} type={"email"} name={"email"} />
             <div className={"flex"}>
               <button className={"btn btn-primary"} type={"submit"}>
