@@ -1,17 +1,13 @@
 import { Message } from "./message";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import useLocationInfo from "../hooks/location-info";
 import { useState } from "react";
-import { LocationResult } from "@models/models";
 import { useErrorHandler } from "@hooks/error-handler";
-import { useCreateProductAvailableNotificationMutation } from "@store/apiSlice";
+import { useCreateProductAvailableNotificationMutation } from "@store/adsSlice";
 
 export type NotifyWhenProductAvailableValues = {
-  name: string;
   email: string;
-  productId: string;
-  locationInfo?: LocationResult;
+  product_id: string;
 };
 
 export default function NotifyWhenProductAvailableForm({
@@ -19,14 +15,12 @@ export default function NotifyWhenProductAvailableForm({
 }: {
   productId: string;
 }) {
-  const locationInfo = useLocationInfo();
   const [success, setSuccess] = useState(false);
   const [createProductAvailableNotification] =
     useCreateProductAvailableNotificationMutation();
 
   const onSubmit = useErrorHandler(
     async (values: NotifyWhenProductAvailableValues) => {
-      values.locationInfo = locationInfo;
       await createProductAvailableNotification(values).unwrap();
       setSuccess(true);
     },
@@ -34,7 +28,7 @@ export default function NotifyWhenProductAvailableForm({
 
   return (
     <Formik
-      initialValues={{ productId, name: "", email: "" }}
+      initialValues={{ product_id: productId, email: "" }}
       onSubmit={onSubmit}
     >
       {success ? (
@@ -50,7 +44,6 @@ export default function NotifyWhenProductAvailableForm({
           <div
             className={"flex flex-col gap-y-2 max-w-xs bg-gray-100 rounded p-4"}
           >
-            <TextInput label={"Name"} name={"name"} />
             <TextInput label={"Email"} type={"email"} name={"email"} />
             <div className={"flex"}>
               <button className={"btn btn-primary"} type={"submit"}>

@@ -1273,16 +1273,6 @@ export const apiSlice = createApi({
       transformResponse: (response: { data: ReferredAccountTotal[] }) =>
         response.data,
     }),
-    createProductAvailableNotification: builder.mutation<
-      void,
-      NotifyWhenProductAvailableValues
-    >({
-      query: (payload) => ({
-        url: `/store/notifications/product-available`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
     resendVerificationEmail: builder.mutation<any, string>({
       query: (sub) => ({
         url: `/store/auth/resend-verification-email`,
@@ -1854,7 +1844,6 @@ export const {
   useCreateMassRefundForProductVariantMutation,
   useResendVerificationEmailMutation,
   usePublicDownloadPdfByOrderIdMutation,
-  useCreateProductAvailableNotificationMutation,
   useGetSingleProductSalesSummaryQuery,
   useGetReferredAccountsSummaryMutation,
   useGetReferralTransactionsMutation,

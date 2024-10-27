@@ -45,6 +45,7 @@ import _ from "lodash";
 import { PaginationRequest, PaginationResponse } from "@models/pagination";
 import { ReviewsFilterParams } from "@hooks/reviews";
 import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
+import { NotifyWhenProductAvailableValues } from "@components/notify-when-product-available-form";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -1241,11 +1242,22 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
+    createProductAvailableNotification: builder.mutation<
+      void,
+      NotifyWhenProductAvailableValues
+    >({
+      query: (payload) => ({
+        url: `/store/notifications/product-available-for-sale`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateProductAvailableNotificationMutation,
   useUndoCheckInTicketMutation,
   useCheckInTicketMutation,
   useLazyGetTicketsQuery,
