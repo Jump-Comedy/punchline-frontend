@@ -20,6 +20,7 @@ import {
   Label,
   LocationResult,
   MailingList,
+  MailingListSummary,
   Menu,
   MenuItem,
   Page,
@@ -1252,11 +1253,19 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
+    getMailingListSummaries: builder.query<MailingListSummary[], string>({
+      query: (mailing_list_id) => ({
+        url: `/api/mailing-lists/${mailing_list_id}/summaries`,
+      }),
+      transformResponse: (response: { data: MailingListSummary[] }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetMailingListSummariesQuery,
   useCreateProductAvailableNotificationMutation,
   useUndoCheckInTicketMutation,
   useCheckInTicketMutation,

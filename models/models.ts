@@ -1086,3 +1086,14 @@ export type Email = {
   reply_to_email: string;
   is_enabled: boolean;
 };
+
+export type MailingListSummary = {
+  id: number;
+  last_sent: Date;
+  next_scheduled: Date;
+  summary_type: SummaryType;
+};
+
+export type SummaryType = {
+  name: string;
+};
