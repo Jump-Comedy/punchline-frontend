@@ -48,7 +48,7 @@ export default function Page({ params }: any) {
             <thead className="bg-gray-50">
               <tr>
                 <TableColumn heading={true}>Name</TableColumn>
-                <TableColumn heading={true}>Last Sent</TableColumn>
+                <TableColumn heading={true}>Last Checked</TableColumn>
                 <TableColumn heading={true}>Next Scheduled</TableColumn>
                 <TableColumn heading={true}>Delete</TableColumn>
               </tr>
