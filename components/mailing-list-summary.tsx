@@ -10,6 +10,9 @@ import SubmitCancelActions from "@components/submit-cancel-actions";
 import { MailingListSummary } from "@models/models";
 import { useErrorHandler } from "@hooks/error-handler";
 import TimePickerField from "@components/time-picker-field";
+import dayjs from "dayjs";
+dayjs.extend(require("dayjs/plugin/customParseFormat"));
+dayjs.extend(require("dayjs/plugin/utc"));
 
 type MailingListSummaryProps = {
   onSave: () => void;
@@ -50,18 +53,23 @@ export default function MailingListSummaryModal({
         <h3 className="font-bold text-lg">{summary ? "Edit" : "Add"}</h3>
         <Formik
           initialValues={{
+            mailing_list_summary_id: summary ? summary.id : undefined,
             mailing_list_id,
             summary_type_id: summary
               ? summary.summary_type.id
               : summary_types[0].id,
-            send_time: summary ? summary.send_time : null,
+
+            send_time: summary
+              ? // @ts-ignore
+                dayjs.utc(summary.send_time, "HH:mm:ss").toDate()
+              : null,
           }}
           onSubmit={handleSubmit}
         >
           {(props) => (
             <Form>
               <SelectInput
-                name={"id"}
+                name={"summary_type_id"}
                 options={summary_types}
                 optionDisplayField={"name"}
                 optionValueField={"id"}
@@ -76,6 +84,7 @@ export default function MailingListSummaryModal({
                 <SubmitCancelActions
                   onCancel={() => onCancel()}
                   submitting={submitting}
+                  submitLabel={summary ? "Save" : "Create"}
                 />
               </div>
             </Form>

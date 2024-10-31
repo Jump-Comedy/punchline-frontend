@@ -19,7 +19,7 @@ export default function TimePickerField(props: DatePickerFieldProps) {
         autoComplete="off"
         showTimeSelect
         showTimeSelectOnly
-        timeIntervals={15}
+        timeIntervals={30}
         timeCaption="Time"
         dateFormat="h:mm aa"
         className={"input input-bordered"}

@@ -1291,11 +1291,18 @@ export const adsSlice = createApi({
         body: { ...payload, mailing_list_summary_id: undefined },
       }),
     }),
+    deleteMailingListSummary: builder.mutation<void, number>({
+      query: (mailing_list_summary_id) => ({
+        url: `/api/mailing-list-summaries/${mailing_list_summary_id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteMailingListSummaryMutation,
   useUpdateMailingListSummaryMutation,
   useCreateMailingListSummaryMutation,
   useGetSummaryTypesQuery,

@@ -1,6 +1,9 @@
 "use client";
 import { PageNameNew } from "@components/page-name-new";
-import { useGetMailingListSummariesQuery } from "@store/adsSlice";
+import {
+  useDeleteMailingListSummaryMutation,
+  useGetMailingListSummariesQuery,
+} from "@store/adsSlice";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
@@ -8,13 +11,22 @@ import React, { useState } from "react";
 import { MailingListSummary } from "@models/models";
 import { formatDate } from "@jumpcomedy/utils";
 import MailingListSummaryModal from "@components/mailing-list-summary";
-
+import { useErrorHandler } from "@hooks/error-handler";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 export default function Page({ params }: any) {
   const { data: summaries, refetch } = useGetMailingListSummariesQuery(
     params.listId,
   );
   const [summary, setSummary] = useState<MailingListSummary>();
   const [showAddModal, setShowAddModal] = useState(false);
+  const [deleteMailingListSummary] = useDeleteMailingListSummaryMutation();
+  const handleDelete = useErrorHandler(
+    async (mailing_list_summary_id) => {
+      await deleteMailingListSummary(mailing_list_summary_id).unwrap();
+      refetch();
+    },
+    { successMessage: "Deleted mailing list summary" },
+  );
   if (!summaries) return <div>Loading...</div>;
   return (
     <>
@@ -26,6 +38,10 @@ export default function Page({ params }: any) {
           Create Summary
         </button>
       </PageNameNew>
+      <p className={"mb-4"}>
+        You can receive email summaries of how many people were added to your
+        mailing list.
+      </p>
       <>
         {summaries.length !== 0 ? (
           <TableWrapper>
@@ -53,7 +69,13 @@ export default function Page({ params }: any) {
                   </TableColumn>
                   <TableColumn>{formatDate(m.next_scheduled)}</TableColumn>
                   <TableColumn>
-                    <button className={"btn btn-warning btn-xs"}>Delete</button>
+                    <ConfirmPromptButton
+                      onConfirm={() => {
+                        handleDelete(m.id);
+                      }}
+                      classNames={"btn btn-warning btn-xs"}
+                      buttonLabel={"Delete"}
+                    />
                   </TableColumn>
                 </tr>
               ))}
@@ -67,14 +89,20 @@ export default function Page({ params }: any) {
         <MailingListSummaryModal
           mailing_list_id={params.listId}
           summary={summary}
-          onSave={() => refetch()}
+          onSave={() => {
+            refetch();
+            setSummary(undefined);
+          }}
           onCancel={() => setSummary(undefined)}
         />
       )}
       {showAddModal && (
         <MailingListSummaryModal
           mailing_list_id={params.listId}
-          onSave={() => refetch()}
+          onSave={() => {
+            refetch();
+            setShowAddModal(false);
+          }}
           onCancel={() => setShowAddModal(false)}
         />
       )}
