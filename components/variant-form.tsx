@@ -1,4 +1,5 @@
 import {
+  Product,
   ProductVariant,
   ReminderNotificationStrategy,
   ServiceFeeStrategy,
@@ -44,11 +45,13 @@ export default function VariantForm({
   onSave,
   showDeleteOption,
   isTaxable,
+  product,
 }: {
   showDeleteOption: boolean;
   variant: ProductVariant;
   isTaxable: boolean;
   onSave: () => void;
+  product: Product;
 }) {
   const seatingCharts = useSeatingCharts();
   const [showVariantInfo, setShowVariantInfo] = useState<ProductVariant>();
@@ -524,6 +527,7 @@ export default function VariantForm({
       {showVariantInfo && (
         <ShowVariantInfo
           variant={showVariantInfo}
+          product={product}
           onClose={() => setShowVariantInfo(undefined)}
         />
       )}

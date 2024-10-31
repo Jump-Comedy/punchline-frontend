@@ -7,6 +7,7 @@ import { Product } from "@models/models";
 import EventProductDetail from "@components/event-product-detail";
 import { productTransformer } from "../transformers/getProduct";
 import structuredClone from "@ungap/structured-clone";
+import { useSearchParams } from "next/navigation";
 
 export default function EventProductDetailWrapper({
   productId,
@@ -15,6 +16,8 @@ export default function EventProductDetailWrapper({
 }) {
   const [getProductDetail] = useLazyGetProductDetailQuery();
   const cart = useSelector(selectCartState);
+  const search_params = useSearchParams();
+  const variant_id = search_params.get("variant_id");
   const [product, setProduct] = useState<Product>();
   const loadProduct = async (
     productId: string,
@@ -26,7 +29,11 @@ export default function EventProductDetailWrapper({
       regionId: regionId,
       cart_id: cartId,
     }).unwrap();
-    setProduct(productTransformer(structuredClone(product)));
+    product = structuredClone(product);
+    if (variant_id) {
+      product.variants = product.variants.filter((v) => v.id === variant_id);
+    }
+    setProduct(productTransformer(product));
   };
 
   useEffect(() => {

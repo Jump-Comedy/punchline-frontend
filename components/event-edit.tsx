@@ -365,6 +365,7 @@ export default function EventEdit({
                 <VariantForm
                   showDeleteOption={product.variants.length > 1}
                   isTaxable={product.isTaxable}
+                  product={product}
                   variant={v}
                   onSave={() => onSave()}
                 />

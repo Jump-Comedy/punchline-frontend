@@ -1,14 +1,17 @@
 import CopyToClipboard from "@components/copy-to-clipboard";
 import { FaCopy } from "react-icons/fa";
 import * as React from "react";
-import { ProductVariant } from "@models/models";
+import { Product, ProductVariant } from "@models/models";
+import CopyUrl from "@components/copy-url";
 
 export default function ShowVariantInfo({
   variant,
   onClose,
+  product,
 }: {
   variant: ProductVariant;
   onClose: () => void;
+  product: Product;
 }) {
   return (
     <dialog className="modal modal-open">
@@ -24,6 +27,21 @@ export default function ShowVariantInfo({
                   <CopyToClipboard text={variant.id} message={"Copied Show ID"}>
                     <FaCopy />
                   </CopyToClipboard>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>Show-specific URL</th>
+              <td>
+                <div className={"flex items-center gap-x-2"}>
+                  <CopyUrl
+                    path={`/e/${product.handle}?variant_id=${variant.id}`}
+                  >
+                    <div className="flex gap-2 items-center">
+                      <div>Copy URL</div>
+                      <FaCopy className={"text-gray-500 "} />
+                    </div>{" "}
+                  </CopyUrl>
                 </div>
               </td>
             </tr>
