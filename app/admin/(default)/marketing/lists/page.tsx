@@ -44,6 +44,52 @@ export default function Page() {
       <MarketingTabs activeId={"lists"} />
       <PageName title={"Mailing List"} />
       <div className={"flex flex-col gap-y-4"}>
+        <div className={"flex flex-row gap-4"}>
+          <Link
+            className={"link text-sm"}
+            href={`/admin/marketing/lists/${mailing_list.id}/subscribers`}
+          >
+            View Subscribers
+          </Link>
+          <Link
+            className={"link text-sm"}
+            href={`/admin/marketing/lists/${mailing_list.id}/import`}
+          >
+            Import Subscribers
+          </Link>
+          <Link
+            className={"link text-sm"}
+            href={"#"}
+            onClick={() => {
+              downloadCsv(mailing_list.id);
+              return false;
+            }}
+          >
+            Download Subscribers
+          </Link>
+          <Link
+            className={"link text-sm"}
+            target={"_blank"}
+            href={listUrl(mailing_list.slug)}
+          >
+            View List Page
+          </Link>
+          <Link
+            className={"link text-sm"}
+            href={`/admin/marketing/lists/${mailing_list.id}/welcome-email`}
+          >
+            Welcome Email
+          </Link>
+          <Link
+            className={"link text-sm"}
+            href={`/admin/marketing/lists/${mailing_list.id}/summaries`}
+          >
+            Email Summaries of New Subscribers
+          </Link>
+          <CopyUrl path={`/join/${mailing_list.slug}`}>
+            <div className={"link text-sm w-full"}>Copy URL / QR Code</div>
+          </CopyUrl>
+        </div>
         <div className={"flex flex-col md:flex-row gap-6 items-center"}>
           <div className={"w-64"}>
             <BasicStat
@@ -57,48 +103,6 @@ export default function Page() {
           >
             <div className={"font-bold"}>Unsubscribe Stats</div>
             <UnsubscribeStats mailingListId={mailing_list.id} />
-          </div>
-          <div className={"flex flex-col p-4 gap-y-2 w-64"}>
-            <Link
-              className={"btn btn-accent btn-sm"}
-              href={`/admin/marketing/lists/${mailing_list.id}/subscribers`}
-            >
-              View Subscribers
-            </Link>
-            <Link
-              className={"btn btn-accent btn-sm"}
-              href={`/admin/marketing/lists/${mailing_list.id}/import`}
-            >
-              Import Subscribers
-            </Link>
-            <Link
-              className={"btn btn-accent btn-sm"}
-              href={"#"}
-              onClick={() => {
-                downloadCsv(mailing_list.id);
-                return false;
-              }}
-            >
-              Download Subscribers
-            </Link>
-            <Link
-              className={"btn btn-accent btn-sm"}
-              target={"_blank"}
-              href={listUrl(mailing_list.slug)}
-            >
-              View List Page
-            </Link>
-            <Link
-              className={"btn btn-accent btn-sm"}
-              href={`/admin/marketing/lists/${mailing_list.id}/welcome-email`}
-            >
-              Welcome Email
-            </Link>
-            <CopyUrl path={`/join/${mailing_list.slug}`}>
-              <div className={"btn btn-accent btn-sm w-full"}>
-                Copy URL / QR Code
-              </div>
-            </CopyUrl>
           </div>
         </div>
         <div className={"divider"} />
