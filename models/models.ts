@@ -1091,9 +1091,12 @@ export type MailingListSummary = {
   id: number;
   last_sent: Date;
   next_scheduled: Date;
+  send_time: Date;
+  inserted_at: Date;
   summary_type: SummaryType;
 };
 
 export type SummaryType = {
+  id: number;
   name: string;
 };

@@ -38,6 +38,7 @@ import {
   SeatPrice,
   Subscriber,
   Subscription,
+  SummaryType,
   Ticket,
   Venue,
 } from "../models/models";
@@ -1260,11 +1261,44 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: MailingListSummary[] }) =>
         response.data,
     }),
+    getSummaryTypes: builder.query<SummaryType[], void>({
+      query: () => ({
+        url: `/api/summary-types`,
+      }),
+      transformResponse: (response: { data: SummaryType[] }) => response.data,
+    }),
+    createMailingListSummary: builder.mutation<
+      void,
+      { send_at: Date; mailing_list_id: string; summary_type_id: number }
+    >({
+      query: (payload) => ({
+        url: `/api/mailing-list-summaries`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    updateMailingListSummary: builder.mutation<
+      void,
+      {
+        send_at: Date;
+        mailing_list_summary_id: string;
+        summary_type_id: number;
+      }
+    >({
+      query: (payload) => ({
+        url: `/api/mailing-list-summaries/${payload.mailing_list_summary_id}`,
+        method: "POST",
+        body: { ...payload, mailing_list_summary_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateMailingListSummaryMutation,
+  useCreateMailingListSummaryMutation,
+  useGetSummaryTypesQuery,
   useGetMailingListSummariesQuery,
   useCreateProductAvailableNotificationMutation,
   useUndoCheckInTicketMutation,
