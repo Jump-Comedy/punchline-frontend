@@ -810,15 +810,6 @@ export const apiSlice = createApi({
         body: { status: payload.status },
       }),
     }),
-    getListSubscribers: builder.query<
-      PaginatedList<Subscription>,
-      { listId: string } & PaginationInput
-    >({
-      query: (payload) => ({
-        url: `/admin/mailing-lists/${payload.listId}/subscribers`,
-        params: { offset: payload.offset, limit: payload.limit },
-      }),
-    }),
     createFeedback: builder.mutation<Feedback, Feedback>({
       query: (payload) => ({
         url: `/admin/feedback`,
@@ -1872,7 +1863,6 @@ export const {
   useCreateFeedbackMutation,
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,
-  useLazyGetListSubscribersQuery,
   useUpdateCampaignStatusMutation,
   useUpdateCampaignMutation,
   useGetCampaignQuery,
