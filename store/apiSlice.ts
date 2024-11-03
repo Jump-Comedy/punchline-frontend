@@ -1467,24 +1467,6 @@ export const apiSlice = createApi({
         body: { thumbnail: payload.thumbnail },
       }),
     }),
-    getCustomerPaysPrice: builder.mutation<
-      number,
-      {
-        chargeTaxesOnPrice: boolean;
-        absorbServiceFee: boolean;
-        absorbTax: boolean;
-        price: number;
-        variantId: string;
-        accountId: string;
-      }
-    >({
-      query: (payload) => ({
-        url: `/admin/variants/customer-pays-price`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: number }) => response.data,
-    }),
     swapTickets: builder.mutation<Order, SwapValues>({
       query: (payload) => ({
         url: `/admin/swap-tickets`,
@@ -1749,7 +1731,6 @@ export const {
   useSaveSubscriberMutation,
   useUpdateParticipantProfileMutation,
   useSwapTicketsMutation,
-  useGetCustomerPaysPriceMutation,
   useUpdateProductThumbnailMutation,
   useGetFavoritesQuery,
   useAddFavoriteMutation,
