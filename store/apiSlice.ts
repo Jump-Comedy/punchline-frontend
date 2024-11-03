@@ -790,12 +790,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getMailingLists: builder.query<MailingList[], string>({
-      query: (accountId) => ({
-        url: `/admin/mailing-lists/accounts/${accountId}`,
-        params: cacheBusterQueryParams(),
-      }),
-    }),
     createMailingList: builder.mutation<
       MailingList,
       { name: string; accountId: string }
@@ -1897,7 +1891,6 @@ export const {
   useGetCampaignQuery,
   useLazyGetCampaignQuery,
   useCreateCampaignMutation,
-  useLazyGetMailingListsQuery,
   useGetCustomerReviewsQuery,
   useGetProductQuery,
   useGetSingleReviewMutation,
