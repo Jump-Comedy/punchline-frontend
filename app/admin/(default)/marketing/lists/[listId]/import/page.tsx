@@ -21,7 +21,7 @@ export default function Page({ params }: any) {
         <br />
         shelly smith,shelly.smith@example.com
       </pre>
-      <iframe key={"upload"} src={url}></iframe>
+      <iframe key={"upload"} src={url} width={"100%"} height={"500"}></iframe>
     </div>
   );
 }
