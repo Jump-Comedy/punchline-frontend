@@ -810,18 +810,6 @@ export const apiSlice = createApi({
         body: { status: payload.status },
       }),
     }),
-    importSubscribersIntoList: builder.mutation<
-      BatchJob,
-      { mailingListId: string; formData: any }
-    >({
-      query: (payload) => ({
-        url: `/admin/mailing-lists/${payload.mailingListId}/import`,
-        method: "POST",
-        body: payload.formData,
-      }),
-      transformResponse: (response: { data: BatchJob }) => response.data,
-    }),
-
     getListSubscribers: builder.query<
       PaginatedList<Subscription>,
       { listId: string } & PaginationInput
@@ -1885,7 +1873,6 @@ export const {
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,
   useLazyGetListSubscribersQuery,
-  useImportSubscribersIntoListMutation,
   useUpdateCampaignStatusMutation,
   useUpdateCampaignMutation,
   useGetCampaignQuery,
