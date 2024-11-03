@@ -5,7 +5,6 @@ import {
   AccountLink,
   AccountPrivilege,
   ActionType,
-  AudienceSegment,
   AuthError,
   Automation,
   BatchJobLog,
@@ -21,7 +20,6 @@ import {
   DiscountEmailAction,
   DraftOrderInvite,
   EmailContent,
-  EventListFilterTypes,
   Favorite,
   Feedback,
   MailingList,
@@ -44,16 +42,13 @@ import {
   ReferralTransaction,
   ReferredAccountTotal,
   Review,
-  ReviewAnalyzerResults,
   SeatAllocation,
   SeatingChart,
   Subscriber,
-  Subscription,
   SubscriptionActivity,
   Survey,
   SurveyResult,
   Template,
-  Ticket,
   TicketGroup,
   Tip,
   TriggerType,
@@ -64,7 +59,6 @@ import {
   VenueNotificationSubscription,
 } from "@models/models";
 import {
-  BatchJob,
   Cart,
   Discount,
   Order,
@@ -77,7 +71,6 @@ import {
 import { baseQueryWithReauth } from "@store/customBaseQuery";
 import { PaginationInput } from "@hooks/pagination";
 import { productTransformer } from "../transformers/getProduct";
-import { VenueValues } from "@components/forms/venue-form-fields";
 import { UnknownCountInput, UnknownCountList } from "@hooks/unknown-count-list";
 import { JoinTicketGroupValues } from "@app/b/[domain]/store/join-group/[ticketGroupId]/page";
 import { CityValues } from "@components/city-form-fields";
@@ -89,7 +82,6 @@ import {
 import { CreateDraftOrderValues } from "@app/b/[domain]/store/claim-tickets/[code]/page";
 import { GetSingleReviewValues, ReviewValues } from "@components/rating";
 import { CampaignValues } from "@components/campaign-form-fields";
-import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
 import { ContentBlockValues } from "@components/content-block-form-fields";
 import { ProductNotificationValues } from "@components/product-notification-form-fields";
 import { TemplateValues } from "@components/template-form-fields";
@@ -101,7 +93,6 @@ import {
 import { additionalStoreProductsRelations } from "@utils/get-products-helpers";
 import { DiscountEmailActionValues } from "@components/discount-email-action-form-fields";
 import { AccountPrivilegeValues } from "@components/account-privilege-form-fields";
-import { NotifyWhenProductAvailableValues } from "@components/notify-when-product-available-form";
 import { ParticipantContentBlockValues } from "@components/participant-profile";
 import { SwapValues } from "@app/admin/(default)/analytics/orders/[orderId]/swap/page";
 import { SubscriberValues } from "@components/edit-subscriber";
@@ -256,14 +247,6 @@ export const apiSlice = createApi({
     }),
     getVenue: builder.query<Venue, string>({
       query: (venueId) => `/store/venues/${venueId}`,
-    }),
-    updateVenue: builder.mutation<Venue, VenueValues>({
-      query: (venueValues) => ({
-        url: `/admin/venues/${venueValues.id}`,
-        method: "POST",
-        body: venueValues,
-      }),
-      invalidatesTags: ["Venue"],
     }),
     getPaymentAccount: builder.query<PaymentAccount, void>({
       query: () => `/admin/c/stripe/payment-account`,
@@ -542,9 +525,6 @@ export const apiSlice = createApi({
     getPaymentAccounts: builder.query<User, void>({
       query: () => `/admin/users/current`,
     }),
-    getAllParticipants: builder.query<ParticipantUser[], void>({
-      query: () => `/store/participants`,
-    }),
     getAllAccounts: builder.query<Account[], void>({
       query: () => `/admin/c/accounts/all`,
       transformResponse: (response: { data: Account[] }) => response.data,
@@ -790,12 +770,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getMailingLists: builder.query<MailingList[], string>({
-      query: (accountId) => ({
-        url: `/admin/mailing-lists/accounts/${accountId}`,
-        params: cacheBusterQueryParams(),
-      }),
-    }),
     createMailingList: builder.mutation<
       MailingList,
       { name: string; accountId: string }
@@ -814,27 +788,6 @@ export const apiSlice = createApi({
         url: `/admin/campaigns/${payload.id}/publish`,
         method: "POST",
         body: { status: payload.status },
-      }),
-    }),
-    importSubscribersIntoList: builder.mutation<
-      BatchJob,
-      { mailingListId: string; formData: any }
-    >({
-      query: (payload) => ({
-        url: `/admin/mailing-lists/${payload.mailingListId}/import`,
-        method: "POST",
-        body: payload.formData,
-      }),
-      transformResponse: (response: { data: BatchJob }) => response.data,
-    }),
-
-    getListSubscribers: builder.query<
-      PaginatedList<Subscription>,
-      { listId: string } & PaginationInput
-    >({
-      query: (payload) => ({
-        url: `/admin/mailing-lists/${payload.listId}/subscribers`,
-        params: { offset: payload.offset, limit: payload.limit },
       }),
     }),
     createFeedback: builder.mutation<Feedback, Feedback>({
@@ -1009,18 +962,6 @@ export const apiSlice = createApi({
     getImages: builder.query<CustomImage[], void>({
       query: (type) => ({ url: `/admin/images` }),
       transformResponse: (response: { data: CustomImage[] }) => response.data,
-    }),
-    getMailingList: builder.query<MailingList, string>({
-      query: (id) => ({ url: `/store/mailing-lists/${id}` }),
-      transformResponse: (response: { data: MailingList }) => response.data,
-    }),
-    updateAccountSettings: builder.mutation<Account, any>({
-      query: (payload) => ({
-        url: `/admin/accounts/${payload.id}/settings`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: Account }) => response.data,
     }),
     sendTestEmail: builder.mutation({
       query: (payload) => ({
@@ -1444,39 +1385,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
-    updateParticipantProfilePicture: builder.mutation<
-      Participant,
-      { participantId: string; thumbnail: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/participants/${payload.participantId}/profile-image`,
-        method: "POST",
-        body: { thumbnail: payload.thumbnail },
-      }),
-      transformResponse: (response: { data: Participant }) => response.data,
-    }),
-    updateParticipantProfile: builder.mutation<
-      Participant,
-      { participantId: string; name: string; profile: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/participants/${payload.participantId}/profile`,
-        method: "POST",
-        body: { profile: payload.profile, name: payload.name },
-      }),
-      transformResponse: (response: { data: Participant }) => response.data,
-    }),
-    updateParticipantSlug: builder.mutation<
-      Participant,
-      { participantId: string; slug: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/participants/${payload.participantId}/slug`,
-        method: "POST",
-        body: { slug: payload.slug },
-      }),
-      transformResponse: (response: { data: Participant }) => response.data,
-    }),
     reorderParticipantContentBlock: builder.mutation<
       ParticipantContentBlock,
       {
@@ -1523,24 +1431,6 @@ export const apiSlice = createApi({
         method: "POST",
         body: { thumbnail: payload.thumbnail },
       }),
-    }),
-    getCustomerPaysPrice: builder.mutation<
-      number,
-      {
-        chargeTaxesOnPrice: boolean;
-        absorbServiceFee: boolean;
-        absorbTax: boolean;
-        price: number;
-        variantId: string;
-        accountId: string;
-      }
-    >({
-      query: (payload) => ({
-        url: `/admin/variants/customer-pays-price`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: number }) => response.data,
     }),
     swapTickets: builder.mutation<Order, SwapValues>({
       query: (payload) => ({
@@ -1800,20 +1690,14 @@ export const {
   useGroupTicketsByOrderMutation,
   useLazyGetProfitSharingVariantPaymentAmountsQuery,
   useDeleteCampaignMutation,
-  useGetAllParticipantsQuery,
-  useLazyGetAllParticipantsQuery,
   useLazyGetSubscriptionActivitiesQuery,
   useSaveSubscriberMutation,
-  useUpdateParticipantProfileMutation,
   useSwapTicketsMutation,
-  useGetCustomerPaysPriceMutation,
   useUpdateProductThumbnailMutation,
   useGetFavoritesQuery,
   useAddFavoriteMutation,
   useDeleteFavoriteMutation,
   useReorderParticipantContentBlockMutation,
-  useUpdateParticipantSlugMutation,
-  useUpdateParticipantProfilePictureMutation,
   useToggleContentBlockMutation,
   useDeleteParticipantContentBlockMutation,
   useGetOpenGraphInfoMutation,
@@ -1874,8 +1758,6 @@ export const {
   useCreateSeatingChartMutation,
   useLazyGetSeatingChartsQuery,
   useSendTestEmailMutation,
-  useUpdateAccountSettingsMutation,
-  useGetMailingListQuery,
   useLazyGetImagesQuery,
   useUploadSingleImageMutation,
   useUpdateCampaignEmailContentMutation,
@@ -1899,14 +1781,11 @@ export const {
   useCreateFeedbackMutation,
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,
-  useLazyGetListSubscribersQuery,
-  useImportSubscribersIntoListMutation,
   useUpdateCampaignStatusMutation,
   useUpdateCampaignMutation,
   useGetCampaignQuery,
   useLazyGetCampaignQuery,
   useCreateCampaignMutation,
-  useLazyGetMailingListsQuery,
   useGetCustomerReviewsQuery,
   useGetProductQuery,
   useGetSingleReviewMutation,
@@ -1974,7 +1853,6 @@ export const {
   useCancelTipPaymentIntentMutation,
   useCreateTipPaymentIntentMutation,
   useGetVenueQuery,
-  useUpdateVenueMutation,
   useLazyGetParticipantQuery,
   useUpdateParticipantMutation,
   useCreateParticipantMutation,
