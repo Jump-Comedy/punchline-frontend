@@ -812,12 +812,6 @@ export const apiSlice = createApi({
     getSite: builder.query<any, string>({
       query: (id) => ({ url: `/store/c/sites/${id}` }),
     }),
-    getContentBlocksForProduct: builder.query<ContentBlock[], string>({
-      query: (productId) => ({
-        url: `/admin/cms/content-blocks/products/${productId}`,
-      }),
-      transformResponse: (response: { data: ContentBlock[] }) => response.data,
-    }),
     createContentBlockForProduct: builder.mutation<
       ContentBlock,
       ContentBlockValues
@@ -1791,7 +1785,6 @@ export const {
   useGetContentBlockMutation,
   useUpdateContentBlockMutation,
   useCreateContentBlockForProductMutation,
-  useGetContentBlocksForProductQuery,
   useCreateFeedbackMutation,
   useDeletePaymentDestinationMutation,
   useLazyGetAccountQuery,

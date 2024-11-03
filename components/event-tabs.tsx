@@ -29,11 +29,6 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       name: "Sales Summary",
     },
     {
-      id: "content-blocks",
-      href: `/admin/events/${product.id}/content-blocks`,
-      name: "Cards",
-    },
-    {
       id: "discounts",
       href: `/admin/events/${product.id}/discounts`,
       name: "Promo Codes",

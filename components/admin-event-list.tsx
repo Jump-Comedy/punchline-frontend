@@ -161,11 +161,6 @@ export default function AdminEventList({
             </TableLink>
           </li>
           <li>
-            <TableLink href={`/admin/events/${p.id}/content-blocks`}>
-              Cards
-            </TableLink>
-          </li>
-          <li>
             <TableLink href={`/admin/events/${p.id}/email`}>
               Send Email
             </TableLink>
