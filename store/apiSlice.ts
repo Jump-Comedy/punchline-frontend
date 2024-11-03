@@ -1409,17 +1409,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
-    updateParticipantProfilePicture: builder.mutation<
-      Participant,
-      { participantId: string; thumbnail: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/participants/${payload.participantId}/profile-image`,
-        method: "POST",
-        body: { thumbnail: payload.thumbnail },
-      }),
-      transformResponse: (response: { data: Participant }) => response.data,
-    }),
     updateParticipantProfile: builder.mutation<
       Participant,
       { participantId: string; name: string; profile: string }
@@ -1766,7 +1755,6 @@ export const {
   useAddFavoriteMutation,
   useDeleteFavoriteMutation,
   useReorderParticipantContentBlockMutation,
-  useUpdateParticipantProfilePictureMutation,
   useToggleContentBlockMutation,
   useDeleteParticipantContentBlockMutation,
   useGetOpenGraphInfoMutation,
