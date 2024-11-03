@@ -983,10 +983,6 @@ export const apiSlice = createApi({
       query: (type) => ({ url: `/admin/images` }),
       transformResponse: (response: { data: CustomImage[] }) => response.data,
     }),
-    getMailingList: builder.query<MailingList, string>({
-      query: (id) => ({ url: `/store/mailing-lists/${id}` }),
-      transformResponse: (response: { data: MailingList }) => response.data,
-    }),
     sendTestEmail: builder.mutation({
       query: (payload) => ({
         url: `/admin/campaigns/${payload.campaignId}/send-test-email`,
@@ -1784,7 +1780,6 @@ export const {
   useCreateSeatingChartMutation,
   useLazyGetSeatingChartsQuery,
   useSendTestEmailMutation,
-  useGetMailingListQuery,
   useLazyGetImagesQuery,
   useUploadSingleImageMutation,
   useUpdateCampaignEmailContentMutation,
