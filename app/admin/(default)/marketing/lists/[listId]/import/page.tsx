@@ -1,23 +1,10 @@
 "use client";
-import { Form, Formik } from "formik";
-import { FileInput } from "../../../../../../../components/forms/file-input";
 import * as React from "react";
-import { useState } from "react";
-import {
-  useGetMailingListQuery,
-  useImportSubscribersIntoListMutation,
-} from "../../../../../../../store/apiSlice";
-import { PageName } from "../../../../../../../components/page-name";
-import { MarketingTabs } from "../../../../../../../components/mailing-list-tabs";
-import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { PageName } from "@components/page-name";
+import { MarketingTabs } from "@components/mailing-list-tabs";
 
 export default function Page({ params }: any) {
-  const [importSubscribersIntoList] = useImportSubscribersIntoListMutation();
-  const router = useRouter();
-  const { data: mailingList } = useGetMailingListQuery(params.listId);
-  const [submitting, setSubmitting] = useState(false);
-  if (!mailingList) return <div>Loading...</div>;
+  const url = `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/mailing-lists/${params.listId}/import-subscribers`;
   return (
     <div>
       <MarketingTabs activeId={"lists"} />
@@ -34,38 +21,7 @@ export default function Page({ params }: any) {
         <br />
         shelly smith,shelly.smith@example.com
       </pre>
-      <Formik
-        initialValues={{ id: "", file: null }}
-        onSubmit={async (values) => {
-          try {
-            setSubmitting(true);
-            const formData = new FormData();
-            formData.append("file", values.file as unknown as Blob);
-            const batchJob = await importSubscribersIntoList({
-              mailingListId: mailingList.id,
-              formData,
-            }).unwrap();
-            router.push(`/admin/marketing/lists/import/${batchJob.id}`);
-          } catch (e: any) {
-            setSubmitting(false);
-            toast.error(e.data.error[0]);
-          }
-        }}
-      >
-        {(props) => (
-          <Form encType="multipart/form-data">
-            <div className="flex flex-col gap-y-4 mt-4">
-              <FileInput
-                name="file"
-                className={"file-input w-full max-w-xs file-input-bordered"}
-              />
-              <button type={"submit"} className={"btn btn-primary max-w-xs"}>
-                {submitting ? "Submitting..." : "Upload & Import Subscribers"}
-              </button>
-            </div>
-          </Form>
-        )}
-      </Formik>
+      <iframe key={"upload"} src={url}></iframe>
     </div>
   );
 }
