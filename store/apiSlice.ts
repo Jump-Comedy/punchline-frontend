@@ -1409,17 +1409,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
-    updateParticipantProfile: builder.mutation<
-      Participant,
-      { participantId: string; name: string; profile: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/participants/${payload.participantId}/profile`,
-        method: "POST",
-        body: { profile: payload.profile, name: payload.name },
-      }),
-      transformResponse: (response: { data: Participant }) => response.data,
-    }),
     reorderParticipantContentBlock: builder.mutation<
       ParticipantContentBlock,
       {
@@ -1729,7 +1718,6 @@ export const {
   useLazyGetAllParticipantsQuery,
   useLazyGetSubscriptionActivitiesQuery,
   useSaveSubscriberMutation,
-  useUpdateParticipantProfileMutation,
   useSwapTicketsMutation,
   useUpdateProductThumbnailMutation,
   useGetFavoritesQuery,
