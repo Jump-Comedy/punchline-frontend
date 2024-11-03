@@ -1431,17 +1431,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Participant }) => response.data,
     }),
-    updateParticipantSlug: builder.mutation<
-      Participant,
-      { participantId: string; slug: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/participants/${payload.participantId}/slug`,
-        method: "POST",
-        body: { slug: payload.slug },
-      }),
-      transformResponse: (response: { data: Participant }) => response.data,
-    }),
     reorderParticipantContentBlock: builder.mutation<
       ParticipantContentBlock,
       {
@@ -1777,7 +1766,6 @@ export const {
   useAddFavoriteMutation,
   useDeleteFavoriteMutation,
   useReorderParticipantContentBlockMutation,
-  useUpdateParticipantSlugMutation,
   useUpdateParticipantProfilePictureMutation,
   useToggleContentBlockMutation,
   useDeleteParticipantContentBlockMutation,
