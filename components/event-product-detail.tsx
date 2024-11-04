@@ -12,14 +12,12 @@ import {
   formatAvailableDate,
   isAvailableForSale,
 } from "@utils/event-display-helpers";
-import ProductContentBlocks from "./product-content-blocks";
 import dayjs from "dayjs";
 import { Message } from "./message";
 import Link from "next/link";
 import NotifyWhenProductAvailableForm from "./notify-when-product-available-form";
 import { FaSpinner } from "react-icons/fa";
 import MoreFromCreatorLink from "@components/more-from-category-link";
-import Image from "next/image";
 import PageViewTracker from "@components/vendors/page-view-tracker";
 import CustomerReview from "@components/customer-review";
 import useCurrencyBasedCartRegionSwitcher from "@hooks/currency-based-cart-region-switcher";
@@ -229,15 +227,6 @@ export default function EventProductDetail({ product }: { product: Product }) {
                 <Participants
                   variantParticipants={selectedVariant?.variantParticipants}
                 />
-              </div>
-              <div className="mt-8">
-                <div className={"mt-8"}>
-                  <ProductContentBlocks
-                    cards={product.productContentBlocks.map(
-                      (pcb) => pcb.contentBlock,
-                    )}
-                  />
-                </div>
               </div>
             </section>
           </div>
