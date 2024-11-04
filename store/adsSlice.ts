@@ -48,6 +48,7 @@ import { PaginationRequest, PaginationResponse } from "@models/pagination";
 import { ReviewsFilterParams } from "@hooks/reviews";
 import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
 import { NotifyWhenProductAvailableValues } from "@components/notify-when-product-available-form";
+import { CreateLinkValues } from "@app/admin/(default)/events/[productId]/draft-orders/page";
 
 // Define our single API slice object
 export const adsSlice = createApi({
@@ -1297,11 +1298,19 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
+    createTicketInvite: builder.mutation<{ code: string }, CreateLinkValues>({
+      query: (payload) => ({
+        url: `/api/ticket-invites`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateTicketInviteMutation,
   useDeleteMailingListSummaryMutation,
   useUpdateMailingListSummaryMutation,
   useCreateMailingListSummaryMutation,

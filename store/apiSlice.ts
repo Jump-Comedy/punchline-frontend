@@ -658,30 +658,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    createDraftOrderInvite: builder.mutation<
-      { code: string },
-      CreateLinkValues
-    >({
-      query: (payload) => ({
-        url: `/admin/comp-ticket-invites`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
-    createDraftOrderInviteWithEmail: builder.mutation<
-      any,
-      {
-        email: string;
-        variants: string[];
-        numberOfTickets: number;
-      }
-    >({
-      query: (payload) => ({
-        url: `/admin/comp-ticket-invites/with-email`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
     updateDraftOrderInvite: builder.mutation<
       DraftOrderInvite,
       UpdateLinkValues
@@ -1690,7 +1666,6 @@ export const {
   useCreateProductMutation,
   useAddToGuestListMutation,
   useAddGiftCardCodesByOrderIdMutation,
-  useCreateDraftOrderInviteWithEmailMutation,
   useSendTicketsFromLastOrderByEmailMutation,
   useGetProductByEncryptedIdQuery,
   useGroupTicketsByOrderMutation,
@@ -1805,7 +1780,6 @@ export const {
   useGetDraftOrderInvitesQuery,
   useCreateDraftOrderMutation,
   useGetDraftOrderInviteVariantsQuery,
-  useCreateDraftOrderInviteMutation,
   useUpdateDraftOrderInviteMutation,
   useAddProductCategoryToAccountMutation,
   useLazyFindOrdersQuery,
