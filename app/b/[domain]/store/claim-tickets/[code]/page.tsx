@@ -140,7 +140,7 @@ export default function Page({ params }: any) {
   };
   if (isLoading || !invite || !cart) return <div>Loading...</div>;
   return (
-    <div className={"bg-white p-2 rounded"}>
+    <div className={"bg-white p-6 rounded"}>
       <PageName title={"Comp Tickets"} />
       <p className={"mb-10"}>
         You have been sent free tickets. To claim them, please enter the
