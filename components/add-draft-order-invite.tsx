@@ -6,10 +6,10 @@ import * as React from "react";
 import { useState } from "react";
 import { CreateLinkValues } from "@app/admin/(default)/events/[productId]/draft-orders/page";
 import { Product } from "@models/models";
+import { useCreateDraftOrderInviteMutation } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import SubmitCancelActions from "@components/submit-cancel-actions";
 import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
-import { useCreateTicketInviteMutation } from "@store/adsSlice";
 
 export default function AddDraftOrderInvite({
   product,
@@ -20,7 +20,7 @@ export default function AddDraftOrderInvite({
   onClose: () => void;
   onComplete: () => void;
 }) {
-  const [createDraftOrderInvite] = useCreateTicketInviteMutation();
+  const [createDraftOrderInvite] = useCreateDraftOrderInviteMutation();
   const [submitting, setSubmitting] = useState(false);
   const createLink = useErrorHandler(
     async (values: CreateLinkValues) => {
@@ -36,17 +36,17 @@ export default function AddDraftOrderInvite({
     },
   );
 
+  const [initialValues, setInitialValues] = useState<CreateLinkValues>({
+    maxTicketsPerShowPerEmail: 4,
+    variantIds: [],
+    maxTickets: 20,
+    defaultTicketsPerShowPerEmail: 2,
+  });
+
   if (!product) return <div>Loading...</div>;
   return (
     <div className="modal-box">
-      <Formik
-        initialValues={{
-          max_tickets_per_show_per_email: 4,
-          variant_ids: [],
-          max_tickets: 20,
-        }}
-        onSubmit={createLink}
-      >
+      <Formik initialValues={initialValues} onSubmit={createLink}>
         {(props) => (
           <Form>
             <div className="flex flex-col gap-x-6 gap-y-4">
@@ -66,7 +66,7 @@ export default function AddDraftOrderInvite({
                         value={v.id}
                         label={getVariantShowtimeOnly(v)}
                         key={v.id}
-                        name={`variant_ids`}
+                        name={`variantIds`}
                       />
                     ))}
                 </div>
@@ -78,11 +78,11 @@ export default function AddDraftOrderInvite({
               />
               <TextInput
                 label={"Maximum Tickets per Showtime per Email"}
-                name={"max_tickets_per_show_per_email"}
+                name={"maxTicketsPerShowPerEmail"}
               />
               <TextInput
                 label={"Maximum Tickets Overall"}
-                name={"max_tickets"}
+                name={"maxTickets"}
               />
               <SubmitCancelActions
                 submitLabel={"Create Link"}

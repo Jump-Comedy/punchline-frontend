@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { isProduct } from "@guards/isProduct";
 import {
   useAddToGuestListMutation,
+  useCreateDraftOrderInviteWithEmailMutation,
   useGetDraftOrderInvitesQuery,
   useLazyGetProductQuery,
 } from "@store/apiSlice";
@@ -28,12 +29,12 @@ import TableColumn from "@components/tables/table-column";
 import CopyUrl from "@components/copy-url";
 import { useDocumentTitle } from "usehooks-ts";
 import SubmitCancelActions from "@components/submit-cancel-actions";
-import { useCreateTicketInviteMutation } from "@store/adsSlice";
 
 export type CreateLinkValues = {
-  max_tickets: number;
-  variant_ids: string[];
-  email?: string;
+  maxTicketsPerShowPerEmail: number;
+  defaultTicketsPerShowPerEmail: number;
+  maxTickets: number;
+  variantIds: string[];
 };
 
 export type UpdateLinkValues = {
@@ -51,7 +52,8 @@ export default function Page({ params }: any) {
   const [showAddToGuestListModal, setShowAddToGuestListModal] = useState(false);
   const [draftOrderInvite, setDraftOrderInvite] = useState<DraftOrderInvite>();
   const [submitting, setSubmitting] = useState(false);
-  const [createDraftOrderInvite] = useCreateTicketInviteMutation();
+  const [createDraftOrderInviteWithEmail] =
+    useCreateDraftOrderInviteWithEmailMutation();
   const [addToGuestList] = useAddToGuestListMutation();
   const [getProduct] = useLazyGetProductQuery();
   const { data: invites, refetch } = useGetDraftOrderInvitesQuery(
@@ -98,11 +100,11 @@ export default function Page({ params }: any) {
   const createEmailInviteLink = useErrorHandler(
     async (values: {
       email: string;
-      variant_ids: string[];
-      max_tickets: number;
+      variants: string[];
+      numberOfTickets: number;
     }) => {
       setSubmitting(true);
-      await createDraftOrderInvite(values).unwrap();
+      await createDraftOrderInviteWithEmail(values).unwrap();
       setShowAddEmailInviteModal(false);
       setSubmitting(false);
       refetch();
@@ -277,7 +279,7 @@ export default function Page({ params }: any) {
         >
           <div className="modal-box">
             <Formik
-              initialValues={{ email: "", variant_ids: [], max_tickets: 2 }}
+              initialValues={{ email: "", variants: [], numberOfTickets: 2 }}
               onSubmit={createEmailInviteLink}
             >
               {(props) => (
@@ -299,7 +301,7 @@ export default function Page({ params }: any) {
                               value={v.id}
                               label={getVariantShowtimeOnly(v)}
                               key={v.id}
-                              name={`variant_ids`}
+                              name={`variantIds`}
                             />
                           ))}
                       </div>
@@ -311,7 +313,7 @@ export default function Page({ params }: any) {
                     />
                     <TextInput
                       label={"Number of Tickets"}
-                      name={"max_tickets"}
+                      name={"numberOfTickets"}
                     />
                     <TextInput label={"Email"} name={"email"} />
 
