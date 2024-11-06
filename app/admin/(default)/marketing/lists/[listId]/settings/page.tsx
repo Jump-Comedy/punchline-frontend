@@ -13,12 +13,15 @@ import Link from "next/link";
 import SendTestEmail from "@components/send-test-email";
 import useSendTestEmail from "@hooks/send-test-email";
 import EditableToggleField from "@components/forms/editable-toggle-field";
+import GridHeader from "@components/grid-header";
+import useUpdateMailingListSetting from "@hooks/update-mailing-list-setting";
 
 export default function Page({ params }: any) {
   const { mailing_list, refetch } = useMailingList();
   const [createWelcomeEmail] = useCreateMailingListWelcomeEmailMutation();
   const { sendTestEmail } = useSendTestEmail();
   const { updateEmailSetting } = useUpdateEmailSetting();
+  const { updateSetting } = useUpdateMailingListSetting();
   const handleUpdateEmailSetting = async (values: any) => {
     updateEmailSetting(values).then(() => refetch());
   };
@@ -32,12 +35,38 @@ export default function Page({ params }: any) {
     },
     { successMessage: "Welcome email created" },
   );
+
   if (!mailing_list) return <div>Loading...</div>;
   return (
     <div>
       <MarketingTabs activeId={"lists"} />
-      <PageNameNew title={"Welcome Email"} />
-      <p className={"mb-4"}>
+      <PageNameNew title={"Mailing List Settings"} />
+
+      <GridHeader title={"Basic Settings"} />
+      <GridItem
+        label={"Send New Subscriber Notification"}
+        tooltip={
+          "Sends an email notification to you every time a new subscriber signs up."
+        }
+      >
+        <EditableToggleField
+          defaultChecked={
+            mailing_list.is_new_subscriber_email_notification_enabled
+          }
+          onValue={true}
+          offValue={false}
+          onSave={async (value) => {
+            await updateSetting({
+              mailing_list_id: mailing_list.id,
+              name: "is_new_subscriber_email_notification_enabled",
+              value,
+            });
+            refetch();
+          }}
+        />
+      </GridItem>
+      <GridHeader title={"Welcome Email"} />
+      <p className={"mb-4 mt-2"}>
         When enabled, this email is sent to people who subscribed to the mailing
         from a website signup (not by completing an order).
       </p>
