@@ -353,7 +353,6 @@ export type MailingList = {
   subscriberCount: number;
   slug: string;
   welcome_email: Email;
-  is_new_subscriber_email_notification_enabled: boolean;
 };
 
 export type Campaign = {

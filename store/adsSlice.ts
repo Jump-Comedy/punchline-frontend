@@ -1305,27 +1305,11 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
-    updateMailingListSetting: builder.mutation<
-      { code: string },
-      {
-        account_id: string;
-        mailing_list_id: string;
-        name: string;
-        value: any;
-      }
-    >({
-      query: (payload) => ({
-        url: `/api/mailing-lists/${payload.mailing_list_id}/settings`,
-        method: "POST",
-        body: { ...payload, mailing_list_id: undefined },
-      }),
-    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useUpdateMailingListSettingMutation,
   useCreateTicketInviteMutation,
   useDeleteMailingListSummaryMutation,
   useUpdateMailingListSummaryMutation,

@@ -76,9 +76,9 @@ export default function Page() {
           </Link>
           <Link
             className={"link text-sm"}
-            href={`/admin/marketing/lists/${mailing_list.id}/settings`}
+            href={`/admin/marketing/lists/${mailing_list.id}/welcome-email`}
           >
-            Settings
+            Welcome Email
           </Link>
           <Link
             className={"link text-sm"}
