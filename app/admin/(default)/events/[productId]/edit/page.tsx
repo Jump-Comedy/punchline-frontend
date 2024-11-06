@@ -10,7 +10,9 @@ import EventEdit from "@components/event-edit";
 import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
-  const { data: product, refetch } = useGetProductQuery(params.productId);
+  const { data: product, refetch } = useGetProductQuery({
+    product_id: params.productId,
+  });
   useDocumentTitle(product?.title ? product.title : "");
 
   if (!product) return <div>Loading...</div>;
