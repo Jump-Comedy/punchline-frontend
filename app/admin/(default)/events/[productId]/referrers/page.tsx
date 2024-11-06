@@ -18,7 +18,7 @@ export default function Page({ params }: any) {
   useDocumentTitle("Web Analytics");
   const [getWebAnalytics] = useLazyGetWebAnalyticsForProductQuery();
   const [data, setData] = useState();
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
 
   const [type, setType] = useState("referrer");
   const [loading, setLoading] = useState(false);

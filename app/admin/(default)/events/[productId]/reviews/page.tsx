@@ -9,7 +9,7 @@ import ReviewBreakdown from "@components/review-breakdown";
 import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
 
   if (!product) return <div>Loading...</div>;
   return (

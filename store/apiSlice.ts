@@ -1768,7 +1768,6 @@ export const {
   useLazyGetCampaignQuery,
   useCreateCampaignMutation,
   useGetCustomerReviewsQuery,
-  useGetProductQuery,
   useGetSingleReviewMutation,
   usePostReviewMutation,
   useLazyGetCustomerOrdersQuery,

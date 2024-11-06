@@ -68,9 +68,10 @@ export function DiscountFormFields({
   mode = FormModes.CREATE,
 }: DiscountFormFieldsProps) {
   const { data: regions = [] } = useGetRegionsQuery();
-  const product = useProduct(productId);
+  const { product } = useProduct(productId);
   if (productId && !product) return <div>Loading...</div>;
 
+  if (!product) return <div>Loading...</div>;
   return (
     <div className={`modal-box w-full`}>
       <Formik initialValues={initialValues} onSubmit={onSubmit}>

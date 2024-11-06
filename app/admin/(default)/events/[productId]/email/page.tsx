@@ -29,7 +29,7 @@ type SendEmailValues = {
   replyTo: string;
 };
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const [getEmailCountByVariantId] = useLazyGetCustomerCountByVariantIdQuery();
   const [getEmailCountByProductId] = useLazyGetCustomerCountByProductIdQuery();
   const [sendEmailByProductVariant] = useSendEmailByProductVariantMutation();

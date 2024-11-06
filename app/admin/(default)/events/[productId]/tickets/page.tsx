@@ -11,7 +11,7 @@ import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Tickets");
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
 
   if (!product) return <div>Loading...</div>;
   return (

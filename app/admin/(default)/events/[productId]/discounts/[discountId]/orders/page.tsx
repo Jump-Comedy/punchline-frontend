@@ -9,7 +9,7 @@ import * as React from "react";
 import DiscountOrders from "@components/discount-orders";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const { data: discount } = useGetDiscountQuery(params.discountId);
   if (!product || !discount) return <div>Loading...</div>;
   return (

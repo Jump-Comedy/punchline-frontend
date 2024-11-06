@@ -18,7 +18,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const [updateCampaign] = useUpdateCampaignMutation();
   const [updateCampaignAmplify] = useUpdateCampaignAmplifyMutation();
   const initialValues = useCampaignInitialValues(params.campaignId);

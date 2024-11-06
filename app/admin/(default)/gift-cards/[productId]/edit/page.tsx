@@ -1,17 +1,15 @@
 "use client";
 import * as React from "react";
-import { useGetProductQuery } from "@store/apiSlice";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import GiftCardEdit from "@components/gift-card-edit";
 import Link from "next/link";
 import { PageNameNew } from "@components/page-name-new";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const { data: product, refetch } = useGetProductQuery({
-    product_id: params.productId,
-  });
+  const { product, refetch } = useProduct(params.productId);
 
   if (!product) return <div>Loading...</div>;
   return (

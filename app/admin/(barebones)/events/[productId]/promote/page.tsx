@@ -19,7 +19,7 @@ import toast from "react-hot-toast";
 import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const campaignId = searchParams.get("campaignId");
   const account = useSelector(selectAccount);

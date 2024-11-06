@@ -19,7 +19,7 @@ import ChartsDisclaimer from "@components/charts-disclaimer";
 import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const account = useSelector(selectAccount);
   const [getRevenueAnalytics] = useGetRevenueAnalyticsMutation();
   const [getOrderCount] = useGetOrderCountMutation();

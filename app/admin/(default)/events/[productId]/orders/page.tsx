@@ -16,7 +16,7 @@ export default function Page({ params }: any) {
   useDocumentTitle("Orders");
   const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery();
   const [orders, setOrders] = useState<Order[]>([]);
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
 
   useEffect(() => {
     const load = async () => {

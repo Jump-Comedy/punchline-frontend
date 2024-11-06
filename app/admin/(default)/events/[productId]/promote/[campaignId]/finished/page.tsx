@@ -7,7 +7,7 @@ import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   const campaign = useCampaign(params.campaignId);
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
 
   if (!campaign || !product) return <div>Loading...</div>;
   return (

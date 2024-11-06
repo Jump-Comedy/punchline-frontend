@@ -11,7 +11,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import CopyPublicSalesSummary from "@components/copy-public-sales-summary";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const { data: items } = useGetSingleProductSalesSummaryQuery(
     params.productId,
   );

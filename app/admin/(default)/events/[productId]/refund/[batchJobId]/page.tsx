@@ -33,7 +33,7 @@ export default function Page({ params }: any) {
   const [batchJobLogs, setBatchJobLogs] = useState<BatchJobLog[]>([]);
   const { medusa } = useMedusa();
   const [refresh, setRefresh] = useState(0);
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   useEffect(() => {
     setTimeout(() => setRefresh((r) => r + 1), 5000);
   }, [refresh]);

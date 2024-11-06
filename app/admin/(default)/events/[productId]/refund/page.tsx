@@ -14,7 +14,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const [createMassRefundForProductVariant] =
     useCreateMassRefundForProductVariantMutation();
   const router = useRouter();

@@ -25,7 +25,7 @@ export default function Page({ params }: any) {
   const [deleteNotificationSubscription] =
     useDeleteNotificationSubscriptionMutation();
   const [showAddModal, setShowAddModal] = useState(false);
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
 
   const deleteNotificationSubscriptionHandler = useErrorHandler(
     async (id: string) => {

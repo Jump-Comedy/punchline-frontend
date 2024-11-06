@@ -17,7 +17,7 @@ export default function Page({ params }: any) {
   const campaign = useCampaign(params.campaignId);
   const publishCampaign = usePublishCampaign();
   const router = useRouter();
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const [publishing, setPublishing] = useState(false);
   const { sendCampaignTestEmail } = useSendCampaignTestEmail();
 

@@ -30,7 +30,7 @@ import useProduct from "@hooks/product";
 export default function Page({ params }: any) {
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const templateIds = searchParams.getAll("templateId");
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const [parseTemplate] = useParseTemplateMutation();
   const [sendHtmlEmail] = useSendHtmlEmailMutation();
   const [getTemplate] = useLazyGetTemplateQuery();

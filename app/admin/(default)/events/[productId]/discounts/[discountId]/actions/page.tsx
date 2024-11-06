@@ -23,7 +23,7 @@ import useProduct from "@hooks/product";
 import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
-  const product = useProduct(params.productId);
+  const { product } = useProduct(params.productId);
   const { discountEmailActions, refetch } = useDiscountEmailActions(
     params.discountId,
   );

@@ -1,7 +1,6 @@
 "use client";
 import { PageNameNew } from "@components/page-name-new";
 import PageSectionHeader from "@components/page-section-header";
-import { useGetProductQuery } from "@store/apiSlice";
 import * as React from "react";
 import ProductThumbnail from "@components/fields/product-thumbnail";
 import ProductTitle from "@components/fields/product-title";
@@ -12,11 +11,10 @@ import CopyUrl from "@components/copy-url";
 import { FaCopy } from "react-icons/fa";
 import Link from "next/link";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const { data: product, refetch } = useGetProductQuery({
-    product_id: params.productId,
-  });
+  const { product, refetch } = useProduct(params.productId);
 
   const onSave = () => {
     refetch();
