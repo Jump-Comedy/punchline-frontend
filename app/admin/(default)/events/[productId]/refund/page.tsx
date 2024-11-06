@@ -1,8 +1,5 @@
 "use client";
-import {
-  useCreateMassRefundForProductVariantMutation,
-  useGetProductQuery,
-} from "@store/apiSlice";
+import { useCreateMassRefundForProductVariantMutation } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useRouter } from "next/navigation";
 import * as React from "react";
@@ -14,9 +11,10 @@ import { EventTabs } from "@components/event-tabs";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
   const [createMassRefundForProductVariant] =
     useCreateMassRefundForProductVariantMutation();
   const router = useRouter();

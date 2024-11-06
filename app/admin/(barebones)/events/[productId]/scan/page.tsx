@@ -54,7 +54,9 @@ export default function Page({ params }: any) {
 
   useEffect(() => {
     const load = async () => {
-      const product = await getProduct(params.productId).unwrap();
+      const product = await getProduct({
+        product_id: params.productId,
+      }).unwrap();
       if (isProduct(product)) {
         setProduct(product);
         if (product.variants.length === 1) {

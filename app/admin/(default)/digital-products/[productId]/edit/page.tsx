@@ -14,7 +14,9 @@ import Link from "next/link";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
 
 export default function Page({ params }: any) {
-  const { data: product, refetch } = useGetProductQuery(params.productId);
+  const { data: product, refetch } = useGetProductQuery({
+    product_id: params.productId,
+  });
 
   const onSave = () => {
     refetch();

@@ -4,7 +4,6 @@ import useCampaign from "../../../../../../../../hooks/get-campaign";
 import usePublishCampaign from "../../../../../../../../hooks/publish-campaign";
 import { useRouter } from "next/navigation";
 import PromoteEventsHeader from "../../../../../../../../components/promote-event-header";
-import { useGetProductQuery } from "../../../../../../../../store/apiSlice";
 import CampaignSteps from "../../../../../../../../components/campaign-steps";
 import Link from "next/link";
 import { FaAngleDoubleLeft, FaCircleNotch } from "react-icons/fa";
@@ -12,12 +11,13 @@ import CampaignReview from "../../../../../../../../components/campaign-review";
 import SendTestEmail from "../../../../../../../../components/send-test-email";
 import { useState } from "react";
 import useSendCampaignTestEmail from "@hooks/send-campaign-test-email";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   const campaign = useCampaign(params.campaignId);
   const publishCampaign = usePublishCampaign();
   const router = useRouter();
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
   const [publishing, setPublishing] = useState(false);
   const { sendCampaignTestEmail } = useSendCampaignTestEmail();
 

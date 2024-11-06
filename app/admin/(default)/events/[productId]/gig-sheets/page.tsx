@@ -2,7 +2,6 @@
 import { useSearchParams } from "next/navigation";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
 import {
-  useGetProductQuery,
   useLazyGetTemplateQuery,
   useParseTemplateMutation,
   useSendHtmlEmailMutation,
@@ -19,7 +18,6 @@ import {
 } from "../../../../../../store/messages-slice";
 import { useAppDispatch } from "../../../../../../store/store";
 import { getVariantShowtimeOnly } from "../../../../../../components/variant-info";
-import Link from "next/link";
 import { CheckboxInput } from "../../../../../../components/forms/checkbox-input";
 import { EventTabs } from "../../../../../../components/event-tabs";
 import { Template } from "../../../../../../models/models";
@@ -27,11 +25,12 @@ import AutoResizableIframe from "../../../../../../components/auto-resizable-ifr
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const templateIds = searchParams.getAll("templateId");
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
   const [parseTemplate] = useParseTemplateMutation();
   const [sendHtmlEmail] = useSendHtmlEmailMutation();
   const [getTemplate] = useLazyGetTemplateQuery();

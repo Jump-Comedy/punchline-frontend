@@ -1,7 +1,6 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import { useGetProductQuery } from "@store/apiSlice";
 import { useLazyGetWebAnalyticsForProductQuery } from "@store/adsSlice";
 import { AnalyticsTable } from "@components/analytics-table";
 import { EventTabs } from "@components/event-tabs";
@@ -13,12 +12,13 @@ import { Form, Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import SmallSpinner from "@components/small-spinner";
 import { useDocumentTitle } from "usehooks-ts";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Web Analytics");
   const [getWebAnalytics] = useLazyGetWebAnalyticsForProductQuery();
   const [data, setData] = useState();
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
 
   const [type, setType] = useState("referrer");
   const [loading, setLoading] = useState(false);

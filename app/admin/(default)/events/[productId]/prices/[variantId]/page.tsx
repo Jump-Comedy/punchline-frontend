@@ -31,7 +31,9 @@ export default function Page({ params }: any) {
   }, [product, params.variantId]);
 
   useEffect(() => {
-    getProduct(params.productId).then((p) => setProduct(p.data));
+    getProduct({ product_id: params.productId }).then((p) =>
+      setProduct(p.data),
+    );
   }, [render, getProduct, params.productId]);
 
   if (!priceLists || !product || !variant) return <></>;

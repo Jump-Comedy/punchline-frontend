@@ -68,7 +68,7 @@ export default function Page({ params }: any) {
 
   useEffect(() => {
     const load = async () => {
-      const product = (await getProduct(params.productId)).data;
+      const product = (await getProduct({ product_id: params.productId })).data;
       if (isProduct(product)) {
         setProduct(product);
       }

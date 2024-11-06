@@ -9,7 +9,9 @@ import Link from "next/link";
 import { PageNameNew } from "@components/page-name-new";
 
 export default function Page({ params }: any) {
-  const { data: product, refetch } = useGetProductQuery(params.productId);
+  const { data: product, refetch } = useGetProductQuery({
+    product_id: params.productId,
+  });
 
   if (!product) return <div>Loading...</div>;
   return (

@@ -1,5 +1,5 @@
 "use client";
-import { useGetProductQuery, useUpdateCampaignMutation } from "@store/apiSlice";
+import { useUpdateCampaignMutation } from "@store/apiSlice";
 import CampaignFormFields, {
   CampaignValues,
 } from "@components/campaign-form-fields";
@@ -15,9 +15,10 @@ import PromoteEventsHeader from "@components/promote-event-header";
 import CampaignSteps from "@components/campaign-steps";
 import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
   const [updateCampaign] = useUpdateCampaignMutation();
   const [updateCampaignAmplify] = useUpdateCampaignAmplifyMutation();
   const initialValues = useCampaignInitialValues(params.campaignId);

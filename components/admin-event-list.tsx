@@ -106,7 +106,7 @@ export default function AdminEventList({
   const promoteHandler = async (e: any, productId: string) => {
     e.preventDefault();
     try {
-      const product = await getProduct(productId).unwrap();
+      const product = await getProduct({ product_id: productId }).unwrap();
       if (product.campaigns.length > 0) {
         setProduct(product);
         setShowCampaignsModal(true);

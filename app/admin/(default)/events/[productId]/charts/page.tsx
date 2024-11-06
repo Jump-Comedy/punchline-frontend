@@ -2,7 +2,6 @@
 import { EventTabs } from "@components/event-tabs";
 import * as React from "react";
 import { useState } from "react";
-import { useGetProductQuery } from "@store/apiSlice";
 import BarChart from "@components/charts/bar-chart";
 import ReportSelectionOptions from "@components/report-selection-options";
 import { useSelector } from "react-redux";
@@ -17,9 +16,10 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import ChartsDisclaimer from "@components/charts-disclaimer";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
   const account = useSelector(selectAccount);
   const [getRevenueAnalytics] = useGetRevenueAnalyticsMutation();
   const [getOrderCount] = useGetOrderCountMutation();

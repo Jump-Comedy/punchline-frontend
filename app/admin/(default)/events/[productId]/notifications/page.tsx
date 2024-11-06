@@ -1,7 +1,6 @@
 "use client";
 import {
   useDeleteNotificationSubscriptionMutation,
-  useGetProductQuery,
   useGetProductSaleNotificationSubscriptionsQuery,
 } from "@store/apiSlice";
 import { EventTabs } from "@components/event-tabs";
@@ -18,6 +17,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { useErrorHandler } from "@hooks/error-handler";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   const { data: items, refetch } =
@@ -25,7 +25,7 @@ export default function Page({ params }: any) {
   const [deleteNotificationSubscription] =
     useDeleteNotificationSubscriptionMutation();
   const [showAddModal, setShowAddModal] = useState(false);
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
 
   const deleteNotificationSubscriptionHandler = useErrorHandler(
     async (id: string) => {

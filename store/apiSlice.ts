@@ -207,9 +207,8 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: CalendarEvent[] }) => response.data,
     }),
-    getProduct: builder.query<Product, string>({
-      query: (productId) => `/admin/products/${productId}`,
-      providesTags: ["Product"],
+    getProduct: builder.query<Product, { product_id: string }>({
+      query: (payload) => `/admin/products/${payload.product_id}`,
       transformResponse: (product: Product) => {
         if (product.type_id === "product_type_digital_product") {
           return product;

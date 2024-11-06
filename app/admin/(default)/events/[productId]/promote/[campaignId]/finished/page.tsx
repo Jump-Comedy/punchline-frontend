@@ -3,11 +3,11 @@ import FinishedCampaign from "../../../../../../../../components/finished-campai
 import * as React from "react";
 import useCampaign from "../../../../../../../../hooks/get-campaign";
 import PromoteEventsHeader from "../../../../../../../../components/promote-event-header";
-import { useGetProductQuery } from "../../../../../../../../store/apiSlice";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   const campaign = useCampaign(params.campaignId);
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
 
   if (!campaign || !product) return <div>Loading...</div>;
   return (

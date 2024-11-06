@@ -1,7 +1,6 @@
 "use client";
 import {
   useCreateCampaignMutation,
-  useGetProductQuery,
   useLazyGetCampaignQuery,
   useUpdateCampaignEmailContentMutation,
 } from "@store/apiSlice";
@@ -17,9 +16,10 @@ import { makeSlugUrl } from "@utils/slug";
 import { getCondensedShowtimes } from "@components/variant-info";
 import HtmlBuilder2 from "@components/html-builder2";
 import toast from "react-hot-toast";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const campaignId = searchParams.get("campaignId");
   const account = useSelector(selectAccount);

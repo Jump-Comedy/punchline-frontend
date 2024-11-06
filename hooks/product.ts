@@ -8,7 +8,7 @@ export default function useProduct(id: string | undefined) {
 
   useEffect(() => {
     if (!id) return;
-    getProduct(id).then((d) => setProduct(d.data));
+    getProduct({ product_id: id }).then((d) => setProduct(d.data));
   }, [id]);
 
   return product;

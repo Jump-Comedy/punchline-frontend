@@ -1,10 +1,7 @@
 "use client";
 import * as React from "react";
 import { useEffect, useState } from "react";
-import {
-  useGetProductQuery,
-  useLazyGetOrdersByProductIdQuery,
-} from "@store/apiSlice";
+import { useLazyGetOrdersByProductIdQuery } from "@store/apiSlice";
 import { Order } from "@medusajs/medusa";
 import { EventTabs } from "@components/event-tabs";
 import { PageNameNew } from "@components/page-name-new";
@@ -13,12 +10,13 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { useDocumentTitle } from "usehooks-ts";
 import OrderList from "@components/order-list";
+import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Orders");
   const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery();
   const [orders, setOrders] = useState<Order[]>([]);
-  const { data: product } = useGetProductQuery(params.productId);
+  const product = useProduct(params.productId);
 
   useEffect(() => {
     const load = async () => {

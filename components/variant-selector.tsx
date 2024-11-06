@@ -41,7 +41,9 @@ export default function VariantSelector({
     if (product) {
       setProducts([product]);
     } else if (productId) {
-      getProduct(productId).then((r) => setProducts([r.data as Product]));
+      getProduct({ product_id: productId }).then((r) =>
+        setProducts([r.data as Product]),
+      );
     } else if (account) {
       getProducts({
         account_id: account.id,
