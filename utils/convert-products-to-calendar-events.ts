@@ -12,6 +12,7 @@ export function convertProductsToCalendarEvents(
   const twoHoursAgo = dayjs.utc().subtract(2, "h").toDate();
   let result = products.flatMap((p) =>
     p.variants.map((v) => {
+      console.log("In Loop: ", p.title, v.startsAt, p.thumbnail, v.thumbnail);
       // @ts-ignore
       return {
         // @ts-ignore
