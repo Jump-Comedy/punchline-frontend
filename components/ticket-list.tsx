@@ -6,9 +6,6 @@ import * as React from "react";
 import { useCallback, useEffect, useState } from "react";
 import { ProductVariant } from "@medusajs/medusa";
 import { Product, Ticket } from "@models/models";
-import { Formik } from "formik";
-import { SelectInput } from "@components/forms/select-input";
-import { getVariantDisplayTitle } from "@components/variant-info";
 import GroupTicketsByOrder from "@components/group-tickets-by-order";
 import TableWrapper from "@components/tables/table-wrapper";
 import CustomerBasicInfo from "@components/customer-basic-info";
@@ -22,6 +19,9 @@ import {
   useLazyGetTicketsForVariantQuery,
 } from "@store/adsSlice";
 import EmptyListState from "@components/empty-list-state";
+import VariantSelector, {
+  SelectedVariantInfo,
+} from "@components/variant-selector";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -101,19 +101,17 @@ export default function TicketList({
       {product.variants.length > 1 && (
         <div className="mb-6">
           <div className="form-control w-full max-w-xs">
-            <Formik initialValues={{}} onSubmit={(e) => console.log("s")}>
-              <SelectInput
-                label="Select a Show"
-                name="variantId"
-                optionDisplayField={(v: any) =>
-                  getVariantDisplayTitle(v, false)
-                }
-                onChange={(e: any) => loadVariant(e.target.value)}
-                optionValueField="id"
-                defaultDisplay="Select a Show"
-                options={product?.variants}
-              />
-            </Formik>
+            <VariantSelector
+              hideProductTitle={true}
+              product={product}
+              showVariantTitle={false}
+              isMulti={false}
+              onChange={(
+                selected_variant: SelectedVariantInfo | SelectedVariantInfo[],
+              ) => {
+                loadVariant((selected_variant as SelectedVariantInfo).id);
+              }}
+            />
           </div>
         </div>
       )}

@@ -8,17 +8,22 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import _ from "lodash";
 import { useLazyGetProductQuery } from "@store/apiSlice";
-import useAdminEvents from "@hooks/admin-events";
+import { useAccount } from "@hooks/account";
+import { useLazyGetProductsToManageQuery } from "@store/adsSlice";
 
 export type SelectedVariantInfo = { id: string; title: string };
 
 export default function VariantSelector({
+  hideProductTitle,
   onChange,
   defaultValue,
   isMulti,
   productId,
   showVariantTitle,
+  product,
 }: {
+  product?: Product;
+  hideProductTitle?: boolean;
   productId?: string;
   defaultValue?: any;
   isMulti: boolean;
@@ -27,22 +32,24 @@ export default function VariantSelector({
     selected_variant: SelectedVariantInfo | SelectedVariantInfo[],
   ) => void;
 }) {
+  const { account } = useAccount();
   const [getProduct] = useLazyGetProductQuery();
-  const { events: allProducts } = useAdminEvents(
-    { filter_type: EventListFilterTypes.SHOW_ALL },
-    {
-      paginate: false,
-    },
-  );
+  const [getProducts] = useLazyGetProductsToManageQuery();
   const [products, setProducts] = useState<Product[]>();
 
   useEffect(() => {
-    if (productId) {
+    if (product) {
+      setProducts([product]);
+    } else if (productId) {
       getProduct(productId).then((r) => setProducts([r.data as Product]));
-    } else {
-      setProducts(allProducts);
+    } else if (account) {
+      getProducts({
+        account_id: account.id,
+        filter_type: EventListFilterTypes.SHOW_ALL,
+        paginate: false,
+      }).then((r) => setProducts(r.data?.data));
     }
-  }, [allProducts]);
+  }, [account]);
 
   if (!products) return <div>Loading...</div>;
   return (
@@ -71,9 +78,9 @@ export default function VariantSelector({
           }
         }}
         options={products.flatMap((p) =>
-          p.variants.map((v) => ({
+          _.sortBy(p.variants, (v) => v.startsAt).map((v) => ({
             id: v.id,
-            title: `${p.title} - ${showVariantTitle ? getVariantDisplayTitle(v, false) : getVariantShowtimeOnly(v)}`,
+            title: `${hideProductTitle ? "" : `${p.title} - `}${showVariantTitle ? getVariantDisplayTitle(v, false) : getVariantShowtimeOnly(v)}`,
           })),
         )}
       />
