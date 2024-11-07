@@ -1,22 +1,15 @@
-"use client";
 import { Providers } from "@store/providers";
 import "../../styles/globals.css";
 import "@fontsource/roboto/300.css";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
-import { useAppDispatch } from "@store/store";
-import React, { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { clearMessages } from "@store/messages-slice";
+import React from "react";
 import Script from "next/script";
-import Spinner from "@components/spinner";
 import { PHProvider } from "../providers";
-import { Toaster } from "react-hot-toast";
-import { initializeLocation } from "@utils/product-page-utils";
-import { fetchCart } from "@store/cart-slice";
+import AppWrapper from "@components/app-wrapper";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -49,33 +42,11 @@ export default function RootLayout({
         <body>
           <PHProvider>
             <Providers>
-              <AppWrapper>
-                <Toaster />
-                <Spinner />
-                {children}
-              </AppWrapper>
+              <AppWrapper>{children}</AppWrapper>
             </Providers>
           </PHProvider>
         </body>
       </html>
     </>
   );
-}
-
-function AppWrapper({ children }: { children: React.ReactNode }) {
-  const dispatch = useAppDispatch();
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const load = async () => {
-      await initializeLocation();
-      dispatch(fetchCart());
-    };
-    load();
-  }, []);
-
-  useEffect(() => {
-    dispatch(clearMessages());
-  }, [pathname, dispatch]);
-  return <>{children}</>;
 }
