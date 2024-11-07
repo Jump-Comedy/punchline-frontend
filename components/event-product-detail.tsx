@@ -32,6 +32,7 @@ import FeaturedProducts from "@components/featured-products";
 import { useCart } from "@hooks/cart";
 import { Cart } from "@medusajs/medusa";
 import PreSaleCodeForm from "@components/pre-sale-code-form";
+import { useCookies } from "react-cookie";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));

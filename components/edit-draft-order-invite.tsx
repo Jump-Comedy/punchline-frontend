@@ -1,7 +1,7 @@
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
 import * as React from "react";
-import { UpdateLinkValues } from "@app/admin/(default)/events/[productId]/draft-orders/page";
+import { UpdateLinkValues } from "@app/[lang]/admin/(default)/events/[productId]/draft-orders/page";
 import { DraftOrderInvite } from "@models/models";
 import { useUpdateDraftOrderInviteMutation } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";

@@ -1,6 +1,6 @@
 import { useStoreUser } from "./store-user";
 import { useEffect, useState } from "react";
-import { CartCustomerValues } from "@app/b/[domain]/store/cart/page";
+import { CartCustomerValues } from "@app/[lang]/b/[domain]/store/cart/page";
 
 export default function useCustomerInfoValues() {
   const { loggedIn, customer } = useStoreUser();

@@ -6,6 +6,8 @@ const { withSentryConfig } = require("@sentry/nextjs");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  locales: ["en-US", "nl-NL"],
+  defaultLocale: "en-US",
   images: {
     remotePatterns: [
       {

@@ -48,7 +48,7 @@ import { PaginationRequest, PaginationResponse } from "@models/pagination";
 import { ReviewsFilterParams } from "@hooks/reviews";
 import { MailingListSubscriberValues } from "@components/mailing-list-sign-up";
 import { NotifyWhenProductAvailableValues } from "@components/notify-when-product-available-form";
-import { CreateLinkValues } from "@app/admin/(default)/events/[productId]/draft-orders/page";
+import { CreateLinkValues } from "@app/[lang]/admin/(default)/events/[productId]/draft-orders/page";
 
 // Define our single API slice object
 export const adsSlice = createApi({

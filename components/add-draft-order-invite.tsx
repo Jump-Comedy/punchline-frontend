@@ -4,7 +4,7 @@ import { getVariantShowtimeOnly } from "./variant-info";
 import { TextInput } from "./forms/text-input";
 import * as React from "react";
 import { useState } from "react";
-import { CreateLinkValues } from "@app/admin/(default)/events/[productId]/draft-orders/page";
+import { CreateLinkValues } from "@app/[lang]/admin/(default)/events/[productId]/draft-orders/page";
 import { Product } from "@models/models";
 import { useErrorHandler } from "@hooks/error-handler";
 import SubmitCancelActions from "@components/submit-cancel-actions";

@@ -1,9 +1,13 @@
 // middleware.ts
-import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import getRewritePath from "@utils/get-rewrite-path";
+import { match } from "@formatjs/intl-localematcher";
+import Negotiator from "negotiator";
 
 export function middleware(request: NextRequest) {
+  const pathname = getPathnameWithLocale(request);
+
   // Clone the request headers so that we don't modify the original headers object
   const requestHeaders = new Headers(request.headers);
 
@@ -16,10 +20,9 @@ export function middleware(request: NextRequest) {
   if (!hostname) {
     hostname = process.env.NEXT_PUBLIC_ROOT_DOMAIN as string;
   }
-  const url = request.nextUrl;
   const searchParams = request.nextUrl.searchParams.toString();
   // Get the pathname of the request (e.g. /, /about, /blog/first-post)
-  const path = `${url.pathname}${
+  const path = `${pathname}${
     searchParams.length > 0 ? `?${searchParams}` : ""
   }`;
   const rewritePath = getRewritePath(
@@ -34,6 +37,26 @@ export function middleware(request: NextRequest) {
   });
 }
 
+function getPathnameWithLocale(request: NextRequest) {
+  const cookie_locale = request.cookies.get("locale")?.value;
+  let headers = { "accept-language": "en-US,en;q=0.5" };
+  let languages = new Negotiator({ headers }).languages();
+  let locales = ["en-US", "nl-NL"];
+  let defaultLocale = "en-US";
+  const locale = cookie_locale
+    ? cookie_locale
+    : match(languages, locales, defaultLocale);
+  const url = request.nextUrl;
+  let pathname = url.pathname;
+  const pathnameHasLocale = locales.some(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
+  );
+  if (!pathnameHasLocale) {
+    pathname = `/${locale}${pathname}`;
+  }
+  return pathname;
+}
+
 export const config = {
   matcher: [
     /*
@@ -44,6 +67,6 @@ export const config = {
      * 4. /_static (inside /public)
      * 5. all root files inside /public (e.g. /favicon.ico)
      */
-    "/((?!api/|_next/|admin|_static/|domains|_vercel|[\\w-]+\\.\\w+).*)",
+    "/((?!api/|_next/|_static/|domains|_vercel|[\\w-]+\\.\\w+).*)",
   ],
 };

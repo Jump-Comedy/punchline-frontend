@@ -73,14 +73,14 @@ import { PaginationInput } from "@hooks/pagination";
 import { productTransformer } from "../transformers/getProduct";
 import { VenueValues } from "@components/forms/venue-form-fields";
 import { UnknownCountInput, UnknownCountList } from "@hooks/unknown-count-list";
-import { JoinTicketGroupValues } from "@app/b/[domain]/store/join-group/[ticketGroupId]/page";
+import { JoinTicketGroupValues } from "@app/[lang]/b/[domain]/store/join-group/[ticketGroupId]/page";
 import { CityValues } from "@components/city-form-fields";
-import { FindOrderValues } from "@app/admin/(default)/analytics/orders/find/page";
+import { FindOrderValues } from "@app/[lang]/admin/(default)/analytics/orders/find/page";
 import {
   CreateLinkValues,
   UpdateLinkValues,
-} from "@app/admin/(default)/events/[productId]/draft-orders/page";
-import { CreateDraftOrderValues } from "@app/b/[domain]/store/claim-tickets/[code]/page";
+} from "@app/[lang]/admin/(default)/events/[productId]/draft-orders/page";
+import { CreateDraftOrderValues } from "@app/[lang]/b/[domain]/store/claim-tickets/[code]/page";
 import { GetSingleReviewValues, ReviewValues } from "@components/rating";
 import { CampaignValues } from "@components/campaign-form-fields";
 import { ContentBlockValues } from "@components/content-block-form-fields";
@@ -95,7 +95,7 @@ import { additionalStoreProductsRelations } from "@utils/get-products-helpers";
 import { DiscountEmailActionValues } from "@components/discount-email-action-form-fields";
 import { AccountPrivilegeValues } from "@components/account-privilege-form-fields";
 import { ParticipantContentBlockValues } from "@components/participant-profile";
-import { SwapValues } from "@app/admin/(default)/analytics/orders/[orderId]/swap/page";
+import { SwapValues } from "@app/[lang]/admin/(default)/analytics/orders/[orderId]/swap/page";
 import { SubscriberValues } from "@components/edit-subscriber";
 import { GroupTicketsByOrderValues } from "@components/group-tickets-by-order";
 

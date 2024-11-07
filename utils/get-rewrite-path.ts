@@ -3,7 +3,8 @@ export default function getRewritePath(
   hostname: string,
   mainPath: string,
 ): string {
-  let path = mainPath;
+  let path = mainPath.substring(6);
+  let locale_part = mainPath.substring(0, 6);
   let rewritePath;
   console.log(
     "info ",
@@ -28,6 +29,8 @@ export default function getRewritePath(
       rewritePath = `/domains/${hostname}${path}`;
     } else if (path === "/" || path === "/index") {
       rewritePath = `/b/${root_domain}/b/index`;
+    } else if (path.startsWith("/admin")) {
+      rewritePath = path;
     } else {
       rewritePath = `/b/${root_domain}${path}`;
     }
@@ -49,8 +52,7 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b${is_slash ? "/index" : ""}${path}`;
     }
   }
-  console.log("rewrite path is ", rewritePath);
-  return rewritePath;
+  return `${locale_part}${rewritePath}`;
 }
 
 function skipElements<T>(arr: T[], n: number): T[] {
