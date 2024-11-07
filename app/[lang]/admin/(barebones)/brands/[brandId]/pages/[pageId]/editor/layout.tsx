@@ -1,10 +1,10 @@
-import RootLayout from "../../../../../../../layout";
 import BarebonesLayout from "@components/layout/barebones-layout";
+import RootWrapper from "@components/root-wrapper";
 
-export default function Layout({ children }: any) {
+export default async function Layout({ children }: any) {
   return (
-    <RootLayout>
+    <RootWrapper>
       <BarebonesLayout>{children}</BarebonesLayout>
-    </RootLayout>
+    </RootWrapper>
   );
 }
