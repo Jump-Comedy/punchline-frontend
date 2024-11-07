@@ -1,6 +1,6 @@
 "use client";
 import { Form, Formik } from "formik";
-import { CartCustomerValues } from "@app/[lang]/b/[domain]/store/cart/page";
+import { CartCustomerValues } from "@app/[locale]/b/[domain]/store/cart/page";
 import { usePathname } from "next/navigation";
 import { BeatLoader } from "react-spinners";
 import { Elements } from "@stripe/react-stripe-js";

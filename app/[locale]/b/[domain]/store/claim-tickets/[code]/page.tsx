@@ -13,7 +13,7 @@ import useCustomerInfoValues from "@hooks/customer-info-values";
 import { usePathname } from "next/navigation";
 import { validateCustomerCartFields } from "@utils/cart";
 import { addError, addSuccess, clearMessages } from "@store/messages-slice";
-import { CartCustomerValues } from "@app/[lang]/b/[domain]/store/cart/page";
+import { CartCustomerValues } from "@app/[locale]/b/[domain]/store/cart/page";
 import { scrollToTop } from "@utils/scroll-to-top";
 import { useAppDispatch } from "@store/store";
 import Image from "next/image";
