@@ -31,6 +31,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
 import CancelCart from "@components/cancel-cart";
+import CheckoutFieldsHeader from "@components/cart/checkout-fields-header";
 
 export type CartCustomerValues = {
   firstName: string;
@@ -278,16 +279,7 @@ export default function Page() {
           </div>
           <div>
             <div>
-              <div className={"flex flex-col"}>
-                <h2 className="text-lg font-medium text-gray-900 mt-4 md:mt-0">
-                  Checkout
-                </h2>
-                <div className={"text-xs"}>
-                  Fields marked as{" "}
-                  <sup className={"font-bold text-md text-red-600"}>*</sup> are
-                  required
-                </div>
-              </div>
+              <CheckoutFieldsHeader />
               <CustomerFieldsForCheckout
                 onSuccessCallback={() => onSuccess(structuredClone(cart))}
                 preContinueToPaymentHook={preContinueToPaymentHook}
