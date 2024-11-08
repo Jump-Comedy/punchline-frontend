@@ -25,6 +25,7 @@ import Fallback from "../fallback";
 import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
 import getMenuItemResolvedLabel from "@utils/get-menu-item-resolved-label";
 import ReferrerDetector from "@components/referrer-detector";
+import StoreFooter from "@components/store-layout/store-footer";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -247,47 +248,10 @@ export default function StoreLayout({ children }: any) {
         {children}
       </main>
 
-      <footer aria-labelledby="footer-heading">
-        <h2 id="footer-heading" className="sr-only">
-          Footer
-        </h2>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="border-t border-gray-200">
-            <div className="pt-16 pb-20">
-              <div className="md:flex md:justify-center">
-                <Link href={"/"}>
-                  <Image
-                    priority={true}
-                    width={450}
-                    height={100}
-                    src={brand.thumbnail}
-                    alt=""
-                    className="h-8 w-auto"
-                  />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{ color: menu_link_color }}
-            className={`py-10 md:flex md:items-center md:justify-between`}
-          >
-            <div className="flex gap-4">
-              <p className="text-sm">
-                &copy; {new Date().getFullYear()} All Rights Reserved - A
-                Property of My Comedy Tickets Inc.
-              </p>
-              <a className={"text-sm"} href={"/terms-of-use.html"}>
-                Terms of Use
-              </a>
-              <a className={"text-sm"} href={"/privacy-policy.html"}>
-                Privacy Policy
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <StoreFooter
+        brand_logo={brand.thumbnail}
+        menu_link_color={menu_link_color}
+      />
     </div>
   );
 }
