@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import getRewritePath from "@utils/get-rewrite-path";
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
-
+import { routing } from "./i18n/routing";
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
 
@@ -30,6 +30,7 @@ export function middleware(request: NextRequest) {
     hostname,
     path,
   );
+  console.log("REW ", rewritePath);
   return NextResponse.rewrite(new URL(rewritePath, request.url), {
     request: {
       headers: requestHeaders,
@@ -39,17 +40,22 @@ export function middleware(request: NextRequest) {
 
 function getPathnameWithLocale(request: NextRequest) {
   const cookie_locale = request.cookies.get("locale")?.value;
-  let headers = { "accept-language": "en-US,en;q=0.5" };
+  console.log("cookie is ", cookie_locale);
+  const headers: Record<string, string> = {};
+  request.headers.forEach((value, key) => {
+    headers[key] = value;
+  });
   let languages = new Negotiator({ headers }).languages();
-  let locales = ["en-US", "nl-NL"];
-  let defaultLocale = "en-US";
+  let locales = routing.locales;
+  let defaultLocale = routing.defaultLocale;
   const locale = cookie_locale
     ? cookie_locale
     : match(languages, locales, defaultLocale);
   const url = request.nextUrl;
   let pathname = url.pathname;
   const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
+    (locale: string) =>
+      pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
   if (!pathnameHasLocale) {
     pathname = `/${locale}${pathname}`;

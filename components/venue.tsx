@@ -1,9 +1,8 @@
-import { Venue } from "../models/models";
+import { Venue as VenueModel } from "../models/models";
 import { VenueAddress } from "./venue-address";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaCalendar, FaCalendarAlt } from "react-icons/fa";
 import { useSelector } from "react-redux";
 import {
   BRAND_THEME_SETTING_KEYS,
@@ -11,13 +10,13 @@ import {
 } from "@store/site-slice";
 
 type VenueProps = {
-  venue: Venue;
+  venue: VenueModel;
   show_map?: boolean;
 };
-function getGoogleQuery(venue: Venue) {
+function getGoogleQuery(venue: VenueModel) {
   return `${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`;
 }
-function getGoogleMapsLink(venue: Venue): string {
+function getGoogleMapsLink(venue: VenueModel): string {
   return `https://maps.google.com/?q=${getGoogleQuery(venue)}`;
 }
 

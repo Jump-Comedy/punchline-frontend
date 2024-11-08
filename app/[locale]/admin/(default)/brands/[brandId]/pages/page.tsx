@@ -41,7 +41,7 @@ import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
 import PageSectionHeader from "@components/page-section-header";
 import useUpdateBrandSetting from "@hooks/update-brand-setting";
 
-export default function Page({ params }: any) {
+export default function ThisPage({ params }: any) {
   const { brand, refetch: refreshBrands } = useBrand(params.brandId);
   const [showAddModal, setShowAddModal] = useState(false);
   const [pages, setPages] = useState<Page[]>();

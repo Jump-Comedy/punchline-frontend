@@ -6,13 +6,13 @@ import {
   useDeleteFavoriteMutation,
 } from "@store/apiSlice";
 import { useErrorHandler } from "@hooks/error-handler";
-import { Favorite } from "@models/models";
+import { Favorite as FavoriteModel } from "@models/models";
 
 type FavoriteProps = {
   resourceId: string;
   resourceType: string;
   onSuccess?: () => void;
-  active?: Favorite;
+  active?: FavoriteModel;
 };
 export default function Favorite({
   resourceId,

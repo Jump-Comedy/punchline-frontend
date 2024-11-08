@@ -144,7 +144,10 @@ export default function Page({ params }: any) {
             {seatingBlock && (
               <div className={`bg-gray-200 rounded p-2`}>
                 <Formik
-                  onSubmit={(values: { value: number }) => {
+                  onSubmit={(values: {
+                    value: number;
+                    rowPatternLabelSide: string;
+                  }) => {
                     /// asd
                   }}
                   initialValues={{
