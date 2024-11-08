@@ -9,15 +9,5 @@ export default function RootWrapper({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en">
-      <body>
-        <PHProvider>
-          <Providers>
-            <AppWrapper>{children}</AppWrapper>
-          </Providers>
-        </PHProvider>
-      </body>
-    </html>
-  );
+  return <AppWrapper>{children}</AppWrapper>;
 }

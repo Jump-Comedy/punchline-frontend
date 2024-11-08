@@ -9,6 +9,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { routing } from "i18n/routing";
 import Script from "next/script";
+import { PHProvider } from "@app/providers";
+import { Providers } from "@store/providers";
 
 export default async function RootLayout({
   children,
@@ -46,9 +48,17 @@ export default async function RootLayout({
                   'https://connect.facebook.net/en_US/fbevents.js');   
                 `}
       </Script>
-      <NextIntlClientProvider messages={messages}>
-        <RootWrapper>{children}</RootWrapper>
-      </NextIntlClientProvider>
+      <html lang="en">
+        <body>
+          <NextIntlClientProvider messages={messages}>
+            <PHProvider>
+              <Providers>
+                <RootWrapper>{children}</RootWrapper>
+              </Providers>
+            </PHProvider>
+          </NextIntlClientProvider>
+        </body>
+      </html>
     </>
   );
 }
