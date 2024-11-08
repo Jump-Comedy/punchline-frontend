@@ -40,7 +40,6 @@ export function middleware(request: NextRequest) {
 
 function getPathnameWithLocale(request: NextRequest) {
   const cookie_locale = request.cookies.get("locale")?.value;
-  console.log("cookie is ", cookie_locale);
   const headers: Record<string, string> = {};
   request.headers.forEach((value, key) => {
     headers[key] = value;
@@ -69,9 +68,8 @@ export const config = {
      * Match all paths except for:
      * 1. /api routes
      * 2. /_next (Next.js internals)
-     * 3. /admin
-     * 4. /_static (inside /public)
-     * 5. all root files inside /public (e.g. /favicon.ico)
+     * 3. /_static (inside /public)
+     * 4. all root files inside /public (e.g. /favicon.ico)
      */
     "/((?!api/|_next/|_static/|domains|_vercel|[\\w-]+\\.\\w+).*)",
   ],
