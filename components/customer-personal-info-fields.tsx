@@ -202,7 +202,8 @@ export default function CustomerPersonalInfoFields({
           <ol className={"list-decimal ml-4"}>
             <li className={"py-2"}>
               <strong>Refunds:</strong> Refunds can be requested by logging into
-              your account or by replying to the order email.
+              your account or by replying to the order email. Service fees and
+              any tax charged on service fee is not refundable.
             </li>
             <li className={"py-2"}>
               <strong>Cancellations:</strong> Cancellations are handled by the
