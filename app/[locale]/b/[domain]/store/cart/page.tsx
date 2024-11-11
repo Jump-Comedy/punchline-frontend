@@ -32,6 +32,7 @@ import toast from "react-hot-toast";
 import { useDocumentTitle } from "usehooks-ts";
 import CancelCart from "@components/cancel-cart";
 import CheckoutFieldsHeader from "@components/cart/checkout-fields-header";
+import EmptyCartMessage from "@components/cart/empty-cart-message";
 
 export type CartCustomerValues = {
   firstName: string;
@@ -177,17 +178,8 @@ export default function Page() {
     toast.success("Item removed from cart");
   };
 
-  if (!cart || cart.items?.length === 0) {
-    return (
-      <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-        The cart is empty.{" "}
-        <Link className={"link"} href={"/store/events/list"}>
-          Check out other shows
-        </Link>
-        .
-      </div>
-    );
-  }
+  if (!cart) return <div>Loading...</div>;
+  if (cart.items.length === 0) return <EmptyCartMessage />;
   return (
     <div className="bg-gray-50 text-black">
       <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
