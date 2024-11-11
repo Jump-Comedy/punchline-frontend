@@ -1,4 +1,3 @@
-"use client";
 import { TextInput } from "./forms/text-input";
 import Link from "next/link";
 import { FormikProps } from "formik";
