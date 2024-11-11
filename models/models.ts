@@ -1101,3 +1101,10 @@ export type SummaryType = {
   id: number;
   name: string;
 };
+
+export type ProductAvailableForSaleSubscription = {
+  id: string;
+  product: Product;
+  email: string;
+  created_at: Date;
+};

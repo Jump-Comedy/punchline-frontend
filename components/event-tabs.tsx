@@ -78,6 +78,11 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       href: `/admin/events/${product.id}/scan`,
       name: "Scan Tickets",
     },
+    {
+      id: "pre-sale-signups",
+      href: `/admin/events/${product.id}/pre-sale-signups`,
+      name: "Pre-Sale Signups",
+    },
   ];
   if (product.gigSheetTemplates.length) {
     tabs.splice(4, 0, {

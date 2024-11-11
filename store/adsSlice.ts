@@ -28,6 +28,7 @@ import {
   PassesInfo,
   Prize,
   Product,
+  ProductAvailableForSaleSubscription,
   ProductCategory,
   PurchasedGiftCard,
   ReferenceData,
@@ -1320,11 +1321,24 @@ export const adsSlice = createApi({
         body: { ...payload, mailing_list_id: undefined },
       }),
     }),
+    getProductAvailableForSaleSubscriptions: builder.query<
+      ProductAvailableForSaleSubscription[],
+      string
+    >({
+      query: (product_id) => ({
+        url: `/api/notifications/product-available-for-sale`,
+        params: { product_id },
+      }),
+      transformResponse: (response: {
+        data: ProductAvailableForSaleSubscription[];
+      }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetProductAvailableForSaleSubscriptionsQuery,
   useUpdateMailingListSettingMutation,
   useCreateTicketInviteMutation,
   useDeleteMailingListSummaryMutation,

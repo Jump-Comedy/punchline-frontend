@@ -222,6 +222,11 @@ export default function AdminEventList({
               onConfirm={() => deleteProductHandler(p.id)}
             />
           </li>
+          <li>
+            <TableLink href={`/admin/events/${p.id}/pre-sale-signups`}>
+              Pre-Sale Signups
+            </TableLink>
+          </li>
         </ul>
       </div>
     );
