@@ -29,6 +29,7 @@ import {
   Prize,
   Product,
   ProductAvailableForSaleSubscription,
+  ProductAvailableForSaleSubscriptionSummaryRow,
   ProductCategory,
   PurchasedGiftCard,
   ReferenceData,
@@ -1333,11 +1334,24 @@ export const adsSlice = createApi({
         data: ProductAvailableForSaleSubscription[];
       }) => response.data,
     }),
+    getProductAvailableForSaleSubscriptionsSummary: builder.query<
+      ProductAvailableForSaleSubscriptionSummaryRow[],
+      string
+    >({
+      query: (account_id) => ({
+        url: `/api/notifications/product-available-for-sale/summary`,
+        params: { account_id },
+      }),
+      transformResponse: (response: {
+        data: ProductAvailableForSaleSubscriptionSummaryRow[];
+      }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetProductAvailableForSaleSubscriptionsSummaryQuery,
   useGetProductAvailableForSaleSubscriptionsQuery,
   useUpdateMailingListSettingMutation,
   useCreateTicketInviteMutation,
