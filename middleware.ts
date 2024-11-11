@@ -30,7 +30,6 @@ export function middleware(request: NextRequest) {
     hostname,
     path,
   );
-  console.log("REW ", rewritePath);
   return NextResponse.rewrite(new URL(rewritePath, request.url), {
     request: {
       headers: requestHeaders,
