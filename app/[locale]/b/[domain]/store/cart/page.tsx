@@ -177,16 +177,9 @@ export default function Page() {
     toast.success("Item removed from cart");
   };
 
-  const head = (
-    <Head>
-      <title>Cart - Jump Comedy</title>
-    </Head>
-  );
-
   if (!cart || cart.items?.length === 0) {
     return (
       <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-        {head}
         The cart is empty.{" "}
         <Link className={"link"} href={"/store/events/list"}>
           Check out other shows
@@ -197,7 +190,6 @@ export default function Page() {
   }
   return (
     <div className="bg-gray-50 text-black">
-      {head}
       <div className="max-w-2xl mx-auto pt-16 pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <h2 className="sr-only">Checkout</h2>
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
