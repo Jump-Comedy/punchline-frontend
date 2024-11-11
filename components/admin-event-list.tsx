@@ -216,16 +216,16 @@ export default function AdminEventList({
             </TableLink>
           </li>
           <li>
+            <TableLink href={`/admin/events/${p.id}/pre-sale-signups`}>
+              Pre-Sale Signups
+            </TableLink>
+          </li>
+          <li>
             <ConfirmPromptButton
               classNames={"text-indigo-600 hover:text-indigo-900"}
               buttonLabel={"Delete"}
               onConfirm={() => deleteProductHandler(p.id)}
             />
-          </li>
-          <li>
-            <TableLink href={`/admin/events/${p.id}/pre-sale-signups`}>
-              Pre-Sale Signups
-            </TableLink>
           </li>
         </ul>
       </div>
