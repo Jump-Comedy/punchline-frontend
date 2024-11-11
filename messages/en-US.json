@@ -5,5 +5,8 @@
   "CheckoutFieldsHeader": {
     "title": "Checkout",
     "required_fields_message": "Fields marked with a <required_asterisk>*</required_asterisk> are required"
+  },
+  "CheckoutTermsOfService": {
+    "title": "Easy to Read Terms of Service"
   }
 }

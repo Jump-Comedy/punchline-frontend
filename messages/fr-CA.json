@@ -5,5 +5,8 @@
   "CheckoutFieldsHeader": {
     "title": "Paiement",
     "required_fields_message": "Les champs marqués par <required_asterisk>*</required_asterisk> sont obligatoires"
+  },
+  "CheckoutTermsOfService": {
+    "title": "Conditions d'utilisation faciles à lire"
   }
 }
