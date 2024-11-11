@@ -25,7 +25,7 @@ export default function Page({ params }: any) {
       </BreadcrumbsWrapper>
 
       <PreSaleNotificationTabs
-        active_id={"product"}
+        active_id={"summary"}
         product_id={params.productId}
       />
 

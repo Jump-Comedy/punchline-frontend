@@ -15,7 +15,7 @@ export function PreSaleNotificationTabs({
       name: "For This Event",
     },
     {
-      id: "lists",
+      id: "summary",
       href: `/admin/events/${product_id}/pre-sale-signups-summary`,
       name: "Overall Summary",
     },
