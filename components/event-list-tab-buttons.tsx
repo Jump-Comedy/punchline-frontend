@@ -10,7 +10,7 @@ export default function EventListTabButtons({
   return (
     <div className="tabs tabs-bordered mb-6">
       <a
-        href={basePath}
+        href={`/x${basePath}`}
         className={`tab tab-lg tab-bordered ${isPast ? "" : "tab-active"}`}
       >
         Upcoming
