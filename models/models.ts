@@ -1113,4 +1113,5 @@ export type ProductAvailableForSaleSubscriptionSummaryRow = {
   product_id: string;
   product_title: string;
   subscription_count: number;
+  location: string;
 };

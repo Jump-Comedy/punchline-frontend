@@ -13,6 +13,7 @@ export default function PreSaleNotificationsSummary() {
     <TableWrapper>
       <thead className="bg-gray-50">
         <TableColumn heading={true}>Event</TableColumn>
+        <TableColumn heading={true}>Location</TableColumn>
         <TableColumn heading={true}>Pre-Sale Signup Count</TableColumn>
       </thead>
       <tbody className="divide-y divide-gray-200 bg-white">
@@ -25,6 +26,7 @@ export default function PreSaleNotificationsSummary() {
                 {s.product_title}
               </TableLink>
             </TableColumn>
+            <TableColumn>{s.location}</TableColumn>
             <TableColumn>{s.subscription_count}</TableColumn>
           </tr>
         ))}
