@@ -459,7 +459,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                   <div className="mt-5 flex-1 h-0 overflow-y-auto">
                     <nav className="px-2 space-y-1">
                       {groups.map((g) => (
-                        <div>
+                        <div key={`${g.id}-mobile`}>
                           {g.items?.length > 1 && (
                             <div
                               className={
@@ -523,7 +523,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
               <div className="flex-1 flex flex-col overflow-y-auto">
                 <nav className="flex-1 px-2 py-4 space-y-1">
                   {groups.map((g) => (
-                    <div>
+                    <div key={`${g.id}-desktop`}>
                       {g.items?.length > 1 && (
                         <div
                           className={"text-white font-medium text-sm mt-2 mb-2"}
