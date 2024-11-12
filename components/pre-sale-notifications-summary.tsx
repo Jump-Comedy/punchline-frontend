@@ -25,6 +25,7 @@ export default function PreSaleNotificationsSummary() {
               >
                 {s.product_title}
               </TableLink>
+              <div className={"text-xs- text-gray-500"}>{s.showtimes}</div>
             </TableColumn>
             <TableColumn>{s.location}</TableColumn>
             <TableColumn>{s.subscription_count}</TableColumn>
