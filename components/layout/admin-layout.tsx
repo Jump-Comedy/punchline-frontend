@@ -41,7 +41,14 @@ import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
 import { FaCircleNodes, FaCube, FaHouse } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
+import _ from "lodash";
 
+type NavGroup = {
+  id: string;
+  name: string;
+  items: NavItem[];
+  order: number;
+};
 type NavItem = {
   name: string;
   href: string;
@@ -50,11 +57,40 @@ type NavItem = {
   roles?: string[];
   privileges?: string[];
   classNames?: string;
+  group?: NavGroup;
 };
 
 type AdminLayoutProps = {
   children: any;
   pageName?: string;
+};
+
+const event_group: NavGroup = {
+  id: "event",
+  name: "Events",
+  order: 2,
+  items: [],
+};
+
+const marketing_group: NavGroup = {
+  id: "marketing",
+  name: "Marketing",
+  order: 4,
+  items: [],
+};
+
+const sales_orders_group: NavGroup = {
+  id: "sales-orders",
+  name: "Sales & Orders",
+  order: 3,
+  items: [],
+};
+
+const dashboard_group: NavGroup = {
+  id: "dashboard",
+  name: "Dashboard",
+  order: 1,
+  items: [],
 };
 
 const getNav = (): NavItem[] => [
@@ -65,6 +101,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.SCANNER],
+    group: dashboard_group,
   },
   {
     name: "Manage Events",
@@ -73,6 +110,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.MANAGER],
+    group: event_group,
   },
   {
     name: "Orders",
@@ -81,6 +119,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: sales_orders_group,
   },
   {
     name: "My Profile",
@@ -105,6 +144,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Payments",
@@ -113,6 +153,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: sales_orders_group,
   },
   {
     name: "Refunds",
@@ -121,6 +162,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: sales_orders_group,
   },
   {
     name: "Email Campaigns",
@@ -129,6 +171,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Promo Codes",
@@ -137,6 +180,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Scan Tickets",
@@ -145,6 +189,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.SCANNER, Privileges.MANAGER],
+    group: event_group,
   },
   {
     name: "Categories",
@@ -153,6 +198,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: event_group,
   },
   {
     name: "Brands & Pages (Beta)",
@@ -161,6 +207,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Gift Cards & Passes",
@@ -169,6 +216,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: event_group,
   },
   {
     name: "Checkout Fields",
@@ -177,6 +225,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: sales_orders_group,
   },
   {
     name: "Automations",
@@ -185,6 +234,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Gig Sheets",
@@ -193,6 +243,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: event_group,
   },
   {
     name: "Reviews",
@@ -201,6 +252,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: event_group,
   },
   {
     name: "Referrals",
@@ -209,6 +261,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Contests",
@@ -217,6 +270,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Seating Charts",
@@ -225,6 +279,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: event_group,
   },
   {
     name: "Abandoned Carts",
@@ -233,6 +288,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: sales_orders_group,
   },
   {
     name: "Surveys",
@@ -241,6 +297,7 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
+    group: marketing_group,
   },
   {
     name: "Accounts",
@@ -253,13 +310,6 @@ const getNav = (): NavItem[] => [
     name: "Cities",
     href: "/admin/cities",
     icon: FaUsers,
-    current: false,
-    roles: [ROLE_ADMIN],
-  },
-  {
-    name: "Comics",
-    href: "/admin/participants",
-    icon: FaMicrophone,
     current: false,
     roles: [ROLE_ADMIN],
   },
@@ -278,15 +328,31 @@ const getNav = (): NavItem[] => [
     roles: [ROLE_ADMIN],
   },
 ];
+function createNavGroups(navItems: NavItem[]): NavGroup[] {
+  const grouped = _.groupBy(
+    navItems,
+    (item) => item.group?.id || "miscellaneous",
+  );
 
+  // Map grouped items to NavGroups, including order and sorting by it
+  const navGroups = _.map(grouped, (items, id) => ({
+    id,
+    name: items[0].group?.name || "Miscellaneous",
+    items,
+    order: items[0].group?.order || Infinity, // Default to a high number if no order is set
+  }));
+
+  // Sort groups by the 'order' field in ascending order
+  return _.sortBy(navGroups, "order");
+}
 export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [navigation, setNavigation] = useState<NavItem[]>([]);
   const { loggedIn, hasRole, hasPrivilege, hasFullPrivilege } = useAdminUser();
   const { logout } = useLogoutAdminUser();
   const pathname = usePathname() as string;
   const dispatch = useAppDispatch();
   const account = useSelector(selectAccount);
+  const [groups, setGroups] = useState<NavGroup[]>([]);
   const nav = getNav();
 
   useEffect(() => {
@@ -296,24 +362,22 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
 
   useEffect(() => {
     if (!account) return;
-    setNavigation(() => {
-      const filteredNav = nav.filter(
-        (item) => hasRole(item.roles) || hasPrivilege(item.privileges),
-      );
-      const withActiveSelected = filteredNav.map((fn) => {
-        if (pathname === "/admin/events/create") {
-          return fn;
-        } else {
-          const firstTwoSegments = fn.href.split("/");
-          firstTwoSegments.length = 3;
-          return {
-            ...fn,
-            current: pathname.startsWith(firstTwoSegments.join("/")),
-          };
-        }
-      });
-      return withActiveSelected;
+    const filteredNav = nav.filter(
+      (item) => hasRole(item.roles) || hasPrivilege(item.privileges),
+    );
+    const withActiveSelected = filteredNav.map((fn) => {
+      if (pathname === "/admin/events/create") {
+        return fn;
+      } else {
+        const firstTwoSegments = fn.href.split("/");
+        firstTwoSegments.length = 3;
+        return {
+          ...fn,
+          current: pathname.startsWith(firstTwoSegments.join("/")),
+        };
+      }
     });
+    setGroups(createNavGroups(withActiveSelected));
   }, [account]);
 
   return (
@@ -394,31 +458,43 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                   </div>
                   <div className="mt-5 flex-1 h-0 overflow-y-auto">
                     <nav className="px-2 space-y-1">
-                      {account &&
-                        navigation.map((item) => (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={() => setSidebarOpen(false)}
-                            className={classNames(
-                              item.current
-                                ? "bg-gray-900 text-white"
-                                : "text-gray-300 hover:bg-gray-700 hover:text-white",
-                              `group flex items-center px-2 py-2 text-base font-medium rounded-md ${item.classNames ? item.classNames : ""}`,
-                            )}
-                          >
-                            <item.icon
+                      {groups.map((g) => (
+                        <div>
+                          {g.items?.length > 1 && (
+                            <div
+                              className={
+                                "text-white font-medium text-sm mt-2 mb-1"
+                              }
+                            >
+                              {g.name}
+                            </div>
+                          )}
+                          {g.items?.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setSidebarOpen(false)}
                               className={classNames(
                                 item.current
-                                  ? "text-gray-300"
-                                  : "text-gray-400 group-hover:text-gray-300",
-                                "mr-4 flex-shrink-0 h-6 w-6",
+                                  ? "bg-gray-900 text-white"
+                                  : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                                `group flex items-center px-2 py-1 text-base rounded-md ${item.classNames ? item.classNames : ""}`,
                               )}
-                              aria-hidden="true"
-                            />
-                            {item.name}
-                          </Link>
-                        ))}
+                            >
+                              <item.icon
+                                className={classNames(
+                                  item.current
+                                    ? "text-gray-300"
+                                    : "text-gray-400 group-hover:text-gray-300",
+                                  "mr-4 flex-shrink-0 h-6 w-6",
+                                )}
+                                aria-hidden="true"
+                              />
+                              {item.name}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
                     </nav>
                   </div>
                 </div>
@@ -446,30 +522,40 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
               </div>
               <div className="flex-1 flex flex-col overflow-y-auto">
                 <nav className="flex-1 px-2 py-4 space-y-1">
-                  {account &&
-                    navigation.map((item) => (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        className={classNames(
-                          item.current
-                            ? "bg-gray-900 text-white"
-                            : "text-gray-300 hover:bg-gray-700 hover:text-white",
-                          `group flex items-center px-2 py-2 text-sm font-medium rounded-md  ${item.classNames ? item.classNames : ""}`,
-                        )}
-                      >
-                        <item.icon
+                  {groups.map((g) => (
+                    <div>
+                      {g.items?.length > 1 && (
+                        <div
+                          className={"text-white font-medium text-sm mt-2 mb-2"}
+                        >
+                          {g.name}
+                        </div>
+                      )}
+                      {g.items?.map((item) => (
+                        <a
+                          key={item.name}
+                          href={item.href}
                           className={classNames(
                             item.current
-                              ? "text-gray-300"
-                              : "text-gray-400 group-hover:text-gray-300",
-                            "mr-3 flex-shrink-0 h-6 w-6",
+                              ? "bg-gray-900 text-white"
+                              : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                            `group flex items-center px-2 py-1 text-xs rounded-md  ${item.classNames ? item.classNames : ""}`,
                           )}
-                          aria-hidden="true"
-                        />
-                        {item.name}
-                      </a>
-                    ))}
+                        >
+                          <item.icon
+                            className={classNames(
+                              item.current
+                                ? "text-gray-300"
+                                : "text-gray-400 group-hover:text-gray-300",
+                              "mr-3 flex-shrink-0 h-3 w-3",
+                            )}
+                            aria-hidden="true"
+                          />
+                          {item.name}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
                 </nav>
               </div>
             </div>
