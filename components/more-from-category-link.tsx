@@ -9,10 +9,12 @@ function getPageInfo(
   const label = product.brand?.more_from_creator_label
     ? product.brand.more_from_creator_label
     : "See more from this creator";
-  return {
-    label,
-    path: isRootDomain() ? `/b/${product.brand?.slug}` : "/index",
-  };
+  return product.brand?.is_show_more_from_creator_enabled
+    ? {
+        label,
+        path: isRootDomain() ? `/b/${product.brand?.slug}` : "/index",
+      }
+    : undefined;
 }
 
 export default function MoreFromCategoryLink({
@@ -21,12 +23,13 @@ export default function MoreFromCategoryLink({
   product: Product;
 }) {
   const page_info = getPageInfo(product);
-  if (!page_info) return <div></div>;
   return (
     <div className={"my-4 text-center text-sm"}>
-      <Link className={"link"} href={page_info.path}>
-        {page_info.label}
-      </Link>
+      {page_info && (
+        <Link className={"link"} href={page_info.path}>
+          {page_info.label}
+        </Link>
+      )}
     </div>
   );
 }

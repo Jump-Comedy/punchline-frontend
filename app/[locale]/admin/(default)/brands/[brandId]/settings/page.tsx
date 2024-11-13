@@ -181,6 +181,26 @@ export default function Page({ params }: any) {
       </GridItem>
       <GridHeader title={"Web Settings"} />
       <GridItem
+        label={"Enable Show More from Creator"}
+        tooltip={
+          "Shows a configurable text which links to your brand's main page"
+        }
+      >
+        <EditableToggleField
+          defaultChecked={brand.is_show_more_from_creator_enabled}
+          offValue={false}
+          onValue={true}
+          onText={"Show more link is shown on the event page"}
+          offText={"Show more link is not shown on the event page"}
+          onSave={async (value: string) => {
+            await handleUpdateBrandSetting({
+              name: "is_show_more_from_creator_enabled",
+              value,
+            });
+          }}
+        />
+      </GridItem>
+      <GridItem
         bottom_border={false}
         label={"More From"}
         tooltip={
