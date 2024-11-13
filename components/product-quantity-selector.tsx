@@ -1,14 +1,21 @@
+import _ from "lodash";
 import React, { useEffect, useRef, useState } from "react";
 
 type ProductQuantitySelectorProps = {
   setSelectedQuantity: (quantity: number) => void;
+  max_add_to_cart_quantity?: number;
+  default_add_to_cart_quantity?: number;
 };
 export default function ProductQuantitySelector({
   setSelectedQuantity,
+  max_add_to_cart_quantity,
+  default_add_to_cart_quantity,
 }: ProductQuantitySelectorProps) {
   const [showManualQuantity, setShowManualQuantity] = useState(false);
   const quantityRef = useRef<HTMLInputElement>(null);
-  const [quantity, setQuantity] = useState(2);
+  const [quantity, setQuantity] = useState(
+    default_add_to_cart_quantity ? default_add_to_cart_quantity : 2,
+  );
 
   useEffect(() => {
     if (quantityRef.current) quantityRef.current.focus();
@@ -43,17 +50,27 @@ export default function ProductQuantitySelector({
               className="select select-bordered w-64 max-w-xs"
               defaultValue={quantity}
             >
-              <option>1</option>
-              <option>2</option>
-              <option>3</option>
-              <option>4</option>
-              <option>5</option>
-              <option>6</option>
-              <option>7</option>
-              <option>8</option>
-              <option>9</option>
-              <option>10</option>
-              <option>10+</option>
+              {max_add_to_cart_quantity ? (
+                <>
+                  {_.range(1, max_add_to_cart_quantity + 1).map((quantity) => (
+                    <option>{quantity}</option>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option>9</option>
+                  <option>10</option>
+                  <option>10+</option>
+                </>
+              )}
             </select>
           ) : (
             <input

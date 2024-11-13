@@ -992,6 +992,8 @@ export type Brand = {
   is_map_shown_on_event_page: boolean;
   is_show_more_from_creator_enabled: boolean;
   in_stock_label: string;
+  default_add_to_cart_quantity: number;
+  max_add_to_cart_quantity: number;
 };
 
 export type Menu = {

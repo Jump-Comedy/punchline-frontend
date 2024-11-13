@@ -265,6 +265,44 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
+      <GridItem
+        label={"Default Add to Cart Quantity"}
+        tooltip={"Default add to cart quantity shown in dropdown"}
+      >
+        <EditableField
+          valueType={"integer"}
+          initialValues={{
+            value: brand.default_add_to_cart_quantity,
+            name: "default_add_to_cart_quantity",
+          }}
+          display={brand.default_add_to_cart_quantity}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"2"}
+        >
+          {(props: any) => (
+            <TextInput label={"Default Add to Cart Quantity"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Max Add to Cart Quantity"}
+        tooltip={"The maximum number of items that can be added to cart"}
+      >
+        <EditableField
+          valueType={"integer"}
+          initialValues={{
+            value: brand.max_add_to_cart_quantity,
+            name: "max_add_to_cart_quantity",
+          }}
+          display={brand.max_add_to_cart_quantity}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"No limit"}
+        >
+          {(props: any) => (
+            <TextInput label={"Max Add to Cart Quantity"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
       <GridHeader
         title={"Website Color Settings (Applied to Custom Domains)"}
       />
