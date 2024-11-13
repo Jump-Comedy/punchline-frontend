@@ -45,6 +45,7 @@ export interface Venue {
   eventDisplayMode: EventDisplayMode;
   providerPlaceId?: string;
   is_virtual: boolean;
+  is_show_follow_option_enabled: boolean;
 }
 
 export type OrderNote = {

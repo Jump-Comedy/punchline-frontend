@@ -39,7 +39,9 @@ export default function VenueSlugEntity({
           </div>
         </div>
         <div className={"flex"}>
-          <FollowVenueButton venueId={venue.id} />
+          {venue.is_show_follow_option_enabled && (
+            <FollowVenueButton venueId={venue.id} />
+          )}
         </div>
       </div>
       <div className={"mt-8"}>
