@@ -53,7 +53,7 @@ export default function ProductQuantitySelector({
               {max_add_to_cart_quantity ? (
                 <>
                   {_.range(1, max_add_to_cart_quantity + 1).map((quantity) => (
-                    <option>{quantity}</option>
+                    <option key={quantity}>{quantity}</option>
                   ))}
                 </>
               ) : (
