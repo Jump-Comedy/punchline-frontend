@@ -303,6 +303,24 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
+      <GridItem
+        label={"Terms of Service"}
+        tooltip={"Show a terms of service checkbox on checkout"}
+      >
+        <EditableToggleField
+          defaultChecked={brand.is_terms_of_service_enabled}
+          offValue={false}
+          onValue={true}
+          onText={"Terms of Service must be agreed to on checkout"}
+          offText={"Terms of service are NOT shown on checkout"}
+          onSave={async (value: string) => {
+            await handleUpdateBrandSetting({
+              name: "is_terms_of_service_enabled",
+              value,
+            });
+          }}
+        />
+      </GridItem>
       <GridHeader
         title={"Website Color Settings (Applied to Custom Domains)"}
       />

@@ -2,11 +2,12 @@ import { TextInput } from "./forms/text-input";
 import Link from "next/link";
 import { FormikProps } from "formik";
 import { CheckboxInput } from "./forms/checkbox-input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AdditionalCheckoutField } from "@models/models";
 import _ from "lodash";
 import { SelectInput } from "@components/forms/select-input";
 import CheckoutTermsOfService from "@components/cart/checkout-terms-of-service";
+import { useCart } from "@hooks/cart";
 
 type CustomerPersonalInfoFieldsProps = {
   loggedIn: boolean;
@@ -27,7 +28,23 @@ export default function CustomerPersonalInfoFields({
   additionalCheckoutFields,
 }: CustomerPersonalInfoFieldsProps) {
   const [showTos, setShowTos] = useState(false);
+  const [is_tos_checkbox_shown, setIsTosCheckboxShown] = useState(true);
+  const cart = useCart();
 
+  useEffect(() => {
+    if (!cart || !cart.items) return;
+    const show_checkbox = cart.items.some(
+      (i) => i.variant.product.brand.is_terms_of_service_enabled,
+    );
+
+    // check the box off for the user if nothing is required of them
+    if (!show_checkbox) {
+      props.setFieldValue("termsOfService", true);
+    }
+    setIsTosCheckboxShown(show_checkbox);
+  }, [cart]);
+
+  if (!cart) return <div>Loading...</div>;
   return (
     <div className="mt-4">
       <div className="mt-1 flex flex-wrap gap-2 md:gap-2">
@@ -123,29 +140,31 @@ export default function CustomerPersonalInfoFields({
             </Link>
           </div>
         )}
-        <div>
-          <CheckboxInput
-            name={"termsOfService"}
-            label={
-              <span>
-                I agree to the{" "}
-                <Link
-                  className={"underline"}
-                  href={"#"}
-                  onClick={(e: any) => {
-                    e.preventDefault();
-                    setShowTos(true);
-                  }}
-                >
-                  terms of service
-                </Link>{" "}
-                <span className={"text-gray-500 text-xs"}>
-                  (very brief, read without leaving page)
+        {is_tos_checkbox_shown && (
+          <div>
+            <CheckboxInput
+              name={"termsOfService"}
+              label={
+                <span>
+                  I agree to the{" "}
+                  <Link
+                    className={"underline"}
+                    href={"#"}
+                    onClick={(e: any) => {
+                      e.preventDefault();
+                      setShowTos(true);
+                    }}
+                  >
+                    terms of service
+                  </Link>{" "}
+                  <span className={"text-gray-500 text-xs"}>
+                    (very brief, read without leaving page)
+                  </span>
                 </span>
-              </span>
-            }
-          />
-        </div>
+              }
+            />
+          </div>
+        )}
         {marketingOptIn && (
           <div>
             <CheckboxInput
