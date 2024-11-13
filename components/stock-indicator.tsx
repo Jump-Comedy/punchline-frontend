@@ -34,7 +34,9 @@ export default function StockIndicator(props: StockIndicatorProps) {
             className="flex-shrink-0 w-5 h-5 text-green-500"
             aria-hidden="true"
           />
-          <p className="ml-2 text-sm text-gray-500">In stock</p>
+          <p className="ml-2 text-sm text-gray-500">
+            {props.in_stock_label ? props.in_stock_label : "In stock"}
+          </p>
         </div>
       )}
       {isLowInStock(props) && (

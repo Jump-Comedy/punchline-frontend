@@ -245,6 +245,26 @@ export default function Page({ params }: any) {
           }}
         />
       </GridItem>
+      <GridItem
+        label={"In Stock Label"}
+        tooltip={
+          "Label shown next to an item when stock is available and not below any low stock indicator"
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.in_stock_label,
+            name: "in_stock_label",
+          }}
+          display={brand.in_stock_label}
+          onSave={handleUpdateBrandSetting}
+          emptyDisplay={"In stock"}
+        >
+          {(props: any) => (
+            <TextInput label={"In Stock Message"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
       <GridHeader
         title={"Website Color Settings (Applied to Custom Domains)"}
       />

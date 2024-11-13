@@ -66,6 +66,7 @@ export default function ProductVariantOptions({
                         className="text-sm text-gray-500"
                       >
                         <StockIndicator
+                          in_stock_label={product.brand.in_stock_label}
                           low_inventory_message={v.low_inventory_message}
                           inventory_quantity={v.inventory_quantity}
                           original_inventory_quantity={

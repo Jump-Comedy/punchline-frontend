@@ -4,6 +4,7 @@ export type StockIndicatorProps = {
   lowInventoryWarningThreshold?: number;
   low_inventory_message?: string;
   inStock?: boolean;
+  in_stock_label?: string;
 };
 
 const DEFAULT_LOW_INVENTORY_WARNING_THRESHOLD = 10;
