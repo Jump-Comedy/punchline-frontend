@@ -78,7 +78,7 @@ export default function VariantLowStockMessage({
               />
               <Variable
                 name={"remaining_percentage"}
-                description={"Prints the remaining quantity, e.g., 29%"}
+                description={"Prints the remaining percentage, e.g., 29%"}
               />
               <Variable
                 name={"remaining_percentage_rounded_to_5"}
