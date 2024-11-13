@@ -33,7 +33,7 @@ export function Venue({ venue, show_map = false }: VenueProps) {
       className={`grid-cols-1 p-4`}
       style={{ backgroundColor: card_background_color }}
     >
-      <div className="grid grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className={"flex flex-col p-2 gap-y-2"}>
           <h2 className="card-title">{venue.name}</h2>
           {venue.is_virtual ? (
