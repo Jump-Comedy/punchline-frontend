@@ -132,6 +132,42 @@ export default function VariantForm({
             {showMore && (
               <div>
                 <GridItem
+                  label={"Start Selling At"}
+                  tooltip={
+                    "Leave blank if you want to start selling right away. If you want to delay selling, specify a date."
+                  }
+                >
+                  <EditableField
+                    initialValues={{
+                      name: "start_selling_at",
+                      value: variant.start_selling_at,
+                      variant_id: variant.id,
+                    }}
+                    display={
+                      variant.start_selling_at
+                        ? `Tickets go on sale at ${formatDate(variant.start_selling_at)}`
+                        : ""
+                    }
+                    onSave={handleVariantAttributeSave}
+                    emptyDisplay={
+                      "Sale starts as soon as you publish. Only specify a date here if you want to start selling at a later time."
+                    }
+                  >
+                    {(props: any) => (
+                      <ShowtimeSelector
+                        onChange={(date: Date) => {
+                          props.setFieldValue("value", date);
+                        }}
+                        selected={
+                          variant.start_selling_at
+                            ? new Date(variant.start_selling_at)
+                            : null
+                        }
+                      />
+                    )}
+                  </EditableField>
+                </GridItem>
+                <GridItem
                   label={"Stop Selling At"}
                   tooltip={
                     "Leave blank if you want to stop sales right before showtime. If you want to stop selling before the event date, specify a date."

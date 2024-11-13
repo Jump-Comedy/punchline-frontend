@@ -21,6 +21,14 @@ export function productTransformer(product: Product): Product {
           return false;
         }
       }
+      if (v.start_selling_at) {
+        if (
+          // @ts-ignore
+          dayjs.utc(new Date(v.start_selling_at)).isSameOrAfter(dayjs.utc())
+        ) {
+          return false;
+        }
+      }
       const showtime = v.startsAt;
       // @ts-ignore
       const eventDate = dayjs.tz(

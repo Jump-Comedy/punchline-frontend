@@ -36,6 +36,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     seatingChart: SeatingChart;
     seatAllocations: SeatAllocation[];
     seatPrices: SeatPrice[];
+    start_selling_at: Date;
     stopSellingAt: Date;
     startsAt: string;
     lowInventoryWarningThreshold: number;
