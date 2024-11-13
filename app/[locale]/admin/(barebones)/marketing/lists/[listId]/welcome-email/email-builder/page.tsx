@@ -17,9 +17,7 @@ export default function Page() {
         <HtmlBuilder2
           back_label={"Back to Email Settings"}
           onBack={() =>
-            router.push(
-              `/admin/marketing/lists/${mailing_list.id}/welcome-email`,
-            )
+            router.push(`/admin/marketing/lists/${mailing_list.id}/settings`)
           }
           title={"Welcome Email"}
           initial_data={
