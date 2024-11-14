@@ -23,6 +23,7 @@ import VariantSelector, {
   SelectedVariantInfo,
 } from "@components/variant-selector";
 import { useCopyToClipboard } from "usehooks-ts";
+import { getVariantDisplayTitle } from "./variant-info";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets

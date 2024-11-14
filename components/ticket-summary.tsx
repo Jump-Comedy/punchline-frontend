@@ -39,7 +39,7 @@ export default function TicketSummary({
             </thead>
             <tbody>
               {summary.map((item) => (
-                <tr>
+                <tr key={item.variant_id}>
                   <td>
                     <TableLink
                       href={`/admin/events/${product_id}/tickets?variant_id=${item.variant_id}`}
