@@ -98,26 +98,24 @@ export default function MiniAdminProductView({
                     Orders
                   </Link>
                 </div>
-                <div className={"flex gap-x-2"}>
-                  <Link
-                    className={"btn btn-xs"}
-                    href={`/admin/events/${product.id}/tickets`}
-                  >
-                    {showCounts ? (
-                      <>
-                        {productStats && <>{productStats.tickets_sold_count}</>}
-                      </>
-                    ) : (
-                      ""
-                    )}{" "}
-                    Tickets
-                  </Link>
-                  {onTicketSummaryClick && (
-                    <button onClick={() => onTicketSummaryClick(product)}>
-                      <FaTicket className={"text-sm text-gray-500"} />
-                    </button>
-                  )}
-                </div>
+                <Link
+                  className={"btn btn-xs"}
+                  href={`/admin/events/${product.id}/tickets`}
+                >
+                  {showCounts ? (
+                    <>
+                      {productStats && <>{productStats.tickets_sold_count}</>}
+                    </>
+                  ) : (
+                    ""
+                  )}{" "}
+                  Tix
+                </Link>
+                {onTicketSummaryClick && (
+                  <button onClick={() => onTicketSummaryClick(product)}>
+                    <FaTicket className={"text-sm text-gray-500"} />
+                  </button>
+                )}
                 <Link
                   className={"btn btn-xs"}
                   href={`/admin/events/${product.id}/sales-summary`}
