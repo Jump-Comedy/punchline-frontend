@@ -39,7 +39,7 @@ export function middleware(request: NextRequest) {
 }
 
 function getPathnameWithLocale(request: NextRequest) {
-  const cookie_locale = request.cookies.get("locale")?.value;
+  const cookie_locale = request.cookies.get("locale")?.value as any;
   const headers: Record<string, string> = {};
   request.headers.forEach((value, key) => {
     headers[key] = value;
