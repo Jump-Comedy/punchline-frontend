@@ -1781,7 +1781,7 @@ export const {
   useUpdateDraftOrderInviteMutation,
   useAddProductCategoryToAccountMutation,
   useLazyFindOrdersQuery,
-  useLazyEncryptStringQuery,
+  useEncryptStringQuery,
   useGetPublicProductSalesSummaryQuery,
   useSendAbandonedCartEmailMutation,
   useLazyGetAbandonedCartEmailQuery,

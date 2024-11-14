@@ -1,28 +1,19 @@
 import CopyUrl from "@components/copy-url";
 import * as React from "react";
-import { useLazyEncryptStringQuery } from "@store/apiSlice";
-import { useEffect, useState } from "react";
+import { useEncryptStringQuery } from "@store/apiSlice";
 
 export default function CopyPublicSalesSummary({
   productId,
 }: {
   productId: string;
 }) {
-  const [encryptString] = useLazyEncryptStringQuery();
-  const [encryptedProductId, setEncryptedProductId] = useState("");
+  const { data: freshly_encrypted_product_id } =
+    useEncryptStringQuery(productId);
 
-  useEffect(() => {
-    const load = async () => {
-      const result = (await encryptString(productId)).data?.value;
-      setEncryptedProductId(result as string);
-    };
-    load();
-  }, [productId, encryptString]);
-
-  if (!encryptedProductId) return <div>Loading...</div>;
+  if (!freshly_encrypted_product_id) return <div>Loading...</div>;
   return (
     <CopyUrl
-      path={`/store/product/${encodeURIComponent(encryptedProductId)}/sales-summary`}
+      path={`/store/product/${encodeURIComponent(freshly_encrypted_product_id.value)}/sales-summary`}
     >
       <div className={"btn btn-primary btn-sm"}>
         Copy Public Sales Summary Link

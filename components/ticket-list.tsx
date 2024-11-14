@@ -1,5 +1,5 @@
 import {
-  useLazyEncryptStringQuery,
+  useEncryptStringQuery,
   useLazyGetProductVariantQuery,
 } from "@store/apiSlice";
 import * as React from "react";
@@ -66,7 +66,9 @@ export default function TicketList({
   const [variant, setVariant] = useState<ProductVariant>();
   const [getTicketsForVariant] = useLazyGetTicketsForVariantQuery();
   const [getPublicTicketsForVariant] = useLazyGetPublicTicketsForVariantQuery();
-  const [encrypt] = useLazyEncryptStringQuery();
+  const { data: freshly_encrypted_product_id } = useEncryptStringQuery(
+    product.id,
+  );
   const [tickets, setTickets] = useState<[string, Ticket[]][]>();
   const [showUngrouped, setShowUngrouped] = useState(false);
   const [sortByName, setSortByName] = useState(false);
@@ -174,18 +176,15 @@ export default function TicketList({
                 }}
               />
             )}
-            {!encryptedProductId && variant && (
+            {!encryptedProductId && freshly_encrypted_product_id && variant && (
               <div>
                 <button
                   type={"button"}
                   className="btn btn-sm btn-primary"
                   onClick={async () => {
-                    const encryptedProductId = (
-                      await encrypt(product.id).unwrap()
-                    ).value;
                     copy(
                       makeSlugUrl(
-                        `store/product/${encodeURIComponent(encryptedProductId)}/tickets`,
+                        `store/product/${encodeURIComponent(freshly_encrypted_product_id.value)}/tickets`,
                       ),
                     );
                     toast.success("Copied URL!");
