@@ -1122,3 +1122,13 @@ export type ProductAvailableForSaleSubscriptionSummaryRow = {
   location: string;
   showtimes: string;
 };
+
+export type TicketSummary = {
+  starts_at: string;
+  title: string;
+  total_tickets_sold: number;
+  total_tickets_refunded: number;
+  net_tickets_sold: number;
+  tickets_checked_in: number;
+  comped_tickets: number;
+};

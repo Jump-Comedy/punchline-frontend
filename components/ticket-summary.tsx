@@ -1,0 +1,64 @@
+import { useGetTicketSummaryQuery } from "@store/adsSlice";
+import { formatDate } from "@jumpcomedy/utils";
+
+export default function TicketSummary({
+  product_id,
+  onClose,
+}: {
+  product_id: string;
+  onClose: () => void;
+}) {
+  const { data: summary } = useGetTicketSummaryQuery({ product_id });
+
+  if (!summary) return <div>Loading...</div>;
+  return (
+    <div>
+      <dialog className="modal modal-open">
+        <div className="modal-box">
+          <div className={"flex justify-between items-center mb-4 "}>
+            <h3>Ticket Summary</h3>
+            <button
+              type={"button"}
+              className={"btn btn-sm"}
+              onClick={() => onClose()}
+            >
+              Close
+            </button>
+          </div>
+
+          <table className={"table table-xs"}>
+            <thead>
+              <tr>
+                <th>Show</th>
+                <th>Sold</th>
+                <th>Refunded</th>
+                <th>Net Sold</th>
+                <th>Checked-In</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summary.map((item) => (
+                <tr>
+                  <td>
+                    {formatDate(item.starts_at)}
+                    {item.title && (
+                      <div className={"text-xs text-gray-500"}>
+                        {item.title}
+                      </div>
+                    )}
+                  </td>
+                  <td>{item.total_tickets_sold}</td>
+                  <td>{item.total_tickets_refunded}</td>
+                  <td>
+                    {item.net_tickets_sold} ({item.comped_tickets} comps)
+                  </td>
+                  <td>{item.tickets_checked_in}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </dialog>
+    </div>
+  );
+}

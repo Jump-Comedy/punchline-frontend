@@ -24,7 +24,7 @@ import { EventFilterTabs } from "./events-filter-tab";
 import { PageNameNew } from "./page-name-new";
 import { FaSearch } from "react-icons/fa";
 import SearchBox from "./search-box";
-import { FaX } from "react-icons/fa6";
+import { FaTicket, FaX } from "react-icons/fa6";
 import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
 import ConfirmPromptButton from "./confirm-prompt-button";
@@ -36,6 +36,7 @@ import toast from "react-hot-toast";
 import usePaginationContext from "@hooks/pagination-params";
 import useAdminEvents from "@hooks/admin-events";
 import PaginationControls from "@components/pagination-controls";
+import TicketSummary from "@components/ticket-summary";
 
 const md5 = require("md5");
 
@@ -66,6 +67,7 @@ export default function AdminEventList({
   const [showCampaignsModal, setShowCampaignsModal] = useState(false);
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
+  const [ticket_summary_product, setTicketSummaryProduct] = useState<Product>();
 
   const pagination = usePaginationContext();
   const {
@@ -344,15 +346,28 @@ export default function AdminEventList({
                       hideOnMobile={true}
                       classnames={"whitespace-nowrap"}
                     >
-                      <TableLink href={`/admin/events/${p.id}/tickets`}>
-                        {event_stats &&
-                          event_stats.length === products.length && (
-                            <span>
-                              {event_stats[product_index].tickets_sold_count}{" "}
-                              Tickets
-                            </span>
-                          )}
-                      </TableLink>
+                      <div className={"flex gap-x-2"}>
+                        <div>
+                          <TableLink href={`/admin/events/${p.id}/tickets`}>
+                            {event_stats &&
+                              event_stats.length === products.length && (
+                                <span>
+                                  {
+                                    event_stats[product_index]
+                                      .tickets_sold_count
+                                  }{" "}
+                                  Tickets
+                                </span>
+                              )}
+                          </TableLink>
+                        </div>
+
+                        {p.variants.length > 1 && (
+                          <button onClick={() => setTicketSummaryProduct(p)}>
+                            <FaTicket className={"text-sm text-gray-500"} />
+                          </button>
+                        )}
+                      </div>
                     </TableColumn>
                     <TableColumn>
                       {getMoreDropDown(p, { skipStyling: false })}
@@ -387,6 +402,7 @@ export default function AdminEventList({
           <div className={"md:hidden flex flex-col"}>
             {products.map((p, product_index) => (
               <MiniAdminProductView
+                onTicketSummaryClick={() => setTicketSummaryProduct(p)}
                 productStats={
                   event_stats && event_stats.length === products.length
                     ? event_stats[product_index]
@@ -457,6 +473,12 @@ export default function AdminEventList({
           </TableWrapper>
         </div>
       </dialog>
+      {ticket_summary_product && (
+        <TicketSummary
+          product_id={ticket_summary_product.id}
+          onClose={() => setTicketSummaryProduct(undefined)}
+        />
+      )}
     </>
   );
 }

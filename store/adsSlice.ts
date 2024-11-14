@@ -42,6 +42,7 @@ import {
   Subscription,
   SummaryType,
   Ticket,
+  TicketSummary,
   Venue,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
@@ -1346,11 +1347,19 @@ export const adsSlice = createApi({
         data: ProductAvailableForSaleSubscriptionSummaryRow[];
       }) => response.data,
     }),
+    getTicketSummary: builder.query<TicketSummary[], { product_id: string }>({
+      query: (params) => ({
+        url: `/api/tickets/summary`,
+        params,
+      }),
+      transformResponse: (response: { data: TicketSummary[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetTicketSummaryQuery,
   useLazyGetProductAvailableForSaleSubscriptionsSummaryQuery,
   useGetProductAvailableForSaleSubscriptionsQuery,
   useUpdateMailingListSettingMutation,

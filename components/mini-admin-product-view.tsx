@@ -5,6 +5,7 @@ import * as React from "react";
 import { conslidatedShowtimesDisplay } from "./variant-info";
 import Favorite from "./favorite";
 import DraftStatus from "./draft-status";
+import { FaTicket } from "react-icons/fa6";
 
 type MiniAdminProductViewProps = {
   product: Product;
@@ -14,6 +15,7 @@ type MiniAdminProductViewProps = {
   showScanOptionOnly?: boolean;
   productStats?: { order_count: number; tickets_sold_count: number };
   hidePastShowtimes: boolean;
+  onTicketSummaryClick?: (product: Product | undefined) => void;
 };
 export default function MiniAdminProductView({
   hidePastShowtimes,
@@ -23,6 +25,7 @@ export default function MiniAdminProductView({
   showCounts,
   onFavoriteChange,
   productStats,
+  onTicketSummaryClick,
 }: MiniAdminProductViewProps) {
   return (
     <>
@@ -95,8 +98,11 @@ export default function MiniAdminProductView({
                     Orders
                   </Link>
                 </div>
-                <div className={"btn btn-xs"}>
-                  <Link href={`/admin/events/${product.id}/tickets`}>
+                <div className={"flex gap-x-2"}>
+                  <Link
+                    className={"btn btn-xs"}
+                    href={`/admin/events/${product.id}/tickets`}
+                  >
                     {showCounts ? (
                       <>
                         {productStats && <>{productStats.tickets_sold_count}</>}
@@ -106,12 +112,18 @@ export default function MiniAdminProductView({
                     )}{" "}
                     Tickets
                   </Link>
+                  {onTicketSummaryClick && product.variants.length > 1 && (
+                    <button onClick={() => onTicketSummaryClick(product)}>
+                      <FaTicket className={"text-sm text-gray-500"} />
+                    </button>
+                  )}
                 </div>
-                <div className={"btn btn-xs"}>
-                  <Link href={`/admin/events/${product.id}/sales-summary`}>
-                    Sales
-                  </Link>
-                </div>
+                <Link
+                  className={"btn btn-xs"}
+                  href={`/admin/events/${product.id}/sales-summary`}
+                >
+                  Sales
+                </Link>
                 {children}
               </div>
             </div>
