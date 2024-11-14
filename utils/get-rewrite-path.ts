@@ -6,15 +6,6 @@ export default function getRewritePath(
   let path = mainPath.substring(6);
   let locale_part = mainPath.substring(0, 6);
   let rewritePath;
-  console.log(
-    "info ",
-    "root_domain ",
-    root_domain,
-    "hostname",
-    hostname,
-    "path",
-    path,
-  );
   if (hostname === root_domain) {
     if (path.startsWith("/b")) {
       let parts = path.split("/");
@@ -52,7 +43,11 @@ export default function getRewritePath(
       rewritePath = `/b/${hostname}/b${is_slash ? "/index" : ""}${path}`;
     }
   }
-  return `${locale_part}${rewritePath}`;
+  if (path.startsWith("/.well-known")) {
+    return rewritePath;
+  } else {
+    return `${locale_part}${rewritePath}`;
+  }
 }
 
 function skipElements<T>(arr: T[], n: number): T[] {

@@ -51,7 +51,7 @@ describe("get rewrite path", () => {
           "/en-EN/.well-known/apple-developer-merchantid-domain-association",
         ),
       ).to.be.equals(
-        `/en-EN/domains/${root_domain}/.well-known/apple-developer-merchantid-domain-association`,
+        `/domains/${root_domain}/.well-known/apple-developer-merchantid-domain-association`,
       );
     });
   });
@@ -88,7 +88,7 @@ describe("get rewrite path", () => {
           "/en-EN/.well-known/apple-developer-merchantid-domain-association",
         ),
       ).to.be.equals(
-        `/en-EN/domains/${non_root_domain}/.well-known/apple-developer-merchantid-domain-association`,
+        `/domains/${non_root_domain}/.well-known/apple-developer-merchantid-domain-association`,
       );
     });
   });
