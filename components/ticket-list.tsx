@@ -58,7 +58,9 @@ function sortByTicketCustomer(a: Ticket, b: Ticket) {
 export default function TicketList({
   product,
   encryptedProductId,
+  variant_id,
 }: {
+  variant_id?: string;
   product: Product;
   encryptedProductId?: string;
 }) {
@@ -77,6 +79,8 @@ export default function TicketList({
   useEffect(() => {
     if (product.variants.length === 1) {
       loadVariant(product.variants[0].id);
+    } else if (variant_id) {
+      loadVariant(variant_id);
     }
   }, [product]);
 
@@ -118,6 +122,15 @@ export default function TicketList({
             />
           </div>
         </div>
+      )}
+      {variant && (
+        <h2
+          className={
+            "text-xl bg-gray-500 rounded text-white flex w-full justify-center"
+          }
+        >
+          {getVariantDisplayTitle(variant, false)}
+        </h2>
       )}
       {tickets && tickets.length !== 0 ? (
         <div className={"flex flex-col gap-y-4"}>

@@ -1124,6 +1124,7 @@ export type ProductAvailableForSaleSubscriptionSummaryRow = {
 };
 
 export type TicketSummary = {
+  variant_id: string;
   starts_at: string;
   title: string;
   total_tickets_sold: number;

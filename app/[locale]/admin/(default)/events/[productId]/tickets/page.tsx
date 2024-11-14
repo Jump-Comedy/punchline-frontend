@@ -8,9 +8,12 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useProduct from "@hooks/product";
 import TicketList from "@components/ticket-list";
 import { useDocumentTitle } from "usehooks-ts";
+import { useSearchParams } from "next/navigation";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Tickets");
+  const search_params = useSearchParams();
+  const variant_id = search_params.get("variant_id") as string;
   const { product } = useProduct(params.productId);
 
   if (!product) return <div>Loading...</div>;
@@ -27,7 +30,7 @@ export default function Page({ params }: any) {
       <PageNameNew title={"Event Tickets"}>
         <EventTabs activeId={"tickets"} product={product} />
       </PageNameNew>
-      <TicketList product={product} />
+      <TicketList variant_id={variant_id} product={product} />
     </>
   );
 }

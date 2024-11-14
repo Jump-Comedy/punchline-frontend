@@ -1,5 +1,6 @@
 import { useGetTicketSummaryQuery } from "@store/adsSlice";
 import { formatDate } from "@jumpcomedy/utils";
+import TableLink from "@components/tables/table-link";
 
 export default function TicketSummary({
   product_id,
@@ -40,7 +41,11 @@ export default function TicketSummary({
               {summary.map((item) => (
                 <tr>
                   <td>
-                    {formatDate(item.starts_at)}
+                    <TableLink
+                      href={`/admin/events/${product_id}/tickets?variant_id=${item.variant_id}`}
+                    >
+                      {formatDate(item.starts_at)}
+                    </TableLink>
                     {item.title && (
                       <div className={"text-xs text-gray-500"}>
                         {item.title}
