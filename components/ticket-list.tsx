@@ -22,6 +22,7 @@ import EmptyListState from "@components/empty-list-state";
 import VariantSelector, {
   SelectedVariantInfo,
 } from "@components/variant-selector";
+import { useCopyToClipboard } from "usehooks-ts";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -69,6 +70,7 @@ export default function TicketList({
   const [tickets, setTickets] = useState<[string, Ticket[]][]>();
   const [showUngrouped, setShowUngrouped] = useState(false);
   const [sortByName, setSortByName] = useState(false);
+  const [copiedText, copy] = useCopyToClipboard();
 
   useEffect(() => {
     if (product.variants.length === 1) {
@@ -181,7 +183,7 @@ export default function TicketList({
                     const encryptedProductId = (
                       await encrypt(product.id).unwrap()
                     ).value;
-                    navigator.clipboard.writeText(
+                    copy(
                       makeSlugUrl(
                         `store/product/${encodeURIComponent(encryptedProductId)}/tickets`,
                       ),
