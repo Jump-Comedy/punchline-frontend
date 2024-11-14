@@ -46,10 +46,12 @@ function getPathnameWithLocale(request: NextRequest) {
   });
   let languages = new Negotiator({ headers }).languages();
   let locales = routing.locales;
-  let defaultLocale = routing.defaultLocale;
-  const locale = cookie_locale
-    ? cookie_locale
-    : match(languages, locales, defaultLocale);
+  let locale = routing.defaultLocale;
+  try {
+    locale = cookie_locale ? cookie_locale : match(languages, locales, locale);
+  } catch (e: any) {
+    console.log("Could not get locale info so using default");
+  }
   const url = request.nextUrl;
   let pathname = url.pathname;
   const pathnameHasLocale = locales.some(
