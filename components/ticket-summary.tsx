@@ -55,7 +55,12 @@ export default function TicketSummary({
                   <td>{item.total_tickets_sold}</td>
                   <td>{item.total_tickets_refunded}</td>
                   <td>
-                    {item.net_tickets_sold} ({item.comped_tickets} comps)
+                    {item.net_tickets_sold}
+                    {item.comped_tickets !== 0 && (
+                      <div className={"text-xs text-gray-500"}>
+                        ({item.comped_tickets} comps)
+                      </div>
+                    )}
                   </td>
                   <td>{item.tickets_checked_in}</td>
                 </tr>
