@@ -362,11 +362,9 @@ export default function AdminEventList({
                           </TableLink>
                         </div>
 
-                        {p.variants.length > 1 && (
-                          <button onClick={() => setTicketSummaryProduct(p)}>
-                            <FaTicket className={"text-sm text-gray-500"} />
-                          </button>
-                        )}
+                        <button onClick={() => setTicketSummaryProduct(p)}>
+                          <FaTicket className={"text-sm text-gray-500"} />
+                        </button>
                       </div>
                     </TableColumn>
                     <TableColumn>

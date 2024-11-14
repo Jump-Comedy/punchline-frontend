@@ -112,7 +112,7 @@ export default function MiniAdminProductView({
                     )}{" "}
                     Tickets
                   </Link>
-                  {onTicketSummaryClick && product.variants.length > 1 && (
+                  {onTicketSummaryClick && (
                     <button onClick={() => onTicketSummaryClick(product)}>
                       <FaTicket className={"text-sm text-gray-500"} />
                     </button>
