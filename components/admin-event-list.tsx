@@ -24,7 +24,7 @@ import { EventFilterTabs } from "./events-filter-tab";
 import { PageNameNew } from "./page-name-new";
 import { FaSearch } from "react-icons/fa";
 import SearchBox from "./search-box";
-import { FaTicket, FaX } from "react-icons/fa6";
+import { FaCircleInfo, FaX } from "react-icons/fa6";
 import Favorite from "./favorite";
 import MiniAdminProductView from "./mini-admin-product-view";
 import ConfirmPromptButton from "./confirm-prompt-button";
@@ -363,7 +363,7 @@ export default function AdminEventList({
                         </div>
 
                         <button onClick={() => setTicketSummaryProduct(p)}>
-                          <FaTicket className={"text-sm text-gray-500"} />
+                          <FaCircleInfo className={"text-sm text-gray-500"} />
                         </button>
                       </div>
                     </TableColumn>

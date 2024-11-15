@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Product, ProductVariant } from "../models/models";
+import { Product } from "../models/models";
 import * as React from "react";
 import { conslidatedShowtimesDisplay } from "./variant-info";
 import Favorite from "./favorite";
 import DraftStatus from "./draft-status";
-import { FaTicket } from "react-icons/fa6";
+import { FaCircleInfo } from "react-icons/fa6";
 
 type MiniAdminProductViewProps = {
   product: Product;
@@ -113,7 +113,7 @@ export default function MiniAdminProductView({
                 </Link>
                 {onTicketSummaryClick && (
                   <button onClick={() => onTicketSummaryClick(product)}>
-                    <FaTicket className={"text-sm text-gray-500"} />
+                    <FaCircleInfo className={"text-sm text-gray-500"} />
                   </button>
                 )}
                 <Link
