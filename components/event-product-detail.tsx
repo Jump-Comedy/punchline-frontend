@@ -156,10 +156,12 @@ export default function EventProductDetail({ product }: { product: Product }) {
                           <div className={"mt-4"}>
                             <ProductQuantitySelector
                               default_add_to_cart_quantity={
-                                product.brand.default_add_to_cart_quantity
+                                product.brand
+                                  ? product.brand.default_add_to_cart_quantity
+                                  : 2
                               }
                               max_add_to_cart_quantity={
-                                product.brand.max_add_to_cart_quantity
+                                product.brand?.max_add_to_cart_quantity
                               }
                               setSelectedQuantity={(quantity) =>
                                 setSelectedQuantity(quantity)

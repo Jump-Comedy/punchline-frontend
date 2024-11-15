@@ -61,10 +61,12 @@ export default function DigitalProductDetail({
                       <div>
                         <ProductQuantitySelector
                           default_add_to_cart_quantity={
-                            product.brand.default_add_to_cart_quantity
+                            product.brand
+                              ? product.brand.default_add_to_cart_quantity
+                              : 2
                           }
                           max_add_to_cart_quantity={
-                            product.brand.max_add_to_cart_quantity
+                            product.brand?.max_add_to_cart_quantity
                           }
                           setSelectedQuantity={(quantity) =>
                             setSelectedQuantity(quantity)
