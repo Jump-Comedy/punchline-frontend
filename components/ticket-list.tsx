@@ -24,6 +24,7 @@ import VariantSelector, {
 } from "@components/variant-selector";
 import { useCopyToClipboard } from "usehooks-ts";
 import { getVariantDisplayTitle } from "./variant-info";
+import TicketSummary from "@components/ticket-summary";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -76,6 +77,7 @@ export default function TicketList({
   const [showUngrouped, setShowUngrouped] = useState(false);
   const [sortByName, setSortByName] = useState(false);
   const [copiedText, copy] = useCopyToClipboard();
+  const [show_ticket_summary, setShowTicketSummary] = useState(false);
 
   useEffect(() => {
     if (product.variants.length === 1) {
@@ -208,6 +210,13 @@ export default function TicketList({
                 </button>
               </div>
             )}
+            <button
+              type={"button"}
+              className={"btn-primary btn-sm btn"}
+              onClick={() => setShowTicketSummary(true)}
+            >
+              Ticket Summary
+            </button>
           </div>
 
           {sortByName && showUngrouped && (
@@ -353,6 +362,12 @@ export default function TicketList({
         <EmptyListState
           list={tickets}
           message={"No tickets sold for this show"}
+        />
+      )}
+      {show_ticket_summary && (
+        <TicketSummary
+          product_id={product.id}
+          onClose={() => setShowTicketSummary(false)}
         />
       )}
     </>
