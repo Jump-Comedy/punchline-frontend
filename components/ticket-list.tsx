@@ -127,7 +127,7 @@ export default function TicketList({
       {variant && (
         <h2
           className={
-            "text-xl bg-gray-500 rounded text-white flex w-full justify-center"
+            "text-xl bg-gray-500 rounded text-white flex w-full justify-center p-2"
           }
         >
           {getVariantDisplayTitle(variant, false)}
