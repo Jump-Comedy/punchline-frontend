@@ -33,12 +33,9 @@ export default function CustomerPersonalInfoFields({
 
   useEffect(() => {
     if (!cart || !cart.items) return;
-    const brand_defined = cart.items.some((i) => !!i.variant.product.brand);
-    const show_checkbox = !brand_defined
-      ? true
-      : cart.items.some(
-          (i) => i.variant.product.brand.is_terms_of_service_enabled,
-        );
+    const show_checkbox = cart.items.some(
+      (i) => i.variant.product.brand.is_terms_of_service_enabled,
+    );
 
     // check the box off for the user if nothing is required of them
     if (!show_checkbox) {
