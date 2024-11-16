@@ -70,6 +70,13 @@ export function productTransformer(product: Product): Product {
       });
     }
   }
+  // sort by most recently added first
+  product.featured_reviews = product.featured_reviews?.sort((a, b) => {
+    const dateA = new Date(a.inserted_at);
+    const dateB = new Date(b.inserted_at);
+    return dateB.getTime() - dateA.getTime();
+  });
+
   const inactiveVariants = product.variants.filter(
     (v) => !activeVariants.some((av) => av.id === v.id),
   );
