@@ -124,18 +124,6 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
               {!generatingTicketsIndicator && (
                 <>
                   <div className={"my-2"}>
-                    <a
-                      href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/orders/${order.id}/download-apple-passes`}
-                    >
-                      <Image
-                        src={"https://i.imgur.com/Ku8sg0u.png"}
-                        alt={"Add to Apple Wallet"}
-                        width={125}
-                        height={39}
-                      />
-                    </a>
-                  </div>
-                  <div className={"my-2"}>
                     <button
                       onClick={() => downloadTicketsHandler(order?.id)}
                       className={"btn btn-md btn-primary"}
