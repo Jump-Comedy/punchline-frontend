@@ -955,6 +955,7 @@ export type FeaturedProductReview = {
   id: number;
   product: Product;
   review: Review;
+  inserted_at: Date;
 };
 
 export type FeaturedProduct = {
