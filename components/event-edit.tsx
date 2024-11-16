@@ -4,7 +4,6 @@ import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import SelectVenue from "@components/select-venue";
-import { CheckboxInput } from "@components/forms/checkbox-input";
 import { SelectInput } from "@components/forms/select-input";
 import { formatAvailableDate } from "@utils/event-display-helpers";
 import DatePicker from "react-datepicker";
@@ -13,13 +12,11 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import VariantForm from "@components/variant-form";
 import AddVariant from "@components/add-variant";
-import useProductCategories from "@hooks/product-categories";
 import { useAccount } from "@hooks/account";
 import { Product } from "@models/models";
 import { FaSortDown, FaSortUp } from "react-icons/fa6";
 import _ from "lodash";
 import { PAYMENT_STRATEGIES } from "@utils/reference";
-import useBrands from "@hooks/brands";
 import useUpdateProductAttribute from "@hooks/update-product-attribute";
 import ProductThumbnail from "@components/fields/product-thumbnail";
 import ProductTitle from "@components/fields/product-title";
@@ -35,6 +32,7 @@ import ProductCategories from "@components/fields/product-categories";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
 import ProductOnSaleNotificationEmailMessage from "@components/fields/product-on-sale-notification-email-message";
 import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
+import ProductBrand from "@components/fields/product-brand";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -56,7 +54,6 @@ export default function EventEdit({
   product: Product;
   onSave: () => void;
 }) {
-  const { brands } = useBrands();
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [variantSortDirection, setVariantSortDirection] = useState<
@@ -82,12 +79,7 @@ export default function EventEdit({
     setShowToggleShowsInPastOption(result);
   }, [product]);
 
-  if (
-    !product ||
-    !account ||
-    !brands ||
-    showToggleShowsInPastOption === undefined
-  )
+  if (!product || !account || showToggleShowsInPastOption === undefined)
     return <>Loading...</>;
   return (
     <div>
@@ -129,33 +121,7 @@ export default function EventEdit({
       <div>
         {showMore && (
           <div>
-            {brands.length > 1 && (
-              <GridItem
-                label={"Brand"}
-                tooltip={"The brand this event is assigned to. "}
-              >
-                <EditableField
-                  initialValues={{
-                    name: "brand",
-                    value: product.brand?.id,
-                  }}
-                  emptyDisplay={"No Brand Assigned"}
-                  onSave={handleAttributeSave}
-                  display={product.brand?.name}
-                >
-                  {(props: any) => (
-                    <SelectInput
-                      label="Brand"
-                      name="value"
-                      optionDisplayField="name"
-                      optionValueField="id"
-                      defaultDisplay="Select a Brand"
-                      options={brands}
-                    />
-                  )}
-                </EditableField>
-              </GridItem>
-            )}
+            <ProductBrand product={product} onSave={onSave} />
             <GridItem
               label={"Payout"}
               tooltip={

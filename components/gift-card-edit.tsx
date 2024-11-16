@@ -25,6 +25,7 @@ import ProductPassInventory from "@components/fields/product-pass-inventory";
 import ProductReservePassesOnCheckout from "@components/fields/product-reserve-passes-on-checkout";
 import ProductPassDates from "@components/fields/product-pass-dates";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
+import ProductBrand from "@components/fields/product-brand";
 
 export default function GiftCardEdit({
   product,
@@ -83,7 +84,7 @@ export default function GiftCardEdit({
           <ProductReservePassesOnCheckout product={product} onSave={onSave} />
         </>
       )}
-
+      <ProductBrand product={product} onSave={onSave} />
       <ProductAddToCartMessage product={product} onSave={onSave} />
 
       {!product.isPass && (
