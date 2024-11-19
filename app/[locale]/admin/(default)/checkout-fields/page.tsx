@@ -143,7 +143,8 @@ export default function Page() {
       </PageNameNew>
 
       <div className={"mb-4"}>
-        On this page you can create fields which the customer will be asked for
+        In addition to name and email which are always asked during checkout, on
+        this page you can create fields which the customer will be asked for
         during check out. You can choose to ask for a field every single time,
         or you can ask for it when tickets to a particular event are sold.
       </div>
