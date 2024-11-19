@@ -123,13 +123,23 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
               )}
               {!generatingTicketsIndicator && (
                 <>
-                  <div className={"my-2"}>
+                  <div className={"my-4 flex gap-x-4"}>
                     <a
                       href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/store/orders/${order.id}/download-apple-passes`}
                     >
                       <Image
                         src={"https://i.imgur.com/Ku8sg0u.png"}
                         alt={"Add to Apple Wallet"}
+                        width={125}
+                        height={39}
+                      />
+                    </a>
+                    <a
+                      href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/orders/${order.id}/download-google-passes`}
+                    >
+                      <Image
+                        src={"https://i.imgur.com/Kh2fpwS.png"}
+                        alt={"Add to Google Wallet"}
                         width={125}
                         height={39}
                       />
