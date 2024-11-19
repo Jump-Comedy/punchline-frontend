@@ -11,6 +11,7 @@ import { MailingListSummary } from "@models/models";
 import { useErrorHandler } from "@hooks/error-handler";
 import TimePickerField from "@components/time-picker-field";
 import dayjs from "dayjs";
+import { TextInput } from "@components/forms/text-input";
 dayjs.extend(require("dayjs/plugin/customParseFormat"));
 dayjs.extend(require("dayjs/plugin/utc"));
 
@@ -55,6 +56,7 @@ export default function MailingListSummaryModal({
           initialValues={{
             mailing_list_summary_id: summary ? summary.id : undefined,
             mailing_list_id,
+            to_email: summary ? summary.to_email : "",
             summary_type_id: summary
               ? summary.summary_type.id
               : summary_types[0].id,
@@ -67,13 +69,14 @@ export default function MailingListSummaryModal({
           onSubmit={handleSubmit}
         >
           {(props) => (
-            <Form>
+            <Form className={"flex flex-col gap-y-4"}>
               <SelectInput
                 name={"summary_type_id"}
                 options={summary_types}
                 optionDisplayField={"name"}
                 optionValueField={"id"}
               />
+              <TextInput label={"Send To"} name={"to_email"} />
               <TimePickerField
                 selected={props.values.send_time}
                 name={"send_time"}

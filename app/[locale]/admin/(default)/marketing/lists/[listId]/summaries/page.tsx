@@ -48,6 +48,7 @@ export default function Page({ params }: any) {
             <thead className="bg-gray-50">
               <tr>
                 <TableColumn heading={true}>Name</TableColumn>
+                <TableColumn heading={true}>Send To</TableColumn>
                 <TableColumn heading={true}>Last Checked</TableColumn>
                 <TableColumn heading={true}>Next Scheduled</TableColumn>
                 <TableColumn heading={true}>Delete</TableColumn>
@@ -64,6 +65,7 @@ export default function Page({ params }: any) {
                       {formatDate(m.inserted_at, { hide_day: true })}
                     </div>
                   </TableColumn>
+                  <TableColumn>{m.to_email}</TableColumn>
                   <TableColumn>
                     {m.last_sent ? formatDate(m.last_sent) : "Never"}
                   </TableColumn>

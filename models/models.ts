@@ -1101,6 +1101,7 @@ export type MailingListSummary = {
   next_scheduled: Date;
   send_time: Date;
   inserted_at: Date;
+  to_email: string;
   summary_type: SummaryType;
 };
 
