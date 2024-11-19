@@ -898,12 +898,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: Template }) => response.data,
     }),
-    deleteTemplate: builder.mutation<void, string>({
-      query: (id) => ({
-        url: `/admin/templates/${id}`,
-        method: "DELETE",
-      }),
-    }),
     downloadPdfByOrderId: builder.mutation<string, string>({
       query(orderId) {
         return {
@@ -1744,7 +1738,6 @@ export const {
   useUploadSingleImageMutation,
   useUpdateCampaignEmailContentMutation,
   useDownloadPdfByOrderIdMutation,
-  useDeleteTemplateMutation,
   useUpdateTemplateMutation,
   useCreateTemplateMutation,
   useLazyGetTemplatesQuery,

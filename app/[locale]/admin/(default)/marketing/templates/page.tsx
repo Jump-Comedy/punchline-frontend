@@ -1,5 +1,5 @@
 "use client";
-import { useDeleteTemplateMutation } from "@store/apiSlice";
+import { useDeleteTemplateMutation } from "@store/adsSlice";
 import { PageName } from "@components/page-name";
 import * as React from "react";
 import TableActionHeader from "@components/tables/table-action-header";
