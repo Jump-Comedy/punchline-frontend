@@ -13,6 +13,9 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useAdminEvents from "@hooks/admin-events";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
+import { useErrorHandler } from "@hooks/error-handler";
+import { useDeleteTemplateMutation } from "@store/adsSlice";
 
 enum TabType {
   PRODUCT = "product",
@@ -27,9 +30,10 @@ export default function Page() {
       paginate: false,
     },
   );
-  const { templates: allTemplates } = useTemplates("campaign-template");
+  const { templates: allTemplates, fetch } = useTemplates("campaign-template");
   const [tabType, setTabType] = useState<TabType>();
   const [templates, setTemplates] = useState<Template[]>([]);
+  const [deleteTemplate] = useDeleteTemplateMutation();
   useEffect(() => {
     if (!allTemplates) return;
     if (tabType === TabType.CUSTOM) {
@@ -47,6 +51,14 @@ export default function Page() {
       setTabType(TabType.CUSTOM);
     }
   }, [products]);
+
+  const handleDeleteTemplate = useErrorHandler(
+    async (template_id) => {
+      await deleteTemplate(template_id).unwrap();
+      fetch();
+    },
+    { successMessage: "Template deleted" },
+  );
   if (!products || !templates) return <div>Loading...</div>;
   return (
     <>
@@ -142,6 +154,11 @@ export default function Page() {
                   <h2 className="card-title">{t.name}</h2>
                   <p>Start from a template.</p>
                   <div className="card-actions justify-end">
+                    <ConfirmPromptButton
+                      buttonLabel={"Delete"}
+                      onConfirm={() => handleDeleteTemplate(t.id)}
+                      classNames={"btn btn-warning"}
+                    />
                     <Link
                       className="btn btn-primary"
                       href={`/admin/marketing/campaigns/email-builder?templateId=${t.id}`}

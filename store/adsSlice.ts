@@ -1354,11 +1354,18 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: TicketSummary[] }) => response.data,
     }),
+    deleteTemplate: builder.mutation<{ code: string }, string>({
+      query: (template_id) => ({
+        url: `/api/templates/${template_id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteTemplateMutation,
   useGetTicketSummaryQuery,
   useLazyGetProductAvailableForSaleSubscriptionsSummaryQuery,
   useGetProductAvailableForSaleSubscriptionsQuery,
