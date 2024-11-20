@@ -507,6 +507,7 @@ export type Template = {
   allTemplateVariables: TemplateVariable[];
   created_at: Date;
   editorContent: string;
+  editor_content: string;
 };
 
 export type TemplateVariable = {

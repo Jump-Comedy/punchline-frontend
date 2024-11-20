@@ -41,6 +41,7 @@ import {
   Subscriber,
   Subscription,
   SummaryType,
+  Template,
   Ticket,
   TicketSummary,
   Venue,
@@ -1367,11 +1368,19 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
+    getTemplates: builder.query<
+      Template[],
+      { type_identifier: string; account_id: string }
+    >({
+      query: (params) => ({ url: `/api/templates`, params }),
+      transformResponse: (response: { data: Template[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetTemplatesQuery,
   useCreateTemplateMutation,
   useDeleteTemplateMutation,
   useGetTicketSummaryQuery,

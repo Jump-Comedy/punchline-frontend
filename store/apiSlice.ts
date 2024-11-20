@@ -872,13 +872,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
     }),
-    getTemplates: builder.query<
-      Template[],
-      { type: string; accountId: string }
-    >({
-      query: (params) => ({ url: `/admin/templates`, params }),
-      transformResponse: (response: { data: Template[] }) => response.data,
-    }),
     updateTemplate: builder.mutation<Template, TemplateValues>({
       query: (payload) => ({
         url: `/admin/templates/${payload.id}`,
@@ -1728,7 +1721,6 @@ export const {
   useUpdateCampaignEmailContentMutation,
   useDownloadPdfByOrderIdMutation,
   useUpdateTemplateMutation,
-  useLazyGetTemplatesQuery,
   useSendHtmlEmailMutation,
   useParseTemplateMutation,
   useLazyGetTemplateQuery,

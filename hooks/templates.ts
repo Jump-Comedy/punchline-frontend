@@ -1,4 +1,4 @@
-import { useLazyGetTemplatesQuery } from "../store/apiSlice";
+import { useLazyGetTemplatesQuery } from "../store/adsSlice";
 import { useSelector } from "react-redux";
 import { selectAccount } from "../store/account-slice";
 import { useEffect, useState } from "react";
@@ -15,7 +15,10 @@ export default function useTemplates(type: string) {
     const load = async () => {
       try {
         setTemplates(
-          await getTemplates({ type, accountId: account.id }).unwrap(),
+          await getTemplates({
+            type_identifier: type,
+            account_id: account.id,
+          }).unwrap(),
         );
       } catch (e: any) {
         toast.error(e.data.error[0]);

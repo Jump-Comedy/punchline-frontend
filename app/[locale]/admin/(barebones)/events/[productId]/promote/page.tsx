@@ -63,7 +63,7 @@ export default function Page({ params }: any) {
 
   useEffect(() => {
     if (templates) {
-      setDesign(templates[0].editorContent);
+      setDesign(templates[0].editor_content);
     } else if (campaignId) {
       getCampaign(campaignId).then((result) => {
         setDesign(result.data?.editorContent);
