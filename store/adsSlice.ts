@@ -1360,11 +1360,19 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
+    createTemplate: builder.mutation<void, CreateTemplateRequest>({
+      query: (payload) => ({
+        url: `/api/templates`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateTemplateMutation,
   useDeleteTemplateMutation,
   useGetTicketSummaryQuery,
   useLazyGetProductAvailableForSaleSubscriptionsSummaryQuery,
@@ -1539,6 +1547,14 @@ type PrizeBase = {
   thumbnail?: string;
   max_winners_per_period?: number;
   period_duration_in_seconds?: number;
+};
+
+export type CreateTemplateRequest = {
+  type_identifier: string;
+  account_id: string;
+  name: string;
+  text: string;
+  editor_content: string;
 };
 
 export type CreatePrizeRequest = PrizeBase & {

@@ -4,7 +4,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
 import {
   useCreateCampaignMutation,
-  useCreateTemplateMutation,
   useLazyGetCampaignQuery,
   useLazyGetTemplateQuery,
   useUpdateCampaignEmailContentMutation,
@@ -18,6 +17,7 @@ import HtmlBuilder2 from "@components/html-builder2";
 import { TemplateValues } from "@components/template-form-fields";
 import TemplateFormFields2 from "@components/template-form-fields2";
 import { useErrorHandler } from "@hooks/error-handler";
+import { useCreateTemplateMutation } from "@store/adsSlice";
 
 export default function Page() {
   const [createTemplate] = useCreateTemplateMutation();
@@ -50,8 +50,11 @@ export default function Page() {
       values.text = templateDesignAndHtml.html;
       values.editorContent = JSON.stringify(templateDesignAndHtml.design);
       await createTemplate({
-        ...values,
-        type: "campaign-template",
+        name: values.name,
+        account_id: values.accountId as string,
+        type_identifier: "campaign-template",
+        text: templateDesignAndHtml.html,
+        editor_content: JSON.stringify(templateDesignAndHtml.design),
       }).unwrap();
       setShowSaveModal(false);
       setTemplateDesignAndHtml(undefined);
