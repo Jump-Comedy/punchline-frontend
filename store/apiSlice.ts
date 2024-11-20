@@ -76,10 +76,7 @@ import { UnknownCountInput, UnknownCountList } from "@hooks/unknown-count-list";
 import { JoinTicketGroupValues } from "@app/[locale]/b/[domain]/store/join-group/[ticketGroupId]/page";
 import { CityValues } from "@components/city-form-fields";
 import { FindOrderValues } from "@app/[locale]/admin/(default)/analytics/orders/find/page";
-import {
-  CreateLinkValues,
-  UpdateLinkValues,
-} from "@app/[locale]/admin/(default)/events/[productId]/draft-orders/page";
+import { UpdateLinkValues } from "@app/[locale]/admin/(default)/events/[productId]/draft-orders/page";
 import { CreateDraftOrderValues } from "@app/[locale]/b/[domain]/store/claim-tickets/[code]/page";
 import { GetSingleReviewValues, ReviewValues } from "@components/rating";
 import { CampaignValues } from "@components/campaign-form-fields";
@@ -881,14 +878,6 @@ export const apiSlice = createApi({
     >({
       query: (params) => ({ url: `/admin/templates`, params }),
       transformResponse: (response: { data: Template[] }) => response.data,
-    }),
-    createTemplate: builder.mutation<Template, TemplateValues>({
-      query: (payload) => ({
-        url: `/admin/templates`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: Template }) => response.data,
     }),
     updateTemplate: builder.mutation<Template, TemplateValues>({
       query: (payload) => ({
@@ -1739,7 +1728,6 @@ export const {
   useUpdateCampaignEmailContentMutation,
   useDownloadPdfByOrderIdMutation,
   useUpdateTemplateMutation,
-  useCreateTemplateMutation,
   useLazyGetTemplatesQuery,
   useSendHtmlEmailMutation,
   useParseTemplateMutation,
