@@ -63,7 +63,10 @@ export default function Page() {
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/campaigns"} text={"Manage Campaigns"} />
+        <BreadcrumbsLink
+          href={"/admin/marketing/campaigns"}
+          text={"Manage Campaigns"}
+        />
         <BreadcrumbsLastItem text={"Select Design"} />
       </BreadcrumbsWrapper>
       <PageNameNew title={"Select Design"} />
