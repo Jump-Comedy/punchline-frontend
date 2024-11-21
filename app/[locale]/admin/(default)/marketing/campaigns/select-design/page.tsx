@@ -149,7 +149,11 @@ export default function Page() {
                   <Image
                     width={800}
                     height={467}
-                    src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                    src={
+                      t.thumbnail
+                        ? t.thumbnail
+                        : "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                    }
                     alt="Start from Scratch"
                   />
                 </figure>

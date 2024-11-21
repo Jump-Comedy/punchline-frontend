@@ -501,6 +501,7 @@ export type ContestEntry = {
 
 export type Template = {
   id: string;
+  thumbnail: string;
   name: string;
   text: string;
   account: Account;
