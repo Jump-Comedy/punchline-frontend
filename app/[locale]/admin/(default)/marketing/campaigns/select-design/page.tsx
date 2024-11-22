@@ -116,7 +116,7 @@ export default function Page() {
         )}
 
         {tabType === TabType.CUSTOM && (
-          <div className="card w-96 bg-base-100 shadow-xl">
+          <div className="card w-64 bg-base-100 shadow-xl">
             <figure>
               <Image
                 height={281}
@@ -130,7 +130,7 @@ export default function Page() {
               <p>Start from a blank slate.</p>
               <div className="card-actions justify-end">
                 <Link
-                  className={"btn btn-primary"}
+                  className={"btn btn-sm btn-primary"}
                   href={"/admin/marketing/campaigns/email-builder"}
                 >
                   Select
@@ -143,36 +143,34 @@ export default function Page() {
         {(tabType === TabType.PREDEFINED || tabType === TabType.CUSTOM) &&
           templates.length !== 0 &&
           templates.map((t) => (
-            <div key={t.id}>
-              <div className="card w-96 bg-base-100 shadow-xl">
-                <figure>
-                  <Image
-                    width={800}
-                    height={467}
-                    src={
-                      t.thumbnail
-                        ? t.thumbnail
-                        : "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
-                    }
-                    alt="Start from Scratch"
+            <div key={t.id} className="card w-64 bg-base-100 shadow-xl">
+              <figure>
+                <Image
+                  width={300}
+                  height={100}
+                  src={
+                    t.thumbnail
+                      ? t.thumbnail
+                      : "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                  }
+                  alt="Start from Scratch"
+                />
+              </figure>
+              <div className="card-body">
+                <h2 className="card-title">{t.name}</h2>
+                <p>Start from a template.</p>
+                <div className="card-actions justify-end">
+                  <ConfirmPromptButton
+                    buttonLabel={"Delete"}
+                    onConfirm={() => handleDeleteTemplate(t.id)}
+                    classNames={"btn btn-sm btn-warning"}
                   />
-                </figure>
-                <div className="card-body">
-                  <h2 className="card-title">{t.name}</h2>
-                  <p>Start from a template.</p>
-                  <div className="card-actions justify-end">
-                    <ConfirmPromptButton
-                      buttonLabel={"Delete"}
-                      onConfirm={() => handleDeleteTemplate(t.id)}
-                      classNames={"btn btn-warning"}
-                    />
-                    <Link
-                      className="btn btn-primary"
-                      href={`/admin/marketing/campaigns/email-builder?templateId=${t.id}`}
-                    >
-                      Select
-                    </Link>
-                  </div>
+                  <Link
+                    className="btn btn-sm btn-primary"
+                    href={`/admin/marketing/campaigns/email-builder?templateId=${t.id}`}
+                  >
+                    Select
+                  </Link>
                 </div>
               </div>
             </div>
