@@ -1375,11 +1375,22 @@ export const adsSlice = createApi({
       query: (params) => ({ url: `/api/templates`, params }),
       transformResponse: (response: { data: Template[] }) => response.data,
     }),
+    updateCampaignEmailContent: builder.mutation<
+      void,
+      { campaign_id: string; body: string; editor_content: string }
+    >({
+      query: (payload) => ({
+        url: `/api/campaigns/${payload.campaign_id}/email-content`,
+        method: "POST",
+        body: { ...payload, campaign_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateCampaignEmailContentMutation,
   useLazyGetTemplatesQuery,
   useCreateTemplateMutation,
   useDeleteTemplateMutation,

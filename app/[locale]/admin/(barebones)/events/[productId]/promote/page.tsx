@@ -2,7 +2,6 @@
 import {
   useCreateCampaignMutation,
   useLazyGetCampaignQuery,
-  useUpdateCampaignEmailContentMutation,
 } from "@store/apiSlice";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
@@ -17,6 +16,7 @@ import { getCondensedShowtimes } from "@components/variant-info";
 import HtmlBuilder2 from "@components/html-builder2";
 import toast from "react-hot-toast";
 import useProduct from "@hooks/product";
+import { useUpdateCampaignEmailContentMutation } from "@store/adsSlice";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
@@ -34,12 +34,15 @@ export default function Page({ params }: any) {
     // @ts-ignore
     try {
       let campaign;
+      let campaign_id;
       if (campaignId) {
-        campaign = await updateCampaignEmailContent({
-          id: campaignId,
+        await updateCampaignEmailContent({
+          campaign_id: campaignId,
           body: html,
-          editorContent: JSON.stringify(design),
+          editor_content: JSON.stringify(design),
         }).unwrap();
+        campaignId;
+        campaign_id = campaignId;
       } else {
         campaign = await createCampaign({
           productId: product?.id,
@@ -54,8 +57,9 @@ export default function Page({ params }: any) {
           },
           subscriberFilters: [],
         }).unwrap();
+        campaign_id = campaign.id;
       }
-      router.push(`/admin/events/${product?.id}/promote/${campaign.id}`);
+      router.push(`/admin/events/${product?.id}/promote/${campaign_id}`);
     } catch (e: any) {
       toast.error(e.data.error[0]);
     }

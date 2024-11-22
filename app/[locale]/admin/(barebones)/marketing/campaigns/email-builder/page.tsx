@@ -6,7 +6,6 @@ import {
   useCreateCampaignMutation,
   useLazyGetCampaignQuery,
   useLazyGetTemplateQuery,
-  useUpdateCampaignEmailContentMutation,
 } from "@store/apiSlice";
 import { FilterStrategy, SendStrategy } from "@models/models";
 import { useSelector } from "react-redux";
@@ -17,7 +16,10 @@ import HtmlBuilder2 from "@components/html-builder2";
 import { TemplateValues } from "@components/template-form-fields";
 import TemplateFormFields2 from "@components/template-form-fields2";
 import { useErrorHandler } from "@hooks/error-handler";
-import { useCreateTemplateMutation } from "@store/adsSlice";
+import {
+  useCreateTemplateMutation,
+  useUpdateCampaignEmailContentMutation,
+} from "@store/adsSlice";
 
 export default function Page() {
   const [createTemplate] = useCreateTemplateMutation();
@@ -82,13 +84,13 @@ export default function Page() {
         `/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`,
       );
     } else {
-      const result = await updateCampaignEmailContent({
-        id: campaignId,
-        editorContent: JSON.stringify(design),
+      await updateCampaignEmailContent({
+        campaign_id: campaignId,
+        editor_content: JSON.stringify(design),
         body: html,
       }).unwrap();
       router.push(
-        `/admin/marketing/campaigns/${result.id}?cache=${Math.random()}`,
+        `/admin/marketing/campaigns/${campaignId}?cache=${Math.random()}`,
       );
     }
   };

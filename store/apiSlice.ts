@@ -744,16 +744,6 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
     }),
-    updateCampaignEmailContent: builder.mutation<
-      Campaign,
-      { id: string; body: string; editorContent: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/campaigns/${payload.id}/email-content`,
-        method: "POST",
-        body: payload,
-      }),
-    }),
     createMailingList: builder.mutation<
       MailingList,
       { name: string; accountId: string }
@@ -1718,7 +1708,6 @@ export const {
   useSendTestEmailMutation,
   useLazyGetImagesQuery,
   useUploadSingleImageMutation,
-  useUpdateCampaignEmailContentMutation,
   useDownloadPdfByOrderIdMutation,
   useUpdateTemplateMutation,
   useSendHtmlEmailMutation,
