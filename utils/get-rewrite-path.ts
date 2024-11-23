@@ -45,6 +45,8 @@ export default function getRewritePath(
       path.startsWith("/join/")
     ) {
       rewritePath = `/b/${hostname}${path}`;
+    } else if (path.startsWith("/admin")) {
+      rewritePath = path;
     } else if (path.startsWith("/.well-known/")) {
       rewritePath = `/domains/${hostname}${path}`;
     } else {

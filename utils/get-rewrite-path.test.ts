@@ -56,6 +56,15 @@ describe("get rewrite path", () => {
     });
   });
   describe("non-root domain is hostname", () => {
+    it("app.jumpblvd.com's admins section is redirected", () => {
+      expect(
+        getRewritePath(
+          root_domain,
+          "app.jumpblvd.com",
+          "/en-EN/admin/dashboard",
+        ),
+      ).to.be.equals(`/en-EN/admin/dashboard`);
+    });
     it("brand's index page on non-root domain", () => {
       expect(
         getRewritePath(root_domain, non_root_domain, "/en-EN/"),
