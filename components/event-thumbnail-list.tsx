@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   consolidatedShowtimes,
-  firstVariant,
+  cheapestVariant,
 } from "@utils/event-display-helpers";
 import { formatMoneyAmount } from "@utils/price";
 import { MoneyAmount } from "@medusajs/medusa";
@@ -68,7 +68,7 @@ export default function EventThumbnailList({
                     ))}
                     <p className="text-base font-medium text-gray-900">
                       {formatMoneyAmount(
-                        firstVariant(product.variants)
+                        cheapestVariant(product.variants)
                           ?.prices[0] as MoneyAmount,
                       )}
                     </p>

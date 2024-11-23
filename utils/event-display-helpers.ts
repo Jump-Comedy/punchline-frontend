@@ -2,6 +2,7 @@ import { Product, ProductVariant } from "../models/models";
 import dayjs from "dayjs";
 import { formatDate } from "@jumpcomedy/utils";
 import { Cart } from "@medusajs/medusa";
+import _ from "lodash";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -35,10 +36,12 @@ export const consolidatedShowtimes = (
   }
   return [...new Set(showtimes)];
 };
-export const firstVariant = (
+export const cheapestVariant = (
   variants: ProductVariant[],
 ): ProductVariant | undefined => {
-  return variants && variants.length !== 0 ? variants[0] : undefined;
+  return variants && variants.length !== 0
+    ? _.sortBy(variants, (v) => v.prices[0])[0]
+    : undefined;
 };
 
 export function firstVariantCanBeAddedToCart(product: Product) {
