@@ -39,7 +39,7 @@ export default function Places({
         }}
         autocompletionRequest={{
           componentRestrictions: {
-            country: ["ca", "us", "uk"],
+            country: ["ca", "us", "uk", "lc"],
           },
         }}
         apiKey={process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY}
