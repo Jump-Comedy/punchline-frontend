@@ -3,7 +3,6 @@ import { useState } from "react";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
-import { makeSlugUrl } from "@utils/slug";
 import AddCategory from "@components/add-category";
 import { FaLink } from "react-icons/fa";
 import Link from "next/link";
@@ -13,14 +12,15 @@ import { formatDate } from "@jumpcomedy/utils";
 import { PageNameNew } from "@components/page-name-new";
 import useProductCategories from "@hooks/product-categories";
 import { useDocumentTitle } from "usehooks-ts";
+import usePlatformUrl from "@hooks/platform-url";
 
 export default function Page() {
   useDocumentTitle("Categories");
   const { productCategories: categories, refetch } = useProductCategories();
   const [showCreateCategoryModal, setShowCreateCategoryModal] = useState(false);
   const [categoryId, setCategoryId] = useState("");
-
-  if (!categories) return <div>Loading...</div>;
+  const { makeUrl } = usePlatformUrl();
+  if (!categories || !makeUrl) return <div>Loading...</div>;
   return (
     <>
       <PageNameNew title={"Categories"}>
@@ -61,8 +61,8 @@ export default function Page() {
                 </TableColumn>
                 <TableColumn>
                   <div className={"flex gap-x-4 items-center"}>
-                    <div>{makeSlugUrl(`x/${c.handle}`)}</div>{" "}
-                    <Link target={"_blank"} href={makeSlugUrl(`x/${c.handle}`)}>
+                    <div>{makeUrl(`/x/${c.handle}`)}</div>{" "}
+                    <Link target={"_blank"} href={makeUrl(`/x/${c.handle}`)}>
                       <FaLink />
                     </Link>
                   </div>
