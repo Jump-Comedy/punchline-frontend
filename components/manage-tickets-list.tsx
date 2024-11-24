@@ -132,7 +132,7 @@ export default function ManageTicketsList({
                 <TextInput label={"Note (optional)"} name={"note"} />
                 <div className="modal-action">
                   <SubmitCancelActions
-                    submitLabel={"Reassign Tickets"}
+                    submitLabel={"Send Tickets"}
                     onCancel={() => setShowSendTicketsModal(false)}
                     submitting={submitting_send_tickets}
                   />
