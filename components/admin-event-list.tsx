@@ -13,7 +13,6 @@ import TableColumn from "./tables/table-column";
 import TableLink from "./tables/table-link";
 import TableWrapper from "./tables/table-wrapper";
 import EmptyListState from "./empty-list-state";
-import { makeSlugUrl } from "../utils/slug";
 import { selectAccount } from "../store/account-slice";
 import { useSelector } from "react-redux";
 import { formatDate } from "@jumpcomedy/utils";
@@ -37,6 +36,7 @@ import usePaginationContext from "@hooks/pagination-params";
 import useAdminEvents from "@hooks/admin-events";
 import PaginationControls from "@components/pagination-controls";
 import TicketSummary from "@components/ticket-summary";
+import usePlatformUrl from "@hooks/platform-url";
 
 const md5 = require("md5");
 
@@ -68,6 +68,7 @@ export default function AdminEventList({
   const router = useRouter();
   const [showSearchBox, setShowSearchBox] = useState(false);
   const [ticket_summary_product, setTicketSummaryProduct] = useState<Product>();
+  const { makeUrl } = usePlatformUrl();
 
   const pagination = usePaginationContext();
   const {
@@ -135,18 +136,20 @@ export default function AdminEventList({
           tabIndex={0}
           className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64"
         >
-          <li>
-            <TableLink
-              href={"#"}
-              onClick={(e: any) => {
-                e.preventDefault();
-                navigator.clipboard.writeText(makeSlugUrl(`e/${p.handle}`));
-                toast.success("Copied URL!");
-              }}
-            >
-              Copy Event URL
-            </TableLink>
-          </li>
+          {makeUrl && (
+            <li>
+              <TableLink
+                href={"#"}
+                onClick={(e: any) => {
+                  e.preventDefault();
+                  navigator.clipboard.writeText(makeUrl(`/e/${p.handle}`));
+                  toast.success("Copied URL!");
+                }}
+              >
+                Copy Event URL
+              </TableLink>
+            </li>
+          )}
           <li>
             <TableLink href={`/admin/events/${p.id}/sales-summary`}>
               Sales Summary
