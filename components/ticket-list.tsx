@@ -12,7 +12,6 @@ import CustomerBasicInfo from "@components/customer-basic-info";
 import { group } from "group-items";
 import TicketListUngrouped from "@components/ticket-list-ungrouped";
 import TicketListGrouped from "@components/ticket-list-grouped";
-import { makeSlugUrl } from "@utils/slug";
 import toast from "react-hot-toast";
 import {
   useLazyGetPublicTicketsForVariantQuery,
@@ -25,6 +24,7 @@ import VariantSelector, {
 import { useCopyToClipboard } from "usehooks-ts";
 import { getVariantDisplayTitle } from "./variant-info";
 import TicketSummary from "@components/ticket-summary";
+import usePlatformUrl from "@hooks/platform-url";
 
 function getTotalTicketsSold(tickets: [string, Ticket[]][]) {
   return tickets
@@ -78,6 +78,7 @@ export default function TicketList({
   const [sortByName, setSortByName] = useState(false);
   const [copiedText, copy] = useCopyToClipboard();
   const [show_ticket_summary, setShowTicketSummary] = useState(false);
+  const { makeUrl } = usePlatformUrl();
 
   useEffect(() => {
     if (product.variants.length === 1) {
@@ -192,24 +193,27 @@ export default function TicketList({
                 }}
               />
             )}
-            {!encryptedProductId && freshly_encrypted_product_id && variant && (
-              <div>
-                <button
-                  type={"button"}
-                  className="btn btn-sm btn-primary"
-                  onClick={async () => {
-                    copy(
-                      makeSlugUrl(
-                        `store/product/${encodeURIComponent(freshly_encrypted_product_id.value)}/tickets`,
-                      ),
-                    );
-                    toast.success("Copied URL!");
-                  }}
-                >
-                  Copy Public Link
-                </button>
-              </div>
-            )}
+            {makeUrl &&
+              !encryptedProductId &&
+              freshly_encrypted_product_id &&
+              variant && (
+                <div>
+                  <button
+                    type={"button"}
+                    className="btn btn-sm btn-primary"
+                    onClick={async () => {
+                      copy(
+                        makeUrl(
+                          `/store/product/${encodeURIComponent(freshly_encrypted_product_id.value)}/tickets`,
+                        ),
+                      );
+                      toast.success("Copied URL!");
+                    }}
+                  >
+                    Copy Public Link
+                  </button>
+                </div>
+              )}
             <button
               type={"button"}
               className={"btn-primary btn-sm btn"}
