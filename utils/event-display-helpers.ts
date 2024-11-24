@@ -43,7 +43,7 @@ export const cheapestVariant = (
     ? _.orderBy(
         variants,
         [(variant) => _.get(variant, "prices[0].amount", 0)],
-        ["desc"], // Descending order
+        ["asc"],
       )[0]
     : undefined;
 };
