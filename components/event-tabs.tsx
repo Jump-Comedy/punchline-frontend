@@ -1,12 +1,16 @@
 import { Tab } from "./tabs";
 import { Product } from "../models/models";
 import Link from "next/link";
+import usePlatformUrl from "@hooks/platform-url";
 
 type EventTabsProps = {
   activeId: string;
   product: Product;
 };
 export function EventTabs({ product, activeId }: EventTabsProps) {
+  const { makeUrl } = usePlatformUrl();
+  if (!makeUrl) return <></>;
+
   const tabs: Tab[] = [
     {
       id: "edit",
@@ -113,7 +117,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
           <Link
             target={"_blank"}
             className={"text-xs"}
-            href={`/e/${product.handle}`}
+            href={makeUrl(`/e/${product.handle}`)}
           >
             View Event Page
           </Link>
