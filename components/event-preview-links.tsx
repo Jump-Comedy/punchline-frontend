@@ -1,8 +1,5 @@
 import Link from "next/link";
-import { FaCopy, FaExternalLinkAlt, FaQrcode } from "react-icons/fa";
-import { makeSlugUrl } from "../utils/slug";
-import QrCode from "./qr-code";
-import slugify from "slugify";
+import { FaCopy, FaExternalLinkAlt } from "react-icons/fa";
 import CopyUrl from "@components/copy-url";
 
 type EventPreviewLinksProps = {
