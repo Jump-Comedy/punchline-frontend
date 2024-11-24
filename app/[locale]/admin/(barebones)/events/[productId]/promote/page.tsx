@@ -11,12 +11,12 @@ import { FilterStrategy, SendStrategy } from "@models/models";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
 import { getVenueAddress } from "@utils/venue";
-import { makeSlugUrl } from "@utils/slug";
 import { getCondensedShowtimes } from "@components/variant-info";
 import HtmlBuilder2 from "@components/html-builder2";
 import toast from "react-hot-toast";
 import useProduct from "@hooks/product";
 import { useUpdateCampaignEmailContentMutation } from "@store/adsSlice";
+import usePlatformUrl from "@hooks/platform-url";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
@@ -29,6 +29,7 @@ export default function Page({ params }: any) {
   const [getCampaign] = useLazyGetCampaignQuery();
   const [design, setDesign] = useState<string>();
   const router = useRouter();
+  const { makeUrl } = usePlatformUrl();
 
   const next = async (design: string, html: string) => {
     // @ts-ignore
@@ -75,7 +76,7 @@ export default function Page({ params }: any) {
     }
   }, [campaignId, getCampaign, templates]);
 
-  if (!product || !design) return <div>Loading...</div>;
+  if (!product || !design || !makeUrl) return <div>Loading...</div>;
   return (
     <div className={"mt-32"}>
       <HtmlBuilder2
@@ -93,7 +94,7 @@ export default function Page({ params }: any) {
           description: product.description as string,
           venue_name: product.venueArrangement.venue.name,
           venue_address: getVenueAddress(product.venueArrangement.venue),
-          permalink: `${makeSlugUrl(`e/${product.handle}`)}`,
+          permalink: makeUrl(`e/${product.handle}`),
           showtime: getCondensedShowtimes(product),
         }}
       />

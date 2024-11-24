@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import QrCode from "@components/qr-code";
 import { FaQrcode } from "react-icons/fa";
+import usePlatformUrl from "@hooks/platform-url";
 
 type CopyUrlProps = {
   path: string;
@@ -76,20 +77,15 @@ const SingleUrl = ({
   </div>
 );
 
-function getBaseUrl() {
-  return `${window.location.protocol}//${window.location.hostname}`;
-}
-function getJumpUrl(path: string) {
-  return `${getBaseUrl()}${path}`;
-}
 function getDomainUrl(domain: string, path: string) {
   return `${window.location.protocol}//${domain}${path}`;
 }
 export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
   const { brands } = useBrands();
   const [showModal, setShowModal] = useState(false);
+  const { makeUrl } = usePlatformUrl();
 
-  if (!brands) return <div></div>;
+  if (!brands || !makeUrl) return <div></div>;
   return (
     <div>
       <button type={"button"} onClick={() => setShowModal(true)}>
@@ -103,9 +99,9 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
                 <h3 className={"font-bold text-lg"}>Copy URL</h3>
               </div>
               <SingleUrl
-                label={"jumpcomedy.com URL"}
+                label={"URL"}
                 key={"jump"}
-                url={getJumpUrl(path)}
+                url={makeUrl(path)}
                 onCopy={() => {
                   if (onCopy) onCopy();
                   setShowModal(false);

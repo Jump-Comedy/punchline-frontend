@@ -282,6 +282,11 @@ export type Account = {
   analytics_elements: AnalyticsElement[];
   platform_id: number;
   is_marked_for_deletion: boolean;
+  platform: Platform;
+};
+
+export type Platform = {
+  base_url: string;
 };
 
 export enum ReviewEmailStrategy {
