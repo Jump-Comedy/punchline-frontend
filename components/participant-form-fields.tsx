@@ -4,10 +4,10 @@ import { TextInput } from "./forms/text-input";
 import * as React from "react";
 import { useRef } from "react";
 import Image from "next/image";
-import { makeSlugUrl } from "../utils/slug";
 import Link from "next/link";
 import QrCode from "./qr-code";
 import { FaLink } from "react-icons/fa";
+import usePlatformUrl from "@hooks/platform-url";
 
 export type ParticipantValues = {
   id?: string;
@@ -33,7 +33,9 @@ export function ParticipantFormFields({
   submitButtonText,
 }: ParticipantFormFieldsProps) {
   const pictureRef = useRef<any>(null);
+  const { makeUrl } = usePlatformUrl();
 
+  if (!makeUrl) return <></>;
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {(props) => (
@@ -63,7 +65,7 @@ export function ParticipantFormFields({
                   <Link
                     target={"_blank"}
                     className={"p-2 underline"}
-                    href={`${makeSlugUrl(props.values.slug)}`}
+                    href={`${makeUrl(props.values.slug)}`}
                   >
                     <FaLink />
                   </Link>
@@ -116,7 +118,7 @@ export function ParticipantFormFields({
               </div>
               <QrCode
                 fileNameWithoutExtension={`${props.values.slug}-qrcode`}
-                data={makeSlugUrl(props.values.slug)}
+                data={makeUrl(`/${props.values.slug}`)}
               />
             </div>
           </div>
