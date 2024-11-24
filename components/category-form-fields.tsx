@@ -1,13 +1,12 @@
 "use client";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import Button from "./forms/button";
 import * as React from "react";
 import { FormModes } from "../models/models";
 import { useGetAccountsQuery } from "../store/apiSlice";
 import { SelectInput } from "./forms/select-input";
-import { makeSlugUrl } from "../utils/slug";
 import { useEffect } from "react";
+import usePlatformUrl from "@hooks/platform-url";
 
 type CategoryValues = {
   accountId: string;
@@ -29,12 +28,13 @@ export default function CategoryFormFields({
   mode,
 }: CategoryFormFieldsProps) {
   const { data: accounts } = useGetAccountsQuery();
+  const { makeUrl } = usePlatformUrl();
   useEffect(() => {
     if (accounts && accounts.length === 1) {
       initialValues.accountId = accounts[0].id;
     }
   }, [accounts, initialValues]);
-  if (!accounts) return <div>Loading...</div>;
+  if (!accounts || !makeUrl) return <div>Loading...</div>;
   return (
     <Formik
       enableReinitialize={true}
@@ -48,7 +48,7 @@ export default function CategoryFormFields({
             <div>
               <TextInput label={"URL Suffix"} name={"handle"} />
               <p className="text-sm text-gray-500">
-                {makeSlugUrl(`x/${props.values.handle}`)}
+                {makeUrl(`/x/${props.values.handle}`)}
               </p>
             </div>
             {mode == FormModes.CREATE && accounts && accounts.length > 1 && (
