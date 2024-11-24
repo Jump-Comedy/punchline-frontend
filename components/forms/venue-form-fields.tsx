@@ -3,10 +3,10 @@ import { TextInput } from "./text-input";
 import * as React from "react";
 import { useGetCitiesQuery, useGetTimezonesQuery } from "../../store/apiSlice";
 import { SelectInput } from "./select-input";
-import { makeSlugUrl } from "../../utils/slug";
 import CountryField from "./countries-field";
 import ProvincesField from "./provinces-field";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
+import usePlatformUrl from "@hooks/platform-url";
 
 export type VenueValues = {
   id?: string;
@@ -41,8 +41,9 @@ export function VenueFormFields({
 }: VenueFormFieldsProps) {
   const { data: timezones } = useGetTimezonesQuery();
   const { data: cities } = useGetCitiesQuery();
+  const { makeUrl } = usePlatformUrl();
 
-  if (!timezones || !cities) return <>Loading...</>;
+  if (!timezones || !cities || !makeUrl) return <>Loading...</>;
   return (
     <Formik initialValues={initialValues} onSubmit={onSubmit}>
       {(props) => (
@@ -61,7 +62,7 @@ export function VenueFormFields({
               ]}
             />
             <TextInput
-              label={`Your page: ${makeSlugUrl(props.values.slug)}`}
+              label={`Your page: ${makeUrl("/" + props.values.slug)}`}
               name="slug"
               type="text"
             />
