@@ -46,13 +46,14 @@ export const initializeAccounts = createAsyncThunk(
       return;
     }
     const accountId = localStorage.getItem("accountId");
+    const api_token = localStorage.getItem("api_token");
     if (accountId) {
       const account: Account = (
         await axios.get(
           `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/accounts/${accountId}`,
           {
             withCredentials: true,
-            headers: { "x-medusa-access-token": `${adminUser.api_token}` },
+            headers: { "x-medusa-access-token": api_token },
           },
         )
       ).data;
@@ -63,7 +64,7 @@ export const initializeAccounts = createAsyncThunk(
           `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/admin/accounts`,
           {
             withCredentials: true,
-            headers: { "x-medusa-access-token": `${adminUser.api_token}` },
+            headers: { "x-medusa-access-token": api_token },
           },
         )
       ).data;

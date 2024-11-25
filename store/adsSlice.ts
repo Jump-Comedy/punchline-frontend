@@ -463,18 +463,6 @@ export const adsSlice = createApi({
         };
       },
     }),
-    createSpoofUser: builder.mutation<any, string>({
-      query: (user_id) => ({
-        url: `/api/users/${user_id}/spoof`,
-        method: "POST",
-      }),
-    }),
-    deleteSpoofUser: builder.mutation<any, void>({
-      query: () => ({
-        url: `/api/users/spoof`,
-        method: "DELETE",
-      }),
-    }),
     postFeaturedReview: builder.mutation<
       any,
       { review_id: string; product_ids: string[] }
@@ -1503,8 +1491,6 @@ export const {
   usePostFeaturedReviewMutation,
   useLazyGetPriceBasedVariantPriceRangeQuery,
   useLazyGetSeatPricesQuery,
-  useCreateSpoofUserMutation,
-  useDeleteSpoofUserMutation,
   useLazyGetCheckoutFieldReportQuery,
   useUpdateIsEnabledForCheckoutFieldMutation,
   useUpdateAdditionalCheckoutFieldMutation,

@@ -2,10 +2,7 @@
 import { useSelector } from "react-redux";
 import { selectAdmin, setAdmin } from "../store/user-slice";
 import { useEffect, useState } from "react";
-import {
-  useLazyGetAdminUserByTokenQuery,
-  useLazyGetAdminUserQuery,
-} from "../store/apiSlice";
+import { useLazyGetAdminUserByTokenQuery } from "../store/apiSlice";
 import { useAppDispatch } from "../store/store";
 import { useRouter, useSearchParams } from "next/navigation";
 import { User } from "@medusajs/medusa";
@@ -13,7 +10,6 @@ import { AccountPrivilegesBare, AuthError } from "../models/models";
 import { selectAccount } from "../store/account-slice";
 import _ from "lodash";
 import { usePostHog } from "posthog-js/react";
-
 export const ROLE_ADMIN = "admin";
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
@@ -40,23 +36,17 @@ export function useAdminUser(
   const [accountPrivileges, setAccountPrivileges] = useState<
     AccountPrivilegesBare[]
   >([]);
-  const [getAdminUser] = useLazyGetAdminUserQuery();
   const [getAdminUserByToken] = useLazyGetAdminUserByTokenQuery();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const account = useSelector(selectAccount);
   const posthog = usePostHog();
   const token = useSearchParams().get("token");
-
   useEffect(() => {
     const load = async () => {
-      let result;
-      if (token) {
-        result = await getAdminUserByToken(token);
-      } else {
-        result = await getAdminUser();
-      }
-      const { data, isError } = result;
+      const { data, isError } = await getAdminUserByToken(
+        token ? token : (localStorage.getItem("api_token") as string),
+      );
 
       if (!isError && isAdminUser(data)) {
         dispatch(setAdmin(data));

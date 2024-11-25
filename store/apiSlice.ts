@@ -512,12 +512,6 @@ export const apiSlice = createApi({
         body: { spoofedUserId: userId },
       }),
     }),
-    deleteSpoofedUser: builder.mutation({
-      query: () => ({
-        url: `/admin/users/spoof`,
-        method: "DELETE",
-      }),
-    }),
     getProductDetail: builder.query<
       Product,
       { productId: string; regionId: string; cart_id: string }
@@ -1768,7 +1762,6 @@ export const {
   useGetAccountLinksNewMutation,
   useLazyGetPaymentAccountsQuery,
   useLazyGetProductDetailQuery,
-  useDeleteSpoofedUserMutation,
   useSpoofUserMutation,
   useUpdateProductCategoryMutation,
   useGetProductCategoryQuery,
