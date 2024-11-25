@@ -10,7 +10,7 @@ export default function Login() {
           headline={"Customer"}
           headlineColor={BrandColor.RED}
           subtitle={"You buy tickets to comedy shows."}
-          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${window.location.href}`}
+          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=https://www.jumpcomedy.com`}
           actionText={"Login"}
         />
 
