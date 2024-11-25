@@ -17,7 +17,9 @@ function getGoogleQuery(venue: VenueModel) {
   return `${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`;
 }
 function getGoogleMapsLink(venue: VenueModel): string {
-  return `https://maps.google.com/?q=${getGoogleQuery(venue)}`;
+  return venue.maps_url
+    ? venue.maps_url
+    : `https://maps.google.com/?q=${getGoogleQuery(venue)}`;
 }
 
 function getGoogleMapsApiKey(): string {

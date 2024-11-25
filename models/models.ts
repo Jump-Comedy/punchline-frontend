@@ -46,6 +46,7 @@ export interface Venue {
   providerPlaceId?: string;
   is_virtual: boolean;
   is_show_follow_option_enabled: boolean;
+  maps_url: string;
 }
 
 export type OrderNote = {
