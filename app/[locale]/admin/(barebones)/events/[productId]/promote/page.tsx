@@ -94,7 +94,7 @@ export default function Page({ params }: any) {
           description: product.description as string,
           venue_name: product.venueArrangement.venue.name,
           venue_address: getVenueAddress(product.venueArrangement.venue),
-          permalink: makeUrl(`e/${product.handle}`),
+          permalink: makeUrl(`/e/${product.handle}`),
           showtime: getCondensedShowtimes(product),
         }}
       />
