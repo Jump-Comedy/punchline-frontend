@@ -117,6 +117,11 @@ export const apiSlice = createApi({
       transformResponse: (response: { user: User | undefined | AuthError }) =>
         response.user,
     }),
+    getAdminUserByToken: builder.query<User | undefined | AuthError, string>({
+      query: (token) => ({ url: `/store/admin-user`, params: { token } }),
+      transformResponse: (response: { user: User | undefined | AuthError }) =>
+        response.user,
+    }),
     logoutAdminUser: builder.mutation<void, void>({
       query: () => ({
         url: `/admin/auth`,
@@ -1610,6 +1615,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetAdminUserByTokenQuery,
   useSwapPartialTicketsMutation,
   useGetStatsForProductsMutation,
   useUpdateGiftCardProductCategoryRestrictionsMutation,
