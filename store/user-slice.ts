@@ -31,6 +31,10 @@ const userSlice = createSlice({
     },
     setCustomer(state, action) {
       state.customer = action.payload;
+      localStorage.setItem(
+        "customer_api_token",
+        action.payload.metadata?.api_token,
+      );
     },
   },
 });

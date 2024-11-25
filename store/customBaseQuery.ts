@@ -16,8 +16,11 @@ const baseQuery = fetchBaseQuery({
       );
     }
     const customer = (getState() as any).user.customer;
-    if (customer && customer.metadata) {
-      headers.set("x-medusa-access-token", `${customer.metadata.api_token}`);
+    if (customer) {
+      headers.set(
+        "x-medusa-access-token",
+        localStorage.getItem("customer_api_token") as string,
+      );
     }
     return headers;
   },

@@ -105,8 +105,8 @@ export const apiSlice = createApi({
   baseQuery: baseQueryWithReauth,
   // The "endpoints" represent operations and requests for this server
   endpoints: (builder) => ({
-    getCustomerUser: builder.query<Customer | AuthError, void>({
-      query: () => `/store/auth`,
+    getCustomerUser: builder.query<Customer | AuthError, string>({
+      query: (token) => ({ url: `/store/customer-user`, params: { token } }),
       transformResponse: (response: any) =>
         response.customer
           ? (response.customer as Customer)
@@ -163,7 +163,7 @@ export const apiSlice = createApi({
       { input: PaginationInput }
     >({
       query: (obj) =>
-        `/store/customers/me/orders?limit=${obj.input.limit}&offset=${obj.input.offset}`,
+        `/store/authenticated/orders?limit=${obj.input.limit}&offset=${obj.input.offset}`,
     }),
     getCustomers: builder.query<PaginatedList<Customer>, PaginationInput>({
       query: (input) =>

@@ -26,17 +26,25 @@ import getMenuItemResolvedUrl from "@utils/get-menu-item-resolved-url";
 import getMenuItemResolvedLabel from "@utils/get-menu-item-resolved-label";
 import ReferrerDetector from "@components/referrer-detector";
 import StoreFooter from "@components/store-layout/store-footer";
+import { useSearchParams } from "next/navigation";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { loggedIn } = useStoreUser();
+  const token = useSearchParams().get("token");
   const [getCustomerUser, getCustomerUserStatus] =
     useLazyGetCustomerUserQuery();
   const dispatch = useAppDispatch();
   const posthog = usePostHog();
   useEffect(() => {
     const load = async () => {
-      const result: Customer = (await getCustomerUser()).data as Customer;
+      const result: Customer = (
+        await getCustomerUser(
+          token
+            ? token
+            : (localStorage.getItem("customer_api_token") as string),
+        )
+      ).data as Customer;
       if (result) {
         posthog.identify(result.id, { email: result.email });
         dispatch(setCustomer(result));
@@ -45,7 +53,7 @@ export default function StoreLayout({ children }: any) {
     if (!loggedIn) {
       load();
     }
-  }, [getCustomerUser, dispatch, loggedIn, posthog]);
+  }, [getCustomerUser, dispatch, loggedIn, posthog, token]);
 
   const brand = useSelector(selectBrand);
   const site_background_color = useSelector(

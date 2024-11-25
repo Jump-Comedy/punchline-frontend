@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useState } from "react";
 import ActionCard, { BrandColor } from "@components/action-card";
 
 export default function Login() {
@@ -10,7 +9,7 @@ export default function Login() {
           headline={"Customer"}
           headlineColor={BrandColor.RED}
           subtitle={"You buy tickets to comedy shows."}
-          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=https://www.jumpcomedy.com`}
+          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/customer?returnTo=${window.location.href}`}
           actionText={"Login"}
         />
 

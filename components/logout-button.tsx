@@ -9,6 +9,7 @@ export default function LogoutButton() {
   const logout = (e: any) => {
     e.preventDefault();
     logoutCustomer().then(() => {
+      localStorage.removeItem("customer_api_token");
       window.location.href = "/";
     });
   };
