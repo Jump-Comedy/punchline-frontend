@@ -29,12 +29,13 @@ export const consolidatedShowtimes = (
           (v.virtual_event_timezone ? ` ${v.virtual_event_timezone}` : ""),
       );
   }
+  showtimes = _.uniq(showtimes);
   if (!showPast && showtimes.length > 2) {
     return showtimes.slice(0, 2).concat("More...");
   } else if (showPast && showtimes.length > 2) {
     return [`${showtimes.length} shows`];
   }
-  return [...new Set(showtimes)];
+  return showtimes;
 };
 export const cheapestVariant = (
   variants: ProductVariant[],
