@@ -8,6 +8,7 @@ export default function useLogoutAdminUser() {
   const logout = async () => {
     logoutAdminUser();
     localStorage.removeItem("accountId");
+    localStorage.removeItem("api_token");
     posthog.reset();
     window.location.href = `${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/logout`;
   };
