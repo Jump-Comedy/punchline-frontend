@@ -105,22 +105,22 @@ export const apiSlice = createApi({
   baseQuery: baseQueryWithReauth,
   // The "endpoints" represent operations and requests for this server
   endpoints: (builder) => ({
-    getCustomerUser: builder.query<Customer | AuthError, string>({
-      query: (token) => ({ url: `/store/customer-user`, params: { token } }),
-      transformResponse: (response: any) =>
-        response.customer
-          ? (response.customer as Customer)
-          : (response as AuthError),
+    getCustomerUser: builder.mutation<Customer, string>({
+      query: (token) => ({
+        url: "/store/customer-user",
+        body: { token },
+        method: "POST",
+      }),
+      transformResponse: (response: { customer: Customer }) =>
+        response.customer,
     }),
-    getAdminUser: builder.query<User | undefined | AuthError, void>({
-      query: () => `/admin/auth`,
-      transformResponse: (response: { user: User | undefined | AuthError }) =>
-        response.user,
-    }),
-    getAdminUserByToken: builder.query<User | undefined | AuthError, string>({
-      query: (token) => ({ url: `/store/admin-user`, params: { token } }),
-      transformResponse: (response: { user: User | undefined | AuthError }) =>
-        response.user,
+    getAdminUserByToken: builder.mutation<User, string>({
+      query: (token) => ({
+        url: "/store/admin-user",
+        body: { token },
+        method: "POST",
+      }),
+      transformResponse: (response: { user: User }) => response.user,
     }),
     logoutAdminUser: builder.mutation<void, void>({
       query: () => ({
@@ -1609,7 +1609,7 @@ export const apiSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useLazyGetAdminUserByTokenQuery,
+  useGetAdminUserByTokenMutation,
   useSwapPartialTicketsMutation,
   useGetStatsForProductsMutation,
   useUpdateGiftCardProductCategoryRestrictionsMutation,
@@ -1802,9 +1802,8 @@ export const {
   useDeleteProductMutation,
   useGetAdminUsersQuery,
   useLogoutCustomerMutation,
-  useLazyGetCustomerUserQuery,
+  useGetCustomerUserMutation,
   useLogoutAdminUserMutation,
-  useLazyGetAdminUserQuery,
   useGetCurrenciesQuery,
   useLazyGetOrdersForLoggedInAdminUserQuery,
   useLazyGetCustomersQuery,

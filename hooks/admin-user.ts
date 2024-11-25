@@ -2,7 +2,6 @@
 import { useSelector } from "react-redux";
 import { selectAdmin, setAdmin } from "../store/user-slice";
 import { useEffect, useState } from "react";
-import { useLazyGetAdminUserByTokenQuery } from "../store/apiSlice";
 import { useAppDispatch } from "../store/store";
 import { useRouter, useSearchParams } from "next/navigation";
 import { User } from "@medusajs/medusa";
@@ -10,6 +9,7 @@ import { AccountPrivilegesBare, AuthError } from "../models/models";
 import { selectAccount } from "../store/account-slice";
 import _ from "lodash";
 import { usePostHog } from "posthog-js/react";
+import { useGetAdminUserByTokenMutation } from "@store/apiSlice";
 export const ROLE_ADMIN = "admin";
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
@@ -36,7 +36,7 @@ export function useAdminUser(
   const [accountPrivileges, setAccountPrivileges] = useState<
     AccountPrivilegesBare[]
   >([]);
-  const [getAdminUserByToken] = useLazyGetAdminUserByTokenQuery();
+  const [getAdminUserByToken] = useGetAdminUserByTokenMutation();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const account = useSelector(selectAccount);
@@ -44,16 +44,21 @@ export function useAdminUser(
   const token = useSearchParams().get("token");
   useEffect(() => {
     const load = async () => {
-      const { data, isError } = await getAdminUserByToken(
-        token ? token : (localStorage.getItem("api_token") as string),
-      );
+      let user;
+      try {
+        user = await getAdminUserByToken(
+          token ? token : (localStorage.getItem("api_token") as string),
+        ).unwrap();
+      } catch (e) {
+        // ignore
+      }
 
-      if (!isError && isAdminUser(data)) {
-        dispatch(setAdmin(data));
-        setLoggedInFields(data);
+      if (user) {
+        dispatch(setAdmin(user));
+        setLoggedInFields(user);
         posthog.identify(
-          data.id, // Replace 'distinct_id' with your user's unique identifier
-          { email: data.email, name: data.first_name + " " + data.last_name }, // optional: set additional user properties
+          user.id, // Replace 'distinct_id' with your user's unique identifier
+          { email: user.email, name: user.first_name + " " + user.last_name }, // optional: set additional user properties
         );
       } else if (redirectIfLoggedOut) {
         router.push("/admin/not-logged-in");
@@ -126,7 +131,7 @@ export function useAdminUser(
 
   return {
     loggedIn: adminUser !== undefined,
-    apiToken: adminUser?.api_token,
+    apiToken: localStorage.getItem("api_token") as string,
     email: adminUser?.email,
     id: adminUser?.id,
     participant: adminUser?.participant,

@@ -22,7 +22,7 @@ const userSlice = createSlice({
       const api_token = localStorage.getItem("api_token");
       if (api_token) {
         const decoded = jwt.decode(api_token) as { is_spoofed: boolean };
-        if (!decoded.is_spoofed) {
+        if (!decoded?.is_spoofed) {
           localStorage.setItem("api_token", action.payload.api_token);
         }
       } else {

@@ -3,9 +3,7 @@ import { Dialog, Transition } from "@headlessui/react";
 import { MenuIcon, XIcon } from "@heroicons/react/outline";
 import StoreNav from "../store-nav";
 import Messages from "../messages";
-import { useLazyGetCustomerUserQuery } from "@store/apiSlice";
 import { useAppDispatch } from "@store/store";
-import { Customer, MenuItem } from "@models/models";
 import { setCustomer } from "@store/user-slice";
 import { useStoreUser } from "@hooks/store-user";
 import Link from "next/link";
@@ -27,27 +25,28 @@ import getMenuItemResolvedLabel from "@utils/get-menu-item-resolved-label";
 import ReferrerDetector from "@components/referrer-detector";
 import StoreFooter from "@components/store-layout/store-footer";
 import { useSearchParams } from "next/navigation";
+import { useGetCustomerUserMutation } from "@store/apiSlice";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { loggedIn } = useStoreUser();
   const token = useSearchParams().get("token");
-  const [getCustomerUser, getCustomerUserStatus] =
-    useLazyGetCustomerUserQuery();
+  const [getCustomerUser] = useGetCustomerUserMutation();
   const dispatch = useAppDispatch();
   const posthog = usePostHog();
   useEffect(() => {
     const load = async () => {
-      const result: Customer = (
-        await getCustomerUser(
-          token
-            ? token
-            : (localStorage.getItem("customer_api_token") as string),
-        )
-      ).data as Customer;
-      if (result) {
-        posthog.identify(result.id, { email: result.email });
-        dispatch(setCustomer(result));
+      try {
+        const token_to_send = token
+          ? token
+          : localStorage.getItem("customer_api_token");
+        if (token_to_send) {
+          const customer = await getCustomerUser(token_to_send).unwrap();
+          posthog.identify(customer.id, { email: customer.email });
+          dispatch(setCustomer(customer));
+        }
+      } catch (e) {
+        // ignore
       }
     };
     if (!loggedIn) {
