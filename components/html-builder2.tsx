@@ -156,7 +156,10 @@ export default function HtmlBuilder2({
   // Save the data to your database
   const internalSave = (data: any) => {
     const html = renderToStaticMarkup(<Render config={config} data={data} />);
-    onSave(data, `<html><body>${html}</body></html>`);
+    onSave(
+      data,
+      `<html><head><style>body {font-family: arial}</style></head><body>${html}</body></html>`,
+    );
   };
 
   // Save the data to your database
