@@ -23,6 +23,7 @@ import { useErrorHandler } from "@hooks/error-handler";
 import { FaX } from "react-icons/fa6";
 import usePaginationContext from "@hooks/pagination-params";
 import PaginationControls from "@components/pagination-controls";
+import { formatDate } from "@jumpcomedy/utils";
 
 export default function Page({ params }: any) {
   const [search_params, setSearchParams] = useState({
@@ -125,11 +126,9 @@ export default function Page({ params }: any) {
           <TableWrapper>
             <thead className="bg-gray-50">
               <TableColumn heading={true}>&nbsp;</TableColumn>
-              <TableColumn heading={true}>Name</TableColumn>
               <TableColumn heading={true}>Email</TableColumn>
-              <TableColumn heading={true}>City</TableColumn>
-              <TableColumn heading={true}>Province</TableColumn>
-              <TableColumn heading={true}>Country</TableColumn>
+              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>Location</TableColumn>
               <TableColumn heading={true}>Labels</TableColumn>
               <TableColumn heading={true}>Edit</TableColumn>
               <TableColumn heading={true}>Activities</TableColumn>
@@ -156,11 +155,24 @@ export default function Page({ params }: any) {
                       }}
                     />
                   </TableColumn>
+                  <TableColumn>
+                    {s.subscriber.email}
+                    <div className={"text-gray-500 text-xs"}>
+                      {formatDate(s.created_at, {
+                        hide_day: true,
+                        hide_year_if_current: true,
+                      })}
+                    </div>
+                  </TableColumn>
                   <TableColumn>{s.subscriber.name}</TableColumn>
-                  <TableColumn>{s.subscriber.email}</TableColumn>
-                  <TableColumn>{s.subscriber.city}</TableColumn>
-                  <TableColumn>{s.subscriber.province}</TableColumn>
-                  <TableColumn>{s.subscriber.country}</TableColumn>
+                  <TableColumn>
+                    {s.subscriber.city}
+                    {s.subscriber.province && (
+                      <div className={"text-gray-500 text-xs"}>
+                        {s.subscriber.province} {s.subscriber.country}
+                      </div>
+                    )}
+                  </TableColumn>
                   <TableColumn>
                     {s.labels.map((l) => (
                       <span
