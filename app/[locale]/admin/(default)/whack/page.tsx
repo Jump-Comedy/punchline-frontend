@@ -15,6 +15,10 @@ export default function Page() {
   const spoofUserHandler = useErrorHandler(
     async (userId: string) => {
       const result = await spoofUser(userId).unwrap();
+      localStorage.setItem(
+        "previous_api_token",
+        localStorage.getItem("api_token"),
+      );
       localStorage.setItem("api_token", result.api_token);
       localStorage.removeItem("accountId");
       dispatch(initializeAccounts());
@@ -27,7 +31,12 @@ export default function Page() {
   const deleteSpoofedUserHandler = useErrorHandler(
     async () => {
       localStorage.removeItem("accountId");
-      localStorage.removeItem("api_token");
+      const previous = localStorage.getItem("previous_api_token");
+
+      if (previous) {
+        localStorage.setItem("api_token", previous);
+        dispatch(initializeAccounts());
+      }
     },
     { successMessage: "Spoofed user removed." },
   );
