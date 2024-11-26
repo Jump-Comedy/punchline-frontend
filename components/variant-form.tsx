@@ -128,6 +128,25 @@ export default function VariantForm({
           <GridItem label={"Inventory"}>
             <VariantInventory variant={variant} onSave={onSave} />
           </GridItem>
+          <GridItem
+            label={"Title"}
+            tooltip={
+              "Shown right on the ticket and next to show information. Fill this out if you want the user to read something for sure."
+            }
+          >
+            <EditableField
+              initialValues={{
+                name: "title",
+                value: variant.title,
+                variant_id: variant.id,
+              }}
+              onSave={handleVariantAttributeSave}
+              display={variant.title}
+              emptyDisplay={"No title exists"}
+            >
+              {(props: any) => <TextInput name={"value"} label={"Title"} />}
+            </EditableField>
+          </GridItem>
           <div>
             {showMore && (
               <div>
@@ -200,27 +219,6 @@ export default function VariantForm({
                             : null
                         }
                       />
-                    )}
-                  </EditableField>
-                </GridItem>
-                <GridItem
-                  label={"Title"}
-                  tooltip={
-                    "Shown right on the ticket and next to show information. Fill this out if you want the user to read something for sure."
-                  }
-                >
-                  <EditableField
-                    initialValues={{
-                      name: "title",
-                      value: variant.title,
-                      variant_id: variant.id,
-                    }}
-                    onSave={handleVariantAttributeSave}
-                    display={variant.title}
-                    emptyDisplay={"No title exists"}
-                  >
-                    {(props: any) => (
-                      <TextInput name={"value"} label={"Subtitle"} />
                     )}
                   </EditableField>
                 </GridItem>
