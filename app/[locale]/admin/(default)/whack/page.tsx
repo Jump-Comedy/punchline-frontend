@@ -3,9 +3,12 @@ import { useGetAdminUsersQuery, useSpoofUserMutation } from "@store/apiSlice";
 import { User } from "@medusajs/medusa";
 import * as React from "react";
 import { useErrorHandler } from "@hooks/error-handler";
+import { useAppDispatch } from "@store/store";
+import { initializeAccounts } from "@store/account-slice";
 
 export default function Page() {
   const { data: users = [], isLoading } = useGetAdminUsersQuery();
+  const dispatch = useAppDispatch();
 
   const [spoofUser] = useSpoofUserMutation();
 
@@ -14,6 +17,7 @@ export default function Page() {
       const result = await spoofUser(userId).unwrap();
       localStorage.setItem("api_token", result.api_token);
       localStorage.removeItem("accountId");
+      dispatch(initializeAccounts());
     },
     {
       successMessage: "User spoofed",
