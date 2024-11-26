@@ -15,10 +15,10 @@ export default function Page() {
   const spoofUserHandler = useErrorHandler(
     async (userId: string) => {
       const result = await spoofUser(userId).unwrap();
-      localStorage.setItem(
-        "previous_api_token",
-        localStorage.getItem("api_token"),
-      );
+      const token = localStorage.getItem("api_token");
+      if (token) {
+        localStorage.setItem("previous_api_token", token);
+      }
       localStorage.setItem("api_token", result.api_token);
       localStorage.removeItem("accountId");
       dispatch(initializeAccounts());
