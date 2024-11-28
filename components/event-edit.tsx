@@ -33,6 +33,7 @@ import ProductFeaturedProducts from "@components/fields/product-featured-product
 import ProductOnSaleNotificationEmailMessage from "@components/fields/product-on-sale-notification-email-message";
 import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 import ProductBrand from "@components/fields/product-brand";
+import EditableToggleField from "@components/forms/editable-toggle-field";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -282,6 +283,24 @@ export default function EventEdit({
                 </GridItem>
               </>
             )}
+            <GridItem
+              label={"Hide Venue"}
+              tooltip={"This is for Don't Tell-style shows"}
+            >
+              <EditableToggleField
+                defaultChecked={product.is_venue_hidden}
+                offValue={false}
+                onValue={true}
+                onText={`Venue is currently hidden on the event page`}
+                offText={`Venue is currently being shown on the event page`}
+                onSave={async (value: string) => {
+                  await handleAttributeSave({
+                    name: "is_venue_hidden",
+                    value,
+                  });
+                }}
+              />
+            </GridItem>
           </div>
         )}
       </div>

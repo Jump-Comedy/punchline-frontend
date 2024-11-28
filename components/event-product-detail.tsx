@@ -250,10 +250,12 @@ export default function EventProductDetail({ product }: { product: Product }) {
           {!product.is_giftcard && (
             <div>
               <MoreFromCreatorLink product={product} />
-              <Venue
-                show_map={product.brand.is_map_shown_on_event_page}
-                venue={product.venueArrangement.venue}
-              />
+              {!product.is_venue_hidden && (
+                <Venue
+                  show_map={product.brand.is_map_shown_on_event_page}
+                  venue={product.venueArrangement.venue}
+                />
+              )}
             </div>
           )}
         </div>
