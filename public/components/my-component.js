@@ -1,10 +1,9 @@
-import { proxyCustomElement, HTMLElement, h } from '@stencil/core/internal/client';
-import { f as format } from './utils.js';
+import { p as proxyCustomElement, H, f as format, h } from './p-87c9d164.js';
 
 const myComponentCss = ":host{display:block}";
 const MyComponentStyle0 = myComponentCss;
 
-const MyComponent$1 = /*@__PURE__*/ proxyCustomElement(class MyComponent extends HTMLElement {
+const MyComponent$1 = /*@__PURE__*/ proxyCustomElement(class MyComponent extends H {
     constructor() {
         super();
         this.__registerHost();
@@ -38,7 +37,6 @@ function defineCustomElement$1() {
             break;
     } });
 }
-defineCustomElement$1();
 
 const MyComponent = MyComponent$1;
 const defineCustomElement = defineCustomElement$1;
