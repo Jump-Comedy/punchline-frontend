@@ -301,6 +301,26 @@ export default function EventEdit({
                 }}
               />
             </GridItem>
+            <GridItem
+              label={"Reviews Enabled"}
+              tooltip={
+                "Control whether the customer is asked for a review after the show"
+              }
+            >
+              <EditableToggleField
+                defaultChecked={product.is_review_enabled}
+                offValue={false}
+                onValue={true}
+                onText={`An email asking for a review will be sent to customer`}
+                offText={`Customer reviews are disabled`}
+                onSave={async (value: string) => {
+                  await handleAttributeSave({
+                    name: "is_review_enabled",
+                    value,
+                  });
+                }}
+              />
+            </GridItem>
           </div>
         )}
       </div>

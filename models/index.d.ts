@@ -76,5 +76,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     on_sale_notification_email_message: string;
     pre_sale_code: string;
     is_venue_hidden: boolean;
+    is_review_enabled: boolean;
   }
 }
