@@ -41,16 +41,19 @@ export function useAdminUser(
   const router = useRouter();
   const account = useSelector(selectAccount);
   const posthog = usePostHog();
-  const token = useSearchParams().get("token");
+  const token_in_query_string = useSearchParams().get("token");
   useEffect(() => {
     const load = async () => {
+      const token = token_in_query_string
+        ? token_in_query_string
+        : (localStorage.getItem("api_token") as string);
       let user;
-      try {
-        user = await getAdminUserByToken(
-          token ? token : (localStorage.getItem("api_token") as string),
-        ).unwrap();
-      } catch (e) {
-        // ignore
+      if (token) {
+        try {
+          user = await getAdminUserByToken(token).unwrap();
+        } catch (e) {
+          // ignore
+        }
       }
 
       if (user) {
