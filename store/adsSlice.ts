@@ -1401,11 +1401,22 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: ContestDiscountCode }) =>
         response.data,
     }),
+    updateContestDiscountCodeSetting: builder.mutation<
+      void,
+      { name: string; value: any; contest_discount_code_id: number }
+    >({
+      query: (payload) => ({
+        url: `/api/contest-discount-codes/${payload.contest_discount_code_id}/settings`,
+        method: "POST",
+        body: { ...payload, contest_discount_id: undefined },
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateContestDiscountCodeSettingMutation,
   useUpdateContestDiscountCodeMutation,
   useLazyGetContestDiscountCodeQuery,
   useCreateContestDiscountCodeMutation,

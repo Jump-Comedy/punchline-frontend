@@ -1,5 +1,8 @@
 "use client";
-import { useGetContestQuery } from "@store/adsSlice";
+import {
+  useGetContestQuery,
+  useUpdateContestDiscountCodeSettingMutation,
+} from "@store/adsSlice";
 import * as React from "react";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
@@ -12,11 +15,26 @@ import EmptyListState from "@components/empty-list-state";
 import { PageNameNew } from "@components/page-name-new";
 import { useState } from "react";
 import ContestDiscountCodeForm from "@components/contest-discount-code-form";
+import EditableToggleField from "@components/forms/editable-toggle-field";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
-  const { data: contest } = useGetContestQuery(params.contestId);
+  const { data: contest, refetch } = useGetContestQuery(params.contestId);
+  const [updateContestDiscountCodeSetting] =
+    useUpdateContestDiscountCodeSettingMutation();
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingDiscountCode, setEditingDiscountCode] = useState<number>();
+  const updateSetting = useErrorHandler(
+    async (values: { name: string; value: any; id: number }) => {
+      await updateContestDiscountCodeSetting({
+        name: values.name,
+        value: values.value,
+        contest_discount_code_id: values.id,
+      }).unwrap();
+      refetch();
+    },
+    { successMessage: "Saved successfully" },
+  );
   if (!contest) return <div>Loading...</div>;
 
   return (
@@ -39,7 +57,8 @@ export default function Page({ params }: any) {
           <thead className="bg-gray-50">
             <TableColumn heading={true}>Name</TableColumn>
             <TableColumn heading={true}>Awarded</TableColumn>
-            <TableColumn heading={true}>Description</TableColumn>
+            <TableColumn heading={true}>Customer Message</TableColumn>
+            <TableColumn heading={true}>Enabled</TableColumn>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {contest.discount_codes.map((dc) => (
@@ -72,6 +91,20 @@ export default function Page({ params }: any) {
                   are sent to customer
                 </TableColumn>
                 <TableColumn>{dc.description}</TableColumn>
+                <TableColumn>
+                  <EditableToggleField
+                    defaultChecked={dc.is_enabled}
+                    onValue={true}
+                    offValue={false}
+                    onSave={(value) =>
+                      updateSetting({
+                        name: "is_enabled",
+                        value,
+                        id: dc.id,
+                      })
+                    }
+                  />
+                </TableColumn>
               </tr>
             ))}
           </tbody>
@@ -85,14 +118,20 @@ export default function Page({ params }: any) {
 
       {showAddModal && (
         <ContestDiscountCodeForm
-          onSuccess={() => setShowAddModal(false)}
+          onSuccess={() => {
+            setShowAddModal(false);
+            refetch();
+          }}
           onClose={() => setShowAddModal(false)}
           contest_id={contest.id}
         />
       )}
       {editingDiscountCode && (
         <ContestDiscountCodeForm
-          onSuccess={() => setEditingDiscountCode(undefined)}
+          onSuccess={() => {
+            setEditingDiscountCode(undefined);
+            refetch();
+          }}
           onClose={() => setEditingDiscountCode(undefined)}
           contest_id={contest.id}
           contest_discount_code_id={editingDiscountCode}
