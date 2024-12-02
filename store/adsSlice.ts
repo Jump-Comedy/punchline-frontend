@@ -13,6 +13,7 @@ import {
   Campaign,
   City,
   Contest,
+  ContestDiscountCode,
   ContestEntry,
   DomainConfig,
   EventListFilterTypes,
@@ -1373,11 +1374,41 @@ export const adsSlice = createApi({
         body: { ...payload, campaign_id: undefined },
       }),
     }),
+    createContestDiscountCode: builder.mutation<
+      void,
+      SaveContestDiscountCodeRequest
+    >({
+      query: (payload) => ({
+        url: `/api/contest-discount-codes`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    updateContestDiscountCode: builder.mutation<
+      void,
+      SaveContestDiscountCodeRequest
+    >({
+      query: (payload) => ({
+        url: `/api/contest-discount-codes/${payload.id}`,
+        method: "POST",
+        body: { ...payload, id: undefined },
+      }),
+    }),
+    getContestDiscountCode: builder.query<ContestDiscountCode, number>({
+      query: (contest_discount_code_id) => ({
+        url: `/api/contest-discount-codes/${contest_discount_code_id}`,
+      }),
+      transformResponse: (response: { data: ContestDiscountCode }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateContestDiscountCodeMutation,
+  useLazyGetContestDiscountCodeQuery,
+  useCreateContestDiscountCodeMutation,
   useUpdateCampaignEmailContentMutation,
   useLazyGetTemplatesQuery,
   useCreateTemplateMutation,
@@ -1539,6 +1570,18 @@ export const {
   useLazyGetAdPlatformAccountsQuery,
   useUpdateMetaAdAccountsMutation,
 } = adsSlice;
+
+export type SaveContestDiscountCodeRequest = {
+  id?: number;
+  contest_id: number;
+  reason: string;
+  name: string;
+  quantity: number;
+  prize_id?: number;
+  discount_type: string;
+  discount_value: number;
+  description: string;
+};
 
 interface CreateMenuRequest {
   brand_id: string;

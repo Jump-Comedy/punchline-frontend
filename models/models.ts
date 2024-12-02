@@ -493,6 +493,20 @@ export type Contest = {
   prizes: Prize[];
   key: string;
   inserted_at: Date;
+  discount_codes: ContestDiscountCode[];
+};
+
+export type ContestDiscountCode = {
+  id: number;
+  name: string;
+  quantity: number;
+  reason: string;
+  description: string;
+  discount_type: string;
+  discount_value: number;
+  is_enabled: boolean;
+  prize: Prize;
+  inserted_at: Date;
 };
 
 export type ContestEntry = {
