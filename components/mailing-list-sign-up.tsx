@@ -34,7 +34,7 @@ export default function MailingListSignUp({
   return (
     <div
       className={
-        "flex w-full sm:w-fit p-4  rounded-xl bg-gray-100 items-center justify-center"
+        "flex w-full sm:w-fit p-4  rounded-xl bg-gray-100  items-center justify-center"
       }
     >
       <Formik
@@ -53,7 +53,7 @@ export default function MailingListSignUp({
             title={"Subscribed successfully"}
           />
         ) : (
-          <Form className={"flex flex-col gap-y-4"}>
+          <Form className={"flex flex-col gap-y-4 text-gray-900"}>
             <div className="sm:mx-auto sm:w-full sm:max-w-sm">
               {mailingListName && (
                 <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
