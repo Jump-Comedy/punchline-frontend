@@ -12,10 +12,10 @@ export default function CartButton() {
   return (
     <Link href="/store/cart" className="group -m-2 p-2 flex items-center">
       <ShoppingCartIcon
-        className="h-6 md:h-8 group-hover:text-black"
+        className="h-6 md:h-8 group-hover:opacity-80"
         aria-hidden="true"
       />
-      <span className="ml-2 text-sm md:text-base font-medium group-hover:text-black">
+      <span className="ml-2 text-sm md:text-base font-medium group-hover:opacity-80">
         {getItemCount(cart)}
       </span>
       <span className="sr-only">items in cart, view bag</span>

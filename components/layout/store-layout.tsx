@@ -131,7 +131,7 @@ export default function StoreLayout({ children }: any) {
                       <Link
                         onClick={() => setMobileMenuOpen(false)}
                         href={getMenuItemResolvedUrl(brand, page)}
-                        className="-m-2 p-2 block font-medium hover:text-black"
+                        className="-m-2 p-2 block font-medium hover:opacity-80"
                       >
                         {getMenuItemResolvedLabel(page)}
                       </Link>
@@ -142,7 +142,7 @@ export default function StoreLayout({ children }: any) {
                     <Link
                       onClick={() => setMobileMenuOpen(false)}
                       href={`/store/find-my-tickets`}
-                      className="-m-2 p-2 block font-medium hover:text-black"
+                      className="-m-2 p-2 block font-medium hover:opacity-80"
                     >
                       Find My Tickets
                     </Link>
@@ -190,7 +190,7 @@ export default function StoreLayout({ children }: any) {
                         <Link
                           key={getMenuItemResolvedLabel(page)}
                           href={getMenuItemResolvedUrl(brand, page)}
-                          className={`flex items-center text-base font-medium hover:text-gray-800 mr-1 ml-5`}
+                          className={`flex items-center text-base font-medium hover:opacity-80 mr-1 ml-5`}
                         >
                           {getMenuItemResolvedLabel(page)}
                         </Link>
@@ -198,7 +198,7 @@ export default function StoreLayout({ children }: any) {
                     {brand.show_find_tickets_menu_item && (
                       <Link
                         href={`/store/find-my-tickets`}
-                        className={`flex items-center text-base font-medium hover:text-gray-800 mr-1 ml-5`}
+                        className={`flex items-center text-base font-medium hover:opacity-80 mr-1 ml-5`}
                       >
                         Find My Tickets
                       </Link>
