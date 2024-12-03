@@ -1411,11 +1411,18 @@ export const adsSlice = createApi({
         body: { ...payload, contest_discount_id: undefined },
       }),
     }),
+    createContestDiscountCodesEmail: builder.mutation<void, number>({
+      query: (contest_id) => ({
+        url: `/api/contests/${contest_id}/discount-codes-email`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCreateContestDiscountCodesEmailMutation,
   useUpdateContestDiscountCodeSettingMutation,
   useUpdateContestDiscountCodeMutation,
   useLazyGetContestDiscountCodeQuery,

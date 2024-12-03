@@ -494,6 +494,7 @@ export type Contest = {
   key: string;
   inserted_at: Date;
   discount_codes: ContestDiscountCode[];
+  discount_codes_email: Email;
 };
 
 export type ContestDiscountCode = {
