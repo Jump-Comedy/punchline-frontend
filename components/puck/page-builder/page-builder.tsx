@@ -6,6 +6,7 @@ import { useUpdatePageEditorContentMutation } from "@store/adsSlice";
 import Link from "next/link";
 import config from "./config";
 import { Page } from "@models/models";
+import { useAccount } from "@hooks/account";
 
 type PageBuilderProps = {
   title: string;
@@ -14,6 +15,7 @@ type PageBuilderProps = {
 
 function ActionButtons({ page }: { page: Page }) {
   const puck = usePuck();
+  const { account } = useAccount();
   const [updatePageEditorContent] = useUpdatePageEditorContentMutation();
   const handleUpdatePageEditorContent = useErrorHandler(
     async (page_id: number, editor_content: any) => {
@@ -25,6 +27,7 @@ function ActionButtons({ page }: { page: Page }) {
     { successMessage: "Page saved." },
   );
 
+  if (!account) return <></>;
   return (
     <div className={"flex gap-x-2"}>
       <Link
@@ -35,7 +38,7 @@ function ActionButtons({ page }: { page: Page }) {
       </Link>
       <Link
         target={"_blank"}
-        href={`/b/${page.brand.slug}/${page.slug}`}
+        href={`${account.platform.base_url}/b/${page.brand.slug}/${page.slug}`}
         className={"btn btn-sm"}
       >
         Preview
