@@ -4,12 +4,8 @@ import React from "react";
 import { CityName } from "@components/city-name";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  consolidatedShowtimes,
-  cheapestVariant,
-} from "@utils/event-display-helpers";
+import { consolidatedShowtimes } from "@utils/event-display-helpers";
 import { formatMoneyAmount } from "@utils/price";
-import { MoneyAmount } from "@medusajs/medusa";
 import StockIndicator from "@components/stock-indicator";
 import { isProductInStock } from "@utils/cart";
 import { useSelector } from "react-redux";
@@ -17,6 +13,7 @@ import {
   BRAND_THEME_SETTING_KEYS,
   selectBrandThemeSetting,
 } from "@store/site-slice";
+import getListViewPrice from "@utils/list-view-price";
 
 export default function EventThumbnailList({
   products,
@@ -67,10 +64,7 @@ export default function EventThumbnailList({
                       </p>
                     ))}
                     <p className="text-base font-medium text-gray-900">
-                      {formatMoneyAmount(
-                        cheapestVariant(product.variants)
-                          ?.prices[0] as MoneyAmount,
-                      )}
+                      {formatMoneyAmount(getListViewPrice(product.variants))}
                     </p>
                   </div>
                   <StockIndicator inStock={isProductInStock(product)} />

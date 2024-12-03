@@ -37,17 +37,6 @@ export const consolidatedShowtimes = (
   }
   return showtimes;
 };
-export const cheapestVariant = (
-  variants: ProductVariant[],
-): ProductVariant | undefined => {
-  return variants && variants.length !== 0
-    ? _.orderBy(
-        variants,
-        [(variant) => _.get(variant, "prices[0].amount", 0)],
-        ["asc"],
-      )[0]
-    : undefined;
-};
 
 export function firstVariantCanBeAddedToCart(product: Product) {
   if (product.activeVariants.length === 0) {
