@@ -32,23 +32,25 @@ export default function StoreFooter({
           </div>
         </div>
 
-        <div
-          style={{ color: menu_link_color }}
-          className={`py-10 md:flex md:items-center md:justify-between`}
-        >
-          <div className="flex gap-4">
-            <p className="text-sm">
-              &copy; {new Date().getFullYear()} All Rights Reserved - A Property
-              of My Comedy Tickets Inc.
-            </p>
-            <a className={"text-sm"} href={"/terms-of-use.html"}>
-              Terms of Use
-            </a>
-            <a className={"text-sm"} href={"/privacy-policy.html"}>
-              Privacy Policy
-            </a>
+        {location.host === "www.jumpcomedy.com" && (
+          <div
+            style={{ color: menu_link_color }}
+            className={`py-10 md:flex md:items-center md:justify-between`}
+          >
+            <div className="flex gap-4">
+              <p className="text-sm">
+                &copy; {new Date().getFullYear()} All Rights Reserved - A
+                Property of My Comedy Tickets Inc.
+              </p>
+              <a className={"text-sm"} href={"/terms-of-use.html"}>
+                Terms of Use
+              </a>
+              <a className={"text-sm"} href={"/privacy-policy.html"}>
+                Privacy Policy
+              </a>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </footer>
   );
