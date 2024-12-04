@@ -5,6 +5,11 @@ import { VariantInfo } from "./variant-info";
 import StockIndicator from "./stock-indicator";
 import React from "react";
 import VariantPriceDisplay from "@components/variant-price-display";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 type ProductVariantOptionsProps = {
   product: Product;
@@ -17,6 +22,13 @@ export default function ProductVariantOptions({
   setVariantId,
   onPayWhatYouCanPriceChange,
 }: ProductVariantOptionsProps) {
+  const price_box_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.price_box_background_color,
+    ),
+  );
+
+  if (!price_box_background_color) return <></>;
   return (
     <>
       {product.options.map((o: ProductOption) => (
@@ -38,12 +50,12 @@ export default function ProductVariantOptions({
             ).map((v: ProductVariant) => (
               <RadioGroup.Option
                 as="div"
+                style={{ backgroundColor: price_box_background_color }}
                 onClick={() => setVariantId(v.id)}
                 key={v.id}
                 value={v.id}
                 className={({ active }) =>
                   classNames(
-                    active ? "ring-2 ring-indigo-500" : "",
                     "relative block border border-gray-300 rounded-lg p-2 cursor-pointer focus:outline-none",
                   )
                 }
@@ -80,7 +92,7 @@ export default function ProductVariantOptions({
                     )}
                     <div
                       className={classNames(
-                        active ? "border" : "border-2",
+                        active ? "border-4" : "border-4",
                         checked ? "border-indigo-500" : "border-transparent",
                         "absolute -inset-px rounded-lg pointer-events-none",
                       )}

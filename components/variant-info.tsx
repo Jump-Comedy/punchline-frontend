@@ -2,6 +2,11 @@ import { ProductVariant } from "@medusajs/medusa";
 import { Product } from "../models/models";
 import dayjs from "dayjs";
 import { formatDate } from "@jumpcomedy/utils";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 type VariantInfoProps = {
@@ -9,7 +14,34 @@ type VariantInfoProps = {
 };
 
 export function VariantInfo({ variant }: VariantInfoProps) {
-  return getVariantDisplayTitle(variant);
+  const result = getVariantDisplayTitle2(variant);
+  const price_box_showtime_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.price_box_showtime_text_color,
+    ),
+  );
+  const price_box_title_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.price_box_title_text_color,
+    ),
+  );
+
+  if (!price_box_showtime_color || !price_box_title_color) return <></>;
+  return (
+    <>
+      {result.showtime && (
+        <div
+          className={"text-md  font-semibold text-jump"}
+          style={{ color: price_box_showtime_color }}
+        >
+          {result.showtime}
+        </div>
+      )}
+      <div style={{ color: price_box_title_color }} className={"text-sm"}>
+        {result.title}
+      </div>
+    </>
+  );
 }
 
 export const getVariantShowtimeOnly = (variant: ProductVariant) => {
@@ -107,5 +139,24 @@ export const getVariantDisplayTitle = (
     );
   } else {
     return <div />;
+  }
+};
+
+export const getVariantDisplayTitle2 = (variant: ProductVariant) => {
+  const showtime =
+    formatDate(variant.startsAt) +
+    (variant.virtual_event_timezone
+      ? ` ${variant.virtual_event_timezone}`
+      : "");
+  const title = variant.title;
+  if (!title || title.trim() === "" || title === showtime) {
+    return { title: null, showtime: showtime };
+  } else if (showtime && title) {
+    return {
+      title: title,
+      showtime: variant.display_showtime ? showtime : null,
+    };
+  } else {
+    return { title: null, showtime: null };
   }
 };

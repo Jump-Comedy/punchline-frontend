@@ -32,7 +32,11 @@ import FeaturedProducts from "@components/featured-products";
 import { useCart } from "@hooks/cart";
 import { Cart } from "@medusajs/medusa";
 import PreSaleCodeForm from "@components/pre-sale-code-form";
-import { useCookies } from "react-cookie";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -85,7 +89,23 @@ export default function EventProductDetail({ product }: { product: Product }) {
     setShowAddToBag(firstVariantCanBeAddedToCart(product));
   }, [product, setVariantId, cart]);
 
-  if (product === undefined || hasPricesForCartRegion === undefined)
+  const add_to_cart_button_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color,
+    ),
+  );
+  const add_to_cart_button_text_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color,
+    ),
+  );
+
+  if (
+    product === undefined ||
+    hasPricesForCartRegion === undefined ||
+    !add_to_cart_button_background_color ||
+    !add_to_cart_button_text_color
+  )
     return <></>;
   return (
     <ProductDetailContainer product={product}>
@@ -179,6 +199,12 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                     )
                                   }
                                   disabled={loadingAddToCart}
+                                  style={{
+                                    backgroundColor:
+                                      add_to_cart_button_background_color,
+                                    color: add_to_cart_button_text_color,
+                                    border: "none",
+                                  }}
                                   className="mb-3 btn btn-primary btn-block"
                                   type={"button"}
                                 >

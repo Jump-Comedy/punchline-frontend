@@ -4,6 +4,11 @@ import React, { useEffect, useState } from "react";
 import { useCart } from "@hooks/cart";
 import { useLazyGetPriceBasedVariantPriceRangeQuery } from "@store/adsSlice";
 import getDisplayPrice from "@utils/get-display-price";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 function displayPrice(v: ProductVariant, currency_code: string) {
   const price = getDisplayPrice(v, currency_code);
@@ -70,11 +75,18 @@ export default function VariantPriceDisplay({
       setPriceRange(r.data as any);
     });
   }, [cart?.region]);
-  if (!cart || !cart.region) return <></>;
+
+  const price_box_price_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.price_box_price_text_color,
+    ),
+  );
+
+  if (!cart || !cart.region || !price_box_price_color) return <></>;
   return (
     <>
       {!variant.is_pay_what_you_like && (
-        <div>
+        <div style={{ color: price_box_price_color }}>
           {!variant.seatingChart &&
             displayPrice(variant, cart.region.currency_code)}
           {variant.seatingChart &&

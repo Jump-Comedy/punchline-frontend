@@ -59,6 +59,12 @@ export enum BRAND_THEME_SETTING_KEYS {
   menu_link_color = "menu_link_color",
   product_list_background_color = "product_list_background_color",
   product_detail_background_color = "product_detail_background_color",
+  price_box_background_color = "price_box_background_color",
+  price_box_price_text_color = "price_box_price_text_color",
+  price_box_title_text_color = "price_box_title_text_color",
+  price_box_showtime_text_color = "price_box_showtime_text_color",
+  add_to_cart_button_background_color = "add_to_cart_button_background_color",
+  add_to_cart_button_text_color = "add_to_cart_button_text_color",
   card_background_color = "card_background_color",
   site_text_color = "site_text_color",
 }
@@ -69,4 +75,10 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.menu_link_color]: "#374151",
   [BRAND_THEME_SETTING_KEYS.card_background_color]: "#EEEEEE",
   [BRAND_THEME_SETTING_KEYS.site_text_color]: "#000000",
+  [BRAND_THEME_SETTING_KEYS.price_box_background_color]: "#ffffff",
+  [BRAND_THEME_SETTING_KEYS.price_box_price_text_color]: "#000000",
+  [BRAND_THEME_SETTING_KEYS.price_box_title_text_color]: "#000000",
+  [BRAND_THEME_SETTING_KEYS.price_box_showtime_text_color]: "#C2133D",
+  [BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color]: "#4A00FF",
+  [BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color]: "#ffffff",
 };

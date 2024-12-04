@@ -361,6 +361,44 @@ export default function Page({ params }: any) {
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
       />
+      <BrandThemeColorSettingField
+        name={"Price Box Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.price_box_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Price Box Price Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.price_box_price_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Price Box Title Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.price_box_title_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Price Box Showtime Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.price_box_showtime_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Add to Cart Button Background Color"}
+        settingKey={
+          BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color
+        }
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Add to Cart Button Text Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }
