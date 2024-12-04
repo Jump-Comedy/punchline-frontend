@@ -1,9 +1,22 @@
 import React from "react";
-import { Venue } from "../models/models";
+import { Venue } from "@models/models";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 export function CityName({ venue }: { venue: Venue }) {
+  const card_background_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_background_color),
+  );
+
+  if (!card_background_color) return <></>;
   return (
-    <div className="font-sans p-1 bg-accent uppercase text-white text-sm text-center bg-jump">
+    <div
+      style={{ backgroundColor: card_background_color }}
+      className="font-sans p-1 bg-accent uppercase text-white text-sm text-center"
+    >
       {venue.is_virtual ? (
         <span>Virtual Event</span>
       ) : (
