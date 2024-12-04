@@ -20,6 +20,7 @@ import GridHeader from "@components/grid-header";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import useUpdateBrandSetting from "@hooks/update-brand-setting";
 import EditableToggleField from "@components/forms/editable-toggle-field";
+import Picture from "@components/fields/picture";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -330,6 +331,17 @@ export default function Page({ params }: any) {
         settingKey={BRAND_THEME_SETTING_KEYS.site_background_color}
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
+      />
+      <Picture
+        label={"Site Background Image"}
+        value={brand.theme_settings.site_background_image}
+        onSave={(url) =>
+          handleUpdateBrandThemeSetting({
+            name: "site_background_image",
+            value: url,
+            brand_id: brand.id,
+          })
+        }
       />
       <BrandThemeColorSettingField
         name={"Site Text Color"}

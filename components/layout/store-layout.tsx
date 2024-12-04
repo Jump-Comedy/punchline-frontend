@@ -64,11 +64,26 @@ export default function StoreLayout({ children }: any) {
   const site_text_color = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_text_color),
   );
+
+  const site_background_image = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_image),
+  );
+
   if (!brand || !site_background_color || !menu_link_color || !site_text_color)
     return <></>;
+
   return (
     <div
-      style={{ backgroundColor: site_background_color, color: site_text_color }}
+      style={{
+        backgroundColor:
+          !site_background_image && site_background_color
+            ? site_background_color
+            : undefined,
+        color: site_text_color,
+        backgroundImage: site_background_image
+          ? `url(${site_background_image})`
+          : undefined,
+      }}
     >
       <Suspense fallback={<Fallback />}>
         <UtmCampaignDetector />
@@ -103,7 +118,6 @@ export default function StoreLayout({ children }: any) {
             leaveTo="-translate-x-full"
           >
             <div
-              style={{ backgroundColor: site_background_color }}
               className={`relative max-w-xs w-full shadow-xl pb-12 flex flex-col overflow-y-auto`}
             >
               <div className="px-4 pt-5 pb-2 flex">
