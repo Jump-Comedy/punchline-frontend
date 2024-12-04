@@ -214,13 +214,15 @@ export default function TicketList({
                   </button>
                 </div>
               )}
-            <button
-              type={"button"}
-              className={"btn-primary btn-sm btn"}
-              onClick={() => setShowTicketSummary(true)}
-            >
-              Ticket Summary
-            </button>
+            {!encryptedProductId && (
+              <button
+                type={"button"}
+                className={"btn-primary btn-sm btn"}
+                onClick={() => setShowTicketSummary(true)}
+              >
+                Ticket Summary
+              </button>
+            )}
           </div>
 
           {sortByName && showUngrouped && (
