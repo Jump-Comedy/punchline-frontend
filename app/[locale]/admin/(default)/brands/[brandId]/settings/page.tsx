@@ -417,6 +417,18 @@ export default function Page({ params }: any) {
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
       />
+      <BrandThemeColorSettingField
+        name={"Event Location Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.event_location_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Event Location Text Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.event_location_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }

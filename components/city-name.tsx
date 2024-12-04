@@ -7,17 +7,23 @@ import {
 } from "@store/site-slice";
 
 export function CityName({ venue }: { venue: Venue }) {
-  const card_background_color = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_background_color),
+  const event_location_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.event_location_background_color,
+    ),
   );
-  const card_text_color = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_text_color),
+  const event_location_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.event_location_text_color),
   );
 
-  if (!card_background_color || !card_text_color) return <></>;
+  if (!event_location_background_color || !event_location_text_color)
+    return <></>;
   return (
     <div
-      style={{ backgroundColor: card_background_color, color: card_text_color }}
+      style={{
+        backgroundColor: event_location_background_color,
+        color: event_location_text_color,
+      }}
       className="font-sans p-1 bg-accent uppercase text-sm text-center"
     >
       {venue.is_virtual ? (

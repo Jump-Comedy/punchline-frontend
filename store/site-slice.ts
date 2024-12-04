@@ -69,6 +69,8 @@ export enum BRAND_THEME_SETTING_KEYS {
   card_text_color = "card_text_color",
   site_text_color = "site_text_color",
   site_background_image = "site_background_image",
+  event_location_background_color = "event_location_background_color",
+  event_location_text_color = "event_location_text_color",
 }
 const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_color]: "#ffffff",
@@ -85,4 +87,6 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color]: "#4A00FF",
   [BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.site_background_image]: null,
+  [BRAND_THEME_SETTING_KEYS.event_location_background_color]: "#C31042",
+  [BRAND_THEME_SETTING_KEYS.event_location_text_color]: "#ffffff",
 };
