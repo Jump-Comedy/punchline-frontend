@@ -4,15 +4,18 @@ import Image from "next/image";
 import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import toast from "react-hot-toast";
 import * as React from "react";
+import { FaX } from "react-icons/fa6";
 
 type PictureProps = {
   label: string;
   value: string;
   onSave: (url: string) => Promise<void>;
+  onRemove?: () => Promise<void>;
   validate_square?: boolean;
 };
 export default function Picture({
   validate_square,
+  onRemove,
   label,
   value,
   onSave,
@@ -25,12 +28,22 @@ export default function Picture({
         }}
         onSave={async (values: { picture: string }) => onSave(values.picture)}
         display={
-          <div className="avatar">
-            <div className="w-16 rounded">
-              {value && (
-                <Image height={200} width={200} src={value} alt={label} />
-              )}
-            </div>
+          <div className={"flex gap-x-2"}>
+            {value && (
+              <div className="avatar">
+                <div className="w-16 rounded">
+                  <Image height={200} width={200} src={value} alt={label} />
+                </div>
+              </div>
+            )}
+            {value && onRemove && (
+              <div className={"flex items-center"}>
+                <button type={"button"} onClick={() => onRemove()}>
+                  <FaX className={"text-red-600"} />
+                </button>
+              </div>
+            )}
+            {!value && "No image exists"}
           </div>
         }
       >

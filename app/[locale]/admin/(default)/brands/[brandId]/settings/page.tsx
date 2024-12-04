@@ -333,6 +333,13 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <Picture
+        onRemove={() =>
+          handleUpdateBrandThemeSetting({
+            name: "site_background_image",
+            value: "",
+            brand_id: brand.id,
+          })
+        }
         label={"Site Background Image"}
         value={brand.theme_settings.site_background_image}
         onSave={(url) =>
