@@ -7,9 +7,8 @@ import { useUpdateVenueSettingMutation } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
-import Image from "next/image";
-import SingleImageUploadAndDisplay from "@components/linktree/single-image-upload-and-display";
 import { TextInput } from "@components/forms/text-input";
+import Picture from "@components/fields/picture";
 
 export default function Page({ params }: any) {
   const { data: venue, refetch } = useGetVenueQuery(params.venueId);
@@ -50,37 +49,11 @@ export default function Page({ params }: any) {
           {(props: any) => <TextInput name={"value"} />}
         </EditableField>
       </GridItem>
-      <GridItem label={"Venue Logo"} bottom_border={false}>
-        <EditableField
-          initialValues={{
-            value: venue.thumbnail,
-            name: "thumbnail",
-          }}
-          display={
-            <>
-              {venue.thumbnail ? (
-                <div className="w-32 h-auto">
-                  <Image
-                    alt={"Logo"}
-                    src={venue.thumbnail}
-                    width={0}
-                    height={0}
-                    sizes="150vw"
-                    style={{ width: "100%", height: "auto" }} // optional
-                  />
-                </div>
-              ) : (
-                "Add Logo"
-              )}
-            </>
-          }
-          onSave={handleUpdateSetting}
-        >
-          {(props: any) => (
-            <SingleImageUploadAndDisplay formProps={props} name={"value"} />
-          )}
-        </EditableField>
-      </GridItem>
+      <Picture
+        label={"Venue Thumbnail"}
+        value={venue.thumbnail}
+        onSave={(url) => handleUpdateSetting({ name: "thumbnail", value: url })}
+      />
     </>
   );
 }
