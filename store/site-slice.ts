@@ -66,6 +66,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   add_to_cart_button_background_color = "add_to_cart_button_background_color",
   add_to_cart_button_text_color = "add_to_cart_button_text_color",
   card_background_color = "card_background_color",
+  card_text_color = "card_text_color",
   site_text_color = "site_text_color",
 }
 const brand_theme_setting_defaults = {
@@ -74,6 +75,7 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.product_detail_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.menu_link_color]: "#374151",
   [BRAND_THEME_SETTING_KEYS.card_background_color]: "#EEEEEE",
+  [BRAND_THEME_SETTING_KEYS.card_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.site_text_color]: "#000000",
   [BRAND_THEME_SETTING_KEYS.price_box_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.price_box_price_text_color]: "#000000",

@@ -29,11 +29,15 @@ export function Venue({ venue, show_map = false }: VenueProps) {
   const card_background_color = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_background_color),
   );
+  const card_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_text_color),
+  );
 
+  if (!card_background_color || !card_text_color) return <></>;
   return (
     <div
       className={`grid-cols-1 p-4`}
-      style={{ backgroundColor: card_background_color }}
+      style={{ backgroundColor: card_background_color, color: card_text_color }}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className={"flex flex-col p-2 gap-y-2"}>
