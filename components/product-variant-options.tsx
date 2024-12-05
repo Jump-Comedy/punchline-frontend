@@ -27,6 +27,9 @@ export default function ProductVariantOptions({
       BRAND_THEME_SETTING_KEYS.price_box_background_color,
     ),
   );
+  const product_detail_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
+  );
 
   if (!price_box_background_color) return <></>;
   return (
@@ -40,7 +43,10 @@ export default function ProductVariantOptions({
           }
           key={o.id}
         >
-          <RadioGroup.Label className="block text-sm font-medium text-gray-700">
+          <RadioGroup.Label
+            className="block text-sm font-medium"
+            style={{ color: product_detail_text_color }}
+          >
             {product.isPass ? "Price" : o.title}
           </RadioGroup.Label>
           <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">

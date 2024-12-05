@@ -1,5 +1,10 @@
 import _ from "lodash";
 import React, { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 type ProductQuantitySelectorProps = {
   setSelectedQuantity: (quantity: number) => void;
@@ -31,13 +36,18 @@ export default function ProductQuantitySelector({
     if (isNaN(numQuantity)) return;
     setSelectedQuantity(numQuantity);
   };
+  const product_detail_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
+  );
 
+  if (!product_detail_text_color) return <></>;
   return (
     <div className={"flex justify-center w-full"}>
       <div className={"flex flex-col w-full items-center"}>
         <label
+          style={{ color: product_detail_text_color }}
           htmlFor="quantity"
-          className="block text-sm font-medium text-gray-700 mb-2"
+          className="block text-sm font-medium mb-2"
         >
           Quantity
         </label>

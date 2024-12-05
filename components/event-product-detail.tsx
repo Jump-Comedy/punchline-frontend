@@ -99,12 +99,16 @@ export default function EventProductDetail({ product }: { product: Product }) {
       BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color,
     ),
   );
+  const product_detail_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
+  );
 
   if (
     product === undefined ||
     hasPricesForCartRegion === undefined ||
     !add_to_cart_button_background_color ||
-    !add_to_cart_button_text_color
+    !add_to_cart_button_text_color ||
+    !product_detail_text_color
   )
     return <></>;
   return (
@@ -211,6 +215,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                   Add to Cart & Checkout
                                 </button>
                                 <button
+                                  style={{ color: product_detail_text_color }}
                                   onClick={() =>
                                     addToCart(
                                       "",
