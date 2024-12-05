@@ -57,7 +57,7 @@ export default function ProductQuantitySelector({
               id="quantity"
               name="location"
               onChange={(e) => updateQuantity(e.target.value)}
-              className="select select-bordered w-64 max-w-xs"
+              className="select select-bordered w-64 max-w-xs text-black"
               defaultValue={quantity}
             >
               {max_add_to_cart_quantity ? (
