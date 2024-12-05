@@ -322,9 +322,17 @@ export default function Page({ params }: any) {
           }}
         />
       </GridItem>
-      <GridHeader
-        title={"Website Color Settings (Applied to Custom Domains)"}
-      />
+      <GridHeader title={"Website Color Settings (Applied to Custom Domains)"}>
+        {brand.domain && (
+          <a
+            className={"btn btn-accent btn-xs"}
+            href={`https://${brand.domain}`}
+            target={"_blank"}
+          >
+            View Site
+          </a>
+        )}
+      </GridHeader>
 
       <BrandThemeColorSettingField
         name={"Site Background Color"}
