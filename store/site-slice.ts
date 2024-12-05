@@ -71,6 +71,8 @@ export enum BRAND_THEME_SETTING_KEYS {
   site_background_image = "site_background_image",
   event_location_background_color = "event_location_background_color",
   event_location_text_color = "event_location_text_color",
+  in_stock_icon_color = "in_stock_icon_color",
+  stock_indicator_text_color = "stock_indicator_text_color",
 }
 const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_color]: "#ffffff",
@@ -89,4 +91,6 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_image]: null,
   [BRAND_THEME_SETTING_KEYS.event_location_background_color]: "#C31042",
   [BRAND_THEME_SETTING_KEYS.event_location_text_color]: "#ffffff",
+  [BRAND_THEME_SETTING_KEYS.in_stock_icon_color]: "#21C55D",
+  [BRAND_THEME_SETTING_KEYS.stock_indicator_text_color]: "#6A7280",
 };

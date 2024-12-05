@@ -461,6 +461,18 @@ export default function Page({ params }: any) {
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
       />
+      <BrandThemeColorSettingField
+        name={"In Stock Icon Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.in_stock_icon_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Stock Indicator Text Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.stock_indicator_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }
