@@ -247,6 +247,23 @@ export default function Page({ params }: any) {
         />
       </GridItem>
       <GridItem
+        label={"Logo Link URL"}
+        tooltip={
+          "Where should clicking on the link take you? By default it takes you to the home page of the site."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.logo_link_url,
+            name: "logo_link_url",
+          }}
+          display={brand.logo_link_url}
+          onSave={handleUpdateBrandSetting}
+        >
+          {(props: any) => <TextInput label={"Logo Link URL"} name={"value"} />}
+        </EditableField>
+      </GridItem>
+      <GridItem
         label={"In Stock Label"}
         tooltip={
           "Label shown next to an item when stock is available and not below any low stock indicator"

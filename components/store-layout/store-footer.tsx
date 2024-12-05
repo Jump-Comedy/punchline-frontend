@@ -5,9 +5,11 @@ import React from "react";
 export default function StoreFooter({
   brand_logo,
   menu_link_color,
+  logo_link_url,
 }: {
   brand_logo: string;
   menu_link_color: string;
+  logo_link_url: string;
 }) {
   return (
     <footer aria-labelledby="footer-heading">
@@ -18,7 +20,7 @@ export default function StoreFooter({
         <div className="border-t border-gray-200">
           <div className="pt-16 pb-20">
             <div className="md:flex md:justify-center">
-              <Link href={"/"}>
+              <Link href={logo_link_url}>
                 <Image
                   priority={true}
                   width={450}

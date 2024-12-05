@@ -184,7 +184,7 @@ export default function StoreLayout({ children }: any) {
                 <div className="h-16 md:h-24 flex items-center justify-between">
                   {/* Logo (lg+) */}
                   <div className="hidden lg:flex lg:items-center">
-                    <Link href="/">
+                    <Link href={brand.logo_link_url}>
                       <span className="sr-only">{brand.name}</span>
                       <Image
                         priority={true}
@@ -237,7 +237,7 @@ export default function StoreLayout({ children }: any) {
                   </div>
 
                   {/* Logo (lg-) */}
-                  <Link href="/" className="lg:hidden">
+                  <Link href={brand.logo_link_url} className="lg:hidden">
                     <span className="sr-only">JumpComedy.com</span>
                     <Image
                       priority={true}
@@ -271,6 +271,7 @@ export default function StoreLayout({ children }: any) {
 
       <StoreFooter
         brand_logo={brand.thumbnail}
+        logo_link_url={brand.logo_link_url}
         menu_link_color={menu_link_color}
       />
     </div>

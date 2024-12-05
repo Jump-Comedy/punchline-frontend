@@ -1019,6 +1019,7 @@ export type Brand = {
   default_add_to_cart_quantity: number;
   max_add_to_cart_quantity: number;
   is_terms_of_service_enabled: boolean;
+  logo_link_url: string;
 };
 
 export type Menu = {
