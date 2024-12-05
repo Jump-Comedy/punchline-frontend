@@ -20,7 +20,7 @@ export const SelectInput = ({
       <label>
         {label && (
           <div className="label">
-            <span className={"label-text"}>
+            <span className={"label-text text-black"}>
               {label}{" "}
               {required ? (
                 <span>
