@@ -20,7 +20,7 @@ export const SelectInput = ({
       <label>
         {label && (
           <div className="label">
-            <span className={"label-text text-black"}>
+            <span className={"label-text"}>
               {label}{" "}
               {required ? (
                 <span>
@@ -33,12 +33,15 @@ export const SelectInput = ({
           </div>
         )}
         <select
-          className={`select select-bordered ${additionalClassNames}`}
+          className={`text-black select select-bordered ${additionalClassNames}`}
           {...field}
           {...props}
         >
           {defaultDisplay && (
-            <option value={defaultDisplayValue ? defaultDisplayValue : ""}>
+            <option
+              className={"text-black"}
+              value={defaultDisplayValue ? defaultDisplayValue : ""}
+            >
               {defaultDisplay}
             </option>
           )}
