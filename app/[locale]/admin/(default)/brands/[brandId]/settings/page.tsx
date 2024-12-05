@@ -400,6 +400,12 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Event Page Detail Text Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.product_detail_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Event Listing Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.product_list_background_color}
         onSave={handleUpdateBrandThemeSetting}

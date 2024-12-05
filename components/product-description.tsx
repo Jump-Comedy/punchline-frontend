@@ -1,5 +1,10 @@
 import { isMobile } from "react-device-detect";
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
 const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
 
@@ -17,7 +22,11 @@ export default function ProductDescription({
             : DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR)
       : false,
   );
+  const product_detail_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
+  );
 
+  if (!product_detail_text_color) return <></>;
   return (
     <>
       <h2 id="information-heading" className="sr-only">
@@ -27,7 +36,7 @@ export default function ProductDescription({
         className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-24" : "h-60"}  text-opacity-gradient overflow-hidden` : ""} mt-4 space-y-6`}
       >
         <div
-          style={{ whiteSpace: "pre-wrap" }}
+          style={{ whiteSpace: "pre-wrap", color: product_detail_text_color }}
           dangerouslySetInnerHTML={{
             __html: description as string,
           }}

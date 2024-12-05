@@ -1,6 +1,11 @@
 import Image from "next/image";
 import React from "react";
 import { Product } from "@models/models";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 export default function ProductDetailImageAndTitleMobile({
   product,
@@ -9,6 +14,10 @@ export default function ProductDetailImageAndTitleMobile({
   product: Product;
   thumbnail?: string | null;
 }) {
+  const product_detail_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
+  );
+  if (!product_detail_text_color) return <></>;
   return (
     <div
       className={
@@ -16,9 +25,8 @@ export default function ProductDetailImageAndTitleMobile({
       }
     >
       <div
-        className={
-          "font-extrabold tracking-tight text-gray-900 text-2xl md:text-3xl"
-        }
+        style={{ color: product_detail_text_color }}
+        className={"font-extrabold tracking-tight text-2xl md:text-3xl"}
       >
         {product.title}
       </div>
