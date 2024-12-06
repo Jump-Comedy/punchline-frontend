@@ -21,7 +21,7 @@ export default function FindMyTickets() {
     },
   );
   return (
-    <div className={"text-black bg-white"}>
+    <div className={"text-black bg-white p-4"}>
       <p className={"mb-4"}>
         Enter your email address and we&apos;ll send you the latest set of
         tickets you&apos;ve ordered using that email. If you want a link to
