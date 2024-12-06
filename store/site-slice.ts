@@ -92,6 +92,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   show_see_more_events_from_venue_link = "show_see_more_events_from_venue_link",
   find_my_tickets_label = "find_my_tickets_label",
   event_showtimes_options_label = "event_showtimes_options_label",
+  site_favicon_image = "site_favicon_image",
 }
 
 const brand_theme_setting_defaults = {
@@ -111,6 +112,7 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color]: "#4A00FF",
   [BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.site_background_image]: null,
+  [BRAND_THEME_SETTING_KEYS.site_favicon_image]: "/favicon.png",
   [BRAND_THEME_SETTING_KEYS.event_location_background_color]: "#C31042",
   [BRAND_THEME_SETTING_KEYS.event_location_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.in_stock_icon_color]: "#21C55D",

@@ -377,6 +377,24 @@ export default function Page({ params }: any) {
           })
         }
       />
+      <Picture
+        onRemove={() =>
+          handleUpdateBrandThemeSetting({
+            name: "site_favicon_image",
+            value: "",
+            brand_id: brand.id,
+          })
+        }
+        label={"Site Favicon Image"}
+        value={brand.theme_settings.site_favicon_image}
+        onSave={(url) =>
+          handleUpdateBrandThemeSetting({
+            name: "site_favicon_image",
+            value: url,
+            brand_id: brand.id,
+          })
+        }
+      />
       <BrandThemeColorSettingField
         name={"Site Text Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.site_text_color}

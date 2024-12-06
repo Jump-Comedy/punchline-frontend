@@ -1,12 +1,16 @@
 "use client";
 import StoreLayout from "@components/layout/store-layout";
 import React, { useEffect } from "react";
-import { setBrand } from "@store/site-slice";
-import { fetchCart } from "@store/cart-slice";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+  setBrand,
+} from "@store/site-slice";
 import { useAppDispatch } from "@store/store";
 import { useGetBrandByDomainQuery } from "@store/adsSlice";
-import { initializeLocation } from "@utils/product-page-utils";
 import { Message } from "@components/message";
+import { useSelector } from "react-redux";
+import Favicon from "react-favicon";
 
 export default function Layout({ children, params }: any) {
   const domain = decodeURIComponent(params.domain);
@@ -22,7 +26,11 @@ export default function Layout({ children, params }: any) {
     load();
   }, [brand_info]);
 
-  if (!brand_info) return <></>;
+  const site_favicon_image = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_favicon_image),
+  );
+
+  if (!brand_info || !site_favicon_image) return <></>;
   if (brand_info.status !== "ok")
     return (
       <div>
@@ -37,6 +45,7 @@ export default function Layout({ children, params }: any) {
     );
   return (
     <StoreLayout>
+      <Favicon url={site_favicon_image} />
       <div className="max-w-2xl mx-auto pb-24 pt-4 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         {children}
       </div>
