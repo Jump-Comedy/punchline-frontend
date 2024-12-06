@@ -50,6 +50,14 @@ export default function ProductDescription({
           Read More
         </button>
       )}
+      {descriptionExpanded && descriptionCanExpand && (
+        <button
+          className={"mt-2 text-center text-gray-400 text-sm w-full"}
+          onClick={() => setDescriptionExpanded(false)}
+        >
+          View Less
+        </button>
+      )}
     </>
   );
 }
