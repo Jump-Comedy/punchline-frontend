@@ -1,6 +1,7 @@
 "use client";
 import {
   useCreateContestDiscountCodesEmailMutation,
+  useDeleteContestDiscountCodeMutation,
   useGetContestQuery,
   useUpdateContestDiscountCodeSettingMutation,
 } from "@store/adsSlice";
@@ -24,16 +25,26 @@ import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import Link from "next/link";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function Page({ params }: any) {
   const { data: contest, refetch } = useGetContestQuery(params.contestId);
   const [createContestDiscountCodesEmail] =
     useCreateContestDiscountCodesEmailMutation();
+  const [deleteContestDiscountCode] = useDeleteContestDiscountCodeMutation();
+
   const { updateEmailSetting } = useUpdateEmailSetting();
   const handleUpdateEmailSetting = async (values: any) => {
     await updateEmailSetting(values);
     refetch();
   };
+  const handleDeleteContestCode = useErrorHandler(
+    async (id: string) => {
+      await deleteContestDiscountCode(id).unwrap();
+      refetch();
+    },
+    { successMessage: "Deleted successfully" },
+  );
   const [updateContestDiscountCodeSetting] =
     useUpdateContestDiscountCodeSettingMutation();
   const [showAddModal, setShowAddModal] = useState(false);
@@ -75,6 +86,7 @@ export default function Page({ params }: any) {
               <TableColumn heading={true}>Awarded</TableColumn>
               <TableColumn heading={true}>Customer Message</TableColumn>
               <TableColumn heading={true}>Enabled</TableColumn>
+              <TableColumn heading={true}>Delete</TableColumn>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
               {contest.discount_codes.map((dc) => (
@@ -119,6 +131,15 @@ export default function Page({ params }: any) {
                           id: dc.id,
                         })
                       }
+                    />
+                  </TableColumn>
+                  <TableColumn>
+                    <ConfirmPromptButton
+                      classNames={"btn btn-xs btn-warning"}
+                      buttonLabel={"Delete"}
+                      onConfirm={async () => {
+                        await handleDeleteContestCode(dc.id);
+                      }}
                     />
                   </TableColumn>
                 </tr>
