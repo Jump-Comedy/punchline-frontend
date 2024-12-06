@@ -503,10 +503,11 @@ export type ContestDiscountCode = {
   quantity: number;
   reason: string;
   description: string;
-  discount_type: string;
+  discount_type: "percentage" | "fixed";
   discount_value: number;
   is_enabled: boolean;
   currency_code: string;
+  discount_allocation: "item" | "total";
   prize: Prize;
   inserted_at: Date;
 };

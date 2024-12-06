@@ -1598,6 +1598,7 @@ export type SaveContestDiscountCodeRequest = {
   prize_id?: number;
   discount_type: string;
   discount_value: number;
+  discount_allocation: string;
   description: string;
   currency_code: string;
 };

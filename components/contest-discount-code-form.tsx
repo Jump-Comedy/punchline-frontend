@@ -14,6 +14,7 @@ import {
 } from "@store/adsSlice";
 import { ContestDiscountCode } from "@models/models";
 import CurrencyField from "@components/forms/currency-field";
+import DiscountAllocationField from "@components/forms/discount-allocation-field";
 
 type ContestDiscountCodeForm = {
   onSuccess: () => void;
@@ -74,6 +75,7 @@ export default function ContestDiscountCodeForm({
                   quantity: contestDiscountCode.quantity,
                   currency_code: contestDiscountCode.currency_code,
                   contest_id: contest_id,
+                  discount_allocation: contestDiscountCode.discount_allocation,
                 }
               : {
                   discount_type: "percentage",
@@ -84,6 +86,7 @@ export default function ContestDiscountCodeForm({
                   quantity: 1,
                   contest_id: contest_id,
                   currency_code: "cad",
+                  discount_allocation: "total",
                 }
           }
           onSubmit={handleSubmit}
@@ -131,6 +134,7 @@ export default function ContestDiscountCodeForm({
                 label={"Customer Message (customer sees this if they win)"}
               />
               <TextInput name={"discount_value"} label={"Value of Discount"} />
+              <DiscountAllocationField name={"discount_allocation"} />
               <SelectInput
                 label="Percentage or fixed amount?"
                 className="select w-full select-bordered"

@@ -11,6 +11,7 @@ import VariantSelector, {
 } from "@components/variant-selector";
 import useProduct from "@hooks/product";
 import { getVariantDisplayTitle } from "@components/variant-info";
+import DiscountAllocationField from "@components/forms/discount-allocation-field";
 
 export type DiscountValues = {
   id?: string;
@@ -188,20 +189,7 @@ export function DiscountFormFields({
                 </div>
               </div>
               <div className="form-control w-full">
-                <SelectInput
-                  label="How should the discount be applied?"
-                  className="select w-full select-bordered"
-                  name="rule.allocation"
-                  optionValueField={"id"}
-                  optionDisplayField={"name"}
-                  options={[
-                    { id: "total", name: "Discount applied to order total" },
-                    {
-                      id: "item",
-                      name: "Discount applied to each ticket in order",
-                    },
-                  ]}
-                />
+                <DiscountAllocationField name={"rule.allocation"} />
               </div>
               <div className={"flex flex-row gap-x-2"}>
                 <DatePickerField
