@@ -506,6 +506,7 @@ export type ContestDiscountCode = {
   discount_type: string;
   discount_value: number;
   is_enabled: boolean;
+  currency_code: string;
   prize: Prize;
   inserted_at: Date;
 };

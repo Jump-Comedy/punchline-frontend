@@ -13,6 +13,7 @@ import {
   useUpdateContestDiscountCodeMutation,
 } from "@store/adsSlice";
 import { ContestDiscountCode } from "@models/models";
+import CurrencyField from "@components/forms/currency-field";
 
 type ContestDiscountCodeForm = {
   onSuccess: () => void;
@@ -71,6 +72,7 @@ export default function ContestDiscountCodeForm({
                   discount_value: contestDiscountCode.discount_value,
                   reason: contestDiscountCode.reason,
                   quantity: contestDiscountCode.quantity,
+                  currency_code: contestDiscountCode.currency_code,
                   contest_id: contest_id,
                 }
               : {
@@ -81,6 +83,7 @@ export default function ContestDiscountCodeForm({
                   reason: "marketing-opt-in",
                   quantity: 1,
                   contest_id: contest_id,
+                  currency_code: "cad",
                 }
           }
           onSubmit={handleSubmit}
@@ -122,6 +125,7 @@ export default function ContestDiscountCodeForm({
                 label={"How many codes to give out?"}
               />
               <TextInput name={"name"} label={"Name (only you see this)"} />
+              <CurrencyField name={"currency_code"} />
               <TextInput
                 name={"description"}
                 label={"Customer Message (customer sees this if they win)"}

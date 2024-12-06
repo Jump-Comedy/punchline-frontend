@@ -1599,6 +1599,7 @@ export type SaveContestDiscountCodeRequest = {
   discount_type: string;
   discount_value: number;
   description: string;
+  currency_code: string;
 };
 
 interface CreateMenuRequest {
