@@ -21,6 +21,11 @@ export function ContestTabs({ activeId, contestId }: ContestTabsProps) {
       href: `/admin/contests/${contestId}/prizes`,
       name: "Prizes",
     },
+    {
+      id: "discounts",
+      href: `/admin/contests/${contestId}/discounts`,
+      name: "Discounts",
+    },
   ];
   const withActive = tabs.map((t) =>
     t.id === activeId ? { ...t, active: true } : t,
