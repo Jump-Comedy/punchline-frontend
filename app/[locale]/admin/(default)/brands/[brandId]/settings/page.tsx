@@ -500,6 +500,15 @@ export default function Page({ params }: any) {
         onSave={() => refetch()}
         themeSettings={brand.theme_settings}
       />
+      <BrandBooleanSettingField
+        name={"Show See More Events from Venue Link"}
+        brand_id={brand.id}
+        settingKey={
+          BRAND_THEME_SETTING_KEYS.show_see_more_events_from_venue_link
+        }
+        onSave={() => refetch()}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }

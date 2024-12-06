@@ -32,6 +32,11 @@ export function Venue({ venue, show_map = false }: VenueProps) {
   const card_text_color = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.card_text_color),
   );
+  const show_see_more_events_from_venue_link = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.show_see_more_events_from_venue_link,
+    ),
+  );
 
   if (!card_background_color || !card_text_color) return <></>;
   return (
@@ -59,12 +64,14 @@ export function Venue({ venue, show_map = false }: VenueProps) {
                 Google Maps
               </Link>
             )}
-            <Link
-              className={"btn btn-outline btn-xs"}
-              href={`/x/${venue.slug}`}
-            >
-              See more events at this venue
-            </Link>
+            {show_see_more_events_from_venue_link && (
+              <Link
+                className={"btn btn-outline btn-xs"}
+                href={`/x/${venue.slug}`}
+              >
+                See more events at this venue
+              </Link>
+            )}
           </div>
         </div>
         <div className={"p-2"}>
