@@ -95,7 +95,7 @@ export default function Page({ params }: any) {
                       <div>When any prize is won</div>
                     )}
                     {dc.reason === "specific-prize" && dc.prize !== null && (
-                      <div>When ${dc.prize.name} is won</div>
+                      <div>When {dc.prize.name} is won</div>
                     )}
                     {dc.reason === "marketing-opt-in" && (
                       <div>When user opts in to marketing</div>
