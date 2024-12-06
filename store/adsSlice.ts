@@ -1411,7 +1411,7 @@ export const adsSlice = createApi({
         body: { ...payload, contest_discount_id: undefined },
       }),
     }),
-    deleteContestDiscountCode: builder.mutation<void, string>({
+    deleteContestDiscountCode: builder.mutation<void, number>({
       query: (contest_discount_code_id) => ({
         url: `/api/contest-discount-codes/${contest_discount_code_id}`,
         method: "DELETE",
