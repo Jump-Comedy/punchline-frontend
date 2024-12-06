@@ -103,6 +103,12 @@ export default function EventProductDetail({ product }: { product: Product }) {
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
   );
 
+  const show_event_location_with_thumbnail = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.show_event_location_with_thumbnail,
+    ),
+  );
+
   if (
     product === undefined ||
     hasPricesForCartRegion === undefined ||
@@ -274,7 +280,7 @@ export default function EventProductDetail({ product }: { product: Product }) {
       {/* Product image */}
       <div className="mt-2 lg:mt-0 lg:col-start-2 lg:row-span-2">
         <div className="aspect-h-1 rounded-lg overflow-hidden">
-          {!product.is_giftcard && (
+          {!product.is_giftcard && show_event_location_with_thumbnail && (
             <CityName venue={product.venueArrangement.venue} />
           )}
           <ProductThumbnail thumbnail={thumbnail} product={product} />

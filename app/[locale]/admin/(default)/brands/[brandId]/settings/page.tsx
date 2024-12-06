@@ -493,6 +493,13 @@ export default function Page({ params }: any) {
         onSave={() => refetch()}
         themeSettings={brand.theme_settings}
       />
+      <BrandBooleanSettingField
+        name={"Show Event Location with Thumbnail?"}
+        brand_id={brand.id}
+        settingKey={BRAND_THEME_SETTING_KEYS.show_event_location_with_thumbnail}
+        onSave={() => refetch()}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }
