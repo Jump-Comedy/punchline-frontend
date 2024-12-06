@@ -17,14 +17,10 @@ import {
 
 export default function StoreNav() {
   const { loggedIn } = useStoreUser();
-  const show_login_button = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.show_login_button),
-  );
-  if (!show_login_button) return <></>;
   return (
     <div className="flex relative dropdown">
       <CartButton />
-      {!loggedIn && show_login_button && <LoginButton />}
+      {!loggedIn && <LoginButton />}
       {/* Profile dropdown */}
       {loggedIn && (
         <Menu as="div" className="ml-3">
