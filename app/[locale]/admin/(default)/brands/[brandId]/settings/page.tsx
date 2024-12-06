@@ -442,6 +442,12 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Price Box Selected Border Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.price_box_selected_border_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Add to Cart Button Background Color"}
         settingKey={
           BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color

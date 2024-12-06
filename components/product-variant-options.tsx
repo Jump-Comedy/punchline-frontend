@@ -31,7 +31,14 @@ export default function ProductVariantOptions({
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
   );
 
-  if (!price_box_background_color) return <></>;
+  const price_box_selected_border_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.price_box_selected_border_color,
+    ),
+  );
+
+  if (!price_box_background_color || !price_box_selected_border_color)
+    return <></>;
   return (
     <>
       {product.options.map((o: ProductOption) => (
@@ -97,9 +104,13 @@ export default function ProductVariantOptions({
                       </RadioGroup.Description>
                     )}
                     <div
+                      style={{
+                        borderColor: checked
+                          ? price_box_selected_border_color
+                          : "transparent",
+                      }}
                       className={classNames(
                         active ? "border-4" : "border-4",
-                        checked ? "border-indigo-500" : "border-transparent",
                         "absolute -inset-px rounded-lg pointer-events-none",
                       )}
                       aria-hidden="true"
