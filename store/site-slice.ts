@@ -50,6 +50,14 @@ export const selectBrandThemeSetting =
     );
   };
 
+export const selectBrandThemeText =
+  (setting_name: string) => (state: AppState) => {
+    return getBrandThemeSettingValue(
+      state.site.brand?.theme_settings,
+      setting_name,
+    ).default_value.value;
+  };
+
 export const selectBrand = (state: AppState): Brand | undefined =>
   state.site.brand;
 export const selectIsLoading = (state: AppState): any => state.site.isLoading;
@@ -82,7 +90,9 @@ export enum BRAND_THEME_SETTING_KEYS {
   show_login_button = "show_login_button",
   show_event_location_with_thumbnail = "show_event_location_with_thumbnail",
   show_see_more_events_from_venue_link = "show_see_more_events_from_venue_link",
+  find_my_tickets_label = "find_my_tickets_label",
 }
+
 const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.product_list_background_color]: "#ffffff",
@@ -107,4 +117,16 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.show_login_button]: true,
   [BRAND_THEME_SETTING_KEYS.show_event_location_with_thumbnail]: true,
   [BRAND_THEME_SETTING_KEYS.show_see_more_events_from_venue_link]: true,
+  [BRAND_THEME_SETTING_KEYS.find_my_tickets_label]:
+    defaultLocalizedValue("Find My Tickets"),
 };
+
+export function defaultLocalizedValue(default_value: string) {
+  return {
+    translated_values: [],
+    default_value: {
+      language: "en",
+      value: default_value,
+    },
+  };
+}

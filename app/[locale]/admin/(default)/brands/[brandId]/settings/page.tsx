@@ -22,6 +22,7 @@ import useUpdateBrandSetting from "@hooks/update-brand-setting";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import Picture from "@components/fields/picture";
 import BrandBooleanSettingField from "@components/brand-boolean-setting-field";
+import BrandTextSettingField from "@components/brand-text-setting-field";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -506,6 +507,13 @@ export default function Page({ params }: any) {
         settingKey={
           BRAND_THEME_SETTING_KEYS.show_see_more_events_from_venue_link
         }
+        onSave={() => refetch()}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandTextSettingField
+        name={"Find My Tickets Label"}
+        brand_id={brand.id}
+        settingKey={BRAND_THEME_SETTING_KEYS.find_my_tickets_label}
         onSave={() => refetch()}
         themeSettings={brand.theme_settings}
       />

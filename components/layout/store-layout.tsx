@@ -13,6 +13,7 @@ import {
   BRAND_THEME_SETTING_KEYS,
   selectBrand,
   selectBrandThemeSetting,
+  selectBrandThemeText,
 } from "@store/site-slice";
 import SeatSelector from "../seat-selector";
 import PosActivatedMessage from "../pos-activated-message";
@@ -67,6 +68,10 @@ export default function StoreLayout({ children }: any) {
 
   const site_background_image = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_image),
+  );
+
+  const find_my_tickets_label = useSelector(
+    selectBrandThemeText(BRAND_THEME_SETTING_KEYS.find_my_tickets_label),
   );
 
   if (!brand || !site_background_color || !menu_link_color || !site_text_color)
@@ -158,7 +163,7 @@ export default function StoreLayout({ children }: any) {
                       href={`/store/find-my-tickets`}
                       className="-m-2 p-2 block font-medium hover:opacity-80"
                     >
-                      Find My Tickets
+                      {find_my_tickets_label}
                     </Link>
                   </div>
                 )}
@@ -214,7 +219,7 @@ export default function StoreLayout({ children }: any) {
                         href={`/store/find-my-tickets`}
                         className={`flex items-center text-base font-medium hover:opacity-80 mr-1 ml-5`}
                       >
-                        Find My Tickets
+                        {find_my_tickets_label}
                       </Link>
                     )}
                   </div>
