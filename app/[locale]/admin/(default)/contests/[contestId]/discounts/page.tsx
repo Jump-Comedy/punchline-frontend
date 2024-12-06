@@ -39,7 +39,7 @@ export default function Page({ params }: any) {
     refetch();
   };
   const handleDeleteContestCode = useErrorHandler(
-    async (id: string) => {
+    async (id: number) => {
       await deleteContestDiscountCode(id).unwrap();
       refetch();
     },
