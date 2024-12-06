@@ -36,11 +36,15 @@ export default function ContestDiscountCodeForm({
   const [get] = useLazyGetContestDiscountCodeQuery();
   const handleSubmit = useErrorHandler(
     async (values: SaveContestDiscountCodeRequest) => {
+      const new_values = { ...values };
+      if (new_values.discount_type === "fixed") {
+        new_values.discount_value = new_values.discount_value * 100;
+      }
       setSubmitting(true);
       if (contest_discount_code_id) {
-        await update(values).unwrap();
+        await update(new_values).unwrap();
       } else {
-        await create(values).unwrap();
+        await create(new_values).unwrap();
       }
       setSubmitting(false);
       onSuccess();
@@ -70,7 +74,10 @@ export default function ContestDiscountCodeForm({
                   name: contestDiscountCode.name,
                   description: contestDiscountCode.description,
                   discount_type: contestDiscountCode.discount_type,
-                  discount_value: contestDiscountCode.discount_value,
+                  discount_value:
+                    contestDiscountCode.discount_type === "fixed"
+                      ? contestDiscountCode.discount_value / 100
+                      : contestDiscountCode.discount_value,
                   reason: contestDiscountCode.reason,
                   quantity: contestDiscountCode.quantity,
                   currency_code: contestDiscountCode.currency_code,
@@ -80,7 +87,7 @@ export default function ContestDiscountCodeForm({
               : {
                   discount_type: "percentage",
                   description: "You've won some tickets!",
-                  discount_value: 100,
+                  discount_value: 10,
                   name: "",
                   reason: "marketing-opt-in",
                   quantity: 1,
