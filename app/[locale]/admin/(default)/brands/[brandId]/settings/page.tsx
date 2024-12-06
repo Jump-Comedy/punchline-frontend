@@ -21,6 +21,7 @@ import { FaExternalLinkAlt } from "react-icons/fa";
 import useUpdateBrandSetting from "@hooks/update-brand-setting";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import Picture from "@components/fields/picture";
+import BrandBooleanSettingField from "@components/brand-boolean-setting-field";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
@@ -483,6 +484,13 @@ export default function Page({ params }: any) {
         name={"Stock Indicator Text Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.stock_indicator_text_color}
         onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandBooleanSettingField
+        name={"Show Login Button?"}
+        brand_id={brand.id}
+        settingKey={BRAND_THEME_SETTING_KEYS.show_login_button}
+        onSave={() => refetch()}
         themeSettings={brand.theme_settings}
       />
     </div>

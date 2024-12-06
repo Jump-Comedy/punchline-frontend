@@ -9,13 +9,22 @@ import SettingsButton from "./settings-button";
 import StoreUserMenu from "./store-menu-icon";
 import ProfileButton from "./profile-button";
 import ReviewsButton from "./reviews-button";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+} from "@store/site-slice";
 
 export default function StoreNav() {
   const { loggedIn } = useStoreUser();
+  const show_login_button = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.show_login_button),
+  );
+  if (!show_login_button) return <></>;
   return (
     <div className="flex relative dropdown">
       <CartButton />
-      {!loggedIn && <LoginButton />}
+      {!loggedIn && show_login_button && <LoginButton />}
       {/* Profile dropdown */}
       {loggedIn && (
         <Menu as="div" className="ml-3">

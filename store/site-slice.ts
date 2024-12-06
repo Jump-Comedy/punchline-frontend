@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { AppState } from "./store";
 import { Brand } from "@models/models";
+import _ from "lodash";
 
 export interface SiteState {
   brand?: Brand;
@@ -29,7 +30,10 @@ export function getBrandThemeSettingValue(
   theme_settings: Record<string, any> | undefined,
   setting_name: string,
 ) {
-  if (theme_settings && theme_settings[setting_name]) {
+  if (
+    theme_settings &&
+    (theme_settings[setting_name] || _.isBoolean(theme_settings[setting_name]))
+  ) {
     return theme_settings[setting_name];
   } else {
     // @ts-ignore
@@ -75,6 +79,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   event_location_text_color = "event_location_text_color",
   in_stock_icon_color = "in_stock_icon_color",
   stock_indicator_text_color = "stock_indicator_text_color",
+  show_login_button = "show_login_button",
 }
 const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_color]: "#ffffff",
@@ -97,4 +102,5 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.event_location_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.in_stock_icon_color]: "#21C55D",
   [BRAND_THEME_SETTING_KEYS.stock_indicator_text_color]: "#6A7280",
+  [BRAND_THEME_SETTING_KEYS.show_login_button]: true,
 };
