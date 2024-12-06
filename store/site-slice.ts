@@ -91,6 +91,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   show_event_location_with_thumbnail = "show_event_location_with_thumbnail",
   show_see_more_events_from_venue_link = "show_see_more_events_from_venue_link",
   find_my_tickets_label = "find_my_tickets_label",
+  event_showtimes_options_label = "event_showtimes_options_label",
 }
 
 const brand_theme_setting_defaults = {
@@ -119,6 +120,8 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.show_see_more_events_from_venue_link]: true,
   [BRAND_THEME_SETTING_KEYS.find_my_tickets_label]:
     defaultLocalizedValue("Find My Tickets"),
+  [BRAND_THEME_SETTING_KEYS.event_showtimes_options_label]:
+    defaultLocalizedValue("Showtimes"),
 };
 
 export function defaultLocalizedValue(default_value: string) {

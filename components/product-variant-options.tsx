@@ -9,6 +9,7 @@ import { useSelector } from "react-redux";
 import {
   BRAND_THEME_SETTING_KEYS,
   selectBrandThemeSetting,
+  selectBrandThemeText,
 } from "@store/site-slice";
 
 type ProductVariantOptionsProps = {
@@ -37,6 +38,12 @@ export default function ProductVariantOptions({
     ),
   );
 
+  const event_showtimes_options_label = useSelector(
+    selectBrandThemeText(
+      BRAND_THEME_SETTING_KEYS.event_showtimes_options_label,
+    ),
+  );
+
   if (!price_box_background_color || !price_box_selected_border_color)
     return <></>;
   return (
@@ -54,7 +61,7 @@ export default function ProductVariantOptions({
             className="block text-sm font-medium"
             style={{ color: product_detail_text_color }}
           >
-            {product.isPass ? "Price" : o.title}
+            {product.isPass ? "Price" : event_showtimes_options_label}
           </RadioGroup.Label>
           <div className="mt-1 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {(product.activeVariants.length !== 0

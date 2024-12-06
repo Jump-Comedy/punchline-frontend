@@ -449,6 +449,13 @@ export default function Page({ params }: any) {
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
       />
+      <BrandTextSettingField
+        brand_id={brand.id}
+        name={"Event Showtimes Options Label"}
+        onSave={() => refetch()}
+        settingKey={BRAND_THEME_SETTING_KEYS.event_showtimes_options_label}
+        themeSettings={brand.theme_settings}
+      />
       <BrandThemeColorSettingField
         name={"Add to Cart Button Background Color"}
         settingKey={
