@@ -80,7 +80,7 @@ export default function StoreLayout({ children }: any) {
   return (
     <div
       style={{
-        height: "100vh",
+        minHeight: "100vh",
         backgroundColor:
           !site_background_image && site_background_color
             ? site_background_color
