@@ -5,6 +5,7 @@ import {
   BRAND_THEME_SETTING_KEYS,
   selectBrandThemeSetting,
 } from "@store/site-slice";
+import { scrollToTop } from "@utils/scroll-to-top";
 const MOBILE_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 40;
 const DESKTOP_READ_MORE_WORD_COUNT_FOR_THRESHOLD_FOR = 300;
 
@@ -53,7 +54,10 @@ export default function ProductDescription({
       {descriptionExpanded && descriptionCanExpand && (
         <button
           className={"mt-2 text-center text-gray-400 text-sm w-full"}
-          onClick={() => setDescriptionExpanded(false)}
+          onClick={() => {
+            setDescriptionExpanded(false);
+            scrollToTop();
+          }}
         >
           View Less
         </button>
