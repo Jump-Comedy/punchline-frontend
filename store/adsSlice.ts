@@ -1606,6 +1606,7 @@ export type SaveContestDiscountCodeRequest = {
   discount_type: "fixed" | "percentage";
   discount_value: number;
   discount_allocation: string;
+  discount_code_prefix: string;
   description: string;
   currency_code: string;
 };

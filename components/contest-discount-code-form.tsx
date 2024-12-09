@@ -83,6 +83,8 @@ export default function ContestDiscountCodeForm({
                   currency_code: contestDiscountCode.currency_code,
                   contest_id: contest_id,
                   discount_allocation: contestDiscountCode.discount_allocation,
+                  discount_code_prefix:
+                    contestDiscountCode.discount_code_prefix,
                 }
               : {
                   discount_type: "percentage",
@@ -94,12 +96,14 @@ export default function ContestDiscountCodeForm({
                   contest_id: contest_id,
                   currency_code: "cad",
                   discount_allocation: "total",
+                  discount_code_prefix: "",
                 }
           }
           onSubmit={handleSubmit}
         >
           {(props) => (
             <Form className={"flex flex-col gap-y-3"}>
+              <TextInput name={"name"} label={"Name (only you see this)"} />
               <SelectInput
                 label="When to give away promo code?"
                 className="select w-full select-bordered"
@@ -134,7 +138,6 @@ export default function ContestDiscountCodeForm({
                 name={"quantity"}
                 label={"How many codes to give out?"}
               />
-              <TextInput name={"name"} label={"Name (only you see this)"} />
               <CurrencyField name={"currency_code"} />
               <TextInput
                 name={"description"}
@@ -147,6 +150,10 @@ export default function ContestDiscountCodeForm({
                 className="select w-full select-bordered"
                 name="discount_type"
                 options={["fixed", "percentage"]}
+              />
+              <TextInput
+                name={"discount_code_prefix"}
+                label={"Prefix for the promo codes that are created (optional)"}
               />
               <div className={"modal-actions"}>
                 <SubmitCancelActions
