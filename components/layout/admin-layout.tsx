@@ -247,15 +247,6 @@ const getNav = (): NavItem[] => [
     group: marketing_group,
   },
   {
-    name: "Automations",
-    href: "/admin/automations",
-    icon: FaCircleNodes,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: marketing_group,
-  },
-  {
     name: "Gig Sheets",
     href: "/admin/gig-sheets",
     icon: FaEnvelopeSquare,

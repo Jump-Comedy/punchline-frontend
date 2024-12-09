@@ -627,16 +627,6 @@ export enum FilterStrategy {
   APPLY_INDEX = "apply-index",
 }
 
-export type DiscountEmailAction = {
-  id?: string;
-  name: string;
-  subject: string;
-  content: string;
-  format: string;
-  enabled: boolean;
-  created_at: Date;
-};
-
 export type AccountPrivilegesBare = {
   accountId: string;
   privileges: string[];
@@ -714,53 +704,6 @@ export interface CreateAccountValues {
   currencyCode: string;
   countryCode: string;
   accountId?: string;
-}
-
-export interface TriggerType {
-  id: string;
-  name: string;
-  identifier: string;
-  fields: AutomationFields;
-}
-
-export interface Automation {
-  id: string;
-  name: string;
-  trigger: Trigger;
-  action: ActionNew;
-  enabled: boolean;
-  created_at: Date;
-  account: Account;
-}
-
-export interface Trigger {
-  type: TriggerType;
-  values: TriggerValues[];
-}
-
-export interface ActionType {
-  id: string;
-  name: string;
-  identifier: string;
-  fields: AutomationFields;
-}
-
-export interface ActionNew {
-  id: string;
-  type: ActionType;
-  values: ActionValues[];
-}
-
-export interface TriggerValues {
-  id: string;
-  fieldName: string;
-  fieldValue: string;
-}
-
-export interface ActionValues {
-  id: string;
-  fieldName: string;
-  fieldValue: string;
 }
 
 export enum EventListFilterTypes {
@@ -879,11 +822,6 @@ export enum EventDisplayMode {
   CALENDAR = "calendar",
   LIST = "list",
 }
-
-export type AutomationFields = {
-  staticFields: { name: string; type: string }[];
-  dynamicFields: { name: string; type: string }[];
-};
 
 export type DeferredPaymentAmount = {
   type: PaymentTransactionStatus;

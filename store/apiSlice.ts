@@ -4,9 +4,6 @@ import {
   Account,
   AccountLink,
   AccountPrivilege,
-  ActionType,
-  AuthError,
-  Automation,
   BatchJobLog,
   CalendarEvent,
   Campaign,
@@ -17,7 +14,6 @@ import {
   Currency,
   Customer,
   CustomImage,
-  DiscountEmailAction,
   DraftOrderInvite,
   EmailContent,
   Favorite,
@@ -51,7 +47,6 @@ import {
   Template,
   TicketGroup,
   Tip,
-  TriggerType,
   UnsubscribeStats,
   User,
   VariantPaymentAmounts,
@@ -89,7 +84,6 @@ import {
   SeatPricesValues,
 } from "@components/variant-seating-manager";
 import { additionalStoreProductsRelations } from "@utils/get-products-helpers";
-import { DiscountEmailActionValues } from "@components/discount-email-action-form-fields";
 import { AccountPrivilegeValues } from "@components/account-privilege-form-fields";
 import { ParticipantContentBlockValues } from "@components/participant-profile";
 import { SwapValues } from "@app/[locale]/admin/(default)/analytics/orders/[orderId]/swap/page";
@@ -1041,43 +1035,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: PosStatus }) => response.data,
     }),
-    getDiscountCodeEmailActions: builder.query<DiscountEmailAction[], string>({
-      query: (discountId) => ({
-        url: `/admin/actions/discounts/${discountId}`,
-      }),
-      transformResponse: (response: { data: DiscountEmailAction[] }) =>
-        response.data,
-    }),
-    createDiscountCodeEmailAction: builder.mutation<
-      DiscountEmailAction,
-      DiscountEmailActionValues
-    >({
-      query: (payload) => ({
-        url: "/admin/actions/discounts",
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: DiscountEmailAction }) =>
-        response.data,
-    }),
-    saveDiscountCodeEmailAction: builder.mutation<
-      DiscountEmailAction,
-      DiscountEmailActionValues
-    >({
-      query: (payload) => ({
-        url: `/admin/actions/discounts/${payload.discountId}`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: DiscountEmailAction }) =>
-        response.data,
-    }),
-    deleteDiscountCodeEmailAction: builder.mutation<void, string>({
-      query: (id) => ({
-        url: `/admin/actions/${id}`,
-        method: "DELETE",
-      }),
-    }),
     getAccountPrivileges: builder.query<AccountPrivilege[], string>({
       query: (accountId) => ({
         url: `/admin/accounts/${accountId}/privileges`,
@@ -1222,62 +1179,6 @@ export const apiSlice = createApi({
         body: payload,
       }),
       transformResponse: (response: { data: Account }) => response.data,
-    }),
-    getTriggerTypes: builder.query<TriggerType[], void>({
-      query: () => ({ url: `/admin/trigger-types` }),
-      transformResponse: (response: { data: TriggerType[] }) => response.data,
-    }),
-    createAutomation: builder.mutation<
-      Automation,
-      { accountId: string; name: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/automations`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: Automation }) => response.data,
-    }),
-    getAutomation: builder.query<Automation, string>({
-      query: (automationId) => ({ url: `/admin/automations/${automationId}` }),
-      transformResponse: (response: { data: Automation }) => response.data,
-    }),
-    addTriggerToAutomation: builder.mutation<Automation, any>({
-      query: (payload) => ({
-        url: `/admin/automations/${payload.automationId}/triggers`,
-        method: "POST",
-        body: { ...payload, automationId: undefined },
-      }),
-      transformResponse: (response: { data: Automation }) => response.data,
-    }),
-    getActionTypes: builder.query<ActionType[], void>({
-      query: () => ({ url: `/admin/action-types` }),
-      transformResponse: (response: { data: ActionType[] }) => response.data,
-    }),
-    getAutomations: builder.query<Automation[], string>({
-      query: (accountId) => ({
-        url: `/admin/automations?accountId=${accountId}&c=${Math.random()}`,
-      }),
-      transformResponse: (response: { data: Automation[] }) => response.data,
-    }),
-    addActionToAutomation: builder.mutation<Automation, any>({
-      query: (payload) => ({
-        url: `/admin/automations/${payload.automationId}/actions`,
-        method: "POST",
-        body: { ...payload, automationId: undefined },
-      }),
-      transformResponse: (response: { data: Automation }) => response.data,
-    }),
-    setAutomationStatus: builder.mutation<
-      Automation,
-      { enabled: boolean; automationId: string }
-    >({
-      query: (payload) => ({
-        url: `/admin/automations/${payload.automationId}/status`,
-        method: "POST",
-        body: { enabled: payload.enabled },
-      }),
-      transformResponse: (response: { data: Automation }) => response.data,
     }),
     getUnsubscribeStats: builder.query<UnsubscribeStats, string>({
       query: (mailingListId) => ({
@@ -1661,14 +1562,6 @@ export const {
   useLazyGetSurveysQuery,
   useGetSurveyResultsQuery,
   useGetUnsubscribeStatsQuery,
-  useSetAutomationStatusMutation,
-  useAddActionToAutomationMutation,
-  useLazyGetAutomationsQuery,
-  useGetActionTypesQuery,
-  useAddTriggerToAutomationMutation,
-  useGetAutomationQuery,
-  useCreateAutomationMutation,
-  useGetTriggerTypesQuery,
   useSaveReviewEmailMutation,
   useSubmitSurveyMutation,
   useLazyGetBatchJobLogsQuery,
@@ -1685,10 +1578,6 @@ export const {
   useDeleteAccountPrivilegeMutation,
   useGetPermissionsQuery,
   useLazyGetAccountPrivilegesQuery,
-  useDeleteDiscountCodeEmailActionMutation,
-  useSaveDiscountCodeEmailActionMutation,
-  useCreateDiscountCodeEmailActionMutation,
-  useGetDiscountCodeEmailActionsQuery,
   useGetPosCartStatusMutation,
   useSimulatePaymentMutation,
   useSendPaymentPromptToPosMutation,
