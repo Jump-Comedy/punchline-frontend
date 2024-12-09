@@ -25,6 +25,7 @@ import CopyUrl from "@components/copy-url";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import DeleteContestButton from "@components/delete-contest-button";
 import { useRouter } from "next/navigation";
+import { useAccount } from "@hooks/account";
 
 export default function Page({ params }: any) {
   const { data: games } = useGetGamesQuery();
@@ -33,6 +34,7 @@ export default function Page({ params }: any) {
   const [configureGameId, setConfigureGameId] = useState<number>();
   const formRef = useRef<any>();
   const router = useRouter();
+  const { account } = useAccount();
 
   const handleUpdateContest = useErrorHandler(
     async (values: UpdateContestRequest) => {
@@ -55,7 +57,7 @@ export default function Page({ params }: any) {
       successDisplay: "alert",
     },
   );
-  if (!contest || !games) return <div>Loading...</div>;
+  if (!contest || !games || !account) return <div>Loading...</div>;
   return (
     <div>
       <BreadcrumbsWrapper>
@@ -68,7 +70,7 @@ export default function Page({ params }: any) {
           <Link
             target={"_blank"}
             className={"btn btn-accent btn-sm flex items-center"}
-            href={`/store/play?key=${contest.key}`}
+            href={`${account.platform.base_url}/store/play?key=${contest.key}`}
           >
             <div>Preview</div>
             <div>
