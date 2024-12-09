@@ -74,6 +74,12 @@ export const CONTEST_ENTRY_RULES = [
   { id: "once-per-24-hours", name: "Once per 24 hours" },
 ];
 
+export const CONTEST_DISCOUNT_CODE_RULES = [
+  { id: "no-limit", name: "No limits" },
+  { id: "once-per-email", name: "Once per lifetime" },
+  { id: "once-per-24-hours", name: "Once per 24 hours" },
+];
+
 export enum DateRangeOptions {
   CUSTOM = "custom",
   TODAY = "today",

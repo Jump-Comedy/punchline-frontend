@@ -1607,6 +1607,7 @@ export type SaveContestDiscountCodeRequest = {
   discount_value: number;
   discount_allocation: string;
   discount_code_prefix: string;
+  eligibility_rule: string;
   description: string;
   currency_code: string;
 };

@@ -15,6 +15,7 @@ import {
 import { ContestDiscountCode } from "@models/models";
 import CurrencyField from "@components/forms/currency-field";
 import DiscountAllocationField from "@components/forms/discount-allocation-field";
+import { CONTEST_DISCOUNT_CODE_RULES } from "@utils/reference";
 
 type ContestDiscountCodeForm = {
   onSuccess: () => void;
@@ -85,6 +86,7 @@ export default function ContestDiscountCodeForm({
                   discount_allocation: contestDiscountCode.discount_allocation,
                   discount_code_prefix:
                     contestDiscountCode.discount_code_prefix,
+                  eligibility_rule: contestDiscountCode.eligibility_rule,
                 }
               : {
                   discount_type: "percentage",
@@ -97,6 +99,7 @@ export default function ContestDiscountCodeForm({
                   currency_code: "cad",
                   discount_allocation: "total",
                   discount_code_prefix: "",
+                  eligibility_rule: "no-limit",
                 }
           }
           onSubmit={handleSubmit}
@@ -134,6 +137,15 @@ export default function ContestDiscountCodeForm({
                   options={contest.prizes}
                 />
               )}
+              <SelectInput
+                defaultDisplay={"Select Rule"}
+                defaultDisplayValue={""}
+                label="Eligibility"
+                name="eligibility_rule"
+                options={CONTEST_DISCOUNT_CODE_RULES}
+                optionValueField={"id"}
+                optionDisplayField={"name"}
+              />
               <TextInput
                 name={"quantity"}
                 label={"How many codes to give out?"}

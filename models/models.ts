@@ -509,6 +509,7 @@ export type ContestDiscountCode = {
   currency_code: string;
   discount_allocation: "item" | "total";
   discount_code_prefix: string;
+  eligibility_rule: string;
   prize: Prize;
   inserted_at: Date;
 };
