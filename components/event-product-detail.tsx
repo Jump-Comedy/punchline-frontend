@@ -220,22 +220,6 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                 >
                                   Add to Cart & Checkout
                                 </button>
-                                <button
-                                  style={{ color: product_detail_text_color }}
-                                  onClick={() =>
-                                    addToCart(
-                                      "",
-                                      selectedVariant?.id as string,
-                                      selectedQuantity,
-                                      !selectedVariant?.seatingChart,
-                                    )
-                                  }
-                                  disabled={loadingAddToCart}
-                                  className="mb-3 link"
-                                  type={"button"}
-                                >
-                                  Add to Cart & Keep Shopping
-                                </button>
                               </div>
                             )}
                             {loadingAddToCart && (

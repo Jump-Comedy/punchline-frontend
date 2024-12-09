@@ -90,21 +90,6 @@ export default function DigitalProductDetail({
                           >
                             Add to Cart & Checkout
                           </button>
-                          <button
-                            onClick={() =>
-                              addToCart(
-                                "",
-                                product.variants[0].id,
-                                selectedQuantity,
-                                true,
-                              )
-                            }
-                            disabled={loadingAddToCart}
-                            className="mb-3 link"
-                            type={"button"}
-                          >
-                            Add to Cart & Keep Shopping
-                          </button>
                         </div>
                       )}
                       {loadingAddToCart && (
