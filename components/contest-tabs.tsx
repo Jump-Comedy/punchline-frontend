@@ -24,7 +24,7 @@ export function ContestTabs({ activeId, contestId }: ContestTabsProps) {
     {
       id: "discounts",
       href: `/admin/contests/${contestId}/discounts`,
-      name: "Discounts",
+      name: "Promo Codes",
     },
   ];
   const withActive = tabs.map((t) =>
