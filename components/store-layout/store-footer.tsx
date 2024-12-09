@@ -19,7 +19,7 @@ export default function StoreFooter({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="border-t border-gray-200">
           <div className="pt-16 pb-20">
-            <div className="md:flex md:justify-center">
+            <div className="flex justify-center">
               <Link href={logo_link_url}>
                 <Image
                   priority={true}
