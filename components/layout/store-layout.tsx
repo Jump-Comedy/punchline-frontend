@@ -125,6 +125,7 @@ export default function StoreLayout({ children }: any) {
           >
             <div
               className={`relative max-w-xs w-full shadow-xl pb-12 flex flex-col overflow-y-auto`}
+              style={{ backgroundColor: site_background_color }}
             >
               <div className="px-4 pt-5 pb-2 flex">
                 <button
