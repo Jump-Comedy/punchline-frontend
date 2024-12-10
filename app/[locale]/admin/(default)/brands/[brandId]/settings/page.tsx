@@ -475,13 +475,13 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
-        name={"Add to Cart Button Background Color"}
+        name={"Primary Button Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.primary_button_background_color}
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
-        name={"Add to Cart Button Text Color"}
+        name={"Primary Button Text Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.primary_button_text_color}
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
