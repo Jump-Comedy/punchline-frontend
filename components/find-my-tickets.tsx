@@ -8,15 +8,26 @@ import { useSelector } from "react-redux";
 import {
   BRAND_THEME_SETTING_KEYS,
   selectBrandThemeSetting,
+  selectBrandThemeText,
 } from "@store/site-slice";
 
 export default function FindMyTickets() {
   const [sendTicketsFromLastOrderByEmail] =
     useSendTicketsFromLastOrderByEmailMutation();
 
+  const find_my_tickets_not_found_message = useSelector(
+    selectBrandThemeText(
+      BRAND_THEME_SETTING_KEYS.find_my_tickets_not_found_message,
+    ),
+  );
+
   const submit = useErrorHandler(
     async (values) => {
-      await sendTicketsFromLastOrderByEmail(values.email).unwrap();
+      try {
+        await sendTicketsFromLastOrderByEmail(values.email).unwrap();
+      } catch (e) {
+        throw new Error(find_my_tickets_not_found_message);
+      }
     },
     {
       successMessage: `Tickets have been emailed!`,

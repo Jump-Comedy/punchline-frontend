@@ -551,6 +551,13 @@ export default function Page({ params }: any) {
         onSave={() => refetch()}
         themeSettings={brand.theme_settings}
       />
+      <BrandTextSettingField
+        name={"Find My Tickets - Not Found Message"}
+        brand_id={brand.id}
+        settingKey={BRAND_THEME_SETTING_KEYS.find_my_tickets_not_found_message}
+        onSave={() => refetch()}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }

@@ -93,6 +93,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   show_see_more_events_from_venue_link = "show_see_more_events_from_venue_link",
   find_my_tickets_label = "find_my_tickets_label",
   event_showtimes_options_label = "event_showtimes_options_label",
+  find_my_tickets_not_found_message = "find_my_tickets_not_found_message",
   site_favicon_image = "site_favicon_image",
 }
 
@@ -127,6 +128,8 @@ const brand_theme_setting_defaults = {
     defaultLocalizedValue("Find My Tickets"),
   [BRAND_THEME_SETTING_KEYS.event_showtimes_options_label]:
     defaultLocalizedValue("Showtimes"),
+  [BRAND_THEME_SETTING_KEYS.find_my_tickets_not_found_message]:
+    defaultLocalizedValue("No tickets with that email were found."),
 };
 
 export function defaultLocalizedValue(default_value: string) {
