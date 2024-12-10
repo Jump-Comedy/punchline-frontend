@@ -29,7 +29,7 @@ export const TextInput = ({
           )}
           <div>
             <input
-              className={`${props.additionalClassNames ? props.additionalClassNames : ""} w-full input input-bordered`}
+              className={`${props.additionalClassNames ? props.additionalClassNames : ""} w-full text-black input input-bordered`}
               {...field}
               {...props}
             />
