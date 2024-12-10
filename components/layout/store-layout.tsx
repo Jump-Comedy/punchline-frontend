@@ -2,7 +2,6 @@ import React, { Fragment, Suspense, useEffect, useState } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import { MenuIcon, XIcon } from "@heroicons/react/outline";
 import StoreNav from "../store-nav";
-import Messages from "../messages";
 import { useAppDispatch } from "@store/store";
 import { setCustomer } from "@store/user-slice";
 import { useStoreUser } from "@hooks/store-user";
@@ -270,11 +269,7 @@ export default function StoreLayout({ children }: any) {
         </nav>
       </header>
 
-      <main>
-        <Messages />
-
-        {children}
-      </main>
+      <main>{children}</main>
 
       <StoreFooter
         brand_logo={brand.thumbnail}

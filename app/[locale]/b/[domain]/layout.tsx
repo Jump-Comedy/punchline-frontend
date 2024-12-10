@@ -11,6 +11,7 @@ import { useGetBrandByDomainQuery } from "@store/adsSlice";
 import { Message } from "@components/message";
 import { useSelector } from "react-redux";
 import Favicon from "react-favicon";
+import Messages from "@components/messages";
 
 export default function Layout({ children, params }: any) {
   const domain = decodeURIComponent(params.domain);
@@ -47,6 +48,7 @@ export default function Layout({ children, params }: any) {
     <StoreLayout>
       <Favicon url={site_favicon_image} />
       <div className="max-w-2xl mx-auto pb-24 pt-4 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+        <Messages />
         {children}
       </div>
     </StoreLayout>
