@@ -20,7 +20,14 @@ export default function FindMyTickets() {
       BRAND_THEME_SETTING_KEYS.find_my_tickets_not_found_message,
     ),
   );
-
+  const button_background_color = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.primary_button_background_color,
+    ),
+  );
+  const button_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.primary_button_text_color),
+  );
   const submit = useErrorHandler(
     async (values) => {
       try {
@@ -65,7 +72,16 @@ export default function FindMyTickets() {
               <TextInput name="email" label={"Enter your email"} />
             </div>
             <div>
-              <button className={"btn btn-primary"}>Submit</button>
+              <button
+                className={"btn btn-primary"}
+                style={{
+                  color: button_text_color,
+                  backgroundColor: button_background_color,
+                  border: "none",
+                }}
+              >
+                Submit
+              </button>
             </div>
           </div>
         </Form>

@@ -91,13 +91,11 @@ export default function EventProductDetail({ product }: { product: Product }) {
 
   const add_to_cart_button_background_color = useSelector(
     selectBrandThemeSetting(
-      BRAND_THEME_SETTING_KEYS.add_to_cart_button_background_color,
+      BRAND_THEME_SETTING_KEYS.primary_button_background_color,
     ),
   );
   const add_to_cart_button_text_color = useSelector(
-    selectBrandThemeSetting(
-      BRAND_THEME_SETTING_KEYS.add_to_cart_button_text_color,
-    ),
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.primary_button_text_color),
   );
   const product_detail_text_color = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.product_detail_text_color),
