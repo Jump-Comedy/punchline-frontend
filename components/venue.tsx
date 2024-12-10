@@ -66,16 +66,26 @@ export function Venue({ venue, show_map = false }: VenueProps) {
           <div className={"card-actions"}>
             {!venue.is_virtual && (
               <Link
+                style={{
+                  color: card_text_color,
+                  backgroundColor: card_background_color,
+                  borderColor: card_text_color,
+                }}
                 target={"_blank"}
                 href={getGoogleMapsLink(venue)}
-                className="btn btn-outline btn-xs"
+                className="btn btn-outline btn-xs hover:opacity-60"
               >
                 Google Maps
               </Link>
             )}
             {show_see_more_events_from_venue_link && (
               <Link
-                className={"btn btn-outline btn-xs"}
+                style={{
+                  color: card_text_color,
+                  backgroundColor: card_background_color,
+                  borderColor: card_text_color,
+                }}
+                className="btn btn-outline btn-xs hover:opacity-60"
                 href={`/x/${venue.slug}`}
               >
                 See more events at this venue
