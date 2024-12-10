@@ -1,19 +1,33 @@
+"use client";
 import { PageNameNew } from "@components/page-name-new";
-import { Metadata } from "next";
 import FindMyTickets from "@components/find-my-tickets";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeSetting,
+  selectBrandThemeText,
+} from "@store/site-slice";
+import { useDocumentTitle } from "usehooks-ts";
 
-export default async function Page() {
-  return (
-    <>
-      <PageNameNew title={"Find My Tickets"} />
-      <FindMyTickets />
-    </>
+export default function Page() {
+  const find_my_tickets_label = useSelector(
+    selectBrandThemeText(BRAND_THEME_SETTING_KEYS.find_my_tickets_label),
   );
-}
-
-export async function generateMetadata({ params }: any): Promise<Metadata> {
-  return {
-    title: "Find My Tickets",
-    description: "Can't find your ticets? Search for them using your email.",
-  };
+  const site_background_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_color),
+  );
+  useDocumentTitle(find_my_tickets_label);
+  const site_text_color = useSelector(
+    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_text_color),
+  );
+  useDocumentTitle(find_my_tickets_label);
+  return (
+    <div
+      className={"p-4"}
+      style={{ color: site_text_color, backgroundColor: site_background_color }}
+    >
+      <PageNameNew title={find_my_tickets_label} />
+      <FindMyTickets />
+    </div>
+  );
 }
