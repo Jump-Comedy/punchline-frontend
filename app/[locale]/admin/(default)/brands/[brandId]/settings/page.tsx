@@ -520,6 +520,15 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandBooleanSettingField
+        name={"Show Find Pass Message on Find my Tickets page?"}
+        brand_id={brand.id}
+        settingKey={
+          BRAND_THEME_SETTING_KEYS.show_manage_pass_message_on_find_my_tickets_page
+        }
+        onSave={() => refetch()}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandBooleanSettingField
         name={"Show Event Location with Thumbnail?"}
         brand_id={brand.id}
         settingKey={BRAND_THEME_SETTING_KEYS.show_event_location_with_thumbnail}

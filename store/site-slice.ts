@@ -89,6 +89,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   stock_indicator_text_color = "stock_indicator_text_color",
   show_login_button = "show_login_button",
   show_event_location_with_thumbnail = "show_event_location_with_thumbnail",
+  show_manage_pass_message_on_find_my_tickets_page = "show_manage_pass_message_on_find_my_tickets_page",
   show_see_more_events_from_venue_link = "show_see_more_events_from_venue_link",
   find_my_tickets_label = "find_my_tickets_label",
   event_showtimes_options_label = "event_showtimes_options_label",
@@ -119,6 +120,8 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.stock_indicator_text_color]: "#6A7280",
   [BRAND_THEME_SETTING_KEYS.show_login_button]: true,
   [BRAND_THEME_SETTING_KEYS.show_event_location_with_thumbnail]: true,
+  [BRAND_THEME_SETTING_KEYS.show_manage_pass_message_on_find_my_tickets_page]:
+    true,
   [BRAND_THEME_SETTING_KEYS.show_see_more_events_from_venue_link]: true,
   [BRAND_THEME_SETTING_KEYS.find_my_tickets_label]:
     defaultLocalizedValue("Find My Tickets"),
