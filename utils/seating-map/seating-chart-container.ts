@@ -106,7 +106,6 @@ export class SeatingChartContainer extends Container {
         this.load();
       }
     }
-    this.draggable = !selectable;
     this.showDeleteOptionOnObjects = showDeleteOptionOnObjects;
   }
 
@@ -248,9 +247,11 @@ export class SeatingChartContainer extends Container {
   }
 
   async load() {
+    console.log("in load ", this.draggable);
     for (const s of this.savedState) {
       let newElement;
       if ((this.seatPicking || this.manageSeats) && s.type === "SeatingBlock") {
+        console.log("IN IFFFFF ", this.draggable);
         newElement = await SeatingBlock.createSeatingBlockForSeatPicking(
           s as CreateSeatingBlockFromSavedStateInput,
           this.seatAllocations,
@@ -259,6 +260,8 @@ export class SeatingChartContainer extends Container {
           this.seat_prices,
         );
       } else if (s.type === "SeatingBlock") {
+        console.log("IN ELSE IFFFFF");
+
         newElement = await SeatingBlock.createSeatingBlockFromSavedState(
           s as CreateSeatingBlockFromSavedStateInput,
           this.draggable,
