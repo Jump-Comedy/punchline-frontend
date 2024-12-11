@@ -254,7 +254,12 @@ export default function CustomerFieldsForCheckout({
                             defaultChecked={true}
                             value={"stripe"}
                           />
-                          <div>Credit Card</div>
+                          <div>
+                            Credit Card{" "}
+                            <div className={"text-xs text-gray-500"}>
+                              Incl. Apple Pay, Google Pay
+                            </div>
+                          </div>
                         </div>
                         <div className={"flex gap-x-2"}>
                           <input
