@@ -767,6 +767,13 @@ export type CalendarEvent = {
   startsAt: string;
 };
 
+export type BrandContentBlock = {
+  id: number;
+  display_order: number;
+  is_shown_on_events: boolean;
+  content_block: ContentBlock;
+  inserted_at: Date;
+};
 export type ParticipantContentBlock = {
   id: string;
   participant: Participant;

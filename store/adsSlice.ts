@@ -10,6 +10,7 @@ import {
   AnalyticsElementType,
   AudienceSegment,
   Brand,
+  BrandContentBlock,
   Campaign,
   City,
   Contest,
@@ -1423,11 +1424,47 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
+    getTipaltiIframeUrl: builder.mutation<string, string>({
+      query: (account_id) => ({
+        url: `/api/payments/tipalti/iframe-url`,
+        method: "POST",
+        body: { account_id },
+      }),
+      transformResponse: (response: { data: string }) => response.data,
+    }),
+    createBrandContentBlock: builder.mutation<
+      string,
+      SaveBrandContentBlockRequest
+    >({
+      query: (payload) => ({
+        url: `/api/brands/${payload.brand_id}/content-blocks`,
+        method: "POST",
+        body: { ...payload, brand_id: undefined },
+      }),
+      transformResponse: (response: { data: string }) => response.data,
+    }),
+    deleteBrandContentBlock: builder.mutation<void, number>({
+      query: (brand_content_block_id) => ({
+        url: `/api/brand-content-blocks/${brand_content_block_id}`,
+        method: "DELETE",
+      }),
+    }),
+    getBrandContentBlocks: builder.query<BrandContentBlock[], number>({
+      query: (brand_id) => ({
+        url: `/api/brands/${brand_id}/content-blocks`,
+      }),
+      transformResponse: (response: { data: BrandContentBlock[] }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useDeleteBrandContentBlockMutation,
+  useGetBrandContentBlocksQuery,
+  useCreateBrandContentBlockMutation,
+  useGetTipaltiIframeUrlMutation,
   useDeleteContestDiscountCodeMutation,
   useCreateContestDiscountCodesEmailMutation,
   useUpdateContestDiscountCodeSettingMutation,
@@ -1596,6 +1633,12 @@ export const {
   useUpdateMetaAdAccountsMutation,
 } = adsSlice;
 
+export type SaveBrandContentBlockRequest = {
+  brand_id?: number;
+  title: string;
+  text: string;
+  is_shown_on_events: boolean;
+};
 export type SaveContestDiscountCodeRequest = {
   id?: number;
   contest_id: number;
