@@ -1,35 +1,34 @@
 import { Form, Formik } from "formik";
 import React from "react";
 import {
-  SaveBrandContentBlockRequest,
-  useCreateBrandContentBlockMutation,
-  useUpdateBrandContentBlockMutation,
+  SaveProductContentBlockRequest,
+  useCreateProductContentBlockMutation,
+  useUpdateProductContentBlockMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { TextInput } from "@components/forms/text-input";
 import TiptapEditor from "@components/tiptap-editor";
 import SubmitCancelActions from "@components/submit-cancel-actions";
-import { BrandContentBlock } from "@models/models";
-import { CheckboxInput } from "@components/forms/checkbox-input";
+import { ProductContentBlock } from "@models/models";
 
 type BrandContentBlockFormProps = {
   onSave: () => void;
   onClose: () => void;
-  brand_content_block?: BrandContentBlock;
-  brand_id?: number;
+  product_content_block?: ProductContentBlock;
+  product_id?: string;
 };
-export default function BrandContentBlockForm({
+export default function ProductContentBlockForm({
   onClose,
   onSave,
-  brand_content_block,
-  brand_id,
+  product_content_block,
+  product_id,
 }: BrandContentBlockFormProps) {
-  const [create] = useCreateBrandContentBlockMutation();
-  const [update] = useUpdateBrandContentBlockMutation();
+  const [create] = useCreateProductContentBlockMutation();
+  const [update] = useUpdateProductContentBlockMutation();
 
   const onSubmit = useErrorHandler(
-    async (values: SaveBrandContentBlockRequest) => {
-      if (brand_content_block) {
+    async (values: SaveProductContentBlockRequest) => {
+      if (product_content_block) {
         await update(values).unwrap();
       } else {
         await create(values).unwrap();
@@ -44,30 +43,25 @@ export default function BrandContentBlockForm({
         <Formik
           onSubmit={onSubmit}
           initialValues={
-            brand_content_block
+            product_content_block
               ? {
-                  text: brand_content_block.content_block.text,
-                  title: brand_content_block.content_block.title,
-                  is_shown_on_events: brand_content_block.is_shown_on_events,
-                  brand_content_block_id: brand_content_block.id,
+                  text: product_content_block.content_block.text,
+                  title: product_content_block.content_block.title,
+                  product_content_block_id: product_content_block.id,
+                  type: product_content_block.type,
                 }
               : {
                   text: "",
                   title: "",
                   is_shown_on_events: true,
-                  brand_id: brand_id,
+                  product_id: product_id,
+                  type: "quick-links",
                 }
           }
         >
           {(props) => (
             <Form className={"flex gap-y-3 flex-col"}>
               <TextInput name="title" label="Title" />
-              <CheckboxInput
-                defaultChecked={props.values.is_shown_on_events}
-                label={"Is Shown on Events?"}
-                name={"is_shown_on_events"}
-                className={"toggle toggle-success"}
-              />
               <TiptapEditor
                 content={props.values.text}
                 onUpdate={(html: string) => props.setFieldValue("text", html)}

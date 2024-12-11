@@ -10,7 +10,6 @@ import {
   AnalyticsElementType,
   AudienceSegment,
   Brand,
-  BrandContentBlock,
   Campaign,
   City,
   Contest,
@@ -33,6 +32,7 @@ import {
   ProductAvailableForSaleSubscription,
   ProductAvailableForSaleSubscriptionSummaryRow,
   ProductCategory,
+  ProductContentBlock,
   PurchasedGiftCard,
   ReferenceData,
   ReferralLink,
@@ -1432,38 +1432,42 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: string }) => response.data,
     }),
-    createBrandContentBlock: builder.mutation<
+    createProductContentBlock: builder.mutation<
       string,
-      SaveBrandContentBlockRequest
+      SaveProductContentBlockRequest
     >({
       query: (payload) => ({
-        url: `/api/brands/${payload.brand_id}/content-blocks`,
+        url: `/api/products/${payload.product_id}/content-blocks`,
         method: "POST",
-        body: { ...payload, brand_id: undefined },
+        body: { ...payload, product_id: undefined },
       }),
       transformResponse: (response: { data: string }) => response.data,
     }),
-    deleteBrandContentBlock: builder.mutation<void, number>({
-      query: (brand_content_block_id) => ({
-        url: `/api/brand-content-blocks/${brand_content_block_id}`,
+    deleteProductContentBlock: builder.mutation<void, number>({
+      query: (product_content_block_id) => ({
+        url: `/api/product-content-blocks/${product_content_block_id}`,
         method: "DELETE",
       }),
     }),
-    updateBrandContentBlock: builder.mutation<
+    updateProductContentBlock: builder.mutation<
       void,
-      SaveBrandContentBlockRequest
+      SaveProductContentBlockRequest
     >({
       query: (payload) => ({
-        url: `/api/brand-content-blocks/${payload.brand_content_block_id}`,
+        url: `/api/product-content-blocks/${payload.product_content_block_id}`,
         method: "POST",
-        body: { ...payload, brand_content_block_id: undefined },
+        body: { ...payload, product_content_block_id: undefined },
       }),
     }),
-    getBrandContentBlocks: builder.query<BrandContentBlock[], number>({
-      query: (brand_id) => ({
-        url: `/api/brands/${brand_id}/content-blocks`,
+    getProductContentBlocks: builder.query<
+      ProductContentBlock[],
+      { product_id: string; type: string }
+    >({
+      query: (payload) => ({
+        url: `/api/products/${payload.product_id}/content-blocks`,
+        params: { ...payload, product_id: undefined },
       }),
-      transformResponse: (response: { data: BrandContentBlock[] }) =>
+      transformResponse: (response: { data: ProductContentBlock[] }) =>
         response.data,
     }),
   }),
@@ -1471,10 +1475,10 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
-  useUpdateBrandContentBlockMutation,
-  useDeleteBrandContentBlockMutation,
-  useGetBrandContentBlocksQuery,
-  useCreateBrandContentBlockMutation,
+  useUpdateProductContentBlockMutation,
+  useDeleteProductContentBlockMutation,
+  useGetProductContentBlocksQuery,
+  useCreateProductContentBlockMutation,
   useGetTipaltiIframeUrlMutation,
   useDeleteContestDiscountCodeMutation,
   useCreateContestDiscountCodesEmailMutation,
@@ -1644,12 +1648,12 @@ export const {
   useUpdateMetaAdAccountsMutation,
 } = adsSlice;
 
-export type SaveBrandContentBlockRequest = {
-  brand_content_block_id?: number;
-  brand_id?: number;
+export type SaveProductContentBlockRequest = {
+  product_content_block_id?: number;
+  product_id?: string;
   title: string;
   text: string;
-  is_shown_on_events: boolean;
+  type: string;
 };
 export type SaveContestDiscountCodeRequest = {
   id?: number;

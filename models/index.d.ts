@@ -15,6 +15,7 @@ import {
   FeaturedProduct,
   FeaturedProductReview,
   OrderNote,
+  ProductContentBlock,
 } from "@models/models";
 import { GiftCard, Order } from "@medusajs/medusa";
 
@@ -77,5 +78,6 @@ export declare module "@medusajs/medusa/dist/models/product" {
     pre_sale_code: string;
     is_venue_hidden: boolean;
     is_review_enabled: boolean;
+    product_content_blocks: ProductContentBlock[];
   }
 }

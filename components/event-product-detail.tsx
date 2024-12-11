@@ -37,6 +37,7 @@ import {
   BRAND_THEME_SETTING_KEYS,
   selectBrandThemeSetting,
 } from "@store/site-slice";
+import QuickLinks from "@components/quick-links";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/timezone"));
@@ -123,6 +124,8 @@ export default function EventProductDetail({ product }: { product: Product }) {
           thumbnail={thumbnail}
         />
         <ProductDetailTitleDesktop product={product} />
+        <QuickLinks product_content_blocks={product.product_content_blocks} />
+
         {!product.is_giftcard && !availableForSale && (
           <div className={"mt-4 flex flex-col gap-y-4"}>
             <Message

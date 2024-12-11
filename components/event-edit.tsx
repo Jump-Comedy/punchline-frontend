@@ -34,6 +34,7 @@ import ProductOnSaleNotificationEmailMessage from "@components/fields/product-on
 import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 import ProductBrand from "@components/fields/product-brand";
 import EditableToggleField from "@components/forms/editable-toggle-field";
+import ProductContentBlocks from "@components/fields/product-content-blocks";
 
 function getPaymentStrategyDisplay(code: string) {
   if (code === "instant-payments") {
@@ -92,10 +93,11 @@ export default function EventEdit({
           </div>
         </CopyUrl>
       </PageSectionHeader>
+      <ProductStatus product={product} onSave={onSave} />
       <ProductThumbnail product={product} onSave={onSave} />
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
-      <ProductStatus product={product} onSave={onSave} />
+      <ProductContentBlocks product={product} onSave={onSave} />
       <GridItem label={"Venue"}>
         <EditableField
           initialValues={{

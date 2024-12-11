@@ -97,7 +97,6 @@ export type Product = MedusaProduct & {
   activeVariants: ProductVariant[];
   inactiveVariants: ProductVariant[];
   categories: ProductCategory[];
-  productContentBlocks: ProductContentBlock[];
   gigSheetTemplates: Template[];
   paymentStrategy: string;
   orderCount: number;
@@ -447,7 +446,10 @@ export type ContentBlock = {
 };
 
 export type ProductContentBlock = {
-  contentBlock: ContentBlock;
+  id: number;
+  product: Product;
+  content_block: ContentBlock;
+  type: string;
 };
 
 export type LocationResult = {
@@ -767,13 +769,6 @@ export type CalendarEvent = {
   startsAt: string;
 };
 
-export type BrandContentBlock = {
-  id: number;
-  display_order: number;
-  is_shown_on_events: boolean;
-  content_block: ContentBlock;
-  inserted_at: Date;
-};
 export type ParticipantContentBlock = {
   id: string;
   participant: Participant;
