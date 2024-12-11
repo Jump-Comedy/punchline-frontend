@@ -31,8 +31,8 @@ additionalStoreProductsRelations.push("account.analytics_elements");
 additionalStoreProductsRelations.push(
   "account.analytics_elements.analytics_element_type",
 );
-// additionalStoreProductsRelations.push("product_content_blocks");
-// additionalStoreProductsRelations.push("product_content_blocks.content_block");
+additionalStoreProductsRelations.push("product_content_blocks");
+additionalStoreProductsRelations.push("product_content_blocks.content_block");
 
 additionalStoreProductsRelations.push("brand");
 additionalStoreProductsRelations.push("featured_products");
