@@ -13,7 +13,9 @@ export default function QuickLinks({
   product_content_blocks: ProductContentBlock[];
 }) {
   const [_product_content_blocks] = useState(
-    product_content_blocks.filter((p) => p.type === "quick-links"),
+    product_content_blocks
+      ? product_content_blocks.filter((p) => p.type === "quick-links")
+      : [],
   );
   const [content_block, setContentBlock] = useState<ContentBlock>();
   const button_background_color = useSelector(
