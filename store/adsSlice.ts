@@ -1449,6 +1449,16 @@ export const adsSlice = createApi({
         method: "DELETE",
       }),
     }),
+    updateBrandContentBlock: builder.mutation<
+      void,
+      SaveBrandContentBlockRequest
+    >({
+      query: (payload) => ({
+        url: `/api/brand-content-blocks/${payload.brand_content_block_id}`,
+        method: "POST",
+        body: { ...payload, brand_content_block_id: undefined },
+      }),
+    }),
     getBrandContentBlocks: builder.query<BrandContentBlock[], number>({
       query: (brand_id) => ({
         url: `/api/brands/${brand_id}/content-blocks`,
@@ -1461,6 +1471,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdateBrandContentBlockMutation,
   useDeleteBrandContentBlockMutation,
   useGetBrandContentBlocksQuery,
   useCreateBrandContentBlockMutation,
@@ -1634,6 +1645,7 @@ export const {
 } = adsSlice;
 
 export type SaveBrandContentBlockRequest = {
+  brand_content_block_id?: number;
   brand_id?: number;
   title: string;
   text: string;
