@@ -18,11 +18,13 @@ export default function QuickLinks({
   const [content_block, setContentBlock] = useState<ContentBlock>();
   const button_background_color = useSelector(
     selectBrandThemeSetting(
-      BRAND_THEME_SETTING_KEYS.primary_button_background_color,
+      BRAND_THEME_SETTING_KEYS.secondary_button_background_color,
     ),
   );
   const button_text_color = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.primary_button_text_color),
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.secondary_button_text_color,
+    ),
   );
 
   const site_background_color = useSelector(

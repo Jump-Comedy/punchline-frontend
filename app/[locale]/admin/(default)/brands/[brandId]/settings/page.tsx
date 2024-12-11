@@ -487,6 +487,18 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Secondary Button Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.secondary_button_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
+        name={"Secondary Button Text Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.secondary_button_text_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Event Location Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.event_location_background_color}
         onSave={handleUpdateBrandThemeSetting}
