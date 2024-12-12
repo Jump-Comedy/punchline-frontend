@@ -337,6 +337,14 @@ const getNav = (): NavItem[] => [
     current: false,
     roles: [ROLE_ADMIN],
   },
+  {
+    name: "Venue Manager",
+    href: "/admin/venue-manager",
+    icon: FaStore,
+    current: false,
+    privileges: [Privileges.FULL],
+    roles: [ROLE_ADMIN],
+  },
 ];
 function createNavGroups(navItems: NavItem[]): NavGroup[] {
   const grouped = _.groupBy(

@@ -1470,11 +1470,33 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: ProductContentBlock[] }) =>
         response.data,
     }),
+    getVenue: builder.query<Venue, string>({
+      query: (venue_id) => ({
+        url: `/api/venues/${venue_id}`,
+      }),
+      transformResponse: (response: { data: Venue }) => response.data,
+    }),
+    getAccountVenues: builder.query<Venue[], string>({
+      query: (account_id) => ({
+        url: `/api/venues`,
+        params: { account_id },
+      }),
+      transformResponse: (response: { data: Venue[] }) => response.data,
+    }),
+    getVenueTicketStats: builder.query<any, string>({
+      query: (venue_id) => ({
+        url: `/api/venues/${venue_id}/ticket-stats`,
+      }),
+      transformResponse: (response: { data: any }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetVenueTicketStatsQuery,
+  useLazyGetAccountVenuesQuery,
+  useGetVenueQuery,
   useUpdateProductContentBlockMutation,
   useDeleteProductContentBlockMutation,
   useGetProductContentBlocksQuery,
