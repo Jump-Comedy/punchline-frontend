@@ -375,10 +375,12 @@ export default function TiptapEditor({
   content,
   onUpdate,
   height,
+  label,
 }: {
   content: string;
   onUpdate: any;
   height?: number;
+  label?: string;
 }) {
   const [selectedFont, setSelectedFont] = useState();
   const [selectedFontSize, setSelectedFontSize] = useState();
@@ -398,16 +400,19 @@ export default function TiptapEditor({
     editor.commands.setContent(content);
   }, [content]);
   return (
-    <div
-      className={"border-2 rounded p-2 min-h-40 block overflow-scroll"}
-      style={{ height }}
-    >
-      <MenuBar
-        editor={editor}
-        selectedFont={selectedFont}
-        selectedFontSize={selectedFontSize}
-      />
-      <EditorContent editor={editor} />
+    <div className={"flex flex-col gap-y-2"}>
+      {label && <div className={"label-text"}>{label}</div>}
+      <div
+        className={"border-2 rounded p-2 min-h-40 block overflow-scroll"}
+        style={{ height }}
+      >
+        <MenuBar
+          editor={editor}
+          selectedFont={selectedFont}
+          selectedFontSize={selectedFontSize}
+        />
+        <EditorContent editor={editor} />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Form, Formik } from "formik";
-import React from "react";
+import React, { useState } from "react";
 import {
   SaveProductContentBlockRequest,
   useCreateProductContentBlockMutation,
@@ -25,13 +25,17 @@ export default function ProductContentBlockForm({
 }: BrandContentBlockFormProps) {
   const [create] = useCreateProductContentBlockMutation();
   const [update] = useUpdateProductContentBlockMutation();
+  const [text, setText] = useState<string>(
+    product_content_block ? product_content_block.content_block.text : "",
+  );
 
   const onSubmit = useErrorHandler(
     async (values: SaveProductContentBlockRequest) => {
+      const updated_values = { ...values, text };
       if (product_content_block) {
-        await update(values).unwrap();
+        await update(updated_values).unwrap();
       } else {
-        await create(values).unwrap();
+        await create(updated_values).unwrap();
       }
       onSave();
     },
@@ -61,10 +65,17 @@ export default function ProductContentBlockForm({
         >
           {(props) => (
             <Form className={"flex gap-y-3 flex-col"}>
-              <TextInput name="title" label="Title" />
+              <p>
+                If the URL is specified, the button will point to that link. If
+                Content is specified, then the button will open the content in a
+                popup. Title will be the button text.
+              </p>
+              <TextInput name="title" label="Title" required={true} />
+              <TextInput name="url" label="URL (optional)" />
               <TiptapEditor
+                label={"Content (optional)"}
                 content={props.values.text}
-                onUpdate={(html: string) => props.setFieldValue("text", html)}
+                onUpdate={(html: string) => setText(html)}
               />
 
               <div className={"modal-action"}>
