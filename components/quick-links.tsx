@@ -39,7 +39,7 @@ export default function QuickLinks({
   return (
     <>
       {_product_content_blocks.length !== 0 && (
-        <div className={"mt-2"}>
+        <div className={"mt-2 flex gap-x-1.5"}>
           {_product_content_blocks.map((pcb) => (
             <div key={pcb.id}>
               {pcb.content_block.url && (
