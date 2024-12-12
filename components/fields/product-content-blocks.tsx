@@ -37,7 +37,12 @@ export default function ProductContentBlocks({
 
   return (
     <>
-      <GridItem label={"Quick Links"}>
+      <GridItem
+        label={"Quick Links"}
+        tooltip={
+          "This info shows up as links right underneath the title on the event page. Use it to convey important info that you don't want cluttering up the description"
+        }
+      >
         <div className={"flex gap-x-2"}>
           {product_content_blocks.length !== 0 && (
             <>
