@@ -50,6 +50,7 @@ export default function ProductContentBlockForm({
             product_content_block
               ? {
                   text: product_content_block.content_block.text,
+                  url: product_content_block.content_block.url,
                   title: product_content_block.content_block.title,
                   product_content_block_id: product_content_block.id,
                   type: product_content_block.type,
@@ -57,6 +58,7 @@ export default function ProductContentBlockForm({
               : {
                   text: "",
                   title: "",
+                  url: "",
                   is_shown_on_events: true,
                   product_id: product_id,
                   type: "quick-links",
