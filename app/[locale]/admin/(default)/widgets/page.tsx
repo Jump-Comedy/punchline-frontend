@@ -68,13 +68,13 @@ type Options = {
   brand: any;
   category: any;
   venue: any;
+  colors: ColorOption[];
 };
 function Component() {
   const formik = useFormikContext<Options>();
   const { brands } = useBrands();
   const { venues } = useAccountVenues();
   const { productCategories: categories } = useProductCategories();
-  const [colors, setColors] = useState(color_options);
 
   const getColorsAsProps = (colors: ColorOption[]) => {
     return colors.reduce(
@@ -149,31 +149,31 @@ function Component() {
               <ColorPicker
                 value={c.value}
                 label={c.label}
-                onChange={(color: string) =>
-                  setColors((colors) => {
-                    const new_colors = structuredClone(colors);
-                    const found = new_colors.find(
-                      (item) => item.property === c.property,
-                    );
-                    if (found) {
-                      found.value = color;
-                    }
-                    return new_colors;
-                  })
-                }
+                onChange={(color: string) => {
+                  const new_colors = structuredClone(formik.values.colors);
+                  const found = new_colors.find(
+                    (item) => item.property === c.property,
+                  );
+                  if (found) {
+                    found.value = color;
+                  }
+                  formik.setFieldValue("colors", new_colors);
+                }}
               />
             </div>
           ))}
         </div>
       </div>
       <div className={"flex-1"}>
-        {formik.values.id && formik.values.type && (
-          <DynamicWebComponent
-            tag="event-list"
-            type-id={formik.values.id}
-            type={formik.values.type}
-            {...getColorsAsProps(colors)}
-          />
+        {formik.values.colors && formik.values.id && formik.values.type && (
+          <>
+            <DynamicWebComponent
+              tag="event-list"
+              type-id={formik.values.id}
+              type={formik.values.type}
+              {...getColorsAsProps(formik.values.colors)}
+            />
+          </>
         )}
       </div>
     </div>
@@ -183,7 +183,14 @@ export default function Page() {
   return (
     <>
       <PageNameNew title={"Widget Builder"} />
-      <Formik onSubmit={() => undefined} initialValues={{}}>
+      <Formik
+        onSubmit={() => undefined}
+        initialValues={{
+          colors: color_options,
+          id: "",
+          type: "",
+        }}
+      >
         <Form>
           <Component />
         </Form>
