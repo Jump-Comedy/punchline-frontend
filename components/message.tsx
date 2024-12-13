@@ -1,6 +1,6 @@
 import * as React from "react";
-import { ExclamationIcon, XIcon } from "@heroicons/react/solid";
-import { FaCheck } from "react-icons/fa";
+import { ExclamationIcon } from "@heroicons/react/solid";
+import { FaCheck, FaExclamation } from "react-icons/fa";
 
 type MessageProps = {
   message: string | React.ReactNode;
@@ -40,7 +40,10 @@ export function Message({ message, type, title }: MessageProps) {
         <div className="rounded-md bg-red-100 p-4">
           <div className="flex">
             <div className="flex-shrink-0">
-              <XIcon className="h-5 w-5 text-red-400" aria-hidden="true" />
+              <FaExclamation
+                className="h-5 w-5 text-red-400"
+                aria-hidden="true"
+              />
             </div>
             <div className="ml-3">
               {!title && (
