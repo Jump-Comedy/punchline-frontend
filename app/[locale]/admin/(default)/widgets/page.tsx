@@ -75,33 +75,27 @@ function Component() {
   const { venues } = useAccountVenues();
   const { productCategories: categories } = useProductCategories();
   const [colors, setColors] = useState(color_options);
-  const [id, setId] = useState();
 
   const getColorsAsProps = (colors: ColorOption[]) => {
-    const x = colors.reduce(
+    return colors.reduce(
       (acc, option) => {
         acc[option.property] = option.value;
         return acc;
       },
       {} as Record<string, string>,
     );
-    console.log("x is ", x);
-    return x;
   };
   useEffect(() => {
-    if (formik.values.type === "brand") {
-      setId(formik.values.brand);
-    } else if (formik.values.type === "category") {
-      setId(formik.values.category);
-    } else if (formik.values.type === "venue") {
-      setId(formik.values.venue);
-    }
-  }, [formik]);
+    formik.setFieldValue(
+      "id",
+      formik.values[formik.values.type as keyof Options],
+    );
+  }, [formik.values.brand, formik.values.category, formik.values.venue]);
 
   if (!brands || !venues || !categories || !formik) return <></>;
 
   return (
-    <div className={"flex gap-2"}>
+    <div className={"flex gap-10"}>
       <div className={"flex-none flex flex-col"}>
         <div className={"flex gap-x-2"}>
           {brands.length !== 0 && (
@@ -173,10 +167,10 @@ function Component() {
         </div>
       </div>
       <div className={"flex-1"}>
-        {id && formik.values.type && (
+        {formik.values.id && formik.values.type && (
           <DynamicWebComponent
             tag="event-list"
-            type-id={id}
+            type-id={formik.values.id}
             type={formik.values.type}
             {...getColorsAsProps(colors)}
           />
