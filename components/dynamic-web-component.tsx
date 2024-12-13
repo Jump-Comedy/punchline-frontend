@@ -24,7 +24,7 @@ export const DynamicWebComponent = dynamic(
             document.head.removeChild(script);
           }
         };
-      }, []);
+      }, [props]);
 
       return React.createElement(tag, props);
     }),
