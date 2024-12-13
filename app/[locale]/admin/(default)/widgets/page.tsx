@@ -8,6 +8,58 @@ import { RadioInput } from "@components/forms/radio-input";
 import useAccountVenues from "@hooks/account-venues";
 import useProductCategories from "@hooks/product-categories";
 import { SelectInput } from "@components/forms/select-input";
+type ColorOption = {
+  property: string;
+  label: string;
+  value: string;
+};
+const color_options: ColorOption[] = [
+  {
+    property: "main-bg-color",
+    label: "Main Background Color",
+    value: "#9F0500",
+  },
+  {
+    property: "widget-bg-color",
+    label: "Widget Background Color",
+    value: "#000000",
+  },
+  {
+    property: "showtime-bg-color",
+    label: "Showtime Background Color",
+    value: "#1042C3",
+  },
+  {
+    property: "showtime-text-color",
+    label: "Showtime Text Color",
+    value: "#ffffff",
+  },
+  {
+    property: "event-title-color",
+    label: "Event Title Color",
+    value: "#ffffff",
+  },
+  {
+    property: "venue-name-text-color",
+    label: "Venue Name Text Color",
+    value: "#eeeeee",
+  },
+  {
+    property: "venue-address-text-color",
+    label: "Venue Address Text Color",
+    value: "#eeeeee",
+  },
+  {
+    property: "buy-link-bg-color",
+    label: "Buy Link Background Color",
+    value: "#000000",
+  },
+  {
+    property: "buy-link-text-color",
+    label: "Buy Link Text Color",
+    value: "#ffffff",
+  },
+];
 
 type Options = {
   type: string;
@@ -21,8 +73,20 @@ function Component() {
   const { brands } = useBrands();
   const { venues } = useAccountVenues();
   const { productCategories: categories } = useProductCategories();
-  const [mainBgColor, setMainBgColor] = useState("#C31042");
+  const [colors, setColors] = useState(color_options);
   const [id, setId] = useState();
+
+  const getColorsAsProps = (colors: ColorOption[]) => {
+    const x = colors.reduce(
+      (acc, option) => {
+        acc[option.property] = option.value;
+        return acc;
+      },
+      {} as Record<string, string>,
+    );
+    console.log("x is ", x);
+    return x;
+  };
   useEffect(() => {
     if (formik.values.type === "brand") {
       setId(formik.values.brand);
@@ -36,15 +100,8 @@ function Component() {
   if (!brands || !venues || !categories || !formik) return <></>;
 
   return (
-    <div className={"flex gap-10"}>
-      <div className={"flex flex-col"}>
-        <div>
-          <ColorPicker
-            label={"Main Background Color"}
-            onChange={(color: string) => setMainBgColor(color)}
-          />
-        </div>
-
+    <div className={"flex gap-2"}>
+      <div className={"flex-none flex flex-col"}>
         <div className={"flex gap-x-2"}>
           {brands.length !== 0 && (
             <RadioInput name={"type"} value={"brand"} label={"Brand"} />
@@ -91,18 +148,38 @@ function Component() {
             />
           )}
         </div>
+        <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
+          {color_options.map((c) => (
+            <div key={c.property}>
+              <ColorPicker
+                value={c.value}
+                label={c.label}
+                onChange={(color: string) =>
+                  setColors((colors) => {
+                    const new_colors = structuredClone(colors);
+                    const found = new_colors.find(
+                      (item) => item.property === c.property,
+                    );
+                    if (found) {
+                      found.value = color;
+                    }
+                    return new_colors;
+                  })
+                }
+              />
+            </div>
+          ))}
+        </div>
       </div>
-      <div>
-        <>
-          {id && formik.values.type && (
-            <DynamicWebComponent
-              tag="event-list"
-              type-id={id}
-              type={formik.values.type}
-              main-bg-color={mainBgColor}
-            />
-          )}
-        </>
+      <div className={"flex-1"}>
+        {id && formik.values.type && (
+          <DynamicWebComponent
+            tag="event-list"
+            type-id={id}
+            type={formik.values.type}
+            {...getColorsAsProps(colors)}
+          />
+        )}
       </div>
     </div>
   );
