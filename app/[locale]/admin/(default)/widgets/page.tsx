@@ -8,6 +8,7 @@ import { RadioInput } from "@components/forms/radio-input";
 import useAccountVenues from "@hooks/account-venues";
 import useProductCategories from "@hooks/product-categories";
 import { SelectInput } from "@components/forms/select-input";
+import { PageNameNew } from "@components/page-name-new";
 type ColorOption = {
   property: string;
   label: string;
@@ -186,10 +187,13 @@ function Component() {
 }
 export default function Page() {
   return (
-    <Formik onSubmit={() => undefined} initialValues={{}}>
-      <Form>
-        <Component />
-      </Form>
-    </Formik>
+    <>
+      <PageNameNew title={"Widget Builder"} />
+      <Formik onSubmit={() => undefined} initialValues={{}}>
+        <Form>
+          <Component />
+        </Form>
+      </Formik>
+    </>
   );
 }
