@@ -117,6 +117,16 @@ export type Product = MedusaProduct & {
   rank: number;
   brand: Brand;
 };
+
+export type Widget = {
+  id: number;
+  name: string;
+  type: string;
+  config: Record<string, any>;
+  draft_config: Record<string, any>;
+  inserted_at: Date;
+};
+
 export type VariantParticipant = {
   id: string;
   variant: ProductVariant;

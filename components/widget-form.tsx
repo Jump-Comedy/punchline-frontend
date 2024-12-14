@@ -1,0 +1,165 @@
+import ColorPicker from "@components/forms/color-picker";
+import React, { useEffect, useState } from "react";
+import { DynamicWebComponent } from "@components/dynamic-web-component";
+import useBrands from "@hooks/brands";
+import { useFormikContext } from "formik";
+import { RadioInput } from "@components/forms/radio-input";
+import useAccountVenues from "@hooks/account-venues";
+import useProductCategories from "@hooks/product-categories";
+import { SelectInput } from "@components/forms/select-input";
+import { Widget } from "@models/models";
+import { Message } from "./message";
+
+type ColorOption = {
+  property: string;
+  label: string;
+  value: string;
+};
+
+type Options = {
+  type: string;
+  widget_id: number;
+  brand: any;
+  category: any;
+  venue: any;
+  config: any;
+  draft_config: any;
+};
+export default function WidgetForm({
+  widget,
+  onDraftConfigUpdate,
+}: {
+  widget: Widget;
+  onDraftConfigUpdate: (draft_config: any) => Promise<void>;
+}) {
+  const formik = useFormikContext<Options>();
+  const { brands } = useBrands();
+  const { venues } = useAccountVenues();
+  const { productCategories: categories } = useProductCategories();
+  const [render, setRender] = useState(0);
+
+  useEffect(() => {
+    onDraftConfigUpdate(formik.values.draft_config).then(() =>
+      setRender((r) => r + 1),
+    );
+  }, [formik.values]);
+
+  if (!brands || !venues || !categories || !formik) return <></>;
+
+  return (
+    <div className={"flex gap-10"}>
+      <div className={"flex-none flex flex-col gap-4"}>
+        <div>
+          {JSON.stringify(widget.config) !==
+            JSON.stringify(widget.draft_config) && (
+            <Message
+              type={"info"}
+              message={
+                "You have unsaved changes. Click Publish to make the changes live or Reset to start again."
+              }
+            />
+          )}
+        </div>
+        {formik.values.draft_config.sources.map((s: any, idx: number) => (
+          <div key={idx}>
+            <div className={"flex gap-4"}>
+              {brands.length !== 0 && (
+                <RadioInput
+                  defaultChecked={s.type === "brand"}
+                  name={`draft_config.sources[${idx}].type`}
+                  value={"brand"}
+                  label={"Brand"}
+                />
+              )}
+              {categories.length !== 0 && (
+                <RadioInput
+                  defaultChecked={s.type === "category"}
+                  name={`draft_config.sources[${idx}].type`}
+                  value={"category"}
+                  label={"Category"}
+                />
+              )}
+              {venues.length !== 0 && (
+                <RadioInput
+                  defaultChecked={s.type === "venue"}
+                  name={`draft_config.sources[${idx}].type`}
+                  value={"venue"}
+                  label={"Venue"}
+                />
+              )}
+            </div>
+            <div>
+              {formik.values.draft_config.sources[idx].type === "category" && (
+                <SelectInput
+                  defaultDisplay={"Select One"}
+                  defaultDisplayValue={""}
+                  label={"Category"}
+                  name={`draft_config.sources[${idx}].id`}
+                  options={categories}
+                  optionDisplayField={"name"}
+                  optionValueField={"id"}
+                />
+              )}
+              {formik.values.draft_config.sources[idx].type === "venue" && (
+                <SelectInput
+                  defaultDisplay={"Select One"}
+                  defaultDisplayValue={""}
+                  label={"Venue"}
+                  name={`draft_config.sources[${idx}].id`}
+                  options={venues}
+                  optionDisplayField={"name"}
+                  optionValueField={"id"}
+                />
+              )}
+              {formik.values.draft_config.sources[idx].type === "brand" && (
+                <SelectInput
+                  defaultDisplay={"Select One"}
+                  defaultDisplayValue={""}
+                  label={"Brand"}
+                  name={`draft_config.sources[${idx}].id`}
+                  options={brands}
+                  optionDisplayField={"name"}
+                  optionValueField={"id"}
+                />
+              )}
+            </div>
+          </div>
+        ))}
+        <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
+          {formik.values.draft_config.colors.map((c: ColorOption) => (
+            <div key={c.property}>
+              <ColorPicker
+                value={c.value}
+                label={c.label}
+                onChange={(color: string) => {
+                  const new_colors = structuredClone(
+                    formik.values.draft_config.colors,
+                  );
+                  const found = new_colors.find(
+                    (item: ColorOption) => item.property === c.property,
+                  );
+                  if (found) {
+                    found.value = color;
+                  }
+                  formik.setFieldValue("draft_config.colors", new_colors);
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className={"flex-1"}>
+        {formik.values.draft_config.sources?.length && (
+          <>
+            <DynamicWebComponent
+              tag="event-list"
+              widget-id={formik.values.widget_id}
+              draft-mode={true}
+              re-render={render}
+            />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

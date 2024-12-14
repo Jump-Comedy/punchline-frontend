@@ -47,6 +47,7 @@ import {
   Ticket,
   TicketSummary,
   Venue,
+  Widget,
 } from "../models/models";
 import { MetaCity, MetaCountry, MetaInterest } from "@models/ad-campaigns";
 import _ from "lodash";
@@ -1489,11 +1490,69 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: any }) => response.data,
     }),
+    createWidget: builder.mutation<Widget, CreateWidgetRequest>({
+      query: (payload) => ({
+        url: `/api/widgets`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: Widget }) => response.data,
+    }),
+
+    deleteWidget: builder.mutation<void, string>({
+      query: (widget_id) => ({
+        url: `/api/widgets/${widget_id}`,
+        method: "DELETE",
+      }),
+    }),
+
+    updateWidget: builder.mutation<void, SaveWidgetRequest>({
+      query: (payload) => ({
+        url: `/api/widgets/${payload.widget_id}`,
+        method: "POST",
+        body: { ...payload, widget_id: undefined },
+      }),
+    }),
+
+    getWidget: builder.query<Widget, string>({
+      query: (widget_id) => ({
+        url: `/api/widgets/${widget_id}`,
+        method: "GET",
+      }),
+      transformResponse: (response: { data: Widget }) => response.data,
+    }),
+
+    getWidgets: builder.query<Widget[], { account_id: string }>({
+      query: (payload) => ({
+        url: `/api/widgets`,
+        params: { account_id: payload.account_id },
+      }),
+      transformResponse: (response: { data: Widget[] }) => response.data,
+    }),
+    publishWidget: builder.mutation<void, number>({
+      query: (widget_id) => ({
+        url: `/api/widgets/${widget_id}/publish`,
+        method: "POST",
+      }),
+    }),
+    resetWidget: builder.mutation<void, number>({
+      query: (widget_id) => ({
+        url: `/api/widgets/${widget_id}/reset`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  usePublishWidgetMutation,
+  useResetWidgetMutation,
+  useCreateWidgetMutation,
+  useDeleteWidgetMutation,
+  useUpdateWidgetMutation,
+  useGetWidgetQuery,
+  useLazyGetWidgetsQuery,
   useGetVenueTicketStatsQuery,
   useLazyGetAccountVenuesQuery,
   useGetVenueQuery,
@@ -1691,6 +1750,17 @@ export type SaveContestDiscountCodeRequest = {
   eligibility_rule: string;
   description: string;
   currency_code: string;
+};
+
+export type CreateWidgetRequest = {
+  name: string;
+  type: string;
+  account_id?: string;
+};
+
+export type SaveWidgetRequest = {
+  widget_id: number;
+  draft_config: Record<string, any>;
 };
 
 interface CreateMenuRequest {
