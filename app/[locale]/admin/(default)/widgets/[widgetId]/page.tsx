@@ -9,14 +9,12 @@ import {
   useUpdateWidgetMutation,
 } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
-import { useRouter } from "next/navigation";
 import WidgetForm from "@components/widget-form";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
-  const router = useRouter();
   const { data: widget, refetch } = useGetWidgetQuery(params.widgetId);
   const [publish] = usePublishWidgetMutation();
   const [reset] = useResetWidgetMutation();
