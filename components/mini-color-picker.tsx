@@ -15,7 +15,7 @@ export default function MiniColorPicker({
   return (
     <div className={"flex flex-col"}>
       <div>
-        <div className={"text-sm"}>{label}</div>
+        <div className={"text-xs"}>{label}</div>
         <button onClick={() => setChanging(true)}>
           <div
             style={{ backgroundColor: currentColor }}

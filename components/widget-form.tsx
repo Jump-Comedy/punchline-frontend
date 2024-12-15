@@ -1,4 +1,3 @@
-import ColorPicker from "@components/forms/color-picker";
 import React, { useEffect, useState } from "react";
 import { DynamicWebComponent } from "@components/dynamic-web-component";
 import useBrands from "@hooks/brands";
@@ -12,6 +11,7 @@ import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import MiniColorPicker from "@components/mini-color-picker";
+import GridHeader from "@components/grid-header";
 
 type ColorOption = {
   property: string;
@@ -62,7 +62,8 @@ export default function WidgetForm({
   if (!brands || !venues || !categories || !domains) return <></>;
 
   return (
-    <div className={"flex gap-10"}>
+    <div className={"flex flex-col gap-8"}>
+      <GridHeader title={"Source"} />
       <div className={"flex-none flex flex-col gap-4"}>
         {formik.values.draft_config.sources.map((s: any, idx: number) => (
           <div key={idx}>
@@ -91,44 +92,46 @@ export default function WidgetForm({
                   label={"Venue"}
                 />
               )}
-            </div>
-            <div>
-              {formik.values.draft_config.sources[idx].type === "category" && (
-                <SelectInput
-                  defaultDisplay={"Select One"}
-                  defaultDisplayValue={""}
-                  label={"Category"}
-                  name={`draft_config.sources[${idx}].id`}
-                  options={categories}
-                  optionDisplayField={"name"}
-                  optionValueField={"id"}
-                />
-              )}
-              {formik.values.draft_config.sources[idx].type === "venue" && (
-                <SelectInput
-                  defaultDisplay={"Select One"}
-                  defaultDisplayValue={""}
-                  label={"Venue"}
-                  name={`draft_config.sources[${idx}].id`}
-                  options={venues}
-                  optionDisplayField={"name"}
-                  optionValueField={"id"}
-                />
-              )}
-              {formik.values.draft_config.sources[idx].type === "brand" && (
-                <SelectInput
-                  defaultDisplay={"Select One"}
-                  defaultDisplayValue={""}
-                  label={"Brand"}
-                  name={`draft_config.sources[${idx}].id`}
-                  options={brands}
-                  optionDisplayField={"name"}
-                  optionValueField={"id"}
-                />
-              )}
+              <div>
+                {formik.values.draft_config.sources[idx].type ===
+                  "category" && (
+                  <SelectInput
+                    defaultDisplay={"Select One"}
+                    defaultDisplayValue={""}
+                    name={`draft_config.sources[${idx}].id`}
+                    options={categories}
+                    optionDisplayField={"name"}
+                    optionValueField={"id"}
+                  />
+                )}
+                {formik.values.draft_config.sources[idx].type === "venue" && (
+                  <SelectInput
+                    defaultDisplay={"Select One"}
+                    defaultDisplayValue={""}
+                    name={`draft_config.sources[${idx}].id`}
+                    options={venues}
+                    optionDisplayField={"name"}
+                    optionValueField={"id"}
+                  />
+                )}
+                {formik.values.draft_config.sources[idx].type === "brand" && (
+                  <SelectInput
+                    defaultDisplay={"Select One"}
+                    defaultDisplayValue={""}
+                    name={`draft_config.sources[${idx}].id`}
+                    options={brands}
+                    optionDisplayField={"name"}
+                    optionValueField={"id"}
+                  />
+                )}
+              </div>
             </div>
           </div>
         ))}
+      </div>
+      <GridHeader title={"Other Options"} />
+
+      <div className={"flex flex-col"}>
         <div>
           <CheckboxInput
             defaultChecked={formik.values.draft_config.unpack_showtimes}
@@ -147,7 +150,11 @@ export default function WidgetForm({
             />
           </div>
         )}
-        <div className={"grid grid-cols-1 gap-3"}>
+      </div>
+      <GridHeader title={"Colors"} />
+
+      <div>
+        <div className={"grid grid-cols-2 md:grid-cols-4 gap-4"}>
           {formik.values.draft_config.colors.map((c: ColorOption) => (
             <div key={c.property}>
               <MiniColorPicker
@@ -170,6 +177,8 @@ export default function WidgetForm({
           ))}
         </div>
       </div>
+      <GridHeader title={"Preview"} />
+
       <div className={"flex-1"}>
         {formik.values.draft_config.sources?.length && (
           <>
