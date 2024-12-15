@@ -1499,7 +1499,7 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: Widget }) => response.data,
     }),
 
-    deleteWidget: builder.mutation<void, string>({
+    deleteWidget: builder.mutation<void, number>({
       query: (widget_id) => ({
         url: `/api/widgets/${widget_id}`,
         method: "DELETE",
