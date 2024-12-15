@@ -10,6 +10,7 @@ import { SelectInput } from "@components/forms/select-input";
 import { Widget } from "@models/models";
 import { Message } from "./message";
 import { CheckboxInput } from "@components/forms/checkbox-input";
+import { TextInput } from "@components/forms/text-input";
 
 type ColorOption = {
   property: string;
@@ -134,6 +135,7 @@ export default function WidgetForm({
             name={"draft_config.unpack_showtimes"}
             label={"Show each showtime as its own event"}
           />
+          <TextInput name={"draft_config.domain"} label={"Domain"} />
         </div>
         <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
           {formik.values.draft_config.colors.map((c: ColorOption) => (
