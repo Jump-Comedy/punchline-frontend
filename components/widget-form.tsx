@@ -7,10 +7,11 @@ import { RadioInput } from "@components/forms/radio-input";
 import useAccountVenues from "@hooks/account-venues";
 import useProductCategories from "@hooks/product-categories";
 import { SelectInput } from "@components/forms/select-input";
-import { Widget } from "@models/models";
+import { Brand, Widget } from "@models/models";
 import { Message } from "./message";
 import { CheckboxInput } from "@components/forms/checkbox-input";
-import { TextInput } from "@components/forms/text-input";
+import { useSelector } from "react-redux";
+import { selectAccount } from "@store/account-slice";
 
 type ColorOption = {
   property: string;
@@ -27,6 +28,7 @@ type Options = {
   config: any;
   draft_config: any;
 };
+
 export default function WidgetForm({
   widget,
   onDraftConfigUpdate,
@@ -35,10 +37,12 @@ export default function WidgetForm({
   onDraftConfigUpdate: (draft_config: any) => Promise<void>;
 }) {
   const formik = useFormikContext<Options>();
+  const account = useSelector(selectAccount);
   const { brands } = useBrands();
   const { venues } = useAccountVenues();
   const { productCategories: categories } = useProductCategories();
   const [render, setRender] = useState(0);
+  const [domains, setDomains] = useState<string[]>();
 
   useEffect(() => {
     onDraftConfigUpdate(formik.values.draft_config).then(() =>
@@ -46,7 +50,16 @@ export default function WidgetForm({
     );
   }, [formik.values]);
 
-  if (!brands || !venues || !categories || !formik) return <></>;
+  useEffect(() => {
+    if (!brands || !account) return;
+    const domains = [account.platform.base_url].concat(
+      brands.filter((b) => !!b.domain).map((b) => b.domain),
+    );
+    formik.setFieldValue("draft_config.domain", domains[0]);
+    setDomains(domains);
+  }, [brands, account]);
+
+  if (!brands || !venues || !categories || !domains) return <></>;
 
   return (
     <div className={"flex gap-10"}>
@@ -135,8 +148,16 @@ export default function WidgetForm({
             name={"draft_config.unpack_showtimes"}
             label={"Show each showtime as its own event"}
           />
-          <TextInput name={"draft_config.domain"} label={"Domain"} />
         </div>
+        {domains.length > 1 && (
+          <div>
+            <SelectInput
+              label={"Domain"}
+              name={`draft_config.domain`}
+              options={domains}
+            />
+          </div>
+        )}
         <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
           {formik.values.draft_config.colors.map((c: ColorOption) => (
             <div key={c.property}>
