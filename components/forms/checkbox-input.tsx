@@ -5,6 +5,7 @@ export const CheckboxInput = ({
   label,
   required,
   labelClassNames,
+  isToggle,
   ...props
 }: any) => {
   const [field] = useField(props);
@@ -14,7 +15,7 @@ export const CheckboxInput = ({
         <label className="label cursor-pointer">
           <div className={"flex gap-x-2 items-center"}>
             <input
-              className={"checkbox"}
+              className={isToggle ? "toggle toggle-success" : "checkbox"}
               type={"checkbox"}
               {...field}
               {...props}

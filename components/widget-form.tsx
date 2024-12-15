@@ -9,6 +9,7 @@ import useProductCategories from "@hooks/product-categories";
 import { SelectInput } from "@components/forms/select-input";
 import { Widget } from "@models/models";
 import { Message } from "./message";
+import { CheckboxInput } from "@components/forms/checkbox-input";
 
 type ColorOption = {
   property: string;
@@ -125,6 +126,15 @@ export default function WidgetForm({
             </div>
           </div>
         ))}
+        <div>
+          <CheckboxInput
+            defaultChecked={formik.values.draft_config.unpack_showtimes}
+            value={true}
+            isToggle={true}
+            name={"draft_config.unpack_showtimes"}
+            label={"Show each showtime as its own event"}
+          />
+        </div>
         <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
           {formik.values.draft_config.colors.map((c: ColorOption) => (
             <div key={c.property}>
