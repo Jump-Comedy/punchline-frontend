@@ -10,12 +10,22 @@ import EmptyListState from "@components/empty-list-state";
 import React, { useState } from "react";
 import CreateWidgetModal from "@components/create-widge-modal";
 import { useRouter } from "next/navigation";
+import { useDeleteWidgetMutation } from "@store/adsSlice";
+import { useErrorHandler } from "@hooks/error-handler";
 
 export default function WidgetsPage() {
-  const { widgets } = useWidgets();
+  const { widgets, refetch } = useWidgets();
+  const [deleteWidget] = useDeleteWidgetMutation();
   const router = useRouter();
   const [showAddModal, setShowAddModal] = useState(false);
 
+  const deleteHandler = useErrorHandler(
+    async (id: number) => {
+      await deleteWidget(id).unwrap();
+      refetch();
+    },
+    { successMessage: "Deleted successfully" },
+  );
   if (!widgets) return <div>Loading...</div>;
 
   return (
@@ -49,7 +59,7 @@ export default function WidgetsPage() {
                 <TableColumn>
                   <ConfirmPromptButton
                     buttonLabel={"Delete"}
-                    onConfirm={() => {}}
+                    onConfirm={async () => await deleteHandler(widget.id)}
                     classNames={"btn btn-xs btn-warning"}
                   />
                 </TableColumn>
