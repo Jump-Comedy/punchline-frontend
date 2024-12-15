@@ -11,6 +11,7 @@ import { Widget } from "@models/models";
 import { CheckboxInput } from "@components/forms/checkbox-input";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
+import MiniColorPicker from "@components/mini-color-picker";
 
 type ColorOption = {
   property: string;
@@ -146,13 +147,13 @@ export default function WidgetForm({
             />
           </div>
         )}
-        <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
+        <div className={"grid grid-cols-1 gap-3"}>
           {formik.values.draft_config.colors.map((c: ColorOption) => (
             <div key={c.property}>
-              <ColorPicker
-                value={c.value}
+              <MiniColorPicker
                 label={c.label}
-                onChange={(color: string) => {
+                value={c.value}
+                onChange={(color) => {
                   const new_colors = structuredClone(
                     formik.values.draft_config.colors,
                   );
