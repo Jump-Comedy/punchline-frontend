@@ -64,17 +64,6 @@ export default function WidgetForm({
   return (
     <div className={"flex gap-10"}>
       <div className={"flex-none flex flex-col gap-4"}>
-        <div>
-          {JSON.stringify(widget.config) !==
-            JSON.stringify(widget.draft_config) && (
-            <Message
-              type={"info"}
-              message={
-                "You have unsaved changes. Click Publish to make the changes live or Reset to start again."
-              }
-            />
-          )}
-        </div>
         {formik.values.draft_config.sources.map((s: any, idx: number) => (
           <div key={idx}>
             <div className={"flex gap-4"}>

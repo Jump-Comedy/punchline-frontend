@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Form, Formik } from "formik";
 import { PageNameNew } from "@components/page-name-new";
 import {
@@ -21,6 +21,14 @@ export default function Page({ params }: any) {
   const [publish] = usePublishWidgetMutation();
   const [reset] = useResetWidgetMutation();
   const [update] = useUpdateWidgetMutation();
+  const [dirty, setDirty] = useState(false);
+
+  useEffect(() => {
+    if (!widget) return;
+    setDirty(
+      JSON.stringify(widget.config) !== JSON.stringify(widget.draft_config),
+    );
+  }, [widget]);
   const updateHandler = useErrorHandler(async (draft_config) => {
     await update({ widget_id: params.widgetId, draft_config }).unwrap();
     refetch();
@@ -40,7 +48,7 @@ export default function Page({ params }: any) {
       refetch();
     },
     {
-      successMessage: "Widget reset",
+      successMessage: "Changes discarded",
     },
   );
   if (!widget) return <></>;
@@ -66,14 +74,16 @@ export default function Page({ params }: any) {
                 <div className={"flex items-end gap-x-2"}>
                   <button
                     type={"button"}
-                    className={`btn`}
+                    disabled={!dirty}
+                    className={`btn btn-warning ${dirty ? "" : "disabled"}`}
                     onClick={() => resetWidgetHandler()}
                   >
-                    Reset Widget
+                    Discard Changes
                   </button>
                   <button
                     type={"button"}
-                    className={`btn btn-primary`}
+                    disabled={!dirty}
+                    className={`btn btn-primary ${dirty ? "" : "disabled"}`}
                     onClick={() => publishWidgetHandler()}
                   >
                     Save Widget
