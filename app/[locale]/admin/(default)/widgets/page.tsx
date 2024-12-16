@@ -12,12 +12,14 @@ import CreateWidgetModal from "@components/create-widge-modal";
 import { useRouter } from "next/navigation";
 import { useDeleteWidgetMutation } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import CopyWidgetCode from "@components/copy-widget-code";
 
 export default function WidgetsPage() {
   const { widgets, refetch } = useWidgets();
   const [deleteWidget] = useDeleteWidgetMutation();
   const router = useRouter();
   const [showAddModal, setShowAddModal] = useState(false);
+  const [copyCodeForWidgetId, setCopyCodeForWidgetId] = useState<number>();
 
   const deleteHandler = useErrorHandler(
     async (id: number) => {
@@ -55,7 +57,14 @@ export default function WidgetsPage() {
                     {widget.name}
                   </Link>
                 </TableColumn>
-                <TableColumn>Copy Code</TableColumn>
+                <TableColumn>
+                  <button
+                    onClick={() => setCopyCodeForWidgetId(widget.id)}
+                    className={"btn btn-xs"}
+                  >
+                    Copy Code
+                  </button>
+                </TableColumn>
                 <TableColumn>
                   <ConfirmPromptButton
                     buttonLabel={"Delete"}
@@ -78,6 +87,13 @@ export default function WidgetsPage() {
             setShowAddModal(false);
             router.push(`/admin/widgets/${widget_id}`);
           }}
+        />
+      )}
+      {copyCodeForWidgetId && (
+        <CopyWidgetCode
+          widget_id={copyCodeForWidgetId}
+          onCancel={() => setCopyCodeForWidgetId(undefined)}
+          onCopy={() => setCopyCodeForWidgetId(undefined)}
         />
       )}
     </div>

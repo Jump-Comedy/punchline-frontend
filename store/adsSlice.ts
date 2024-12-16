@@ -1514,7 +1514,7 @@ export const adsSlice = createApi({
       }),
     }),
 
-    getWidget: builder.query<Widget, string>({
+    getWidget: builder.query<Widget, number>({
       query: (widget_id) => ({
         url: `/api/widgets/${widget_id}`,
         method: "GET",

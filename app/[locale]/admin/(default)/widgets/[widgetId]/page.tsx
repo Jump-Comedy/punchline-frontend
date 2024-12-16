@@ -13,6 +13,7 @@ import WidgetForm from "@components/widget-form";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import CopyWidgetCode from "@components/copy-widget-code";
 
 export default function Page({ params }: any) {
   const { data: widget, refetch } = useGetWidgetQuery(params.widgetId);
@@ -20,6 +21,7 @@ export default function Page({ params }: any) {
   const [reset] = useResetWidgetMutation();
   const [update] = useUpdateWidgetMutation();
   const [dirty, setDirty] = useState(false);
+  const [copyCodeForWidgetId, setCopyCodeForWidgetId] = useState<number>();
 
   useEffect(() => {
     if (!widget) return;
@@ -73,7 +75,15 @@ export default function Page({ params }: any) {
                   <button
                     type={"button"}
                     disabled={!dirty}
-                    className={`btn btn-warning ${dirty ? "" : "disabled"}`}
+                    className={"btn btn-sm md:btn-md"}
+                    onClick={() => setCopyCodeForWidgetId(widget.id)}
+                  >
+                    Copy Widget Code
+                  </button>
+                  <button
+                    type={"button"}
+                    disabled={!dirty}
+                    className={`btn btn-sm md:btn-md btn-warning ${dirty ? "" : "disabled"}`}
                     onClick={() => resetWidgetHandler()}
                   >
                     Discard Changes
@@ -81,7 +91,7 @@ export default function Page({ params }: any) {
                   <button
                     type={"button"}
                     disabled={!dirty}
-                    className={`btn btn-primary ${dirty ? "" : "disabled"}`}
+                    className={`btn btn-sm md:btn-md btn-primary ${dirty ? "" : "disabled"}`}
                     onClick={() => publishWidgetHandler()}
                   >
                     Save Widget
@@ -100,6 +110,13 @@ export default function Page({ params }: any) {
           </Form>
         )}
       </Formik>
+      {copyCodeForWidgetId && (
+        <CopyWidgetCode
+          widget_id={copyCodeForWidgetId}
+          onCancel={() => setCopyCodeForWidgetId(undefined)}
+          onCopy={() => setCopyCodeForWidgetId(undefined)}
+        />
+      )}
     </>
   );
 }

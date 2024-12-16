@@ -6,12 +6,16 @@ interface WebComponentProps {
   [key: string]: any;
 }
 
+export function getPathToWebComponentTagJs(tag: string) {
+  return `${process.env.NEXT_PUBLIC_WEB_COMPONENTS_BASE_URL}${process.env.NODE_ENV === "development" ? "/dist" : ""}/components/${tag}.js`;
+}
+
 export const DynamicWebComponent = dynamic(
   () =>
     Promise.resolve(({ tag, ...props }: WebComponentProps) => {
       React.useEffect(() => {
         const script = document.createElement("script");
-        script.src = `${process.env.NEXT_PUBLIC_WEB_COMPONENTS_BASE_URL}${process.env.NODE_ENV === "development" ? "/dist" : ""}/components/${tag}.js`;
+        script.src = getPathToWebComponentTagJs(tag);
         script.type = "module";
         script.onerror = (error) => {
           console.error("Web component script load error", error);
