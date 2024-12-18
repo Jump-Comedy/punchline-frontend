@@ -177,7 +177,7 @@ export default function Page({ params }: any) {
                       }}
                       optionDisplayField="title"
                       optionValueField={"id"}
-                      options={products}
+                      options={_.sortBy(products, (p) => p.title)}
                     />
 
                     {variants && (
