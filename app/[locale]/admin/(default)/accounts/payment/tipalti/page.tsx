@@ -3,6 +3,7 @@ import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import { useGetTipaltiIframeUrlMutation } from "@store/adsSlice";
 import { useEffect, useState } from "react";
+import { PageNameNew } from "@components/page-name-new";
 
 export default function Page() {
   const account = useSelector(selectAccount);
@@ -16,7 +17,11 @@ export default function Page() {
   if (!url) return <></>;
   return (
     <>
-      <iframe src={url} style={{ height: "100%", width: "100%" }}></iframe>
+      <PageNameNew title={"Setup Payment Method"} />
+
+      <div className={"h-lvh"}>
+        <iframe src={url} style={{ height: "100%", width: "100%" }}></iframe>
+      </div>
     </>
   );
 }
