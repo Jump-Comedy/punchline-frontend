@@ -24,6 +24,8 @@ import useAdminEvents from "@hooks/admin-events";
 import SwapPartialTickets from "@components/swap-partial-tickets";
 import { RadioInput } from "@components/forms/radio-input";
 import toast from "react-hot-toast";
+import _ from "lodash";
+import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 
 export type SwapValues = {
   variantId: string;
@@ -163,7 +165,14 @@ export default function Page({ params }: any) {
                           (p) => p.id === e.target.value,
                         );
                         if (product) {
-                          setVariants(product.variants);
+                          setVariants(
+                            _.sortBy(
+                              product.variants.filter((v) =>
+                                isUtcShowtimeInFuture(v.startsAtUtc),
+                              ),
+                              (v) => v.startsAt,
+                            ),
+                          );
                         }
                       }}
                       optionDisplayField="title"
