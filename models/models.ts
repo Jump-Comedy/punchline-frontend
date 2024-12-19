@@ -253,6 +253,7 @@ export type PaymentDestination = {
   paymentAccount: PaymentAccount;
   enabled: boolean;
   created_at: Date;
+  ref_code: string;
 };
 
 export type Account = {

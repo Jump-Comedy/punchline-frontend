@@ -27,6 +27,7 @@ import {
   Page,
   Participant,
   PassesInfo,
+  PaymentDestination,
   Prize,
   Product,
   ProductAvailableForSaleSubscription,
@@ -1433,6 +1434,24 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: string }) => response.data,
     }),
+    createTipaltiPayee: builder.mutation<string, CreateTipaltiPayeeRequest>({
+      query: (payload) => ({
+        url: `/api/payments/tipalti/payees`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: string }) => response.data,
+    }),
+    getTipaltiPaymentDestination: builder.query<
+      PaymentDestination | null,
+      string
+    >({
+      query: (account_id) => ({
+        url: `/api/payments/tipalti/payment-destinations?account_id=${account_id}`,
+      }),
+      transformResponse: (response: { data: PaymentDestination }) =>
+        response.data,
+    }),
     createProductContentBlock: builder.mutation<
       string,
       SaveProductContentBlockRequest
@@ -1546,6 +1565,8 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyGetTipaltiPaymentDestinationQuery,
+  useCreateTipaltiPayeeMutation,
   usePublishWidgetMutation,
   useResetWidgetMutation,
   useCreateWidgetMutation,
@@ -1729,6 +1750,13 @@ export const {
   useUpdateMetaAdAccountsMutation,
 } = adsSlice;
 
+export type CreateTipaltiPayeeRequest = {
+  first_name?: string;
+  last_name?: string;
+  company_name?: string;
+  entity_type: string;
+  account_id: string;
+};
 export type SaveProductContentBlockRequest = {
   product_content_block_id?: number;
   product_id?: string;
