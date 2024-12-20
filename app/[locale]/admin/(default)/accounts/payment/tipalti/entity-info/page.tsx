@@ -11,10 +11,13 @@ import {
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import SubmitCancelActions from "@components/submit-cancel-actions";
 import usePaymentDestination from "@hooks/tipalti-payment-destination";
 import Link from "next/link";
+import GridItem from "@components/grid-item";
+import { FaCheck, FaX } from "react-icons/fa6";
+import SmallSpinner from "@components/small-spinner";
 
 export default function Page() {
   const account = useSelector(selectAccount);
@@ -34,31 +37,79 @@ export default function Page() {
   return (
     <>
       <PageNameNew title={"Payout Info"} />
-      {payment_destination && payment_destination.enabled && (
-        <div>
-          You have successfully configured your payout information and payouts
-          are enabled.{" "}
-          <Link
-            href={"/admin/accounts/payment/tipalti/payment-info"}
-            className={"link"}
-          >
-            Click here
-          </Link>{" "}
-          to view or update it.
-        </div>
-      )}
-      {payment_destination && !payment_destination.enabled && (
-        <div>
-          You need to provide a little bit more information before payouts are
-          enabled.{" "}
-          <Link
-            href={"/admin/accounts/payment/tipalti/payment-info"}
-            className={"link"}
-          >
-            Click here
-          </Link>{" "}
-          to continue.
-        </div>
+      {payment_destination === undefined && <SmallSpinner />}
+      {payment_destination?.paymentAccountMetadata && (
+        <>
+          <div>
+            <GridItem label={"Status"}>
+              <div>
+                {payment_destination.paymentAccountMetadata.isPayable ? (
+                  <div className={"flex gap-2 items-center"}>
+                    <FaCheck className={"text-green-600"} />
+                    <div>
+                      Everything is good and we can pay you. You can edit
+                      payment info{" "}
+                      <Link
+                        href={"/admin/accounts/payment/tipalti/payment-info"}
+                        className={"link"}
+                      >
+                        by clicking here.
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                  <div className={"flex gap-2 items-center"}>
+                    <FaX className={"text-red-600"} />
+                    <div>
+                      You have to provide more info -{" "}
+                      <Link
+                        href={"/admin/accounts/payment/tipalti/payment-info"}
+                        className={"link"}
+                      >
+                        click here.
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </GridItem>
+            <GridItem label={"Entity Type"}>
+              <div>{payment_destination.paymentAccountMetadata.entityType}</div>
+            </GridItem>
+            <GridItem label={"Name"}>
+              <div>
+                {payment_destination.paymentAccountMetadata.contactInformation
+                  .companyName ? (
+                  <div>
+                    {
+                      payment_destination.paymentAccountMetadata
+                        .contactInformation.companyName
+                    }
+                  </div>
+                ) : (
+                  <div>
+                    {
+                      payment_destination.paymentAccountMetadata
+                        .contactInformation.firstName
+                    }{" "}
+                    {
+                      payment_destination.paymentAccountMetadata
+                        .contactInformation.lastName
+                    }
+                  </div>
+                )}
+              </div>
+            </GridItem>
+            <GridItem label={"Payment Contact Email"}>
+              <div>
+                {
+                  payment_destination.paymentAccountMetadata.contactInformation
+                    .email
+                }
+              </div>
+            </GridItem>
+          </div>
+        </>
       )}
       {payment_destination === null && (
         <>
