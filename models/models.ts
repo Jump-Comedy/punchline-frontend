@@ -249,7 +249,7 @@ export type PaymentDestination = {
   identifier: string;
   currency: string;
   paymentAccountId: string;
-  paymentAccountMetadata: Record<string, unknown>;
+  paymentAccountMetadata: Record<string, any>;
   paymentAccount: PaymentAccount;
   enabled: boolean;
   created_at: Date;
