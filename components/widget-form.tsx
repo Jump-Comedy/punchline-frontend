@@ -52,7 +52,7 @@ export default function WidgetForm({
 
   useEffect(() => {
     if (!brands || !account) return;
-    const domains = [account.platform.base_url].concat(
+    const domains = [account.platform.base_url.replace("https://", "")].concat(
       brands.filter((b) => !!b.domain).map((b) => b.domain),
     );
     formik.setFieldValue("draft_config.domain", domains[0]);
