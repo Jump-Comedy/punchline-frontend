@@ -149,7 +149,7 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Payments",
-    href: "/admin/accounts/payment",
+    href: "/admin/accounts/payment/tipalti/entity-info",
     icon: CurrencyDollarIcon,
     current: false,
     roles: [ROLE_ADMIN],
