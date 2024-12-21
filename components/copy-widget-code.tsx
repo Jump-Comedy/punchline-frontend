@@ -58,7 +58,13 @@ export default function CopyWidgetCode({
                 </li>
                 <li className={"ml-4"}>
                   Use this as the Source URL:{" "}
-                  <code>{getPathToWebComponentTagJs("event-list")}</code>
+                  <code>
+                    https://webcomponents.jumpblvd.com/web-components/web-components.js
+                  </code>
+                </li>
+                <li className={"ml-4"}>
+                  Specify tag name as
+                  <code>event-list</code>
                 </li>
                 <li className={"ml-4"}>
                   Specify attribute name <code>widget-id</code> with the value{" "}
