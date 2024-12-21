@@ -131,7 +131,28 @@ export default function WidgetForm({
       </div>
       <GridHeader title={"Other Options"} />
 
-      <div className={"flex flex-col"}>
+      <div className={"flex flex-col gap-2"}>
+        <div>
+          <div className={"flex gap-2"}>
+            <RadioInput
+              defaultChecked={
+                !formik.values.draft_config.list_type ||
+                formik.values.draft_config.list_type === "big-event-list"
+              }
+              value={"big-event-list"}
+              name={"draft_config.list_type"}
+              label={"Big Event List"}
+            />
+            <RadioInput
+              defaultChecked={
+                formik.values.draft_config.list_type === "compact-event-list"
+              }
+              value={"compact-event-list"}
+              name={"draft_config.list_type"}
+              label={"Compact Event List"}
+            />
+          </div>
+        </div>
         <div>
           <CheckboxInput
             defaultChecked={formik.values.draft_config.unpack_showtimes}
