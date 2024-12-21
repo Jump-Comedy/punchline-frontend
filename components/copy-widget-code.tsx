@@ -63,8 +63,7 @@ export default function CopyWidgetCode({
                   </code>
                 </li>
                 <li className={"ml-4"}>
-                  Specify tag name as
-                  <code>event-list</code>
+                  Specify tag name as <code>event-list</code>
                 </li>
                 <li className={"ml-4"}>
                   Specify attribute name <code>widget-id</code> with the value{" "}
