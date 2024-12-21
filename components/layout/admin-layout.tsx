@@ -40,7 +40,7 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { FaCircleNodes, FaCube, FaHouse } from "react-icons/fa6";
+import { FaCircleNodes, FaCode, FaCube, FaHouse } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
 import _ from "lodash";
 
@@ -344,6 +344,15 @@ const getNav = (): NavItem[] => [
     current: false,
     privileges: [Privileges.FULL],
     roles: [ROLE_ADMIN],
+  },
+  {
+    name: "Widgets",
+    href: "/admin/widgets",
+    icon: FaCode,
+    current: false,
+    privileges: [Privileges.FULL],
+    roles: [ROLE_ADMIN],
+    group: event_group,
   },
 ];
 function createNavGroups(navItems: NavItem[]): NavGroup[] {
