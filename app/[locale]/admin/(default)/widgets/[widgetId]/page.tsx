@@ -74,7 +74,6 @@ export default function Page({ params }: any) {
                 <div className={"flex items-end gap-x-2"}>
                   <button
                     type={"button"}
-                    disabled={!dirty}
                     className={"btn btn-sm md:btn-md"}
                     onClick={() => setCopyCodeForWidgetId(widget.id)}
                   >
