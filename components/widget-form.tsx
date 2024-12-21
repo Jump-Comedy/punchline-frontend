@@ -141,6 +141,19 @@ export default function WidgetForm({
             label={"Show each showtime as its own event"}
           />
         </div>
+        {formik.values.draft_config.unpack_showtimes && (
+          <div>
+            <CheckboxInput
+              defaultChecked={
+                formik.values.draft_config.show_single_showtime_on_event_page
+              }
+              value={true}
+              isToggle={true}
+              name={"draft_config.show_single_showtime_on_event_page"}
+              label={"Only show single showtime on event page"}
+            />
+          </div>
+        )}
         {domains.length > 1 && (
           <div>
             <SelectInput
