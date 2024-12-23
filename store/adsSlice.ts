@@ -1569,11 +1569,18 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: CheckEmailResult }) =>
         response.data,
     }),
+    isPaymentMigrationRequired: builder.query<boolean, string>({
+      query: (account_id) => ({
+        url: `/api/accounts/${account_id}/is-payment-migration-required`,
+      }),
+      transformResponse: (response: { data: boolean }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useLazyIsPaymentMigrationRequiredQuery,
   useCheckEmailMutation,
   useLazyGetTipaltiPaymentDestinationQuery,
   useCreateTipaltiPayeeMutation,

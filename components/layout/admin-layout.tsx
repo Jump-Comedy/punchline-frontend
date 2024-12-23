@@ -43,6 +43,7 @@ import { useSelector } from "react-redux";
 import { FaCircleNodes, FaCode, FaCube, FaHouse } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
 import _ from "lodash";
+import PaymentMigrationMessage from "@components/payment-migration-message";
 
 type NavGroup = {
   id: string;
@@ -676,6 +677,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
                   <div className="py-4">
                     <Messages />
+                    <PaymentMigrationMessage />
                     <div className="h-96">{children}</div>
                   </div>
                 </div>
