@@ -44,6 +44,7 @@ import useInventoryCheck from "@hooks/inventory-check";
 import toast from "react-hot-toast";
 import CancelCart from "@components/cancel-cart";
 import { extractErrorMessage } from "@jumpcomedy/utils";
+import { CheckEmailResult, useCheckEmailMutation } from "@store/adsSlice";
 
 const stripePromise = loadStripeByRegion();
 type CustomerFieldsForCheckoutProps = {
@@ -71,6 +72,10 @@ export default function CustomerFieldsForCheckout({
   const { customerInfoInitialValues, loggedIn } = useCustomerInfoValues();
   const locationInfo = useLocationInfo();
   const [sendPaymentPromptToPos] = useSendPaymentPromptToPosMutation();
+  const [checkEmail] = useCheckEmailMutation();
+  const [check_email_results, setCheckEmailResults] =
+    useState<CheckEmailResult>();
+  const [skip_check_email, setSkipCheckEmail] = useState(false);
   const [simulatePayment] = useSimulatePaymentMutation();
   const [getPosCartStatus] = useGetPosCartStatusMutation();
   const [posStatus, setPosStatus] = useState<PosStatus>();
@@ -129,6 +134,15 @@ export default function CustomerFieldsForCheckout({
     let additionalCheckoutFields;
     try {
       validateCustomerCartFields(values);
+      if (!skip_check_email) {
+        const result = await checkEmail(values.email).unwrap();
+        if (result.corrected_email) {
+          setCheckEmailResults(result);
+          setLoadingPaymentSection(false);
+          return;
+        }
+      }
+
       additionalCheckoutFields = getAdditionalCheckoutFields(
         cart,
         values as any,
@@ -296,6 +310,59 @@ export default function CustomerFieldsForCheckout({
                   </div>
                 )}
               </div>
+            )}
+            {check_email_results && (
+              <dialog className="modal modal-open">
+                <div className="modal-box h-96 w-full flex flex-col gap-y-4 justify-between">
+                  <div className={"flex flex-col gap-y-4"}>
+                    <div className={"flex flex-col gap"}>
+                      <div className="font-bold text-lg mb-2">
+                        Did you make a typo in your email?
+                      </div>
+                    </div>
+                    <div className={"text-center flex flex-col gap-4"}>
+                      <p>
+                        You entered{" "}
+                        <strong>{check_email_results.original_email}</strong>.
+                        Did you mean to enter{" "}
+                        <strong>{check_email_results.corrected_email}</strong>?
+                      </p>
+
+                      <div className={"flex flex-col gap-2"}>
+                        <button
+                          className={"btn btn-primary"}
+                          type={"button"}
+                          onClick={() => {
+                            setSkipCheckEmail(true);
+                            setCheckEmailResults(undefined);
+                          }}
+                        >
+                          Keep {check_email_results.original_email}
+                        </button>
+                        <button
+                          className={"btn btn-primary"}
+                          type={"button"}
+                          onClick={async () => {
+                            if (check_email_results?.corrected_email) {
+                              props.setFieldValue(
+                                "email",
+                                check_email_results.corrected_email,
+                              );
+                              await medusa.carts.update(cart.id, {
+                                email: check_email_results.corrected_email,
+                              });
+                              setSkipCheckEmail(true);
+                              setCheckEmailResults(undefined);
+                            }
+                          }}
+                        >
+                          Change to {check_email_results.corrected_email}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </dialog>
             )}
           </Form>
         )}

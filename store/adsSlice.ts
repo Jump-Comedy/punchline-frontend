@@ -1560,11 +1560,21 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
+    checkEmail: builder.mutation<CheckEmailResult, string>({
+      query: (email) => ({
+        url: `/store/check-email`,
+        method: "POST",
+        body: { email },
+      }),
+      transformResponse: (response: { data: CheckEmailResult }) =>
+        response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useCheckEmailMutation,
   useLazyGetTipaltiPaymentDestinationQuery,
   useCreateTipaltiPayeeMutation,
   usePublishWidgetMutation,
@@ -1750,6 +1760,10 @@ export const {
   useUpdateMetaAdAccountsMutation,
 } = adsSlice;
 
+export type CheckEmailResult = {
+  corrected_email?: string;
+  original_email: string;
+};
 export type CreateTipaltiPayeeRequest = {
   first_name?: string;
   last_name?: string;
