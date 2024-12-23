@@ -4,7 +4,6 @@ import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
 import SelectVenue from "@components/select-venue";
-import { SelectInput } from "@components/forms/select-input";
 import { formatAvailableDate } from "@utils/event-display-helpers";
 import DatePicker from "react-datepicker";
 import ShowMoreLess from "@components/show-more-less";
@@ -16,7 +15,6 @@ import { useAccount } from "@hooks/account";
 import { Product } from "@models/models";
 import { FaSortDown, FaSortUp } from "react-icons/fa6";
 import _ from "lodash";
-import { PAYMENT_STRATEGIES } from "@utils/reference";
 import useUpdateProductAttribute from "@hooks/update-product-attribute";
 import ProductThumbnail from "@components/fields/product-thumbnail";
 import ProductTitle from "@components/fields/product-title";
@@ -125,37 +123,6 @@ export default function EventEdit({
         {showMore && (
           <div>
             <ProductBrand product={product} onSave={onSave} />
-            <GridItem
-              label={"Payout"}
-              tooltip={
-                "You can choose between receiving automatic payments to your Stripe account at the time of order being placed, or receiving the funds after the event is over in a one-time payment. There is a very small fee (0.25%) if you choose one-time payment at the end. This setting cannot be changed once the first order has been received."
-              }
-            >
-              <EditableField
-                initialValues={{
-                  name: "payment_strategy",
-                  value: product.paymentStrategy,
-                }}
-                onSave={handleAttributeSave}
-                display={
-                  <div>
-                    {getPaymentStrategyDisplay(product.paymentStrategy)}
-                  </div>
-                }
-              >
-                {(props: any) => (
-                  <SelectInput
-                    label="How do you want to get paid?"
-                    disabled={product.orderCount !== 0}
-                    name="value"
-                    optionDisplayField="name"
-                    optionValueField="id"
-                    defaultDisplay="Select an option"
-                    options={PAYMENT_STRATEGIES}
-                  />
-                )}
-              </EditableField>
-            </GridItem>
             <ProductHandle product={product} onSave={onSave} />
             <ProductCategories
               hide_if_only_one={true}

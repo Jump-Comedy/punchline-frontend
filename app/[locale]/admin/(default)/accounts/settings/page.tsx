@@ -1,6 +1,6 @@
 "use client";
 import { SelectInput } from "@components/forms/select-input";
-import { getNameFromId, PAYMENT_STRATEGIES } from "@utils/reference";
+import { getNameFromId } from "@utils/reference";
 import * as React from "react";
 import { TextInput } from "@components/forms/text-input";
 import CountryField from "@components/forms/countries-field";
@@ -112,50 +112,6 @@ export default function Page() {
             emptyDisplay={"Add Province"}
           >
             {(props: any) => <ProvincesField name={"value"} />}
-          </EditableField>
-        </GridItem>
-        <GridItem
-          label={"Payment Type"}
-          tooltip={
-            "This is the default setting on how you want to get paid. This can be overridden for each event."
-          }
-        >
-          <EditableField
-            initialValues={{
-              name: "payment_strategy",
-              value: account.paymentStrategy,
-            }}
-            display={getNameFromId(account.paymentStrategy, PAYMENT_STRATEGIES)}
-            onSave={handleUpdateIndividualSetting}
-            emptyDisplay={""}
-          >
-            {(props: any) => (
-              <SelectInput
-                name="value"
-                optionDisplayField="name"
-                optionValueField="id"
-                defaultDisplay="Select an option"
-                options={PAYMENT_STRATEGIES}
-              />
-            )}
-          </EditableField>
-        </GridItem>
-        <GridItem
-          label={"Payment Currency"}
-          tooltip={
-            "The currency you want to get paid in. Exchange rates apply if you sell in a different currency than what is specified here."
-          }
-        >
-          <EditableField
-            initialValues={{
-              name: "payment_currency",
-              value: account.paymentCurrency,
-            }}
-            display={account.paymentCurrency?.toUpperCase()}
-            onSave={handleUpdateIndividualSetting}
-            emptyDisplay={"Add Payment Currency"}
-          >
-            {(props: any) => <CurrencyField name={"value"} />}
           </EditableField>
         </GridItem>
         <GridItem label={"Charge Taxes by Default"}>
