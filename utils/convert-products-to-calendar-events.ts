@@ -1,6 +1,7 @@
 import { CalendarEvent, Product } from "../models/models";
 import dayjs from "dayjs";
 import { SHOWTIME_FORMAT_STORED } from "./date";
+import _ from "lodash";
 
 dayjs.extend(require("dayjs/plugin/utc"));
 dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
@@ -11,7 +12,7 @@ export function convertProductsToCalendarEvents(
   // @ts-ignore
   const twoHoursAgo = dayjs.utc().subtract(2, "h").toDate();
   let result = products.flatMap((p) =>
-    p.variants.map((v) => {
+    _.uniqBy(p.variants, "startsAt").map((v) => {
       // @ts-ignore
       return {
         // @ts-ignore
