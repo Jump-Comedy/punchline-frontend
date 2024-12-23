@@ -30,7 +30,7 @@ export default function PaymentMigrationMessage() {
         message={
           <div>
             All events after January 1, 2025 will be paid directly to your bank
-            account (not Stripe).{" "}
+            account, PayPal etc. (not Stripe).{" "}
             <Link
               className={"link font-semibold"}
               href={"/admin/accounts/payment/tipalti/entity-info"}
