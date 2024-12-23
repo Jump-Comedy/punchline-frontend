@@ -1,3 +1,4 @@
+"use client";
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useEffect, useState } from "react";
@@ -11,6 +12,11 @@ export default function PaymentMigrationMessage() {
   const [result, setResult] = useState<boolean>();
   useEffect(() => {
     if (!account) return;
+    if (
+      window.location.pathname.startsWith("/admin/accounts/payment/tipalti/")
+    ) {
+      return;
+    }
     get(account.id).then((r) => {
       setResult(r.data);
     });
