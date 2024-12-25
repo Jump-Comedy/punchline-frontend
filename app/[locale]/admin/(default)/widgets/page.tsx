@@ -40,6 +40,12 @@ export default function WidgetsPage() {
           Create Widget
         </button>
       </PageNameNew>
+      <p className={"mb-4"}>
+        You can create widgets and embed them on your website to display show
+        listings. After you update your website with the widget code once, its
+        layout, colors and more can all be controlled from this section without
+        updating your website again.
+      </p>
       {widgets.length !== 0 && (
         <TableWrapper>
           <thead className="bg-gray-50">
