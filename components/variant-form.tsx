@@ -298,7 +298,7 @@ export default function VariantForm({
                     <GridItem
                       label={"Absorb Taxes"}
                       tooltip={
-                        "When enabled, the tax on the ticket is not paid by customer but deducted from the price of the ticket and covered by you."
+                        "When enabled, the tax on the ticket is not paid by customer but deducted from the price of the ticket and covered by you. If you don't want to charge taxes, turn the Tax setting off under Basic Event Info (scroll up on this page)"
                       }
                     >
                       <EditableToggleField
