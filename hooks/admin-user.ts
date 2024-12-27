@@ -56,6 +56,10 @@ export function useAdminUser(
         }
       }
 
+      if (token_in_query_string) {
+        router.replace(window.location.pathname);
+      }
+
       if (user) {
         dispatch(setAdmin(user));
         setLoggedInFields(user);
