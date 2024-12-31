@@ -1575,6 +1575,12 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: boolean }) => response.data,
     }),
+    getProductPaymentDestinations: builder.query<ProductPaymentDestinations, string>({
+      query: (product_id) => ({
+        url: `/api/products/${product_id}/payment-destinations`
+      }),
+      transformResponse: (response: { data: ProductPaymentDestinations }) => response.data,
+    }),
   }),
 });
 
@@ -1765,6 +1771,7 @@ export const {
   useLazyGetAdCampaignsQuery,
   useLazyGetAdPlatformAccountsQuery,
   useUpdateMetaAdAccountsMutation,
+  useGetProductPaymentDestinationsQuery,
 } = adsSlice;
 
 export type CheckEmailResult = {
@@ -1908,3 +1915,18 @@ export type UpdateSeatSelectionsRequest = {
   seat_ids: string[];
   seat_numbers: string[];
 };
+
+export type VariantPaymentDestination = {
+  variant_id: string;
+  variant_payment_destination: PaymentDestination | null;
+  is_variant_payment_destination_at_account_level: boolean;
+  is_variant_payment_destination_at_product_level: boolean;
+  is_variant_payment_destination_at_variant_level: boolean;
+}
+
+export type ProductPaymentDestinations = {
+  product_payment_destination: PaymentDestination | null;
+  is_product_payment_destination_at_account_level: boolean;
+  is_product_payment_destination_at_product_level: boolean;
+  variant_payment_destinations: VariantPaymentDestination[];
+}
