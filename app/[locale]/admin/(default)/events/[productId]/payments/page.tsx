@@ -2,15 +2,14 @@
 import { PageNameNew } from "@components/page-name-new";
 import { PaymentDestinationDisplay } from "@components/PaymentDestinationDisplay";
 import { PaymentDestinationInfo } from "@components/PaymentDestinationInfo";
+import { useErrorHandler } from "@hooks/error-handler";
 import useProduct from "@hooks/product";
-import { useGetProductPaymentDestinationsQuery } from "@store/adsSlice";
+import { UpdatePaymentDestinationRequest, useGetProductPaymentDestinationsQuery, useUpdatePaymentDestinationMutation } from "@store/adsSlice";
 
 export default function Page({params}: any) {
 
   const {product} = useProduct(params.productId)
-  const { data: payment_destinations } = useGetProductPaymentDestinationsQuery(params.productId);
-  
-  if (!payment_destinations || !product) {
+  if (!product) {
     return <div>Loading...</div>;
   }
 

@@ -1581,11 +1581,19 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: ProductPaymentDestinations }) => response.data,
     }),
+    updatePaymentDestination: builder.mutation<any, UpdatePaymentDestinationRequest>({
+      query: (params) => ({
+        url: '/api/update-payment_destination',
+        method: 'POST',
+        body: params,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useUpdatePaymentDestinationMutation,
   useLazyIsPaymentMigrationRequiredQuery,
   useCheckEmailMutation,
   useLazyGetTipaltiPaymentDestinationQuery,
@@ -1773,6 +1781,13 @@ export const {
   useUpdateMetaAdAccountsMutation,
   useGetProductPaymentDestinationsQuery,
 } = adsSlice;
+
+export type UpdatePaymentDestinationRequest = {
+  product_id?: string;
+  variant_id?: string;
+  account_id?: string;
+  payment_destination_id: string;
+}
 
 export type CheckEmailResult = {
   corrected_email?: string;
