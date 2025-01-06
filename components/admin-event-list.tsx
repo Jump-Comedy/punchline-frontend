@@ -166,6 +166,11 @@ export default function AdminEventList({
             </TableLink>
           </li>
           <li>
+            <TableLink href={`/admin/events/${p.id}/payments`}>
+              Payments
+            </TableLink>
+          </li>
+          <li>
             <TableLink href={`/admin/events/${p.id}/email`}>
               Send Email
             </TableLink>

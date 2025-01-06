@@ -38,6 +38,11 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       name: "Promo Codes",
     },
     {
+      id: "payments",
+      href: `/admin/events/${product.id}/payments`,
+      name: "Payments",
+    },
+    {
       id: "email",
       href: `/admin/events/${product.id}/email`,
       name: "Send Email",
