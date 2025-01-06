@@ -1,27 +1,32 @@
-"use client"
+"use client";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import { PageNameNew } from "@components/page-name-new";
 import { PaymentDestinationDisplay } from "@components/PaymentDestinationDisplay";
-import { PaymentDestinationInfo } from "@components/PaymentDestinationInfo";
-import { useErrorHandler } from "@hooks/error-handler";
 import useProduct from "@hooks/product";
-import { UpdatePaymentDestinationRequest, useGetProductPaymentDestinationsQuery, useUpdatePaymentDestinationMutation } from "@store/adsSlice";
 
-export default function Page({params}: any) {
-
-  const {product} = useProduct(params.productId)
+export default function Page({ params }: any) {
+  const { product } = useProduct(params.productId);
   if (!product) {
     return <div>Loading...</div>;
   }
 
   return (
-    <><div>
-      <PageNameNew title={"Payout Destinations"} />
-    </div>
-    <PaymentDestinationDisplay productId={params.productId}/>
+    <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={`/admin/events/${product.id}/edit`}
+          text={"Edit Event"}
+        />
+        <BreadcrumbsLastItem text={`Manage Payments for ${product.title}`} />
+      </BreadcrumbsWrapper>
+
+      <div>
+        <PageNameNew title={"Payout Destinations"} />
+      </div>
+      <PaymentDestinationDisplay productId={params.productId} />
     </>
-
-    
-
-
   );
 }

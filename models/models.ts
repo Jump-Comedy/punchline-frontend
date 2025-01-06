@@ -254,6 +254,13 @@ export type PaymentDestination = {
   enabled: boolean;
   created_at: Date;
   ref_code: string;
+  description_info: {
+    id: string;
+    name: string;
+    entity_type: string;
+    email: string;
+    payment_method: string;
+  }
 };
 
 export type Account = {

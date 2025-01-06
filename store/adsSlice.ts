@@ -1452,6 +1452,13 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: PaymentDestination }) =>
         response.data,
     }),
+    getPaymentDestinations: builder.query<PaymentDestination[], string>({
+      query: (account_id) => ({
+        url: `/api/payment-destinations?account_id=${account_id}`,
+      }),
+      transformResponse: (response: { data: PaymentDestination[] }) =>
+        response.data,
+    }),
     createProductContentBlock: builder.mutation<
       string,
       SaveProductContentBlockRequest
@@ -1575,16 +1582,23 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: boolean }) => response.data,
     }),
-    getProductPaymentDestinations: builder.query<ProductPaymentDestinations, string>({
+    getProductPaymentDestinations: builder.query<
+      ProductPaymentDestinations,
+      string
+    >({
       query: (product_id) => ({
-        url: `/api/products/${product_id}/payment-destinations`
+        url: `/api/products/${product_id}/payment-destinations`,
       }),
-      transformResponse: (response: { data: ProductPaymentDestinations }) => response.data,
+      transformResponse: (response: { data: ProductPaymentDestinations }) =>
+        response.data,
     }),
-    updatePaymentDestination: builder.mutation<any, UpdatePaymentDestinationRequest>({
+    updatePaymentDestination: builder.mutation<
+      any,
+      UpdatePaymentDestinationRequest
+    >({
       query: (params) => ({
-        url: '/api/update-payment_destination',
-        method: 'POST',
+        url: "/api/update-payment_destination",
+        method: "POST",
         body: params,
       }),
     }),
@@ -1594,6 +1608,7 @@ export const adsSlice = createApi({
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
   useUpdatePaymentDestinationMutation,
+  useLazyGetPaymentDestinationsQuery,
   useLazyIsPaymentMigrationRequiredQuery,
   useCheckEmailMutation,
   useLazyGetTipaltiPaymentDestinationQuery,
@@ -1787,7 +1802,7 @@ export type UpdatePaymentDestinationRequest = {
   variant_id?: string;
   account_id?: string;
   payment_destination_id: string;
-}
+};
 
 export type CheckEmailResult = {
   corrected_email?: string;
@@ -1933,15 +1948,15 @@ export type UpdateSeatSelectionsRequest = {
 
 export type VariantPaymentDestination = {
   variant_id: string;
-  variant_payment_destination: PaymentDestination | null;
+  variant_payment_destination: PaymentDestination;
   is_variant_payment_destination_at_account_level: boolean;
   is_variant_payment_destination_at_product_level: boolean;
   is_variant_payment_destination_at_variant_level: boolean;
-}
+};
 
 export type ProductPaymentDestinations = {
-  product_payment_destination: PaymentDestination | null;
+  product_payment_destination: PaymentDestination;
   is_product_payment_destination_at_account_level: boolean;
   is_product_payment_destination_at_product_level: boolean;
   variant_payment_destinations: VariantPaymentDestination[];
-}
+};
