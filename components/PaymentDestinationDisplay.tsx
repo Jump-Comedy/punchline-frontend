@@ -39,7 +39,7 @@ export const PaymentDestinationDisplay: React.FC<Props> = ({ productId }) => {
             <div>
               This event is paid to the default account-level payment
               destination. You can choose to pay this out to a different payment
-              destination. Click "Change" to do that.
+              destination. Click &ldquo;Change&rdquo; to do that.
             </div>
           )}
 
