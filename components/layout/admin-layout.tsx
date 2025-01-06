@@ -1,17 +1,14 @@
 "use client";
-import { useFeatureFlagEnabled, usePostHog } from "posthog-js/react";
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
 import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
 import Messages from "../messages";
 import Link from "next/link";
-import { useLogoutAdminUserMutation } from "../../store/apiSlice";
 import { usePathname } from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
 import { Privileges, ROLE_ADMIN, useAdminUser } from "../../hooks/admin-user";
 import { classNames } from "../../models/models";
 import { CurrencyDollarIcon } from "@heroicons/react/solid";
-import Head from "next/head";
 import Image from "next/image";
 import {
   FaAddressCard,
@@ -40,10 +37,9 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { FaCircleNodes, FaCode, FaCube, FaHouse } from "react-icons/fa6";
+import { FaCode, FaCube, FaHouse } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
 import _ from "lodash";
-import PaymentMigrationMessage from "@components/payment-migration-message";
 
 type NavGroup = {
   id: string;
@@ -677,7 +673,6 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
                   <div className="py-4">
                     <Messages />
-                    <PaymentMigrationMessage />
                     <div className="h-96">{children}</div>
                   </div>
                 </div>
