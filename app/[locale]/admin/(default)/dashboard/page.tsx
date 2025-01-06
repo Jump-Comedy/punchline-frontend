@@ -11,7 +11,6 @@ import { Brand } from "@models/models";
 import CreateEvent from "@components/create-event";
 import CardText from "@components/card-text";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
-import usePaymentDestination from "@hooks/tipalti-payment-destination";
 
 function getBrandUrl(b: Brand) {
   return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
@@ -20,7 +19,6 @@ export default function Page() {
   useDocumentTitle("Dashboard");
   const { brands } = useBrands();
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
-  usePaymentDestination();
 
   if (!favorites || !brands) return <div>Loading...</div>;
   return (

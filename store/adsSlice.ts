@@ -1442,16 +1442,6 @@ export const adsSlice = createApi({
       }),
       transformResponse: (response: { data: string }) => response.data,
     }),
-    getTipaltiPaymentDestination: builder.query<
-      PaymentDestination | null,
-      string
-    >({
-      query: (account_id) => ({
-        url: `/api/payments/tipalti/payment-destinations?account_id=${account_id}`,
-      }),
-      transformResponse: (response: { data: PaymentDestination }) =>
-        response.data,
-    }),
     getPaymentDestinations: builder.query<PaymentDestination[], string>({
       query: (account_id) => ({
         url: `/api/payment-destinations?account_id=${account_id}`,
@@ -1611,7 +1601,6 @@ export const {
   useLazyGetPaymentDestinationsQuery,
   useLazyIsPaymentMigrationRequiredQuery,
   useCheckEmailMutation,
-  useLazyGetTipaltiPaymentDestinationQuery,
   useCreateTipaltiPayeeMutation,
   usePublishWidgetMutation,
   useResetWidgetMutation,
