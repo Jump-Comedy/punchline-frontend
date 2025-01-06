@@ -260,7 +260,7 @@ export type PaymentDestination = {
     entity_type: string;
     email: string;
     payment_method: string;
-  }
+  };
 };
 
 export type Account = {
@@ -301,6 +301,7 @@ export type Account = {
   platform_id: number;
   is_marked_for_deletion: boolean;
   platform: Platform;
+  payment_destination: PaymentDestination;
 };
 
 export type Platform = {

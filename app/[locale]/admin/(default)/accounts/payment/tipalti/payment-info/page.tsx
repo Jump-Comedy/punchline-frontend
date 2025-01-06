@@ -7,14 +7,17 @@ import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import { useSearchParams } from "next/navigation";
 
 export default function Page() {
   const account = useSelector(selectAccount);
   const [get] = useGetTipaltiIframeUrlMutation();
   const [url, setUrl] = useState<string>();
+  const search_params = useSearchParams();
+  const payment_destination_id = search_params.get("payment_destination_id");
   useEffect(() => {
-    if (!account) return;
-    get(account.id).then((r) => setUrl(r.data));
+    if (!account || !payment_destination_id) return;
+    get(payment_destination_id).then((r) => setUrl(r.data));
   }, [account]);
 
   if (!url) return <></>;

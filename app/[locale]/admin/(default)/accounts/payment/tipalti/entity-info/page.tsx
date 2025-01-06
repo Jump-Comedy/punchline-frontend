@@ -7,111 +7,119 @@ import { TextInput } from "@components/forms/text-input";
 import {
   CreateTipaltiPayeeRequest,
   useCreateTipaltiPayeeMutation,
+  useUpdatePaymentDestinationMutation,
 } from "@store/adsSlice";
-import { useSelector } from "react-redux";
-import { selectAccount } from "@store/account-slice";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import SubmitCancelActions from "@components/submit-cancel-actions";
-import usePaymentDestination from "@hooks/tipalti-payment-destination";
 import Link from "next/link";
-import GridItem from "@components/grid-item";
 import { FaCheck, FaX } from "react-icons/fa6";
-import SmallSpinner from "@components/small-spinner";
+import usePaymentDestinations from "@hooks/payment-destinations";
+import TableWrapper from "@components/tables/table-wrapper";
+import TableColumn from "@components/tables/table-column";
+import { useAccount } from "@hooks/account";
 
 export default function Page() {
-  const account = useSelector(selectAccount);
+  const { account, refetch: refetchAccount } = useAccount();
   const [create] = useCreateTipaltiPayeeMutation();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
-  const { payment_destination } = usePaymentDestination();
+  const { payment_destinations, refetch } = usePaymentDestinations();
+  const [updatePaymentDestination] = useUpdatePaymentDestinationMutation();
+
+  const handleSetDefaultPaymentDestination = useErrorHandler(
+    async (payment_destination_id: string) => {
+      if (!account) return;
+      await updatePaymentDestination({
+        account_id: account.id,
+        payment_destination_id: payment_destination_id,
+      }).unwrap();
+      refetch();
+      refetchAccount();
+    },
+    { successMessage: "Payment destination set as default" },
+  );
+
   const handleSubmit = useErrorHandler(
     async (values: CreateTipaltiPayeeRequest) => {
       setSubmitting(true);
-      await create(values).unwrap();
-      router.push(`/admin/accounts/payment/tipalti/payment-info`);
+      const id = await create(values).unwrap();
+      router.push(
+        `/admin/accounts/payment/tipalti/payment-info?payment_destination_id=${id}`,
+      );
     },
     { onErrorHandler: () => setSubmitting(false) },
   );
-  if (!account) return <div>Loading...</div>;
+  if (!account || !payment_destinations) return <div>Loading...</div>;
   return (
     <>
       <PageNameNew title={"Payout Info"} />
-      {payment_destination === undefined && <SmallSpinner />}
-      {payment_destination?.paymentAccountMetadata && (
-        <>
-          <div>
-            <GridItem label={"Status"}>
-              <div>
-                {payment_destination.paymentAccountMetadata.isPayable ? (
-                  <div className={"flex gap-2 items-center"}>
+      {payment_destinations.length > 0 && (
+        <TableWrapper>
+          <thead className="bg-gray-50">
+            <tr>
+              <TableColumn heading={true}>Name</TableColumn>
+              <TableColumn heading={true}>Payment Method</TableColumn>
+              <TableColumn heading={true}>Email</TableColumn>
+              <TableColumn heading={true}>Status</TableColumn>
+              <TableColumn heading={true}>Actions</TableColumn>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200 bg-white">
+            {payment_destinations.map((payment_destination) => (
+              <tr key={payment_destination.id}>
+                <TableColumn>
+                  {payment_destination.description_info.name}
+                  <div>
+                    {account.payment_destination?.id ===
+                      payment_destination.id && (
+                      <div className="text-xs badge badge-primary">DEFAULT</div>
+                    )}
+                  </div>
+                </TableColumn>
+                <TableColumn>
+                  {payment_destination.description_info.payment_method}
+                </TableColumn>
+                <TableColumn>
+                  {payment_destination.description_info.email}
+                </TableColumn>
+                <TableColumn>
+                  {payment_destination.enabled ? (
                     <FaCheck className={"text-green-600"} />
-                    <div>
-                      Everything is good and we can pay you. You can edit
-                      payment info{" "}
-                      <Link
-                        href={"/admin/accounts/payment/tipalti/payment-info"}
-                        className={"link"}
-                      >
-                        by clicking here.
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <div className={"flex gap-2 items-center"}>
+                  ) : (
                     <FaX className={"text-red-600"} />
-                    <div>
-                      You have to provide more info -{" "}
-                      <Link
-                        href={"/admin/accounts/payment/tipalti/payment-info"}
-                        className={"link"}
+                  )}
+                </TableColumn>
+                <TableColumn>
+                  <div className={"flex gap-2"}>
+                    <Link
+                      href={`/admin/accounts/payment/tipalti/payment-info?payment_destination_id=${payment_destination.id}`}
+                      className={"btn bn-secondary btn-xs"}
+                    >
+                      Edit
+                    </Link>
+                    {account.payment_destination?.id !==
+                      payment_destination.id && (
+                      <button
+                        onClick={async () =>
+                          await handleSetDefaultPaymentDestination(
+                            payment_destination.id,
+                          )
+                        }
+                        className={"btn bn-secondary btn-xs"}
                       >
-                        click here.
-                      </Link>
-                    </div>
+                        Set as Default
+                      </button>
+                    )}
                   </div>
-                )}
-              </div>
-            </GridItem>
-            <GridItem label={"Entity Type"}>
-              <div>{payment_destination.paymentAccountMetadata.entityType}</div>
-            </GridItem>
-            <GridItem label={"Name"}>
-              <div>
-                {payment_destination.paymentAccountMetadata.contactInformation
-                  .companyName ? (
-                  <div>
-                    {
-                      payment_destination.paymentAccountMetadata
-                        .contactInformation.companyName
-                    }
-                  </div>
-                ) : (
-                  <div>
-                    {
-                      payment_destination.paymentAccountMetadata
-                        .contactInformation.firstName
-                    }{" "}
-                    {
-                      payment_destination.paymentAccountMetadata
-                        .contactInformation.lastName
-                    }
-                  </div>
-                )}
-              </div>
-            </GridItem>
-            <GridItem label={"Payment Contact Email"}>
-              <div>
-                {
-                  payment_destination.paymentAccountMetadata.contactInformation
-                    .email
-                }
-              </div>
-            </GridItem>
-          </div>
-        </>
+                </TableColumn>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrapper>
       )}
-      {payment_destination === null && (
+
+      {payment_destinations.length === 0 && (
         <>
           <p className={"mb-4"}>Please enter some basic info to get started.</p>
           <Formik
