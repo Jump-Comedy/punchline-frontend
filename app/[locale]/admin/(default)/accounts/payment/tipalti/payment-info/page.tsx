@@ -1,24 +1,20 @@
 "use client";
-import { selectAccount } from "@store/account-slice";
-import { useSelector } from "react-redux";
-import { useGetTipaltiIframeUrlMutation } from "@store/adsSlice";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { useSearchParams } from "next/navigation";
+import useTipaltiIframeUrl from "@hooks/tipalti-iframe-url";
 
 export default function Page() {
-  const account = useSelector(selectAccount);
-  const [get] = useGetTipaltiIframeUrlMutation();
-  const [url, setUrl] = useState<string>();
   const search_params = useSearchParams();
-  const payment_destination_id = search_params.get("payment_destination_id");
-  useEffect(() => {
-    if (!account || !payment_destination_id) return;
-    get(payment_destination_id).then((r) => setUrl(r.data));
-  }, [account]);
+  const { url } = useTipaltiIframeUrl({
+    payment_destination_id: search_params.get(
+      "payment_destination_id",
+    ) as string,
+    page: "home",
+  });
 
   if (!url) return <></>;
   return (

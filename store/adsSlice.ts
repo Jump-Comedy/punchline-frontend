@@ -1426,11 +1426,14 @@ export const adsSlice = createApi({
         method: "POST",
       }),
     }),
-    getTipaltiIframeUrl: builder.mutation<string, string>({
-      query: (payment_destination_id) => ({
+    getTipaltiIframeUrl: builder.mutation<
+      string,
+      { payment_destination_id: string; page: string }
+    >({
+      query: (payload) => ({
         url: `/api/payments/tipalti/iframe-url`,
         method: "POST",
-        body: { payment_destination_id },
+        body: payload,
       }),
       transformResponse: (response: { data: string }) => response.data,
     }),

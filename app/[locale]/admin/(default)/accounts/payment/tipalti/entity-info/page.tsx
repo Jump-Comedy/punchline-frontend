@@ -86,6 +86,12 @@ export default function Page() {
                     >
                       Edit
                     </Link>
+                    <Link
+                      href={`/admin/accounts/payment/tipalti/payment-history?payment_destination_id=${payment_destination.id}`}
+                      className={"btn bn-secondary btn-xs"}
+                    >
+                      Payment History
+                    </Link>
                     {account.payment_destination?.id !==
                       payment_destination.id && (
                       <button
