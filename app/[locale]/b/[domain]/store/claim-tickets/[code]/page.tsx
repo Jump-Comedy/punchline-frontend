@@ -153,7 +153,7 @@ export default function Page({ params }: any) {
           _quantity: invite.variants.map(
             () => invite.defaultTicketsPerShowPerEmail,
           ),
-          regionId: localStorage.getItem("regionId"),
+          regionId: cart.region_id,
           quantity: 0,
           variantId: "",
           code: params.code,
