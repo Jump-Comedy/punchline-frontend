@@ -54,7 +54,7 @@ export default function Page() {
           <Link
             className={"link text-sm"}
             target={"_blank"}
-            href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/mailing-lists/${mailing_list.id}/import-subscribers`}
+            href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/mailing-lists/${mailing_list.id}/import-subscribers?api_token=${localStorage.getItem("api_token")}`}
           >
             Import Subscribers
           </Link>
