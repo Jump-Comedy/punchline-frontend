@@ -53,7 +53,8 @@ export default function Page() {
           </Link>
           <Link
             className={"link text-sm"}
-            href={`/admin/marketing/lists/${mailing_list.id}/import`}
+            target={"_blank"}
+            href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/mailing-lists/${mailing_list.id}/import-subscribers`}
           >
             Import Subscribers
           </Link>
