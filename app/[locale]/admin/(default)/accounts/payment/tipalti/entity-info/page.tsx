@@ -34,12 +34,12 @@ export default function Page() {
   if (!account || !payment_destinations) return <div>Loading...</div>;
   return (
     <>
-      <PageNameNew title={"Payout Info"}>
+      <PageNameNew title={"Payout Destinations"}>
         <button
           className="btn btn-primary btn-sm md:btn-md"
           onClick={() => setIsCreateModalOpen(true)}
         >
-          Create Payment Destination
+          Create Payout Destination
         </button>
       </PageNameNew>
       {payment_destinations.length > 0 ? (
