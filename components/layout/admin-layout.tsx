@@ -37,9 +37,10 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { FaCode, FaCube, FaHouse } from "react-icons/fa6";
+import { FaCode, FaCube, FaHouse, FaPersonRunning } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
 import _ from "lodash";
+import createLiveViewUrl from "@utils/create-liveview-url";
 
 type NavGroup = {
   id: string;
@@ -348,6 +349,15 @@ const getNav = (): NavItem[] => [
     icon: FaCode,
     current: false,
     privileges: [Privileges.FULL],
+    roles: [ROLE_ADMIN],
+    group: event_group,
+  },
+  {
+    name: "Event Performance",
+    href: createLiveViewUrl("/live/events/performance"),
+    icon: FaPersonRunning,
+    current: false,
+    privileges: [],
     roles: [ROLE_ADMIN],
     group: event_group,
   },

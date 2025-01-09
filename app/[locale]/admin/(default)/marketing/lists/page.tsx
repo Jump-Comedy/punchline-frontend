@@ -13,6 +13,7 @@ import { useDocumentTitle } from "usehooks-ts";
 import CopyUrl from "@components/copy-url";
 import { useLazyDownloadSubscribersByMailingListIdQuery } from "@store/adsSlice";
 import useMailingList from "@hooks/mailing-list";
+import createLiveViewUrl from "@utils/create-liveview-url";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
@@ -54,7 +55,9 @@ export default function Page() {
           <Link
             className={"link text-sm"}
             target={"_blank"}
-            href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/mailing-lists/${mailing_list.id}/import-subscribers?api_token=${localStorage.getItem("api_token")}`}
+            href={createLiveViewUrl(
+              `/live/mailing-lists/${mailing_list.id}/import-subscribers`,
+            )}
           >
             Import Subscribers
           </Link>
