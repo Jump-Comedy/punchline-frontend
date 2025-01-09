@@ -357,7 +357,7 @@ const getNav = (): NavItem[] => [
     href: createLiveViewUrl("/live/events/performance"),
     icon: FaPersonRunning,
     current: false,
-    privileges: [],
+    privileges: [Privileges.FULL],
     roles: [ROLE_ADMIN],
     group: event_group,
   },
