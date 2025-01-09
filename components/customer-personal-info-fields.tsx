@@ -32,7 +32,11 @@ export default function CustomerPersonalInfoFields({
   const cart = useCart();
 
   useEffect(() => {
-    if (!cart || !cart.items) return;
+    if (!cart || !cart.items) {
+      setIsTosCheckboxShown(false);
+      props.setFieldValue("termsOfService", true);
+      return;
+    }
     const show_checkbox = cart.items.some(
       (i) => i.variant.product.brand.is_terms_of_service_enabled,
     );
