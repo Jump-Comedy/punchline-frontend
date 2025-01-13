@@ -147,7 +147,7 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Payments",
-    href: "/admin/accounts/payment/tipalti/entity-info",
+    href: createLiveViewUrl("/live/payment-destinations"),
     icon: CurrencyDollarIcon,
     current: false,
     roles: [ROLE_ADMIN],
