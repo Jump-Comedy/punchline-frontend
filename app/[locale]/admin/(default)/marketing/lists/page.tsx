@@ -13,7 +13,7 @@ import { useDocumentTitle } from "usehooks-ts";
 import CopyUrl from "@components/copy-url";
 import { useLazyDownloadSubscribersByMailingListIdQuery } from "@store/adsSlice";
 import useMailingList from "@hooks/mailing-list";
-import createLiveViewUrl from "@utils/create-liveview-url";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 const listUrl = (slug: string) => {
   return `${window.location.protocol}//${window.location.hostname}/join/${slug}`;
@@ -39,7 +39,9 @@ export default function Page() {
     { successMessage: "CSV downloaded" },
   );
 
-  if (!mailing_list) return <div>Loading...</div>;
+  const { createLiveViewUrl } = useLiveViewUrl();
+
+  if (!mailing_list || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <MarketingTabs activeId={"lists"} />
