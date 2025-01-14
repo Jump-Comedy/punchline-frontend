@@ -40,7 +40,7 @@ import { useSelector } from "react-redux";
 import { FaCode, FaCube, FaHouse, FaPersonRunning } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
 import _ from "lodash";
-import createLiveViewUrl from "@utils/create-liveview-url";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 type NavGroup = {
   id: string;
@@ -57,6 +57,7 @@ type NavItem = {
   privileges?: string[];
   classNames?: string;
   group?: NavGroup;
+  is_live_view?: boolean;
 };
 
 type AdminLayoutProps = {
@@ -147,7 +148,8 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Payments",
-    href: createLiveViewUrl("/live/payment-destinations"),
+    href: "/live/payment-destinations",
+    is_live_view: true,
     icon: CurrencyDollarIcon,
     current: false,
     roles: [ROLE_ADMIN],
@@ -354,7 +356,8 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Event Performance",
-    href: createLiveViewUrl("/live/events/performance"),
+    href: "/live/events/performance",
+    is_live_view: true,
     icon: FaPersonRunning,
     current: false,
     privileges: [Privileges.FULL],
@@ -388,6 +391,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
   const account = useSelector(selectAccount);
   const [groups, setGroups] = useState<NavGroup[]>([]);
   const nav = getNav();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   useEffect(() => {
     if (!loggedIn) return;
@@ -416,7 +420,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
 
   return (
     <>
-      {loggedIn && (
+      {createLiveViewUrl && loggedIn && (
         <div>
           <Transition.Root show={sidebarOpen} as={Fragment}>
             <Dialog
@@ -495,7 +499,11 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                           {g.items?.map((item) => (
                             <Link
                               key={item.name}
-                              href={item.href}
+                              href={
+                                item.is_live_view
+                                  ? createLiveViewUrl(item.href)
+                                  : item.href
+                              }
                               onClick={() => setSidebarOpen(false)}
                               className={classNames(
                                 item.current
@@ -557,7 +565,11 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                       {g.items?.map((item) => (
                         <a
                           key={item.name}
-                          href={item.href}
+                          href={
+                            item.is_live_view
+                              ? createLiveViewUrl(item.href)
+                              : item.href
+                          }
                           className={classNames(
                             item.current
                               ? "bg-gray-900 text-white"
