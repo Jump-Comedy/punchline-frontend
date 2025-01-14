@@ -475,7 +475,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                         width={492}
                         height={99}
                         src="https://i.imgur.com/mhLuCTV.png"
-                        alt="MJump Comedy Admin"
+                        alt="Jump Comedy Admin"
                       />
                     </Link>
                   </div>
@@ -532,10 +532,10 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
           <div className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0">
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex-1 flex flex-col min-h-0 bg-gray-800">
-              <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900">
+              <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900 justify-center">
                 <Link target={"_blank"} href={"/"}>
                   <Image
-                    className="h-8 w-auto"
+                    className="h-7 w-auto"
                     width={492}
                     height={99}
                     src="https://i.imgur.com/mhLuCTV.png"
