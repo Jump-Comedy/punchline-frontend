@@ -473,7 +473,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                     </div>
                   </Transition.Child>
                   <div className="flex-shrink-0 flex items-center px-4">
-                    <Link target={"_blank"} href={"/"}>
+                    <Link target={"_blank"} href={"https://www.jumpcomedy.com"}>
                       <Image
                         className="h-8 w-auto"
                         width={492}
@@ -541,7 +541,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex-1 flex flex-col min-h-0 bg-gray-800">
               <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900 justify-center">
-                <Link target={"_blank"} href={"/"}>
+                <Link target={"_blank"} href={"https://www.jumpcomedy.com"}>
                   <Image
                     className="h-7 w-auto"
                     width={492}
