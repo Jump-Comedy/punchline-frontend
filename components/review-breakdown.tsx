@@ -270,13 +270,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                       <div>
                         <button
                           className={"btn  btn-xs"}
-                          onClick={() => {
-                            console.log(
-                              "review is ",
-                              JSON.stringify(r, null, 2),
-                            );
-                            setReview(r);
-                          }}
+                          onClick={() => setReview(r)}
                         >
                           Featured
                         </button>
