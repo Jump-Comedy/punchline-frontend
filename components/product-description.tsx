@@ -34,7 +34,7 @@ export default function ProductDescription({
         {description}
       </h2>
       <div
-        className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-32" : "h-60"}  text-opacity-gradient overflow-hidden` : ""} mt-4 space-y-6`}
+        className={`${descriptionCanExpand && !descriptionExpanded ? `${isMobile ? "h-44" : "h-60"}  text-opacity-gradient overflow-hidden` : ""} mt-4 space-y-6`}
       >
         <div
           style={{ whiteSpace: "pre-wrap", color: product_detail_text_color }}
