@@ -272,7 +272,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                           className={"btn  btn-xs"}
                           onClick={() => setReview(r)}
                         >
-                          Featured
+                          Manage Reviews
                         </button>
                       </div>
                     </div>
@@ -282,7 +282,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                         className={"btn  btn-xs"}
                         onClick={() => setReview(r)}
                       >
-                        Feature
+                        Feature Review
                       </button>
                     </div>
                   )}
