@@ -22,7 +22,9 @@ export default function DigitalProductDetail({
 }: {
   product: Product;
 }) {
-  const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
+  const [selectedQuantity, setSelectedQuantity] = useState<number>(
+    product.brand.default_add_to_cart_quantity,
+  );
   const {
     loadingAddToCart,
     addToCart,
@@ -76,14 +78,18 @@ export default function DigitalProductDetail({
                       {!loadingAddToCart && (
                         <div className={"flex flex-col items-center"}>
                           <button
-                            onClick={() =>
+                            onClick={() => {
+                              console.log(
+                                "in add to cart click handler ",
+                                selectedQuantity,
+                              );
                               addToCart(
                                 "checkout",
                                 product.variants[0].id,
                                 selectedQuantity,
                                 true,
-                              )
-                            }
+                              );
+                            }}
                             disabled={loadingAddToCart}
                             className="mb-3 btn btn-primary btn-block"
                             type={"button"}

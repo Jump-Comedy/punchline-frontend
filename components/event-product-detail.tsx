@@ -45,7 +45,9 @@ dayjs.extend(require("dayjs/plugin/isSameOrAfter"));
 export default function EventProductDetail({ product }: { product: Product }) {
   const [showAddToBag, setShowAddToBag] = useState<boolean | undefined>();
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>();
-  const [selectedQuantity, setSelectedQuantity] = useState<number>(2);
+  const [selectedQuantity, setSelectedQuantity] = useState<number>(
+    product.brand.default_add_to_cart_quantity,
+  );
   const [availableForSale, setIsAvailableForSale] = useState(false);
   const [thumbnail, setThumbnail] = useState(product.thumbnail);
   const cart = useCart();
@@ -192,9 +194,13 @@ export default function EventProductDetail({ product }: { product: Product }) {
                               max_add_to_cart_quantity={
                                 product.brand.max_add_to_cart_quantity
                               }
-                              setSelectedQuantity={(quantity) =>
-                                setSelectedQuantity(quantity)
-                              }
+                              setSelectedQuantity={(quantity) => {
+                                console.log(
+                                  "what quantity was selected in call back, ",
+                                  quantity,
+                                );
+                                setSelectedQuantity(quantity);
+                              }}
                             />
                           </div>
                           <div className="mt-4 mb-8">
