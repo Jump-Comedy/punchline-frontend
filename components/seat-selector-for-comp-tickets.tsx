@@ -129,6 +129,7 @@ export default function SeatSelectorForCompTickets({
                 <div className={"flex gap-x-2"}>
                   <CancelCart
                     className={"btn btn-error"}
+                    doNotRedirect={true}
                     onCancel={() => onCancel()}
                   />
                   <button

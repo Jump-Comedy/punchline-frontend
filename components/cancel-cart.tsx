@@ -5,9 +5,11 @@ import { useCart } from "@hooks/cart";
 export default function CancelCart({
   className,
   onCancel,
+  doNotRedirect,
 }: {
   className?: string;
   onCancel?: () => void;
+  doNotRedirect?: boolean;
 }) {
   const cart = useCart();
 
@@ -21,10 +23,14 @@ export default function CancelCart({
         if (onCancel) {
           onCancel();
         }
-        if (cart.items?.length) {
-          window.location.replace(`/e/${cart.items[0].variant.product.handle}`);
-        } else {
-          window.location.replace("/");
+        if (!doNotRedirect) {
+          if (cart.items?.length) {
+            window.location.replace(
+              `/e/${cart.items[0].variant.product.handle}`,
+            );
+          } else {
+            window.location.replace("/");
+          }
         }
       }}
     >
