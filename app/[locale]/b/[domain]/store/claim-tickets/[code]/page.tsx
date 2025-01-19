@@ -165,7 +165,7 @@ export default function Page({ params }: any) {
             <div className={"flex flex-col gap-y-8 max-w-2xl"}>
               <CustomerPersonalInfoFields
                 additionalCheckoutFields={[]}
-                marketingOptIn={false}
+                marketingOptIn={true}
                 enableCustomerLogin={true}
                 storeUrl={storeUrl}
                 loggedIn={loggedIn}
