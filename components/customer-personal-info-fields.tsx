@@ -17,6 +17,7 @@ type CustomerPersonalInfoFieldsProps = {
   enableCustomerLogin: boolean;
   marketingOptIn: boolean;
   additionalCheckoutFields: AdditionalCheckoutField[];
+  skipToc?: boolean;
 };
 export default function CustomerPersonalInfoFields({
   props,
@@ -26,6 +27,7 @@ export default function CustomerPersonalInfoFields({
   enableCustomerLogin,
   marketingOptIn,
   additionalCheckoutFields,
+  skipToc,
 }: CustomerPersonalInfoFieldsProps) {
   const [showTos, setShowTos] = useState(false);
   const [is_tos_checkbox_shown, setIsTosCheckboxShown] = useState(true);
@@ -37,10 +39,12 @@ export default function CustomerPersonalInfoFields({
       props.setFieldValue("termsOfService", true);
       return;
     }
-    const show_checkbox = cart.items.some(
+    let show_checkbox = cart.items.some(
       (i) => i.variant.product.brand.is_terms_of_service_enabled,
     );
-
+    if (skipToc) {
+      show_checkbox = false;
+    }
     // check the box off for the user if nothing is required of them
     if (!show_checkbox) {
       props.setFieldValue("termsOfService", true);
