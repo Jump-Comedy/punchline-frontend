@@ -18,7 +18,10 @@ import { SelectInput } from "@components/forms/select-input";
 import AddParticipantToVariant from "@components/add-participant-to-variant";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import { useErrorHandler } from "@hooks/error-handler";
-import { useDeleteVariantMutation } from "@store/apiSlice";
+import {
+  useDeleteStoreProductCacheMutation,
+  useDeleteVariantMutation,
+} from "@store/apiSlice";
 import useSeatingCharts from "@hooks/seating-charts";
 import VariantSeatingManager from "@components/variant-seating-manager";
 import ShowVariantInfo from "@components/show-variant-info";
@@ -62,10 +65,13 @@ export default function VariantForm({
   const [showEditReminderMessageForm, setShowEditReminderMessageForm] =
     useState(false);
   const [showMore, setShowMore] = useState(false);
+  const [deleteStoreProductCache] = useDeleteStoreProductCacheMutation();
 
   const handleDeleteVariant = useErrorHandler(
     async (variant_id: string) => {
       await deleteVariant(variant_id).unwrap();
+      deleteStoreProductCache(product.id);
+
       onSave();
     },
     { successMessage: "Show deleted successfully" },
