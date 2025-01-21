@@ -151,6 +151,14 @@ export default function WidgetForm({
               name={"draft_config.list_type"}
               label={"Compact Event List"}
             />
+            <RadioInput
+              defaultChecked={
+                formik.values.draft_config.list_type === "calendar-event-list"
+              }
+              value={"calendar-event-list"}
+              name={"draft_config.list_type"}
+              label={"Calendar Event List"}
+            />
           </div>
         </div>
         <div>
