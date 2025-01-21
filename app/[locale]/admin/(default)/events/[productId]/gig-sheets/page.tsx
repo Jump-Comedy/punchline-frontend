@@ -22,6 +22,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useProduct from "@hooks/product";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
@@ -37,6 +38,7 @@ export default function Page({ params }: any) {
   const [sendEmailLoading, setSendEmailLoading] = useState(false);
   const [templateId, setTemplateId] = useState(templateIds[0]);
   const [gigSheetTemplate, setGigSheetTemplate] = useState<Template>();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   useEffect(() => {
     if (!templateId) return;
@@ -79,12 +81,12 @@ export default function Page({ params }: any) {
     }
   };
 
-  if (!gigSheetTemplate || !product) return <div>Loading...</div>;
+  if (!gigSheetTemplate || !product || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <div>
       <EventTabs activeId={"gig-sheets"} product={product} />
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

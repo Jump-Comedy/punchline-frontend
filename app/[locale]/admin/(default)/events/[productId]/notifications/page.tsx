@@ -18,6 +18,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { useErrorHandler } from "@hooks/error-handler";
 import useProduct from "@hooks/product";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { data: items, refetch } =
@@ -26,6 +27,7 @@ export default function Page({ params }: any) {
     useDeleteNotificationSubscriptionMutation();
   const [showAddModal, setShowAddModal] = useState(false);
   const { product } = useProduct(params.productId);
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const deleteNotificationSubscriptionHandler = useErrorHandler(
     async (id: string) => {
@@ -34,11 +36,11 @@ export default function Page({ params }: any) {
     },
     { successMessage: "Successfully deleted" },
   );
-  if (!items || !product) return <div>Loading...</div>;
+  if (!items || !product || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

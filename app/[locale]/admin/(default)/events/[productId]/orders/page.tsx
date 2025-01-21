@@ -11,12 +11,14 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { useDocumentTitle } from "usehooks-ts";
 import OrderList from "@components/order-list";
 import useProduct from "@hooks/product";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Orders");
   const [getOrdersByProductId] = useLazyGetOrdersByProductIdQuery();
   const [orders, setOrders] = useState<Order[]>([]);
   const { product } = useProduct(params.productId);
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   useEffect(() => {
     const load = async () => {
@@ -27,11 +29,11 @@ export default function Page({ params }: any) {
     load();
   }, [getOrdersByProductId, params.productId]);
 
-  if (!product || !orders) return <div>Loading...</div>;
+  if (!product || !orders || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

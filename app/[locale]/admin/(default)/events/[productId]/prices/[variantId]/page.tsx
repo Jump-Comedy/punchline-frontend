@@ -12,6 +12,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import VariantPricing from "@components/variant-pricing";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const [getProduct] = useLazyGetProductQuery();
@@ -19,6 +20,7 @@ export default function Page({ params }: any) {
   const [priceLists, setPriceLists] = useState<PriceList[]>();
   const [variant, setVariant] = useState<ProductVariant>();
   const [render, setRender] = useState(0);
+  const { createLiveViewUrl } = useLiveViewUrl();
   useEffect(() => {
     if (!product) return;
     const variant = product?.variants.find((v) => v.id === params.variantId);
@@ -36,11 +38,11 @@ export default function Page({ params }: any) {
     );
   }, [render, getProduct, params.productId]);
 
-  if (!priceLists || !product || !variant) return <></>;
+  if (!priceLists || !product || !variant || !createLiveViewUrl) return <></>;
   return (
     <div>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={`Edit ${product.title}`}

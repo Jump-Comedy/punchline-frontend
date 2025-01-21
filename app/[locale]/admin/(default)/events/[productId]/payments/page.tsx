@@ -4,18 +4,20 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import { PageNameNew } from "@components/page-name-new";
 import { PaymentDestinationDisplay } from "@components/PaymentDestinationDisplay";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 import useProduct from "@hooks/product";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
-  if (!product) {
+  const { createLiveViewUrl } = useLiveViewUrl();
+  if (!product || !createLiveViewUrl) {
     return <div>Loading...</div>;
   }
 
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

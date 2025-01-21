@@ -8,15 +8,20 @@ import { EventTabs } from "@components/event-tabs";
 import * as React from "react";
 import useProduct from "@hooks/product";
 import PreSaleNotificationsSummary from "@components/pre-sale-notifications-summary";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
+  const { createLiveViewUrl } = useLiveViewUrl();
 
-  if (!product) return <div>Loading...</div>;
+  if (!product || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}
