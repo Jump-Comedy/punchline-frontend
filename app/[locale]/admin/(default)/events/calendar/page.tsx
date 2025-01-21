@@ -2,7 +2,6 @@
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { useCalendarEvents } from "@hooks/calendar-events";
 import { PageNameNew } from "@components/page-name-new";
-import Link from "next/link";
 import { EventFilterTabs } from "@components/events-filter-tab";
 import * as React from "react";
 import { EventListFilterTypes } from "@models/models";
@@ -16,14 +15,7 @@ export default function Page() {
   if (!events) return <div>Loading...</div>;
   return (
     <>
-      <PageNameNew title={"Manage Events"}>
-        <Link
-          href={"/admin/events/create"}
-          className={"btn btn-primary btn-sm sm:btn-md"}
-        >
-          Create Event
-        </Link>
-      </PageNameNew>
+      <PageNameNew title={"Manage Events"} />
 
       <EventFilterTabs activeId={EventListFilterTypes.CALENDAR} />
       <CalendarEvents

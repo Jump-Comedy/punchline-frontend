@@ -13,6 +13,7 @@ import { SelectInput } from "@components/forms/select-input";
 import SmallSpinner from "@components/small-spinner";
 import { useDocumentTitle } from "usehooks-ts";
 import useProduct from "@hooks/product";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Web Analytics");
@@ -22,6 +23,7 @@ export default function Page({ params }: any) {
 
   const [type, setType] = useState("referrer");
   const [loading, setLoading] = useState(false);
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   useEffect(() => {
     const load = async () => {
@@ -34,11 +36,11 @@ export default function Page({ params }: any) {
     };
     load();
   }, [getWebAnalytics, params.productId, type]);
-  if (!data || !product) return <div>Loading...</div>;
+  if (!data || !product || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}
