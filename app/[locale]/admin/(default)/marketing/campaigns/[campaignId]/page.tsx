@@ -14,12 +14,14 @@ import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const [updateCampaign] = useUpdateCampaignMutation();
   const account = useSelector(selectAccount);
   const initialValues = useCampaignInitialValues(params.campaignId);
   const [updateCampaignAmplify] = useUpdateCampaignAmplifyMutation();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const router = useRouter();
 
@@ -50,7 +52,7 @@ export default function Page({ params }: any) {
           `/admin/marketing/campaigns/email-builder?campaignId=${campaignResult.id}`,
         );
       } else if (nextAction === "product-promo") {
-        router.push(`/admin/events/`);
+        router.push(createLiveViewUrl(`/live/events`));
       }
     },
   );

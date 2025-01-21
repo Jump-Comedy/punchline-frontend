@@ -11,6 +11,7 @@ import { Brand } from "@models/models";
 import CreateEvent from "@components/create-event";
 import CardText from "@components/card-text";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 function getBrandUrl(b: Brand) {
   return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
@@ -19,8 +20,9 @@ export default function Page() {
   useDocumentTitle("Dashboard");
   const { brands } = useBrands();
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
-  if (!favorites || !brands) return <div>Loading...</div>;
+  if (!favorites || !brands || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <PageNameNew title={"Welcome to Jump!"} />
@@ -30,12 +32,12 @@ export default function Page() {
           <CardText title={"Quick Links"}>
             <ul className={"text-sm space-y-1"}>
               <li>
-                <Link
+                <a
                   className={"link no-underline hover:underline"}
-                  href={"/admin/events/upcoming"}
+                  href={createLiveViewUrl("/live/events")}
                 >
                   Manage Events
-                </Link>
+                </a>
               </li>
               <li>
                 <CreateEvent classNames={"link no-underline hover:underline"} />
