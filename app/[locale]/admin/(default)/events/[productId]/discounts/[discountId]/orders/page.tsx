@@ -7,15 +7,21 @@ import useProduct from "@hooks/product";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import * as React from "react";
 import DiscountOrders from "@components/discount-orders";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
   const { data: discount } = useGetDiscountQuery(params.discountId);
-  if (!product || !discount) return <div>Loading...</div>;
+  const { createLiveViewUrl } = useLiveViewUrl();
+
+  if (!product || !discount || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <div>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/discounts`}
           text={`Promo Codes for ${product.title}`}

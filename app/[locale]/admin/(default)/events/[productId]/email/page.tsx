@@ -20,6 +20,7 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import { useErrorHandler } from "@hooks/error-handler";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 type SendEmailValues = {
   productId: string;
@@ -37,6 +38,7 @@ export default function Page({ params }: any) {
   const [variantId, setVariantId] = useState<string>();
   const [emailCount, setEmailCount] = useState();
   const [emailSent, setEmailSent] = useState(false);
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const sendEmail = useErrorHandler(async (values: SendEmailValues) => {
     if (variantId) {
@@ -59,11 +61,14 @@ export default function Page({ params }: any) {
     }
   }, [product, variantId]);
 
-  if (!product) return <div>Loading...</div>;
+  if (!product || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

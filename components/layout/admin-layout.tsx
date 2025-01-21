@@ -105,12 +105,13 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Manage Events",
-    href: "/admin/events/upcoming",
+    href: "/live/events",
     icon: CalendarIcon,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.MANAGER],
     group: event_group,
+    is_live_view: true,
   },
   {
     name: "Orders",

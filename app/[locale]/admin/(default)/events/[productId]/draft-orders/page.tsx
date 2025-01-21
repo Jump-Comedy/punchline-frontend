@@ -29,6 +29,7 @@ import CopyUrl from "@components/copy-url";
 import { useDocumentTitle } from "usehooks-ts";
 import SubmitCancelActions from "@components/submit-cancel-actions";
 import { useCreateTicketInviteMutation } from "@store/adsSlice";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export type CreateLinkValues = {
   max_tickets: number;
@@ -113,13 +114,17 @@ export default function Page({ params }: any) {
       showLoader: true,
     },
   );
+  const { createLiveViewUrl } = useLiveViewUrl();
 
-  if (!product || !invites) return <div>Loading...</div>;
+  if (!product || !invites || !createLiveViewUrl) return <div>Loading...</div>;
 
   return (
     <div>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

@@ -17,6 +17,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import ChartsDisclaimer from "@components/charts-disclaimer";
 import useProduct from "@hooks/product";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
@@ -27,12 +28,16 @@ export default function Page({ params }: any) {
   const [revenueData, setRevenueData] = useState([]);
   const [orderTotalData, setOrderTotalData] = useState([]);
   const [ticketsSoldData, setTicketsSoldData] = useState([]);
+  const { createLiveViewUrl } = useLiveViewUrl();
 
-  if (!product || !account) return <div>Loading...</div>;
+  if (!product || !account || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={"/admin/events"} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}
