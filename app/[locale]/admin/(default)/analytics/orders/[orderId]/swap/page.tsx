@@ -26,6 +26,7 @@ import { RadioInput } from "@components/forms/radio-input";
 import toast from "react-hot-toast";
 import _ from "lodash";
 import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export type SwapValues = {
   variantId: string;
@@ -97,13 +98,13 @@ export default function Page({ params }: any) {
       onErrorHandler: () => setSwappingLoader(false),
     },
   );
-
-  if (!order || !lineItem || !products) return <div>Loading...</div>;
+  const {createLiveViewUrl} = useLiveViewUrl()
+  if (!order || !lineItem || !products || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={"/admin/analytics/orders"}
+          href={createLiveViewUrl("/live/orders")}
           text={"Manage Orders"}
         />
         <BreadcrumbsLink

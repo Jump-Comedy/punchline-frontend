@@ -10,6 +10,7 @@ import {
   useAdminAssignTicketsMutation,
   useGetTicketsQuery,
 } from "@store/adsSlice";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { data: order } = useGetOrderDetailQuery(params.orderId);
@@ -17,13 +18,13 @@ export default function Page({ params }: any) {
     orderId: params.orderId as string,
   });
   const assignTicketsMutation = useAdminAssignTicketsMutation();
-
-  if (!order || !tickets) return <div>Loading...</div>;
+  const {createLiveViewUrl} = useLiveViewUrl()
+  if (!order || !tickets || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={"/admin/analytics/orders"}
+          href={createLiveViewUrl("/live/orders")}
           text={"Manage Orders"}
         />
         <BreadcrumbsLink

@@ -7,17 +7,18 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import React from "react";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   useDocumentTitle("Change Seats");
   const { data: order, refetch } = useGetOrderDetailQuery(params.orderId);
-
-  if (!order) return;
+  const { createLiveViewUrl } = useLiveViewUrl();
+  if (!order || !createLiveViewUrl) return <></>;
   return (
     <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={"/admin/analytics/orders"}
+          href={createLiveViewUrl("/live/orders")}
           text={"Manage Orders"}
         />
         <BreadcrumbsLink

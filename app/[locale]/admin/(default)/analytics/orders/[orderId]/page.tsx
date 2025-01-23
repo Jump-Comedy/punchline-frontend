@@ -13,6 +13,7 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import ReprocessOrderButton from "@components/reprocess-order-button";
 import DeleteOrderCache from "@components/delete-order-cache";
 import { PRODUCT_TYPE_DIGITAL } from "@models/models";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { data: order, refetch } = useGetOrderDetailQuery(params.orderId);
@@ -33,12 +34,13 @@ export default function Page({ params }: any) {
       ),
     );
   }, [order, params.orderId]);
-  if (!order) return <></>;
+  const {createLiveViewUrl} = useLiveViewUrl()
+  if (!order || !createLiveViewUrl) return <></>;
   return (
     <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={"/admin/analytics/orders"}
+          href={createLiveViewUrl("/live/orders")}
           text={"Manage Orders"}
         />
         <BreadcrumbsLastItem text={`Order ${order.display_id} Details`} />

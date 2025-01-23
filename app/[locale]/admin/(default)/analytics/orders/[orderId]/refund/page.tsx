@@ -7,6 +7,7 @@ import RefundItemForm from "@components/refund-item-form";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const [order, setOrder] = useState<Order | undefined>();
@@ -17,13 +18,13 @@ export default function Page({ params }: any) {
       .retrieve(params.orderId)
       .then((result) => setOrder(result.order));
   }, [params.orderId]);
-
-  if (!order) return <div>Loading...</div>;
+  const { createLiveViewUrl } = useLiveViewUrl();
+  if (!order || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={"/admin/analytics/orders"}
+          href={createLiveViewUrl("/live/orders")}
           text={"Manage Orders"}
         />
         <BreadcrumbsLink

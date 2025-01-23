@@ -115,8 +115,9 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Orders",
-    href: "/admin/analytics/orders",
+    href: "/live/orders",
     icon: FaFileInvoice,
+    is_live_view: true,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
