@@ -20,6 +20,7 @@ export default function ShowtimeSelector({
         autoComplete="off"
         dateFormat={"MMM d, yyyy h:mm a"}
         name={`value`}
+        timeIntervals={15}
         className={"input input-bordered"}
         onChange={(date: Date) => {
           setDate(date);
