@@ -14,7 +14,10 @@ export type Tab = {
 
 export default function Tabs({ tabs }: TabsProps) {
   return (
-    <div role="tablist" className="tabs tabs-boxed my-4">
+    <div
+      role="tablist"
+      className="tabs tabs-boxed my-4 overflow-x-auto whitespace no-wrap"
+    >
       {tabs.map((tab) => (
         <Link
           key={tab.name}

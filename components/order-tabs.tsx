@@ -1,12 +1,11 @@
 import useLiveViewUrl from "@hooks/create-liveview-url";
 import Tabs, { Tab } from "./tabs";
 
-
 type OrderTabsProps = {
   activeId: string;
 };
 export function OrderTabs({ activeId }: OrderTabsProps) {
-  const {createLiveViewUrl} = useLiveViewUrl()
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   if (!createLiveViewUrl) return <div></div>;
   const tabs: Tab[] = [
@@ -21,7 +20,6 @@ export function OrderTabs({ activeId }: OrderTabsProps) {
       href: "/admin/analytics/product/sales",
       name: "Sales Summary",
     },
-    { id: "customers", href: "/admin/analytics/customers", name: "Customers" },
     { id: "charts", href: "/admin/analytics/charts", name: "Charts" },
   ];
   const withActive = tabs.map((t) =>
