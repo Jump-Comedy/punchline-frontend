@@ -40,23 +40,16 @@ export default function Page() {
                 </a>
               </li>
               <li>
+                <Link
+                  className={"link no-underline hover:underline"}
+                  href={createLiveViewUrl("/live/orders")}
+                >
+                  Manage Orders
+                </Link>
+              </li>
+
+              <li>
                 <CreateEvent classNames={"link no-underline hover:underline"} />
-              </li>
-              <li>
-                <Link
-                  className={"link no-underline hover:underline"}
-                  href={"/admin/referrals/links"}
-                >
-                  Manage Referral Links
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className={"link no-underline hover:underline"}
-                  href={"/admin/analytics/orders/find"}
-                >
-                  Find Order
-                </Link>
               </li>
               <li>
                 <Link
