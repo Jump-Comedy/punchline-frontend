@@ -8,7 +8,7 @@ type EventTabsProps = {
   product: Product;
 };
 export function EventTabs({ product, activeId }: EventTabsProps) {
-  const { makeUrl } = usePlatformUrl(product.brand);
+  const { makeUrl } = usePlatformUrl();
   if (!makeUrl) return <></>;
 
   const tabs: Tab[] = [
