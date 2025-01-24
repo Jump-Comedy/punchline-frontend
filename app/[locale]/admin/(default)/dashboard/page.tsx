@@ -53,14 +53,6 @@ export default function Page() {
               <li>
                 <Link
                   className={"link no-underline hover:underline"}
-                  href={"/admin/analytics/orders/find"}
-                >
-                  Find Order
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className={"link no-underline hover:underline"}
                   href={"/admin/marketing/campaigns"}
                 >
                   Manage Email Campaigns
