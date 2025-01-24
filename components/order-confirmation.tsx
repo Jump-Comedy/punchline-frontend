@@ -95,7 +95,7 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
     ),
   );
 
-  if (order === undefined || !order_placed_thank_you_message) return <></>;
+  if (order === undefined || !order_placed_thank_you_headline) return <></>;
   return (
     <>
       <a ref={downloadLinkRef}></a>
