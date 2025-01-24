@@ -23,10 +23,12 @@ import EditableToggleField from "@components/forms/editable-toggle-field";
 import Picture from "@components/fields/picture";
 import BrandBooleanSettingField from "@components/brand-boolean-setting-field";
 import BrandTextSettingField from "@components/brand-text-setting-field";
+import usePlatformUrl from "@hooks/platform-url";
 
 export default function Page({ params }: any) {
   const { brand, refetch } = useBrand(params.brandId);
   const { menus } = useMenus(params.brandId);
+  const { makeUrl } = usePlatformUrl();
 
   const [updateBrandThemeSetting] = useUpdateBrandThemeSettingMutation();
   const handleUpdateBrandThemeSetting = useErrorHandler(
@@ -47,7 +49,7 @@ export default function Page({ params }: any) {
       brand_id: Number(params.brandId),
       onSave: () => refetch(),
     });
-  if (!brand || !menus) return <div>Loading...</div>;
+  if (!brand || !menus || !makeUrl) return <div>Loading...</div>;
 
   return (
     <div>
@@ -96,7 +98,7 @@ export default function Page({ params }: any) {
             <div className={"flex gap-x-2 items-center"}>
               <div>jumpcomedy.com/b/{brand.slug}</div>
               <div>
-                <a target="_blank" href={`/b/${brand.slug}`}>
+                <a target="_blank" href={makeUrl(`/b/${brand.slug}`)}>
                   <FaExternalLinkAlt />
                 </a>
               </div>
