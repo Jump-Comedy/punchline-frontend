@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { PageNameNew } from "@components/page-name-new";
 import { useGetFavoritesQuery } from "@store/apiSlice";
-import React from "react";
+import React, { useEffect } from "react";
 import MiniAdminProductView from "@components/mini-admin-product-view";
 import RecentReviews from "@components/recent-reviews";
 import { useDocumentTitle } from "usehooks-ts";
@@ -26,12 +26,15 @@ export default function Page() {
   const flagEnabled = useFeatureFlagEnabled("new-dashboard");
   const router = useRouter();
 
-  if (flagEnabled) {
-    router.push(createLiveViewUrl("/live/dashboard"));
-    return <div></div>;
-  }
+  useEffect(() => {
+    if (flagEnabled === undefined) return;
+    if (flagEnabled) {
+      router.push(createLiveViewUrl("/live/dashboard"));
+    }
+  }, [flagEnabled, router, createLiveViewUrl]);
 
-  if (!favorites || !brands || !createLiveViewUrl) return <div>Loading...</div>;
+  if (!favorites || !brands || !createLiveViewUrl || flagEnabled === undefined)
+    return <div>Loading...</div>;
   return (
     <>
       <PageNameNew title={"Welcome to Jump!"} />
