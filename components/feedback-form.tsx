@@ -24,7 +24,7 @@ export default function FeedbackForm() {
         className="btn btn-xs btn-outline btn-secondary"
         onClick={() => setShowModal(true)}
       >
-        Got a Question?
+        Got a question?
       </button>
       <dialog
         id="my_modal_5"
