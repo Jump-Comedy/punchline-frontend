@@ -13,15 +13,17 @@ import Link from "next/link";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
 import useProduct from "@hooks/product";
 import { useAccount } from "@hooks/account";
+import usePlatformUrl from "@hooks/platform-url";
 
 export default function Page({ params }: any) {
   const { product, refetch } = useProduct(params.productId);
   const { account } = useAccount();
+  const { makeBrandAwareUrl } = usePlatformUrl();
 
   const onSave = () => {
     refetch();
   };
-  if (!product || !account) return <div>Loading...</div>;
+  if (!product || !account || !makeBrandAwareUrl) return <div>Loading...</div>;
   return (
     <div>
       <PageNameNew title={"Edit Digital Product"}>
@@ -29,7 +31,7 @@ export default function Page({ params }: any) {
           <Link
             target={"_blank"}
             className={"text-xs"}
-            href={`${account.platform.base_url}/e/${product.handle}`}
+            href={makeBrandAwareUrl(product.brand, `/e/${product.handle}`)}
           >
             View Product Page
           </Link>

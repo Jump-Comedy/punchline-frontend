@@ -26,6 +26,7 @@ import ProductReservePassesOnCheckout from "@components/fields/product-reserve-p
 import ProductPassDates from "@components/fields/product-pass-dates";
 import ProductFeaturedProducts from "@components/fields/product-featured-products";
 import ProductBrand from "@components/fields/product-brand";
+import usePlatformUrl from "@hooks/platform-url";
 
 export default function GiftCardEdit({
   product,
@@ -37,6 +38,7 @@ export default function GiftCardEdit({
   const [deleteGiftCardDenomination] = useDeleteGiftCardDenominationMutation();
   const [updateGiftCardProductCategoryRestrictions] =
     useUpdateGiftCardProductCategoryRestrictionsMutation();
+  const { makeBrandAwareUrl } = usePlatformUrl();
   const handleDeleteGiftCardDenomination = useErrorHandler(
     async (variant_id) => {
       await deleteGiftCardDenomination(variant_id).unwrap();
@@ -54,10 +56,13 @@ export default function GiftCardEdit({
     },
     { successMessage: "Updated successfully" },
   );
+  if (!makeBrandAwareUrl) return <div></div>;
   return (
     <>
       <PageSectionHeader title={"Basic Info"}>
-        <CopyUrl path={`/e/${product.handle}`}>
+        <CopyUrl
+          path={makeBrandAwareUrl(product.brand, `/e/${product.handle}`)}
+        >
           <div className="btn btn-accent btn-xs">
             <FaCopy />
             Copy URL / QR Code
