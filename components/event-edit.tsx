@@ -34,19 +34,6 @@ import ProductBrand from "@components/fields/product-brand";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import ProductContentBlocks from "@components/fields/product-content-blocks";
 
-function getPaymentStrategyDisplay(code: string) {
-  if (code === "instant-payments") {
-    return "Every order is immediately paid out to your Stripe account";
-  } else if (code === "skip-destination-account") {
-    return "A one-time payment to your Stripe is made 1 day after showtime";
-  } else if (code === "interac-email-money-transfer") {
-    return "A one-time Interac Email Money Transfer is made 2-3 days after showtime";
-  } else if (code === "hold") {
-    return "Manual arrangements will be made to pay you out";
-  } else {
-    return "Unknown payment strategy";
-  }
-}
 export default function EventEdit({
   product,
   onSave,
