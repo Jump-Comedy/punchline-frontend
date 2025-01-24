@@ -124,15 +124,6 @@ const getNav = (): NavItem[] => [
     group: sales_orders_group,
   },
   {
-    name: "Find Order",
-    href: "/admin/analytics/orders/find",
-    icon: FaSearch,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: sales_orders_group,
-  },
-  {
     name: "My Profile",
     href: "/admin/comic/profile/edit",
     icon: FaAddressCard,

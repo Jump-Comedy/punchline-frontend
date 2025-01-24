@@ -11,11 +11,6 @@ export function OrderTabs({ activeId }: OrderTabsProps) {
   const tabs: Tab[] = [
     { id: "orders", href: createLiveViewUrl("/live/orders"), name: "Orders" },
     {
-      id: "find-order",
-      href: "/admin/analytics/orders/find",
-      name: "Find Order",
-    },
-    {
       id: "sales-summary",
       href: "/admin/analytics/product/sales",
       name: "Sales Summary",
