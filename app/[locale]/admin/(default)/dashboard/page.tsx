@@ -12,8 +12,6 @@ import CreateEvent from "@components/create-event";
 import CardText from "@components/card-text";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import useLiveViewUrl from "@hooks/create-liveview-url";
-import { useFeatureFlagEnabled } from "posthog-js/react";
-import { useRouter } from "next/navigation";
 
 function getBrandUrl(b: Brand) {
   return b.domain ? b.domain : `https://www.jumpcomedy.com/b/${b.slug}`;
@@ -23,13 +21,6 @@ export default function Page() {
   const { brands } = useBrands();
   const { data: favorites, refetch: refetchFavorites } = useGetFavoritesQuery();
   const { createLiveViewUrl } = useLiveViewUrl();
-  const flagEnabled = useFeatureFlagEnabled("new-dashboard");
-  const router = useRouter();
-
-  if (flagEnabled) {
-    router.push(createLiveViewUrl("/live/dashboard"));
-    return <div></div>;
-  }
 
   if (!favorites || !brands || !createLiveViewUrl) return <div>Loading...</div>;
   return (
