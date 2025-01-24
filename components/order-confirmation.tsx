@@ -15,6 +15,11 @@ import { usePostHog } from "posthog-js/react";
 import OrderPlacedTracker from "@components/order-placed-tracker";
 import { createPurchasePayload, sendGaEvent } from "@utils/google-analytics";
 import OrderPassEligibleEvents from "@components/order-pass-eligible-events";
+import { useSelector } from "react-redux";
+import {
+  BRAND_THEME_SETTING_KEYS,
+  selectBrandThemeText,
+} from "@store/site-slice";
 
 function hasPassesWithReservationOptions(order: Order) {
   return order.items
@@ -83,7 +88,14 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
     }
     sendGaEvent("purchase", createPurchasePayload(order));
   }, [posthog, order]);
-  if (order === undefined) return <></>;
+
+  const order_placed_thank_you_headline = useSelector(
+    selectBrandThemeText(
+      BRAND_THEME_SETTING_KEYS.order_placed_thank_you_headline,
+    ),
+  );
+
+  if (order === undefined || !order_placed_thank_you_message) return <></>;
   return (
     <>
       <a ref={downloadLinkRef}></a>
@@ -97,7 +109,7 @@ export default function OrderConfirmation({ cartId }: { cartId: string }) {
             Thank you!
           </h1>
           <p className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            It&apos;s on the way!{" "}
+            {order_placed_thank_you_headline}{" "}
             {order.email.toLowerCase().includes("hotmail")
               ? "Be sure to check your Junk Mail!"
               : ""}

@@ -570,6 +570,13 @@ export default function Page({ params }: any) {
         onSave={() => refetch()}
         themeSettings={brand.theme_settings}
       />
+      <BrandTextSettingField
+        brand_id={brand.id}
+        name={"Order Placed Thank You Headline"}
+        onSave={() => refetch()}
+        settingKey={BRAND_THEME_SETTING_KEYS.order_placed_thank_you_headline}
+        themeSettings={brand.theme_settings}
+      />
     </div>
   );
 }

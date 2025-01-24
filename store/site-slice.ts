@@ -97,6 +97,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   event_showtimes_options_label = "event_showtimes_options_label",
   find_my_tickets_not_found_message = "find_my_tickets_not_found_message",
   site_favicon_image = "site_favicon_image",
+  order_placed_thank_you_headline = "order_placed_thank_you_headline",
 }
 
 const brand_theme_setting_defaults = {
@@ -134,6 +135,8 @@ const brand_theme_setting_defaults = {
     defaultLocalizedValue("Showtimes"),
   [BRAND_THEME_SETTING_KEYS.find_my_tickets_not_found_message]:
     defaultLocalizedValue("No tickets with that email were found."),
+  [BRAND_THEME_SETTING_KEYS.order_placed_thank_you_headline]:
+    defaultLocalizedValue("It's on the way!"),
 };
 
 export function defaultLocalizedValue(default_value: string) {
