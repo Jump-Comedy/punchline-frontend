@@ -138,7 +138,7 @@ export function useAdminUser(
 
   return {
     loggedIn: adminUser !== undefined,
-    apiToken: localStorage.getItem("api_token") as string,
+    apiToken: adminUser?.api_token,
     email: adminUser?.email,
     id: adminUser?.id,
     participant: adminUser?.participant,
