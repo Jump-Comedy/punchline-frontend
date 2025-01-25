@@ -96,12 +96,13 @@ const dashboard_group: NavGroup = {
 const getNav = (): NavItem[] => [
   {
     name: "Dashboard",
-    href: "/admin/dashboard",
+    href: "/live/dashboard",
     icon: FaHouse,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL, Privileges.SCANNER],
     group: dashboard_group,
+    is_live_view: true,
   },
   {
     name: "Manage Events",
