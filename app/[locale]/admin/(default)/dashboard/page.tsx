@@ -6,13 +6,15 @@ import { useDocumentTitle } from "usehooks-ts";
 
 export default function Page() {
   useDocumentTitle("Loading...");
-  const { createLiveViewUrl } = useLiveViewUrl();
+  const { createLiveViewUrl, is_ready } = useLiveViewUrl();
   const router = useRouter();
   useEffect(() => {
     if (createLiveViewUrl) {
-      router.push(createLiveViewUrl("/live/dashboard"));
+      if (is_ready) {
+        router.push(createLiveViewUrl("/live/dashboard"));
+      }
     }
-  }, [createLiveViewUrl]);
+  }, [createLiveViewUrl, is_ready]);
 
   return <div>Loading...</div>;
 }
