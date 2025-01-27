@@ -11,5 +11,5 @@ export default function useLiveViewUrl() {
     return `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/set-user-info?user_id=${id}&picture=${picture}&account_id=${account.id}&api_token=${apiToken}&live_view=${url}`;
   };
 
-  return { createLiveViewUrl };
+  return { createLiveViewUrl, is_ready: apiToken !== undefined };
 }
