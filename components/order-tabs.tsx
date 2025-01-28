@@ -15,7 +15,6 @@ export function OrderTabs({ activeId }: OrderTabsProps) {
       href: "/admin/analytics/product/sales",
       name: "Sales Summary",
     },
-    { id: "charts", href: "/admin/analytics/charts", name: "Charts" },
   ];
   const withActive = tabs.map((t) =>
     t.id === activeId ? { ...t, active: true } : t,
