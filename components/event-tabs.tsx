@@ -2,6 +2,7 @@ import { Tab } from "./tabs";
 import { Product } from "../models/models";
 import Link from "next/link";
 import usePlatformUrl from "@hooks/platform-url";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 type EventTabsProps = {
   activeId: string;
@@ -9,7 +10,8 @@ type EventTabsProps = {
 };
 export function EventTabs({ product, activeId }: EventTabsProps) {
   const { makeBrandAwareUrl } = usePlatformUrl();
-  if (!makeBrandAwareUrl) return <></>;
+  const { createLiveViewUrl } = useLiveViewUrl();
+  if (!makeBrandAwareUrl || !createLiveViewUrl) return <></>;
 
   const tabs: Tab[] = [
     {
@@ -24,7 +26,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
     {
       id: "tickets",
-      href: `/admin/events/${product.id}/tickets`,
+      href: createLiveViewUrl(`/live/events/${product.id}/tickets`),
       name: "Tickets",
     },
     {
