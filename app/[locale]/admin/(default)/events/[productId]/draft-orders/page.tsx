@@ -162,6 +162,7 @@ export default function Page({ params }: any) {
             <tr>
               <TableColumn heading={true}>Shows</TableColumn>
               <TableColumn heading={true}>Status</TableColumn>
+              <TableColumn heading={true}>Created By</TableColumn>
               <TableColumn heading={true}>Edit</TableColumn>
             </tr>
           </thead>
@@ -189,6 +190,9 @@ export default function Page({ params }: any) {
                   <div className={"text-xs text-gray-500"}>
                     Max per email: {d.maxTicketsPerShowPerEmail}
                   </div>
+                </TableColumn>
+                <TableColumn>
+                  {d.user ? d.user.email : "Unavailable"}
                 </TableColumn>
                 <TableColumn>
                   <CopyUrl
