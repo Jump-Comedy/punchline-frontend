@@ -129,7 +129,7 @@ export const apiSlice = createApi({
       }),
     }),
     getAdminUsers: builder.query<User[], void>({
-      query: () => `/admin/users?limit=500`,
+      query: () => `/admin/users?limit=1000`,
       transformResponse: (response: { users: [] }) => response.users,
     }),
     getOrdersForLoggedInAdminUser: builder.query<
