@@ -35,9 +35,14 @@ export function CityName({ venue }: { venue: Venue }) {
               {venue.city.name}, {venue.province}
             </>
           )}
-          {!venue.city && (
+          {!venue.city && venue.province && (
             <>
               {venue.province}, {venue.country}
+            </>
+          )}
+          {!venue.city && !venue.province && (
+            <>
+              {venue.country}
             </>
           )}
         </span>
