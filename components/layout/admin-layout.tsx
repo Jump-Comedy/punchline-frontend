@@ -12,24 +12,16 @@ import { CurrencyDollarIcon } from "@heroicons/react/solid";
 import Image from "next/image";
 import {
   FaAddressCard,
-  FaBuysellads,
-  FaCartPlus,
-  FaChair,
   FaEnvelopeSquare,
   FaFileInvoice,
   FaGamepad,
   FaGift,
   FaMailBulk,
-  FaPeopleArrows,
-  FaPoll,
   FaQrcode,
-  FaSearch,
-  FaShoppingCart,
   FaStar,
   FaStore,
-  FaTag,
-  FaTh,
   FaUsers,
+  FaWrench,
 } from "react-icons/fa";
 import { PageName } from "../page-name";
 import FeedbackForm from "../feedback-form";
@@ -37,7 +29,7 @@ import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
 import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
-import { FaCode, FaCube, FaHouse, FaPersonRunning } from "react-icons/fa6";
+import { FaHouse, FaPersonRunning } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
 import _ from "lodash";
 import useLiveViewUrl from "@hooks/create-liveview-url";
@@ -58,6 +50,7 @@ type NavItem = {
   classNames?: string;
   group?: NavGroup;
   is_live_view?: boolean;
+  highlight?: boolean;
 };
 
 type AdminLayoutProps = {
@@ -133,14 +126,6 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
   },
   {
-    name: "Digital Products (Beta)",
-    href: "/admin/digital-products",
-    icon: FaCube,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL, Privileges.SCANNER],
-  },
-  {
     name: "Payments",
     href: "/live/payment-destinations",
     is_live_view: true,
@@ -178,15 +163,6 @@ const getNav = (): NavItem[] => [
     group: marketing_group,
   },
   {
-    name: "Promo Codes",
-    href: "/admin/discounts",
-    icon: FaTag,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: marketing_group,
-  },
-  {
     name: "Scan Tickets",
     href: "/admin/scan-tickets",
     icon: FaQrcode,
@@ -196,54 +172,9 @@ const getNav = (): NavItem[] => [
     group: event_group,
   },
   {
-    name: "Categories",
-    href: "/admin/categories",
-    icon: FaTh,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: event_group,
-  },
-  {
-    name: "Brands & Pages (Beta)",
-    href: "/admin/brands",
-    icon: FaTh,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: marketing_group,
-  },
-  {
     name: "Gift Cards & Passes",
     href: "/admin/gift-cards",
     icon: FaGift,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: event_group,
-  },
-  {
-    name: "Checkout Fields",
-    href: "/admin/checkout-fields",
-    icon: FaCartPlus,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: sales_orders_group,
-  },
-  {
-    name: "Ad Campaigns (Beta)",
-    href: "/admin/ad-campaigns",
-    icon: FaBuysellads,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: marketing_group,
-  },
-  {
-    name: "Gig Sheets",
-    href: "/admin/gig-sheets",
-    icon: FaEnvelopeSquare,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
@@ -259,45 +190,9 @@ const getNav = (): NavItem[] => [
     group: event_group,
   },
   {
-    name: "Referrals",
-    href: "/admin/referrals/payable-amounts",
-    icon: FaPeopleArrows,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: marketing_group,
-  },
-  {
     name: "Contests",
     href: "/admin/contests/",
     icon: FaGamepad,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: marketing_group,
-  },
-  {
-    name: "Seating Charts",
-    href: "/admin/seating-charts/",
-    icon: FaChair,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: event_group,
-  },
-  {
-    name: "Abandoned Carts",
-    href: "/admin/carts/abandoned",
-    icon: FaShoppingCart,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL],
-    group: sales_orders_group,
-  },
-  {
-    name: "Surveys",
-    href: "/admin/surveys",
-    icon: FaPoll,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
@@ -340,15 +235,6 @@ const getNav = (): NavItem[] => [
     roles: [ROLE_ADMIN],
   },
   {
-    name: "Widgets",
-    href: "/admin/widgets",
-    icon: FaCode,
-    current: false,
-    privileges: [Privileges.FULL],
-    roles: [ROLE_ADMIN],
-    group: event_group,
-  },
-  {
     name: "Event Performance",
     href: "/live/events/performance",
     is_live_view: true,
@@ -357,6 +243,16 @@ const getNav = (): NavItem[] => [
     privileges: [Privileges.FULL],
     roles: [ROLE_ADMIN],
     group: event_group,
+  },
+  {
+    name: "All Other Options",
+    href: "/live/settings/home",
+    highlight: true,
+    is_live_view: true,
+    icon: FaWrench,
+    current: false,
+    privileges: [Privileges.FULL],
+    roles: [ROLE_ADMIN],
   },
 ];
 function createNavGroups(navItems: NavItem[]): NavGroup[] {
@@ -501,8 +397,8 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                               onClick={() => setSidebarOpen(false)}
                               className={classNames(
                                 item.current
-                                  ? "bg-gray-900 text-white"
-                                  : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                                  ? `${item.highlight ? "bg-jump text-white" : "bg-gray-900 text-white"}`
+                                  : `${item.highlight ? "bg-jump text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white"}`,
                                 `group flex items-center px-2 py-1 text-base rounded-md ${item.classNames ? item.classNames : ""}`,
                               )}
                             >
@@ -566,8 +462,8 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                           }
                           className={classNames(
                             item.current
-                              ? "bg-gray-900 text-white"
-                              : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                              ? `${item.highlight ? "bg-jump" : "bg-gray-900"} text-white`
+                              : `${item.highlight ? "bg-jump text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white"}`,
                             `group flex items-center px-2 py-1 text-xs rounded-md  ${item.classNames ? item.classNames : ""}`,
                           )}
                         >
