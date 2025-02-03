@@ -17,7 +17,7 @@ export default function Login() {
           headline={"Admin"}
           headlineColor={BrandColor.BLACK}
           subtitle={"You create and manage shows."}
-          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin`}
+          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin?returnTo=${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/set-user-info`}
           actionText={"Login"}
         />
       </div>

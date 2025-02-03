@@ -499,7 +499,6 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                 <div className="flex-1 flex"></div>
                 <div className="ml-4 flex items-center md:ml-6">
                   <FeedbackForm />
-                  <AccountSelector />
                   {/* Profile dropdown */}
                   <Menu as="div" className="ml-3 relative">
                     <div className={"flex"}>

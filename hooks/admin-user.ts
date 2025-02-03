@@ -6,10 +6,10 @@ import { useAppDispatch } from "../store/store";
 import { useRouter, useSearchParams } from "next/navigation";
 import { User } from "@medusajs/medusa";
 import { AccountPrivilegesBare, AuthError } from "../models/models";
-import { selectAccount } from "../store/account-slice";
+import { selectAccount, setAccount } from "../store/account-slice";
 import _ from "lodash";
 import { usePostHog } from "posthog-js/react";
-import { useGetAdminUserByTokenMutation } from "@store/apiSlice";
+import { useGetAdminUserByTokenMutation, useLazyGetAccountQuery } from "@store/apiSlice";
 export const ROLE_ADMIN = "admin";
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
@@ -40,9 +40,18 @@ export function useAdminUser(
   const dispatch = useAppDispatch();
   const router = useRouter();
   const account = useSelector(selectAccount);
+  const [getAccount] = useLazyGetAccountQuery();
   const posthog = usePostHog();
   const token_in_query_string = useSearchParams().get("token");
+  const account_id_query_string = useSearchParams().get("account_id");
   useEffect(() => {
+    const switchAccount = async (account_id: string) => {
+      const account = await getAccount(account_id).unwrap();
+      await dispatch(setAccount(account));
+    };
+    if (account_id_query_string) {
+      switchAccount(account_id_query_string);
+    }
     const load = async () => {
       const token = token_in_query_string
         ? token_in_query_string
@@ -85,7 +94,7 @@ export function useAdminUser(
     } else {
       console.log("Not logged in and not admin");
     }
-  }, [adminUser]);
+  }, [adminUser, account_id_query_string]);
 
   const setLoggedInFields = (adminUser: User) => {
     let picture =

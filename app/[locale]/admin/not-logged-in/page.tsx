@@ -9,7 +9,7 @@ export default function Page() {
         headline={"Not Logged In"}
         headlineColor={BrandColor.BLACK}
         subtitle={"You must be logged in to view the admin section."}
-        actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin`}
+        actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/login/admin?returnTo=${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/set-user-info`}
         actionText={"Login to Admin Section"}
       />
     </div>
