@@ -1,5 +1,4 @@
 "use client";
-import { AccountSettingsTab } from "@components/account-settings-tab";
 import * as React from "react";
 import { useState } from "react";
 import { PageNameNew } from "@components/page-name-new";
@@ -92,8 +91,6 @@ export default function Page() {
     return <div>Loading...</div>;
   return (
     <>
-      <AccountSettingsTab activeId={"analytics"} />
-
       <PageNameNew title={"Analytics Settings"}>
         <button
           onClick={() => setShowAddModal(true)}

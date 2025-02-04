@@ -9,7 +9,6 @@ import { useSaveReviewEmailMutation } from "@store/apiSlice";
 import { ReviewEmailStrategy } from "@models/models";
 import { SelectInput } from "@components/forms/select-input";
 import { REVIEW_EMAIL_STRATEGIES } from "@utils/reference";
-import { AccountSettingsTab } from "@components/account-settings-tab";
 import { useAccount } from "@hooks/account";
 import toast from "react-hot-toast";
 import SendPostShowPreviewEmail from "@components/send-post-show-preview-email";
@@ -62,7 +61,6 @@ export default function Page() {
 
   return (
     <>
-      <AccountSettingsTab activeId={"review-email"} />
       <PageName title={"After Show Ask Customer for Rating Email Settings"} />
       <p className={"mb-2"}>
         After each show we send the customer an email with comic socials and ask

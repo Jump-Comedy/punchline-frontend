@@ -1,13 +1,9 @@
 "use client";
-import { SelectInput } from "@components/forms/select-input";
-import { getNameFromId } from "@utils/reference";
 import * as React from "react";
 import { TextInput } from "@components/forms/text-input";
 import CountryField from "@components/forms/countries-field";
 import ProvincesField from "@components/forms/provinces-field";
-import CurrencyField from "@components/forms/currency-field";
 import { useErrorHandler } from "@hooks/error-handler";
-import { AccountSettingsTab } from "@components/account-settings-tab";
 import { useUpdateIndividualAccountSettingsMutation } from "@store/adsSlice";
 import { EditableField } from "@components/forms/editable-field";
 import { useAccount } from "@hooks/account";
@@ -45,7 +41,6 @@ export default function Page() {
   if (!account) return <div>Loading...</div>;
   return (
     <>
-      <AccountSettingsTab activeId={"basic"} />
       <div className={"flex flex-col"}>
         <GridHeader title={"Basic Account Settings"} />
         <GridItem
