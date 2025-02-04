@@ -24,7 +24,8 @@ module.exports = {
       {
         light: {
           ...require("daisyui/src/theming/themes")["light"],
-          accent: "#00d4d0",
+          primary: "#4C1F7A",
+          accent: "#D4BEE4",
         },
       },
     ],
