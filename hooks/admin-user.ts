@@ -9,7 +9,10 @@ import { AccountPrivilegesBare, AuthError } from "../models/models";
 import { selectAccount, setAccount } from "../store/account-slice";
 import _ from "lodash";
 import { usePostHog } from "posthog-js/react";
-import { useGetAdminUserByTokenMutation, useLazyGetAccountQuery } from "@store/apiSlice";
+import {
+  useGetAdminUserByTokenMutation,
+  useLazyGetAccountQuery,
+} from "@store/apiSlice";
 export const ROLE_ADMIN = "admin";
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
@@ -43,6 +46,7 @@ export function useAdminUser(
   const [getAccount] = useLazyGetAccountQuery();
   const posthog = usePostHog();
   const token_in_query_string = useSearchParams().get("token");
+  const is_spoofed_token = useSearchParams().get("is_spoofed_token");
   const account_id_query_string = useSearchParams().get("account_id");
   useEffect(() => {
     const switchAccount = async (account_id: string) => {
@@ -60,6 +64,9 @@ export function useAdminUser(
       if (token) {
         try {
           user = await getAdminUserByToken(token).unwrap();
+          if (is_spoofed_token) {
+            user = { ...user, api_token: token } as unknown as User;
+          }
         } catch (e) {
           // ignore
         }
