@@ -47,7 +47,6 @@ export function useAdminUser(
   const [getAccount] = useLazyGetAccountQuery();
   const posthog = usePostHog();
   const token_in_query_string = useSearchParams().get("token");
-  const is_spoofed_token = useSearchParams().get("is_spoofed_token");
   const account_id_query_string = useSearchParams().get("account_id");
   useEffect(() => {
     const switchAccount = async (account_id: string) => {
