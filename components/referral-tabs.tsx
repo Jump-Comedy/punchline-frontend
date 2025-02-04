@@ -21,11 +21,6 @@ const tabs: Tab[] = [
     href: "/admin/referrals/profit-share",
     name: "Profit Share Summary",
   },
-  {
-    id: "referral-links",
-    href: "/admin/referrals/links",
-    name: "Referral Links",
-  },
 ];
 type PaymentTabsProps = {
   activeId: string;
