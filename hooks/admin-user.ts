@@ -14,6 +14,7 @@ import {
   useLazyGetAccountQuery,
 } from "@store/apiSlice";
 export const ROLE_ADMIN = "admin";
+import jwt from "jsonwebtoken";
 
 export function isAdminUser(obj: User | AuthError | undefined): obj is User {
   return obj !== undefined && (obj as User).api_token !== undefined;
@@ -64,8 +65,8 @@ export function useAdminUser(
       if (token) {
         try {
           user = await getAdminUserByToken(token).unwrap();
-          if (is_spoofed_token) {
-            localStorage.setItem("api_token", token);
+          const decoded = jwt.decode(token) as { is_spoofed: boolean };
+          if (decoded?.is_spoofed) {
             user = { ...user, api_token: token } as unknown as User;
           }
         } catch (e) {

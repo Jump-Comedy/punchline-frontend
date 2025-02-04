@@ -2,7 +2,6 @@ import { createSlice } from "@reduxjs/toolkit";
 import { AppState } from "./store";
 import { User } from "@medusajs/medusa";
 import { Customer } from "../models/models";
-import jwt from "jsonwebtoken";
 export interface UserState {
   admin: User | undefined;
   customer: Customer | undefined;
@@ -19,15 +18,7 @@ const userSlice = createSlice({
   reducers: {
     setAdmin(state, action) {
       state.admin = action.payload;
-      const api_token = localStorage.getItem("api_token");
-      if (api_token) {
-        const decoded = jwt.decode(api_token) as { is_spoofed: boolean };
-        if (!decoded?.is_spoofed) {
-          localStorage.setItem("api_token", action.payload.api_token);
-        }
-      } else {
-        localStorage.setItem("api_token", action.payload.api_token);
-      }
+      localStorage.setItem("api_token", action.payload.api_token);
     },
     setCustomer(state, action) {
       state.customer = action.payload;
