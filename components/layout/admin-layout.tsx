@@ -163,15 +163,6 @@ const getNav = (): NavItem[] => [
     group: marketing_group,
   },
   {
-    name: "Scan Tickets",
-    href: "/admin/scan-tickets",
-    icon: FaQrcode,
-    current: false,
-    roles: [ROLE_ADMIN],
-    privileges: [Privileges.FULL, Privileges.SCANNER, Privileges.MANAGER],
-    group: event_group,
-  },
-  {
     name: "Gift Cards & Passes",
     href: "/admin/gift-cards",
     icon: FaGift,
