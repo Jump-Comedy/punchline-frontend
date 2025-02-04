@@ -290,9 +290,14 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
 
   useEffect(() => {
     if (!account) return;
-    const filteredNav = nav.filter(
+
+    let filteredNav = nav.filter(
       (item) => hasRole(item.roles) || hasPrivilege(item.privileges),
     );
+    // spoofing case
+    if (filteredNav.length === 0) {
+      filteredNav = nav;
+    }
     const withActiveSelected = filteredNav.map((fn) => {
       if (pathname === "/admin/events/create") {
         return fn;

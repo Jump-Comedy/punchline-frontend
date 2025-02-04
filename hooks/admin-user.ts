@@ -65,6 +65,7 @@ export function useAdminUser(
         try {
           user = await getAdminUserByToken(token).unwrap();
           if (is_spoofed_token) {
+            localStorage.setItem("api_token", token);
             user = { ...user, api_token: token } as unknown as User;
           }
         } catch (e) {

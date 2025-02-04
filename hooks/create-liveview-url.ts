@@ -8,7 +8,7 @@ export default function useLiveViewUrl() {
   const { apiToken } = useAdminUser();
   const createLiveViewUrl = (url: string) => {
     if (!account) return "";
-    return `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/set-user-info?account_id=${account.id}&api_token=${apiToken}&live_view=${url}`;
+    return `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${url}`;
   };
 
   return { createLiveViewUrl, is_ready: apiToken !== undefined };
