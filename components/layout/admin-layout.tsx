@@ -218,14 +218,6 @@ const getNav = (): NavItem[] => [
     roles: [ROLE_ADMIN],
   },
   {
-    name: "Venue Manager",
-    href: "/admin/venue-manager",
-    icon: FaStore,
-    current: false,
-    privileges: [Privileges.FULL],
-    roles: [ROLE_ADMIN],
-  },
-  {
     name: "Event Performance",
     href: "/live/events/performance",
     is_live_view: true,
