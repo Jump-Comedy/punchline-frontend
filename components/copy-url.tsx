@@ -84,6 +84,7 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
   const { brands } = useBrands();
   const [showModal, setShowModal] = useState(false);
   const { makeUrl } = usePlatformUrl();
+  const is_live_view = path.startsWith("/live");
 
   if (!brands || !makeUrl) return <div></div>;
   return (
@@ -101,35 +102,43 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
               <SingleUrl
                 label={"URL"}
                 key={"jump"}
-                url={makeUrl(path)}
+                url={
+                  is_live_view
+                    ? `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${path}`
+                    : makeUrl(path)
+                }
                 onCopy={() => {
                   if (onCopy) onCopy();
                   setShowModal(false);
                 }}
               />
-              {brands.filter((b) => !!b.domain).length !== 0 ? (
+              {!is_live_view && (
                 <>
-                  {brands
-                    .filter((b) => !!b.domain)
-                    .map((b) => (
-                      <SingleUrl
-                        label={`${b.domain} URL`}
-                        key={b.id}
-                        url={getDomainUrl(b.domain, path)}
-                        onCopy={() => {
-                          if (onCopy) onCopy();
-                          setShowModal(false);
-                        }}
-                      />
-                    ))}
+                  {brands.filter((b) => !!b.domain).length !== 0 ? (
+                    <>
+                      {brands
+                        .filter((b) => !!b.domain)
+                        .map((b) => (
+                          <SingleUrl
+                            label={`${b.domain} URL`}
+                            key={b.id}
+                            url={getDomainUrl(b.domain, path)}
+                            onCopy={() => {
+                              if (onCopy) onCopy();
+                              setShowModal(false);
+                            }}
+                          />
+                        ))}
+                    </>
+                  ) : (
+                    <div>
+                      You can add custom domains under{" "}
+                      <Link className={"link"} href={"/admin/brands"}>
+                        Brands &amp; Pages
+                      </Link>
+                    </div>
+                  )}
                 </>
-              ) : (
-                <div>
-                  You can add custom domains under{" "}
-                  <Link className={"link"} href={"/admin/brands"}>
-                    Brands &amp; Pages
-                  </Link>
-                </div>
               )}
             </div>
             <div className={"modal-action"}>

@@ -196,7 +196,7 @@ export default function Page({ params }: any) {
                 </TableColumn>
                 <TableColumn>
                   <CopyUrl
-                    path={`/store/claim-tickets/${encodeURIComponent(d.code)}`}
+                    path={`/live/store/claim-tickets/${encodeURIComponent(d.code)}`}
                   >
                     <div className={"btn-accent btn-xs btn"}>Copy URL</div>
                   </CopyUrl>
