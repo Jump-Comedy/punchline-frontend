@@ -12,7 +12,7 @@ const field: Field<Venue | undefined> = {
     Address: `${item.address} ${item.province} ${item.country}`,
   }),
   fetchList: async ({ query }) => {
-    const result = await amplifyGet("/api/venues");
+    const result = await amplifyGet("/api/accounts");
     const venues = result.data as Venue[];
     return !query
       ? venues

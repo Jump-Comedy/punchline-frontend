@@ -1595,11 +1595,19 @@ export const adsSlice = createApi({
         body: params,
       }),
     }),
+    getLiveViewComponentPreview: builder.mutation<{ data: string }, any>({
+      query: (payload) => ({
+        url: `/store/page-builder/preview`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetLiveViewComponentPreviewMutation,
   useUpdatePaymentDestinationMutation,
   useLazyGetPaymentDestinationsQuery,
   useLazyIsPaymentMigrationRequiredQuery,

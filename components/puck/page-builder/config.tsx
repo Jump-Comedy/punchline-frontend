@@ -17,9 +17,11 @@ import { GiftCards } from "@components/puck/page-builder/components/gift-cards";
 import { DigitalProductComponent } from "@components/puck/page-builder/components/product";
 import { WebImage } from "@components/puck/page-builder/components/image";
 import { EventProductComponent } from "@components/puck/page-builder/components/event";
+import { EventList } from "@components/puck/page-builder/components/event-list";
 
 const config: Config = {
   components: {
+    EventList,
     ProductComponent: DigitalProductComponent,
     EventComponent: EventProductComponent,
     UpcomingEvents,
