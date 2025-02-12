@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { isMobile } from "react-device-detect";
-import { formatDate } from "@jumpcomedy/utils";
+import { formatDate, isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 import format from "date-fns/format";
 import parse from "date-fns/parse";
 import startOfWeek from "date-fns/startOfWeek";
@@ -115,7 +115,10 @@ export default function CalendarEvents({
         <>
           {isMobile ? (
             <div className={"flex flex-col"}>
-              {_.sortBy(events, (e) => e.startsAt).map((event, idx) => (
+              {_.sortBy(
+                events.filter((e) => isUtcShowtimeInFuture(e.start)),
+                (e) => e.startsAt,
+              ).map((event, idx) => (
                 <Link
                   href={`/e/${event.handle}`}
                   key={idx}
