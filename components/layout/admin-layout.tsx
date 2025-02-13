@@ -17,7 +17,7 @@ import {
   FaGamepad,
   FaGift,
   FaMailBulk,
-  FaQrcode,
+  FaMoneyBill,
   FaStar,
   FaStore,
   FaUsers,
@@ -27,7 +27,6 @@ import { PageName } from "../page-name";
 import FeedbackForm from "../feedback-form";
 import { useAppDispatch } from "../../store/store";
 import { initializeAccounts, selectAccount } from "../../store/account-slice";
-import AccountSelector from "../account-selector";
 import { useSelector } from "react-redux";
 import { FaHouse, FaPersonRunning } from "react-icons/fa6";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
@@ -111,6 +110,16 @@ const getNav = (): NavItem[] => [
     name: "Orders",
     href: "/live/orders",
     icon: FaFileInvoice,
+    is_live_view: true,
+    current: false,
+    roles: [ROLE_ADMIN],
+    privileges: [Privileges.FULL],
+    group: sales_orders_group,
+  },
+  {
+    name: "Sales",
+    href: "/live/admin/sales-report",
+    icon: FaMoneyBill,
     is_live_view: true,
     current: false,
     roles: [ROLE_ADMIN],
