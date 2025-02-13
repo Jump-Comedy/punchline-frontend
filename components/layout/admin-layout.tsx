@@ -549,7 +549,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                                   "block px-4 py-2 text-sm text-gray-700",
                                 )}
                               >
-                                Users
+                                Manage Users
                               </Link>
                             )}
                           </Menu.Item>
