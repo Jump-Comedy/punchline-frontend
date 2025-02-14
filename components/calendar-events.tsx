@@ -120,7 +120,7 @@ export default function CalendarEvents({
                 (e) => e.startsAt,
               ).map((event, idx) => (
                 <Link
-                  href={`/e/${event.handle}`}
+                  href={constructOnSelectUrl(event)}
                   key={idx}
                   className={"py-2 border-b border-gray-300 "}
                 >
