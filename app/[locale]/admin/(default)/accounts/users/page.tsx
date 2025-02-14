@@ -17,12 +17,15 @@ import {
 } from "@store/apiSlice";
 import { formatDate } from "@jumpcomedy/utils";
 import { useErrorHandler } from "@hooks/error-handler";
+import { useAdminUser } from "@hooks/admin-user";
+import ConfirmPromptButton from "@components/confirm-prompt-button";
 
 export default function Page() {
   const { accountPrivileges, refetch } = useAccountPrivileges();
   const [showAddModal, setShowAddModal] = useState(false);
   const [accountPrivilege, setAccountPrivilege] = useState<AccountPrivilege>();
   const account = useSelector(selectAccount);
+  const {id} = useAdminUser();
   const [addAccountPrivilege] = useAddAccountPrivilegeMutation();
   const [updateAccountPrivilege] = useUpdateAccountPrivilegeMutation();
   const [deleteAccountPrivilege] = useDeleteAccountPrivilegeMutation();
@@ -53,7 +56,7 @@ export default function Page() {
     { successMessage: "Access deleted" },
   );
 
-  if (!accountPrivileges || !account) return <div>Loading...</div>;
+  if (!accountPrivileges || !account || !id) return <div>Loading...</div>;
 
   return (
     <div>
@@ -86,12 +89,13 @@ export default function Page() {
               <TableColumn>{ap.permission.name}</TableColumn>
               <TableColumn>{formatDate(ap.updated_at)}</TableColumn>
               <TableColumn>
-                <button
-                  onClick={() => deleteHandler(ap.id)}
-                  className={"btn btn-error btn-sm"}
-                >
-                  Remove
-                </button>
+                {ap.user.id !== id && (
+                  <ConfirmPromptButton
+                    buttonLabel={"Remove"}
+                    onConfirm={() => deleteHandler(ap.id)}
+                    classNames={"btn btn-error btn-sm"}
+                  />
+                )}
               </TableColumn>
             </tr>
           ))}
