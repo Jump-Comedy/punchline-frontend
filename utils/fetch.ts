@@ -14,12 +14,20 @@ async function internalGet(url: string, base: string) {
     process.env.NODE_ENV === "development"
       ? { next: { revalidate: 0 } }
       : { next: { tags: ["globalCache"], revalidate: 3600 * 3 } };
-  const res = await fetch(`${base}${url}`, nextConfig);
-  try {
-    return await res.json();
-  } catch (e: any) {
-    console.log("Error parsing JSON ", e);
-    console.log(res.status, res.statusText);
-    console.log("Returned text is ", await res.text());
+  let attempts = 0;
+  const maxAttempts = 3;
+
+  while (attempts < maxAttempts) {
+    try {
+      const res = await fetch(`${base}${url}`, nextConfig);
+      return await res.json();
+    } catch (e: any) {
+      attempts++;
+      console.log(`Error in fetch ${base}${url}, attempt ${attempts}`, e);
+
+      if (attempts >= maxAttempts) {
+        throw e;
+      }
+    }
   }
 }
