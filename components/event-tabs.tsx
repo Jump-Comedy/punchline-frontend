@@ -83,7 +83,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
     {
       id: "scan",
-      href: createLiveViewUrl(`/live/admin/events/${product.id}/scan-tickets`),
+      href: createLiveViewUrl(`/live/admin/events/${product.id}/check-in-tickets/show-picker`),
       name: "Scan Tickets",
     },
     {
