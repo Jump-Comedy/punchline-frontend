@@ -21,7 +21,7 @@ export default function FeedbackForm() {
   return (
     <>
       <button
-        className="btn btn-xs btn-outline btn-secondary"
+        className="text-xs sm:text-sm bg-accent rounded p-1"
         onClick={() => setShowModal(true)}
       >
         Got a question?
