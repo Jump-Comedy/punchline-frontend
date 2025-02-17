@@ -100,7 +100,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
   ];
   if (product.gigSheetTemplates.length) {
-    tabs.splice(4, 0, {
+    tabs.splice(7, 0, {
       id: "gig-sheets",
       href: `/admin/events/${product.id}/gig-sheets?${product.gigSheetTemplates.map((t) => `templateId=${t.id}`).join("&")}`,
       name: "Gig Sheets",
