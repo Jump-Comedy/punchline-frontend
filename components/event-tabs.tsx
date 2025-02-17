@@ -34,7 +34,12 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       href: createLiveViewUrl(
         `/live/admin/sales-report?product_id=${product.id}`,
       ),
-      name: "Sales",
+      name: "Sales (New)",
+    },
+    {
+      id: "sales-summary",
+      href: `/admin/events/${product.id}/sales-summary`,
+      name: "Sales (Old)",
     },
     {
       id: "discounts",
@@ -83,7 +88,9 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
     {
       id: "scan",
-      href: createLiveViewUrl(`/live/admin/events/${product.id}/check-in-tickets/show-picker`),
+      href: createLiveViewUrl(
+        `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
+      ),
       name: "Scan Tickets",
     },
     {
