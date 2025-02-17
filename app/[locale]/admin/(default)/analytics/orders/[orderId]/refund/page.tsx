@@ -14,10 +14,14 @@ export default function Page({ params }: any) {
   const { medusa } = useMedusa();
 
   useEffect(() => {
-    medusa.admin.orders
-      .retrieve(params.orderId)
-      .then((result) => setOrder(result.order));
-  }, [params.orderId]);
+    console.log("in order call use effect");
+    setTimeout(() => {
+      medusa.admin.orders
+        .retrieve(params.orderId)
+        .then((result) => setOrder(result.order))
+        .catch((e) => console.log("problem getting order", e));
+    }, 300);
+  }, [params.orderId, medusa]);
   const { createLiveViewUrl } = useLiveViewUrl();
   if (!order || !createLiveViewUrl) return <div>Loading...</div>;
   return (
