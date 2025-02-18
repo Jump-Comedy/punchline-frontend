@@ -20,41 +20,17 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       name: "Edit Event",
     },
     {
-      id: "orders",
-      href: createLiveViewUrl(`/live/orders?product_id=${product.id}`),
-      name: "Orders",
-    },
-    {
-      id: "tickets",
-      href: createLiveViewUrl(`/live/events/${product.id}/tickets`),
-      name: "Tickets",
-    },
-    {
-      id: "sales-summary",
+      id: "discounts",
       href: createLiveViewUrl(
-        `/live/admin/sales-report?product_id=${product.id}`,
-      ),
-      name: "Sales (New)",
+        `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
+      ),      
+      name: "Event Dashboard 🚀",
     },
-    {
-      id: "sales-summary",
-      href: `/admin/events/${product.id}/sales-summary`,
-      name: "Sales (Old)",
-    },
+
     {
       id: "discounts",
       href: `/admin/events/${product.id}/discounts`,
       name: "Promo Codes",
-    },
-    {
-      id: "payments",
-      href: `/admin/events/${product.id}/payments`,
-      name: "Payments",
-    },
-    {
-      id: "email",
-      href: `/admin/events/${product.id}/email`,
-      name: "Send Email",
     },
     {
       id: "draft-orders",
@@ -62,29 +38,9 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       name: "Comp Tickets",
     },
     {
-      id: "reviews",
-      href: `/admin/events/${product.id}/reviews`,
-      name: "Reviews",
-    },
-    {
       id: "promote",
       href: `/admin/events/${product.id}/promote`,
       name: "Create Email Campaign",
-    },
-    {
-      id: "notifications",
-      href: `/admin/events/${product.id}/notifications`,
-      name: "Notifications",
-    },
-    {
-      id: "mass-refund",
-      href: `/admin/events/${product.id}/refund`,
-      name: "Mass Refund",
-    },
-    {
-      id: "analytics",
-      href: `/admin/events/${product.id}/referrers`,
-      name: "Web Analytics",
     },
     {
       id: "scan",
@@ -92,11 +48,6 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
         `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
       ),
       name: "Scan Tickets",
-    },
-    {
-      id: "pre-sale-signups",
-      href: `/admin/events/${product.id}/pre-sale-signups`,
-      name: "Pre-Sale Signups",
     },
   ];
   if (product.gigSheetTemplates.length) {
