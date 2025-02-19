@@ -155,12 +155,13 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Email Campaigns",
-    href: "/admin/marketing/campaigns",
+    href: "/live/admin/email-campaigns",
     icon: FaEnvelopeSquare,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
     group: marketing_group,
+    is_live_view: true,
   },
   {
     name: "Mailing List",

@@ -17,6 +17,7 @@ import toast from "react-hot-toast";
 import useProduct from "@hooks/product";
 import { useUpdateCampaignEmailContentMutation } from "@store/adsSlice";
 import usePlatformUrl from "@hooks/platform-url";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { product } = useProduct(params.productId);
@@ -65,6 +66,7 @@ export default function Page({ params }: any) {
       toast.error(e.data.error[0]);
     }
   };
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   useEffect(() => {
     if (templates) {
@@ -76,12 +78,12 @@ export default function Page({ params }: any) {
     }
   }, [campaignId, getCampaign, templates]);
 
-  if (!product || !design || !makeUrl) return <div>Loading...</div>;
+  if (!product || !design || !makeUrl || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <div className={"mt-32"}>
       <HtmlBuilder2
         back_label={"Back to Campaigns"}
-        onBack={() => router.push("/admin/marketing/campaigns")}
+        onBack={() => router.push(createLiveViewUrl("/live/admin/email-campaigns"))}
         title={`Campaign for ${product.title}`}
         onSave={next}
         initial_data={design}

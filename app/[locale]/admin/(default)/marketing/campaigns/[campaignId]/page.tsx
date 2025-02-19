@@ -42,7 +42,7 @@ export default function Page({ params }: any) {
           : [],
       }).unwrap();
       if (nextAction === "exit") {
-        router.push("/admin/marketing/campaigns");
+        router.push(createLiveViewUrl("/live/admin/email-campaigns"));
       } else if (nextAction === "next") {
         router.push(
           `/admin/marketing/campaigns/${campaignResult.id}/review?cache=${Math.random()}`,
