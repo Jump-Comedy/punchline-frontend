@@ -23,7 +23,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       id: "discounts",
       href: createLiveViewUrl(
         `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
-      ),      
+      ),
       name: "Event Dashboard 🚀",
     },
 
@@ -36,6 +36,11 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       id: "draft-orders",
       href: `/admin/events/${product.id}/draft-orders`,
       name: "Comp Tickets",
+    },
+    {
+      id: "email",
+      href: `/admin/events/${product.id}/email`,
+      name: "Send Email",
     },
     {
       id: "promote",
