@@ -56,7 +56,7 @@ export const PaymentDestinationDisplay: React.FC<Props> = ({ productId }) => {
             <div>
               You must configure a default payment destination.{" "}
               <a
-                class={"link"}
+                className={"link"}
                 href={createLiveViewUrl("/live/payment-destinations")}
               >
                 Click here
