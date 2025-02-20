@@ -6,6 +6,7 @@ import {
 import PaymentDestinationPicker from "./payment-destination-picker";
 import { useErrorHandler } from "@hooks/error-handler";
 import PaymentDestinationInfo from "./payment-destination-info";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 type Props = {
   productId: string;
@@ -18,6 +19,7 @@ export const PaymentDestinationDisplay: React.FC<Props> = ({ productId }) => {
     useState(false);
   const [updatePaymentDestination] = useUpdatePaymentDestinationMutation();
 
+  const { createLiveViewUrl } = useLiveViewUrl();
   const handleChangePaymentDestination = useErrorHandler(
     async (payment_destination_id: string) => {
       await updatePaymentDestination({
@@ -29,7 +31,8 @@ export const PaymentDestinationDisplay: React.FC<Props> = ({ productId }) => {
     },
     { successMessage: "Payment destination updated successfully" },
   );
-  if (!product_payment_destinations) return <div>Loading...</div>;
+  if (!product_payment_destinations || !createLiveViewUrl)
+    return <div>Loading...</div>;
 
   return (
     <>
@@ -49,15 +52,29 @@ export const PaymentDestinationDisplay: React.FC<Props> = ({ productId }) => {
               level.
             </div>
           )}
+          {!product_payment_destinations.product_payment_destination && (
+            <div>
+              You must configure a default payment destination.{" "}
+              <a
+                class={"link"}
+                href={createLiveViewUrl("/live/payment-destinations")}
+              >
+                Click here
+              </a>{" "}
+              to do that.
+            </div>
+          )}
         </div>
         <div>
-          <PaymentDestinationInfo
-            change_label={"Change"}
-            onClick={() => setOpenPaymentDestinationPicker(true)}
-            destination={
-              product_payment_destinations.product_payment_destination
-            }
-          />
+          {product_payment_destinations && (
+            <PaymentDestinationInfo
+              change_label={"Change"}
+              onClick={() => setOpenPaymentDestinationPicker(true)}
+              destination={
+                product_payment_destinations.product_payment_destination
+              }
+            />
+          )}
         </div>
       </div>
 
