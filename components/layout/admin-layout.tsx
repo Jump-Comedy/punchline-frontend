@@ -183,12 +183,13 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Reviews",
-    href: "/admin/reviews",
+    href: "/live/admin/reviews",
     icon: FaStar,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
     group: event_group,
+    is_live_view: true,
   },
   {
     name: "Contests",
