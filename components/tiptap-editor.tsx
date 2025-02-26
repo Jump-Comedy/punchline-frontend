@@ -97,6 +97,10 @@ const MenuBar = ({
     }
   }
 
+  function changeColor(color: string) {
+    editor.chain().focus().setColor(color).run();
+  }
+
   function changeFont(fontFamily: string) {
     editor.chain().focus().setMark("textStyle", { fontFamily }).run();
   }
@@ -265,7 +269,7 @@ const MenuBar = ({
           <FaYoutube className={"bg-gray-800 text-white rounded p-0.5"} />
         </button>
       </div>
-      <div className={"flex gap-x-2 pb-2 border-b-2"}>
+      <div className={"flex gap-x-2 pb-2 border-b-2 items-center"}>
         <select
           className={"text-xs"}
           ref={selectFontRef}
@@ -290,13 +294,21 @@ const MenuBar = ({
             </option>
           ))}
         </select>
+        <div className="flex items-center gap-2">
+          <input
+            type="color"
+            onChange={(e) => changeColor(e.target.value)}
+            className={"rich-text-editor-control"}
+          />
+          <span className="text-gray-700 text-xs">Font Color</span>
+        </div>{" "}
       </div>
     </div>
   );
 };
 
 const extensions = [
-  Color.configure({ types: [TextStyle.name, ListItem.name] }),
+  Color.configure({ types: ["textStyle", TextStyle.name, ListItem.name] }),
   StarterKit.configure({
     paragraph: {
       HTMLAttributes: {

@@ -126,3 +126,16 @@ li > p { margin: 0 !important; display: inline;}
 .label-text {
   color: inherit
 }
+
+input.rich-text-editor-control[type="color"] {
+  -webkit-appearance: none;
+  border: none;
+  width: 15px;
+  height: 15px;
+}
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+}
