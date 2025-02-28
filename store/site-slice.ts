@@ -97,6 +97,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   event_showtimes_options_label = "event_showtimes_options_label",
   find_my_tickets_not_found_message = "find_my_tickets_not_found_message",
   site_favicon_image = "site_favicon_image",
+  ticket_image = "ticket_image",
   order_placed_thank_you_headline = "order_placed_thank_you_headline",
 }
 
@@ -120,6 +121,7 @@ const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.secondary_button_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.site_background_image]: null,
   [BRAND_THEME_SETTING_KEYS.site_favicon_image]: "/favicon.png",
+  [BRAND_THEME_SETTING_KEYS.ticket_image]: null,
   [BRAND_THEME_SETTING_KEYS.event_location_background_color]: "#C31042",
   [BRAND_THEME_SETTING_KEYS.event_location_text_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.in_stock_icon_color]: "#21C55D",

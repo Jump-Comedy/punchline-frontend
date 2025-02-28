@@ -577,6 +577,24 @@ export default function Page({ params }: any) {
         settingKey={BRAND_THEME_SETTING_KEYS.order_placed_thank_you_headline}
         themeSettings={brand.theme_settings}
       />
+      <Picture
+        onRemove={() =>
+          handleUpdateBrandThemeSetting({
+            name: "ticket_image",
+            value: "",
+            brand_id: brand.id,
+          })
+        }
+        label={"Ticket Image"}
+        value={brand.theme_settings.ticket_image}
+        onSave={(url) =>
+          handleUpdateBrandThemeSetting({
+            name: "ticket_image",
+            value: url,
+            brand_id: brand.id,
+          })
+        }
+      />
     </div>
   );
 }
