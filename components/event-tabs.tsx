@@ -21,9 +21,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
     {
       id: "discounts",
-      href: createLiveViewUrl(
-        `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
-      ),
+      href: createLiveViewUrl(`/live/events/${product.id}/dashboard`),
       name: "Event Dashboard 🚀",
     },
 
