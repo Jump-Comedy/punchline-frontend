@@ -19,12 +19,14 @@ import { useDocumentTitle } from "usehooks-ts";
 import { formatDate } from "@jumpcomedy/utils";
 import TableLink from "@components/tables/table-link";
 import CreateDigitalProduct from "@components/create-digital-product";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page() {
   useDocumentTitle("Digital Products");
   const [getProducts] = useLazyGetDigitalProductsQuery();
   const account = useSelector(selectAccount);
   const [products, setProducts] = useState<Product[]>();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const loadItems = useCallback(
     async (input: PaginationInput) => {
@@ -47,7 +49,7 @@ export default function Page() {
     if (!account) return;
     loadItems(defaultPaginationInput);
   }, [getProducts, account, loadItems]);
-  if (!products) return <div>Loading...</div>;
+  if (!products || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
       <PageNameNew title={"Digital Products"}>
@@ -67,6 +69,7 @@ export default function Page() {
               <tr>
                 <TableColumn heading={true}>Title</TableColumn>
                 <TableColumn heading={true}>Sales Summary</TableColumn>
+                <TableColumn heading={true}>Orders</TableColumn>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
@@ -87,6 +90,16 @@ export default function Page() {
                       href={`/admin/digital-products/${p.id}/sales-summary`}
                     >
                       Sales Summary
+                    </TableLink>
+                  </TableColumn>
+                  <TableColumn>
+                    {" "}
+                    <TableLink
+                      href={createLiveViewUrl(
+                        `/live/orders?product_id=${p.id}`,
+                      )}
+                    >
+                      Orders
                     </TableLink>
                   </TableColumn>
                 </tr>

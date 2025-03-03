@@ -21,6 +21,7 @@ import { formatDate } from "@jumpcomedy/utils";
 import DraftStatus from "@components/draft-status";
 import CreateGiftCard from "@components/create-gift-card";
 import { useDocumentTitle } from "usehooks-ts";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page() {
   useDocumentTitle("Gift Cards & Passes");
@@ -31,6 +32,7 @@ export default function Page() {
   const [getGiftCardProductsToManage] =
     useLazyGetGiftCardProductsToManageQuery();
   const [products, setProducts] = useState<Product[]>();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const loadItems = useCallback(
     async (input: PaginationInput) => {
@@ -54,7 +56,7 @@ export default function Page() {
     loadItems,
   });
 
-  if (!products) return <div>Loading...</div>;
+  if (!products || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <div>
       <PageNameNew title={"Manage Gift Cards & Passes"}>
@@ -134,7 +136,11 @@ export default function Page() {
                   </TableColumn>
                   <TableColumn>
                     <div className={"flex flex-col"}>
-                      <TableLink href={`/admin/events/${p.id}/orders`}>
+                      <TableLink
+                        href={createLiveViewUrl(
+                          `/live/orders?product_id=${p.id}`,
+                        )}
+                      >
                         Orders
                       </TableLink>
                     </div>
