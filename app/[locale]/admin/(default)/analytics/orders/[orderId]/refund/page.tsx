@@ -18,7 +18,8 @@ export default function Page({ params }: any) {
     setTimeout(() => {
       medusa.admin.orders
         .retrieve(params.orderId)
-        .then((result) => setOrder(result.order))
+        // @ts-ignore
+        .then((result) => setOrder(result.data))
         .catch((e) => console.log("problem getting order", e));
     }, 300);
   }, [params.orderId, medusa]);
