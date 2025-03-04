@@ -11,8 +11,11 @@ import { selectAccount } from "@store/account-slice";
 import TableColumn from "@components/tables/table-column";
 import TableWrapper from "@components/tables/table-wrapper";
 import EmptyListState from "@components/empty-list-state";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import { useDocumentTitle } from "usehooks-ts";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import useLiveViewUrl from "@hooks/create-liveview-url";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page() {
   useDocumentTitle("Subscriber Labels");
@@ -20,6 +23,7 @@ export default function Page() {
   const account = useSelector(selectAccount);
   const [showAddModal, setShowAddModal] = useState(false);
   const [createLabel] = useCreateLabelMutation();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const handleCreateLabel = useErrorHandler(
     async (values) => {
@@ -30,11 +34,17 @@ export default function Page() {
     },
     { successMessage: "Label created" },
   );
-  if (!labels) return <div>Loading...</div>;
+  if (!labels || !createLiveViewUrl) return <div>Loading...</div>;
 
   return (
     <div>
-      <MarketingTabs activeId={"labels"} />
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/admin/mailing-list")}
+          text={"Mailing List"}
+        />
+        <BreadcrumbsLastItem text={"Labels"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Labels"}>
         <button
           onClick={() => setShowAddModal(true)}

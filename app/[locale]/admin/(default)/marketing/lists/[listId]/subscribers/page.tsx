@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Label } from "@models/models";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import EditSubscriber from "@components/edit-subscriber";
 import ViewSubscriptionActivities from "@components/view-subscription-activities";
 import { Form, Formik } from "formik";
@@ -24,6 +23,10 @@ import { FaX } from "react-icons/fa6";
 import usePaginationContext from "@hooks/pagination-params";
 import PaginationControls from "@components/pagination-controls";
 import { formatDate } from "@jumpcomedy/utils";
+import useLiveViewUrl from "@hooks/create-liveview-url";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 
 export default function Page({ params }: any) {
   const [search_params, setSearchParams] = useState({
@@ -42,6 +45,8 @@ export default function Page({ params }: any) {
   const [assignLabels] = useAssignLabelsMutation();
   const [removeLabel] = useRemoveLabelMutation();
   const [unsubscribeSubscriptions] = useUnsubscribeSubscriptionsMutation();
+  const { createLiveViewUrl } = useLiveViewUrl();
+
   const handleUnsubscribe = useErrorHandler(
     async (subscription_ids) => {
       await unsubscribeSubscriptions(subscription_ids).unwrap();
@@ -71,10 +76,16 @@ export default function Page({ params }: any) {
     { successMessage: "Labels updated" },
   );
 
-  if (!results) return <div>Loading...</div>;
+  if (!results || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
-      <MarketingTabs activeId={"lists"} />
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/admin/mailing-list")}
+          text={"Mailing List"}
+        />
+        <BreadcrumbsLastItem text={"Subscriber List"} />
+      </BreadcrumbsWrapper>{" "}
       <PageNameNew title={"Subscribers in a List"}>
         <Formik
           initialValues={{ q: "" }}
@@ -210,7 +221,6 @@ export default function Page({ params }: any) {
           message={"There are no subscribers in this list."}
         />
       )}
-
       <PaginationControls pagination={pagination} metadata={results.metadata} />
       {showAssignLabelsModal && (
         <dialog className="modal modal-open">

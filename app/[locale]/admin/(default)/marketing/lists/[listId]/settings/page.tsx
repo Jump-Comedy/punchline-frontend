@@ -1,5 +1,4 @@
 "use client";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import * as React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useMailingList from "@hooks/mailing-list";
@@ -15,6 +14,10 @@ import useSendTestEmail from "@hooks/send-test-email";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import GridHeader from "@components/grid-header";
 import useUpdateMailingListSetting from "@hooks/update-mailing-list-setting";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
   const { mailing_list, refetch } = useMailingList();
@@ -25,6 +28,8 @@ export default function Page({ params }: any) {
   const handleUpdateEmailSetting = async (values: any) => {
     updateEmailSetting(values).then(() => refetch());
   };
+  const { createLiveViewUrl } = useLiveViewUrl();
+
   const handleCreateWelcomeEmail = useErrorHandler(
     async () => {
       if (!mailing_list) {
@@ -36,11 +41,17 @@ export default function Page({ params }: any) {
     { successMessage: "Welcome email created" },
   );
 
-  if (!mailing_list) return <div>Loading...</div>;
+  if (!mailing_list || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <div>
-      <MarketingTabs activeId={"lists"} />
-      <PageNameNew title={"Mailing List Settings"} />
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/admin/mailing-list")}
+          text={"Mailing List"}
+        />
+        <BreadcrumbsLastItem text={"Welcome Email"} />
+      </BreadcrumbsWrapper>
+      <PageNameNew title={"Welcome Email"} />
 
       <GridHeader title={"Basic Settings"} />
       <GridItem

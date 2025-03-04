@@ -166,12 +166,13 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "Mailing List",
-    href: "/admin/marketing/lists",
+    href: "/live/admin/mailing-list",
     icon: FaMailBulk,
     current: false,
     roles: [ROLE_ADMIN],
     privileges: [Privileges.FULL],
     group: marketing_group,
+    is_live_view: true,
   },
   {
     name: "Gift Cards & Passes",

@@ -13,6 +13,10 @@ import { formatDate } from "@jumpcomedy/utils";
 import MailingListSummaryModal from "@components/mailing-list-summary";
 import { useErrorHandler } from "@hooks/error-handler";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
+import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
+import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
+import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 export default function Page({ params }: any) {
   const { data: summaries, refetch } = useGetMailingListSummariesQuery(
     params.listId,
@@ -20,6 +24,7 @@ export default function Page({ params }: any) {
   const [summary, setSummary] = useState<MailingListSummary>();
   const [showAddModal, setShowAddModal] = useState(false);
   const [deleteMailingListSummary] = useDeleteMailingListSummaryMutation();
+  const { createLiveViewUrl } = useLiveViewUrl();
   const handleDelete = useErrorHandler(
     async (mailing_list_summary_id) => {
       await deleteMailingListSummary(mailing_list_summary_id).unwrap();
@@ -27,9 +32,16 @@ export default function Page({ params }: any) {
     },
     { successMessage: "Deleted mailing list summary" },
   );
-  if (!summaries) return <div>Loading...</div>;
+  if (!summaries || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
+      <BreadcrumbsWrapper>
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/admin/mailing-list")}
+          text={"Mailing List"}
+        />
+        <BreadcrumbsLastItem text={"Email Summaries"} />
+      </BreadcrumbsWrapper>
       <PageNameNew title={"Email Summaries"}>
         <button
           className={"btn btn-primary btn-sm md:btn-md"}
