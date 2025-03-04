@@ -98,7 +98,6 @@ export default function Page({ params }: any) {
     dispatch(clearMessages());
     setClaimTicketsLoader(true);
     setTicketsClaimed(false);
-    value;
     const customer = await validateCustomerFields(values);
     if (customer) {
       try {
