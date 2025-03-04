@@ -20,10 +20,10 @@ export const validateCustomerCartFields = (values: CartCustomerValues) => {
     email: string().required("Email is required.").email("Email is required."),
     firstName: string().required("First name is required."),
     lastName: string().required("Last name is required."),
-    // termsOfService: boolean().oneOf(
-    //   [true],
-    //   "You must agree to the Terms of Service",
-    // ),
+    termsOfService: boolean().oneOf(
+      [true],
+      "You must agree to the Terms of Service",
+    ),
   });
   customerSchema.validateSync(values, { abortEarly: false });
 };

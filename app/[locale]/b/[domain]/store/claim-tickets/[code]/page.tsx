@@ -63,6 +63,7 @@ export default function Page({ params }: any) {
 
   const validateCustomerFields = async (values: CartCustomerValues) => {
     try {
+      values = { ...values, termsOfService: true };
       validateCustomerCartFields(values);
     } catch (e: any) {
       dispatch(addError(e.errors));
@@ -97,6 +98,7 @@ export default function Page({ params }: any) {
     dispatch(clearMessages());
     setClaimTicketsLoader(true);
     setTicketsClaimed(false);
+    value;
     const customer = await validateCustomerFields(values);
     if (customer) {
       try {
