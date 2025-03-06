@@ -15,11 +15,22 @@ export type EventProps = {
   source: "account" | "venue" | "platform";
   show_calendar_option: boolean;
   default_display_view: EventDisplayMode;
+  brand_id: number;
 };
 
 export const EventList: ComponentConfig<EventProps> = {
   label: "Event List (Beta)",
   fields: {
+    brand_id: {
+      type: "radio",
+      label: "Brand",
+      options: [
+        {
+          label: "Default",
+          value: localStorage.getItem("brand_id") as any as number,
+        },
+      ],
+    },
     show_calendar_option: {
       type: "radio",
       label: "Show Calendar Option",
@@ -58,6 +69,7 @@ export const EventList: ComponentConfig<EventProps> = {
     source: "platform",
     show_calendar_option: false,
     default_display_view: EventDisplayMode.LIST,
+    brand_id: localStorage.getItem("brand_id") as any as number,
   },
   render: ({
     venue,
@@ -84,6 +96,7 @@ export const EventList: ComponentConfig<EventProps> = {
             platform,
             show_calendar_option,
             default_display_view,
+            brand_id: localStorage.getItem("brand_id"),
           },
         }}
       />
