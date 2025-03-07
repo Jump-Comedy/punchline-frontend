@@ -8,6 +8,7 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import useLiveViewUrl from "@hooks/create-liveview-url";
+import toast from "react-hot-toast";
 
 export default function Page({ params }: any) {
   const [order, setOrder] = useState<Order | undefined>();
@@ -20,8 +21,12 @@ export default function Page({ params }: any) {
         .retrieve(params.orderId)
         // @ts-ignore
         .then((result) => setOrder(result.data))
-        .catch((e) => console.log("problem getting order", e));
-    }, 300);
+        .catch((e) => {
+          toast.error(
+            `Problem getting order (try logging in and out) ${e.message}`,
+          );
+        });
+    }, 400);
   }, [params.orderId, medusa]);
   const { createLiveViewUrl } = useLiveViewUrl();
   if (!order || !createLiveViewUrl) return <div>Loading...</div>;
