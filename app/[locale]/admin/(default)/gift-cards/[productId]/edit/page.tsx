@@ -7,11 +7,13 @@ import GiftCardEdit from "@components/gift-card-edit";
 import Link from "next/link";
 import { PageNameNew } from "@components/page-name-new";
 import useProduct from "@hooks/product";
+import usePlatformUrl from "@hooks/platform-url";
 
 export default function Page({ params }: any) {
   const { product, refetch } = useProduct(params.productId);
+  const { makeBrandAwareUrl } = usePlatformUrl();
 
-  if (!product) return <div>Loading...</div>;
+  if (!product || !makeBrandAwareUrl) return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
@@ -25,7 +27,7 @@ export default function Page({ params }: any) {
         <Link
           target={"_blank"}
           className={"text-xs"}
-          href={`/e/${product.handle}`}
+          href={makeBrandAwareUrl(product.brand, `/e/${product.handle}`)}
         >
           View Page
         </Link>
