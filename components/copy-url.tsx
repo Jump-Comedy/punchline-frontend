@@ -105,7 +105,7 @@ export default function CopyUrl({ path, children, onCopy }: CopyUrlProps) {
                 url={
                   is_live_view
                     ? `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${path}`
-                    : makeUrl(path)
+                    : bran(path)
                 }
                 onCopy={() => {
                   if (onCopy) onCopy();
