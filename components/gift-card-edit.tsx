@@ -60,9 +60,7 @@ export default function GiftCardEdit({
   return (
     <>
       <PageSectionHeader title={"Basic Info"}>
-        <CopyUrl
-          path={makeBrandAwareUrl(product.brand, `/e/${product.handle}`)}
-        >
+        <CopyUrl path={`/e/${product.handle}`}>
           <div className="btn btn-accent btn-xs">
             <FaCopy />
             Copy URL / QR Code
