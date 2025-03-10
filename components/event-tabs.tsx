@@ -36,6 +36,23 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       name: "Comp Tickets",
     },
     {
+      id: "sales",
+      href: createLiveViewUrl(
+        `/live/admin/sales-report?product_id=${product.id}`,
+      ),
+      name: "Sales Report",
+    },
+    {
+      id: "tickets",
+      href: createLiveViewUrl(`/live/events/${product.id}/tickets`),
+      name: "Tickets",
+    },
+    {
+      id: "orders",
+      href: createLiveViewUrl(`/live/orders?product_id=${product.id}`),
+      name: "Orders",
+    },
+    {
       id: "email",
       href: `/admin/events/${product.id}/email`,
       name: "Send Email",
