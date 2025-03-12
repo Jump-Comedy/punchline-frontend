@@ -22,6 +22,7 @@ import { FaExternalLinkAlt } from "react-icons/fa";
 import CopyUrl from "@components/copy-url";
 import GridHeader from "@components/grid-header";
 import ParticipantSocialMediaUrlContentBlock from "@components/fields/participant-social-media-url-content-block";
+import usePlatformUrl from "@hooks/platform-url";
 
 export type ParticipantContentBlockValues = {
   contentBlockId?: string;
@@ -54,6 +55,7 @@ export default function ParticipantProfile({
   const [toggleContentBlock] = useToggleContentBlockMutation();
   const [reorderParticipantContentBlock] =
     useReorderParticipantContentBlockMutation();
+  const { makeUrl } = usePlatformUrl();
 
   const [addLinkBlock, setAddLinkBlock] = useState(false);
 
@@ -131,7 +133,8 @@ export default function ParticipantProfile({
     { successMessage: "Successfully added" },
   );
 
-  if (!participant || !participantContentBlocks) return <div>Loading...</div>;
+  if (!participant || !participantContentBlocks || !makeUrl)
+    return <div>Loading...</div>;
   return (
     <>
       <div
@@ -250,13 +253,16 @@ export default function ParticipantProfile({
                   <div className={"flex gap-x-2 items-center"}>
                     <div>jumpcomedy.com/p/{participant.slug}</div>
                     <div>
-                      <a target="_blank" href={`/p/${participant.slug}`}>
+                      <a
+                        target="_blank"
+                        href={makeUrl(`/p/${participant.slug}`)}
+                      >
                         <FaExternalLinkAlt />
                       </a>
                     </div>
                   </div>
                   <div>
-                    <CopyUrl path={`/p/${participant.slug}`}>
+                    <CopyUrl path={makeUrl(`/p/${participant.slug}`)}>
                       <div className={"btn btn-xs"}>Copy URL / QR Code</div>
                     </CopyUrl>
                   </div>
