@@ -41,7 +41,7 @@ export function Venue({ venue, show_map = false }: VenueProps) {
   if (!card_background_color || !card_text_color) return <></>;
   return (
     <div
-      className={`grid-cols-1 p-4`}
+      className={`grid-cols-1 p-4 max-w-lg`}
       style={{ backgroundColor: card_background_color, color: card_text_color }}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
