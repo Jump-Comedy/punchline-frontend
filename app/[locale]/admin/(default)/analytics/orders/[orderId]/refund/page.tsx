@@ -21,7 +21,7 @@ export default function Page({ params }: any) {
           text={"Manage Orders"}
         />
         <BreadcrumbsLink
-          href={`/admin/analytics/orders/${order.id}`}
+          href={createLiveViewUrl(`/live/admin/orders/${order.id}`)}
           text={`Order ${order.display_id} Details`}
         />
         <BreadcrumbsLastItem text={"Refund"} />

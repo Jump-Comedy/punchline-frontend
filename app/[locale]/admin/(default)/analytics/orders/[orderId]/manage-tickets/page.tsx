@@ -18,7 +18,7 @@ export default function Page({ params }: any) {
     orderId: params.orderId as string,
   });
   const assignTicketsMutation = useAdminAssignTicketsMutation();
-  const {createLiveViewUrl} = useLiveViewUrl()
+  const { createLiveViewUrl } = useLiveViewUrl();
   if (!order || !tickets || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
@@ -28,7 +28,7 @@ export default function Page({ params }: any) {
           text={"Manage Orders"}
         />
         <BreadcrumbsLink
-          href={`/admin/analytics/orders/${order.id}`}
+          href={createLiveViewUrl(`/live/admin/orders/${order.id}`)}
           text={`Order ${order.display_id} Details`}
         />
         <BreadcrumbsLastItem text={"Manage Tickets"} />

@@ -98,8 +98,9 @@ export default function Page({ params }: any) {
       onErrorHandler: () => setSwappingLoader(false),
     },
   );
-  const {createLiveViewUrl} = useLiveViewUrl()
-  if (!order || !lineItem || !products || !createLiveViewUrl) return <div>Loading...</div>;
+  const { createLiveViewUrl } = useLiveViewUrl();
+  if (!order || !lineItem || !products || !createLiveViewUrl)
+    return <div>Loading...</div>;
   return (
     <>
       <BreadcrumbsWrapper>
@@ -108,7 +109,7 @@ export default function Page({ params }: any) {
           text={"Manage Orders"}
         />
         <BreadcrumbsLink
-          href={`/admin/analytics/orders/${order.id}`}
+          href={createLiveViewUrl(`/live/admin/orders/${order.id}`)}
           text={`Order ${order.display_id} Details`}
         />
         <BreadcrumbsLastItem text={"Swap Tickets"} />
