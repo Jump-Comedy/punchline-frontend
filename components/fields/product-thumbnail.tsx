@@ -15,7 +15,6 @@ export default function ProductThumbnail({
   return (
     <Picture
       label={"Poster"}
-      validate_square={true}
       value={product.thumbnail as string}
       onSave={async (url: string) => {
         await updateProductAttribute({ name: "thumbnail", value: url });
