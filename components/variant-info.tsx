@@ -108,6 +108,9 @@ export const getVariantDisplayTitle = (
   variant: ProductVariant,
   withFormatting: boolean = true,
 ) => {
+  if (!variant.startsAt) {
+    return withFormatting ? <></> : "";
+  }
   const showtime =
     formatDate(variant.startsAt) +
     (variant.virtual_event_timezone
