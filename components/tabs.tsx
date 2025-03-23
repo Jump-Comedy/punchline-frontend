@@ -10,6 +10,7 @@ export type Tab = {
   href: string;
   active?: boolean;
   name: string;
+  icon?: React.ReactNode;
 };
 
 export default function Tabs({ tabs }: TabsProps) {

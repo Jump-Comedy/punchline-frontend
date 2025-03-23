@@ -3,6 +3,21 @@ import { Product } from "../models/models";
 import Link from "next/link";
 import usePlatformUrl from "@hooks/platform-url";
 import useLiveViewUrl from "@hooks/create-liveview-url";
+import {
+  FaBullseye,
+  FaCopy,
+  FaDollarSign,
+  FaEnvelope,
+  FaExternalLinkAlt,
+  FaFileAlt,
+  FaGift,
+  FaQrcode,
+  FaReceipt,
+  FaRocket,
+  FaStar,
+  FaTag,
+} from "react-icons/fa";
+import { FaTicket } from "react-icons/fa6";
 
 type EventTabsProps = {
   activeId: string;
@@ -16,24 +31,34 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
   const tabs: Tab[] = [
     {
       id: "edit",
+      href: makeBrandAwareUrl(product.brand, `/e/${product.handle}`),
+      name: "Open Event Page",
+      icon: <FaExternalLinkAlt className={"text-pink-500"} />,
+    },
+    {
+      id: "edit",
       href: `/admin/events/${product.id}/edit`,
       name: "Edit Event",
+      icon: <FaCopy className={"text-blue-800"} />,
     },
     {
       id: "discounts",
       href: createLiveViewUrl(`/live/events/${product.id}/dashboard`),
-      name: "Event Dashboard 🚀",
+      name: "Event Dashboard",
+      icon: <FaRocket className={"text-yellow-500"} />,
     },
 
     {
       id: "discounts",
       href: `/admin/events/${product.id}/discounts`,
       name: "Promo Codes",
+      icon: <FaTag className={"text-purple-500"} />,
     },
     {
       id: "draft-orders",
       href: `/admin/events/${product.id}/draft-orders`,
       name: "Comp Tickets",
+      icon: <FaGift className={"text-orange-500"} />,
     },
     {
       id: "sales",
@@ -41,26 +66,38 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
         `/live/admin/sales-report?product_id=${product.id}`,
       ),
       name: "Sales Report",
+      icon: <FaDollarSign className={"text-green-500"} />,
     },
     {
       id: "tickets",
       href: createLiveViewUrl(`/live/events/${product.id}/tickets`),
       name: "Tickets",
+      icon: <FaTicket className={"text-pink-500"} />,
     },
+
     {
       id: "orders",
       href: createLiveViewUrl(`/live/orders?product_id=${product.id}`),
       name: "Orders",
+      icon: <FaReceipt className={"text-blue-500"} />,
+    },
+    {
+      id: "reviews",
+      href: createLiveViewUrl(`/live/admin/reviews?product_id=${product.id}`),
+      name: "Reviews",
+      icon: <FaStar className={"text-yellow-500"} />,
     },
     {
       id: "email",
       href: `/admin/events/${product.id}/email`,
-      name: "Send Email",
+      name: "Email Ticket Buyers",
+      icon: <FaEnvelope className={"text-blue-500"} />,
     },
     {
       id: "promote",
       href: `/admin/events/${product.id}/promote`,
       name: "Create Email Campaign",
+      icon: <FaBullseye className={"text-red-500"} />,
     },
     {
       id: "scan",
@@ -68,13 +105,15 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
         `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
       ),
       name: "Scan Tickets",
+      icon: <FaQrcode className={"text-purple-500"} />,
     },
   ];
   if (product.gigSheetTemplates.length) {
-    tabs.splice(7, 0, {
+    tabs.splice(11, 0, {
       id: "gig-sheets",
       href: `/admin/events/${product.id}/gig-sheets?${product.gigSheetTemplates.map((t) => `templateId=${t.id}`).join("&")}`,
       name: "Gig Sheets",
+      icon: <FaFileAlt className={"text-gray-500"} />,
     });
   }
   return (
@@ -86,11 +125,14 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
           </label>
           <ul
             tabIndex={0}
-            className="p-2 shadow menu dropdown-content z-[1] bg-base-200 rounded-box w-64"
+            className="p-1 shadow menu menu-sm dropdown-content z-[1] bg-base-200 rounded-box w-64"
           >
             {tabs.map((t) => (
               <li key={t.id}>
-                <Link href={t.href}>{t.name}</Link>
+                <Link href={t.href} className={"flex flex-row gap-2"}>
+                  <div>{t.icon && <div>{t.icon}</div>}</div>
+                  <div>{t.name}</div>
+                </Link>
               </li>
             ))}
           </ul>
