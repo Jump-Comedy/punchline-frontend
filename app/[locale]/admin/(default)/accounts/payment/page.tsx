@@ -130,7 +130,7 @@ export default function Page() {
   return (
     <>
       <Head>
-        <title>Payment Accounts</title>
+        <title>Stripe Payment Accounts for Instant Payments</title>
       </Head>
       <div className={"flex flex-col gap-y-4"}>
         {status === "success" && (
@@ -146,16 +146,12 @@ export default function Page() {
 
         <PaymentTabs activeId={"setup-stripe"} />
         <p className={"mb-2"}>
-          This page is where you can add Stripe accounts. Though you can get
-          paid out without setting up Stripe, doing so gives you a few
-          advantages:
+          This page is where you can add Stripe accounts for instant payments.
+          Once you add a Stripe account, email info@mycomedytickets.com to
+          confirm that you would like instant payments. You will get paid
+          directly into your Stripe account after each order. From that point
+          on, Stripe will take 2-3 days to deposit into your account.
         </p>
-        <ul className={"list-disc pl-4"}>
-          <li>You can sell gift card and passes</li>
-          <li>You can sell digital products</li>
-          <li>You can get paid out immediately upon order</li>
-          <li>You can collect tips</li>
-        </ul>
         {user.accounts.map((account) => (
           <div key={account.id} className={"grid grid-cols-1"}>
             <TableActionHeader
