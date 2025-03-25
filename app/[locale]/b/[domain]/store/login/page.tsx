@@ -4,6 +4,12 @@ import ActionCard, { BrandColor } from "@components/action-card";
 export default function Login() {
   return (
     <>
+      <p className={"alert alert-warning warning"}>
+        Our authentication provider is{" "}
+        <a href={"https://status.auth0.com/"}>experiencing issues</a> in US
+        Region 4 which is affecting Canadian customer accounts. They expect to
+        resolve this in the next 30 minutes.
+      </p>
       <div className={"p-4 m-auto max-w-2xl flex gap-x-6"}>
         <ActionCard
           headline={"Customer"}
