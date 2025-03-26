@@ -64,7 +64,6 @@ export default function VariantThumbnail({
           <div>
             <SingleImageUploadAndDisplay
               formProps={props}
-              validateSquare={true}
               instructions={
                 <div className={"text-xs text-gray-500"}>
                   <span className={"font-bold"}>Must be square</span> and at
