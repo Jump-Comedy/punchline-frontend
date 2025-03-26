@@ -163,7 +163,7 @@ export default function Page() {
             {account.paymentDestinations &&
               account.paymentDestinations.filter(
                 (pd) => pd.identifier === "stripe",
-              ) !== 0 && (
+              ).length !== 0 && (
                 <TableWrapper>
                   <thead className="bg-gray-50">
                     <TableColumn heading={true}>Enabled</TableColumn>
