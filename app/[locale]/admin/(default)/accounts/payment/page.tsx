@@ -161,7 +161,9 @@ export default function Page() {
               description={""}
             />
             {account.paymentDestinations &&
-              account.paymentDestinations.length !== 0 && (
+              account.paymentDestinations.filter(
+                (pd) => pd.identifier === "stripe",
+              ) !== 0 && (
                 <TableWrapper>
                   <thead className="bg-gray-50">
                     <TableColumn heading={true}>Enabled</TableColumn>
@@ -174,76 +176,80 @@ export default function Page() {
                     <TableColumn heading={true}>Remove</TableColumn>
                   </thead>
                   <tbody className="divide-y divide-gray-200 bg-white">
-                    {account.paymentDestinations.map((pd) => (
-                      <tr key={pd.id}>
-                        <TableColumn>
-                          {isPaymentDestinationSetup(pd) ? (
-                            <FaCheckCircle
-                              className={"text-green-700 text-xl"}
-                            />
-                          ) : (
-                            <FaExclamation
-                              className={"text-yellow-500 text-xl"}
-                            />
-                          )}
-                        </TableColumn>
-                        <TableColumn>{pd.name}</TableColumn>
-                        <TableColumn>{pd.currency}</TableColumn>
-                        <TableColumn>
-                          {pd.paymentAccountId
-                            ? pd.paymentAccountId
-                            : "No account ID found"}
-                        </TableColumn>
-                        <TableColumn>
-                          {pd.enabled && (
-                            <FaCheckCircle
-                              className={"text-green-700 text-xl"}
-                            />
-                          )}
-                          {isPaymentDestinationSetup(pd) && !pd.enabled && (
-                            <button
-                              onClick={() =>
-                                enablePaymentDestinationHandler(pd.id)
-                              }
-                              className={"btn btn-accent btn-xs"}
-                            >
-                              Use for Sales
-                            </button>
-                          )}
-                        </TableColumn>
-                        <TableColumn>
-                          {user?.participant &&
-                            user?.paymentDestination?.id === pd.id && (
+                    {account.paymentDestinations
+                      .filter((pd) => pd.identifier === "stripe")
+                      .map((pd) => (
+                        <tr key={pd.id}>
+                          <TableColumn>
+                            {isPaymentDestinationSetup(pd) ? (
+                              <FaCheckCircle
+                                className={"text-green-700 text-xl"}
+                              />
+                            ) : (
+                              <FaExclamation
+                                className={"text-yellow-500 text-xl"}
+                              />
+                            )}
+                          </TableColumn>
+                          <TableColumn>{pd.name}</TableColumn>
+                          <TableColumn>{pd.currency}</TableColumn>
+                          <TableColumn>
+                            {pd.paymentAccountId
+                              ? pd.paymentAccountId
+                              : "No account ID found"}
+                          </TableColumn>
+                          <TableColumn>
+                            {pd.enabled && (
                               <FaCheckCircle
                                 className={"text-green-700 text-xl"}
                               />
                             )}
-                          {isPaymentDestinationSetup(pd) &&
-                            user?.participant &&
-                            user?.paymentDestination?.id !== pd.id && (
+                            {isPaymentDestinationSetup(pd) && !pd.enabled && (
                               <button
                                 onClick={() =>
-                                  markAsTippingPaymentDestinationHandler(pd.id)
+                                  enablePaymentDestinationHandler(pd.id)
                                 }
                                 className={"btn btn-accent btn-xs"}
                               >
-                                Use for Tipping
+                                Use for Sales
                               </button>
                             )}
-                        </TableColumn>
-                        <TableColumn>{formatDate(pd.created_at)}</TableColumn>
-                        <TableColumn>
-                          <button
-                            onClick={() =>
-                              deletePaymentDestinationHandler(pd.id)
-                            }
-                            className={"btn btn-warning btn-xs"}
-                          >
-                            Remove
-                          </button>
-                        </TableColumn>
-                      </tr>
-                    ))}
+                          </TableColumn>
+                          <TableColumn>
+                            {user?.participant &&
+                              user?.paymentDestination?.id === pd.id && (
+                                <FaCheckCircle
+                                  className={"text-green-700 text-xl"}
+                                />
+                              )}
+                            {isPaymentDestinationSetup(pd) &&
+                              user?.participant &&
+                              user?.paymentDestination?.id !== pd.id && (
+                                <button
+                                  onClick={() =>
+                                    markAsTippingPaymentDestinationHandler(
+                                      pd.id,
+                                    )
+                                  }
+                                  className={"btn btn-accent btn-xs"}
+                                >
+                                  Use for Tipping
+                                </button>
+                              )}
+                          </TableColumn>
+                          <TableColumn>{formatDate(pd.created_at)}</TableColumn>
+                          <TableColumn>
+                            <button
+                              onClick={() =>
+                                deletePaymentDestinationHandler(pd.id)
+                              }
+                              className={"btn btn-warning btn-xs"}
+                            >
+                              Remove
+                            </button>
+                          </TableColumn>
+                        </tr>
+                      ))}
                   </tbody>
                 </TableWrapper>
               )}
