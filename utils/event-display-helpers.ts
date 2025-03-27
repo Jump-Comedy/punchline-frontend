@@ -61,9 +61,11 @@ export const isAvailableForSale = (product: Product, cart: Cart): boolean => {
       product.venueArrangement.venue.timezone,
     );
     const date_check_ok = today.isSameOrAfter(availableAt);
-    const pre_sale_check_ok = (
-      cart.context.pre_sale_auths as { product_id: string }[]
-    )?.find((auth) => auth.product_id === product.id);
+    const pre_sale_check_ok =
+      cart.context.pre_sale_auths &&
+      (cart.context.pre_sale_auths as { product_id: string }[])?.find(
+        (auth) => auth.product_id === product.id,
+      );
     return date_check_ok || pre_sale_check_ok;
   }
 };
