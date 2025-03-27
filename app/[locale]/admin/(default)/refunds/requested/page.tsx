@@ -10,20 +10,24 @@ import { RefundTabs } from "@components/refund-tabs";
 import TableLink from "@components/tables/table-link";
 import Link from "next/link";
 import { useDocumentTitle } from "usehooks-ts";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page() {
   useDocumentTitle("Requested Refunds");
 
   const { data: returns } = useGetReturnsQuery("requested");
 
-  if (!returns || !returns.items) return <div>Loading...</div>;
+  const { createLiveViewUrl } = useLiveViewUrl();
+
+  if (!returns || !returns.items || !createLiveViewUrl)
+    return <div>Loading...</div>;
   return (
     <>
       <PageName title={"Requested Refunds"} />
       <p className={"mb-2"}>
         This page shows refunds that customers have requested. To issue refunds
         that the customer has not initiated,{" "}
-        <Link href={"/admin/analytics/orders/find"} className={"link"}>
+        <Link href={createLiveViewUrl("/live/orders")} className={"link"}>
           click here
         </Link>{" "}
         and find the order to refund.
