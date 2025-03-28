@@ -126,7 +126,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     <div className={"flex just justify-end pr-2"}>
       <div className={"flex flex-col"}>
         <div className="dropdown dropdown-end">
-          <label tabIndex={0} className="m-1 btn">
+          <label tabIndex={0} className="m-1 btn btn-accent">
             Event Options
           </label>
           <ul
