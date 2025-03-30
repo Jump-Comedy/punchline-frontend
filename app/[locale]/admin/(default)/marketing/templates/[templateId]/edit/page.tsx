@@ -11,7 +11,6 @@ import { PageName } from "@components/page-name";
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { CampaignTemplatePreamble } from "@components/campaign-template-preamble";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import { useErrorHandler } from "@hooks/error-handler";
 
 export default function Page({ params }: any) {
@@ -40,7 +39,6 @@ export default function Page({ params }: any) {
   if (!template) return <div>Loading...</div>;
   return (
     <>
-      <MarketingTabs activeId={"templates"} />
       <PageName title={"Edit Template"} />
       <CampaignTemplatePreamble />
       <TemplateFormFields

@@ -1,6 +1,5 @@
 "use client";
 import { PageName } from "@components/page-name";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import * as React from "react";
 import { useRef } from "react";
 import Link from "next/link";
@@ -44,7 +43,6 @@ export default function Page() {
   if (!mailing_list || !createLiveViewUrl) return <div>Loading...</div>;
   return (
     <>
-      <MarketingTabs activeId={"lists"} />
       <PageName title={"Mailing List"} />
       <div className={"flex flex-col gap-y-4"}>
         <div className={"flex flex-row gap-4"}>

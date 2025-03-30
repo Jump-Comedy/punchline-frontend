@@ -7,7 +7,6 @@ import TableWrapper from "@components/tables/table-wrapper";
 import EmptyListState from "@components/empty-list-state";
 import TableColumn from "@components/tables/table-column";
 import TableLink from "@components/tables/table-link";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import { formatDate } from "@jumpcomedy/utils";
 import useTemplates from "@hooks/templates";
 import { useErrorHandler } from "@hooks/error-handler";
@@ -28,7 +27,6 @@ export default function Page() {
 
   return (
     <>
-      <MarketingTabs activeId={"templates"} />
       <PageName title={"Manage Templates"} />
       <TableActionHeader
         title={"Templates"}

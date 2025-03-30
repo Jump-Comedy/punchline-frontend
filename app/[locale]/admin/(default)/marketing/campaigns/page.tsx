@@ -3,7 +3,6 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import { useDeleteCampaignMutation } from "@store/apiSlice";
 import { MONTH_DAY_TIME_FORMAT } from "@utils/date";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import EmptyListState from "@components/empty-list-state";
 import TableLink from "@components/tables/table-link";
 import Link from "next/link";
@@ -137,7 +136,6 @@ export default function Page() {
   if (!campaigns || !account) return <div>Loading...</div>;
   return (
     <>
-      <MarketingTabs activeId={"campaigns"} />
       <PageNameNew title={"Campaigns"}>
         <Link
           className={"btn btn-primary"}

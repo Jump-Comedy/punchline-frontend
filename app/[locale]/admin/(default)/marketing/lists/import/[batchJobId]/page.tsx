@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useMedusa } from "@hooks/medusa";
 import { BatchJob } from "@medusajs/medusa";
 import { PageName } from "@components/page-name";
-import { MarketingTabs } from "@components/mailing-list-tabs";
 import { Message } from "@components/message";
 import Link from "next/link";
 import { FaCircleNotch } from "react-icons/fa";
@@ -44,7 +43,6 @@ export default function Page({ params }: any) {
   if (!batchJob) return <div>Loading...</div>;
   return (
     <div>
-      <MarketingTabs activeId={"lists"} />
       <PageName title={`Import Status for ${batchJob.context.listName}`} />
       <p className={"mb-4"}>
         This page refreshes automatically and shows the latest status of the
