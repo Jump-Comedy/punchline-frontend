@@ -175,6 +175,16 @@ const getNav = (): NavItem[] => [
     is_live_view: true,
   },
   {
+    name: "Top Customers",
+    href: "/live/admin/customers",
+    icon: FaUsers,
+    current: false,
+    roles: [ROLE_ADMIN],
+    privileges: [Privileges.FULL],
+    group: marketing_group,
+    is_live_view: true,
+  },
+  {
     name: "Gift Cards & Passes",
     href: "/admin/gift-cards",
     icon: FaGift,
