@@ -147,10 +147,12 @@ export default function Page() {
         <PaymentTabs activeId={"setup-stripe"} />
         <p className={"mb-2"}>
           This page is where you can add Stripe accounts for instant payments.
-          Once you add a Stripe account, email info@mycomedytickets.com to
-          confirm that you would like instant payments. You will get paid
-          directly into your Stripe account after each order. From that point
-          on, Stripe will take 2-3 days to deposit into your account.
+          You will get paid directly into your Stripe account after each order.
+          From that point on, Stripe will take 2-3 days to deposit into your
+          account. Orders received through PayPal are not eligible for instant
+          payments and will be paid a day after the event. PayPal is usually a
+          very low volume of orders as most people use Credit Card, Apple Pay
+          etc.
         </p>
         {user.accounts.map((account) => (
           <div key={account.id} className={"grid grid-cols-1"}>
