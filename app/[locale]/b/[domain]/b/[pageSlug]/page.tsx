@@ -13,7 +13,6 @@ export default async function MyPage({ params }: any) {
 }
 
 async function getPage(brandSlug: string, pageSlug: string): Promise<Page> {
-  console.log("getting page ", brandSlug, pageSlug);
   const res = await amplifyGet(
     `/store/pages?brand_slug=${brandSlug}&page_slug=${pageSlug}`,
   );
@@ -21,7 +20,6 @@ async function getPage(brandSlug: string, pageSlug: string): Promise<Page> {
 }
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  console.log("in gen met ", params.domain, params.pageSlug);
   const page = await getPage(
     decodeURIComponent(params.domain),
     params.pageSlug,
