@@ -1042,10 +1042,6 @@ export const apiSlice = createApi({
       transformResponse: (response: { data: AccountPrivilege[] }) =>
         response.data,
     }),
-    getPermissions: builder.query<Permission[], void>({
-      query: (accountId) => ({ url: `/admin/permissions` }),
-      transformResponse: (response: { data: Permission[] }) => response.data,
-    }),
     deleteAccountPrivilege: builder.mutation<void, string>({
       query: (id) => ({
         url: `/admin/privileges/${id}`,
@@ -1576,7 +1572,6 @@ export const {
   useUpdateAccountPrivilegeMutation,
   useAddAccountPrivilegeMutation,
   useDeleteAccountPrivilegeMutation,
-  useGetPermissionsQuery,
   useLazyGetAccountPrivilegesQuery,
   useGetPosCartStatusMutation,
   useSimulatePaymentMutation,

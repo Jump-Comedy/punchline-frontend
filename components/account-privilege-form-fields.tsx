@@ -1,7 +1,7 @@
 import { FormModes } from "../models/models";
 import { Form, Formik } from "formik";
 import { TextInput } from "./forms/text-input";
-import { useGetPermissionsQuery } from "../store/apiSlice";
+import { useGetPermissionsQuery } from "../store/adsSlice";
 import { RadioInput } from "./forms/radio-input";
 
 type AccountPrivilegeFormFieldsProps = {

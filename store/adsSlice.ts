@@ -28,6 +28,7 @@ import {
   Participant,
   PassesInfo,
   PaymentDestination,
+  Permission,
   Prize,
   Product,
   ProductAvailableForSaleSubscription,
@@ -1602,11 +1603,16 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
+    getPermissions: builder.query<Permission[], void>({
+      query: (accountId) => ({ url: `/api/permissions` }),
+      transformResponse: (response: { data: Permission[] }) => response.data,
+    }),
   }),
 });
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetPermissionsQuery,
   useGetLiveViewComponentPreviewMutation,
   useUpdatePaymentDestinationMutation,
   useLazyGetPaymentDestinationsQuery,
