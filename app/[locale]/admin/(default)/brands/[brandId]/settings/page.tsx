@@ -158,7 +158,7 @@ export default function Page({ params }: any) {
           }}
           display={
             <>
-              {brand.thumbnail ? (
+              {brand.share_thumbnail ? (
                 <div className="w-32 h-auto">
                   <Image
                     alt={"Logo"}
