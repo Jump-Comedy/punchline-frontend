@@ -12,8 +12,8 @@ import { useEffect, useState } from "react";
 import VariantForm from "@components/variant-form";
 import AddVariant from "@components/add-variant";
 import { useAccount } from "@hooks/account";
-import { Product } from "@models/models";
-import { FaSortDown, FaSortUp } from "react-icons/fa6";
+import { Product, ProductVariant } from "@models/models";
+import { FaList, FaSortDown, FaSortUp } from "react-icons/fa6";
 import _ from "lodash";
 import useUpdateProductAttribute from "@hooks/update-product-attribute";
 import ProductThumbnail from "@components/fields/product-thumbnail";
@@ -33,6 +33,7 @@ import { isUtcShowtimeInFuture } from "@jumpcomedy/utils";
 import ProductBrand from "@components/fields/product-brand";
 import EditableToggleField from "@components/forms/editable-toggle-field";
 import ProductContentBlocks from "@components/fields/product-content-blocks";
+import { getVariantShowtimeOnly } from "@components/variant-info";
 
 export default function EventEdit({
   product,
@@ -43,6 +44,8 @@ export default function EventEdit({
 }) {
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const [popupShowList, setPopupShowList] = useState<ProductVariant[]>([]);
+  const [showPopupShowList, setShowPopupShowList] = useState(false);
   const [variantSortDirection, setVariantSortDirection] = useState<
     "asc" | "desc"
   >("asc");
@@ -64,6 +67,13 @@ export default function EventEdit({
         (v) => v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
       ).length !== 0 && product.variants.length > 0;
     setShowToggleShowsInPastOption(result);
+
+    const futureShows = product.variants.filter(
+      (v) => v.startsAtUtc && isUtcShowtimeInFuture(v.startsAtUtc),
+    );
+    if (futureShows.length > 4) {
+      setPopupShowList(_.orderBy(futureShows, "startsAt"));
+    }
   }, [product]);
 
   if (!product || !account || showToggleShowsInPastOption === undefined)
@@ -286,6 +296,11 @@ export default function EventEdit({
       />
       <PageSectionHeader title={"Show Info"}>
         <div className={"flex gap-x-2 items-center"}>
+          {popupShowList.length !== 0 && (
+            <button onClick={() => setShowPopupShowList(true)}>
+              <FaList />
+            </button>
+          )}
           {showToggleShowsInPastOption && (
             <div className={"flex gap-x-2 items-center"}>
               <div className={"text-xs"}>See Older Shows</div>
@@ -323,13 +338,16 @@ export default function EventEdit({
           ).map((v) => (
             <React.Fragment key={v.id}>
               {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
-                <VariantForm
-                  showDeleteOption={product.variants.length > 1}
-                  isTaxable={product.isTaxable}
-                  product={product}
-                  variant={v}
-                  onSave={() => onSave()}
-                />
+                <>
+                  <a id={`variant-${v.id}`}></a>
+                  <VariantForm
+                    showDeleteOption={product.variants.length > 1}
+                    isTaxable={product.isTaxable}
+                    product={product}
+                    variant={v}
+                    onSave={() => onSave()}
+                  />
+                </>
               )}
             </React.Fragment>
           ))}
@@ -344,6 +362,32 @@ export default function EventEdit({
             onClose={() => setShowAddVariantForm(false)}
             productId={product.id}
           />
+        )}
+        {showPopupShowList && (
+          <div className={"modal modal-open"}>
+            <div className={"modal-box"}>
+              <h3 className={"text-md font-bold mb-4"}>
+                Select Show to Scroll To
+              </h3>
+              <table className={"table table-xs"}>
+                {popupShowList.map((v) => (
+                  <tr key={`${v.id}-popup`}>
+                    <td>
+                      <a
+                        className={"link"}
+                        href={`#variant-${v.id}`}
+                        onClick={() => {
+                          setShowPopupShowList(false);
+                        }}
+                      >
+                        {getVariantShowtimeOnly(v)}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </table>
+            </div>
+          </div>
         )}
       </div>
     </div>
