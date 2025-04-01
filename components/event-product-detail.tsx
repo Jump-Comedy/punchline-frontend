@@ -110,9 +110,16 @@ export default function EventProductDetail({ product }: { product: Product }) {
     ),
   );
 
+  const show_add_to_cart_and_keep_shopping_button = useSelector(
+    selectBrandThemeSetting(
+      BRAND_THEME_SETTING_KEYS.show_add_to_cart_and_keep_shopping_button,
+    ),
+  );
+
   if (
     product === undefined ||
     hasPricesForCartRegion === undefined ||
+    show_add_to_cart_and_keep_shopping_button === undefined ||
     !add_to_cart_button_background_color ||
     !add_to_cart_button_text_color ||
     !product_detail_text_color
@@ -227,21 +234,23 @@ export default function EventProductDetail({ product }: { product: Product }) {
                                 >
                                   Add to Cart & Checkout
                                 </button>
-                                <button
-                                  onClick={() =>
-                                    addToCart(
-                                      "keep-shopping",
-                                      selectedVariant?.id as string,
-                                      selectedQuantity,
-                                      !selectedVariant?.seatingChart,
-                                    )
-                                  }
-                                  disabled={loadingAddToCart}
-                                  className="mb-3 link btn-sm"
-                                  type={"button"}
-                                >
-                                  Add to Cart and Keep Shopping
-                                </button>
+                                {show_add_to_cart_and_keep_shopping_button && (
+                                  <button
+                                    onClick={() =>
+                                      addToCart(
+                                        "keep-shopping",
+                                        selectedVariant?.id as string,
+                                        selectedQuantity,
+                                        !selectedVariant?.seatingChart,
+                                      )
+                                    }
+                                    disabled={loadingAddToCart}
+                                    className="mb-3 link btn-sm"
+                                    type={"button"}
+                                  >
+                                    Add to Cart and Keep Shopping
+                                  </button>
+                                )}
                               </div>
                             )}
                             {loadingAddToCart && (

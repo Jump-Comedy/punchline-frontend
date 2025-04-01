@@ -532,6 +532,15 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandBooleanSettingField
+        name={"Show Add to Cart & Keep Shopping Button?"}
+        brand_id={brand.id}
+        settingKey={
+          BRAND_THEME_SETTING_KEYS.show_add_to_cart_and_keep_shopping_button
+        }
+        onSave={() => refetch()}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandBooleanSettingField
         name={"Show Find Pass Message on Find my Tickets page?"}
         brand_id={brand.id}
         settingKey={
