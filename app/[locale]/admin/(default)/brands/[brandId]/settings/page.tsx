@@ -113,7 +113,7 @@ export default function Page({ params }: any) {
           )}
         </EditableField>
       </GridItem>
-      <GridItem label={"Brand Logo"} bottom_border={false}>
+      <GridItem label={"Brand Logo"}>
         <EditableField
           initialValues={{
             value: brand.thumbnail,
@@ -126,6 +126,43 @@ export default function Page({ params }: any) {
                   <Image
                     alt={"Logo"}
                     src={brand.thumbnail}
+                    width={0}
+                    height={0}
+                    sizes="150vw"
+                    style={{ width: "100%", height: "auto" }} // optional
+                  />
+                </div>
+              ) : (
+                "Add Logo"
+              )}
+            </>
+          }
+          onSave={handleUpdateBrandSetting}
+        >
+          {(props: any) => (
+            <SingleImageUploadAndDisplay formProps={props} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
+        label={"Brand Share Thumbnail"}
+        bottom_border={false}
+        tooltip={
+          "This gets shown when a link to your brand's page is shared in Instagram, WhatsApp, iMessage chats etc."
+        }
+      >
+        <EditableField
+          initialValues={{
+            value: brand.share_thumbnail,
+            name: "share_thumbnail",
+          }}
+          display={
+            <>
+              {brand.thumbnail ? (
+                <div className="w-32 h-auto">
+                  <Image
+                    alt={"Logo"}
+                    src={brand.share_thumbnail}
                     width={0}
                     height={0}
                     sizes="150vw"

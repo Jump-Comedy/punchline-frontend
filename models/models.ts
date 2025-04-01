@@ -969,6 +969,7 @@ export type Brand = {
   name: string;
   slug: string;
   thumbnail: string;
+  share_thumbnail: string;
   pages: Page[];
   domain: string;
   default_menu: Menu;

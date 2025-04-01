@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     openGraph: {
       images: [
         {
-          url: page.brand?.thumbnail,
+          url: page.brand?.share_thumbnail
+            ? page.brand?.share_thumbnail
+            : page.brand?.thumbnail,
         },
       ],
     },
