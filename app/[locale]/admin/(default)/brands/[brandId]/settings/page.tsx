@@ -170,7 +170,7 @@ export default function Page({ params }: any) {
                   />
                 </div>
               ) : (
-                "Add Logo"
+                "Add Share Thumbnail"
               )}
             </>
           }
