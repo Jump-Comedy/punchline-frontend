@@ -18,7 +18,7 @@ export default function Page() {
     setEditor(editor);
     if (mailing_list && editor) {
       // @ts-ignore
-      editor.editor.loadDesign(JSON.parse(mailing_list.welcome_email.content));
+      editor.editor.loadDesign(mailing_list.welcome_email.content);
     }
   };
 
@@ -29,7 +29,7 @@ export default function Page() {
       const { design, html } = data;
       await updateContent({
         email_id: mailing_list.welcome_email.id,
-        content: JSON.stringify(design),
+        content: design,
         body: html,
       });
     });

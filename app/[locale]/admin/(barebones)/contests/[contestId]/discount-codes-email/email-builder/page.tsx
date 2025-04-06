@@ -18,9 +18,7 @@ export default function Page({ params }: any) {
     setEditor(editor);
     if (contest && editor) {
       // @ts-ignore
-      editor.editor.loadDesign(
-        JSON.parse(contest.discount_codes_email.content),
-      );
+      editor.editor.loadDesign(contest.discount_codes_email.content);
     }
   };
 
@@ -31,7 +29,7 @@ export default function Page({ params }: any) {
       const { design, html } = data;
       await updateContent({
         email_id: contest.discount_codes_email.id,
-        content: JSON.stringify(design),
+        content: design,
         body: html,
       });
     });
