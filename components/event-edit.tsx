@@ -279,8 +279,8 @@ export default function EventEdit({
                 defaultChecked={product.is_venue_visible_on_event_page}
                 offValue={false}
                 onValue={true}
-                onText={`Venue is currently hidden on the event page`}
-                offText={`Venue is currently being shown on the event page`}
+                onText={`Venue is currently shown on the event page`}
+                offText={`Venue is currently being hidden on the event page`}
                 onSave={async (value: string) => {
                   await handleAttributeSave({
                     name: "is_venue_visible_on_event_page",
