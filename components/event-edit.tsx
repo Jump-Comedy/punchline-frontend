@@ -250,18 +250,40 @@ export default function EventEdit({
               </>
             )}
             <GridItem
-              label={"Hide Venue"}
-              tooltip={"This is for Don't Tell-style shows"}
+              label={"Don't Tell Style Show"}
+              tooltip={
+                "This is for Don't Tell-style shows where venue is not revealed at any point and you must send an email to customer telling them where the show is (you can use Jump's email feature to do this)"
+              }
             >
               <EditableToggleField
                 defaultChecked={product.is_venue_hidden}
+                offValue={false}
+                onValue={true}
+                onText={`Venue will not shown be to the customer at any point`}
+                offText={`Venue is shown to the customer`}
+                onSave={async (value: string) => {
+                  await handleAttributeSave({
+                    name: "is_venue_hidden",
+                    value,
+                  });
+                }}
+              />
+            </GridItem>
+            <GridItem
+              label={"Show Venue on Event Page?"}
+              tooltip={
+                "Turn this off if you don't want the venue to be visible on event page (it's available to customer only after they purchase)"
+              }
+            >
+              <EditableToggleField
+                defaultChecked={product.is_venue_visible_on_event_page}
                 offValue={false}
                 onValue={true}
                 onText={`Venue is currently hidden on the event page`}
                 offText={`Venue is currently being shown on the event page`}
                 onSave={async (value: string) => {
                   await handleAttributeSave({
-                    name: "is_venue_hidden",
+                    name: "is_venue_visible_on_event_page",
                     value,
                   });
                 }}
