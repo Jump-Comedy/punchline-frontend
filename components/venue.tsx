@@ -14,7 +14,9 @@ type VenueProps = {
   show_map?: boolean;
 };
 function getGoogleQuery(venue: VenueModel) {
-  return `${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`;
+  return encodeURIComponent(
+    `${venue.name} ${venue.address} ${venue.city?.name} ${venue.province} ${venue.postalCode}`,
+  );
 }
 function getGoogleMapsLink(venue: VenueModel): string {
   return venue.maps_url
