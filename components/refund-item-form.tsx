@@ -131,12 +131,14 @@ export default function RefundItemForm({
       if (returnItem) {
         await medusa.admin.returns.receive(returnItem.return_id, {
           items: returnItems,
+          refund: values.refundAmount,
         });
       } else {
         await medusa.admin.orders.requestReturn(order.id, {
           receive_now: true,
           no_notification: true,
           items: returnItems,
+          refund: values.refundAmount,
         });
       }
       dispatch(addSuccess("Refund successfully processed."));
