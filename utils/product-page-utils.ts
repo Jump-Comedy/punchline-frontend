@@ -52,7 +52,7 @@ export function getJsonLd(product: Product) {
         description: product.description,
         offers: {
           "@type": "Offer",
-          url: "https://www.example.com/event_offer/12345_201803180430",
+          url: `https://www.jumpcomedy.com/e/${product.handle}`,
           price: variants[0].prices[0].amount / 100,
           priceCurrency: variants[0].prices[0].currency_code,
           availability: "https://schema.org/InStock",
