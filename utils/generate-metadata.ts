@@ -14,8 +14,10 @@ export async function generateProductMetadata(
   );
 
   return {
-    title: product.title,
-    description: product.description,
+    title: product.seo_title ? product.seo_title : product.title,
+    description: product.seo_description
+      ? product.seo_description
+      : product.description,
     alternates: {
       canonical: `https://www.jumpcomedy.com/e/${product.handle}`,
     },
@@ -36,7 +38,9 @@ export async function generateProductMetadata(
       product.venueArrangement
         ? product.venueArrangement.venue.name
         : "gift cards",
-    ].concat(comics),
+    ]
+      .concat(comics)
+      .concat(product.seo_keywords ? product.seo_keywords.split(",") : []),
     robots: {
       index: true,
       follow: true,

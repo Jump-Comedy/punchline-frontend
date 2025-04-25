@@ -80,5 +80,8 @@ export declare module "@medusajs/medusa/dist/models/product" {
     is_venue_visible_on_event_page: boolean;
     is_review_enabled: boolean;
     product_content_blocks: ProductContentBlock[];
+    seo_title: string;
+    seo_description: string;
+    seo_keywords: string;
   }
 }
