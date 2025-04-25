@@ -11,6 +11,7 @@ import {
   FaExternalLinkAlt,
   FaFileAlt,
   FaGift,
+  FaGlobe,
   FaQrcode,
   FaReceipt,
   FaRocket,
@@ -86,6 +87,12 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       href: createLiveViewUrl(`/live/admin/reviews?product_id=${product.id}`),
       name: "Reviews",
       icon: <FaStar className={"text-yellow-500"} />,
+    },
+    {
+      id: "seo",
+      href: createLiveViewUrl(`/live/admin/products/${product.id}/seo`),
+      name: "SEO Settings",
+      icon: <FaGlobe className={"text-green-500"} />,
     },
     {
       id: "email",
