@@ -72,7 +72,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     {
       id: "tickets",
       href: createLiveViewUrl(`/live/events/${product.id}/tickets`),
-      name: "Tickets",
+      name: "Attendee/Ticket List",
       icon: <FaTicket className={"text-pink-500"} />,
     },
 
