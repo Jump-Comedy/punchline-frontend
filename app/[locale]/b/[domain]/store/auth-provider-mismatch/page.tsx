@@ -7,7 +7,13 @@ export default function Page() {
       <p className={"max-w-lg"}>
         The email you used to login is already in use. Perhaps you used the same
         email previously with a different method (Google, Facebook, manual
-        account etc.)? If so, try using the same method again to login.
+        account etc.)?{" "}
+        <a
+          className={"link"}
+          href={`https://login.jumpcomedy.com/oidc/logout?federated`}
+        >
+          Click here to logout and try again.
+        </a>
       </p>
     </>
   );
