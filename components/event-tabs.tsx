@@ -4,6 +4,7 @@ import Link from "next/link";
 import usePlatformUrl from "@hooks/platform-url";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 import {
+  FaBarcode,
   FaBullseye,
   FaCopy,
   FaDollarSign,
@@ -12,7 +13,6 @@ import {
   FaFileAlt,
   FaGift,
   FaGlobe,
-  FaQrcode,
   FaReceipt,
   FaRocket,
   FaStar,
@@ -112,7 +112,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
         `/live/admin/events/${product.id}/check-in-tickets/show-picker`,
       ),
       name: "Scan Tickets",
-      icon: <FaQrcode className={"text-purple-500"} />,
+      icon: <FaBarcode className={"text-purple-500"} />,
     },
     {
       id: "cancel-show",
