@@ -42,6 +42,7 @@ export default function EventEdit({
   product: Product;
   onSave: () => void;
 }) {
+  const MINIMUM_SHOWS_FOR_SHOW_OLDER_BUTTON_TO_BE_VISIBLE = 3;
   const [showAddVariantForm, setShowAddVariantForm] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [popupShowList, setPopupShowList] = useState<ProductVariant[]>([]);
@@ -63,9 +64,12 @@ export default function EventEdit({
   useEffect(() => {
     if (!product || showToggleShowsInPastOption !== undefined) return;
     const result =
+      product.variants.length >=
+        MINIMUM_SHOWS_FOR_SHOW_OLDER_BUTTON_TO_BE_VISIBLE &&
       product.variants.filter(
         (v) => v.startsAtUtc && !isUtcShowtimeInFuture(v.startsAtUtc),
-      ).length !== 0 && product.variants.length > 0;
+      ).length !== 0 &&
+      product.variants.length > 0;
     setShowToggleShowsInPastOption(result);
 
     const futureShows = product.variants.filter(
@@ -359,7 +363,10 @@ export default function EventEdit({
             [variantSortDirection],
           ).map((v) => (
             <React.Fragment key={v.id}>
-              {(isUtcShowtimeInFuture(v.startsAtUtc) || showOlderShows) && (
+              {(isUtcShowtimeInFuture(v.startsAtUtc) ||
+                showOlderShows ||
+                product.variants.length <
+                  MINIMUM_SHOWS_FOR_SHOW_OLDER_BUTTON_TO_BE_VISIBLE) && (
                 <>
                   <a id={`variant-${v.id}`}></a>
                   <VariantForm
