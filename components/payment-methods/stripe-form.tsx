@@ -62,10 +62,13 @@ export default function StripeForm({
         }
         const cartId = cart.id;
         await dispatch(completeCart(cartId));
+        localStorage.removeItem("cartId");
         if (onSuccessCallback) {
           onSuccessCallback(cartId);
         } else {
-          router.push(`/store/order/complete/${cartId}`);
+          router.push(
+            `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/carts/${cartId}/complete`,
+          );
         }
       } catch (e: any) {
         toast.error(extractErrorMessage(e));

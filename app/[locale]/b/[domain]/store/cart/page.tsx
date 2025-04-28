@@ -118,21 +118,8 @@ export default function Page() {
   };
 
   const onSuccess = (cart: Cart) => {
-    const productIds = cart.items.map((i) => i.variant.product_id).join(",");
-    const variantIds = cart.items.map((i) => i.variant_id).join(",");
-    const accountNames = encodeURIComponent(
-      slugify(
-        cart.items
-          .map((i) => (i.variant.product as Product).account.name)
-          .join(","),
-        { strict: true },
-      )?.toLowerCase(),
-    );
-    const productTitles = encodeURIComponent(
-      cart.items.map((i) => (i.variant.product as Product).handle).join(","),
-    );
     router.push(
-      `/store/order/complete/${cart.id}?pid=${productIds}&vid=${variantIds}&content_id=${productIds}|${variantIds}|${accountNames}&productTitles=${productTitles}`,
+      `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/carts/${cart.id}/complete`,
     );
   };
 

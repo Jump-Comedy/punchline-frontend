@@ -41,11 +41,14 @@ export default function PaypalForm({ onSuccessCallback }: PaymentFormProps) {
       });
 
       await dispatch(completeCart(cartId));
+      localStorage.removeItem("cartId");
       if (onSuccessCallback) {
         onSuccessCallback(cartId);
         setProcessing(false);
       } else {
-        router.push(`/store/order/complete/${cartId}`);
+        router.push(
+          `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/carts/${cartId}/complete`,
+        );
         setProcessing(false);
       }
     },
