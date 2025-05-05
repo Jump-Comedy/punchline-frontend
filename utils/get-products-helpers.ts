@@ -35,6 +35,7 @@ additionalStoreProductsRelations.push("product_content_blocks");
 additionalStoreProductsRelations.push("product_content_blocks.content_block");
 
 additionalStoreProductsRelations.push("brand");
+additionalStoreProductsRelations.push("brand.pages");
 additionalStoreProductsRelations.push("featured_products");
 additionalStoreProductsRelations.push("featured_products.featured_product");
 
