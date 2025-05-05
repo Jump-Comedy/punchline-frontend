@@ -260,9 +260,21 @@ const createOrFetchCart = async (thunkAPI: any): Promise<Cart | undefined> => {
     if (result !== undefined) return result;
   } else {
     try {
-      const response = await medusa.carts.retrieve(cartId);
-      thunkAPI.dispatch(assignRegion(response.cart.region));
-      return response.cart as Cart;
+      let response = await medusa.carts.retrieve(cartId);
+      if (response.cart.completed_at) {
+        const cart = await createRegionalCart(thunkAPI);
+        if (cart) {
+          thunkAPI.dispatch(assignRegion(cart.region));
+          return cart;
+        } else {
+          throw new Error(
+            "Could not create new cart when encountering completed cart",
+          );
+        }
+      } else {
+        thunkAPI.dispatch(assignRegion(response.cart.region));
+        return response.cart as Cart;
+      }
     } catch (e) {
       try {
         const result = createRegionalCart(thunkAPI);
