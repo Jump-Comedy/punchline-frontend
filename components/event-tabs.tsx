@@ -18,7 +18,7 @@ import {
   FaStar,
   FaTag,
 } from "react-icons/fa";
-import { FaRotateLeft, FaTicket } from "react-icons/fa6";
+import { FaBuildingColumns, FaRotateLeft, FaTicket } from "react-icons/fa6";
 
 type EventTabsProps = {
   activeId: string;
@@ -119,6 +119,12 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       href: createLiveViewUrl(`/live/admin/events/${product.id}/cancel-event`),
       name: "Cancel & Refund Show",
       icon: <FaRotateLeft className={"text-orange-500"} />,
+    },
+    {
+      id: "payments",
+      href: `/admin/events/${product.id}/payments`,
+      name: "Pay to a Different Bank",
+      icon: <FaBuildingColumns className={"text-gray-500"} />,
     },
   ];
   if (product.gigSheetTemplates.length) {
