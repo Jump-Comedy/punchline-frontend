@@ -26,6 +26,7 @@ import ReferrerDetector from "@components/referrer-detector";
 import StoreFooter from "@components/store-layout/store-footer";
 import { useSearchParams } from "next/navigation";
 import { useGetCustomerUserMutation } from "@store/apiSlice";
+import CartReset from "@components/cart-reset";
 
 export default function StoreLayout({ children }: any) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -91,6 +92,7 @@ export default function StoreLayout({ children }: any) {
       }}
     >
       <Suspense fallback={<Fallback />}>
+        <CartReset />
         <UtmCampaignDetector />
         <ReferrerDetector />
       </Suspense>
