@@ -666,6 +666,19 @@ export const adsSlice = createApi({
     getBrandByDomain: builder.query<{ status: string; data?: Brand }, string>({
       query: (domain) => ({ url: `/store/brands/${domain}` }),
     }),
+    getBrandByUrlInfo: builder.mutation<
+      { data: Brand; status: string },
+      {
+        slug_or_domain: string;
+        path: string;
+      }
+    >({
+      query: (payload) => ({
+        url: `/store/brands/url-info`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
     emailPassLink: builder.mutation<
       { status: string },
       {
@@ -1612,6 +1625,7 @@ export const adsSlice = createApi({
 
 // Export the auto-generated hook for the `getPosts` query endpoint
 export const {
+  useGetBrandByUrlInfoMutation,
   useGetPermissionsQuery,
   useGetLiveViewComponentPreviewMutation,
   useUpdatePaymentDestinationMutation,
