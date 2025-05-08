@@ -8,6 +8,8 @@ import EventProductDetail from "@components/event-product-detail";
 import { productTransformer } from "../transformers/getProduct";
 import structuredClone from "@ungap/structured-clone";
 import { useSearchParams } from "next/navigation";
+import { useAppDispatch } from "@store/store";
+import { setBrand } from "@store/site-slice";
 
 export default function EventProductDetailWrapper({
   productId,
@@ -19,6 +21,7 @@ export default function EventProductDetailWrapper({
   const search_params = useSearchParams();
   const variant_id = search_params.get("variant_id");
   const [product, setProduct] = useState<Product>();
+  const dispatch = useAppDispatch();
   const loadProduct = async (
     productId: string,
     cartId: string,
@@ -29,6 +32,7 @@ export default function EventProductDetailWrapper({
       regionId: regionId,
       cart_id: cartId,
     }).unwrap();
+    dispatch(setBrand(product.brand));
     product = structuredClone(product);
     if (variant_id) {
       product.variants = product.variants.filter((v) => v.id === variant_id);

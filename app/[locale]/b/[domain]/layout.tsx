@@ -7,32 +7,29 @@ import {
   setBrand,
 } from "@store/site-slice";
 import { useAppDispatch } from "@store/store";
-import { useGetBrandByDomainQuery } from "@store/adsSlice";
 import { Message } from "@components/message";
 import { useSelector } from "react-redux";
 import Favicon from "react-favicon";
 import Messages from "@components/messages";
+import { usePathname } from "next/navigation";
+import useGetBrandByUrlInfo from "@hooks/get-brand-by-url-info";
 
 export default function Layout({ children, params }: any) {
-  const domain = decodeURIComponent(params.domain);
-  const { data: brand_info } = useGetBrandByDomainQuery(domain);
+  const { brand, status } = useGetBrandByUrlInfo(params.domain, usePathname());
 
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (!brand_info || brand_info.status !== "ok") return;
-    const load = async () => {
-      dispatch(setBrand(brand_info.data));
-    };
-    load();
-  }, [brand_info]);
+    if (!status || status !== "ok" || !brand) return;
+    dispatch(setBrand(brand));
+  }, [status]);
 
   const site_favicon_image = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_favicon_image),
   );
 
-  if (!brand_info || !site_favicon_image) return <></>;
-  if (brand_info.status !== "ok")
+  if (!status || !site_favicon_image) return <></>;
+  if (status === "not_found")
     return (
       <div>
         <Message

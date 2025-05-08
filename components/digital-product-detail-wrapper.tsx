@@ -5,6 +5,8 @@ import { selectCartState } from "@store/cart-slice";
 import React, { useEffect, useState } from "react";
 import { Product } from "@models/models";
 import DigitalProductDetail from "./digital-product-detail";
+import { useAppDispatch } from "@store/store";
+import { setBrand } from "@store/site-slice";
 
 export default function DigitalProductDetailWrapper({
   productId,
@@ -14,6 +16,7 @@ export default function DigitalProductDetailWrapper({
   const [getProductDetail] = useLazyGetProductDetailQuery();
   const cart = useSelector(selectCartState);
   const [product, setProduct] = useState<Product>();
+  const dispatch = useAppDispatch();
 
   const loadProduct = async (
     productId: string,
@@ -25,6 +28,7 @@ export default function DigitalProductDetailWrapper({
       regionId: regionId,
       cart_id: cartId,
     }).unwrap();
+    dispatch(setBrand(product.brand));
     setProduct(product);
   };
 
