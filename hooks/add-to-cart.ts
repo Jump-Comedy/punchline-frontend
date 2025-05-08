@@ -61,7 +61,9 @@ export default function useAddToCart(product: Product) {
       }
       if (action === "checkout") {
         toast.success("Tickets added to cart!");
-        router.push("/store/cart");
+        router.push(
+          `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${cart?.id}`,
+        );
       } else {
         toast.success("Tickets added to cart!");
       }

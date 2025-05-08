@@ -9,8 +9,12 @@ import { getItemCount } from "../utils/cart";
 export default function CartButton() {
   const cart = useSelector(selectCartState) as Cart;
 
+  if (!cart) return <></>;
   return (
-    <Link href="/store/cart" className="group -m-2 p-2 flex items-center">
+    <Link
+      href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${cart.id}`}
+      className="group -m-2 p-2 flex items-center"
+    >
       <ShoppingCartIcon
         className="h-6 md:h-8 group-hover:opacity-80"
         aria-hidden="true"

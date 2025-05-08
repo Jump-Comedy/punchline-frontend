@@ -63,6 +63,9 @@ export default function Page() {
     if (cartId) {
       localStorage.setItem("cartId", cartId as string);
       dispatch(fetchCart());
+      router.push(
+        `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${cartId}`,
+      );
     }
   }, [cartId, dispatch]);
 
@@ -148,11 +151,12 @@ export default function Page() {
   };
 
   useEffect(() => {
-    if (cart && cart.region && !viewCartEventSent) {
-      sendGaEvent("view_cart", createViewCartPayload(cart as Cart));
-      setViewCartEventSent(true);
+    if (cart) {
+      router.push(
+        `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${cart.id}`,
+      );
     }
-  }, [cart, viewCartEventSent]);
+  }, [cart]);
 
   const updateQuantity = async (result: any) => {
     if (isApiError(result.payload)) {
