@@ -9,7 +9,7 @@ export default function SignUp() {
           headline={"Customer"}
           headlineColor={BrandColor.RED}
           subtitle={"You buy tickets to comedy shows."}
-          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/customer?returnTo=${window.location.href}`}
+          actionLink={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/customer?returnTo=${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/set-user-info?type=customer`}
           actionText={"Create Account"}
         />
 
