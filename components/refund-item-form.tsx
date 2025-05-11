@@ -218,10 +218,10 @@ export default function RefundItemForm({
                         <div>Refund Service Fee</div>
                         <div
                           className="flex tooltip tooltip-top"
-                          data-tip="Refunded services fees are charged to your Stripe account and appear as a separate transaction in Stripe."
+                          data-tip="Don't refund service fee if the customer asked you for a refund. If you are trying to cancel a show and want to refund everything, click on 'Cancel and Refund Show'"
                         >
                           <div className={"text-xs text-gray-500"}>
-                            Learn more
+                            For sure, read this
                           </div>
                         </div>
                       </div>
