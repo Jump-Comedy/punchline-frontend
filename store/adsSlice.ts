@@ -1609,11 +1609,14 @@ export const adsSlice = createApi({
         body: params,
       }),
     }),
-    getLiveViewComponentPreview: builder.mutation<{ data: string }, any>({
+    getLiveViewComponentPreview: builder.mutation<string, any>({
       query: (payload) => ({
         url: `/store/page-builder/preview`,
         method: "POST",
         body: payload,
+        responseHandler: async (response: any) => {          
+          return {data: await response.text()}      
+        },
       }),
     }),
     getPermissions: builder.query<Permission[], void>({

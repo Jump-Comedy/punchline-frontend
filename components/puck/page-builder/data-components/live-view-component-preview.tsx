@@ -7,6 +7,7 @@ export default function LiveViewComponentPreview({ config }: { config: any }) {
   const [html, setHtml] = useState<string>("hi there");
   useEffect(() => {
     getLiveViewComponentPreview(config).then((result) => {
+      // @ts-ignore
       setHtml(result?.data?.data as unknown as string);
     });
   }, [config]);
