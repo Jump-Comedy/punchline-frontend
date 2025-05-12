@@ -10,5 +10,9 @@ export default function LiveViewComponentPreview({ config }: { config: any }) {
       setHtml(result?.data?.data as unknown as string);
     });
   }, [config]);
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+  return html ? (
+    <div dangerouslySetInnerHTML={{ __html: html }} />
+  ) : (
+    <div>No content</div>
+  );
 }
