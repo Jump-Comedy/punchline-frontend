@@ -679,21 +679,6 @@ export const adsSlice = createApi({
         body: payload,
       }),
     }),
-    emailPassLink: builder.mutation<
-      { status: string },
-      {
-        order_display_id: string;
-        email: string;
-      }
-    >({
-      query: (payload) => ({
-        url: `/store/passes/send-link`,
-        method: "POST",
-        body: { ...payload },
-      }),
-      transformResponse: (response: { data: { status: string } }) =>
-        response.data,
-    }),
     unsubscribeSubscriptions: builder.mutation<{ status: string }, string[]>({
       query: (subscription_ids) => ({
         url: `/api/subscriptions/unsubscribe`,
