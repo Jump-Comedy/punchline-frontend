@@ -163,7 +163,7 @@ export default function StoreLayout({ children }: any) {
                   <div className="flow-root">
                     <Link
                       onClick={() => setMobileMenuOpen(false)}
-                      href={`/store/find-my-tickets`}
+                      href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/find-my-tickets?brand_id=${brand.id}`}
                       className="-m-2 p-2 block font-medium hover:opacity-80"
                     >
                       {find_my_tickets_label}
@@ -219,7 +219,7 @@ export default function StoreLayout({ children }: any) {
                       ))}
                     {brand.show_find_tickets_menu_item && (
                       <Link
-                        href={`/store/find-my-tickets`}
+                        href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/find-my-tickets?brand_id=${brand.id}`}
                         className={`flex items-center text-base font-medium hover:opacity-80 mr-1 ml-5`}
                       >
                         {find_my_tickets_label}
