@@ -4,6 +4,7 @@ import { Form, Formik } from "formik";
 import SubmitCancelActions from "./submit-cancel-actions";
 import { PaymentDestination } from "@models/models";
 import Link from "next/link";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 type PaymentDestinationPickerProps = {
   payment_destination_id?: string;
@@ -20,6 +21,7 @@ export default function PaymentDestinationPicker({
   onCancel,
 }: PaymentDestinationPickerProps) {
   const { payment_destinations } = usePaymentDestinations();
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   const onSubmit = async ({
     payment_destination_id,
@@ -29,7 +31,7 @@ export default function PaymentDestinationPicker({
     await onSuccess({ payment_destination_id });
   };
 
-  if (!payment_destinations) return <div>Loading...</div>;
+  if (!payment_destinations || !createLiveViewUrl) return <div>Loading...</div>;
 
   return (
     <div className="modal modal-open">
@@ -39,7 +41,7 @@ export default function PaymentDestinationPicker({
           Select from the below payment destinations or{" "}
           <Link
             className={"link"}
-            href={"/admin/accounts/payment/tipalti/entity-info"}
+            href={createLiveViewUrl("/live/payment-destinations")}
           >
             create a new one
           </Link>
