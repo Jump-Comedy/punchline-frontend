@@ -1599,8 +1599,8 @@ export const adsSlice = createApi({
         url: `/store/page-builder/preview`,
         method: "POST",
         body: payload,
-        responseHandler: async (response: any) => {          
-          return {data: await response.text()}      
+        responseHandler: async (response: any) => {
+          return { data: await response.text() };
         },
       }),
     }),
@@ -1732,7 +1732,6 @@ export const {
   useLazyGetDomainConfigQuery,
   useUpdateBrandSettingMutation,
   useUnsubscribeSubscriptionsMutation,
-  useEmailPassLinkMutation,
   useGetBrandByDomainQuery,
   useUpdateCampaignAmplifyMutation,
   useLazyGetCampaignFromAmplifyQuery,
