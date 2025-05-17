@@ -5,16 +5,25 @@ import getRewritePath from "@utils/get-rewrite-path";
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { routing } from "./i18n/routing";
+
+const enable_event_page_with_no_seating_direct = false;
+
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
 
   // Handle /e/ paths with
-  if (request.nextUrl.pathname.startsWith('/e/') && request.nextUrl.searchParams.get('live_view_redirect') !== 'true') {
+  if (
+    enable_event_page_with_no_seating_direct &&
+    request.nextUrl.pathname.startsWith("/e/") &&
+    request.nextUrl.searchParams.get("live_view_redirect") !== "true"
+  ) {
     // Remove locale prefix for the redirect
-    const newUrl = new URL(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${request.nextUrl.pathname}`);
+    const newUrl = new URL(
+      `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${request.nextUrl.pathname}`,
+    );
     // Copy all search params except live_view_redirect
     request.nextUrl.searchParams.forEach((value, key) => {
-      if (key !== 'live_view_redirect') {
+      if (key !== "live_view_redirect") {
         newUrl.searchParams.set(key, value);
       }
     });
