@@ -8,6 +8,19 @@ import { routing } from "./i18n/routing";
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
 
+  // Handle /e/ paths with
+  if (request.nextUrl.pathname.startsWith('/e/') && request.nextUrl.searchParams.get('live_view_redirect') !== 'true') {
+    // Remove locale prefix for the redirect
+    const newUrl = new URL(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${request.nextUrl.pathname}`);
+    // Copy all search params except live_view_redirect
+    request.nextUrl.searchParams.forEach((value, key) => {
+      if (key !== 'live_view_redirect') {
+        newUrl.searchParams.set(key, value);
+      }
+    });
+    return NextResponse.redirect(newUrl);
+  }
+
   // Clone the request headers so that we don't modify the original headers object
   const requestHeaders = new Headers(request.headers);
 
