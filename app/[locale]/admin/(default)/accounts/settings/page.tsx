@@ -17,6 +17,8 @@ import {
 import GridHeader from "@components/grid-header";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import useLogoutAdminUser from "@hooks/logout-admin-user";
+import { PageName } from "@components/page-name";
+import Link from "next/link";
 
 export default function Page() {
   const { account, refetch } = useAccount();
@@ -41,6 +43,11 @@ export default function Page() {
   if (!account) return <div>Loading...</div>;
   return (
     <>
+      <PageName title={"Account Settings"} />
+      <p className={"mb-4"}>
+        Here you can change the account name, email, and other settings.
+        For more settings including visual design, domains and a lot more, go to <Link className="link" href={"/admin/brands"}>brand settings</Link>.
+      </p>
       <div className={"flex flex-col"}>
         <GridHeader title={"Basic Account Settings"} />
         <GridItem
