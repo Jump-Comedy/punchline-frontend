@@ -74,8 +74,11 @@ export function useAdminUser(
       }
 
       if (token_in_query_string) {
-        router.replace(window.location.pathname);
-      }
+        const url = new URL(window.location.href);
+        url.searchParams.delete('token');
+        
+        // url.search will be empty string '' if no params remain
+        router.replace(url.pathname + url.search);      }
 
       if (user) {
         dispatch(setAdmin(user));
