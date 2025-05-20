@@ -18,10 +18,11 @@ import { DigitalProductComponent } from "@components/puck/page-builder/component
 import { WebImage } from "@components/puck/page-builder/components/image";
 import { EventProductComponent } from "@components/puck/page-builder/components/event";
 import { EventList } from "@components/puck/page-builder/components/event-list";
-
+import { MailingListSignup } from "@components/puck/page-builder/components/mailing-list-signup";
 const config: Config = {
   components: {
-    EventList,
+    // MailingListSignup,
+    // EventList,
     ProductComponent: DigitalProductComponent,
     EventComponent: EventProductComponent,
     UpcomingEvents,
