@@ -95,8 +95,13 @@ const nextConfig = {
       },
       {
         source: "/join/:slug",
-        destination: "/store/join/:slug",
-        permanent: true,
+        destination: `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/join/:slug`,
+        permanent: false,
+      },
+      {
+        source: "/store/join/:slug",
+        destination: `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/join/:slug`,
+        permanent: false,
       },
       {
         source: "/about",
