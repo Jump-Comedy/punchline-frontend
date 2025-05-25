@@ -12,7 +12,7 @@ export default function CartButton() {
   if (!cart) return <></>;
   return (
     <Link
-      href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${cart.id}`}
+      href={`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart`}
       className="group -m-2 p-2 flex items-center"
     >
       <ShoppingCartIcon
