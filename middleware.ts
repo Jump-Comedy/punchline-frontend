@@ -6,7 +6,7 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { routing } from "./i18n/routing";
 
-const enable_event_page_with_no_seating_direct = false;
+const enable_event_page_with_no_seating_direct = true;
 
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
