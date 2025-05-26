@@ -165,7 +165,10 @@ export default function SeatSelector() {
                     className={"btn btn-error"}
                     onClick={() => {
                       setShowSeatSelector(false);
-                      router.push(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/carts/reset-seating`);
+                      localStorage.removeItem("cartId");
+                      router.push(
+                        `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/carts/reset-seating`,
+                      );
                     }}
                   >
                     Cancel & Start Over
