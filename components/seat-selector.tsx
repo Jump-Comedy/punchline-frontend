@@ -161,10 +161,15 @@ export default function SeatSelector() {
                 </div>
 
                 <div className={"flex gap-x-2"}>
-                  <CancelCart
+                  <button
                     className={"btn btn-error"}
-                    onCancel={() => setShowSeatSelector(false)}
-                  />
+                    onClick={() => {
+                      setShowSeatSelector(false);
+                      router.push(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/carts/reset-seating`);
+                    }}
+                  >
+                    Cancel & Start Over
+                  </button>
                   <button
                     className={"btn btn-primary"}
                     onClick={saveSeatSelection}
