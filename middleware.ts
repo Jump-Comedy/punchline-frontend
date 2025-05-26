@@ -6,14 +6,11 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { routing } from "./i18n/routing";
 
-const enable_event_page_with_no_seating_direct = true;
-
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
 
   // Handle /e/ paths with
   if (
-    enable_event_page_with_no_seating_direct &&
     request.nextUrl.pathname.startsWith("/e/") &&
     request.nextUrl.searchParams.get("live_view_redirect") !== "true"
   ) {
