@@ -18,8 +18,20 @@ export default function SeatSelectorPage({
   }, [params.cartId, dispatch]);
 
   return (
-    <div className={"text-2xl flex w-full items-center justify-center"}>
-      <div>Seat Selector</div>
+    <div
+      className={
+        "text-2xl flex flex-col gap-4 w-full items-center justify-center"
+      }
+    >
+      <div className={"mb-4"}>Seat Selector</div>
+      <div className={"flex gap-x-2 place-content-center items-center"}>
+        <div>
+          <span className="text-white loading loading-ring loading-lg"></span>
+          <span className="text-white loading loading-ring loading-lg"></span>
+          <span className="text-white loading loading-ring loading-lg"></span>
+          <span className="text-white loading loading-ring loading-lg"></span>
+        </div>
+      </div>{" "}
     </div>
   );
 }
