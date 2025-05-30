@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../../amplify"
+		},
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../punchline-backend"
+		}
+	],
+	"settings": {}
+}

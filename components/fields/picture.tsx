@@ -12,6 +12,7 @@ type PictureProps = {
   onSave: (url: string) => Promise<void>;
   onRemove?: () => Promise<void>;
   validate_square?: boolean;
+  children?: React.ReactNode;
 };
 export default function Picture({
   validate_square,
@@ -19,6 +20,7 @@ export default function Picture({
   label,
   value,
   onSave,
+  children,
 }: PictureProps) {
   return (
     <GridItem label={label}>
@@ -44,6 +46,7 @@ export default function Picture({
               </div>
             )}
             {!value && "No image exists"}
+            {children && <div className="flex items-center">{children}</div>}
           </div>
         }
       >
