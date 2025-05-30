@@ -40,9 +40,8 @@ export default function StoreFooter({
             className={`py-10 md:flex md:items-center md:justify-between`}
           >
             <div className="flex gap-4">
-              <p className="text-sm">
-                &copy; {new Date().getFullYear()} All Rights Reserved - A
-                Property of My Comedy Tickets Inc.
+              <p className="text-xs text-gray-500">
+                &copy; {new Date().getFullYear()} All Rights Reserved
               </p>
               <a className={"text-sm"} href={"/terms-of-use.html"}>
                 Terms of Use
