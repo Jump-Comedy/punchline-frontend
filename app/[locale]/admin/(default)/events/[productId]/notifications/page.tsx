@@ -53,7 +53,6 @@ export default function Page({ params }: any) {
       <TableActionHeader
         onClick={() => setShowAddModal(true)}
         linkText={"Add Email"}
-        title={"Notifications"}
         description={
           "By default when a new order happens we only notify the person who created the event. You can add additional emails which will get notified whenever there is a new order for this event."
         }
@@ -88,7 +87,7 @@ export default function Page({ params }: any) {
       ) : (
         <EmptyListState
           list={items}
-          message={"No notifications found for this event."}
+          message={"No additional notifications emails added for this event."}
         />
       )}
       {showAddModal && (
