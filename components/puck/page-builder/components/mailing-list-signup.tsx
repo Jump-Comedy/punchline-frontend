@@ -6,19 +6,18 @@ import account from "../fields/account";
 import { Account } from "@models/models";
 export type MailingListSignupProps = {
   mailing_list_id: string;
-  account?: Account;
 };
 
 export const MailingListSignup: ComponentConfig<MailingListSignupProps> =
   {
     label: "Mailing List Signup (Beta)",
     fields: {
-      account: account,
       mailing_list_id: {
         type: "custom",
-        render: ({ onChange }) => (
-          <SelectMailingListId onSelectMailingList={onChange} />
-        ),
+        render: ({ onChange }) => {
+          console.log("HERE")
+         return  <SelectMailingListId onSelectMailingList={onChange} />
+        },
       }
     },
     defaultProps: {
@@ -28,15 +27,16 @@ export const MailingListSignup: ComponentConfig<MailingListSignupProps> =
     render: ({
       mailing_list_id,
     }: MailingListSignupProps) => {
-      if (!mailing_list_id || !account) return <div>Select a mailing list</div>;
+      console.log("HERE 2")
+      if (!mailing_list_id) return <div>Select a mailing list</div>;
+      console.log("HERE 3", mailing_list_id)
       return (
         <LiveViewComponentPreview
         config={{
           type: "MailingListSignup",
           props: {
             id: "mailing_list_signup",
-            account: account,
-            brand_id: localStorage.getItem("brand_id"),
+            mailing_list_id: mailing_list_id
           },
         }}
       />
