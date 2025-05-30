@@ -5,6 +5,7 @@ import usePlatformUrl from "@hooks/platform-url";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 import {
   FaBarcode,
+  FaBell,
   FaBullseye,
   FaCopy,
   FaDollarSign,
@@ -13,6 +14,7 @@ import {
   FaFileAlt,
   FaGift,
   FaGlobe,
+  FaImages,
   FaReceipt,
   FaRocket,
   FaStar,
@@ -115,6 +117,18 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
       icon: <FaBarcode className={"text-purple-500"} />,
     },
     {
+      id: "images",
+      href: createLiveViewUrl(`/live/admin/products/${product.id}/images`),
+      name: "Manage Images",
+      icon: <FaImages className={"text-red-400"} />,
+    },
+    {
+      id: "notifications",
+      href: `/admin/events/${product.id}/notifications`,
+      name: "Add Emails To Notify",
+      icon: <FaBell className={"text-blue-600"} />,
+    },
+    {
       id: "cancel-show",
       href: createLiveViewUrl(`/live/admin/events/${product.id}/cancel-event`),
       name: "Cancel & Refund Show",
@@ -139,7 +153,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     <div className={"flex just justify-end pr-2"}>
       <div className={"flex flex-col"}>
         <div className="dropdown dropdown-end">
-          <label tabIndex={0} className="m-1 btn btn-accent">
+          <label tabIndex={0} className="m-1 btn btn-sm btn-accent">
             Event Options
           </label>
           <ul
