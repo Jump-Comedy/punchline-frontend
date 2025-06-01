@@ -548,6 +548,28 @@ export default function VariantForm({
                   </div>
                 </GridItem>
                 <VariantThumbnail variant={variant} onSave={onSave} />
+                <GridItem
+                  label={"Enable Discount Codes"}
+                  tooltip={
+                    "When on, discount codes you create for this item or at the account level will work. When off, no discount codes will work for this item. This is useful in cases where you issue a lot of account-level discount codes but for some reason don't want one item to be eligible for them."
+                  }
+                >
+                  <EditableToggleField
+                    defaultChecked={
+                      variant.discount_codes_enabled
+                    }
+                    offValue={false}
+                    onValue={true}
+                    onText={`Discount codes you create are enabled for this item.`}
+                    offText={`Discount codes are disabled for this item.`}
+                    onSave={async (value: string) => {
+                      await handleVariantAttributeSave({
+                        name: "discount_codes_enabled",
+                        value,
+                      });
+                    }}
+                  />
+                </GridItem>
               </div>
             )}
           </div>
