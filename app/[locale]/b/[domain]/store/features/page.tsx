@@ -16,7 +16,7 @@ export default async function Page() {
         <div className={"flex gap-x-4"}>
           <Link
             className={"my-4 btn btn-primary"}
-            href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/admin`}
+            href={`${process.env.NEXT_PUBLIC_MEDUSA_BASE_URL}/mct/signup/admin?returnTo=${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/set-user-info`}
           >
             Sign Up (takes 30 seconds)
           </Link>
