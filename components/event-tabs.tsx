@@ -27,9 +27,9 @@ type EventTabsProps = {
   product: Product;
 };
 export function EventTabs({ product, activeId }: EventTabsProps) {
-  const { makeBrandAwareUrl } = usePlatformUrl();
+  const { makeBrandAwareUrl, makeUrl } = usePlatformUrl();
   const { createLiveViewUrl } = useLiveViewUrl();
-  if (!makeBrandAwareUrl || !createLiveViewUrl) return <></>;
+  if (!makeUrl || !createLiveViewUrl) return <></>;
 
   const tabs: Tab[] = [
     {
@@ -174,7 +174,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
           <Link
             target={"_blank"}
             className={"text-xs"}
-            href={makeBrandAwareUrl(product.brand, `/e/${product.handle}`)}
+            href={makeUrl(`/e/${product.handle}`)}
           >
             View Event Page
           </Link>
