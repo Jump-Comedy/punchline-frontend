@@ -12,7 +12,8 @@ export function middleware(request: NextRequest) {
   // Handle /e/ and /x/ paths with
   if (
     (request.nextUrl.pathname.startsWith("/e/") ||
-      request.nextUrl.pathname.startsWith("/x/")) &&
+      request.nextUrl.pathname.startsWith("/x/") ||
+      request.nextUrl.pathname.startsWith("/v/")) &&
     request.nextUrl.searchParams.get("live_view_redirect") !== "true"
   ) {
     // Remove locale prefix for the redirect
