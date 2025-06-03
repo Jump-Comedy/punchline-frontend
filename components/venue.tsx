@@ -88,7 +88,7 @@ export function Venue({ venue, show_map = false }: VenueProps) {
                   borderColor: card_text_color,
                 }}
                 className="btn btn-outline btn-xs hover:opacity-60"
-                href={`/x/${venue.slug}`}
+                href={`/v/${venue.slug}`}
               >
                 See more events at this venue
               </Link>
