@@ -380,7 +380,7 @@ export default function Page({ params }: any) {
           }}
         />
       </GridItem>
-      <GridHeader title={"Website Color Settings (Applied to Custom Domains)"}>
+      <GridHeader title={"Website Color Settings"}>
         {brand.domain && (
           <a
             className={"btn btn-accent btn-xs"}
