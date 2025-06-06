@@ -40,8 +40,8 @@ export default function Page() {
     <div>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={createLiveViewUrl("/live/admin/mailing-list")}
-          text={"Mailing List"}
+          href={createLiveViewUrl("/live/admin/mailing-lists")}
+          text={"Mailing Lists"}
         />
         <BreadcrumbsLastItem text={"Labels"} />
       </BreadcrumbsWrapper>

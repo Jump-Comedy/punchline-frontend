@@ -37,8 +37,14 @@ export default function Page({ params }: any) {
     <>
       <BreadcrumbsWrapper>
         <BreadcrumbsLink
-          href={createLiveViewUrl("/live/admin/mailing-list")}
-          text={"Mailing List"}
+          href={createLiveViewUrl("/live/admin/mailing-lists")}
+          text={"Mailing Lists"}
+        />
+        <BreadcrumbsLink
+          href={createLiveViewUrl(
+            `/live/admin/mailing-lists/${params.listId}`,
+          )}
+          text={"View Mailing List"}
         />
         <BreadcrumbsLastItem text={"Email Summaries"} />
       </BreadcrumbsWrapper>

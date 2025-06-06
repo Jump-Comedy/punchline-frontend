@@ -175,8 +175,8 @@ const getNav = (): NavItem[] => [
     is_live_view: true,
   },
   {
-    name: "Mailing List",
-    href: "/live/admin/mailing-list",
+    name: "Mailing Lists",
+    href: "/live/admin/mailing-lists",
     icon: FaMailBulk,
     current: false,
     roles: [ROLE_ADMIN],
