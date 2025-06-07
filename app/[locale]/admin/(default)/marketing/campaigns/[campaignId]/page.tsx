@@ -15,6 +15,7 @@ import { selectAccount } from "@store/account-slice";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useUpdateCampaignAmplifyMutation } from "@store/adsSlice";
 import useLiveViewUrl from "@hooks/create-liveview-url";
+import UpdateMailingList from "@components/puck/page-builder/components/update-mailing-list";
 
 export default function Page({ params }: any) {
   const [updateCampaign] = useUpdateCampaignMutation();
@@ -61,6 +62,7 @@ export default function Page({ params }: any) {
   return (
     <div>
       <CampaignSteps step={3} />
+      <UpdateMailingList campaign_id={initialValues.id as string} mailing_list_id={initialValues.mailing_list_id as string} />
       <Formik
         enableReinitialize={true}
         initialValues={initialValues}

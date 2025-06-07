@@ -385,6 +385,7 @@ export type MailingList = {
 export type Campaign = {
   name: string;
   id: string;
+  mailing_list_id: string;
   account: Account;
   created_at: Date;
   updated_at: Date;

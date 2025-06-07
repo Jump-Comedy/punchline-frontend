@@ -1,9 +1,9 @@
 "use client";
 import * as React from "react";
 import { PageNameNew } from "@components/page-name-new";
-import useMailingList from "@hooks/mailing-list";
+import useMailingList from "@hooks/mailing-lists";
 import { useErrorHandler } from "@hooks/error-handler";
-import { useCreateMailingListWelcomeEmailMutation } from "@store/adsSlice";
+import { useCreateMailingListWelcomeEmailMutation, useGetMailingListQuery } from "@store/adsSlice";
 import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
@@ -20,7 +20,8 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page({ params }: any) {
-  const { mailing_list, refetch } = useMailingList();
+  const { data: mailing_list, refetch } = useGetMailingListQuery(params.listId);
+
   const [createWelcomeEmail] = useCreateMailingListWelcomeEmailMutation();
   const { sendTestEmail } = useSendTestEmail();
   const { updateEmailSetting } = useUpdateEmailSetting();

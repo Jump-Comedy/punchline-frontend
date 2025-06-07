@@ -34,6 +34,7 @@ import useAdminEvents from "@hooks/admin-events";
 
 export type CampaignValues = {
   id?: string;
+  mailing_list_id?: string;
   name?: string;
   body?: string;
   replyToEmail?: string;

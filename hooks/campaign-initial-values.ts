@@ -22,6 +22,7 @@ export default function useCampaignInitialValues(campaignId: string) {
           await getCampaignFromAmplify(campaignId).unwrap();
         setInitialValues({
           id: campaign.id,
+          mailing_list_id: campaign.mailing_list_id,
           name: campaign.name,
           subject: campaign.subject,
           fromEmailName: campaign.fromEmailName

@@ -1,15 +1,16 @@
 "use client";
 import * as React from "react";
-import useMailingList from "@hooks/mailing-list";
+import useMailingList from "@hooks/mailing-lists";
 import { useRouter } from "next/navigation";
 import useUpdateEmailContent from "@hooks/update-email-content";
 import { Form, Formik } from "formik";
 import HtmlBuilder from "@components/html-builder";
 import { useState } from "react";
 import Link from "next/link";
+import { useGetMailingListQuery } from "@store/adsSlice";
 
-export default function Page() {
-  const { mailing_list } = useMailingList();
+export default function Page({ params }: any) {
+  const { data: mailing_list } = useGetMailingListQuery(params.listId);
   const router = useRouter();
   const [editor, setEditor] = useState();
 
