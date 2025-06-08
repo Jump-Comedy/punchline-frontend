@@ -26,6 +26,7 @@ import {
 } from "@utils/seating-map/seat";
 import { useLazyGetSeatPricesQuery } from "@store/adsSlice";
 import { useErrorHandler } from "@hooks/error-handler";
+import _ from "lodash";
 
 export type BlockSeatsValues = {
   seatIds: string[];
@@ -278,14 +279,22 @@ export default function VariantSeatingManager({
           >
             {(props) => (
               <Form>
-                {variant.prices.map((p, i) => (
-                  <div key={p.id} className={"grid grid-cols-2"}>
-                    <TextInput
-                      name={`prices[${i}].amount`}
-                      label={`${p.currency_code.toUpperCase()} Price`}
-                    />
-                  </div>
-                ))}
+                {_.uniqBy(variant.prices, (p) => p.currency_code).map(
+                  (p, i) => (
+                    <div key={p.id} className={"grid grid-cols-2"}>
+                      <TextInput
+                        name={`prices[${i}].amount`}
+                        label={`${p.currency_code.toUpperCase()} Price`}
+                      />
+                    </div>
+                  ),
+                )}
+
+                <TextInput
+                  placeholder={"Optional"}
+                  name={`seat_description`}
+                  label={`Seat Description`}
+                />
 
                 <div className={"modal-action"}>
                   <button
