@@ -21,7 +21,7 @@ const Variable = ({
           <div className={"font-semibold"}>&#123;&#123;{name}&#125;&#125;</div>
           <div>
             <CopyToClipboard
-              text={`{{${name}}`}
+              text={`{{${name}}}`}
               message={"Variable copied to clipboard"}
             >
               <FaCopy className={"text-gray-500"} />
