@@ -555,9 +555,7 @@ export default function VariantForm({
                   }
                 >
                   <EditableToggleField
-                    defaultChecked={
-                      variant.discount_codes_enabled
-                    }
+                    defaultChecked={variant.discount_codes_enabled}
                     offValue={false}
                     onValue={true}
                     onText={`Discount codes you create are enabled for this item.`}

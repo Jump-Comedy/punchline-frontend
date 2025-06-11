@@ -621,6 +621,7 @@ export type SeatPrice = {
   currency_code: string;
   amount: number;
   seat_identifier: string;
+  seat_description: string;
 };
 
 export type ProductCategoryRestriction = {

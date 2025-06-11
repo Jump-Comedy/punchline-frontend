@@ -34,7 +34,7 @@ export default function Page({ params }: any) {
       ),
     );
   }, [order, params.orderId]);
-  const {createLiveViewUrl} = useLiveViewUrl()
+  const { createLiveViewUrl } = useLiveViewUrl();
   if (!order || !createLiveViewUrl) return <></>;
   return (
     <>

@@ -2,7 +2,6 @@ import Tabs, { Tab } from "./tabs";
 import { EventListFilterTypes } from "../models/models";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 
-
 export function EventFilterTabs({
   activeId,
 }: {
@@ -28,7 +27,11 @@ export function EventFilterTabs({
       href: createLiveViewUrl("/live/events?filter_type=show-favorites"),
       name: "Starred",
     },
-    { id: EventListFilterTypes.SHOW_ALL, href: createLiveViewUrl("/live/events?filter_type=show-all"), name: "All" },
+    {
+      id: EventListFilterTypes.SHOW_ALL,
+      href: createLiveViewUrl("/live/events?filter_type=show-all"),
+      name: "All",
+    },
     {
       id: EventListFilterTypes.CALENDAR,
       href: "/admin/events/calendar",

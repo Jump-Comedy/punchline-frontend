@@ -3,7 +3,10 @@ import * as React from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useMailingList from "@hooks/mailing-lists";
 import { useErrorHandler } from "@hooks/error-handler";
-import { useCreateMailingListWelcomeEmailMutation, useGetMailingListQuery } from "@store/adsSlice";
+import {
+  useCreateMailingListWelcomeEmailMutation,
+  useGetMailingListQuery,
+} from "@store/adsSlice";
 import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
@@ -51,9 +54,7 @@ export default function Page({ params }: any) {
           text={"Mailing Lists"}
         />
         <BreadcrumbsLink
-          href={createLiveViewUrl(
-            `/live/admin/mailing-lists/${params.listId}`,
-          )}
+          href={createLiveViewUrl(`/live/admin/mailing-lists/${params.listId}`)}
           text={"View Mailing List"}
         />
         <BreadcrumbsLastItem text={"Welcome Email"} />

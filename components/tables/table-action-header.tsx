@@ -12,7 +12,9 @@ export default function TableActionHeader(props: TableActionHeaderProps) {
   return (
     <div className="sm:flex sm:items-center">
       <div className="sm:flex-auto">
-        {props.title && <h1 className="text-xl font-semibold text-gray-900">{props.title}</h1>}
+        {props.title && (
+          <h1 className="text-xl font-semibold text-gray-900">{props.title}</h1>
+        )}
         <p className="mt-2 text-sm text-gray-700">{props.description}</p>
       </div>
       {((props.linkHref && props.linkText) ||

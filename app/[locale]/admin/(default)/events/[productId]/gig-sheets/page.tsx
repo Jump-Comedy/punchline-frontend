@@ -81,12 +81,16 @@ export default function Page({ params }: any) {
     }
   };
 
-  if (!gigSheetTemplate || !product || !createLiveViewUrl) return <div>Loading...</div>;
+  if (!gigSheetTemplate || !product || !createLiveViewUrl)
+    return <div>Loading...</div>;
   return (
     <div>
       <EventTabs activeId={"gig-sheets"} product={product} />
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

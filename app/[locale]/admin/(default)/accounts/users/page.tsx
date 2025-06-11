@@ -25,7 +25,7 @@ export default function Page() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [accountPrivilege, setAccountPrivilege] = useState<AccountPrivilege>();
   const account = useSelector(selectAccount);
-  const {id} = useAdminUser();
+  const { id } = useAdminUser();
   const [addAccountPrivilege] = useAddAccountPrivilegeMutation();
   const [updateAccountPrivilege] = useUpdateAccountPrivilegeMutation();
   const [deleteAccountPrivilege] = useDeleteAccountPrivilegeMutation();

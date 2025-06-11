@@ -23,11 +23,21 @@ export declare const setAssetPath: (path: string) => void;
  * (<meta name="csp-nonce" content="{ nonce value here }" />) which
  * will result in the same behavior.
  */
-export declare const setNonce: (nonce: string) => void
+export declare const setNonce: (nonce: string) => void;
 
 export interface SetPlatformOptions {
   raf?: (c: FrameRequestCallback) => number;
-  ael?: (el: EventTarget, eventName: string, listener: EventListenerOrEventListenerObject, options: boolean | AddEventListenerOptions) => void;
-  rel?: (el: EventTarget, eventName: string, listener: EventListenerOrEventListenerObject, options: boolean | AddEventListenerOptions) => void;
+  ael?: (
+    el: EventTarget,
+    eventName: string,
+    listener: EventListenerOrEventListenerObject,
+    options: boolean | AddEventListenerOptions,
+  ) => void;
+  rel?: (
+    el: EventTarget,
+    eventName: string,
+    listener: EventListenerOrEventListenerObject,
+    options: boolean | AddEventListenerOptions,
+  ) => void;
 }
 export declare const setPlatformOptions: (opts: SetPlatformOptions) => void;

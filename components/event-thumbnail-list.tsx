@@ -38,15 +38,15 @@ export default function EventThumbnailList({
               >
                 {" "}
                 <CityName venue={product.venueArrangement.venue} />
-                  <div className="relative h-[250px]">
-                    <Image
-                      priority={index < 12}
-                      src={product.thumbnail as string}
-                      alt={product.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
+                <div className="relative h-[250px]">
+                  <Image
+                    priority={index < 12}
+                    src={product.thumbnail as string}
+                    alt={product.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
                 <div className="flex-1 p-4 space-y-2 flex flex-col">
                   <h3 className="text-sm font-medium text-gray-900">
                     <Link href={`/e/${product.handle}`}>

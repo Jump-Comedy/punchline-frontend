@@ -1608,7 +1608,10 @@ export const adsSlice = createApi({
       query: (accountId) => ({ url: `/api/permissions` }),
       transformResponse: (response: { data: Permission[] }) => response.data,
     }),
-    updateMailingList: builder.mutation<void, { campaign_id: string; mailing_list_id: string }>({
+    updateMailingList: builder.mutation<
+      void,
+      { campaign_id: string; mailing_list_id: string }
+    >({
       query: (params) => ({
         url: `/api/campaigns/${params.campaign_id}/mailing-list`,
         method: "POST",

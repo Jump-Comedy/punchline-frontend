@@ -96,15 +96,31 @@ export default function EventEdit({
       </PageSectionHeader>
       <ProductStatus product={product} onSave={onSave} />
       <ProductThumbnail product={product} onSave={onSave} />
-      <GridItem label={"Additional Images"} tooltip={"In addition to the main poster, you can add multiple images to the event. These will be shown on the event page."}>
-      <div className="flex items-center gap-x-2">
-        <div>
-          <img className="h-8" src="https://cdn-icons-png.flaticon.com/512/10786/10786066.png"/>
+      <GridItem
+        label={"Additional Images"}
+        tooltip={
+          "In addition to the main poster, you can add multiple images to the event. These will be shown on the event page."
+        }
+      >
+        <div className="flex items-center gap-x-2">
+          <div>
+            <img
+              className="h-8"
+              src="https://cdn-icons-png.flaticon.com/512/10786/10786066.png"
+            />
+          </div>
+          <div>
+            <a
+              className="link"
+              href={createLiveViewUrl(
+                `/live/admin/products/${product.id}/images`,
+              )}
+            >
+              Add multiple images
+            </a>
+            .
+          </div>
         </div>
-        <div>
-            <a className="link" href={createLiveViewUrl(`/live/admin/products/${product.id}/images`)}>Add multiple images</a>.
-        </div>
-      </div>
       </GridItem>
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />

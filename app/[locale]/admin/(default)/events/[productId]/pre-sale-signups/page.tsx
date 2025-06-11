@@ -18,7 +18,10 @@ export default function Page({ params }: any) {
   return (
     <>
       <BreadcrumbsWrapper>
-        <BreadcrumbsLink href={createLiveViewUrl("/live/events")} text={"Manage Events"} />
+        <BreadcrumbsLink
+          href={createLiveViewUrl("/live/events")}
+          text={"Manage Events"}
+        />
         <BreadcrumbsLink
           href={`/admin/events/${product.id}/edit`}
           text={"Edit Event"}

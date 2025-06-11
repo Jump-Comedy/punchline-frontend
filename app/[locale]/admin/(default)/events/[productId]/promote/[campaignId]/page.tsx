@@ -49,7 +49,10 @@ export default function Page({ params }: any) {
     <>
       <PromoteEventsHeader product={product} />
       <CampaignSteps step={3} skipDesignSelect={true} />
-      <UpdateMailingList campaign_id={initialValues.id as string} mailing_list_id={initialValues.mailing_list_id as string} />
+      <UpdateMailingList
+        campaign_id={initialValues.id as string}
+        mailing_list_id={initialValues.mailing_list_id as string}
+      />
       <Formik
         enableReinitialize={true}
         initialValues={initialValues}

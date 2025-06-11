@@ -4,7 +4,7 @@ import { useLazyGetAccountAnalyticsElementsQuery } from "@store/adsSlice";
 import { AnalyticsElement } from "@models/models";
 
 export default function useAccountAnalyticsElements() {
-  const {account} = useAccount();
+  const { account } = useAccount();
   const [analyticsElements, setAnalyticsElements] =
     useState<AnalyticsElement[]>();
   const [getAccountAnalyticsElements] =

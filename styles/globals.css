@@ -121,10 +121,13 @@ ul[role="navigation"] li.selected a {
 }
 
 /* For TipTap editor */
-li > p { margin: 0 !important; display: inline;}
+li > p {
+  margin: 0 !important;
+  display: inline;
+}
 
 .label-text {
-  color: inherit
+  color: inherit;
 }
 
 input.rich-text-editor-control[type="color"] {

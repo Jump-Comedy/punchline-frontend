@@ -4,7 +4,6 @@ import * as React from "react";
 import { selectAccount } from "../store/account-slice";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 
-
 export default function AccountSelector() {
   const { data: accounts = [] } = useGetAccountsQuery();
   const account = useSelector(selectAccount);
