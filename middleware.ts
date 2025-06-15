@@ -8,10 +8,10 @@ import { routing } from "./i18n/routing";
 
 const redirectMap = {
   "tickets.ugcomedy.com": "/b/Underground",
-  "tickets.hecklers.com": "/b/hecklers",
+  "tickets.hecklers.ca": "/b/hecklers",
   "tickets.ok-dope.com": "/b/ok-dope",
   "tickets.thecomedyshack.com": "/b/thecomedyshack",
-  "tickets.thecomedyinn.com": "/e/jan2025a"
+  "tickets.comedyinn.com": "/e/jan2025a"
 }
 
 export function middleware(request: NextRequest) {
