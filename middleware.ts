@@ -8,13 +8,14 @@ import { routing } from "./i18n/routing";
 
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
-
+  const hostname = request.headers.get("host")
   // Handle /e/ and /x/ paths with
   if (
     (request.nextUrl.pathname.startsWith("/e/") ||
       request.nextUrl.pathname.startsWith("/x/") ||
       request.nextUrl.pathname.startsWith("/v/") ||
-      request.nextUrl.pathname.startsWith("/b/")
+      request.nextUrl.pathname.startsWith("/b/") ||
+      (request.nextUrl.pathname == "/" && hostname === process.env.NEXT_PUBLIC_ROOT_DOMAIN)
     ) &&
     request.nextUrl.searchParams.get("live_view_redirect") !== "true"
   ) {
