@@ -118,6 +118,16 @@ const nextConfig = {
         destination: "/store/play/:contestId",
         permanent: true,
       },
+      {
+        source: "/",
+        destination: "https://tix.jumpcomedy.com/b/Underground",
+        has: [
+          {
+            type: 'host',
+            value: 'tickets.ugcomedy.com'
+          }
+        ]
+      }
     ];
     return slug_redirects.concat(core_redirects);
   },
