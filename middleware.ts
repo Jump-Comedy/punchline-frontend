@@ -14,7 +14,7 @@ export function middleware(request: NextRequest) {
     (request.nextUrl.pathname.startsWith("/e/") ||
       request.nextUrl.pathname.startsWith("/x/") ||
       request.nextUrl.pathname.startsWith("/v/") ||
-      request.nextUrl.pathname.startsWith("/b/full-pint-comedy")
+      request.nextUrl.pathname.startsWith("/b/")
     ) &&
     request.nextUrl.searchParams.get("live_view_redirect") !== "true"
   ) {
