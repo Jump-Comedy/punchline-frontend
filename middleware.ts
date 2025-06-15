@@ -6,6 +6,14 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { routing } from "./i18n/routing";
 
+const redirectMap = {
+  "tickets.ugcomedy.com": "/b/Underground",
+  "tickets.hecklers.com": "/b/hecklers",
+  "tickets.ok-dope.com": "/b/ok-dope",
+  "tickets.thecomedyshack.com": "/b/thecomedyshack",
+  "tickets.thecomedyinn.com": "/e/jan2025a"
+}
+
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
   let hostname = request.headers.get("host");
@@ -32,8 +40,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl);
   }
 
-  if (hostname === 'tickets.ugcomedy.com' && request.nextUrl.pathname === '/') {
-    return NextResponse.redirect('https://tix.jumpcomedy.com/b/Underground', 301)
+  if (hostname && redirectMap[hostname as keyof typeof redirectMap] && request.nextUrl.pathname === '/') {
+    return NextResponse.redirect(`https://tix.jumpcomedy.com${redirectMap[hostname as keyof typeof redirectMap]}`, 301)
   }
 
   // Clone the request headers so that we don't modify the original headers object
