@@ -69,27 +69,8 @@ export default function Page({ params }: any) {
           {(props: any) => <TextInput name={"value"} />}
         </EditableField>
       </GridItem>
-      <GridItem label={"Domain"}>
-        <div className={"flex flex-col md:flex-row items-center gap-x-2"}>
-          <div>
-            <EditableField
-              initialValues={{ value: brand.domain, name: "domain" }}
-              display={brand.domain}
-              onSave={handleUpdateBrandSetting}
-              emptyDisplay={"Add Domain"}
-            >
-              {(props: any) => <TextInput name={"value"} />}
-            </EditableField>
-          </div>
-          {brand.domain && (
-            <div>
-              <DomainStatus domain={brand.domain} />
-            </div>
-          )}
-        </div>
-      </GridItem>
       <GridItem
-        tooltip={"URL for your brand if you do not use custom domains"}
+        tooltip={"URL for your brand"}
         label={"URL Suffix"}
       >
         <EditableField
@@ -384,7 +365,7 @@ export default function Page({ params }: any) {
         {brand.domain && (
           <a
             className={"btn btn-accent btn-xs"}
-            href={`https://${brand.domain}`}
+            href={`https://${process.env.NEXT_PUBLIC_ROOT_DOMAIN}/b/${brand.slug}`}
             target={"_blank"}
           >
             View Site
