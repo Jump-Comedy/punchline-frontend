@@ -32,6 +32,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl);
   }
 
+  if (hostname === 'tickets.ugcomedy.com' && request.nextUrl.pathname === '/') {
+    return NextResponse.redirect('https://tix.jumpcomedy.com/b/Underground', 301)
+  }
+
   // Clone the request headers so that we don't modify the original headers object
   const requestHeaders = new Headers(request.headers);
 
