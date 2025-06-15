@@ -8,7 +8,7 @@ import { routing } from "./i18n/routing";
 
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
-  const hostname = request.headers.get("host")
+  let hostname = request.headers.get("host");
   // Handle /e/ and /x/ paths with
   if (
     (request.nextUrl.pathname.startsWith("/e/") ||
@@ -40,7 +40,7 @@ export function middleware(request: NextRequest) {
 
   // Add the client's IP address to the request headers using the 'x-forwarded-for' field
   requestHeaders.set("x-forwarded-for", ip);
-  let hostname = request.headers.get("host");
+  
   if (!hostname) {
     hostname = process.env.NEXT_PUBLIC_ROOT_DOMAIN as string;
   }
