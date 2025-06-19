@@ -24,12 +24,12 @@ export default function SeatSelectorPage({
       }
     >
       <div className={"mb-4"}>Seat Selector</div>
-      <div className={"flex gap-x-2 place-content-center items-center"}>
+      <div className={"flex gap-x-2 place-content-center items-center bg-gray-500 rounded-lg p-4"}>
         <div>
-          <span className="text-white loading loading-ring loading-lg"></span>
-          <span className="text-white loading loading-ring loading-lg"></span>
-          <span className="text-white loading loading-ring loading-lg"></span>
-          <span className="text-white loading loading-ring loading-lg"></span>
+          <span className="text-white loading loading-bars loading-lg"></span>
+          <span className="text-white loading loading-bars loading-lg"></span>
+          <span className="text-white loading loading-bars loading-lg"></span>
+          <span className="text-white loading loading-bars loading-lg"></span>
         </div>
       </div>{" "}
     </div>
