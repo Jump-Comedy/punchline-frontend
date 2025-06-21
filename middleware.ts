@@ -41,7 +41,7 @@ export function middleware(request: NextRequest) {
   }
 
   if (hostname && redirectMap[hostname as keyof typeof redirectMap] && request.nextUrl.pathname === '/') {
-    return NextResponse.redirect(`https://tix.jumpcomedy.com${redirectMap[hostname as keyof typeof redirectMap]}`, 301)
+    return NextResponse.redirect(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${redirectMap[hostname as keyof typeof redirectMap]}`, 301)
   }
 
   // Clone the request headers so that we don't modify the original headers object
