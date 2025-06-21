@@ -23,7 +23,7 @@ export function middleware(request: NextRequest) {
       request.nextUrl.pathname.startsWith("/x/") ||
       request.nextUrl.pathname.startsWith("/v/") ||
       request.nextUrl.pathname.startsWith("/b/") ||
-      (request.nextUrl.pathname == "/" && hostname === process.env.NEXT_PUBLIC_ROOT_DOMAIN)
+      (request.nextUrl.pathname == "/" && (hostname === process.env.NEXT_PUBLIC_ROOT_DOMAIN || hostname === "n.jumpcomedy.com"))
     ) &&
     request.nextUrl.searchParams.get("live_view_redirect") !== "true"
   ) {
