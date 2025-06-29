@@ -19,9 +19,7 @@ export function middleware(request: NextRequest) {
   let hostname = request.headers.get("host");
   // Handle /e/ and /x/ paths with
   if (
-    (
-      request.nextUrl.pathname.startsWith("/sitemap") ||
-      request.nextUrl.pathname.startsWith("/e/") ||
+    (request.nextUrl.pathname.startsWith("/e/") ||
       request.nextUrl.pathname.startsWith("/x/") ||
       request.nextUrl.pathname.startsWith("/v/") ||
       request.nextUrl.pathname.startsWith("/b/") ||
