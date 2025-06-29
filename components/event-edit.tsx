@@ -103,13 +103,6 @@ export default function EventEdit({
         }
       >
         <div className="flex items-center gap-x-2">
-          <div>
-            <img
-              className="h-8"
-              src="https://cdn-icons-png.flaticon.com/512/10786/10786066.png"
-            />
-          </div>
-          <div>
             <a
               className="link"
               href={createLiveViewUrl(
@@ -118,8 +111,6 @@ export default function EventEdit({
             >
               Add multiple images
             </a>
-            .
-          </div>
         </div>
       </GridItem>
       <ProductTitle product={product} onSave={onSave} />
