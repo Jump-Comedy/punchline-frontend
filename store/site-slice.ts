@@ -100,6 +100,7 @@ export enum BRAND_THEME_SETTING_KEYS {
   site_favicon_image = "site_favicon_image",
   ticket_image = "ticket_image",
   order_placed_thank_you_headline = "order_placed_thank_you_headline",
+  default_add_to_cart_quantity = "default_add_to_cart_quantity",
 }
 
 const brand_theme_setting_defaults = {
@@ -141,6 +142,7 @@ const brand_theme_setting_defaults = {
     defaultLocalizedValue("No tickets with that email were found."),
   [BRAND_THEME_SETTING_KEYS.order_placed_thank_you_headline]:
     defaultLocalizedValue("It's on the way!"),
+  [BRAND_THEME_SETTING_KEYS.default_add_to_cart_quantity]: 2,
 };
 
 export function defaultLocalizedValue(default_value: string) {
