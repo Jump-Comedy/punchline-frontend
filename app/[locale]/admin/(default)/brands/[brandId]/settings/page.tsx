@@ -519,6 +519,12 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Header Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.header_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Event Location Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.event_location_background_color}
         onSave={handleUpdateBrandThemeSetting}
