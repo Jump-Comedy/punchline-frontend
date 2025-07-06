@@ -387,9 +387,9 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                     <Link target={"_blank"} href={"https://www.jumpcomedy.com"}>
                       <Image
                         className="h-8 w-auto"
-                        width={492}
-                        height={99}
-                        src="https://i.imgur.com/mhLuCTV.png"
+                        width={400}
+                        height={63}
+                        src="https://mycomedytickets.nyc3.digitaloceanspaces.com/mycomedytickets/jump-comedy-logo-1751678263261.png"
                         alt="Jump Comedy Admin"
                       />
                     </Link>
@@ -455,9 +455,9 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                 <Link target={"_blank"} href={"https://www.jumpcomedy.com"}>
                   <Image
                     className="h-7 w-auto"
-                    width={492}
-                    height={99}
-                    src="https://i.imgur.com/mhLuCTV.png"
+                    width={400}
+                    height={63}
+                    src="https://mycomedytickets.nyc3.digitaloceanspaces.com/mycomedytickets/jump-comedy-logo-1751678263261.png"
                     alt="Jump Comedy Admin"
                   />
                 </Link>
