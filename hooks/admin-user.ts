@@ -92,7 +92,7 @@ export function useAdminUser(
           { email: user.email, name: user.first_name + " " + user.last_name }, // optional: set additional user properties
         );
       } else if (redirectIfLoggedOut) {
-        router.push("/admin/not-logged-in");
+        router.push(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/logged-out`);
       }
     };
     if (!adminUser) {
