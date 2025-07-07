@@ -57,14 +57,17 @@ export function useAdminUser(
       switchAccount(account_id_query_string);
     }
     const load = async () => {
+      console.log("Loading admin user ", token_in_query_string);
       const token = token_in_query_string
         ? token_in_query_string
         : (localStorage.getItem("api_token") as string);
       let user;
       if (token) {
         try {
+          console.log("Getting admin user by token ", token);
           user = await getAdminUserByToken(token).unwrap();
           const decoded = jwt.decode(token) as { is_spoofed: boolean };
+          console.log("Decoded token ", decoded);
           if (decoded?.is_spoofed) {
             user = { ...user, api_token: token } as unknown as User;
           }
@@ -82,7 +85,7 @@ export function useAdminUser(
       }
 
       if (user) {
-        dispatch(setAdmin(user));
+        dispatch(setAdmin({ ...user, api_token: token }));
         setLoggedInFields(user);
         posthog.identify(
           user.id, // Replace 'distinct_id' with your user's unique identifier
