@@ -153,6 +153,25 @@ export default function VariantForm({
               {(props: any) => <TextInput name={"value"} label={"Title"} />}
             </EditableField>
           </GridItem>
+          <GridItem
+            label={"Doors"}
+            tooltip={
+              "Shown right above showtime info. Keep this short, e.g., Doors at 7pm"
+            }
+          >
+            <EditableField
+              initialValues={{
+                name: "doors_info",
+                value: variant.doors_info,
+                variant_id: variant.id,
+              }}
+              onSave={handleVariantAttributeSave}
+              display={variant.doors_info}
+              emptyDisplay={"None"}
+            >
+              {(props: any) => <TextInput name={"value"} label={"Doors Info"} />}
+            </EditableField>
+          </GridItem>
           <div>
             {showMore && (
               <div>

@@ -57,6 +57,7 @@ export declare module "@medusajs/medusa/dist/models/product-variant" {
     thumbnail: string;
     original_inventory_quantity: number;
     discount_codes_enabled: boolean;
+    doors_info: string;
   }
 }
 
