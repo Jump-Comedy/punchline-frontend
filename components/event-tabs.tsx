@@ -104,7 +104,9 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
     {
       id: "promote",
-      href: `/admin/events/${product.id}/promote`,
+      href: createLiveViewUrl(
+        `/live/admin/nextjs-auth-checker?action=create_email_campaign_from_product&product_id=${product.id}`,
+      ),
       name: "Create Email Campaign",
       icon: <FaBullseye className={"text-red-500"} />,
     },
