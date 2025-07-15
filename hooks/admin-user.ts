@@ -54,6 +54,7 @@ export function useAdminUser(
       await dispatch(setAccount(account));
     };
     if (account_id_query_string) {
+      localStorage.setItem("accountId", account_id_query_string);
       switchAccount(account_id_query_string);
     }
     const load = async () => {

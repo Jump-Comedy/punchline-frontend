@@ -29,7 +29,7 @@ const accountSlice = createSlice({
       state.account = action.payload;
       if (state.account && state.account.id) {
         state.accountStatus = AccountStatus.ASSIGNED;
-        localStorage.setItem("accountId", state.account.id);
+        //localStorage.setItem("accountId", state.account.id);
       }
     },
     setInitializedNotAssigned(state) {
