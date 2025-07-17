@@ -33,7 +33,7 @@ const CommonFields = ({
   return (
     <>
       <TextInput name={"name"} label={"Name"} />
-      <SelectInput name={"type"} options={["text", "checkbox", "select"]} />
+      <SelectInput name={"type"} options={["text", "checkbox", "select", "image"]} />
       {props.values.type === "select" && (
         <TextInput
           name={"select_options"}
