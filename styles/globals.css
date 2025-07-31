@@ -35,9 +35,7 @@ a {
   }
 }*/
 
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
 ul[role="navigation"] {
   margin: 20px 0;
   margin: auto;
