@@ -81,17 +81,6 @@ ul[role="navigation"] li.selected {
 }
 ul[role="navigation"] li.selected a {
 }
-@media (width <= 640px) {
-  .rbc-month-row {
-    min-height: 400px !important;
-  }
-}
-
-@media (width > 640px) {
-  .rbc-month-row {
-    min-height: 200px !important;
-  }
-}
 
 .rbc-agenda-time-cell {
   display: none;
