@@ -36,6 +36,34 @@ a {
 }*/
 
 @import "tailwindcss";
+
+
+/* Content sources - equivalent to the 'content' array */
+@source "./node_modules/flowbite-react/**/*.js";
+@source "./app/**/*.{js,ts,jsx,tsx}";
+@source "./components/**/*.{js,ts,jsx,tsx}";
+
+/* Custom theme extensions */
+@theme {
+  --color-jump: #C2133E;
+}
+
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+  root: ":root";
+  prefix: "";
+  logs: true;
+}
+
+/* Custom DaisyUI theme colors */
+:root {
+  --color-primary: #4C1F7A;
+  --color-accent: #D4BEE4;
+}
+
+
+
 ul[role="navigation"] {
   margin: 20px 0;
   margin: auto;
