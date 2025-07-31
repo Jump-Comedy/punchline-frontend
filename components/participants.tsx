@@ -31,11 +31,11 @@ export function Participants({ variantParticipants }: ParticipantsProps) {
                   alt="team"
                   height={200}
                   width={200}
-                  className="w-24 h-24 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4"
+                  className="w-24 h-24 bg-gray-100 object-cover object-center shrink-0 rounded-full mr-4"
                   src={p.picture}
                 />
               </Link>
-              <div className="flex-grow">
+              <div className="grow">
                 {p.slug && (
                   <Link href={`/p/${p.slug}`}>
                     <h2 className="text-gray-900 title-font font-medium">
