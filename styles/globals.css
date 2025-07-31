@@ -52,7 +52,6 @@ a {
   themes: light --default, dark --prefersdark;
   root: ":root";
   prefix: "";
-  logs: true;
 }
 
 /* Custom DaisyUI theme colors */
