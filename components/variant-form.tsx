@@ -83,7 +83,7 @@ export default function VariantForm({
   return (
     <div key={variant.id}>
       <div className={"border-2 border-solid border-accent"}>
-        <div className={"flex justify-between bg-accent p-1"}>
+        <div className={"flex justify-between bg-accent text-white p-1"}>
           <a
             href={"#"}
             id={`show-${variant.id}`}
