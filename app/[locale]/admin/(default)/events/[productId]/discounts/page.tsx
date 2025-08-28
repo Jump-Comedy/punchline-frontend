@@ -37,7 +37,7 @@ export default function Page({ params }: any) {
       <p className={"mb-2"}>
         This page shows event-level discounts. To see discounts the whole
         account, go to{" "}
-        <Link href={"/admin/discounts"} className={"text-blue-500"}>
+        <Link href={"/admin/discounts"} className={"pl-1 link"}>
           Account Discounts
         </Link>
         .
