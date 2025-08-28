@@ -129,8 +129,7 @@ const getNav = (): NavItem[] => [
   },
   {
     name: "My Profile",
-    href: "/live/settings/home",
-    is_live_view: true,
+    href: "/admin/comic/profile/edit",
     icon: FaAddressCard,
     current: false,
     roles: [ROLE_ADMIN],
