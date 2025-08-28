@@ -12,7 +12,7 @@ export const CheckboxInput = ({
   return (
     <>
       {label && (
-        <label className="label cursor-pointer">
+        <label className="cursor-pointer">
           <div className={"flex gap-x-2 items-center"}>
             <input
               className={isToggle ? "toggle toggle-success" : "checkbox"}
