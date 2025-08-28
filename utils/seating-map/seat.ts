@@ -8,12 +8,25 @@ export const selectedImageUrl = "https://i.imgur.com/5BmurRv.png";
 export const blockedImageUrl = "https://i.imgur.com/maoMyjo.png";
 export const reservedImageUrl = "https://i.imgur.com/EMNadzc.png";
 export const accessibleSeatingUrl = "https://i.imgur.com/193tHOn.png";
+
+// Table icon URLs - replace with actual table icons
+export const tableOpenImageUrl = "https://i.imgur.com/xnnKnep.png"; // PLACEHOLDER - replace with table open icon
+export const tableOccupiedImageUrl = "https://i.imgur.com/ZVHtpMH.png"; // PLACEHOLDER - replace with table occupied icon
+export const tableSelectedImageUrl = "https://i.imgur.com/biAgXAJ.png"; // PLACEHOLDER - replace with table selected icon
+export const tableBlockedImageUrl = "https://i.imgur.com/jOjRWz4.png"; // PLACEHOLDER - replace with table blocked icon
+export const tableReservedImageUrl = "https://i.imgur.com/ZVHtpMH.png"; // PLACEHOLDER - replace with table reserved icon
+
 export enum SeatStatus {
   OPEN = "open",
   BLOCKED = "blocked",
   TAKEN = "taken",
   RESERVED = "reserved",
   RESERVED_BY_CURRENT_CART = "selected",
+}
+
+export enum SeatType {
+  SEAT = "seat",
+  TABLE = "table",
 }
 
 export type SeatNumberAndId = {
@@ -35,6 +48,7 @@ export class Seat extends Sprite {
   xIndex = 0;
   yIndex = 0;
   editing = false;
+  seatType: SeatType = SeatType.SEAT;
 
   constructor() {
     super();
@@ -56,15 +70,26 @@ export class Seat extends Sprite {
 
   static async createNonInteractiveSeat(options?: {
     is_accessible_seating?: boolean;
+    seatType?: SeatType;
   }): Promise<Seat> {
     const seat = new Seat();
     seat.status = SeatStatus.OPEN;
     seat.interactive = true;
     seat.id = uuidv4();
-    seat.scale = { x: 0.1, y: 0.1 };
-    seat.texture = await Texture.fromURL(
-      options?.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
-    );
+    seat.seatType = options?.seatType || SeatType.SEAT;
+    seat.scale = { 
+      x: seat.seatType === SeatType.TABLE ? 0.3 : 0.1, 
+      y: seat.seatType === SeatType.TABLE ? 0.3 : 0.1 
+    };
+    
+    let imageUrl = openImageUrl;
+    if (options?.is_accessible_seating) {
+      imageUrl = accessibleSeatingUrl;
+    } else if (seat.seatType === SeatType.TABLE) {
+      imageUrl = tableOpenImageUrl;
+    }
+    
+    seat.texture = await Texture.fromURL(imageUrl);
     return seat;
   }
 
@@ -72,13 +97,18 @@ export class Seat extends Sprite {
     id: string,
     seatNumber: string,
     status: SeatStatus,
+    seatType?: SeatType,
   ): Promise<Seat> {
     const seat = new Seat();
     seat.status = status;
     seat.interactive = true;
     seat.id = id;
     seat.seatNumber = seatNumber;
-    seat.scale = { x: 0.1, y: 0.1 };
+    seat.seatType = seatType || SeatType.SEAT;
+    seat.scale = { 
+      x: seat.seatType === SeatType.TABLE ? 0.3 : 0.1, 
+      y: seat.seatType === SeatType.TABLE ? 0.3 : 0.1 
+    };
     seat.setTexture();
     return seat;
   }
@@ -89,14 +119,26 @@ export class Seat extends Sprite {
   }
 
   private async setTexture() {
-    if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
-      this.texture = await Texture.fromURL(selectedImageUrl);
-    } else if (this.status === SeatStatus.OPEN) {
-      this.texture = await Texture.fromURL(
-        this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
-      );
+    if (this.seatType === SeatType.TABLE) {
+      // Use table icons
+      if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
+        this.texture = await Texture.fromURL(tableSelectedImageUrl);
+      } else if (this.status === SeatStatus.OPEN) {
+        this.texture = await Texture.fromURL(tableOpenImageUrl);
+      } else {
+        this.texture = await Texture.fromURL(tableOccupiedImageUrl);
+      }
     } else {
-      this.texture = await Texture.fromURL(occupiedImageUrl);
+      // Use seat icons
+      if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
+        this.texture = await Texture.fromURL(selectedImageUrl);
+      } else if (this.status === SeatStatus.OPEN) {
+        this.texture = await Texture.fromURL(
+          this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
+        );
+      } else {
+        this.texture = await Texture.fromURL(occupiedImageUrl);
+      }
     }
   }
 
@@ -113,6 +155,7 @@ export class Seat extends Sprite {
       visible: this.visible,
       type: "Seat",
       is_accessible_seating: this.is_accessible_seating,
+      seatType: this.seatType,
       x: this.x,
       y: this.y,
       scale: {
@@ -123,19 +166,36 @@ export class Seat extends Sprite {
   }
 
   async setDetailedTextures() {
-    if (
-      this.status === SeatStatus.RESERVED_BY_CURRENT_CART ||
-      this.status == SeatStatus.RESERVED
-    ) {
-      this.texture = await Texture.fromURL(reservedImageUrl);
-    } else if (this.status === SeatStatus.OPEN) {
-      this.texture = await Texture.fromURL(
-        this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
-      );
-    } else if (this.status === SeatStatus.BLOCKED) {
-      this.texture = await Texture.fromURL(blockedImageUrl);
-    } else if (this.status === SeatStatus.TAKEN) {
-      this.texture = await Texture.fromURL(occupiedImageUrl);
+    if (this.seatType === SeatType.TABLE) {
+      // Use table icons
+      if (
+        this.status === SeatStatus.RESERVED_BY_CURRENT_CART ||
+        this.status == SeatStatus.RESERVED
+      ) {
+        this.texture = await Texture.fromURL(tableReservedImageUrl);
+      } else if (this.status === SeatStatus.OPEN) {
+        this.texture = await Texture.fromURL(tableOpenImageUrl);
+      } else if (this.status === SeatStatus.BLOCKED) {
+        this.texture = await Texture.fromURL(tableBlockedImageUrl);
+      } else if (this.status === SeatStatus.TAKEN) {
+        this.texture = await Texture.fromURL(tableOccupiedImageUrl);
+      }
+    } else {
+      // Use seat icons
+      if (
+        this.status === SeatStatus.RESERVED_BY_CURRENT_CART ||
+        this.status == SeatStatus.RESERVED
+      ) {
+        this.texture = await Texture.fromURL(reservedImageUrl);
+      } else if (this.status === SeatStatus.OPEN) {
+        this.texture = await Texture.fromURL(
+          this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
+        );
+      } else if (this.status === SeatStatus.BLOCKED) {
+        this.texture = await Texture.fromURL(blockedImageUrl);
+      } else if (this.status === SeatStatus.TAKEN) {
+        this.texture = await Texture.fromURL(occupiedImageUrl);
+      }
     }
   }
 }

@@ -21,7 +21,7 @@ import { SelectInput } from "@components/forms/select-input";
 import Image from "next/image";
 import { SeatNumberGenerator } from "@utils/seating-map/seat-number-generator";
 import { useErrorHandler } from "@hooks/error-handler";
-import { Seat } from "@utils/seating-map/seat";
+import { Seat, SeatType } from "@utils/seating-map/seat";
 import { RadioInput } from "@components/forms/radio-input";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
@@ -260,6 +260,7 @@ export default function Page({ params }: any) {
               columnPattern: ColumnPattern.NUMERIC,
               rowPattern: RowPattern.A_Z,
               label: "GA",
+              seatType: SeatType.SEAT,
             }}
           >
             {(props) => (
@@ -271,6 +272,13 @@ export default function Page({ params }: any) {
                         name={"label"}
                         label={"Section Name"}
                         placeholder={"GA"}
+                      />
+                    </div>
+                    <div className={"col-span-2"}>
+                      <SelectInput
+                        name={"seatType"}
+                        label={"Seat Type"}
+                        options={Object.values(SeatType)}
                       />
                     </div>
                     <div>

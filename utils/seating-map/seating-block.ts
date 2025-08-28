@@ -1,5 +1,5 @@
 import { Container, FederatedPointerEvent, Graphics, Point } from "pixi.js";
-import { Seat, SeatStatus } from "./seat";
+import { Seat, SeatStatus, SeatType } from "./seat";
 import { setDraggable } from "./make-draggable";
 import { SeatAllocation, SeatPrice } from "@models/models";
 import { SeatNumberGenerator } from "./seat-number-generator";
@@ -35,6 +35,7 @@ export interface CreateSeatingBlockFromDimensionsInput {
   manualRowPattern: string;
   manualColumnPattern: string;
   rowPatternLabelSide: string;
+  seatType: SeatType;
 }
 export type TwoD = {
   x: number;
@@ -179,6 +180,7 @@ export class SeatingBlock extends Container {
   manualRowPattern: string = "";
   manualColumnPattern: string = "";
   rowPatternLabelSide: string = "";
+  seatType: SeatType = SeatType.SEAT;
   static createFromDimensions(
     props: CreateSeatingBlockFromDimensionsInput,
     onSeatEditHandler: any,
@@ -194,6 +196,7 @@ export class SeatingBlock extends Container {
     sb.manualRowPattern = props.manualRowPattern;
     sb.manualColumnPattern = props.manualColumnPattern;
     sb.rowPatternLabelSide = props.rowPatternLabelSide;
+    sb.seatType = props.seatType;
     setDraggable(sb);
     sb.drawFromDimensions(onSeatEditHandler, onSeatingBlockEditHandler);
     return sb;
@@ -227,6 +230,7 @@ export class SeatingBlock extends Container {
       if (c.type === "Seat") {
         const seat = await Seat.createNonInteractiveSeat({
           is_accessible_seating: c.is_accessible_seating,
+          seatType: c.seatType || SeatType.SEAT,
         });
         Object.assign(seat, c);
         sb.addChild(seat);
@@ -237,7 +241,8 @@ export class SeatingBlock extends Container {
         }
         addSeatHoverLabels(seat, sb);
         addSeatEditOption(seat, sb, onSeatEditHandler);
-        if (seat.xIndex === 0) {
+        // Only show row markers for seats, not tables
+        if (seat.xIndex === 0 && seat.seatType === SeatType.SEAT) {
           sb.addChild(
             createRowMarker(
               seat.originalRowLabel,
@@ -285,6 +290,7 @@ export class SeatingBlock extends Container {
           c.id,
           c.seatNumber,
           allocation ? allocation.status : SeatStatus.OPEN,
+          c.seatType || SeatType.SEAT,
         );
         Object.assign(seat, c);
 
@@ -319,7 +325,8 @@ export class SeatingBlock extends Container {
         seatHeight = seat.height;
         seatWidth = seat.width;
         addSeatHoverLabels(seat, sb);
-        if (seat.xIndex === 0) {
+        // Only show row markers for seats, not tables
+        if (seat.xIndex === 0 && seat.seatType === SeatType.SEAT) {
           sb.addChild(
             createRowMarker(
               seat.originalRowLabel,
@@ -357,7 +364,7 @@ export class SeatingBlock extends Container {
     let seatWidth = 0;
     for (let i = 0; i < this.rows; i++) {
       for (let j = 0; j < this.columns; j++) {
-        const s = await Seat.createNonInteractiveSeat();
+        const s = await Seat.createNonInteractiveSeat({ seatType: this.seatType });
         const seatInfo = seatNumberGenerator.next();
         s.xIndex = j;
         s.yIndex = i;
@@ -377,17 +384,20 @@ export class SeatingBlock extends Container {
         addSeatEditOption(s, this, onSeatEditHandler);
         x += s.width + 1;
       }
-      this.addChild(
-        createRowMarker(
-          rowLabel,
-          this.rowPatternLabelSide === "left"
-            ? -1 * seatWidth
-            : this.columns * seatWidth + 10,
-          y + 2,
-          onSeatingBlockEditHandler,
-          this,
-        ),
-      );
+      // Only show row markers for seats, not tables
+      if (this.seatType === SeatType.SEAT) {
+        this.addChild(
+          createRowMarker(
+            rowLabel,
+            this.rowPatternLabelSide === "left"
+              ? -1 * seatWidth
+              : this.columns * seatWidth + 10,
+            y + 2,
+            onSeatingBlockEditHandler,
+            this,
+          ),
+        );
+      }
 
       x = 0;
       y += seatHeight + 1;
