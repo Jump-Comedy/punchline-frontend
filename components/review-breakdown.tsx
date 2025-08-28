@@ -264,7 +264,7 @@ export default function ReviewBreakdown({ productId }: { productId?: string }) {
                   {r.featured_on_products.length !== 0 ? (
                     <div className="flex items-center pt-2">
                       <CheckIcon
-                        className="flex-shrink-0 w-5 h-5 text-green-500"
+                        className="shrink-0 w-5 h-5 text-green-500"
                         aria-hidden="true"
                       />
                       <div>

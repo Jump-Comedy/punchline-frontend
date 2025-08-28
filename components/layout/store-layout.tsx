@@ -228,7 +228,7 @@ export default function StoreLayout({ children }: any) {
                   </div>
 
                   {/* Mobile menu and search (lg-) */}
-                  <div className="flex-shrink flex items-center lg:hidden">
+                  <div className="shrink flex items-center lg:hidden">
                     <button
                       type="button"
                       style={{ color: menu_link_color }}
