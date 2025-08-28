@@ -47,7 +47,7 @@ export default function StockIndicator(props: StockIndicatorProps) {
         <div className="mt-2 flex items-center">
           <CheckIcon
             style={{ color: in_stock_icon_color }}
-            className="flex-shrink-0 w-5 h-5"
+            className="shrink-0 w-5 h-5"
             aria-hidden="true"
           />
           <p style={{ color: stock_indicator_text_color }} className="ml-2">
@@ -58,7 +58,7 @@ export default function StockIndicator(props: StockIndicatorProps) {
       {isLowInStock(props) && (
         <div className="mt-6 flex items-center">
           <ExclamationCircleIcon
-            className="flex-shrink-0 w-5 h-5 text-yellow-500"
+            className="shrink-0 w-5 h-5 text-yellow-500"
             aria-hidden="true"
           />
           <p
@@ -72,7 +72,7 @@ export default function StockIndicator(props: StockIndicatorProps) {
       {isOutOfStock(props) && (
         <div className="mt-6 flex items-center">
           <XCircleIcon
-            className="flex-shrink-0 w-5 h-5 text-red-500"
+            className="shrink-0 w-5 h-5 text-red-500"
             aria-hidden="true"
           />
           <p
