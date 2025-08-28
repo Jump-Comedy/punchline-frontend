@@ -17,7 +17,7 @@ export default function Tabs({ tabs }: TabsProps) {
   return (
     <div
       role="tablist"
-      className="tabs tabs-boxed my-4 overflow-x-auto whitespace no-wrap"
+      className="tabs tabs-border my-4 overflow-x-auto whitespace no-wrap"
     >
       {tabs.map((tab) => (
         <Link

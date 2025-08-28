@@ -17,7 +17,6 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 
@@ -35,9 +34,35 @@ a {
   }
 }*/
 
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
+
+
+/* Content sources - equivalent to the 'content' array */
+@source "./node_modules/flowbite-react/**/*.js";
+@source "./app/**/*.{js,ts,jsx,tsx}";
+@source "./components/**/*.{js,ts,jsx,tsx}";
+
+/* Custom theme extensions */
+@theme {
+  --color-jump: #C2133E;
+}
+
+
+@plugin "daisyui" {
+  themes: light --default;
+  root: ":root";
+  prefix: "";
+}
+
+/* Custom DaisyUI theme colors */
+:root {
+  --color-primary: #4C1F7A;
+  --color-accent: #D4BEE4;
+}
+
+
+
+
 ul[role="navigation"] {
   margin: 20px 0;
   margin: auto;
@@ -80,17 +105,6 @@ ul[role="navigation"] li.selected {
   text-decoration: none;
 }
 ul[role="navigation"] li.selected a {
-}
-@media (width <= 640px) {
-  .rbc-month-row {
-    min-height: 400px !important;
-  }
-}
-
-@media (width > 640px) {
-  .rbc-month-row {
-    min-height: 200px !important;
-  }
 }
 
 .rbc-agenda-time-cell {

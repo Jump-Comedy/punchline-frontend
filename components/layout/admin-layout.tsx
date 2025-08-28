@@ -374,7 +374,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                       </button>
                     </div>
                   </Transition.Child>
-                  <div className="flex-shrink-0 flex items-center px-4">
+                  <div className="shrink-0 flex items-center px-4">
                     <Link target={"_blank"} href={"https://www.jumpcomedy.com"}>
                       <Image
                         className="h-8 w-auto"
@@ -419,7 +419,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                                   item.current
                                     ? "text-gray-300"
                                     : "text-gray-400 group-hover:text-gray-300",
-                                  "mr-4 flex-shrink-0 h-6 w-6",
+                                  "mr-4 shrink-0 h-6 w-6",
                                 )}
                                 aria-hidden="true"
                               />
@@ -432,7 +432,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                   </div>
                 </div>
               </Transition.Child>
-              <div className="flex-shrink-0 w-14" aria-hidden="true">
+              <div className="shrink-0 w-14" aria-hidden="true">
                 {/* Dummy element to force sidebar to shrink to fit close icon */}
               </div>
             </Dialog>
@@ -442,7 +442,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
           <div className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0">
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex-1 flex flex-col min-h-0 bg-gray-800">
-              <div className="flex items-center h-16 flex-shrink-0 px-4 bg-gray-900 justify-center">
+              <div className="flex items-center h-16 shrink-0 px-4 bg-gray-900 justify-center">
                 <Link target={"_blank"} href={"https://www.jumpcomedy.com"}>
                   <Image
                     className="h-7 w-auto"
@@ -484,7 +484,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                               item.current
                                 ? "text-gray-300"
                                 : "text-gray-400 group-hover:text-gray-300",
-                              "mr-3 flex-shrink-0 h-3 w-3",
+                              "mr-3 shrink-0 h-3 w-3",
                             )}
                             aria-hidden="true"
                           />
@@ -498,7 +498,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
             </div>
           </div>
           <div className="md:pl-64 flex flex-col">
-            <div className="sticky top-0 z-10 flex-shrink-0 flex h-16 shadow">
+            <div className="sticky top-0 z-10 shrink-0 flex h-16 shadow">
               <button
                 type="button"
                 className="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"

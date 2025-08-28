@@ -12,7 +12,7 @@ export default function ShowMoreLess({
     <div className={"flex w-full"}>
       <button
         className={
-          "text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2"
+          "text-gray-500 grow p-2 text-sm flex justify-center w-full items-center gap-x-2 cursor-pointer"
         }
         onClick={(e) => {
           onChange();
