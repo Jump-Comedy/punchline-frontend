@@ -13,7 +13,7 @@ export function Message({ message, type, title }: MessageProps) {
       {type === "success" && (
         <div className="rounded-md bg-green-100 p-4">
           <div className="flex">
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <FaCheck className="h-5 w-5 text-green-400" aria-hidden="true" />
             </div>
             <div className="ml-3">
@@ -39,7 +39,7 @@ export function Message({ message, type, title }: MessageProps) {
       {type !== "success" && type !== "warning" && (
         <div className="rounded-md bg-red-100 p-4">
           <div className="flex">
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <FaExclamation
                 className="h-5 w-5 text-red-400"
                 aria-hidden="true"
@@ -64,7 +64,7 @@ export function Message({ message, type, title }: MessageProps) {
       {type === "warning" && (
         <div className="rounded-md bg-yellow-50 p-4">
           <div className="flex">
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <ExclamationIcon
                 className="h-5 w-5 text-yellow-400"
                 aria-hidden="true"

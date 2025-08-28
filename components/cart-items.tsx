@@ -68,7 +68,7 @@ export default function CartItems({
     <ul role="list" className="divide-y divide-gray-200">
       {cart.items?.map((item) => (
         <li key={item.id} className="flex py-6 px-4 sm:px-6">
-          <div className="shrink-0">
+          <div className="flex-shrink-0">
             {item.variant.product.thumbnail && (
               <Image
                 alt="Product Image"
@@ -110,7 +110,7 @@ export default function CartItems({
                 )}
               </div>
 
-              <div className="ml-4 shrink-0 flow-root">
+              <div className="ml-4 flex-shrink-0 flow-root">
                 <button
                   onClick={(e) => {
                     e.preventDefault();

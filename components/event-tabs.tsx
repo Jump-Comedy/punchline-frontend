@@ -160,7 +160,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
           </label>
           <ul
             tabIndex={0}
-            className="p-1 shadow menu menu-sm dropdown-content z-1 bg-base-200 rounded-box w-64"
+            className="p-1 shadow menu menu-sm dropdown-content z-[1] bg-base-200 rounded-box w-64"
           >
             {tabs.map((t) => (
               <li key={t.id}>

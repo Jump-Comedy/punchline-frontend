@@ -152,7 +152,7 @@ export default function OrderList({ orders }: OrderListProps) {
                             </label>
                             <ul
                               tabIndex={0}
-                              className="dropdown-content z-1000 menu p-2 shadow bg-base-200 rounded-box w-64"
+                              className="dropdown-content z-[1000] menu p-2 shadow bg-base-200 rounded-box w-64"
                             >
                               <li>
                                 <Link
