@@ -44,7 +44,7 @@ export default function PlayContest({ contestKey }: { contestKey: string }) {
   if (!contest) return <div>Loading...</div>;
   return (
     <div className={"bg-base-100 shadow-xl rounded-xl p-4"}>
-      <div className={"flex justify-center flex-col"}>
+      <div className={"flex justify-center flex-col items-center"}>
         <div className="card lg:card-side bg-base-100 shadow-md">
           <figure>
             {contest.thumbnail && (
