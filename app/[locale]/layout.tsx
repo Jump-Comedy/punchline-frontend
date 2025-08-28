@@ -48,7 +48,7 @@ export default async function RootLayout({
                   'https://connect.facebook.net/en_US/fbevents.js');   
                 `}
       </Script>
-      <html lang="en">
+      <html lang="en" data-theme="light">
         <body>
           <NextIntlClientProvider messages={messages}>
             <PHProvider>
