@@ -205,6 +205,16 @@ const getNav = (): NavItem[] => [
     is_live_view: true,
   },
   {
+    name: "Forms & Polls",
+    href: "/live/admin/forms/",
+    icon: FaPoll,
+    current: false,
+    roles: [ROLE_ADMIN],
+    privileges: [Privileges.FULL],
+    group: marketing_group,
+    is_live_view: true,
+  },
+  {
     name: "Contests",
     href: "/admin/contests/",
     icon: FaGamepad,
