@@ -284,8 +284,8 @@ export class SeatingBlock extends Container {
         }
         addSeatHoverLabels(seat, sb);
         addSeatEditOption(seat, sb, onSeatEditHandler);
-        // Only show row markers for seats, not tables
-        if (seat.xIndex === 0 && seat.seatType === SeatType.SEAT) {
+        // Only show row markers for seats, not tables, and not for circular layouts
+        if (seat.xIndex === 0 && seat.seatType === SeatType.SEAT && sb.shape !== SectionShape.CIRCLE) {
           sb.addChild(
             createRowMarker(
               seat.originalRowLabel,
@@ -304,18 +304,27 @@ export class SeatingBlock extends Container {
     }
     // Position header based on shape
     if (sb.shape === SectionShape.CIRCLE) {
-      // Calculate circle center and radius for proper positioning
-      const totalSeats = sb.totalSeats || (sb.rows * sb.columns);
-      // Get seatType from first child seat
-      const firstSeat = seatingBlockSavedState.children.find(c => c.type === 'Seat');
-      const seatType = firstSeat?.seatType || SeatType.SEAT;
-      const seatSize = seatType === SeatType.TABLE ? 30 : 10;
-      const circumference = totalSeats * (seatSize + 2);
-      const radius = Math.max(sb.circleRadius, circumference / (2 * Math.PI));
-      const centerY = radius;
-      const centerX = radius;
-      const labelWidth = sb.label.length * 6;
-      sb.addChild(createHeader(sb.label, centerX - labelWidth / 2, centerY + radius + 20));
+      // Find actual center of the circle by averaging seat positions
+      const seatChildren = seatingBlockSavedState.children.filter(c => c.type === 'Seat');
+      if (seatChildren.length > 0) {
+        let sumX = 0, sumY = 0;
+        for (const seat of seatChildren) {
+          sumX += seat.x;
+          sumY += seat.y;
+        }
+        const centerX = sumX / seatChildren.length;
+        const centerY = sumY / seatChildren.length;
+        
+        // Calculate radius from center to seats for proper positioning
+        const firstSeat = seatChildren[0];
+        const baseRadius = Math.sqrt(Math.pow(firstSeat.x - centerX, 2) + Math.pow(firstSeat.y - centerY, 2));
+        
+        // For tables, add extra distance to account for their larger visual size
+        const seatType = firstSeat.seatType || SeatType.SEAT;
+        const visualRadius = seatType === SeatType.TABLE ? baseRadius + 35 : baseRadius; // Tables extend further visually
+        
+        sb.addChild(createHeader(sb.label, centerX, centerY + visualRadius + 30));
+      }
     } else {
       sb.addChild(createHeader(sb.label, 0, -1 * seatHeight));
     }
@@ -387,8 +396,8 @@ export class SeatingBlock extends Container {
         seatHeight = seat.height;
         seatWidth = seat.width;
         addSeatHoverLabels(seat, sb);
-        // Only show row markers for seats, not tables
-        if (seat.xIndex === 0 && seat.seatType === SeatType.SEAT) {
+        // Only show row markers for seats, not tables, and not for circular layouts
+        if (seat.xIndex === 0 && seat.seatType === SeatType.SEAT && sb.shape !== SectionShape.CIRCLE) {
           sb.addChild(
             createRowMarker(
               seat.originalRowLabel,
@@ -403,18 +412,27 @@ export class SeatingBlock extends Container {
     }
     // Position header based on shape
     if (sb.shape === SectionShape.CIRCLE) {
-      // Calculate circle center and radius for proper positioning
-      const totalSeats = sb.totalSeats || (sb.rows * sb.columns);
-      // Get seatType from first child seat
-      const firstSeat = seatingBlockSavedState.children.find(c => c.type === 'Seat');
-      const seatType = firstSeat?.seatType || SeatType.SEAT;
-      const seatSize = seatType === SeatType.TABLE ? 30 : 10;
-      const circumference = totalSeats * (seatSize + 2);
-      const radius = Math.max(sb.circleRadius, circumference / (2 * Math.PI));
-      const centerY = radius;
-      const centerX = radius;
-      const labelWidth = sb.label.length * 6;
-      sb.addChild(createHeader(sb.label, centerX - labelWidth / 2, centerY + radius + 20));
+      // Find actual center of the circle by averaging seat positions
+      const seatChildren = seatingBlockSavedState.children.filter(c => c.type === 'Seat');
+      if (seatChildren.length > 0) {
+        let sumX = 0, sumY = 0;
+        for (const seat of seatChildren) {
+          sumX += seat.x;
+          sumY += seat.y;
+        }
+        const centerX = sumX / seatChildren.length;
+        const centerY = sumY / seatChildren.length;
+        
+        // Calculate radius from center to seats for proper positioning
+        const firstSeat = seatChildren[0];
+        const baseRadius = Math.sqrt(Math.pow(firstSeat.x - centerX, 2) + Math.pow(firstSeat.y - centerY, 2));
+        
+        // For tables, add extra distance to account for their larger visual size
+        const seatType = firstSeat.seatType || SeatType.SEAT;
+        const visualRadius = seatType === SeatType.TABLE ? baseRadius + 25 : baseRadius; // Tables extend further visually
+        
+        sb.addChild(createHeader(sb.label, centerX, centerY + visualRadius + 25));
+      }
     } else {
       sb.addChild(createHeader(sb.label, 0, -1 * seatHeight));
     }
@@ -471,9 +489,9 @@ export class SeatingBlock extends Container {
       addSeatEditOption(s, this, onSeatEditHandler);
     }
 
-    // Center the label underneath the circle
-    const labelWidth = this.label.length * 6; // Approximate character width
-    this.addChild(createHeader(this.label, centerX - labelWidth / 2, centerY + radius + 20));
+    // Center the label underneath the circle - account for table visual size
+    const visualRadius = this.seatType === SeatType.TABLE ? radius + 25 : radius; // Tables extend further visually
+    this.addChild(createHeader(this.label, centerX, centerY + visualRadius + 25));
   }
 
   async drawRectangleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
