@@ -435,7 +435,7 @@ export class SeatingBlock extends Container {
     }
   }
 
-  private async drawCircleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler?: any) {
+  async drawCircleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler?: any) {
     const totalSeats = this.totalSeats;
     // Calculate tight spacing - seats should be just touching with small gap
     const seatSize = this.seatType === SeatType.TABLE ? 30 : 10; // Approximate seat width at scale
@@ -476,7 +476,7 @@ export class SeatingBlock extends Container {
     this.addChild(createHeader(this.label, centerX - labelWidth / 2, centerY + radius + 20));
   }
 
-  private async drawRectangleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
+  async drawRectangleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
     let x = 0;
     let y = 0;
     const seatNumberGenerator = new SeatNumberGenerator(

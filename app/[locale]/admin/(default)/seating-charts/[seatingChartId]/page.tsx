@@ -148,6 +148,8 @@ export default function Page({ params }: any) {
                   onSubmit={(values: {
                     value: number;
                     rowPatternLabelSide: string;
+                    circleRadius: number;
+                    shape: SectionShape;
                   }) => {
                     /// asd
                   }}
@@ -168,7 +170,7 @@ export default function Page({ params }: any) {
                               type="range"
                               onChange={(e) => {
                                 const newAngle = parseInt(e.target.value);
-                                props.setFieldValue('value', newAngle);
+                                props.setFieldValue("value", newAngle);
                                 editSeatingBlockCallback.fn({
                                   action: "rotate",
                                   values: { angle: newAngle },
@@ -182,30 +184,42 @@ export default function Page({ params }: any) {
                           </div>
                         </div>
                         <div className={"flex items-center gap-x-4"}>
-                          <div className={"text-sm text-gray-700 font-medium"}>Shape</div>
+                          <div className={"text-sm text-gray-700 font-medium"}>
+                            Shape
+                          </div>
                           <div className={"flex items-center gap-x-2"}>
                             <RadioInput
                               onClick={() => {
-                                props.setFieldValue('shape', SectionShape.RECTANGLE);
+                                props.setFieldValue(
+                                  "shape",
+                                  SectionShape.RECTANGLE,
+                                );
                                 editSeatingBlockCallback.fn({
                                   action: "setShape",
                                   values: { shape: SectionShape.RECTANGLE },
                                 });
                               }}
-                              checked={props.values.shape === SectionShape.RECTANGLE}
+                              checked={
+                                props.values.shape === SectionShape.RECTANGLE
+                              }
                               name={"shape"}
                               value={SectionShape.RECTANGLE}
                               label={"Rectangle"}
                             />
                             <RadioInput
                               onClick={() => {
-                                props.setFieldValue('shape', SectionShape.CIRCLE);
+                                props.setFieldValue(
+                                  "shape",
+                                  SectionShape.CIRCLE,
+                                );
                                 editSeatingBlockCallback.fn({
                                   action: "setShape",
                                   values: { shape: SectionShape.CIRCLE },
                                 });
                               }}
-                              checked={props.values.shape === SectionShape.CIRCLE}
+                              checked={
+                                props.values.shape === SectionShape.CIRCLE
+                              }
                               name={"shape"}
                               value={SectionShape.CIRCLE}
                               label={"Circle"}
@@ -214,13 +228,20 @@ export default function Page({ params }: any) {
                         </div>
                         {props.values.shape === SectionShape.CIRCLE && (
                           <div className={"flex gap-x-2 items-center"}>
-                            <div className={"text-sm text-gray-700 font-medium"}>Circle Size</div>
+                            <div
+                              className={"text-sm text-gray-700 font-medium"}
+                            >
+                              Circle Size
+                            </div>
                             <div>
                               <input
                                 type="range"
                                 onChange={(e) => {
                                   const newRadius = parseInt(e.target.value);
-                                  props.setFieldValue('circleRadius', newRadius);
+                                  props.setFieldValue(
+                                    "circleRadius",
+                                    newRadius,
+                                  );
                                   editSeatingBlockCallback.fn({
                                     action: "setRadius",
                                     values: { circleRadius: newRadius },
@@ -232,7 +253,9 @@ export default function Page({ params }: any) {
                                 className="range range-sm"
                               />
                             </div>
-                            <span className="text-xs text-gray-500">{props.values.circleRadius}px</span>
+                            <span className="text-xs text-gray-500">
+                              {props.values.circleRadius}px
+                            </span>
                           </div>
                         )}
                         <div className={"flex items-center"}>
@@ -352,9 +375,9 @@ export default function Page({ params }: any) {
                     </div>
                     {props.values.shape === SectionShape.CIRCLE ? (
                       <div className={"col-span-2"}>
-                        <TextInput 
-                          name={"totalSeats"} 
-                          label={"Number of Seats"} 
+                        <TextInput
+                          name={"totalSeats"}
+                          label={"Number of Seats"}
                           type="number"
                         />
                       </div>
