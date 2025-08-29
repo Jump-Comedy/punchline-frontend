@@ -26,6 +26,11 @@ export enum RowPattern {
   MANUAL = "manual",
 }
 
+export enum SectionShape {
+  RECTANGLE = "rectangle",
+  CIRCLE = "circle",
+}
+
 export interface CreateSeatingBlockFromDimensionsInput {
   rows: number;
   columns: number;
@@ -36,6 +41,8 @@ export interface CreateSeatingBlockFromDimensionsInput {
   manualColumnPattern: string;
   rowPatternLabelSide: string;
   seatType: SeatType;
+  shape: SectionShape;
+  totalSeats?: number; // For circle layout
 }
 export type TwoD = {
   x: number;
@@ -74,9 +81,11 @@ function addSeatEditOption(s: Seat, parent: any, onSeatEditHandler: any) {
 
 function addSeatHoverLabels(s: Seat, parent: any) {
   const rectangleHeight = 20;
-  let textToShow = s.rowLabel + s.seatLabel;
+  // Check if parent is a circular seating block
+  const isCircular = parent instanceof SeatingBlock && parent.shape === SectionShape.CIRCLE;
+  let textToShow = isCircular ? `${s.rowLabel}, ${s.seatLabel}` : s.rowLabel + s.seatLabel;
   if (s.price) {
-    textToShow += `(${s.currency_code.toUpperCase()} $${s.price / 100})`;
+    textToShow += ` (${s.currency_code.toUpperCase()} $${s.price / 100})`;
   }
 
   s.onpointerover = (e) => {
@@ -153,6 +162,29 @@ function createRowMarker(
         if (payload.action === "setLabelSide") {
           seatingBlock.rowPatternLabelSide = payload.values.labelSide;
         }
+        if (payload.action === "setRadius") {
+          seatingBlock.circleRadius = payload.values.circleRadius;
+          // Need to redraw the circle with new radius
+          seatingBlock.removeChildren();
+          if (seatingBlock.shape === SectionShape.CIRCLE) {
+            // Redraw circle layout with new radius
+            seatingBlock.drawCircleLayout(null, onSeatingBlockEditHandler);
+          }
+        }
+        if (payload.action === "setShape") {
+          seatingBlock.shape = payload.values.shape;
+          // Need to completely redraw the block with new shape
+          seatingBlock.removeChildren();
+          if (seatingBlock.shape === SectionShape.CIRCLE) {
+            // Convert rectangle to circle - use total seats from rows * columns
+            if (seatingBlock.totalSeats === 0) {
+              seatingBlock.totalSeats = seatingBlock.rows * seatingBlock.columns;
+            }
+            seatingBlock.drawCircleLayout(null, onSeatingBlockEditHandler);
+          } else {
+            seatingBlock.drawRectangleLayout(null, onSeatingBlockEditHandler);
+          }
+        }
       });
     };
   }
@@ -167,6 +199,9 @@ export type CreateSeatingBlockFromSavedStateInput = TwoD & {
   rows: number;
   columns: number;
   angle: number;
+  shape?: SectionShape;
+  totalSeats?: number;
+  circleRadius?: number;
 };
 let seatMarker: any;
 export class SeatingBlock extends Container {
@@ -181,6 +216,9 @@ export class SeatingBlock extends Container {
   manualColumnPattern: string = "";
   rowPatternLabelSide: string = "";
   seatType: SeatType = SeatType.SEAT;
+  shape: SectionShape = SectionShape.RECTANGLE;
+  totalSeats: number = 0;
+  circleRadius: number = 30;
   static createFromDimensions(
     props: CreateSeatingBlockFromDimensionsInput,
     onSeatEditHandler: any,
@@ -197,6 +235,8 @@ export class SeatingBlock extends Container {
     sb.manualColumnPattern = props.manualColumnPattern;
     sb.rowPatternLabelSide = props.rowPatternLabelSide;
     sb.seatType = props.seatType;
+    sb.shape = props.shape;
+    sb.totalSeats = props.totalSeats || 0;
     setDraggable(sb);
     sb.drawFromDimensions(onSeatEditHandler, onSeatingBlockEditHandler);
     return sb;
@@ -221,6 +261,9 @@ export class SeatingBlock extends Container {
     sb.rowPatternLabelSide = seatingBlockSavedState.rowPatternLabelSide;
     sb.rows = seatingBlockSavedState.rows;
     sb.columns = seatingBlockSavedState.columns;
+    sb.shape = seatingBlockSavedState.shape || SectionShape.RECTANGLE;
+    sb.totalSeats = seatingBlockSavedState.totalSeats || 0;
+    sb.circleRadius = seatingBlockSavedState.circleRadius || 30;
     if (seatingBlockSavedState.angle) {
       sb.angle = seatingBlockSavedState.angle;
     }
@@ -259,7 +302,23 @@ export class SeatingBlock extends Container {
         seatWidth = seat.width;
       }
     }
-    sb.addChild(createHeader(sb.label, 0, -1 * seatHeight));
+    // Position header based on shape
+    if (sb.shape === SectionShape.CIRCLE) {
+      // Calculate circle center and radius for proper positioning
+      const totalSeats = sb.totalSeats || (sb.rows * sb.columns);
+      // Get seatType from first child seat
+      const firstSeat = seatingBlockSavedState.children.find(c => c.type === 'Seat');
+      const seatType = firstSeat?.seatType || SeatType.SEAT;
+      const seatSize = seatType === SeatType.TABLE ? 30 : 10;
+      const circumference = totalSeats * (seatSize + 2);
+      const radius = Math.max(sb.circleRadius, circumference / (2 * Math.PI));
+      const centerY = radius;
+      const centerX = radius;
+      const labelWidth = sb.label.length * 6;
+      sb.addChild(createHeader(sb.label, centerX - labelWidth / 2, centerY + radius + 20));
+    } else {
+      sb.addChild(createHeader(sb.label, 0, -1 * seatHeight));
+    }
     return sb;
   }
 
@@ -277,6 +336,9 @@ export class SeatingBlock extends Container {
     sb.y = seatingBlockSavedState.y;
     sb.columns = seatingBlockSavedState.columns;
     sb.label = seatingBlockSavedState.label;
+    sb.shape = seatingBlockSavedState.shape || SectionShape.RECTANGLE;
+    sb.totalSeats = seatingBlockSavedState.totalSeats || 0;
+    sb.circleRadius = seatingBlockSavedState.circleRadius || 30;
     if (seatingBlockSavedState.angle) {
       sb.angle = seatingBlockSavedState.angle;
     }
@@ -339,7 +401,23 @@ export class SeatingBlock extends Container {
         }
       }
     }
-    sb.addChild(createHeader(sb.label, 0, -1 * seatHeight));
+    // Position header based on shape
+    if (sb.shape === SectionShape.CIRCLE) {
+      // Calculate circle center and radius for proper positioning
+      const totalSeats = sb.totalSeats || (sb.rows * sb.columns);
+      // Get seatType from first child seat
+      const firstSeat = seatingBlockSavedState.children.find(c => c.type === 'Seat');
+      const seatType = firstSeat?.seatType || SeatType.SEAT;
+      const seatSize = seatType === SeatType.TABLE ? 30 : 10;
+      const circumference = totalSeats * (seatSize + 2);
+      const radius = Math.max(sb.circleRadius, circumference / (2 * Math.PI));
+      const centerY = radius;
+      const centerX = radius;
+      const labelWidth = sb.label.length * 6;
+      sb.addChild(createHeader(sb.label, centerX - labelWidth / 2, centerY + radius + 20));
+    } else {
+      sb.addChild(createHeader(sb.label, 0, -1 * seatHeight));
+    }
     return sb;
   }
 
@@ -349,6 +427,56 @@ export class SeatingBlock extends Container {
   ) {
     this.x = 50;
     this.y = 50;
+
+    if (this.shape === SectionShape.CIRCLE) {
+      await this.drawCircleLayout(onSeatEditHandler, onSeatingBlockEditHandler);
+    } else {
+      await this.drawRectangleLayout(onSeatEditHandler, onSeatingBlockEditHandler);
+    }
+  }
+
+  private async drawCircleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler?: any) {
+    const totalSeats = this.totalSeats;
+    // Calculate tight spacing - seats should be just touching with small gap
+    const seatSize = this.seatType === SeatType.TABLE ? 30 : 10; // Approximate seat width at scale
+    const circumference = totalSeats * (seatSize + 2); // Small 2px gap between seats
+    const radius = Math.max(this.circleRadius, circumference / (2 * Math.PI));
+    this.circleRadius = radius; // Store the actual radius used
+    
+    const centerX = radius;
+    const centerY = radius;
+    let seatHeight = 0;
+
+    for (let i = 0; i < totalSeats; i++) {
+      const s = await Seat.createNonInteractiveSeat({ seatType: this.seatType });
+      
+      // Simple numbering for circle: 1, 2, 3, etc.
+      s.xIndex = i;
+      s.yIndex = 0;
+      s.seatNumber = this.label + " " + (i + 1);
+      s.rowLabel = this.label;
+      s.seatLabel = (i + 1).toString();
+      s.originalRowLabel = this.label;
+      s.originalSeatLabel = (i + 1).toString();
+      s.id = uuidv4();
+
+      // Calculate position on circle
+      const angle = (i / totalSeats) * 2 * Math.PI;
+      s.x = centerX + Math.cos(angle) * radius;
+      s.y = centerY + Math.sin(angle) * radius;
+
+      seatHeight = s.height;
+      this.addChild(s);
+      addSeatHoverLabels(s, this);
+      addSeatEditOption(s, this, onSeatEditHandler);
+    }
+
+    // Center the label underneath the circle
+    const labelWidth = this.label.length * 6; // Approximate character width
+    this.addChild(createHeader(this.label, centerX - labelWidth / 2, centerY + radius + 20));
+  }
+
+  private async drawRectangleLayout(onSeatEditHandler: any, onSeatingBlockEditHandler: any) {
     let x = 0;
     let y = 0;
     const seatNumberGenerator = new SeatNumberGenerator(
@@ -362,6 +490,7 @@ export class SeatingBlock extends Container {
     let rowLabel = "";
     let seatHeight = 0;
     let seatWidth = 0;
+    
     for (let i = 0; i < this.rows; i++) {
       for (let j = 0; j < this.columns; j++) {
         const s = await Seat.createNonInteractiveSeat({ seatType: this.seatType });
@@ -414,6 +543,9 @@ export class SeatingBlock extends Container {
       rowPatternLabelSide: this.rowPatternLabelSide,
       columns: this.columns,
       rows: this.rows,
+      shape: this.shape,
+      totalSeats: this.totalSeats,
+      circleRadius: this.circleRadius,
       x: this.x,
       y: this.y,
     };

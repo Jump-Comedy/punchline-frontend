@@ -9,6 +9,7 @@ import {
   CreateSeatingBlockFromDimensionsInput,
   RowPattern,
   SeatingBlock,
+  SectionShape,
 } from "@utils/seating-map/seating-block";
 import { TextInput } from "@components/forms/text-input";
 import {
@@ -153,6 +154,8 @@ export default function Page({ params }: any) {
                   initialValues={{
                     value: seatingBlock.angle ? seatingBlock.angle : 0,
                     rowPatternLabelSide: seatingBlock.rowPatternLabelSide,
+                    circleRadius: seatingBlock.circleRadius || 30,
+                    shape: seatingBlock.shape || SectionShape.RECTANGLE,
                   }}
                 >
                   {(props) => (
@@ -164,17 +167,74 @@ export default function Page({ params }: any) {
                             <input
                               type="range"
                               onChange={(e) => {
+                                const newAngle = parseInt(e.target.value);
+                                props.setFieldValue('value', newAngle);
                                 editSeatingBlockCallback.fn({
                                   action: "rotate",
-                                  values: { angle: e.target.value },
+                                  values: { angle: newAngle },
                                 });
                               }}
                               min={-360}
                               max="360"
+                              value={props.values.value}
                               className="range"
                             />
                           </div>
                         </div>
+                        <div className={"flex items-center gap-x-4"}>
+                          <div className={"text-sm text-gray-700 font-medium"}>Shape</div>
+                          <div className={"flex items-center gap-x-2"}>
+                            <RadioInput
+                              onClick={() => {
+                                props.setFieldValue('shape', SectionShape.RECTANGLE);
+                                editSeatingBlockCallback.fn({
+                                  action: "setShape",
+                                  values: { shape: SectionShape.RECTANGLE },
+                                });
+                              }}
+                              checked={props.values.shape === SectionShape.RECTANGLE}
+                              name={"shape"}
+                              value={SectionShape.RECTANGLE}
+                              label={"Rectangle"}
+                            />
+                            <RadioInput
+                              onClick={() => {
+                                props.setFieldValue('shape', SectionShape.CIRCLE);
+                                editSeatingBlockCallback.fn({
+                                  action: "setShape",
+                                  values: { shape: SectionShape.CIRCLE },
+                                });
+                              }}
+                              checked={props.values.shape === SectionShape.CIRCLE}
+                              name={"shape"}
+                              value={SectionShape.CIRCLE}
+                              label={"Circle"}
+                            />
+                          </div>
+                        </div>
+                        {props.values.shape === SectionShape.CIRCLE && (
+                          <div className={"flex gap-x-2 items-center"}>
+                            <div className={"text-sm text-gray-700 font-medium"}>Circle Size</div>
+                            <div>
+                              <input
+                                type="range"
+                                onChange={(e) => {
+                                  const newRadius = parseInt(e.target.value);
+                                  props.setFieldValue('circleRadius', newRadius);
+                                  editSeatingBlockCallback.fn({
+                                    action: "setRadius",
+                                    values: { circleRadius: newRadius },
+                                  });
+                                }}
+                                min="15"
+                                max="200"
+                                value={props.values.circleRadius}
+                                className="range range-sm"
+                              />
+                            </div>
+                            <span className="text-xs text-gray-500">{props.values.circleRadius}px</span>
+                          </div>
+                        )}
                         <div className={"flex items-center"}>
                           <div className={"text-sm text-gray-700 font-medium"}>
                             <div>Row Pattern Label Side</div>
@@ -261,6 +321,8 @@ export default function Page({ params }: any) {
               rowPattern: RowPattern.A_Z,
               label: "GA",
               seatType: SeatType.SEAT,
+              shape: SectionShape.RECTANGLE,
+              totalSeats: 8,
             }}
           >
             {(props) => (
@@ -281,58 +343,79 @@ export default function Page({ params }: any) {
                         options={Object.values(SeatType)}
                       />
                     </div>
-                    <div>
-                      <TextInput name={"rows"} label={"Number of Rows"} />
-                    </div>
-                    <div>
-                      <TextInput
-                        name={"columns"}
-                        label={"Number of Seats per Row"}
+                    <div className={"col-span-2"}>
+                      <SelectInput
+                        name={"shape"}
+                        label={"Shape"}
+                        options={Object.values(SectionShape)}
                       />
                     </div>
-                  </div>
-                  <div className={"flex flex-col"}>
-                    <SelectInput
-                      name={"rowPattern"}
-                      label={"Row Naming Pattern"}
-                      options={Object.values(RowPattern)}
-                    />
-                    {props.values.rowPattern === RowPattern.MANUAL && (
-                      <TextInput
-                        name={"manualRowPattern"}
-                        label={`Row Labels: Enter ${props.values.rows} values separated by commas`}
-                      />
-                    )}
-                    <div className={"flex gap-x-2 items-center"}>
-                      <div className={"text-sm text-gray-700 font-medium"}>
-                        Row Pattern Label Side
+                    {props.values.shape === SectionShape.CIRCLE ? (
+                      <div className={"col-span-2"}>
+                        <TextInput 
+                          name={"totalSeats"} 
+                          label={"Number of Seats"} 
+                          type="number"
+                        />
                       </div>
-                      <RadioInput
-                        checked={props.values.rowPatternLabelSide === "left"}
-                        name={"rowPatternLabelSide"}
-                        value="left"
-                        label={"Left"}
-                      />
-                      <RadioInput
-                        checked={props.values.rowPatternLabelSide === "right"}
-                        name={"rowPatternLabelSide"}
-                        value="right"
-                        label={"Right"}
-                      />
-                    </div>
-
-                    <SelectInput
-                      name={"columnPattern"}
-                      label={"Seat Naming Pattern"}
-                      options={Object.values(ColumnPattern)}
-                    />
-                    {props.values.columnPattern === ColumnPattern.MANUAL && (
-                      <TextInput
-                        name={"manualColumnPattern"}
-                        label={`Seat Labels: Enter ${props.values.columns} values separated by commas`}
-                      />
+                    ) : (
+                      <>
+                        <div>
+                          <TextInput name={"rows"} label={"Number of Rows"} />
+                        </div>
+                        <div>
+                          <TextInput
+                            name={"columns"}
+                            label={"Number of Seats per Row"}
+                          />
+                        </div>
+                      </>
                     )}
                   </div>
+                  {props.values.shape === SectionShape.RECTANGLE && (
+                    <div className={"flex flex-col"}>
+                      <SelectInput
+                        name={"rowPattern"}
+                        label={"Row Naming Pattern"}
+                        options={Object.values(RowPattern)}
+                      />
+                      {props.values.rowPattern === RowPattern.MANUAL && (
+                        <TextInput
+                          name={"manualRowPattern"}
+                          label={`Row Labels: Enter ${props.values.rows} values separated by commas`}
+                        />
+                      )}
+                      <div className={"flex gap-x-2 items-center"}>
+                        <div className={"text-sm text-gray-700 font-medium"}>
+                          Row Pattern Label Side
+                        </div>
+                        <RadioInput
+                          checked={props.values.rowPatternLabelSide === "left"}
+                          name={"rowPatternLabelSide"}
+                          value="left"
+                          label={"Left"}
+                        />
+                        <RadioInput
+                          checked={props.values.rowPatternLabelSide === "right"}
+                          name={"rowPatternLabelSide"}
+                          value="right"
+                          label={"Right"}
+                        />
+                      </div>
+
+                      <SelectInput
+                        name={"columnPattern"}
+                        label={"Seat Naming Pattern"}
+                        options={Object.values(ColumnPattern)}
+                      />
+                      {props.values.columnPattern === ColumnPattern.MANUAL && (
+                        <TextInput
+                          name={"manualColumnPattern"}
+                          label={`Seat Labels: Enter ${props.values.columns} values separated by commas`}
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div className={"modal-action"}>
                   <button
