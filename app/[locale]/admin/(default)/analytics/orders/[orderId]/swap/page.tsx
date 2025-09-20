@@ -167,10 +167,11 @@ export default function Page({ params }: any) {
                           (p) => p.id === e.target.value,
                         );
                         if (product) {
+                          // TODO: non-nulls should be enforced on the backend
                           setVariants(
                             _.sortBy(
                               product.variants.filter((v) =>
-                                isUtcShowtimeInFuture(v.startsAtUtc),
+                                isUtcShowtimeInFuture(v.startsAtUtc) && !v.deleted_at,
                               ),
                               (v) => v.startsAt,
                             ),
