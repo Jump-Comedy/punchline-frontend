@@ -325,6 +325,24 @@ export default function Page({ params }: any) {
         </EditableField>
       </GridItem>
       <GridItem
+        label={"Default Low Inventory Warning Threshold"}
+        tooltip={"Default add to cart quantity shown in dropdown"}
+      >
+        <EditableField
+          valueType={"integer"}
+          initialValues={{
+            value: brand.default_low_inventory_warning_threshold,
+            name: "default_low_inventory_warning_threshold",
+          }}
+          display={brand.default_low_inventory_warning_threshold}
+          onSave={handleUpdateBrandSetting}
+        >
+          {(props: any) => (
+            <TextInput label={"Default Low Inventory Warning Threshold"} name={"value"} />
+          )}
+        </EditableField>
+      </GridItem>
+      <GridItem
         label={"Max Add to Cart Quantity"}
         tooltip={"The maximum number of items that can be added to cart"}
       >

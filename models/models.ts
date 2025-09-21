@@ -984,6 +984,7 @@ export type Brand = {
   is_show_more_from_creator_enabled: boolean;
   in_stock_label: string;
   default_add_to_cart_quantity: number;
+  default_low_inventory_warning_threshold: number;
   max_add_to_cart_quantity: number;
   is_terms_of_service_enabled: boolean;
   logo_link_url: string;
