@@ -440,6 +440,12 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Header and Footer Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.header_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Card Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.card_background_color}
         onSave={handleUpdateBrandThemeSetting}
@@ -533,12 +539,6 @@ export default function Page({ params }: any) {
       <BrandThemeColorSettingField
         name={"Secondary Button Text Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.secondary_button_text_color}
-        onSave={handleUpdateBrandThemeSetting}
-        themeSettings={brand.theme_settings}
-      />
-      <BrandThemeColorSettingField
-        name={"Header Background Color"}
-        settingKey={BRAND_THEME_SETTING_KEYS.header_background_color}
         onSave={handleUpdateBrandThemeSetting}
         themeSettings={brand.theme_settings}
       />
