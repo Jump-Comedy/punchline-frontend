@@ -56,15 +56,9 @@ export default function StoreLayout({ children }: any) {
   }, [getCustomerUser, dispatch, loggedIn, posthog, token]);
 
   const brand = useSelector(selectBrand);
-  const site_background_color = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_color),
-  );
-  const menu_link_color = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.menu_link_color),
-  );
-  const site_text_color = useSelector(
-    selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_text_color),
-  );
+  const site_background_color = "#000";
+  const menu_link_color = "#ffffff";
+  const site_text_color = "#ffffff";
 
   const site_background_image = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_image),
