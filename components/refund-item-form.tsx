@@ -100,6 +100,10 @@ export default function RefundItemForm({
 
   const refund = async (values: RefundValues) => {
     if (!order) return;
+    if (!values.refundQuantity) {
+      dispatch(addError("You must select a quantity to refund."));
+      return;
+    }
     setIssuingRefundIndicator(true);
     const returnItems = [
       {
