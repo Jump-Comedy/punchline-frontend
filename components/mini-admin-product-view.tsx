@@ -6,6 +6,7 @@ import { conslidatedShowtimesDisplay } from "./variant-info";
 import Favorite from "./favorite";
 import DraftStatus from "./draft-status";
 import { FaCircleInfo } from "react-icons/fa6";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 type MiniAdminProductViewProps = {
   product: Product;
@@ -27,6 +28,7 @@ export default function MiniAdminProductView({
   productStats,
   onTicketSummaryClick,
 }: MiniAdminProductViewProps) {
+  const { createLiveViewUrl } = useLiveViewUrl();
   return (
     <>
       <div key={`${product.id}-xs`} className={"flex flex-col"}>
@@ -77,7 +79,7 @@ export default function MiniAdminProductView({
               <div>
                 <Link
                   className={"text-blue-700 text-sm font-bold"}
-                  href={`/admin/events/${product.id}/edit`}
+                  href={createLiveViewUrl(`/live/admin/products/${product.id}/edit`)}
                 >
                   {product.title}
                 </Link>

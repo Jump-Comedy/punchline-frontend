@@ -40,7 +40,7 @@ export function EventTabs({ product, activeId }: EventTabsProps) {
     },
     {
       id: "edit",
-      href: `/admin/events/${product.id}/edit`,
+      href: createLiveViewUrl(`/live/admin/products/${product.id}/edit`),
       name: "Edit Event",
       icon: <FaCopy className={"text-blue-800"} />,
     },

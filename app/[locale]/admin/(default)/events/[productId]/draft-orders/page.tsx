@@ -126,7 +126,7 @@ export default function Page({ params }: any) {
           text={"Manage Events"}
         />
         <BreadcrumbsLink
-          href={`/admin/events/${product.id}/edit`}
+          href={createLiveViewUrl(`/live/admin/products/${product.id}/edit`)}
           text={"Edit Event"}
         />
         <BreadcrumbsLastItem text={`Comp Tickets for ${product.title}`} />

@@ -7,10 +7,12 @@ import * as React from "react";
 import { EventListFilterTypes } from "@models/models";
 import CalendarEvents from "@components/calendar-events";
 import { useDocumentTitle } from "usehooks-ts";
+import useLiveViewUrl from "@hooks/create-liveview-url";
 
 export default function Page() {
   const events = useCalendarEvents();
   useDocumentTitle("Event Calendar");
+  const { createLiveViewUrl } = useLiveViewUrl();
 
   if (!events) return <div>Loading...</div>;
   return (
@@ -20,7 +22,7 @@ export default function Page() {
       <EventFilterTabs activeId={EventListFilterTypes.CALENDAR} />
       <CalendarEvents
         events={events}
-        constructOnSelectUrl={(c) => `/admin/events/${c.productId}/edit`}
+        constructOnSelectUrl={(c) => createLiveViewUrl(`/live/admin/products/${c.productId}/edit`)}
       />
     </>
   );
