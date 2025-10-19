@@ -56,9 +56,9 @@ export default function StoreLayout({ children }: any) {
   }, [getCustomerUser, dispatch, loggedIn, posthog, token]);
 
   const brand = useSelector(selectBrand);
-  const site_background_color = "#000";
-  const menu_link_color = "#ffffff";
-  const site_text_color = "#ffffff";
+  const site_background_color = "#fff";
+  const menu_link_color = "#000";
+  const site_text_color = "#000";
 
   const site_background_image = useSelector(
     selectBrandThemeSetting(BRAND_THEME_SETTING_KEYS.site_background_image),
@@ -186,7 +186,7 @@ export default function StoreLayout({ children }: any) {
                 <div className="h-16 md:h-24 flex items-center justify-between">
                   {/* Logo (lg+) */}
                   <div className="hidden lg:flex lg:items-center">
-                    <Link href={brand.logo_link_url}>
+                    <Link href={"https://i.imgur.com/MDrN42e.png"}>
                       <span className="sr-only">{brand.name}</span>
                       <Image
                         priority={true}
@@ -239,7 +239,7 @@ export default function StoreLayout({ children }: any) {
                   </div>
 
                   {/* Logo (lg-) */}
-                  <Link href={brand.logo_link_url} className="lg:hidden">
+                  <Link href="https://i.imgur.com/MDrN42e.png" className="lg:hidden">
                     <span className="sr-only">JumpComedy.com</span>
                     <Image
                       priority={true}
@@ -268,9 +268,9 @@ export default function StoreLayout({ children }: any) {
       <main>{children}</main>
 
       <StoreFooter
-        brand_logo={brand.thumbnail}
-        logo_link_url={brand.logo_link_url}
-        menu_link_color={menu_link_color}
+        brand_logo={"https://i.imgur.com/MDrN42e.png"}
+        logo_link_url={"https://www.jumpcomedy.com"}
+        menu_link_color={"#000"}
       />
     </div>
   );
