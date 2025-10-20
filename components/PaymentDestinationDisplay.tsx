@@ -54,19 +54,19 @@ export const PaymentDestinationDisplay: React.FC<Props> = ({ productId }) => {
           )}
           {!product_payment_destinations.product_payment_destination && (
             <div>
-              You must configure a default payment destination.{" "}
+              You must configure your payment destinations first and then come back here to select one for this event.{" "}
               <a
-                className={"link"}
+                className={"link font-bold text-blue-500"}
                 href={createLiveViewUrl("/live/payment-destinations")}
               >
-                Click here
+                Click here to configure your payment destinations
               </a>{" "}
-              to do that.
+              
             </div>
           )}
         </div>
         <div>
-          {product_payment_destinations && (
+          {product_payment_destinations && product_payment_destinations.product_payment_destination && (
             <PaymentDestinationInfo
               change_label={"Change"}
               onClick={() => setOpenPaymentDestinationPicker(true)}
