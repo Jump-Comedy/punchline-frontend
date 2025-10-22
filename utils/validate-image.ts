@@ -29,7 +29,12 @@ export const validateImage = async (
     }
     const imageResult = await medusa.admin.uploads.create(values.thumbnail);
     if (imageResult.uploads && imageResult.uploads.length !== 0) {
-      values.thumbnail = imageResult.uploads[0].url;
+      const result = imageResult.uploads[0].url;
+      if (result.startsWith("https://")) {
+        values.thumbnail = result;
+      } else {
+        values.thumbnail = `https://${result}`;
+      }
     }
   }
   return true;
@@ -39,8 +44,13 @@ export const uploadImage = async (medusa: Medusa, values: HasThumbnail) => {
   if (!(typeof values.thumbnail === "string") && values.thumbnail !== null) {
     const imageResult = await medusa.admin.uploads.create(values.thumbnail);
     if (imageResult.uploads && imageResult.uploads.length !== 0) {
-      values.thumbnail = imageResult.uploads[0].url;
-      return imageResult.uploads[0].url;
+      const result = imageResult.uploads[0].url;
+      if (result.startsWith("https://")) {
+        values.thumbnail = result;
+      } else {
+        values.thumbnail = `https://${result}`;
+      }
+      return values.thumbnail
     }
   }
 };
