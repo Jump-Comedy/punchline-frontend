@@ -23,15 +23,6 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   async redirects() {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/store/slugs/legacy`,
-    );
-    const slugs = (await response.json()).data;
-    const slug_redirects = slugs.map((s) => ({
-      source: `/${s}`,
-      destination: `/x/${s}`,
-      permanent: true,
-    }));
     const core_redirects = [
       {
         source: "/store/events/list",
@@ -119,7 +110,7 @@ const nextConfig = {
         permanent: true,
       }
     ];
-    return slug_redirects.concat(core_redirects);
+    return core_redirects;
   },
 };
 
