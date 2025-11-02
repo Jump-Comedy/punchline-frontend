@@ -543,7 +543,7 @@ export default function AdminLayout({ children, pageName }: AdminLayoutProps) {
                           <Menu.Item key="accountSettings">
                             {({ active }) => (
                               <Link
-                                href="/admin/accounts/settings"
+                                href={createLiveViewUrl("/live/admin/account-settings")}
                                 className={classNames(
                                   active ? "bg-gray-100" : "",
                                   "block px-4 py-2 text-sm text-gray-700",
