@@ -68,6 +68,7 @@ export default siteSlice.reducer;
 
 export enum BRAND_THEME_SETTING_KEYS {
   site_background_color = "site_background_color",
+  content_area_background_color = "content_area_background_color",
   header_background_color = "header_background_color",
   menu_link_color = "menu_link_color",
   product_list_background_color = "product_list_background_color",
@@ -106,6 +107,7 @@ export enum BRAND_THEME_SETTING_KEYS {
 
 const brand_theme_setting_defaults = {
   [BRAND_THEME_SETTING_KEYS.site_background_color]: "#ffffff",
+  [BRAND_THEME_SETTING_KEYS.content_area_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.product_list_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.product_detail_background_color]: "#ffffff",
   [BRAND_THEME_SETTING_KEYS.product_detail_text_color]: "#111827",

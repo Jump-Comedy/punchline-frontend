@@ -440,6 +440,12 @@ export default function Page({ params }: any) {
         themeSettings={brand.theme_settings}
       />
       <BrandThemeColorSettingField
+        name={"Content Area Background Color"}
+        settingKey={BRAND_THEME_SETTING_KEYS.content_area_background_color}
+        onSave={handleUpdateBrandThemeSetting}
+        themeSettings={brand.theme_settings}
+      />
+      <BrandThemeColorSettingField
         name={"Header and Footer Background Color"}
         settingKey={BRAND_THEME_SETTING_KEYS.header_background_color}
         onSave={handleUpdateBrandThemeSetting}
