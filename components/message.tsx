@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ExclamationIcon } from "@heroicons/react/solid";
+import { ExclamationTriangleIcon as ExclamationIcon } from "@heroicons/react/24/solid";
 import { FaCheck, FaExclamation } from "react-icons/fa";
 
 type MessageProps = {

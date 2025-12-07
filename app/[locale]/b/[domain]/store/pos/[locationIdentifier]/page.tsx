@@ -1,12 +1,13 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 import { useGetPosLocationByLocationIdentifierMutation } from "@store/apiSlice";
 import { useAppDispatch } from "@store/store";
 import { assignPosLocation } from "@store/pos-slice";
 import { CardReader, PosLocation } from "@models/models";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const router = useRouter();
   const [message, setMessage] = useState<string>();
   const [getPosLocationByLocationIdentifier] =

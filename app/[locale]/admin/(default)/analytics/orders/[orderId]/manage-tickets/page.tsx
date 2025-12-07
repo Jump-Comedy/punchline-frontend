@@ -4,7 +4,7 @@ import { PageNameNew } from "@components/page-name-new";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import React from "react";
+import React, { use } from "react";
 import ManageTicketsList from "@components/manage-tickets-list";
 import {
   useAdminAssignTicketsMutation,
@@ -12,7 +12,8 @@ import {
 } from "@store/adsSlice";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: order } = useGetOrderDetailQuery(params.orderId);
   const { data: tickets, refetch: refetchTickets } = useGetTicketsQuery({
     orderId: params.orderId as string,

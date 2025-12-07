@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { getVariantDisplayTitle } from "./variant-info";
-import { TrashIcon } from "@heroicons/react/solid";
+import { TrashIcon } from "@heroicons/react/24/solid";
 import { formatRegionAmount } from "../utils/price";
 import { useSelector } from "react-redux";
 import {

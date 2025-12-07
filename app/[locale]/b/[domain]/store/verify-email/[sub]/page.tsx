@@ -1,9 +1,11 @@
-"use client";
+"use client";;
+import { use } from "react";
 import { PageName } from "@components/page-name";
 import { useErrorHandler } from "@hooks/error-handler";
 import { useResendVerificationEmailMutation } from "@store/apiSlice";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const [resendVerificationEmail] = useResendVerificationEmailMutation();
   const resendHandler = useErrorHandler(
     async () => {

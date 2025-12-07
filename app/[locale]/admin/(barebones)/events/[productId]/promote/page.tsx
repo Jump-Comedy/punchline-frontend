@@ -6,7 +6,7 @@ import {
 import { useSelector } from "react-redux";
 import { selectAccount } from "@store/account-slice";
 import useTemplates from "@hooks/templates";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { FilterStrategy, SendStrategy } from "@models/models";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ReadonlyURLSearchParams } from "next/dist/client/components/navigation";
@@ -19,7 +19,8 @@ import { useUpdateCampaignEmailContentMutation } from "@store/adsSlice";
 import usePlatformUrl from "@hooks/platform-url";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { product } = useProduct(params.productId);
   const searchParams = useSearchParams() as ReadonlyURLSearchParams;
   const campaignId = searchParams.get("campaignId");

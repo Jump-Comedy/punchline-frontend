@@ -6,7 +6,8 @@ import { ParticipantSocial } from "@components/participant-social";
 import { isParticipantUser } from "@guards/isParticipantUser";
 import { get } from "@utils/fetch";
 
-export default async function Page({ params }: any) {
+export default async function Page(props: any) {
+  const params = await props.params;
   const participantUser = await getData(params.slug);
   if (!participantUser || !participantUser.user) {
     return <>404</>;

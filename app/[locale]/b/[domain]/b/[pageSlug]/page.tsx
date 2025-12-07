@@ -4,7 +4,8 @@ import { Page } from "@models/models";
 import PageWrapper from "@components/puck/page-wrapper";
 import { Metadata } from "next";
 
-export default async function MyPage({ params }: any) {
+export default async function MyPage(props: any) {
+  const params = await props.params;
   const page = await getPage(
     decodeURIComponent(params.domain),
     decodeURIComponent(params.pageSlug),
@@ -19,7 +20,8 @@ async function getPage(brandSlug: string, pageSlug: string): Promise<Page> {
   return res.data;
 }
 
-export async function generateMetadata({ params }: any): Promise<Metadata> {
+export async function generateMetadata(props0: any): Promise<Metadata> {
+  const params = await props0.params;
   const page = await getPage(
     decodeURIComponent(params.domain),
     params.pageSlug,

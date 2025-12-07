@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { Order } from "@medusajs/medusa";
 import { ViewOrder } from "@components/view-order";
 import { useLazyGetOrderDetailQuery } from "@store/apiSlice";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const [getOrder] = useLazyGetOrderDetailQuery();
   const [order, setOrder] = useState<Order | undefined>();
 

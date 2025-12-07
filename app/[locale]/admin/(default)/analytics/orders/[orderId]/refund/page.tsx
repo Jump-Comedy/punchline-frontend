@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { use } from "react";
 import { PageNameNew } from "@components/page-name-new";
 import RefundItemForm from "@components/refund-item-form";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
@@ -8,7 +8,8 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 import { useGetOrderDetailQuery } from "@store/apiSlice";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: order } = useGetOrderDetailQuery(params.orderId);
 
   const { createLiveViewUrl } = useLiveViewUrl();

@@ -4,9 +4,10 @@ import CreateMetaCampaign from "@components/ad-campaigns/create-meta-campaign";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import React from "react";
+import React, { use } from "react";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   return (
     <>
       <BreadcrumbsWrapper>

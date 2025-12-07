@@ -2,7 +2,7 @@ import {
   CheckIcon,
   ExclamationCircleIcon,
   XCircleIcon,
-} from "@heroicons/react/solid";
+} from "@heroicons/react/24/solid";
 import getStockIndicatorMessage, {
   StockIndicatorProps,
 } from "@utils/stock-indicator-message";

@@ -10,7 +10,8 @@ import {
 import JsonLd from "@components/json-ld";
 import ProductDisplay from "@components/product-display";
 
-export default async function Page({ params }: any) {
+export default async function Page(props: any) {
+  const params = await props.params;
   const product = await getTransformedProductBySlug(params.slug);
   if (!product) {
     return notFound();
@@ -27,6 +28,7 @@ export default async function Page({ params }: any) {
   );
 }
 
-export async function generateMetadata({ params }: any): Promise<Metadata> {
+export async function generateMetadata(props: any): Promise<Metadata> {
+  const params = await props.params;
   return await generateMetadataBySlug(params.slug);
 }

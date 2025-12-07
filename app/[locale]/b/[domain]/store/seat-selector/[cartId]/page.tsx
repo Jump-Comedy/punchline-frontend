@@ -1,13 +1,14 @@
 "use client";
 import { fetchCart } from "@store/cart-slice";
 import { useAppDispatch } from "@store/store";
-import { useEffect } from "react";
+import { useEffect, use } from "react";
 
-export default function SeatSelectorPage({
-  params,
-}: {
-  params: { cartId: string };
-}) {
+export default function SeatSelectorPage(
+  props: {
+    params: Promise<{ cartId: string }>;
+  }
+) {
+  const params = use(props.params);
   const dispatch = useAppDispatch();
 
   useEffect(() => {

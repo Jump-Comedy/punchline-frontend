@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { useSearchParams } from "next/navigation";
 import { LineItem, ReturnItem } from "@medusajs/medusa";
 import RefundItemForm from "@components/refund-item-form";
 import { useGetOrderDetailQuery } from "@store/apiSlice";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const searchParams = useSearchParams();
   const orderId = searchParams.get("orderId") as string;
   const { data: order } = useGetOrderDetailQuery(orderId);

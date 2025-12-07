@@ -4,7 +4,7 @@ import TableColumn from "@components/tables/table-column";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
 import EmptyListState from "@components/empty-list-state";
 import { MetaAdPreview } from "@components/ad-campaigns/meta-ad-preview";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import {
   useDeleteMetaAdMutation,
   useGetAdPlatformCampaignQuery,
@@ -21,7 +21,8 @@ import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
 import useMetaCampaign from "@hooks/meta-campaign";
 import { useErrorHandler } from "@hooks/error-handler";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const [getAds] = useLazyGetMetaAdsInAdSetsQuery();
   const [ads, setAds] = useState<any>({ data: [] });
   const [previewAdId, setPreviewAdId] = useState<string>();

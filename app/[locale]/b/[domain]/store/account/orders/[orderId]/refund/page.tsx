@@ -1,4 +1,5 @@
-"use client";
+"use client";;
+import { use } from "react";
 import { PageName } from "@components/page-name";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
@@ -10,7 +11,8 @@ import { useMedusa } from "@hooks/medusa";
 import { useAppDispatch } from "@store/store";
 import { addError, addSuccess, clearMessages } from "@store/messages-slice";
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { data: order, refetch } = useGetOrderDetailQuery(params.orderId);
   const { medusa } = useMedusa();
   const dispatch = useAppDispatch();

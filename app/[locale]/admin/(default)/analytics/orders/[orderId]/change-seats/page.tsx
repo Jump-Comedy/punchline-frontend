@@ -6,10 +6,11 @@ import { useDocumentTitle } from "usehooks-ts";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import React from "react";
+import React, { use } from "react";
 import useLiveViewUrl from "@hooks/create-liveview-url";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   useDocumentTitle("Change Seats");
   const { data: order, refetch } = useGetOrderDetailQuery(params.orderId);
   const { createLiveViewUrl } = useLiveViewUrl();

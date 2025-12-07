@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import Head from "next/head";
 import {
   useJoinTicketGroupMutation,
@@ -31,7 +31,8 @@ const orderEmails = (tickets: Ticket[]) => {
     <CustomerBasicInfo key={u.id} avoidEmail={true} customer={u} />
   ));
 };
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const [ticketGroup, setTicketGroup] = useState<TicketGroup>();
   const [getTicketGroup] = useLazyGetTicketGroupQuery();
   const [joinTicketGroup] = useJoinTicketGroupMutation();

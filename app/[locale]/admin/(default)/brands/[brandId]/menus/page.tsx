@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, use } from "react";
 import { PageNameNew } from "@components/page-name-new";
 import MenuList from "@components/menu-list";
 import { Form, Formik } from "formik";
@@ -11,7 +11,8 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useBrand from "@hooks/brand";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const [showAddModal, setShowAddModal] = useState(false);
   const [createMenu] = useCreateMenuMutation();
   const [render, setRender] = useState(0);

@@ -1,9 +1,11 @@
-"use client";
+"use client";;
+import { use } from "react";
 import { useGetProductByEncryptedIdQuery } from "@store/apiSlice";
 import TicketList from "@components/ticket-list";
 import { PageNameNew } from "@components/page-name-new";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: product } = useGetProductByEncryptedIdQuery(
     params.encryptedProductId,
   );

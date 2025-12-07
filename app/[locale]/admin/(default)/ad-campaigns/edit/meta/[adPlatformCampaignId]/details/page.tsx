@@ -1,6 +1,6 @@
 "use client";
 import { PageNameNew } from "@components/page-name-new";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { Form, Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import SelectMetaTimes from "@components/forms/select-meta-times";
@@ -36,7 +36,8 @@ type Inputs = {
   budget_amount: number;
   bid_strategy: string;
 };
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
     params.adPlatformCampaignId,
   );

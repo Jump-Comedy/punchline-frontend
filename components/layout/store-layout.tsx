@@ -1,6 +1,6 @@
 import React, { Fragment, Suspense, useEffect, useState } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import { MenuIcon, XIcon } from "@heroicons/react/outline";
+import { Bars3Icon as MenuIcon, XMarkIcon as XIcon } from "@heroicons/react/24/outline";
 import StoreNav from "../store-nav";
 import { useAppDispatch } from "@store/store";
 import { setCustomer } from "@store/user-slice";

@@ -3,7 +3,7 @@ import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import SmallThumbnail from "@components/small-thumbnail";
 import ConfirmPromptButton from "@components/confirm-prompt-button";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import {
   useCreateMetaAdMutation,
   useDeleteAdCreativeMutation,
@@ -22,7 +22,8 @@ import useMetaCampaign from "@hooks/meta-campaign";
 import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
 import { useErrorHandler } from "@hooks/error-handler";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
     params.adPlatformCampaignId,
   );

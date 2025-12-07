@@ -2,7 +2,7 @@
 import { PageNameNew } from "@components/page-name-new";
 import MetaCampaignTabs from "@components/ad-campaigns/meta-campaign-tabs";
 import useMetaCampaign from "@hooks/meta-campaign";
-import React from "react";
+import React, { use } from "react";
 import dayjs from "dayjs";
 import { fromUtcString } from "@store/meta-create-ad-set-slice";
 import {
@@ -21,7 +21,8 @@ import MetaCampaignStatus from "@components/ad-campaigns/meta-campaign-status";
 import { useErrorHandler } from "@hooks/error-handler";
 import GridItem from "@components/grid-item";
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { meta_campaign, refetchMetaCampaign } = useMetaCampaign(
     params.adPlatformCampaignId,
   );
