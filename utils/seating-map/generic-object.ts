@@ -1,4 +1,4 @@
-import { Container, FederatedPointerEvent, Sprite, Texture } from "pixi.js";
+import { Assets, Container, FederatedPointerEvent, Sprite } from "pixi.js";
 import { ActionButton } from "./action-button";
 import { setDraggable } from "./make-draggable";
 
@@ -9,7 +9,7 @@ export default class GenericObject extends Container {
     super();
     this.url = props.url;
 
-    Texture.fromURL(this.url).then((t) => {
+    Assets.load(this.url).then((t) => {
       const sprite = new Sprite(t);
       // big stage is the right size to begin with
       if (this.url !== "https://i.imgur.com/LLP5yJ8.png") {

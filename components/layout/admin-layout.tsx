@@ -1,14 +1,14 @@
 "use client";
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
-import { CalendarIcon, MenuAlt2Icon, XIcon } from "@heroicons/react/outline";
+import { CalendarIcon, Bars3BottomLeftIcon as MenuAlt2Icon, XMarkIcon as XIcon } from "@heroicons/react/24/outline";
 import Messages from "../messages";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AdminUserMenu from "../admin-menu-icon";
 import { Privileges, ROLE_ADMIN, useAdminUser } from "../../hooks/admin-user";
 import { classNames } from "../../models/models";
-import { CurrencyDollarIcon } from "@heroicons/react/solid";
+import { CurrencyDollarIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import {
   FaAddressCard,

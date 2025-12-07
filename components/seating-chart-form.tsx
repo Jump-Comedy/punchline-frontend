@@ -1,6 +1,5 @@
 "use client";
-import { Stage } from "@pixi/react";
-import { Application } from "@pixi/app";
+import { Application } from "pixi.js";
 import { useEffect, useRef, useState } from "react";
 import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 
@@ -15,20 +14,44 @@ export default function SeatingChartForm({
 }: SeatingChartFromProps) {
   const [app, setApp] = useState<Application>();
   const [loading, setLoading] = useState(false);
-  const stageContainer = useRef(null);
+  const stageContainer = useRef<HTMLDivElement>(null);
+
+  // Initialize Pixi Application
   useEffect(() => {
-    if (!app || !seatingChartContainer || !stageContainer) return;
-    if (app) {
-      app.stage.removeChildren();
-    }
+    if (!stageContainer.current || app) return;
+
+    const initApp = async () => {
+      const pixiApp = new Application();
+      await pixiApp.init({
+        background: 0xeeeeee,
+        resizeTo: stageContainer.current as HTMLElement,
+      });
+      stageContainer.current?.appendChild(pixiApp.canvas);
+      setApp(pixiApp);
+    };
+
+    initApp();
+
+    return () => {
+      if (app) {
+        app.destroy(true, { children: true });
+      }
+    };
+  }, []);
+
+  // Handle seating chart container changes
+  useEffect(() => {
+    if (!app || !seatingChartContainer || !stageContainer.current) return;
+
+    app.stage.removeChildren();
+
     const load = async () => {
       if (typeof window !== "undefined") {
-        app.resizeTo = stageContainer.current as unknown as HTMLElement;
         const pv = await import("pixi-viewport");
         const viewport = new pv.Viewport({
           screenWidth: window.innerWidth,
           screenHeight: window.innerHeight,
-          events: app.renderer.events, // the interaction module is important for wheel to work properly when renderer.view is placed or scaled
+          events: app.renderer.events,
         });
         viewport.addChild(seatingChartContainer);
         app.stage.addChild(viewport);
@@ -44,16 +67,12 @@ export default function SeatingChartForm({
       }
     };
     load();
-  }, [app, seatingChartContainer, stageContainer, bound]);
+  }, [app, seatingChartContainer, bound]);
 
   return (
     <>
       <div className={"flex"}>
-        <div ref={stageContainer} className={"flex flex-col w-full max-w-full"}>
-          <Stage
-            options={{ backgroundColor: 0xeeeeee }}
-            onMount={setApp}
-          ></Stage>
+        <div ref={stageContainer} className={"flex flex-col w-full max-w-full"} style={{ minHeight: '400px' }}>
         </div>
       </div>
       <dialog className={`modal ${loading ? "modal-open" : ""}`}>

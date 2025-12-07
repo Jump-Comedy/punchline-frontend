@@ -9,7 +9,6 @@ import {
   CreateProductRequest,
   useCreateProductMutation,
 } from "@store/apiSlice";
-import SelectVenue from "@components/select-venue";
 import { selectAccount } from "@store/account-slice";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
@@ -105,17 +104,7 @@ export default function CreateEvent({
                       label={"Venue Capacity"}
                     />
                   </div>
-                  <div>
-                    <SelectVenue
-                      is_virtual={false}
-                      onVirtualChange={(virtual) => {
-                        props.setFieldValue("is_virtual", virtual);
-                      }}
-                      onPlaceIdChange={(place_id) =>
-                        props.setFieldValue("place_id", place_id)
-                      }
-                    />
-                  </div>
+
                   <div>
                     <SubmitCancelActions
                       submitting={submitting}

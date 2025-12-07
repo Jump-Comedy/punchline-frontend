@@ -92,14 +92,13 @@ function addSeatHoverLabels(s: Seat, parent: any) {
     if (seatMarker) parent.removeChild(seatMarker);
     seatMarker = new Container();
     const gr = new Graphics();
-    gr.beginFill(0x000000);
-    gr.drawRect(
+    gr.rect(
       s.x,
       s.y - rectangleHeight * 1.5,
       textToShow.length * 12,
       rectangleHeight,
     );
-    gr.endFill();
+    gr.fill(0x000000);
     const text = new Label(textToShow, {
       fontFamily: "Arial",
       fontSize: 12,

@@ -1,4 +1,5 @@
 import {
+  Assets,
   Container,
   FederatedPointerEvent,
   Graphics,
@@ -91,7 +92,7 @@ export class SeatingChartContainer extends Container {
     this.onAdminSeatSelect = onAdminSeatSelect;
     if (selectable || draggable) {
       // just so everything is clickable for rubberbanding
-      Texture.fromURL(backgroundImageUrl)
+      Assets.load(backgroundImageUrl)
         .then((res) => {
           const sprite = new Sprite(res);
           sprite.alpha = 0;
@@ -127,7 +128,7 @@ export class SeatingChartContainer extends Container {
     );
     for (const s of blockedAndOpenSeats) {
       oldTextures.push(s.texture);
-      s.texture = await Texture.fromURL(selectedImageUrl);
+      s.texture = await Assets.load(selectedImageUrl);
     }
     this.on("pointerdown", (event) => {
       if (!oldTextures.length) return;

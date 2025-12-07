@@ -13,7 +13,7 @@ import _ from "lodash";
 import Select, { MultiValue } from "react-select";
 import { useErrorHandler } from "@hooks/error-handler";
 import { usePostFeaturedReviewMutation } from "@store/adsSlice";
-import { CheckIcon } from "@heroicons/react/solid";
+import { CheckIcon } from "@heroicons/react/24/solid";
 import CustomerReview from "@components/customer-review";
 import { useReviewsSummary } from "@hooks/reviews-summary";
 import usePaginationContext from "@hooks/pagination-params";

@@ -3,7 +3,6 @@ import { FaCopy } from "react-icons/fa";
 import GridItem from "@components/grid-item";
 import { EditableField } from "@components/forms/editable-field";
 import { TextInput } from "@components/forms/text-input";
-import SelectVenue from "@components/select-venue";
 import { formatAvailableDate } from "@utils/event-display-helpers";
 import DatePicker from "react-datepicker";
 import ShowMoreLess from "@components/show-more-less";
@@ -103,42 +102,19 @@ export default function EventEdit({
         }
       >
         <div className="flex items-center gap-x-2">
-            <a
-              className="link"
-              href={createLiveViewUrl(
-                `/live/admin/products/${product.id}/images`,
-              )}
-            >
-              Add multiple images
-            </a>
+          <a
+            className="link"
+            href={createLiveViewUrl(
+              `/live/admin/products/${product.id}/images`,
+            )}
+          >
+            Add multiple images
+          </a>
         </div>
       </GridItem>
       <ProductTitle product={product} onSave={onSave} />
       <ProductDescription product={product} onSave={onSave} />
       <ProductContentBlocks product={product} onSave={onSave} />
-      <GridItem label={"Venue"}>
-        <EditableField
-          initialValues={{
-            name: "place",
-          }}
-          onSave={handleAttributeSave}
-          display={product.venue.name}
-        >
-          {(props: any) => (
-            <div className={"w-64"}>
-              <SelectVenue
-                place_id={product.venue?.id}
-                place_name={product.venue?.name}
-                is_virtual={props.values.is_virtual}
-                onVirtualChange={(virtual) => {}}
-                onPlaceIdChange={(place_id) =>
-                  props.setFieldValue("value", place_id)
-                }
-              />
-            </div>
-          )}
-        </EditableField>
-      </GridItem>
       <div>
         {showMore && (
           <div>

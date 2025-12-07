@@ -1,5 +1,5 @@
 "use client";
-import { FederatedPointerEvent, Sprite, Texture } from "pixi.js";
+import { Assets, FederatedPointerEvent, Sprite } from "pixi.js";
 import { SeatingChartContainer } from "./seating-chart-container";
 import { v4 as uuidv4 } from "uuid";
 export const occupiedImageUrl = "https://i.imgur.com/SvETeIl.png";
@@ -89,7 +89,7 @@ export class Seat extends Sprite {
       imageUrl = tableOpenImageUrl;
     }
     
-    seat.texture = await Texture.fromURL(imageUrl);
+    seat.texture = await Assets.load(imageUrl);
     return seat;
   }
 
@@ -122,22 +122,22 @@ export class Seat extends Sprite {
     if (this.seatType === SeatType.TABLE) {
       // Use table icons
       if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
-        this.texture = await Texture.fromURL(tableSelectedImageUrl);
+        this.texture = await Assets.load(tableSelectedImageUrl);
       } else if (this.status === SeatStatus.OPEN) {
-        this.texture = await Texture.fromURL(tableOpenImageUrl);
+        this.texture = await Assets.load(tableOpenImageUrl);
       } else {
-        this.texture = await Texture.fromURL(tableOccupiedImageUrl);
+        this.texture = await Assets.load(tableOccupiedImageUrl);
       }
     } else {
       // Use seat icons
       if (this.status === SeatStatus.RESERVED_BY_CURRENT_CART) {
-        this.texture = await Texture.fromURL(selectedImageUrl);
+        this.texture = await Assets.load(selectedImageUrl);
       } else if (this.status === SeatStatus.OPEN) {
-        this.texture = await Texture.fromURL(
+        this.texture = await Assets.load(
           this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
         );
       } else {
-        this.texture = await Texture.fromURL(occupiedImageUrl);
+        this.texture = await Assets.load(occupiedImageUrl);
       }
     }
   }
@@ -172,13 +172,13 @@ export class Seat extends Sprite {
         this.status === SeatStatus.RESERVED_BY_CURRENT_CART ||
         this.status == SeatStatus.RESERVED
       ) {
-        this.texture = await Texture.fromURL(tableReservedImageUrl);
+        this.texture = await Assets.load(tableReservedImageUrl);
       } else if (this.status === SeatStatus.OPEN) {
-        this.texture = await Texture.fromURL(tableOpenImageUrl);
+        this.texture = await Assets.load(tableOpenImageUrl);
       } else if (this.status === SeatStatus.BLOCKED) {
-        this.texture = await Texture.fromURL(tableBlockedImageUrl);
+        this.texture = await Assets.load(tableBlockedImageUrl);
       } else if (this.status === SeatStatus.TAKEN) {
-        this.texture = await Texture.fromURL(tableOccupiedImageUrl);
+        this.texture = await Assets.load(tableOccupiedImageUrl);
       }
     } else {
       // Use seat icons
@@ -186,15 +186,15 @@ export class Seat extends Sprite {
         this.status === SeatStatus.RESERVED_BY_CURRENT_CART ||
         this.status == SeatStatus.RESERVED
       ) {
-        this.texture = await Texture.fromURL(reservedImageUrl);
+        this.texture = await Assets.load(reservedImageUrl);
       } else if (this.status === SeatStatus.OPEN) {
-        this.texture = await Texture.fromURL(
+        this.texture = await Assets.load(
           this.is_accessible_seating ? accessibleSeatingUrl : openImageUrl,
         );
       } else if (this.status === SeatStatus.BLOCKED) {
-        this.texture = await Texture.fromURL(blockedImageUrl);
+        this.texture = await Assets.load(blockedImageUrl);
       } else if (this.status === SeatStatus.TAKEN) {
-        this.texture = await Texture.fromURL(occupiedImageUrl);
+        this.texture = await Assets.load(occupiedImageUrl);
       }
     }
   }

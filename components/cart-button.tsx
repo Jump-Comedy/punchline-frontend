@@ -1,4 +1,4 @@
-import { ShoppingCartIcon } from "@heroicons/react/outline";
+import { ShoppingCartIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import React from "react";
 import { useSelector } from "react-redux";
