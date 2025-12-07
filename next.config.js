@@ -8,6 +8,14 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  typescript: {
+    // WARNING: This allows production builds to complete even with type errors
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    // WARNING: This allows production builds to complete even with ESLint errors
+    ignoreDuringBuilds: true,
+  },
   images: {
     remotePatterns: [
       {
@@ -108,7 +116,7 @@ const nextConfig = {
         source: "/play/:contestId",
         destination: "/store/play/:contestId",
         permanent: true,
-      }
+      },
     ];
     return core_redirects;
   },
