@@ -2,9 +2,10 @@
 import { useGetOrderDetailQuery } from "@store/apiSlice";
 import OrderPassEligibleEvents from "@components/order-pass-eligible-events";
 import { PageNameNew } from "@components/page-name-new";
-import React from "react";
+import React, { use } from "react";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: order } = useGetOrderDetailQuery(params.orderId);
 
   if (!order) return <div>Loading...</div>;

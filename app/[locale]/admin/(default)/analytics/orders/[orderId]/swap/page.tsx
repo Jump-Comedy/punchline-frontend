@@ -7,7 +7,7 @@ import {
 import { Form, Formik } from "formik";
 import { SelectInput } from "@components/forms/select-input";
 import { getVariantShowtimeOnly } from "@components/variant-info";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { LineItem, ProductVariant } from "@medusajs/medusa";
 import { PageNameNew } from "@components/page-name-new";
 import { EventListFilterTypes } from "@models/models";
@@ -35,7 +35,8 @@ export type SwapValues = {
   swapAll: string;
 };
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { data: order } = useGetOrderDetailQuery(params.orderId);
   const { events: products } = useAdminEvents(
     { filter_type: EventListFilterTypes.SHOW_UPCOMING },

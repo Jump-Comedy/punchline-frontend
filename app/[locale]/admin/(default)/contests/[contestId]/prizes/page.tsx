@@ -4,7 +4,7 @@ import { PageNameNew } from "@components/page-name-new";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
-import React, { useState } from "react";
+import React, { useState, use } from "react";
 import { ContestTabs } from "@components/contest-tabs";
 import { Form, Formik, FormikProps } from "formik";
 import { TextInput } from "@components/forms/text-input";
@@ -55,7 +55,8 @@ const PrizeFields = ({ props }: { props: FormikProps<any> }) => (
     </div>
   </>
 );
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { prizes, refetch } = usePrizes(params.contestId);
   const [showAddModal, setShowAddModal] = useState(false);
   const [prize, setPrize] = useState<Prize>();

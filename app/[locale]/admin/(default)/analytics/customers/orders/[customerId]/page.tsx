@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, use } from "react";
 import { Order } from "@medusajs/medusa";
 import { useLazyGetOrdersByCustomerIdQuery } from "@store/apiSlice";
 import OrderList from "@components/order-list";
@@ -7,7 +7,8 @@ import Head from "next/head";
 import { PaginationInput, usePagination } from "@hooks/pagination";
 import { PageName } from "@components/page-name";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const [getOrdersByCustomerId] = useLazyGetOrdersByCustomerIdQuery();
   const [orders, setOrders] = useState<Order[]>();
 

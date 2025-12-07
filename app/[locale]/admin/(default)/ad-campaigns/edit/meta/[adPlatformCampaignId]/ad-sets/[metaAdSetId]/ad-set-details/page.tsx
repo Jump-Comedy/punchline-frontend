@@ -1,6 +1,6 @@
 "use client";
 import MetaAdSet from "@components/ad-campaigns/meta-ad-set";
-import React from "react";
+import React, { use } from "react";
 import { useGetAdPlatformCampaignQuery } from "@store/adsSlice";
 import { PageNameNew } from "@components/page-name-new";
 import MetaAdSetTabs from "@components/ad-campaigns/meta-ad-set-tabs";
@@ -10,7 +10,8 @@ import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useMetaAdSetByCampaign from "@hooks/meta-ad-set-by-campaign";
 import useMetaCampaign from "@hooks/meta-campaign";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
     params.adPlatformCampaignId,
   );

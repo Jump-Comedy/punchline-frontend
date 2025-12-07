@@ -1,4 +1,5 @@
-"use client";
+"use client";;
+import { use } from "react";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
@@ -7,7 +8,8 @@ import { PaymentDestinationDisplay } from "@components/PaymentDestinationDisplay
 import useLiveViewUrl from "@hooks/create-liveview-url";
 import useProduct from "@hooks/product";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { product } = useProduct(params.productId);
   const { createLiveViewUrl } = useLiveViewUrl();
   if (!product || !createLiveViewUrl) {

@@ -1,4 +1,5 @@
-"use client";
+"use client";;
+import { use } from "react";
 import { useGetGiftCardsByOrderIdQuery } from "@store/adsSlice";
 import CardImage from "@components/card-image";
 import Image from "next/image";
@@ -10,7 +11,8 @@ import { PageNameNew } from "@components/page-name-new";
 import { formatDate } from "@jumpcomedy/utils";
 import { useDocumentTitle } from "usehooks-ts";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   useDocumentTitle("Manage Gift Cards");
   const { data: purchased_gift_cards, refetch } = useGetGiftCardsByOrderIdQuery(
     params.orderId,

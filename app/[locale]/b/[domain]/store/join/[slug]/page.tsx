@@ -1,7 +1,8 @@
 import { get } from "@utils/fetch";
 import MailingListSignUp from "@components/mailing-list-sign-up";
 
-export default async function Page({ params }: any) {
+export default async function Page(props: any) {
+  const params = await props.params;
   const list = await getData(params.slug);
   return (
     <div>

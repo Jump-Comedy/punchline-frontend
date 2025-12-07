@@ -6,7 +6,8 @@ import Rating from "@components/rating";
 import { PageName } from "@components/page-name";
 import React from "react";
 
-export default async function Page({ params }: any) {
+export default async function Page(props: any) {
+  const params = await props.params;
   const variant = await getData(params.variantId);
 
   return (

@@ -17,7 +17,7 @@ import { CartCustomerValues } from "@app/[locale]/b/[domain]/store/cart/page";
 import { scrollToTop } from "@utils/scroll-to-top";
 import { useAppDispatch } from "@store/store";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { useSelector } from "react-redux";
 import SeatSelectorForCompTickets from "@components/seat-selector-for-comp-tickets";
 import { VariantSeating } from "@utils/seating";
@@ -36,7 +36,8 @@ export type CreateDraftOrderValues = {
   _quantity?: number[];
 };
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { customerInfoInitialValues, loggedIn } = useCustomerInfoValues();
   const pathname = usePathname();
   const dispatch = useAppDispatch();

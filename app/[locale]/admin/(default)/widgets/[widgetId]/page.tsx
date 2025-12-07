@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { Form, Formik } from "formik";
 import { PageNameNew } from "@components/page-name-new";
 import {
@@ -15,7 +15,8 @@ import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import CopyWidgetCode from "@components/copy-widget-code";
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { data: widget, refetch } = useGetWidgetQuery(params.widgetId);
   const [publish] = usePublishWidgetMutation();
   const [reset] = useResetWidgetMutation();

@@ -4,7 +4,7 @@ import {
   useGetMetaCampaignAdSetsQuery,
 } from "@store/adsSlice";
 import { PageNameNew } from "@components/page-name-new";
-import React from "react";
+import React, { use } from "react";
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
@@ -19,7 +19,8 @@ import MetaAdSetStatus from "@components/ad-campaigns/meta-ad-set-status";
 import { formatDate } from "@jumpcomedy/utils";
 import { useDocumentTitle } from "usehooks-ts";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   useDocumentTitle("Ad Sets");
   const { data: adSets, refetch: refetchAdSets } =
     useGetMetaCampaignAdSetsQuery(params.adPlatformCampaignId);

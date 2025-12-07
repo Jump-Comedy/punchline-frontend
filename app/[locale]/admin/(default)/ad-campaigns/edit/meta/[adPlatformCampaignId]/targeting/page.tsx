@@ -2,7 +2,7 @@
 import { PageNameNew } from "@components/page-name-new";
 import { Form, Formik } from "formik";
 import SelectMetaCities from "@components/forms/select-meta-cities";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, use } from "react";
 import { useGetAdPlatformCampaignQuery } from "@store/adsSlice";
 import SelectAdPlatformsInput from "@components/ad-campaigns/select-ad-platforms-input";
 import { useRouter } from "next/navigation";
@@ -31,7 +31,8 @@ type Inputs = {
   custom_audience_ids: { id: string; name: string }[];
   excluded_custom_audience_ids: { id: string; name: string }[];
 };
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { data: adPlatformCampaign } = useGetAdPlatformCampaignQuery(
     params.adPlatformCampaignId,
   );

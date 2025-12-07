@@ -7,7 +7,7 @@ import {
 import TableWrapper from "@components/tables/table-wrapper";
 import TableColumn from "@components/tables/table-column";
 import EmptyListState from "@components/empty-list-state";
-import React, { useState } from "react";
+import React, { useState, use } from "react";
 import { MailingListSummary } from "@models/models";
 import { formatDate } from "@jumpcomedy/utils";
 import MailingListSummaryModal from "@components/mailing-list-summary";
@@ -17,7 +17,8 @@ import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
 import useLiveViewUrl from "@hooks/create-liveview-url";
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: summaries, refetch } = useGetMailingListSummariesQuery(
     params.listId,
   );

@@ -1,6 +1,6 @@
 "use client";
 import StoreLayout from "@components/layout/store-layout";
-import React, { useEffect } from "react";
+import React, { useEffect, use } from "react";
 import {
   BRAND_THEME_SETTING_KEYS,
   selectBrandThemeSetting,
@@ -14,7 +14,13 @@ import Messages from "@components/messages";
 import { usePathname } from "next/navigation";
 import useGetBrandByUrlInfo from "@hooks/get-brand-by-url-info";
 
-export default function Layout({ children, params }: any) {
+export default function Layout(props: any) {
+  const params = use(props.params);
+
+  const {
+    children
+  } = props;
+
   const { brand, status } = useGetBrandByUrlInfo(params.domain, usePathname());
 
   const dispatch = useAppDispatch();

@@ -7,9 +7,10 @@ import { formatDate } from "@jumpcomedy/utils";
 import BreadcrumbsWrapper from "@components/breadcrumbs/breadcrumbs-wrapper";
 import BreadcrumbsLink from "@components/breadcrumbs/breadcrumbs-link";
 import BreadcrumbsLastItem from "@components/breadcrumbs/breadcrumbs-last-item";
-import React from "react";
+import React, { use } from "react";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: venue } = useGetVenueQuery(params.venueId);
   const { data: ticket_stats } = useGetVenueTicketStatsQuery(params.venueId);
 

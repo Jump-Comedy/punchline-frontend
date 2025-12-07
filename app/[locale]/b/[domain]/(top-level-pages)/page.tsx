@@ -6,7 +6,7 @@ import SearchBox from "@components/search-box";
 import EventThumbnailList from "@components/event-thumbnail-list";
 
 export default async function Page() {
-  const ip = headers().get("x-forwarded-for");
+  const ip = (await headers()).get("x-forwarded-for");
   const products = await getData(ip as string);
 
   return (

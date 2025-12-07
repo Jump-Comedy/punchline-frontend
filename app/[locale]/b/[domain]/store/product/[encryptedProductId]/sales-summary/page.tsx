@@ -1,8 +1,10 @@
-"use client";
+"use client";;
+import { use } from "react";
 import { useGetPublicProductSalesSummaryQuery } from "@store/apiSlice";
 import SalesSummary from "@components/sales-summary";
 
-export default function Page({ params }: any) {
+export default function Page(props: any) {
+  const params = use(props.params);
   const { data: items } = useGetPublicProductSalesSummaryQuery(
     params.encryptedProductId,
   );

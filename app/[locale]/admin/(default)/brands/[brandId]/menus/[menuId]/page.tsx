@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, use } from "react";
 import { PageNameNew } from "@components/page-name-new";
 import MenuItemList from "@components/menu-item-list";
 import { Form, Formik, FormikProps } from "formik";
@@ -93,7 +93,8 @@ function prepareValuesForSubmission(values: any) {
   };
 }
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const [showAddModal, setShowAddModal] = useState(false);
   const [createMenuItem] = useCreateMenuItemMutation();
   const [updateMenuItem] = useUpdateMenuItemMutation();

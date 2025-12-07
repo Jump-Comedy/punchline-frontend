@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { use } from "react";
 import { PageNameNew } from "@components/page-name-new";
 import useBrand from "@hooks/brand";
 import { useUpdateBrandThemeSettingMutation } from "@store/adsSlice";
@@ -25,7 +25,8 @@ import BrandBooleanSettingField from "@components/brand-boolean-setting-field";
 import BrandTextSettingField from "@components/brand-text-setting-field";
 import usePlatformUrl from "@hooks/platform-url";
 
-export default function Page({ params }: any) {
+export default function Page(props0: any) {
+  const params = use(props0.params);
   const { brand, refetch } = useBrand(params.brandId);
   const { menus } = useMenus(params.brandId);
   const { makeUrl } = usePlatformUrl();
