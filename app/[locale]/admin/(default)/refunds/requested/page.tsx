@@ -68,7 +68,9 @@ export default function Page() {
                 </TableColumn>
                 <TableColumn>
                   <Link
-                    href={`/admin/refunds/requested/${r.id}?orderId=${r.order_id}`}
+                    href={createLiveViewUrl(
+                      `/live/admin/orders/${r.order_id}/refund?return_id=${r.id}`,
+                    )}
                     className={"btn btn-primary btn-sm"}
                   >
                     Start Refund
