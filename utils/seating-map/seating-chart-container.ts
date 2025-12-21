@@ -3,6 +3,7 @@ import {
   Container,
   FederatedPointerEvent,
   Graphics,
+  Rectangle,
   Sprite,
   Texture,
 } from "pixi.js";
@@ -26,6 +27,7 @@ export type OnAdminSeatSelectProps = {
 const backgroundImageUrl = "https://i.imgur.com/WWZLEvT.png";
 export class SeatingChartContainer extends Container {
   rubberBand?: Rubberband;
+  viewport?: Viewport;
 
   draggable: boolean;
   showDeleteOptionOnObjects: boolean;
@@ -87,37 +89,43 @@ export class SeatingChartContainer extends Container {
     this.seatAllocations = seatAllocations;
     this.seat_prices = seat_prices;
     this.seatSelectionsRequired = seatSelectionsRequired;
-    this.interactive = true;
+    this.eventMode = "static";
     this.onSeatingChartUpdate = onSeatingChartUpdate;
     this.onAdminSeatSelect = onAdminSeatSelect;
-    if (selectable || draggable) {
-      // just so everything is clickable for rubberbanding
-      Assets.load(backgroundImageUrl)
-        .then((res) => {
-          const sprite = new Sprite(res);
-          sprite.alpha = 0;
-          this.addChild(sprite);
-          if (this.savedState) {
-            this.load();
-          }
-        })
-        .catch((e) => console.log(e));
-    } else {
-      if (this.savedState) {
-        this.load();
-      }
+    if (this.savedState) {
+      this.load();
     }
     this.showDeleteOptionOnObjects = showDeleteOptionOnObjects;
   }
 
   setRubberbrand(value: boolean) {
+    console.log("setRubberbrand called", value);
     if (value) {
+      console.log("setting rubberband");
+      // Pause viewport drag so rubberband can receive events
+      if (this.viewport) {
+        this.viewport.plugins.pause("drag");
+        // Set hitArea based on viewport screen size
+        this.hitArea = new Rectangle(
+          0,
+          0,
+          this.viewport.screenWidth,
+          this.viewport.screenHeight,
+        );
+      }
       this.rubberBand = new Rubberband(
         this,
         this.containsSeatsCallback.bind(this),
       );
+      console.log("rubber band is ", this.rubberBand);
     } else if (this.rubberBand) {
+      console.log("destroying rubberband");
       this.rubberBand.destroy();
+      // Resume viewport drag and clear hitArea
+      if (this.viewport) {
+        this.viewport.plugins.resume("drag");
+      }
+      this.hitArea = null;
     }
   }
 

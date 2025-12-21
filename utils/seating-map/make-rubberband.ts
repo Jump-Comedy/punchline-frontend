@@ -2,12 +2,20 @@ import * as PIXI from "pixi.js";
 import { Container } from "pixi.js";
 import { Seat } from "./seat";
 
+type SelectionBounds = {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+};
+
 export class Rubberband {
   startMousePoint?: PIXI.Point;
   currentMousePoint?: PIXI.Point;
   mainObject: Container;
-  dragging = 0;
-  selection: any;
+  dragging = false;
+  selection?: PIXI.Graphics;
+  selectionBounds?: SelectionBounds;
   containsSeatsCallback: (seats: Seat[]) => void;
   boundOnDragStart;
   boundOnDragEnd;
@@ -34,17 +42,17 @@ export class Rubberband {
   }
 
   private onDragStart(event: PIXI.FederatedPointerEvent) {
-    this.dragging = 1;
+    this.dragging = true;
     this.startMousePoint = event.getLocalPosition(this.mainObject);
     event.stopPropagation();
   }
 
   private onDragEnd(event: PIXI.FederatedPointerEvent) {
     if (!this.dragging) return;
-    this.dragging = 0;
-    const seats = [];
-    if (this.selection) {
-      const bounds = this.selection.geometry.bounds;
+    this.dragging = false;
+    const seats: Seat[] = [];
+    if (this.selection && this.selectionBounds) {
+      const bounds = this.selectionBounds;
       if (this.mainObject.children) {
         for (const sb of this.mainObject.children) {
           if (sb.children) {
@@ -68,7 +76,8 @@ export class Rubberband {
         }
       }
       this.mainObject.removeChild(this.selection);
-      this.selection = null;
+      this.selection = undefined;
+      this.selectionBounds = undefined;
     }
     this.containsSeatsCallback(seats);
   }
@@ -83,15 +92,24 @@ export class Rubberband {
     const height =
       Math.max(this.startMousePoint.y, this.currentMousePoint.y) - y;
 
+    // Store bounds for use in onDragEnd
+    this.selectionBounds = {
+      minX: x,
+      minY: y,
+      maxX: x + width,
+      maxY: y + height,
+    };
+
     if (this.selection) {
       this.mainObject.removeChild(this.selection);
-      this.selection = null;
+      this.selection = undefined;
     }
+
+    // PIXI v8 Graphics API
     this.selection = new PIXI.Graphics();
-    this.selection.alpha = 0.2;
-    this.selection.beginFill(0xff0000);
+    this.selection.rect(x, y, width, height);
+    this.selection.fill({ color: 0xff0000, alpha: 0.2 });
     this.mainObject.addChild(this.selection);
-    this.selection.drawRect(x, y, width, height);
   }
 
   calculateSeatPositionRelativeToViewport(seat: Seat) {

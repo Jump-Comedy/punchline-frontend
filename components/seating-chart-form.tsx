@@ -56,6 +56,7 @@ export default function SeatingChartForm({
         viewport.addChild(seatingChartContainer);
         app.stage.addChild(viewport);
         viewport.drag().pinch().wheel().decelerate();
+        seatingChartContainer.viewport = viewport;
 
         if (bound) {
           setLoading(true);
