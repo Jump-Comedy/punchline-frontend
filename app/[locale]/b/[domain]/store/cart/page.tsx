@@ -18,6 +18,12 @@ export default function Page() {
         `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${cartId}`,
       );
     }
+    const localStorageCartId = localStorage.getItem("cartId");
+    if (localStorageCartId) {
+      router.push(
+        `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/cart?cart_id=${localStorageCartId}`,
+      );
+    }
   }, [cartId]);
 
   return <div></div>;
