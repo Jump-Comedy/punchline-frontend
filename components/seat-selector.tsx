@@ -10,11 +10,11 @@ import {
 import { Cart } from "@medusajs/medusa";
 import { ProductVariant } from "@models/models";
 import {
-  useGetSeatAllocationsMutation,
   useLazyGetProductVariantQuery,
   useLazyGetSeatingChartQuery,
   useReserveSeatsMutation,
 } from "@store/apiSlice";
+import { useGetSeatAllocationsMutation } from "@store/adsSlice";
 import SeatingChartForm from "./seating-chart-form";
 import { useAppDispatch } from "@store/store";
 import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";

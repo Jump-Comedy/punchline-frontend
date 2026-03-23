@@ -1,11 +1,11 @@
 import {
   useBlockSeatsMutation,
-  useGetSeatAllocationsMutation,
   useLazyGetProductVariantQuery,
   useLazyGetSeatingChartQuery,
   useUnblockSeatsMutation,
   useUpdateSeatPricesMutation,
 } from "@store/apiSlice";
+import { useGetSeatAllocationsMutation } from "@store/adsSlice";
 import { useEffect, useState } from "react";
 import {
   OnAdminSeatSelectProps,

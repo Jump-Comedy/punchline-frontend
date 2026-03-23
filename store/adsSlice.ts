@@ -1066,6 +1066,18 @@ export const adsSlice = createApi({
         `/api/web-analytics/products/${payload.product_id}/${payload.type}`,
       transformResponse: (response: { data: any }) => response.data,
     }),
+    getSeatAllocations: builder.mutation<
+      SeatAllocation[],
+      { cartId?: string; variantId: string }
+    >({
+      query: (payload) => ({
+        url: `/store/seats/allocations`,
+        method: "POST",
+        body: payload,
+      }),
+      transformResponse: (response: { data: SeatAllocation[] }) =>
+        response.data,
+    }),
     getSeatAllocationsByLineItemId: builder.query<SeatAllocation[], string>({
       query: (line_item_id) =>
         `/api/seat-allocations/line-items/${line_item_id}`,
@@ -1691,6 +1703,7 @@ export const {
   useLazyGetProductsToManageQuery,
   useLazyDownloadSubscribersByMailingListIdQuery,
   useGetSubscribersQuery,
+  useGetSeatAllocationsMutation,
   useLazyGetCampaignsQuery,
   useDeletePrizeMutation,
   useUnsubscribeMutation,

@@ -953,18 +953,6 @@ export const apiSlice = createApi({
       }),
       transformResponse: (response: { data: SeatingChart }) => response.data,
     }),
-    getSeatAllocations: builder.mutation<
-      SeatAllocation[],
-      { cartId?: string; variantId: string }
-    >({
-      query: (payload) => ({
-        url: `/store/seats/allocations`,
-        method: "POST",
-        body: payload,
-      }),
-      transformResponse: (response: { data: SeatAllocation[] }) =>
-        response.data,
-    }),
     reserveSeats: builder.mutation<Cart, ReserveSeatValues>({
       query: (payload) => ({
         url: `/store/seats/reserve`,
@@ -1584,7 +1572,6 @@ export const {
   useUnblockSeatsMutation,
   useBlockSeatsMutation,
   useReserveSeatsMutation,
-  useGetSeatAllocationsMutation,
   useUpdateSeatingChartMutation,
   useLazyGetSeatingChartQuery,
   useCreateSeatingChartMutation,

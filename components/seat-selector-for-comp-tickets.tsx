@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import { VariantSeating } from "@utils/seating";
 import { ProductVariant } from "@models/models";
 import {
-  useGetSeatAllocationsMutation,
   useLazyGetProductVariantQuery,
   useLazyGetSeatingChartQuery,
 } from "@store/apiSlice";
+import { useGetSeatAllocationsMutation } from "@store/adsSlice";
+
 import SeatingChartForm from "./seating-chart-form";
 import { SeatingChartContainer } from "@utils/seating-map/seating-chart-container";
 import { getVariantDisplayTitle } from "./variant-info";
