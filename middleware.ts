@@ -11,11 +11,21 @@ const redirectMap = {
   "tickets.hecklers.ca": "/b/hecklers",
   "tickets.ok-dope.com": "/b/ok-dope",
   "tickets.thecomedyshack.com": "/b/thecomedyshack",
-  "tickets.comedyinn.com": "/e/jan2025a"
-}
+  "tickets.comedyinn.com": "/e/jan2025a",
+};
 
 export function middleware(request: NextRequest) {
   const pathname = getPathnameWithLocale(request);
+
+  if (request.nextUrl.pathname.endsWith("/manage-gift-cards-by-order")) {
+    const segments = request.nextUrl.pathname.split("/");
+    const orderId = segments[segments.length - 2];
+    return NextResponse.redirect(
+      `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/gift-card/order/${orderId}`,
+      301,
+    );
+  }
+
   let hostname = request.headers.get("host");
   // Handle /e/ and /x/ paths with
   if (
@@ -23,8 +33,9 @@ export function middleware(request: NextRequest) {
       request.nextUrl.pathname.startsWith("/x/") ||
       request.nextUrl.pathname.startsWith("/v/") ||
       request.nextUrl.pathname.startsWith("/b/") ||
-      (request.nextUrl.pathname == "/" && (hostname === process.env.NEXT_PUBLIC_ROOT_DOMAIN || hostname === "n.jumpcomedy.com"))
-    ) &&
+      (request.nextUrl.pathname == "/" &&
+        (hostname === process.env.NEXT_PUBLIC_ROOT_DOMAIN ||
+          hostname === "n.jumpcomedy.com"))) &&
     request.nextUrl.searchParams.get("live_view_redirect") !== "true"
   ) {
     // Remove locale prefix for the redirect
@@ -40,8 +51,15 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl);
   }
 
-  if (hostname && redirectMap[hostname as keyof typeof redirectMap] && request.nextUrl.pathname === '/') {
-    return NextResponse.redirect(`${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${redirectMap[hostname as keyof typeof redirectMap]}`, 301)
+  if (
+    hostname &&
+    redirectMap[hostname as keyof typeof redirectMap] &&
+    request.nextUrl.pathname === "/"
+  ) {
+    return NextResponse.redirect(
+      `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}${redirectMap[hostname as keyof typeof redirectMap]}`,
+      301,
+    );
   }
 
   // Clone the request headers so that we don't modify the original headers object
@@ -52,7 +70,7 @@ export function middleware(request: NextRequest) {
 
   // Add the client's IP address to the request headers using the 'x-forwarded-for' field
   requestHeaders.set("x-forwarded-for", ip);
-  
+
   if (!hostname) {
     hostname = process.env.NEXT_PUBLIC_ROOT_DOMAIN as string;
   }
