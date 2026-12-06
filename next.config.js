@@ -74,8 +74,13 @@ const nextConfig = {
       },
       {
         source: "/unsubscribe",
-        destination: "/store/unsubscribe",
-        permanent: true,
+        destination: `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/unsubscribe`,
+        permanent: false,
+      },
+      {
+        source: "/store/unsubscribe",
+        destination: `${process.env.NEXT_PUBLIC_ADS_SERVICE_BASE_URL}/live/store/unsubscribe`,
+        permanent: false,
       },
       {
         source: "/survey/snowed-in",

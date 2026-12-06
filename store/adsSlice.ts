@@ -1095,19 +1095,6 @@ export const adsSlice = createApi({
       transformResponse: (response: { data: { status: string } }) =>
         response.data,
     }),
-    unsubscribe: builder.mutation<
-      any,
-      { mailing_list_id: string; subscriber_id: string; campaign_id: string }
-    >({
-      query: (payload) => ({
-        url: `/store/mailing-lists/${payload.mailing_list_id}/unsubscribe`,
-        method: "POST",
-        body: {
-          subscriber_id: payload.subscriber_id,
-          campaign_id: payload.campaign_id,
-        },
-      }),
-    }),
     getSubscribers: builder.query<
       { data: Subscription[]; metadata: PaginationResponse },
       { mailing_list_id: string; query: string } & PaginationRequest
@@ -1706,7 +1693,6 @@ export const {
   useGetSeatAllocationsMutation,
   useLazyGetCampaignsQuery,
   useDeletePrizeMutation,
-  useUnsubscribeMutation,
   useUpdateSeatSelectionsMutation,
   useGetSeatAllocationsByLineItemIdQuery,
   useLazyGetWebAnalyticsForProductQuery,
